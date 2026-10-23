@@ -1,6 +1,6 @@
 {
-  "status": "implementation complete; 16 of 18 current-runtime suites passed; corrected inherited wardrobe import awaits rerun and final visual QA",
-  "at": "2026-10-23T21:56:17.314957+00:00",
+  "status": "premium Settings integration fixed; affected regression and new visual export pending",
+  "at": "2026-10-23T22:52:16.388130+00:00",
   "branch": "codex/analytics-funnel",
   "base_main": "f06658a2ba673b2748c988ce1732958f3619823b",
   "runtime_import_commit": "0def141",
@@ -223,14 +223,16 @@
     "embedded_scripts_parse": 12,
     "commerce_tool_tests": 42,
     "godot_telemetry_assertions": 39,
-    "current_runtime_suites": 16
+    "current_runtime_suites": 18,
+    "unit_assertions": 129,
+    "wardrobe_menu_assertions": 119
   },
   "pending": [
-    "Rerun unit_tests and menu_load_test after missing GuidanceArt import correction",
-    "Final frozen export and 134-view gallery capture/acceptance",
+    "Run settings_account_reference after premium layout correction",
+    "Rebuild frozen export and capture/accept final134-view gallery",
     "Bounded final visual QA batch cleanup"
   ],
-  "blocker": "Coordinator reserved next challenge-row QA lease; our current batch ended and no engine/browser remains.",
+  "blocker": "Coordinator Home-navigation QA lease; all analytics engine/server/watcher processes ended.",
   "release": "No push, PR, deployment, database provisioning, native collection activation or storefront disclosure update performed.",
   "native_batch": {
     "evidence": "qa_shots/tests/waddle-wars-tests-68228-20624",
@@ -242,6 +244,31 @@
     "cause": "Imported customize_premium.gd lacked GuidanceArt preload. One-line correction applied after snapshot; rerun pending.",
     "log": "/tmp/waddle-analytics-current-regression.log",
     "log_sha256": "ace862a7ade67361d047a9322fde9f35532b91e30773298f77a3ae1e6558106f",
-    "diagnostics": "Existing exit resource warnings preserved in suite logs; no blanket clean-console claim."
+    "diagnostics": "Existing exit resource warnings preserved in suite logs; no blanket clean-console claim.",
+    "resolution": {
+      "unit_tests": "129 passed,0 failed,0 skipped in /tmp/waddle-analytics-menu-rerun.log",
+      "menu_load_test": "119/119 wardrobe checks and all menu/routes pass in /tmp/waddle-analytics-menu-final.log",
+      "fixes": [
+        "Missing GuidanceArt preload in imported wardrobe",
+        "Stale TRY-ON assertion updated to verify current TRYING ON and per-item Equip guidance, preserving locked purchase separation"
+      ]
+    },
+    "rerun_logs": [
+      {
+        "path": "/tmp/waddle-analytics-menu-rerun.log",
+        "sha256": "c083043e17da4f10ef550a4449f5f4cca79c00e4d8b0c04d1ac61403c58a442f"
+      },
+      {
+        "path": "/tmp/waddle-analytics-menu-final.log",
+        "sha256": "86d3deef20ceaeb8c8bf73473baab6c081bb4edb1358fa1b9a0c1e80ad33f0be"
+      }
+    ]
+  },
+  "visual_review": {
+    "at": "2026-10-23T22:54:36.034323+00:00",
+    "rejected": "qa_shots/analytics-funnel/rejected-missing-settings/desktop/settings_online.jpg",
+    "cause": "Live scene uses settings_premium.gd; analytics controls had been added only to legacy settings_menu.gd",
+    "capture_stopped": true,
+    "prior_export": "build/analytics-funnel/export"
   }
 }

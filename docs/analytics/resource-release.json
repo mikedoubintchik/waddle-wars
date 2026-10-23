@@ -1,10 +1,12 @@
 {
-  "checked_at": "2026-10-23T21:56:17.314957+00:00",
-  "scope": "analytics-funnel current-runtime batch",
+  "checked_at": "2026-10-23T22:55:28.906973+00:00",
+  "scope": "analytics-funnel rejected first visual candidate",
   "temporary_project": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.LW4WV3",
   "temporary_project_exists": false,
-  "engine_processes": "none observed after batch",
-  "cleanup": "Harness removed isolated temporary source/import workspace via EXIT trap. Original sources and all test logs retained. No visual originals created or removed.",
-  "free_bytes": 18296582144,
-  "next_lease": "Coordinator challenge-row check/export/browser"
+  "engine_processes": "owned game navigated to blank control; no owned engine process",
+  "cleanup": "Test harness temporary source/import workspaces removed via EXIT traps. Rejected screenshot/sidecar and causal export preserved; final successor pending.",
+  "free_bytes": 15671951360,
+  "next_lease": "Coordinator Home-navigation correction",
+  "server": "PID86478 terminated",
+  "watcher": "PID86536 terminated"
 }

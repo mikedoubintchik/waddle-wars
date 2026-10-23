@@ -4,6 +4,9 @@ extends Node
 
 class SettingsFixture:
 	extends "res://scripts/ui/settings_premium.gd"
+	var analytics_available := true
+	func _analytics_available() -> bool:
+		return analytics_available
 	func _ready() -> void:
 		_build()
 
@@ -18,6 +21,9 @@ var _failures := 0
 
 
 func _ready() -> void:
+	var actual_settings := preload("res://scenes/menus/settings.tscn").instantiate()
+	_check(actual_settings.get_script() == preload("res://scripts/ui/settings_premium.gd"), "production settings scene uses tested premium implementation")
+	actual_settings.free()
 	LeaderboardClient.force_available = true
 	LeaderboardClient.set_process(false)
 	var saved := SaveManager.data.duplicate(true)
@@ -66,6 +72,23 @@ func _check_pages(dimensions: Vector2i) -> void:
 		settings._rebuild()
 		_check(settings.find_child("SettingsSection_%s" % id, true, false) != null, "category %s reachable" % id)
 	settings._active = "online"
+	settings._rebuild()
+	await _settle()
+	var analytics := settings.find_child("Settings_online_analytics", true, false) as BoxContainer
+	_check(analytics != null and analytics.get_child_count() == 3, "actual premium Account exposes three analytics choices")
+	var analytics_scroll := settings.find_child("SettingsContentScroll", true, false) as ScrollContainer
+	_check(analytics_scroll.is_ancestor_of(analytics) and analytics_scroll.follow_focus, "analytics choices stay in focus-following scroll")
+	for choice: String in ["off", "anonymous", "retention"]:
+		var button := analytics.get_node("AnalyticsChoice_" + choice) as Button
+		button.pressed.emit()
+		_check(SettingsManager.get_setting("online", "analytics") == choice and button.button_pressed, "analytics choice writes and selects " + choice)
+		_check(button.size.y >= 44.0 and button.get_global_rect().position.x >= analytics_scroll.get_global_rect().position.x - 1.0 and button.get_global_rect().end.x <= analytics_scroll.get_global_rect().end.x + 1.0, "analytics touch target fits content width " + choice)
+	SettingsManager.set_setting("online", "analytics", "off")
+	_check((analytics.get_node("AnalyticsChoice_off") as Button).button_pressed, "external consent change updates visible premium choice")
+	settings.analytics_available = false
+	settings._rebuild()
+	_check(settings.find_child("SettingsAnalyticsCard", true, false) == null, "unavailable native analytics choice stays hidden")
+	settings.analytics_available = true
 	settings._rebuild()
 	var deletion := settings._deletion
 	deletion.open_confirmation()

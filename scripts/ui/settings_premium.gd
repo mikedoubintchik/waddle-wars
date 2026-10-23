@@ -458,6 +458,8 @@ func _refresh_account_auth() -> void:
 
 
 func _account(parent: VBoxContainer) -> void:
+	if _analytics_available():
+		_analytics_controls(parent)
 	if not AccountAuthPresentation.account_surface_enabled():
 		_note(parent, "Progress saves on this device. No account or purchase is required.")
 	else:
@@ -569,6 +571,59 @@ func _account(parent: VBoxContainer) -> void:
 			chevron.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 			chevron.offset_left = -_s(64)
 			chevron.offset_right = -_s(28)
+
+
+## Availability seam lets layout tests exercise controls without enabling collection.
+func _analytics_available() -> bool:
+	return Telemetry.collection_available()
+
+
+func _analytics_controls(parent: VBoxContainer) -> void:
+	var card := _account_card(parent, "SettingsAnalyticsCard")
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", roundi(_s(8)))
+	card.add_child(content)
+	content.add_child(_label("GAME ANALYTICS", 30 if _portrait else 24, DetailStyle.INK))
+	_note(content, "Basic shares gameplay counts. Return Visits adds a random device ID to measure repeat play. No name or email.")
+	var choices: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
+	choices.name = "Settings_online_analytics"
+	choices.add_theme_constant_override("separation", roundi(_s(6)))
+	content.add_child(choices)
+	var group := ButtonGroup.new()
+	for item: Array in [["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]]:
+		var button := _button(String(item[1]), false, 26 if _portrait else 22, 62)
+		button.name = "AnalyticsChoice_%s" % item[0]
+		if _portrait:
+			button.add_theme_font_size_override("font_size", _phone_font(16))
+		button.set_meta("segment_first", true)
+		button.set_meta("segment_last", true)
+		button.accessibility_name = "Game analytics: %s" % item[1]
+		button.custom_minimum_size.y = maxf(44.0, button.custom_minimum_size.y)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.toggle_mode = true
+		button.button_group = group
+		button.pressed.connect(func() -> void: SettingsManager.set_setting("online", "analytics", item[0]))
+		choices.add_child(button)
+	_note(content, "Off stops collection and removes the local analytics ID.")
+	for child: Node in content.get_children():
+		if child is Label:
+			child.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if _portrait:
+				child.add_theme_font_size_override("font_size", _phone_font(14))
+	if not SettingsManager.setting_changed.is_connected(_sync_analytics_choice):
+		SettingsManager.setting_changed.connect(_sync_analytics_choice)
+	_sync_analytics_choice("online/analytics", SettingsManager.get_setting("online", "analytics"))
+
+
+func _sync_analytics_choice(key: String, value: Variant) -> void:
+	if key != "online/analytics" or not is_instance_valid(_page):
+		return
+	var choices := _page.find_child("Settings_online_analytics", true, false)
+	if choices == null:
+		return
+	for button: Button in choices.get_children():
+		button.set_pressed_no_signal(button.name == "AnalyticsChoice_%s" % str(value))
+		_style_segment(button)
 
 
 func _account_card(parent: Control, node_name: String) -> PanelContainer:
