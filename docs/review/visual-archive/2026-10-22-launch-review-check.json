@@ -1,0 +1,67 @@
+{
+  "checked_at_utc": "2026-10-22T16:05:29.152191+00:00",
+  "submission": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+  "ios_version": "1.0",
+  "build": 44,
+  "review_state": "COMPLETE",
+  "app_store_state": "READY_FOR_SALE",
+  "app_version_state": "READY_FOR_DISTRIBUTION",
+  "release_type": "AFTER_APPROVAL",
+  "public_us_result_count": 1,
+  "public_us_url": "https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048",
+  "public_version": "1.0",
+  "approval_email": {
+    "message_id": "1a16330e3c0385a8",
+    "date_utc": "2026-10-22T10:38:28+00:00",
+    "subject": "Your app, Waddle Wars: Penguin Panic, is \"Ready for Distribution\"."
+  },
+  "custom_product_page_submission": {
+    "id": "338bc539-49b2-4aab-a087-87f8cffc6746",
+    "submitted_at_utc": "2026-10-22T16:05:09.254Z",
+    "state": "WAITING_FOR_REVIEW",
+    "versions": {
+      "5da65cb2-d22c-4bba-86ea-025bbec94e07": "WAITING_FOR_REVIEW",
+      "802d278d-7cf1-431f-9ebd-7dba56f2d65f": "WAITING_FOR_REVIEW"
+    },
+    "preflight": "Each page: saved en-US copy, five iPhone and five iPad screenshots COMPLETE. Wardrobe-first order retained.",
+    "metadata_changed": false
+  },
+  "founder_page_visible": false,
+  "support_case": {
+    "id": "103001910214",
+    "latest_support_message_id": "1a1557e76725e5f4",
+    "substantive_response_found": false,
+    "original_delay_resolved_by_app_approval": true
+  },
+  "original_build_and_submission_preserved": true,
+  "mutations_performed": [
+    "Created separate review submission for exactly two authorized custom page versions",
+    "Added both page versions and submitted; verified readback",
+    "Updated existing daily noon monitor for remaining page approvals; preserved schedule and target"
+  ],
+  "additional_support_messages_sent": false,
+  "android_and_testflight46_obligations_already_complete": true,
+  "automation_remains_active": true,
+  "automation_prompt_readback_verified": true,
+  "remaining_obligations": [
+    "Both custom product page approvals and public availability"
+  ],
+  "evidence": {
+    "custom-page-preflight.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261022/custom-page-preflight.json",
+      "sha256": "35f3ea82fe8e204f081562734ef9e5344b1852ba83bcfbf8333890edb52a68e1"
+    },
+    "custom-page-submission-readback.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261022/custom-page-submission-readback.json",
+      "sha256": "a0b46d165b285bd73f8f0743347361e5e02242a69258683caebe42543e4fdb2f"
+    },
+    "custom-page-submission-actions.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261022/custom-page-submission-actions.json",
+      "sha256": "d0093408f0d8bae9b2ec749c784d4bc287b5b69471bfd83a887dac46e8d3d293"
+    },
+    "apple-status.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261022/apple-status.json",
+      "sha256": "19c6f178aa94988f46c5210aae765e996c38100a7b0b8b8b65638edbba94a122"
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-MENU-REFERENCE-REVIEW",
+  "revision": "r2",
+  "status": "accepted_component_targets",
+  "reviewed_reference_receipt": "qa_shots/design-system-rollout-20261023/references/receipt.json",
+  "reviewed_reference_receipt_sha256": "0d30840394f7f0be666142bdff573368ad97a3c34a7db39a9cc1317b5e070339",
+  "coverage_summary": {
+    "requested": 10,
+    "inspected": 10,
+    "accepted_component_targets": 10,
+    "correction_required": 0,
+    "hash_matches": 10
+  },
+  "coverage": [
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-missions-reward-430.png",
+      "sha256": "9a052b6f4213a685567ce27568fa1e4d10c9ed016b12b4b9542cf4f207c8103a",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        110
+      ],
+      "route": "missions",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-leaderboard-status-430.png",
+      "sha256": "1df752483bdf51b533be62e96e5f5a85031ef39f8b5951ad75e21d6a0c4deddf",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        86
+      ],
+      "route": "leaderboard",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-empty-430.png",
+      "sha256": "b22dcba7c723b6b2a10bc54a60efcd35e0efe4a9bfd97169ed833d5a97874a55",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        100
+      ],
+      "route": "customize",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-select-430.png",
+      "sha256": "87fc92e2977297ec5a0c9fa361196bac1a46e1f116378b221b5d7cd3d3291004",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        100
+      ],
+      "route": "customize",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-progress-430.png",
+      "sha256": "551d04fa885ebb4cd69322cb5004ac9185f39eb9a161158f68a8546b35c9bdbc",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        100
+      ],
+      "route": "customize",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-named-430.png",
+      "sha256": "551527f5f1470cebc6afed9a2e9bbf65f9a47cf13f7516e0276d6217e944f117",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        100
+      ],
+      "route": "customize",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-shop-support-430.png",
+      "sha256": "8034a46171c7ae1ea8212de48467f417a90911409f7fb38ca67ef79bb2b3b0f5",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        230
+      ],
+      "route": "cosmetic_shop",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-achievement-objective-430.png",
+      "sha256": "f33d2c26684886e957b28c11850eecf690983910091900e7f0e8fa78b914349b",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        430,
+        220
+      ],
+      "route": "achievements",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-350-desktop.png",
+      "sha256": "4aa65d584cd96e84fe2686c6dacdcc058a0ef9a794f0682ece16f88e2d8c8421",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        200,
+        90
+      ],
+      "route": "equipment_hat_beanie",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-2600-desktop.png",
+      "sha256": "9fd581e10ea1dd1368d21fe379d00969488132dac1261cc0e084f1418bed69a5",
+      "receipt_hash_matches": true,
+      "dimensions": [
+        200,
+        90
+      ],
+      "route": "equipment_trail_rainbow",
+      "visually_inspected_original": true,
+      "disposition": "accept_component_target"
+    }
+  ],
+  "findings": [],
+  "accepted_observations": [
+    "All ten use readable rounded display type and opaque warm inset or blue price material; no clipped glyphs observed.",
+    "Wardrobe four copy/action states match _refresh_target_choice, including hidden action for empty/other-target states.",
+    "Both fish badges use approved collectible with visible fish/count separation and optical vertical centering.",
+    "Shop bundle identity/items and wallet label agree with catalog/live source; Fish Finder Bronze objective agrees with 750-fish achievement."
+  ],
+  "source_evidence": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "de084f79b7fc173c6d2ac9543742ff98d786b37365c51a5c9310770f431bfc48"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "9134a5117aa50af4569a9feca1a138c85035306da933c0d433922ea8248e4489"
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "sha256": "d4f851b27a4c726741080030bc60b110cdf2a627f33ce90af4a245effa264b76"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "3f26eca13ab15f1c8acae37713d908c164d2f06da2835a2cbdfd11bb78487253"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "85c400d6fb540b2dc0f1f9d51e9c8dbc4fcb362ebebf899ceccd5724877ecbcc"
+    },
+    {
+      "path": "scripts/progression/cosmetics_db.gd",
+      "sha256": "6f3684f8fe68113acd2f4719d7864bdbc2ac24011301851caab581aa0889828f"
+    },
+    {
+      "path": "scripts/progression/cosmetic_target.gd",
+      "sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803"
+    },
+    {
+      "path": "scripts/progression/achievements_db.gd",
+      "sha256": "9318b3bf20118f3780b84151b13f146935c25e5b4bc9946e0cd1478031a41c26"
+    },
+    {
+      "path": "data/commerce/catalog.json",
+      "sha256": "43f8e00f15cfb80c54ae73a72fc2c56a64f38d99ddcd483716ef2d8682948684"
+    },
+    {
+      "path": "tools/design_system/build_rollout_references.py",
+      "sha256": "44e8f96cc6852b306e5768efac1a91bb59aefdc10f2e83e867cd75665859841b"
+    }
+  ],
+  "limits": [
+    "Component target review only; full viewport composition, final rendered type sizes, dynamic wrapping and final game/reference equality remain coordinator capture acceptance.",
+    "Runtime interactions were source-inspected, not executed; no browser/engine/tests/captures or runtime/reference edits performed.",
+    "Account and utility boards excluded from this ten-component assignment."
+  ],
+  "coordination": "Focused reference corrections accepted; no runtime redesign. Full game visual acceptance remains coordinator-owned.",
+  "prior_review": {
+    "revision": "r1",
+    "status": "correction_required",
+    "reviewed_reference_receipt_sha256": "f671fface658dde23d4d392d87c60d1924d0e895bd6da372cd6c86b0fd8bf402",
+    "findings": [
+      {
+        "id": "MR1",
+        "artifact": "menu-wardrobe-price-2600-desktop.png",
+        "severity": "correction_required",
+        "evidence": "Reference receipt maps 2,600 badge to equipment_trail_aurora and desktop-equipment_trail_aurora.png. CosmeticsDB assigns Aurora Trail 2200; Rainbow Trail 2600.",
+        "source": "scripts/progression/cosmetics_db.gd:119",
+        "requested_correction": "Associate 2600 specimen with equipment_trail_rainbow and its full reference; alternatively render 2200 for Aurora. No economy change."
+      },
+      {
+        "id": "MR2",
+        "artifact": "menu-missions-reward-430.png",
+        "severity": "correction_required",
+        "evidence": "Specimen shows three rows and three roles: 1 / 3 GOALS COMPLETE, blue BOARD REWARD, navy grants. Frozen runtime has two lines in Lilita INK_MUTED with middle-dot separators.",
+        "source": "scripts/ui/main_menu_premium.gd:885",
+        "requested_correction": "Render live copy as 1 / 3 goals complete \u00b7 Board reward then +25 fish \u00b7 +120 XP, using current muted support treatment. Preserve cream inset. No runtime redesign."
+      }
+    ],
+    "coverage": [
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-missions-reward-430.png",
+        "sha256": "9a052b6f4213a685567ce27568fa1e4d10c9ed016b12b4b9542cf4f207c8103a",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          110
+        ],
+        "route": "missions",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-leaderboard-status-430.png",
+        "sha256": "1df752483bdf51b533be62e96e5f5a85031ef39f8b5951ad75e21d6a0c4deddf",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          86
+        ],
+        "route": "leaderboard",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-empty-430.png",
+        "sha256": "b22dcba7c723b6b2a10bc54a60efcd35e0efe4a9bfd97169ed833d5a97874a55",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          100
+        ],
+        "route": "customize",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-select-430.png",
+        "sha256": "87fc92e2977297ec5a0c9fa361196bac1a46e1f116378b221b5d7cd3d3291004",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          100
+        ],
+        "route": "customize",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-progress-430.png",
+        "sha256": "551d04fa885ebb4cd69322cb5004ac9185f39eb9a161158f68a8546b35c9bdbc",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          100
+        ],
+        "route": "customize",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-named-430.png",
+        "sha256": "551527f5f1470cebc6afed9a2e9bbf65f9a47cf13f7516e0276d6217e944f117",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          100
+        ],
+        "route": "customize",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-shop-support-430.png",
+        "sha256": "8034a46171c7ae1ea8212de48467f417a90911409f7fb38ca67ef79bb2b3b0f5",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          230
+        ],
+        "route": "cosmetic_shop",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-achievement-objective-430.png",
+        "sha256": "f33d2c26684886e957b28c11850eecf690983910091900e7f0e8fa78b914349b",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          430,
+          220
+        ],
+        "route": "achievements",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-350-desktop.png",
+        "sha256": "4aa65d584cd96e84fe2686c6dacdcc058a0ef9a794f0682ece16f88e2d8c8421",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          200,
+          90
+        ],
+        "route": "equipment_hat_beanie",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      },
+      {
+        "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-2600-desktop.png",
+        "sha256": "9fd581e10ea1dd1368d21fe379d00969488132dac1261cc0e084f1418bed69a5",
+        "receipt_hash_matches": true,
+        "dimensions": [
+          200,
+          90
+        ],
+        "route": "equipment_trail_rainbow",
+        "visually_inspected_original": true,
+        "disposition": "accept_component_target"
+      }
+    ]
+  },
+  "focused_recheck": {
+    "artifacts": [
+      "menu-missions-reward-430.png",
+      "menu-wardrobe-price-2600-desktop.png"
+    ],
+    "result": "Missions exact two-line live copy now rendered in one muted Lilita role with clear opaque inset. Unchanged 2600 fish badge correctly maps Rainbow Trail; eight previously accepted targets remain byte-identical.",
+    "prior_evidence_preserved": "qa_shots/design-system-rollout-20261023/references/rejected-r3/"
+  }
+}

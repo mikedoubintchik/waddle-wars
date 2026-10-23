@@ -1,0 +1,7 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-21cfd64d-39b1-46a5-bf2b-73f29ca6b601.png",
+  "sha256": "1021361beffb97768898bd1aff08aefed1f37ae3f460ee72576871aa83737da4",
+  "purpose": "reference design only",
+  "inspected": "All6cards present, wording legible; native runtime will use live rebound bindings rather than baked labels"
+}

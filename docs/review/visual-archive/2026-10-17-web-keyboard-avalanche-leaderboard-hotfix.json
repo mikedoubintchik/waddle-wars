@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "utc": "2026-10-17T06:21:26.596882+00:00",
+  "scope": "Web keyboard, running avalanche animation/presence, complete leaderboard score rows",
+  "version": "1.1.0",
+  "web": {
+    "build_id": "web-20261017-30e5770f23ec",
+    "root_sha256": "ce7be8ccde394178eb9840349f377bf81c52331385822f82057d2c2e76f3fb8c",
+    "rollback_sha256": "a28b3934c2ed492ac18cdbe612f89430cd62550086e1d723529e7e0e59119b71",
+    "utc": "2026-10-17T06:19:29.475896+00:00"
+  },
+  "url": "https://play.waddlewars.io/",
+  "public_html_sha256": "ce7be8ccde394178eb9840349f377bf81c52331385822f82057d2c2e76f3fb8c",
+  "public_browser_build_id": "web-20261017-30e5770f23ec",
+  "cache_control": "no-store",
+  "normal_audio_export": true,
+  "no_qa_bridge_in_production": true,
+  "source_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+  "runtime_files_changed": [
+    "export_presets.cfg",
+    "scripts/runner/runner_chaser.gd",
+    "scripts/shaders/runner_powder_flow.gdshader",
+    "scripts/ui/account_name_prompt.gd",
+    "scripts/ui/leaderboard_premium.gd"
+  ],
+  "verification": {
+    "build_id": "web-20261017-30e5770f23ec",
+    "accepted": true,
+    "utc": "2026-10-17T06:18:58.638374+00:00",
+    "staged_url": "https://play.waddlewars.io/releases/web-20261017-30e5770f23ec/index.html?sound=off",
+    "qa_bridge": false,
+    "virtual_keyboard_enabled": true,
+    "live_board_http_status": 200,
+    "live_scores": [
+      62531,
+      23473,
+      4479
+    ],
+    "rows_and_podium_clear": true,
+    "keyboard_handoff_tap_type_cancel_verified": "Chrome touch emulation, actual browser INPUT, game text updated; no profile saved. Same account-name source/export setting in final candidate. Physical phone OS popup not tested.",
+    "actual_run_motion": "8-second high-quality/full-scale real game, 34m to 158m, no synthetic power grants; prior export source differs only in leaderboard UI.",
+    "unchanged_runtime_outside": [
+      "scripts/ui/leaderboard_premium.gd"
+    ],
+    "test_scores_posted": false,
+    "approved_waddle_unchanged": true,
+    "iphone_safari_user_confirmation": {
+      "recorded_at_utc": "2026-10-17T15:25:42.670448+00:00",
+      "device_browser": "iPhone / Safari",
+      "source": "User confirmation after live-site reload and Change Name field test",
+      "user_response": "Keyboard opens and typing works",
+      "result": "passed",
+      "automated_physical_device_test": false
+    }
+  },
+  "local_checks": {
+    "broad_initial_passed": 164,
+    "broad_initial_failures_corrected_and_rerun": 4,
+    "broad_skipped": 9,
+    "final_runner_groups_passed_including_corrected_fixtures": 56,
+    "runner_renderer_only_skip": 1,
+    "corrected_powder_motion_checks": 68,
+    "corrected_retry_checks": 63,
+    "final_leaderboard_post_action_checks": 219,
+    "final_leaderboard_layout_checks": 201,
+    "art_tool_tests": 18,
+    "art_review_integrity": "passed after shader moved into scripts/shaders",
+    "known_skips": [
+      "Three unchanged optional NumPy geometry field guards unavailable in default test Python",
+      "Six unchanged renderer/window fixtures skipped in headless broad suite; actual Chrome game/full catalogue exercised separately"
+    ],
+    "known_fixture_diagnostics": [
+      "Known headless shutdown resource leaks retained in logs; no new browser shader error."
+    ]
+  },
+  "gallery": {
+    "pages": 67,
+    "accepted": 134,
+    "pending": 0,
+    "fresh_after_spacing_repair": 6,
+    "unchanged_source_verified_reuse": 128,
+    "plan_id": "f131f8b8e18f6a1efbf2c40c49ec8371088c93cb2c541de3dd8ded788640229b",
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/browser-input-avalanche-leaderboard-20261017/gallery",
+    "archive_state": "Local originals retained; no new Drive archive or CURRENT pointer published"
+  },
+  "cleanup": {
+    "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/powder-final-project",
+    "logical_bytes": 2581473917,
+    "files": 7809,
+    "retained_sources_and_unproven_cache_entries": true,
+    "free_before": 6982283264,
+    "free_after": 9567801344
+  },
+  "free_bytes_final": 8280477696,
+  "qa_capture_servers_stopped": [
+    54628,
+    54629
+  ],
+  "unique_visual_media_deleted": false,
+  "test_scores_posted": false,
+  "approved_waddle_sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+  "native_queues_unchanged": {
+    "android": "Google Play 1.1.0 (45) remains in review",
+    "ios": "App Store build44 review queue untouched"
+  },
+  "remote_ci_dispatched": false,
+  "evidence": {
+    "build/browser-input-avalanche-leaderboard-20261017/keyboard-input-proof.jpg": "aff38d61888bba49e761f7f279b10e80ef60d84bcfbe8e924400bc546b9aa386",
+    "build/browser-input-avalanche-leaderboard-20261017/avalanche-running-motion.webm": "036f306f85138b6b2db64a40d3a9e340122f7b2e940d3b7db1dfc1f414a54681",
+    "build/browser-input-avalanche-leaderboard-20261017/avalanche-motion-state.json": "742b0fe91cc90d8b1deb1950cb783bed5cef2fb0af373d6eb797ce463045138d",
+    "build/browser-input-avalanche-leaderboard-20261017/staged-live-leaderboard-fixed.jpg": "3289ec98972e3a10ca2633f767a92a88c4ed14f2a54a2dfc248db0662eff4883",
+    "build/browser-input-avalanche-leaderboard-20261017/public-menu.jpg": "ec18a3372c3c10b4acc92b39e5d7985800a53f1ec51ca5d0f3193818e472b594",
+    "build/browser-input-avalanche-leaderboard-20261017/public-index.html": "ce7be8ccde394178eb9840349f377bf81c52331385822f82057d2c2e76f3fb8c",
+    "build/browser-input-avalanche-leaderboard-20261017/local-suite.log": "e6fa8d165006aac4a01ec36d0f9becf0b379b058c434751177823717d85a4d9a",
+    "build/browser-input-avalanche-leaderboard-20261017/runner-final.log": "cfbd4af43de227cad9b5dc116447ab5d3c9377db39f7fd77c995d2af702d5b2a",
+    "build/browser-input-avalanche-leaderboard-20261017/powder-final.log": "ed64603efd3c75693cff3192dec7754afab69f46840797e14412e96b590e4974",
+    "build/browser-input-avalanche-leaderboard-20261017/retry-final.log": "40e0e52d972948ead21c715c9bc7a1d289616e8a56c66213b52dca8168c16019",
+    "build/browser-input-avalanche-leaderboard-20261017/leaderboard-spacing-final.log": "c3e4ebbf15dcc157e8fd6b6bd6f71cc875a41651568ff20440f403402d2a8c36",
+    "qa_shots/browser-input-avalanche-leaderboard-20261017/spacing-accepted.json": "5e78b8eb65de34d7ee83572d6af9e947bad13776e9012163bdcfcfad62390c4f",
+    "qa_shots/browser-input-avalanche-leaderboard-20261017/unchanged-final-accepted.json": "cf7a14b1152e9939665092b1b2f67f55180aa565ede8b3799965f04afb2c94fd"
+  }
+}

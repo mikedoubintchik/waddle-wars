@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T02:28:52.488227+00:00",
+  "status": "requested_faster_B_local_candidate_ready_user_visual_approval_pending",
+  "reference_user_approved": true,
+  "reference_user_quote": "B looks right",
+  "in_game_user_approved": false,
+  "deployed": false,
+  "url": "http://127.0.0.1:60254/penguin-waddle-b-fast-20261017/index.html",
+  "runtime_revision": "approved-draft-6-v1",
+  "validation": {
+    "passed": 890,
+    "failed": 0,
+    "suites": 6,
+    "maximum_skinned_vertex_error_m": 4.2e-07,
+    "finite_endpoint_holds": false,
+    "actual_tick_cadence": [
+      {
+        "name": "renderer minimum",
+        "observed_rate": 1.79999995231628,
+        "ratio": 0.0
+      },
+      {
+        "name": "gameplay minimum",
+        "observed_rate": 1.97500002384186,
+        "ratio": 0.35
+      },
+      {
+        "name": "gameplay start",
+        "observed_rate": 2.07777786254883,
+        "ratio": 0.555555555555556
+      },
+      {
+        "name": "gameplay maximum",
+        "observed_rate": 2.29999995231628,
+        "ratio": 1.0
+      }
+    ],
+    "slide_jump_outfits_physics_preserved": true,
+    "blend_regression_fixed": true,
+    "blend_regression_threshold_unchanged": true,
+    "tested_current_files_rehashed": 21
+  },
+  "capture": {
+    "stills": [
+      "desktop",
+      "mobile"
+    ],
+    "motion": "mobile Chrome phone viewport, actual shared game runner",
+    "high_quality": true,
+    "render_scale": 1,
+    "reference_renderer_replacement": false,
+    "physical_phone_test": false,
+    "native_app_test": false,
+    "packet_count": 71,
+    "duration_seconds": 2.377,
+    "duration_packet_span_seconds": 2.344,
+    "terminal_frame_duration_unknown": false,
+    "median_gap_ms": 33.00000000000025,
+    "maximum_gap_ms": 76.99999999999996,
+    "gaps_over_100ms": 0,
+    "engine_reported_fps_start_end": [
+      58,
+      58
+    ],
+    "observed_clip_speed_scale_start_end": [
+      2.08112859725952,
+      2.08402729034424
+    ],
+    "warmup": "Eight seconds ordinary gameplay before same-route restart; no source/render quality change.",
+    "cold_start_performance_accepted": false
+  },
+  "catalogue": {
+    "historical_pages": 67,
+    "views": 134,
+    "fresh_accepted": 0,
+    "pending": 134,
+    "publication": "blocked; scoped waddle review creates no catalogue acceptance",
+    "delivery_delta_result": "Affected views still pending; publication blocked",
+    "pending_metadata_binding": {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/gallery-iteration/metadata-completion-receipt.json",
+      "sha256": "25f9e3eae73225334b9c56554c371143775bb4c6b862b38441ab2083476d4ed3",
+      "bytes": 2891
+    }
+  },
+  "archive": {
+    "new_media": "local originals preserved; Drive upload/readback pending",
+    "current_pointer_changed": false,
+    "new_drive_upload_claimed": false
+  },
+  "files": [
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/final-media-manifest.json",
+      "sha256": "10de238a4358f468e3f78e3a051c53eaf4b880ad5d9fc8103f4e9fa75bea9e5b",
+      "bytes": 6662
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/validation/focused-validation.json",
+      "sha256": "14e86bc3428fba2fa8531bbfedb84263addd97ec2311a29c38d0bac664a1bc80",
+      "bytes": 15099
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/validation/capture-scope.json",
+      "sha256": "b34dc2c85ef178c1b7e3c4158bd02ab0fa3e50b75eb639c57a4f42eb2d2d2800",
+      "bytes": 820
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/media-timing.json",
+      "sha256": "1c5ac04fc281bc9f37cbff1b5665cb4e3ee4fb75b30ac1e59430224f5c24e91f",
+      "bytes": 989
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/gallery-iteration/metadata-completion-receipt.json",
+      "sha256": "25f9e3eae73225334b9c56554c371143775bb4c6b862b38441ab2083476d4ed3",
+      "bytes": 2891
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/gallery-iteration/gallery/manifest.json",
+      "sha256": "42a7fa87fe7ec085ba4b08c9de4ad0f5be2ccf28ffbc575efcc7c98c2c506c52",
+      "bytes": 564280
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/gallery-iteration/build-receipt.json",
+      "sha256": "524a6fcdff41cf208f0e6faa9a06c035d5c3cde4bba2cd61d15cf7ca791e10e6",
+      "bytes": 10606
+    },
+    {
+      "path": "docs/review/visual-archive/2026-10-17-waddle-speed-request-2x.json",
+      "sha256": "95dd9dc1e08714304079622ff08d8cf21d2b7ae5444b452f962722d89b43022a",
+      "bytes": 1391
+    },
+    {
+      "path": "docs/review/visual-archive/2026-10-17-waddle-reference-selection-B.json",
+      "sha256": "55cdb84b3cb2a44665f2ba10118c114abb1f2aafcd2a256b0ccefbef94d47561",
+      "bytes": 1944
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/validation/studio-final-validation.json",
+      "bytes": 424,
+      "sha256": "9ecf807fbe3c8352d328a40ab668ffb5f8d5eebba5452db992dcbc6d1a6e156e"
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/studio/site/provenance/build-receipt.json",
+      "bytes": 2613,
+      "sha256": "cbd59a0e6255609e9078e940ca93f90a4f31f204a40e24f24a6f1231b0da97e2"
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/evidence/studio-review.jpg",
+      "bytes": 382786,
+      "sha256": "af6e112c953e821c8a260856477fe267bfc0d39e854fe03a7c049eda9fe9eb58"
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/evidence/studio-review.json",
+      "bytes": 1114,
+      "sha256": "e092864ed48f1dc58987ef3e4612e69434fa22062b700ef0be737e2f978db183"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "scripts/characters/reviewed_runner_penguin.gd",
+      "sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+      "bytes": 13228
+    },
+    {
+      "path": "scripts/characters/reviewed_penguin_gait.gd",
+      "sha256": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c",
+      "bytes": 6036
+    },
+    {
+      "path": "data/art/runner_penguin_waddle_v6.tres",
+      "sha256": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34",
+      "bytes": 72412
+    },
+    {
+      "path": "tools/art/bake_reviewed_penguin_waddle_v6.py",
+      "sha256": "63b03f9ef6e94bc846a8ef92e5ed2f393bfb4d385be9b499b97f67a0ac6cd0f1",
+      "bytes": 9166
+    },
+    {
+      "path": "assets/art/characters/runner_penguin_v1.glb",
+      "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "bytes": 4064376
+    }
+  ],
+  "source_workspace": "shop-local-purchases",
+  "cadence_user_requested": true,
+  "cadence_user_quote": "I think initial speed should be what is currently 2x",
+  "cadence": {
+    "multiplier_relative_to_previous_game_candidate": 2,
+    "new_normal_matches_previous_2x_preview": true,
+    "viewer_default_playback_rate": 1,
+    "reference_comparison_playback_rate": 2,
+    "starting_animation_rate": 2.077777777777778,
+    "previous_starting_animation_rate": 1.038888888888889,
+    "course_speed_and_physics_changed": false,
+    "incoming_waddle_blend_wall_time_preserved": true,
+    "request_binding": {
+      "path": "docs/review/visual-archive/2026-10-17-waddle-speed-request-2x.json",
+      "sha256": "95dd9dc1e08714304079622ff08d8cf21d2b7ae5444b452f962722d89b43022a",
+      "bytes": 1391
+    }
+  },
+  "studio": {
+    "status": "local_static_and_playback_review_passed_user_visual_approval_pending",
+    "build_proof": {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/studio/site/provenance/build-receipt.json",
+      "bytes": 2613,
+      "sha256": "cbd59a0e6255609e9078e940ca93f90a4f31f204a40e24f24a6f1231b0da97e2"
+    },
+    "validation_proof": {
+      "path": "qa_shots/penguin-waddle-b-fast-20261017/validation/studio-final-validation.json",
+      "bytes": 424,
+      "sha256": "9ecf807fbe3c8352d328a40ab668ffb5f8d5eebba5452db992dcbc6d1a6e156e"
+    },
+    "browser_proof": {
+      "screenshot": {
+        "path": "qa_shots/penguin-waddle-b-fast-20261017/evidence/studio-review.jpg",
+        "bytes": 382786,
+        "sha256": "af6e112c953e821c8a260856477fe267bfc0d39e854fe03a7c049eda9fe9eb58"
+      },
+      "sidecar": {
+        "path": "qa_shots/penguin-waddle-b-fast-20261017/evidence/studio-review.json",
+        "bytes": 1114,
+        "sha256": "e092864ed48f1dc58987ef3e4612e69434fa22062b700ef0be737e2f978db183"
+      },
+      "review_owner": "root coordinator",
+      "playback_rates_verified": [
+        1,
+        2,
+        3
+      ],
+      "final_game_playback_rate": 1,
+      "final_game_playing": true,
+      "reference_default_playback_rate": 2,
+      "scope": "Local Chrome Studio playback and original high-quality render-scale-1 game evidence. No native-device or deployment acceptance."
+    },
+    "local_links_checked": 1458,
+    "output_hashes_checked": 2389,
+    "missing_links": 0,
+    "user_visual_approved": false
+  },
+  "predecessor_candidate": {
+    "path": "docs/review/visual-archive/2026-10-17-selected-waddle-B-game-candidate.json",
+    "sha256": "0624f0ce6f8591093b06cffae6394f9adb23df75f6c22f0331ab5fb44ae3df2e",
+    "bytes": 3896
+  },
+  "pending_studio_receipt_preserved": {
+    "path": "qa_shots/penguin-waddle-b-fast-20261017/validation/candidate-receipt-before-studio.json",
+    "sha256": "65cd2735924f7650564cbf7ffafaccb607db7157dbe0bcd5dbc4b2faa4431a2a",
+    "bytes": 6925
+  }
+}

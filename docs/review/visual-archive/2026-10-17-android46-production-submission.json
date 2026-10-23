@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-10-17T21:50:16.386971+00:00",
+  "user_request": "release 46",
+  "version": "1.1.0",
+  "version_code": 46,
+  "state": "In review",
+  "production_rollout_percentage": 100,
+  "target_countries": "Existing targeted countries, unchanged",
+  "production_track": "4697915795389234875",
+  "production_release": "3",
+  "publishing_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/publishing",
+  "signed_aab_sha256": "df1895d9f59a7a45c1c2267850d1e8f137dc3f7bc4f12a4075cebee922f1d15e",
+  "existing_internal_artifact_promoted_no_rebuild_or_reupload": true,
+  "local_release_tests_passed": 322,
+  "local_release_tests_skipped": 0,
+  "validation_rechecked_before_promotion": true,
+  "production_public_release_complete": false,
+  "remaining_gate": "Google review approval, then authorized managed publication of build46",
+  "build45_approved_held_unchanged": true,
+  "managed_publishing_on": true,
+  "ios_build44_review_untouched": true,
+  "device_support_lost": 0,
+  "follow_up": {
+    "automation_id": "check-waddle-wars-launch-reviews",
+    "active": true,
+    "existing_daily_noon_schedule_preserved": true,
+    "publish_build46_after_approval_authorized": true,
+    "do_not_publish_build45_alone": true,
+    "config_sha256": "b54a2c043c48fbf6f9f21d0575657361daae588ae032609021b6ce6d3c0e33d3"
+  },
+  "evidence": {
+    "production46-prepromotion-validation.json": "452cbdcab0585a6f6f0a88acdac6d68a9bfa68340c1207429089280c3c6bcfc1",
+    "play46-production-in-review.png": "e9c6dd1a6f6b17a67bf957de1c0e84027ea8043453f152bd57721c4be61fc4cf",
+    "play46-production-in-review.txt": "f10f0c005691e74001910562dd4bdea0b6a86aaf60293e0cef8f844ef0b80430"
+  },
+  "no_source_edits_or_builds_this_turn": true,
+  "no_remote_ci": true
+}

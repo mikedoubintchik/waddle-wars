@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-MENU-IMPLEMENT",
+  "revision": "r2",
+  "status": "correction_frozen_pending_coordinator_validation",
+  "corrected_finding": "M1",
+  "parent_receipt": "docs/review/design-system-rollout-20261023/menu-implementation.json",
+  "failure_evidence": "qa_shots/tests/waddle-wars-tests-72049-8837/runner_repeat_menu.stdout.txt",
+  "prior_engine_result": {
+    "suite": "runner_repeat_menu",
+    "passed": 147,
+    "failed": 1,
+    "failure": "all three mission cards visible in first view"
+  },
+  "change": "Phone board frame top .536h to .528h; height .442h to .458h; bottom stays clamped to safe bounds. Reclaims blank space above board and below CTA for narrow-phone multiline goal. Desktop geometry, font sizes, snow-face insets, reward sibling, copy and Run action unchanged.",
+  "phone_geometry": {
+    "360x780": {
+      "frame_y": 411.84,
+      "frame_height": 357.24,
+      "frame_bottom": 769.08,
+      "extra_goal_view_height": 12.48
+    },
+    "430x932": {
+      "frame_y": 492.096,
+      "frame_height": 426.856,
+      "frame_bottom": 918.952,
+      "extra_goal_view_height": 14.912
+    }
+  },
+  "changed_since_r1": [
+    "scripts/ui/main_menu_premium.gd"
+  ],
+  "tests_changed_since_r1": [],
+  "files": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "de084f79b7fc173c6d2ac9543742ff98d786b37365c51a5c9310770f431bfc48"
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "sha256": "d4f851b27a4c726741080030bc60b110cdf2a627f33ce90af4a245effa264b76"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "3f26eca13ab15f1c8acae37713d908c164d2f06da2835a2cbdfd11bb78487253"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "9134a5117aa50af4569a9feca1a138c85035306da933c0d433922ea8248e4489"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "85c400d6fb540b2dc0f1f9d51e9c8dbc4fcb362ebebf899ceccd5724877ecbcc"
+    },
+    {
+      "path": "tests/menu_fidelity_test.gd",
+      "sha256": "740d45903f32a028f1276abcbc7445ca484693e4cb3aea0d89e7c881b6153648"
+    },
+    {
+      "path": "tests/shop_reference_bounds_test.gd",
+      "sha256": "6f6374646f532091230a7d4c7d58d6384085959bcb2bef0490210a87c8ab62e6"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "sha256": "1ade23fa5cc73984abf9e85fb0751fbb42883afa0146a3ea74831d7d2bec3e0b"
+    }
+  ],
+  "scope_fingerprint": "84ccd32c3d2749ca344fb41b3a810bcbae98e51883ee34186fd7acca6cd3d149",
+  "verification": {
+    "assigned_diff_whitespace": "pass",
+    "engine_runs": 0,
+    "native_validation": "pending coordinator; existing assertion preserved",
+    "visual_review": "pending frozen final originals; no captures by worker"
+  },
+  "required_coordinator_checks": [
+    "runner_repeat_menu_test",
+    "home_missions_fidelity_test",
+    "mission_map_progression_test",
+    "menu_fidelity_test"
+  ],
+  "cleanup": "No engine/browser/import/export/capture/cleanup performed."
+}

@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-23T20:29:18.073616+00:00",
+  "build_id": "web-20261023-91a893e46aea",
+  "source_fingerprint": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "pck_sha256": "e5decd03631d4c82cc2d68a0b49330dd29163408ba66cdb3c5a3f5a56939ee73",
+  "no_remote_ci_required": true,
+  "no_push_or_worker_deploy": true,
+  "fresh_checks": {
+    "release_helpers": {
+      "passed": 651,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/release-helper-tests.log",
+        "sha256": "0dda55cba5429cc7e19fe662e051bc4a8b46a0840f20ae7fe55ef94ee591857a"
+      }
+    },
+    "focused_game": {
+      "groups_passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "near_miss_assertions_passed": 56,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/focused-game.log",
+        "sha256": "05f9b776eaca2972266ac95a3db20e7401d74a71fcfbbf705e8f7ea0fde5b142"
+      },
+      "art_foundation_assertions_passed": 89
+    },
+    "web_shell": {
+      "scripts_parse": 11,
+      "behaviors": 8,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/web-shell-check.log",
+        "sha256": "98f945ef4108042e808e7aa5ba8baca320bc6c3f619fab118c2b520c8443b0ff"
+      }
+    },
+    "strict_art_actual_pck": {
+      "errors": 0,
+      "assets": 757,
+      "excluded_preserved_qa_assets": 127,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/art-final.log",
+        "sha256": "bc9c3780d044db0a01c5f505e5d640171b344cfd2b40545cfa4c28a9178e4cf0"
+      }
+    },
+    "production_export": {
+      "passed": true,
+      "normal_audio": true,
+      "qa_bridge": false,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/export-receipt.json",
+        "sha256": "f0a6a4b85760bf59bc54dfc23ae3567ff8c9bd94a7666748b97366e8039813f4"
+      },
+      "independent_review": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/warm-export-review.json",
+        "sha256": "6f248941e54f99538c96402867a9f3d6912964c314f2e24e9553be4a8963322e"
+      }
+    }
+  },
+  "retained_checks": {
+    "ui_native_suites": 23,
+    "ui_kit": 20,
+    "gameplay": "Oct22timedslide57/obstacleclearance23 and acceptedrelatedgroups; sourcecontinuity audit",
+    "visual_catalogue_views": 134,
+    "supplemental_views": 18,
+    "new_captures": 0,
+    "gallery": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/web-prod-20261023/metadata/gallery/manifest.json",
+      "sha256": "21e91851c9c55ac5df11253c0798bd1567d0b58828c62a790562e31de736c5bf"
+    },
+    "audit": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/gate-audit.json",
+      "sha256": "dd213cf6b07b9cd8ec4ad1c711122d22bb26a1f4836ba9f2c231c7947632fad2"
+    },
+    "game_coverage": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/game-coverage.json",
+      "sha256": "f4bc58b6cb1923225074301224b7e350b31995de958e59b7a9325e21469bf719"
+    }
+  },
+  "full_unfiltered_new_run_claimed": false,
+  "rollback": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/root-before.html",
+    "sha256": "bd65eed8212181b0766038bd47d9a1331da0301905dc57c1c000cd077a81e313"
+  },
+  "publication": "only26immutableR2objects aftercompletechecks; rootlast afterbrowseracceptance"
+}

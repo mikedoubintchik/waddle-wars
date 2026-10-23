@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-10-18T16:03:14.039433+00:00",
+  "submission": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+  "ios_version": "1.0",
+  "build": 44,
+  "review_state": "WAITING_FOR_REVIEW",
+  "release_type": "AFTER_APPROVAL",
+  "public_us_result_count": 0,
+  "custom_product_pages": {
+    "waddle_run": "PREPARE_FOR_SUBMISSION",
+    "penguin_wardrobe": "PREPARE_FOR_SUBMISSION"
+  },
+  "founder_page_visible": false,
+  "review_queue_unchanged": true,
+  "mutations_performed": false,
+  "android_and_testflight46_obligations_already_complete": true,
+  "automation_remains_active": true,
+  "evidence_sha256": "f41f2f4dfd9e5d52723a663245ed7a904ab4fd681b72f6355eeed1848b76441e"
+}

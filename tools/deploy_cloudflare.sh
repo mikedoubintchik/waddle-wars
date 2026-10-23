@@ -19,7 +19,6 @@ CONFIG="scripts/utilities/game_config.gd"
 cp "$CONFIG" "$CONFIG.bak"
 sed -i '' "s/^const BUILD_ID: String = \".*\"/const BUILD_ID: String = \"$BUILD_ID\"/" "$CONFIG"
 
-python3 tools/sync_web_analytics.py --check
 godot --headless --export-release "Web" build/web/index.html
 
 command mv -f "$CONFIG.bak" "$CONFIG"
@@ -40,8 +39,6 @@ import io, re, sys
 build = sys.argv[1]
 p = "build/web/index.html"
 s = io.open(p, encoding="utf-8").read()
-# Stamp the inline analytics bridge before it can report loader events.
-s = s.replace("'web-unversioned'", repr(build), 1)
 pack = "index.pck?v=%s" % build
 # Point the loader at the versioned URL.
 s = s.replace('"executable":"index"', '"executable":"index","mainPack":"%s"' % pack, 1)
@@ -60,12 +57,25 @@ content_type() {
     *.js)   echo "text/javascript; charset=utf-8" ;;
     *.wasm) echo "application/wasm" ;;
     *.png)  echo "image/png" ;;
+    *.webp) echo "image/webp" ;;
+    *.ico)  echo "image/x-icon" ;;
+    *.webmanifest) echo "application/manifest+json" ;;
     *)      echo "application/octet-stream" ;;
   esac
 }
 
 # CNAME is a GitHub Pages artifact and must not be served here.
-for f in build/web/index.* build/web/share.png; do
+# The installable-app files ride along with the build: without the manifest
+# and its icons a phone can only ever open the game in a browser tab, where
+# the URL bar eats a chunk of the viewport and resizes it mid-session.
+cp web/manifest.webmanifest web/icon-192.png web/icon-512.png \
+  web/icon-maskable-512.png web/favicon-16.png web/favicon-32.png \
+  web/favicon-48.png web/favicon.ico web/apple-touch-icon.png build/web/ 2>/dev/null || true
+cp web/loader-*-v3.webp build/web/
+
+for f in build/web/index.* build/web/share.png build/web/manifest.webmanifest \
+  build/web/icon-*.png build/web/favicon-*.png build/web/favicon.ico \
+  build/web/apple-touch-icon.png build/web/loader-*-v3.webp; do
   b=$(basename "$f")
   echo "uploading $b"
   $WRANGLER r2 object put "waddle-wars-web/$b" --file "$f" \

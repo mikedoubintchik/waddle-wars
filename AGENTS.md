@@ -1,0 +1,59 @@
+# Project coordination
+
+The owner designated **Waddle Wars Orchestrator** as project coordinator on
+2026-10-19 and authorized delegation to existing chats and sub-agents. Canonical
+[coordination rules](/Users/ninja/Fun/waddle-wars/docs/ORCHESTRATION.md),
+[current checkpoint](/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md), and
+[iteration plan](/Users/ninja/Fun/waddle-wars/docs/NEXT_ITERATION.md) live in the
+primary project folder. Read them before editing. This worktree contains the
+released game runtime; primary runtime files are older. Do not copy primary
+runtime over this checkout or infer baseline identity from Git HEAD alone.
+Baseline reconciliation receipts live in
+`/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/`.
+Existing Apple monitoring retains its owner; runtime, browser/export, and
+archive/CURRENT writers require explicit coordinator ownership assignments.
+
+# Shared design system
+
+For reference images or in-game UI, start with
+[the approved design system](docs/design-system/README.md) and its pinned
+`system.json` source/asset catalog. Reference tools read the existing Godot style
+helpers; reuse approved full-page evidence and exact fonts/materials. Do not
+invent a new style or treat legacy/rejected cutouts as approved references.
+Compare full reference/current views side by side before accepting visual work.
+
+# Incremental visual QA
+
+For work that can change visible game pages, use **one snapshot at the start of the user turn**, before editing runtime files. Accumulate all work/checks for that request. **Capture frames only once all work is complete at the end of the entire turn**, never after each internal sub-iteration or partial fix.
+
+1. Run `tools/qa/gallery_iteration.py start` with the latest accepted gallery as the base. It hashes runtime files, including untracked files; Git HEAD is not the baseline in this dirty workspace.
+2. Finish all edits and local checks, freeze sources, then run final `plan`. Intermediate `plan` calls are metadata-only and do not authorize captures. Use its desktop/mobile capture matrix. Unknown runtime dependencies require a conservative full-catalogue refresh; do not silently exclude them.
+3. Capture the requested views through the coordinated silent Chrome workflow. Run `review`, inspect originals against references, then record explicit acceptance. Failed or missing views remain pending.
+4. Run `build` and `delivery-delta`. Keep the full left page list, dated older evidence, and the This turn view. Publish only changed files after verification; update any current pointer last.
+
+Exact commands, source scope, acceptance rules and tests: [incremental gallery guide](tools/qa/gallery_iteration.md).
+Do not regenerate unchanged screenshots or references merely to obtain a new iteration number. Coordinate browser/export ownership; these tools never start an engine or browser.
+
+# Durable visual archive
+
+Google Drive is the canonical archive for the full 67-page gallery, Penguin references, and animation review media. `qa_shots/` is an ignored local working cache, not a backup. Commit only small archive manifests, hashes, verified Drive IDs, and preservation receipts under `docs/review/visual-archive/`; keep gallery media out of Git. Existing runtime assets and source history remain unchanged.
+
+Before archiving a chat with an attached worktree, archiving/removing a worktree, or cleaning visual evidence, complete the [visual archive preservation gate](tools/qa/visual_archive.md): preserve available originals and animation sources/recipes, verify uploaded bytes by readback, publish `CURRENT` last, and verify that pointer. Missing originals, incomplete animations, and recovered display images must keep honest labels. Never assume chat or Git archival preserves ignored media.
+
+# Build storage hygiene
+
+Owner update, 2026-10-23: **finish every successful build or QA batch with a bounded cleanup of that batch and its verified superseded outputs, regardless of free space.** Before creating files, identify the current output, one useful fallback per platform, reusable warm cache and shared QA restore. Reuse stable working locations; do not create dated duplicate restores or archive staging sets. After the replacement passes its applicable checks, inspect only those known batch paths for running builds, open files, release references and cross-worktree dependencies. Remove inactive, proven regenerable intermediates and exact duplicates with verified retained sources. Never remove active outputs, worktrees, uncommitted work, signing material, canonical signed releases, or unpreserved source/evidence. Preserve exact paths and recipes in a small receipt; measure actual available space before and after.
+
+Do the cheap cleanup first. Reuse content hashes, prior successful raw-readback receipts and fresh provider identity/size/change checks for unchanged archived payloads; upload/read back only new unique evidence. Publish and verify `CURRENT` last before retiring archived QA copies. Do not delay already-verified duplicate retirement while preparing unrelated unique archives, and do not create replacement full backups, restores or downloads for cleanup. Changed or unproven content stays local with an explicit pending reason.
+
+Fast path for a properly archived batch: the producing agent writes a small, sealed retirement receipt while the batch is still known and inactive. Bind exact paths, file hashes/bytes and local identity/change stamps (device, inode, size, mtime_ns and ctime_ns), exclusions, retained dependencies, verified Drive IDs/readback receipts and published index/CURRENT identities. The immediate cleanup reuses this proof: check only that listed paths and identity stamps are unchanged, no new files appeared in the named batch, and no active consumer/live reference needs them. Use a cheap archive-availability/identity check once per batch when needed; do not re-download payloads, rehash unchanged full trees, repeat a full restore, or scan unrelated worktrees on every cleanup. Delete only the receipt's explicit eligible paths and record actual free space. A missing receipt, changed file, unknown new path or changed dependency falls back to targeted verification of that item; it does not trigger rebuilding the entire archive. Receipt reuse is evidence, not an assumption that a dated folder was uploaded.
+
+The **15 GB (15,000,000,000 bytes)** threshold now governs unsolicited broad cleanup scans and device retirement, not the bounded cleanup at batch completion. At or above it, skip broad cleanup-driven inventories/recovery; below it, reclaim a bounded set of proven regenerable caches first and stop broad recovery once restored, unless the owner explicitly requests more. Keep one useful warm cache per platform, the existing 10 GiB Android / 6 GiB Web minimum build reserves, and serialized package import/export. A successful build does not authorize device retirement or removal of release archives.
+
+Preserve source snapshots/recipes, save data (except retired test-device state governed below), signed release artifacts, QA originals, and logs/receipts. Delete source copies or packed-file duplicates only after verifying every removed byte has a retained source. Import caches require retained non-LFS source files and import settings; retain orphaned or unproven cache entries. Unique visual media requires the visual archive preservation gate and verified Google Drive readback before deletion. Record cleanup paths, byte counts, preservation checks, and resulting free space.
+
+# QA restore and test-device retention
+
+Keep one shared full local QA restore plus current working evidence and any still-unpreserved unique files. After a successor QA batch is validated and its new originals, final evidence and recipes are verified in Drive, promptly retire superseded duplicate restore/object/download/readback/staging sets; do not wait for low disk space. Reuse the shared restore and archive inventory rather than rematerializing historical copies. Complete the preservation gate, verify `CURRENT`, check live dependencies and validate the retained catalogue before deletion. Use `tools/qa/retire_visual_cache.py`; follow the [batch-completion retention workflow](tools/qa/visual_archive.md#local-retention-space-triggered-cleanup). Never delete pending/unknown uploads or unpreserved unique files.
+
+Reuse current QA emulators/simulators instead of creating dated duplicates. Retire replaced devices only when the cleanup trigger is met or the owner explicitly requests retirement, after replacement testing; retain active test configurations and required runtimes. Keep recreation recipes (device type, OS/system image, configuration and creation commands). Do not create or retain old app-state backups, saves, userdata images or snapshots unless the user explicitly asks; otherwise discard that state during authorized device retirement. Preserve current active-device data and required QA evidence. See [test device retention](tools/qa/visual_archive.md#test-device-retention).

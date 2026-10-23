@@ -1,0 +1,52 @@
+{
+  "bundle_sha256": "32c154f97b8401bfd41d942b48141d393bffafd4c2247bb434b68978398362a9",
+  "source_sha256": {
+    "web-host/wrangler.toml": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+    "web-host/src/worker.js": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+    "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+    "web-host/src/telemetry.js": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6"
+  },
+  "source_config_fingerprint": "829b763686770bfddd136538c08e33faf02cec0bdbf6161c04903c345a3cb323",
+  "baseline_version": "d6a126d0-d0e9-4212-9d11-1a7033551ef6",
+  "deployed_version": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b",
+  "local_tests": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "scheduled_invocations": [
+    {
+      "outcome": "ok",
+      "event": {
+        "cron": "*/5 * * * *",
+        "scheduledTime": 1792093842000
+      },
+      "eventTimestamp": 1792093845015,
+      "logs": [],
+      "exceptions": [],
+      "scriptVersion": {
+        "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
+      },
+      "cpuTime": 1,
+      "wallTime": 665
+    },
+    {
+      "outcome": "ok",
+      "event": {
+        "cron": "*/5 * * * *",
+        "scheduledTime": 1792094142000
+      },
+      "eventTimestamp": 1792094144310,
+      "logs": [],
+      "exceptions": [],
+      "scriptVersion": {
+        "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
+      },
+      "cpuTime": 1,
+      "wallTime": 593
+    }
+  ],
+  "verification_complete": true,
+  "verified_at": "2026-10-15T19:56:10.548026+00:00"
+}

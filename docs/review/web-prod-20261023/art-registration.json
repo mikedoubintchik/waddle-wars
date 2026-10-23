@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-WEB-ART-REGISTRATION",
+  "revision": "r1",
+  "status": "complete_local_metadata_registration",
+  "completed_utc": "2026-10-23T20:24:28.146685+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "before_runtime_fingerprint": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
+  "after_runtime_fingerprint": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "runtime_inventory_delta": [
+    {
+      "path": "assets/art/art_manifest.json",
+      "before": "0f7514812ad57a8be7c2c4933656ad0ad0431ab5bdac5b6477ad4cc43bafd163",
+      "after": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5"
+    }
+  ],
+  "changed_files": {
+    "art_src/runner/source_manifest.json": "4514e6d806a5204c7875f67f1ec79b41d7e383793be0a049b02f4a59b1178812",
+    "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v2.png": "a333c0ff72047604408ce9cefa601b5dac405733920784fb8cc2ab080cc79a63",
+    "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v2.prompt.txt": "dfe25ef6db1125d8fea68b1750d8528cdf78dd0962b75c16f5f43af3c80212c1",
+    "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v3.png": "34b408a08afd637df8db4c40cfa3ab1e692858d6b15c029670bf2024b97bf824",
+    "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v3.prompt.txt": "c15edafac8ceb1d48d5027b4f0ad63f5f17cec928f3fadf8af18d73b50353378",
+    "art_src/ui/runner/daily-trail-title-release-20261023/provenance.json": "ba6cc6bfe5cc8b02276fa06773d1919afae55889d482dcdddc1af81308a33aad",
+    "assets/art/art_manifest.json": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5",
+    "assets/art/ui/runner/daily_trail_title_v2.png.import": "702fdfb5c9a3ba40f2758ac61e15e44c6e576a180f3cc0959dde58589e007fee",
+    "assets/art/ui/runner/daily_trail_title_v3.png.import": "02d81fd490e54c68a0cb8630fbad211232d9a9a44c1d5c49bcd2fadc991e987a"
+  },
+  "catalog_delta": {
+    "added_runtime_ids": [
+      "daily_trail_title_v2",
+      "daily_trail_title_v3"
+    ],
+    "added_source_ids": [
+      "daily_trail_title_v2_source",
+      "daily_trail_title_v3_source"
+    ],
+    "all_preexisting_entries_and_other_fields_unchanged": true,
+    "current_runtime_count": 630,
+    "prior_runtime_count": 628,
+    "runtime_manifest_sha256": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5",
+    "source_manifest_sha256": "4514e6d806a5204c7875f67f1ec79b41d7e383793be0a049b02f4a59b1178812"
+  },
+  "preservation": {
+    "2": {
+      "image_sha256": "a333c0ff72047604408ce9cefa601b5dac405733920784fb8cc2ab080cc79a63",
+      "preserved_image": "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v2.png",
+      "prompt_input": "qa_shots/daily-ice-heading-20261022/references-r2/imagegen-prompt.txt",
+      "prompt_path": "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v2.prompt.txt",
+      "prompt_sha256": "dfe25ef6db1125d8fea68b1750d8528cdf78dd0962b75c16f5f43af3c80212c1",
+      "runtime_path": "assets/art/ui/runner/daily_trail_title_v2.png",
+      "runtime_sha256": "a333c0ff72047604408ce9cefa601b5dac405733920784fb8cc2ab080cc79a63",
+      "source_input": "qa_shots/daily-ice-heading-20261022/references-r2/daily_trail_title_v2.png",
+      "source_receipts": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/references-r2/title-comparison-receipt.json",
+          "sha256": "9a4e19f561d9fd0f2383c276ccfa5e0241ad020217536b8f8f5404c4d491dac3"
+        },
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/references-r2/reference-receipt.json",
+          "sha256": "ee5b8417bba3813eecfd73f3626177507dfd724608cb97b2bd4e39fa421c5a78"
+        }
+      ]
+    },
+    "3": {
+      "image_sha256": "34b408a08afd637df8db4c40cfa3ab1e692858d6b15c029670bf2024b97bf824",
+      "preserved_image": "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v3.png",
+      "prompt_input": "qa_shots/design-system-rollout-20261023/title/prompt.txt",
+      "prompt_path": "art_src/ui/runner/daily-trail-title-release-20261023/daily_trail_title_v3.prompt.txt",
+      "prompt_sha256": "c15edafac8ceb1d48d5027b4f0ad63f5f17cec928f3fadf8af18d73b50353378",
+      "runtime_path": "assets/art/ui/runner/daily_trail_title_v3.png",
+      "runtime_sha256": "34b408a08afd637df8db4c40cfa3ab1e692858d6b15c029670bf2024b97bf824",
+      "source_input": "qa_shots/design-system-rollout-20261023/title/imagegen-original.png",
+      "source_receipts": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/title/receipt.json",
+          "sha256": "681f946152ef1b289e6284958b61112fcd30492ce5930f51b0ff871a129bcada"
+        }
+      ]
+    }
+  },
+  "imports": {
+    "2": {
+      "accepted_qa": "build/design-system-rollout-20261023/export-final-r3/project/assets/art/ui/runner/daily_trail_title_v2.png.import",
+      "accepted_qa_sha256": "66d591b34aeac37d4896cbfb66d89617968417dfcd29546505ed19b0c7e3f215",
+      "params_equal": true,
+      "path": "assets/art/ui/runner/daily_trail_title_v2.png.import",
+      "policy": {
+        "compress_mode": 0,
+        "fix_alpha_border": true,
+        "generate_mipmaps": false
+      },
+      "preserved_from": "build/web-prod-20261023/candidate/project/assets/art/ui/runner/daily_trail_title_v2.png.import",
+      "sha256": "702fdfb5c9a3ba40f2758ac61e15e44c6e576a180f3cc0959dde58589e007fee",
+      "whole_sidecar_equal_except_generated_uid": true
+    },
+    "3": {
+      "accepted_qa": "build/design-system-rollout-20261023/export-final-r3/project/assets/art/ui/runner/daily_trail_title_v3.png.import",
+      "accepted_qa_sha256": "15742b9e912fe55c8953ec965f8b95a63c9fa741d5a2689f8fa50ef365628372",
+      "params_equal": true,
+      "path": "assets/art/ui/runner/daily_trail_title_v3.png.import",
+      "policy": {
+        "compress_mode": 0,
+        "fix_alpha_border": true,
+        "generate_mipmaps": false
+      },
+      "preserved_from": "build/web-prod-20261023/candidate/project/assets/art/ui/runner/daily_trail_title_v3.png.import",
+      "sha256": "02d81fd490e54c68a0cb8630fbad211232d9a9a44c1d5c49bcd2fadc991e987a",
+      "whole_sidecar_equal_except_generated_uid": true
+    }
+  },
+  "source_behavior_proof": {
+    "all628prior_catalog_entries_and_other_fields_equal": true,
+    "two_new_ids_requested_by_game": [],
+    "group_preload_call_sites": [],
+    "catalog_indexing": "ArtCatalog._index_manifest validates/indexes entries; does not eagerly load resources. RunnerGame loads explicit RunnerArtSet.collect_preload_ids(\"day\") IDs; no new ID is used.",
+    "gameplay_script_sha256": {
+      "scripts/art/art_catalog.gd": "1818f2d33dde36b4d30383384522fa62d7bfbcd8d891d98f8a3af6d6703efed0",
+      "scripts/runner/runner_game.gd": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "scripts/ui/runner_hud.gd": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3"
+    },
+    "pixel_changes": false,
+    "runtime_script_scene_changes": false
+  },
+  "checks": {
+    "command": "python3 -B tools/art/validate_art.py --release-pack build/web-prod-20261023/candidate/build/index.pck",
+    "exit_code": 0,
+    "result": "[art] PASS assets=757 exports=43 generated=661 concepts=129",
+    "errors": 0,
+    "actual_release_packages_checked": 1,
+    "excluded_preserved_qa_assets": 127,
+    "log": "docs/review/web-prod-20261023/art-registration-validation.log",
+    "log_sha256": "bc9c3780d044db0a01c5f505e5d640171b344cfd2b40545cfa4c28a9178e4cf0",
+    "pack_sha256": "1a657e71d625d573c441841cae3d727ff92a2215dea8487cb700c928c01a9a6e",
+    "scope": "Strict current source registration plus existing package exclusion check; successor export must include new runtime manifest and repeat its actual-PCK gate. No new engine or browser execution."
+  },
+  "cleanup": "No temporary engines/browser/builds started; exact required provenance copies retained, no unique media deletion.",
+  "blockers": [],
+  "coordinator_next": "Rebuild production metadata successor, validate its actualPCK, reuse pixel-identical accepted gallery after explicit metadata-only dependency review."
+}

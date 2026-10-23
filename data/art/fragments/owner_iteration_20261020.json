@@ -1,0 +1,288 @@
+{
+  "concepts": [
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_desktop_controls_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/desktop_controls_reference_v1.prompt.txt",
+      "sha256": "bfe25b26e1e0b92121b6149a4e2893bb53d8bce8d6db4e5a92368cb4c4f147bb",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_desktop_results_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/desktop_results_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/desktop_results_reference_v1.prompt.txt",
+      "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_desktop_tutorial_start_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.prompt.txt",
+      "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1373,
+        1145
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_menu_target_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/one_more_run/menu-target-reference-v1.png",
+      "prompt_path": "art_src/ui/one_more_run/reference-provenance.json",
+      "sha256": "df730aef1e20ad7c9cd15a95d94122e9f40390c8c022ab65e3962f2e349314ae",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_navigation_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/guidance/navigation_reference_v1.png",
+      "prompt_path": "art_src/ui/guidance/navigation_reference_v1.prompt.md",
+      "sha256": "1021361beffb97768898bd1aff08aefed1f37ae3f460ee72576871aa83737da4",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        852,
+        1846
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_phone_controls_reference_v3",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/phone_controls_reference_v3.png",
+      "prompt_path": "art_src/ui/repeat_play/reference-receipts.json",
+      "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        851,
+        1847
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_phone_missions_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/phone_missions_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/phone_missions_reference_v1.prompt.txt",
+      "sha256": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        851,
+        1847
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_phone_results_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/phone_results_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/reference-receipts.json",
+      "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        851,
+        1847
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_phone_start_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/phone_start_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/reference-receipts.json",
+      "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        851,
+        1847
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_phone_tutorial_reference_v3",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+      "prompt_path": "art_src/ui/repeat_play/reference-receipts.json",
+      "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_results_daily_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/one_more_run/results-daily-reference-v1.png",
+      "prompt_path": "art_src/ui/one_more_run/reference-provenance.json",
+      "sha256": "8ea22acec14e686fbbc8343bf7793daff5bf84acf497e5903a461dd656f85b78",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_routes_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/one_more_run/routes-reference-v1.png",
+      "prompt_path": "art_src/ui/one_more_run/reference-provenance.json",
+      "sha256": "0ce6129ebdebfebbd2f7cc10a151524000d37e5b9c0f7d2160a71d21ec83324b",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_shop_desktop_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/shop_desktop_reference_v1.prompt.txt",
+      "sha256": "dc20a0d97134e5aa66de02b2683e8fec13fb220c42ed64ccf6b9707637b172bd",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        852,
+        1846
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_shop_phone_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/shop_phone_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/shop_phone_reference_v1.prompt.txt",
+      "sha256": "5bb69b725afe5ccd7eab028138504fa4ff5f198b6cfa046b0c55bff3008856f8",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        2022,
+        778
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_tutorial_reference_v2",
+      "license_id": "project_original",
+      "path": "art_src/ui/guidance/tutorial_reference_v2.png",
+      "prompt_path": "art_src/ui/guidance/tutorial_reference_v2.prompt.md",
+      "sha256": "47c4cd5ca30b163bf96828842400b2f4ec545b0f2bd7c128e9e1185604a4c7ce",
+      "status": "art_direction_only"
+    },
+    {
+      "dimensions": [
+        1586,
+        992
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "owner_20261020_wardrobe_desktop_reference_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+      "prompt_path": "art_src/ui/repeat_play/wardrobe_desktop_reference_v1.prompt.txt",
+      "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+      "status": "art_direction_only"
+    }
+  ],
+  "generated_assets": [
+    {
+      "dimensions": [
+        1681,
+        936
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "imagegen_owner_20261020_collectible_fish_v1",
+      "license_id": "project_original",
+      "path": "art_src/runner/fish/collectible_fish_reference_v1.png",
+      "prompt_path": "art_src/runner/fish/collectible_fish_reference_v1.prompt.md",
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+      "status": "production_source"
+    },
+    {
+      "dimensions": [
+        2172,
+        724
+      ],
+      "generated_on": "2026-10-20",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed; prompt record may be a labeled summary)",
+      "id": "imagegen_owner_20261020_gesture_atlas_v2",
+      "license_id": "project_original",
+      "path": "art_src/ui/guidance/gesture_atlas_v2.png",
+      "prompt_path": "art_src/ui/guidance/gesture_atlas_v2.prompt.md",
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "status": "production_source"
+    }
+  ],
+  "runtime_assets": [
+    {
+      "groups": [
+        "collectible",
+        "runner"
+      ],
+      "id": "owner_20261020_collectible_fish_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/collectible_fish_v1.png",
+      "production_ready": true,
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+      "source_export_id": "imagegen_owner_20261020_collectible_fish_v1"
+    },
+    {
+      "groups": [
+        "frontend",
+        "guidance"
+      ],
+      "id": "owner_20261020_gesture_atlas_v2",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/ui/guidance/gesture_atlas_v2.png",
+      "production_ready": true,
+      "sampling_policy": "screen_space_no_mipmaps",
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "source_export_id": "imagegen_owner_20261020_gesture_atlas_v2"
+    }
+  ],
+  "source_exports": []
+}

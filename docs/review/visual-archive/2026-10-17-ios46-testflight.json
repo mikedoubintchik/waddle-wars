@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-10-17T22:27:23.143530+00:00",
+  "state": "Available to internal TestFlight testers",
+  "app_id": "6818416048",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "version": "1.1.0",
+  "build_number": 46,
+  "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261017-b46",
+  "archive_run": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261017-b46",
+  "signed_ipa": {
+    "bytes": 485598067,
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261017-b46/ipa-export/waddlewars.ipa",
+    "sha256": "a30a83752ef7b315fba3541e57baf3d3cb29692066df7c04cd1372bb254f33c6"
+  },
+  "source_sha256": "51135583830cb6065bb74ccf583a75aa3f468c6281b54383fc5a1285954a185e",
+  "same_sources_as_android46": true,
+  "delivery_uuid": "db9149cb-46f1-4166-9357-75c33a04d2f0",
+  "testflight_group": "Waddle Wars Internal",
+  "testflight_available": true,
+  "app_store_review_build44_preserved": true,
+  "no_new_app_store_submission": true,
+  "local_validation": {
+    "game_groups_passed": 171,
+    "game_groups_skipped": 6,
+    "release_tool_tests_passed": 619,
+    "failures_after_targeted_environment_corrections": 0,
+    "apple_validation_passed": true,
+    "new_physical_device_test": false
+  },
+  "free_space_bytes_after_build": 35068985344,
+  "signed_artifacts_sources_and_evidence_preserved": true,
+  "no_unique_visual_media_deleted": true,
+  "evidence": {
+    "pre-upload-validation.json": "910f247c3bc4ec75d6a90568be906fc3b695df15fc90e491cccaf99d1d3584c6",
+    "upload.log": "20535f6a02c74c89d246100aaf2f239a5bc38f984a44d88c142f5cb4c1dc3c5f",
+    "source-continuity.json": "93de5368742c5b111d8d5b1108337f4c4334d63825d404f20b10913ec27bee91",
+    "published-policies.json": "46f574f964f5dbf3664691ec1ecaa627a746d438fa687170b2a36c926a03c721",
+    "testflight46-readback.json": "6d2c4a42f8a2198b90ba9575821ce51a9cf486d544676b97e2ba00f3191d6b76",
+    "review-queue-after-upload.json": "f46c42a43990da97f626513d88ecc4c521e723e12ed038d0c0fca0afd505ccd8",
+    "processing46.json": "00ebe456fbb5322caf040ae6595a36452fb1c148ccbd50d3a857c0a1d0103749"
+  },
+  "build_id": "db9149cb-46f1-4166-9357-75c33a04d2f0",
+  "processing_state": "VALID",
+  "internal_build_state": "IN_BETA_TESTING",
+  "uses_non_exempt_encryption": false,
+  "what_to_test_saved": true,
+  "existing_tester_state": "INSTALLED (prior installed build; new46 device installation not observed)",
+  "app_store_review_state": "WAITING_FOR_REVIEW",
+  "external_beta_review_submitted": false,
+  "automation_testflight_obligation_complete": true,
+  "automation_apple_obligations_remain_active": true
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "waddle-current-independent-readback-v1",
+  "read_at_utc": "2026-10-14T16:00:18.848Z",
+  "status": "PASS",
+  "current_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+  "provider_modified_time": "2026-10-14T15:59:05.661Z",
+  "provider_size_bytes": 19760,
+  "mime_type": "text/markdown",
+  "readback": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/ios-native-coldstart-20261014/archive-preparation/current-published-readback.md",
+    "bytes": 19760,
+    "sha256": "6a4942bf00769e1cde473ef353fd190b22c1bc74ebd892148ded02590525894a"
+  },
+  "expected_local": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-ios-final-20261014/CURRENT-native-ios-20261014.md",
+    "bytes": 19760,
+    "sha256": "6a4942bf00769e1cde473ef353fd190b22c1bc74ebd892148ded02590525894a"
+  },
+  "predecessor": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/ios-native-coldstart-20261014/archive-preparation/current-preflight.md",
+    "bytes": 14487,
+    "sha256": "bb9b96a23000356f44f5d972de0ab7837836ac79b74d740ef8d0a2aca0e26fac",
+    "exact_tail_preserved": true
+  },
+  "handoff": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-ios-final-20261014/publication-handoff.json",
+    "bytes": 5489,
+    "sha256": "bd01a1ad7f49cc2761a49e65696333e953b6b8dbbb7f9b913a4fcee2c8b5cf8d"
+  },
+  "archive_bindings": {
+    "folder_id": "1ZQwOSfELB4x1box5Ie_k8kSK_3x_3MZ8",
+    "archive_index": {
+      "bytes": 1935142,
+      "drive_id": "1Hz20hTgxyHJC726kR3uAme8TwBMYAMI6",
+      "filename": "archive-index.json",
+      "key": "archive-index.json",
+      "raw_readback_verified": true,
+      "sha256": "9cb540899313a6f2350d3c9b4619b6c98a91370249d3096b8fdc7a3256baf95f"
+    },
+    "manifest": {
+      "bytes": 2723068,
+      "drive_id": "1lbpufHQgtWCgf8CWLTtzVy5Vp4uNSC5x",
+      "filename": "upload-file-manifest.json",
+      "key": "upload-file-manifest.json",
+      "raw_readback_verified": true,
+      "sha256": "93ac09b76b3baebd2dcbaf7e470526e75e9074dde10db558088495f1372d5924"
+    },
+    "restore_kit": {
+      "bytes": 911456,
+      "drive_id": "17RMFz9PASkG6plp9G6RG4IFEBXxLgCck",
+      "filename": "Waddle-Wars-Studio-Native-iOS-RestoreKit-20261014.zip",
+      "key": "Waddle-Wars-Studio-Native-iOS-RestoreKit-20261014.zip",
+      "raw_readback_verified": true,
+      "sha256": "cff70ed231676d9bba558182a88a6bae52eea82b687f3d626e30b972eed864b3"
+    },
+    "verification_receipt": {
+      "bytes": 12752,
+      "drive_id": "1lzWshw91lJNq0Hd2Roz3OR1xM03ALOzA",
+      "key": "publication-verification.json",
+      "remote_bytes": 12752,
+      "remote_sha256": "a3cd9f0fce19bbd1fd6c76c6804db945a108c15e5091c77ae7de20da2b68d0c7",
+      "sha256": "a3cd9f0fce19bbd1fd6c76c6804db945a108c15e5091c77ae7de20da2b68d0c7",
+      "verified_utc": "2026-10-14T15:57:49.451746+00:00"
+    }
+  },
+  "checks": [
+    {
+      "check": "expected_readback_size",
+      "passed": true
+    },
+    {
+      "check": "expected_readback_sha256",
+      "passed": true
+    },
+    {
+      "check": "exact_local_successor_bytes",
+      "passed": true
+    },
+    {
+      "check": "expected_predecessor_size_and_sha",
+      "passed": true
+    },
+    {
+      "check": "exact_predecessor_tail_preserved",
+      "passed": true
+    },
+    {
+      "check": "expected_handoff_sha256",
+      "passed": true
+    },
+    {
+      "check": "current_collection_link",
+      "passed": true
+    },
+    {
+      "check": "archive_index_link",
+      "passed": true
+    },
+    {
+      "check": "restore_kit_link",
+      "passed": true
+    },
+    {
+      "check": "verification_receipt_link",
+      "passed": true
+    },
+    {
+      "check": "archive_index_sha256",
+      "passed": true
+    },
+    {
+      "check": "file_manifest_sha256",
+      "passed": true
+    },
+    {
+      "check": "restore_kit_sha256",
+      "passed": true
+    },
+    {
+      "check": "verification_receipt_sha256",
+      "passed": true
+    },
+    {
+      "check": "entrypoint",
+      "passed": true
+    },
+    {
+      "check": "logical_file_count",
+      "passed": true
+    },
+    {
+      "check": "unique_object_count",
+      "passed": true
+    },
+    {
+      "check": "logical_byte_count",
+      "passed": true
+    },
+    {
+      "check": "bundle_count",
+      "passed": true
+    },
+    {
+      "check": "raw_object_count",
+      "passed": true
+    },
+    {
+      "check": "native_coverage_limit",
+      "passed": true
+    },
+    {
+      "check": "historical_catalogue_scope",
+      "passed": true
+    },
+    {
+      "check": "inherited_verification_scope",
+      "passed": true
+    },
+    {
+      "check": "native_acceptance_sha256",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "passed": 24,
+    "failed": 0,
+    "total": 24
+  },
+  "scope": "Independent connected Drive raw fetch of published CURRENT; complete remote raw bytes equal expected local successor; predecessor bytes preserved exactly; new section Drive links and SHA references agree with exact final controls handoff. Linked artifact raw-byte verification is inherited from that separately reviewed handoff, not repeated by this audit. Manifest hash is bound; CURRENT does not provide a standalone manifest link. No CURRENT or other remote mutation. Authenticated download URL remained in memory and is absent from this receipt."
+}

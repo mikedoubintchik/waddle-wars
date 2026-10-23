@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-16T23:41:19Z",
+  "status": "complete",
+  "free_bytes_before": 3235057664,
+  "preserved": "All artwork, models, source snapshots, gallery pages, capture/video evidence, archives, restored media, build logs and top-level build receipts. No visual evidence targeted.",
+  "targets": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native-context-contract/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/runner-final-stage-contract-20261015/project/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/penguin-gait-contract-20261016/project/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-final-20261014/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/build/xcode-derived-final/Build",
+      "allocated_bytes_before": 864112640,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/build/xcode-derived-final/ModuleCache.noindex",
+      "allocated_bytes_before": 53985280,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/build/xcode-derived-final/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/build/xcode-derived-quarter3d/Build",
+      "allocated_bytes_before": 864124928,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/build/xcode-derived-quarter3d/ModuleCache.noindex",
+      "allocated_bytes_before": 53989376,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/build/xcode-derived-quarter3d/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/build/xcode-derived-observer/Build",
+      "allocated_bytes_before": 864100352,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/build/xcode-derived-observer/ModuleCache.noindex",
+      "allocated_bytes_before": 53985280,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/build/xcode-derived-observer/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-phone-full-quality-20261015/candidate/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/Build",
+      "allocated_bytes_before": 900546560,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/ModuleCache.noindex",
+      "allocated_bytes_before": 113676288,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1490944,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived-final/Build",
+      "allocated_bytes_before": 864059392,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived-final/ModuleCache.noindex",
+      "allocated_bytes_before": 53981184,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived-final/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived/Build",
+      "allocated_bytes_before": 864043008,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived/ModuleCache.noindex",
+      "allocated_bytes_before": 53981184,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/xcode-derived/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-coldstart-20261015/candidate/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-coldstart-20261015/final/candidate/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-debug-20261014/swift-build/repositories",
+      "allocated_bytes_before": 1217380352,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-debug-20261014/swift-build/arm64-apple-ios",
+      "allocated_bytes_before": 398209024,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-debug-20261014/swift-build/arm64-apple-macosx",
+      "allocated_bytes_before": 2519040,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-test-candidate-verified/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/build/xcode-derived-softwaregl/Build",
+      "allocated_bytes_before": 864124928,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/build/xcode-derived-softwaregl/ModuleCache.noindex",
+      "allocated_bytes_before": 53997568,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/build/xcode-derived-softwaregl/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-release-20261014/swift-build/repositories",
+      "allocated_bytes_before": 1217380352,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-release-20261014/swift-build/arm64-apple-ios",
+      "allocated_bytes_before": 316547072,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-device-release-20261014/swift-build/arm64-apple-macosx",
+      "allocated_bytes_before": 2547712,
+      "reason": "SwiftPM dependency download/compiled cache; checkouts/config retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/.godot/imported",
+      "allocated_bytes_before": 466612224,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/build/xcode-derived-half3d/Build",
+      "allocated_bytes_before": 864088064,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/build/xcode-derived-half3d/ModuleCache.noindex",
+      "allocated_bytes_before": 53981184,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/build/xcode-derived-half3d/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1544192,
+      "reason": "Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-coldstart-contract-20261014/project/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/reviewed-apparel-contract/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-back-contract-20261014/project/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-studio-20261013/frozen-export/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-gait-20261016/web-export/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/final-web-export/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v1/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v3/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v2/project/.godot/imported",
+      "allocated_bytes_before": 223391744,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/.godot/imported",
+      "allocated_bytes_before": 506052608,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/.godot/imported",
+      "allocated_bytes_before": 509440000,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/.godot/shader_cache",
+      "allocated_bytes_before": 3903488,
+      "reason": "Godot generated import/shader cache",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/index.pck",
+      "allocated_bytes_before": 455831552,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "1ab600d6acfbd3cd1ae8172f6491ada64b25dd10d4e4fe85ac77e1a5ac542640"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-final-20261009/qa-export/web/index.pck",
+      "allocated_bytes_before": 208982016,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "bc3ecf648114c651a771003e8adefa64475da6aa7e10a4972a155fe7f29e2a44"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-final-20261009/qa-export/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-final-20261009/qa-export-v3/web/index.pck",
+      "allocated_bytes_before": 208986112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "eeb0d0f0d0d9f3871bc2299cded6f350980d268dec7f325a9b98d182bb9f9f27"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-final-20261009/qa-export-v3/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/chrome-reference-release-20261009-b40/web/index.pck",
+      "allocated_bytes_before": 208576512,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "542c41f02218eab8e1853851b38f7ad755e18c97e3f20fc771e20b6c54725482"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/chrome-reference-release-20261009-b40/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-freeze-baseline2-20261007.dnngox4y/web/index.pck",
+      "allocated_bytes_before": 431554560,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "423eedc99b778122b56f31d6b0eafb7f125a6a6a4667e6d4b7f31852e5f976c8"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-freeze-baseline2-20261007.dnngox4y/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v5-20261007.8mesbcrq/web/index.pck",
+      "allocated_bytes_before": 444911616,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "424f8ae028c6f009c299f20faa928169708bc3822ed7792794449b847de0e79e"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v5-20261007.8mesbcrq/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v6-20261007.8azro82s/web/index.pck",
+      "allocated_bytes_before": 455831552,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "1ab600d6acfbd3cd1ae8172f6491ada64b25dd10d4e4fe85ac77e1a5ac542640"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v6-20261007.8azro82s/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-prod-crash-pack-20261009/full-q95/textures.pck",
+      "allocated_bytes_before": 116133888,
+      "reason": "Stale compiled diagnostic pack; images/recipes retained",
+      "removed": true,
+      "sha256_before": "acaef12bf4692fd0001d6c3a1f510b1a1ddf3bf30ef6c0329fb0bfa8c82e665c"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-prod-crash-pack-20261009/pilot-q90/sample.pck",
+      "allocated_bytes_before": 6090752,
+      "reason": "Stale compiled diagnostic pack; images/recipes retained",
+      "removed": true,
+      "sha256_before": "3b5f94438bd898ea5d8b7c424c1645f4e2c2b35329279e1b98770e86a88d636e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v1/web/index.pck",
+      "allocated_bytes_before": 218124288,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "5edc67d7697a0ff33aa996a593b7ee6a96b7bf33d0630e1e8164a0d43b84f8ca"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v1/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v2/web/index.pck",
+      "allocated_bytes_before": 218124288,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "a756c935a11fd3f6edf91ed8b0f5c110c52920725ea1451282de565d8c4abadd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v2/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v3/web/index.pck",
+      "allocated_bytes_before": 218124288,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "c23908dad36a33aef172929acfe49a43fd4461f9f09623a8d7c3d787e7f20c1f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/outfit-fit-web-v3/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/final-web-export/web/index.pck",
+      "allocated_bytes_before": 218107904,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "e66a7ddb59fc9198012dc807ca73a115a50557fd2dcf299ae7b6f5de12d562a1"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013/final-web-export/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-studio-20261013/frozen-export/web/index.pck",
+      "allocated_bytes_before": 218107904,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "388de68d16f487e7b9a853e4e2603f3c8006d31c791228eb4f249c05b375e4ae"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-studio-20261013/frozen-export/web/index.wasm",
+      "allocated_bytes_before": 39514112,
+      "reason": "Stale QA compiled web binary; source/receipts retained",
+      "removed": true,
+      "sha256_before": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-final-20261014/android/build/build/intermediates",
+      "allocated_bytes_before": 1750986752,
+      "reason": "Gradle generated intermediates; final APK, source, reports retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-test-candidate-verified/android/build/build/intermediates",
+      "allocated_bytes_before": 510058496,
+      "reason": "Gradle generated intermediates; final APK, source, reports retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/WaddleRevenueCatTest-fplrquwdflnnwthkwyfwhlqzwxkr/Build",
+      "allocated_bytes_before": 1497104384,
+      "reason": "Nested Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/WaddleRevenueCatTest-fplrquwdflnnwthkwyfwhlqzwxkr/Index.noindex",
+      "allocated_bytes_before": 257929216,
+      "reason": "Nested Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/WaddleRevenueCatTest-fplrquwdflnnwthkwyfwhlqzwxkr/ModuleCache.noindex",
+      "allocated_bytes_before": 54464512,
+      "reason": "Nested Xcode generated build/cache; Logs retained",
+      "removed": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/xcode-derived-metal/WaddleRevenueCatTest-fplrquwdflnnwthkwyfwhlqzwxkr/SDKStatCaches.noindex",
+      "allocated_bytes_before": 1490944,
+      "reason": "Nested Xcode generated build/cache; Logs retained",
+      "removed": true
+    }
+  ],
+  "completed_utc": "2026-10-16T23:42:48Z",
+  "free_bytes_after": 13563621376,
+  "observed_free_space_increase_bytes": 10328563712,
+  "removed_targets": 91,
+  "post_cleanup_verification": {
+    "latest_candidate_originals_and_sidecars_hashes_verified": 20,
+    "source_model_sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "studio_index_present": true,
+    "latest_user_rejection_present": true
+  }
+}

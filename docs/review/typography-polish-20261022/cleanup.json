@@ -1,0 +1,52 @@
+{
+  "assignment": "WW-20261022-POLISH-STORAGE",
+  "revision": "r2",
+  "status": "closed_no_new_safe_target",
+  "time": "2026-10-22T16:49:42.428847-04:00",
+  "removed_paths": [],
+  "reclaimed_bytes": 0,
+  "initial_available_bytes": 8611454976,
+  "final_available_bytes": 7130345472,
+  "measurement_note": "No cleanup mutations occurred. Net host space movement includes Docker startup and concurrent activity; not savings.",
+  "preservation_evidence": "No source, dependencies, cache, artifacts, QA originals, releases, device data, database volumes, containers, history or pending-update paths deleted. No archive or CURRENT publication.",
+  "actions_before_scope_correction": [
+    "Read previous outside-Waddle cleanup receipts",
+    "Measured named host cache directories and inspected known dependency candidates",
+    "Read local open-file references",
+    "Launched Docker Desktop after unavailable daemon",
+    "Read Docker image/container/volume inventories; no prune or removal",
+    "Wrote small audit metadata under /Users/ninja/.codex/archive-receipts/outside-waddle/cleanup-20261022"
+  ],
+  "blocker": "No newly proven safe Waddle target; prior warm-cache boundary reached. Host cleanup stopped on coordinator r2 scope correction. Below 15 GB threshold remains unresolved.",
+  "root_may_resume_builds": null,
+  "host_cleanup_complete": false,
+  "closure_events": [
+    {
+      "assignment": "WW-20261022-POLISH-STORAGE",
+      "revision": "r2",
+      "status": "closed_no_new_safe_target",
+      "closed_at": "2026-10-22T20:51:36.554618+00:00",
+      "lease_released": true,
+      "cleanup_processes_running": false,
+      "removed_paths": [],
+      "reclaimed_bytes": 0,
+      "available_bytes_at_closure": 7281852416,
+      "evidence": "Prior bounded pass reached warm-cache boundary; no newly verified Waddle deletion target. This closure performs no build, cache, source or QA scan and no resource deletion.",
+      "protected_paths": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-charm-20261022/export-final",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/typography-polish-20261022",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots"
+      ],
+      "protected_other_resources": [
+        "All current source",
+        "Native warm cache",
+        "Task-owned temporary native tests",
+        "Signed artifacts, saves, devices, QA originals and receipts"
+      ],
+      "host_cleanup_separate_receipt": "/Users/ninja/.codex/archive-receipts/outside-waddle/cleanup-20261022/FINAL-RECEIPT.json",
+      "remaining": "No cleanup lease blocks UI iteration. Build/test readiness requires coordinating owner fresh free-space check and existing platform reserves."
+    }
+  ],
+  "lease_released": true,
+  "build_readiness": "Coordinating owner checks fresh space and platform reserves; cleanup lease released."
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "date": "2026-10-16",
+  "role": "standalone_animation_reference",
+  "version": "v3",
+  "status": "user_feedback_pending",
+  "user_approved": false,
+  "runtime_unchanged_hashes": {
+    "assets/art/characters/runner_penguin_v1.glb": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "scripts/characters/reviewed_penguin_gait.gd": "d1c2e5b3e1106fc2a4a034fc5a9e394336540f85d95ebf42b8775d023452801a",
+    "scripts/characters/reviewed_runner_penguin.gd": "a1de121731cea16742eae4865c4879963febbddae8c4ef69fce181bada1330a2"
+  },
+  "game_integration": false,
+  "deployed": false,
+  "drive_status": "not_uploaded_keep_all_local_originals",
+  "original_frames": {
+    "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/frames",
+    "count": 36,
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/reference-receipt.json"
+  },
+  "predecessor": "2026-10-16-waddle-reference-v2.json",
+  "files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v2/user-feedback.json",
+      "bytes": 527,
+      "sha256": "40b287b67fb32bef0b6eac771e99d32a725561447606846871fd2797e5cea267"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/render_reference.py",
+      "bytes": 11602,
+      "sha256": "1989c9d7b27ead1c1e96106de2cd49ffefd7d868f8d5712c6baa27b4eeac2083"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/encode_reference.py",
+      "bytes": 2181,
+      "sha256": "7facb7e667e91786ac2256d84e669436eb39adb803d6d83ae7b11355227e13dd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/waddle-reference.mp4",
+      "bytes": 129114,
+      "sha256": "c06c1576c35199fc005db96ff3fad96092b2433bb83450c645f18da471087f92"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/poster.png",
+      "bytes": 375454,
+      "sha256": "ec94bee147ca5676193dbad41330d0196a4773d38433e90bf0ba1cef3a50c373"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/reference-receipt.json",
+      "bytes": 24447,
+      "sha256": "1f1408389e494c1a087b4e8369fbbff3cd7576e23e10203e0e503505cd951a79"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/studio-review.jpg",
+      "bytes": 213054,
+      "sha256": "0dbfe8a3dde54e62706c46b1575489c9cc17150f9796780b4a8b1b9eccc5d6df"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/studio-review.json",
+      "bytes": 1625,
+      "sha256": "0666d799fb0be941c8f64907298b4f63acd33f92dd04179a4e3b915d4d33eea7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/browser-verification.json",
+      "bytes": 2011,
+      "sha256": "2ac249d7a2bdaa30597ae9f7b6fea8c9a102dbd1bed7ac24d593d6aa9b2a15e0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/prepare_review_v3.py",
+      "bytes": 5901,
+      "sha256": "57f790b5ef0ccf29fe377e44d3821ca84289d337651f54761c0b8df0fbce57c0"
+    }
+  ]
+}

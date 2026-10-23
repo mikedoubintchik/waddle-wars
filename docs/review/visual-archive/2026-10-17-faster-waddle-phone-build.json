@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "approved_faster_waddle_installed_and_launched_on_paired_iphone",
+  "recorded_utc": "2026-10-17T02:38:47.432662+00:00",
+  "app_name": "Waddle Wars Dev",
+  "bundle_id": "com.blubberandbyte.waddlewars.revenuecatdev.macosios20261014",
+  "version": "1.0.0",
+  "build": "2",
+  "build_id": "ios-waddle-B-fast-20261017-2",
+  "approved_waddle_sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+  "cadence_multiplier": 2.0,
+  "approval_receipt": "2026-10-17-faster-waddle-deployment-approval.json",
+  "signed_build_receipt": {
+    "path": "build/revenuecat-native/ios-waddle-faster-20261017/build-receipt.json",
+    "sha256": "d21a20a3dd22ba3d31c08696e53d613bc21f7f4ef4f09eb1ea263a751dd132a0"
+  },
+  "installed_build_readback": true,
+  "native_engine_reused_verified": true,
+  "native_game_launched": true,
+  "native_game_live": true,
+  "quality": {
+    "backing": [
+      1290,
+      2796
+    ],
+    "event": "quality",
+    "logical": [
+      800.0,
+      1733.0
+    ],
+    "msaa": "4x",
+    "msaa_actual": 2,
+    "particles": "high",
+    "quality": "high",
+    "scale_3d": 1.0,
+    "seq": 2,
+    "shadow": "high",
+    "target": [
+      1290,
+      2796
+    ],
+    "tick_us": 1011461,
+    "v": 1,
+    "wall_us": 1792204649535487,
+    "window": [
+      1290,
+      2796
+    ]
+  },
+  "measured_sample": {
+    "frames": 120,
+    "frame_post_draw_cadence_fps": 119.95094006551321,
+    "p95_ms": 8.676,
+    "max_ms": 9.165,
+    "metric": "frame_post_draw_interval_ms",
+    "quality_ok": true
+  },
+  "app_update_preserves_existing_development_save": true,
+  "first_install_or_full_cold_start_acceptance_claimed": false,
+  "local_evidence": {
+    "phone-install-retry.json": {
+      "bytes": 1119,
+      "sha256": "313a375d1c9bf3c934bc184498b3fa42b2298e395d9c9fd7837019d6a1b01737"
+    },
+    "phone-installed-build.json": {
+      "bytes": 1394,
+      "sha256": "e5ee47df61d891e7de3e608d78a47bdd0fdc13692d063242592abdc72a08ed55"
+    },
+    "phone-launch-anchor.json": {
+      "bytes": 150,
+      "sha256": "bbef7a5aac4d2e868947c5759393f828f39880b7d0f344e3bdf9015d9dec6ade"
+    },
+    "phone-observer.jsonl": {
+      "bytes": 9925,
+      "sha256": "8cac34eb765935861facd8bd6640938de9a8d1f36e16a831d4b176cd4786a1c5"
+    },
+    "phone-game.png": {
+      "bytes": 3636659,
+      "sha256": "517d6308fa46cc20819d70c4ceff651758db8ff9beea1cd0f1dc7d5c0a13735f"
+    },
+    "native-verification.json": {
+      "bytes": 1583,
+      "sha256": "d21a20a3dd22ba3d31c08696e53d613bc21f7f4ef4f09eb1ea263a751dd132a0"
+    },
+    "release-tests-with-node.log": {
+      "bytes": 100,
+      "sha256": "289ed62a91cf9827a030d87a7abe34db67467045bd132cb544996f64f60bff44"
+    },
+    "release-gate-status.json": {
+      "bytes": 993,
+      "sha256": "50c4afa73462af0cef96b6d212b7c6db01a632bb102f24e3a6d6e66aee19f355"
+    }
+  },
+  "public_web_deployed": false,
+  "store_upload_or_review_queue_changes": false,
+  "release_gate": {
+    "schema": 1,
+    "status": "public_release_blocked",
+    "recorded_utc": "2026-10-17T02:36:20.305602+00:00",
+    "release_tool_suite": {
+      "passed": 616,
+      "failed": 0,
+      "log": "release-tests-with-node.log"
+    },
+    "full_game_suite_complete": false,
+    "full_game_suite_failures_observed": [
+      "art_tools: source-art LFS pointer/hash and reference image dimension failures",
+      "equipment_art_test.gd:53: legacy rainbow scarf GradientTexture2D assertion raises Invalid access to property or key gradient on Nil"
+    ],
+    "focused_waddle_validation": {
+      "passed": 890,
+      "failed": 0,
+      "receipt": "qa_shots/penguin-waddle-b-fast-20261017/validation/focused-validation.json"
+    },
+    "public_web_or_store_publication_performed": false,
+    "phone_scope": "development app installation of user-approved native game; no production store mutation",
+    "full_game_suite_status": "stopped_after_confirmed_failures_and_legacy_equipment_fixture_script_error",
+    "full_game_suite_passed": false
+  },
+  "limits": [
+    "One 120-frame native sample; frame callbacks are not hardware display-present timings.",
+    "Native console connection supplied no engine stdout; observer file and device app readback establish gameplay and build.",
+    "Phone development app installation completed; public web/store release remains blocked by full local-suite failures and pending full-catalogue review.",
+    "New review and phone evidence remain local; no Drive readback/preservation claim."
+  ]
+}

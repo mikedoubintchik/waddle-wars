@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-10-17T22:05:30.173528+00:00",
+  "user_request": "release 46; Has it rolled out?",
+  "version": "1.1.0",
+  "version_code": 46,
+  "state": "Available on Google Play",
+  "production_rollout_percentage": 100,
+  "published_at_local": "2026-10-17 18:04 America/New_York",
+  "production_track": "4697915795389234875",
+  "production_release": "3",
+  "signed_aab_sha256": "df1895d9f59a7a45c1c2267850d1e8f137dc3f7bc4f12a4075cebee922f1d15e",
+  "existing_artifact_published_without_rebuild": true,
+  "countries": "1 of 1 existing targeted country/region",
+  "supported_devices": 13674,
+  "version45_state": "Deactivated; never published alone",
+  "pending_ready_changes": 0,
+  "production_public_release_complete": true,
+  "storefront_propagation_note": "Google: usually within 1 hour; can occasionally take longer. Individual device update visibility not independently tested.",
+  "ios_review_untouched": true,
+  "source_edits": false,
+  "remote_ci": false,
+  "automation": {
+    "id": "check-waddle-wars-launch-reviews",
+    "status": "ACTIVE",
+    "android_obligation_complete": true,
+    "apple_obligations_still_active": true
+  },
+  "evidence": {
+    "play46-published-overview.png": "1e3dc2e799f7a8a3fbc6d39a5e8aff87f1ebebfb9ab95f5bdda4e0b05d2a23c5",
+    "play46-published-overview.txt": "73daf0f2615fe0bad51bd49460ad476f4b8b7533fc65e19a7b738938c9869cad",
+    "play46-production-live.png": "2714746103965597698cade6b9e19abbdb41cbf008f475d6f1b7ae051fce1d99",
+    "play46-production-live.txt": "4b6258923359c9511f62d69872249982596bf630b4463dd084cb166581d6a656"
+  }
+}

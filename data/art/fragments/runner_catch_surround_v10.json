@@ -1,0 +1,62 @@
+{
+  "concepts": [],
+  "generated_assets": [
+    {
+      "dimensions": [
+        1672,
+        941
+      ],
+      "generated_on": "2026-10-08",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed)",
+      "id": "imagegen_avalanche_surround_desktop_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/runner/inrun_v10/avalanche_surround_desktop_v1.png",
+      "prompt_path": "art_src/ui/runner/inrun_v10/avalanche_surround_desktop_v1.prompt.md",
+      "sha256": "4d5c6135528723ab073f791babbaefcd15134a7035464bde3dc5049a97958edf",
+      "status": "production_source"
+    },
+    {
+      "dimensions": [
+        941,
+        1672
+      ],
+      "generated_on": "2026-10-08",
+      "generator": "Codex built-in ImageGen (model/build identifier not exposed)",
+      "id": "imagegen_avalanche_surround_portrait_v1",
+      "license_id": "project_original",
+      "path": "art_src/ui/runner/inrun_v10/avalanche_surround_portrait_v1.png",
+      "prompt_path": "art_src/ui/runner/inrun_v10/avalanche_surround_portrait_v1.prompt.md",
+      "sha256": "84ea9e7f5945a08f8d1813d8f73a52c26ae20a472acb77aaeaef7a1a6550f830",
+      "status": "production_source"
+    }
+  ],
+  "runtime_assets": [
+    {
+      "groups": [
+        "runner",
+        "runner_hud"
+      ],
+      "id": "avalanche_surround_desktop_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/ui/runner/inrun_v10/avalanche_surround_desktop_v1.webp",
+      "production_ready": true,
+      "sha256": "1babf1cd1b33a4a192fc3aeefc076f75681b884f438746a497bd374651e5c9e2",
+      "source_export_id": "imagegen_avalanche_surround_desktop_v1"
+    },
+    {
+      "groups": [
+        "runner",
+        "runner_hud"
+      ],
+      "id": "avalanche_surround_portrait_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/ui/runner/inrun_v10/avalanche_surround_portrait_v1.webp",
+      "production_ready": true,
+      "sha256": "d02b5116a9cc99ee2c7a7f9ce013b27913ea7622f307e6c2d7944f0b40e79581",
+      "source_export_id": "imagegen_avalanche_surround_portrait_v1"
+    }
+  ],
+  "source_exports": []
+}

@@ -1,0 +1,32 @@
+{
+  "assignment": "WW-20261023-UTILITY-WRAP-CORRECTION-r1",
+  "status": "frozen; parent native and focused visual checks pending",
+  "reviewed_source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+  "visual_review_receipt": "docs/review/design-system-rollout-20261023/final-visual-utility.json",
+  "review_coverage": "All10 mobile430 utility originals reviewed once; only Comfort percent and Account caption wrapping rejected.",
+  "changed_files": {
+    "scripts/ui/settings_premium.gd": "06631af3b9fdba4406750a139408ecf1daca7a1cb8abad10ecdee97aea6d23ee",
+    "tests/settings_tabs_reference_test.gd": "4d50f02605ee47167877557c678523de252db1d18108ce76a71152cbf4911b0c"
+  },
+  "changes": [
+    "Comfort percentage labels have autowrap disabled and reserve measured full140% glyph width plus4px phone padding; all other percentage readouts reserve measured maximum value consistently.",
+    "Phone LEADERBOARD NAME caption uses explicit whole-word two-line break, measured LEADERBOARD width plus4px padding, full accessible original label. Desktop text unchanged.",
+    "Added exact word/percent containment assertions at existing shapes plus800x1733 browserlogical and430x932/360x780 direct geometry. Existing font/action/target/full-card assertions retained."
+  ],
+  "unchanged": [
+    "No typography-size changes",
+    "No action, setting, authorization, save or deletion semantics changed",
+    "No bounds/assertions weakened",
+    "No other utility runtime files modified"
+  ],
+  "actual_checks": [
+    "Scoped git diff --check passed"
+  ],
+  "pending_checks": [
+    "settings_tabs_reference",
+    "utility_frontend",
+    "focused430/360 Comfort and Account actual screenshots against frozen references"
+  ],
+  "engine_browser_capture_runs": 0,
+  "cleanup": "No caches/media/builds generated or removed."
+}

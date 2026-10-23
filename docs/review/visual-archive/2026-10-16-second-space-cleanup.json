@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "date": "2026-10-16",
+  "status": "complete",
+  "scope": "Waddle build outputs and six inactive Studio duplicate-media trees",
+  "before_free_bytes": 9783173120,
+  "after_free_bytes": 20732100608,
+  "build_targets_removed": 54,
+  "build_nominal_bytes_removed": 16384483328,
+  "qa_duplicate_files_linked": 9427,
+  "qa_nominal_duplicate_bytes_removed": 10389603981,
+  "measured_build_batch_free_space_increase_bytes": 11669671936,
+  "local_sizes_before_kib": {
+    "build": 29439076,
+    "qa_shots": 18359428
+  },
+  "local_sizes_after_kib": {
+    "build": 13438604,
+    "qa_shots": 8194728
+  },
+  "drive": {
+    "current_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "current_fresh_readback_sha256": "03b516d8c2fb46ff462f00563eeaa6eed7035b9a35d0d4d01aa87598f30b22c0",
+    "archive_index_id": "1Jbd-leR5tkeJCAPijGEWSNERoFQ8smwp",
+    "archive_index_fresh_readback_sha256": "c45f67cd70ce947b4ce2292d8cf3b9acb6fbfdce1673e4031c6fd6c16c63a4cf",
+    "dependencies_accessible": 138,
+    "fresh_local_retained_objects_hashed": 3788,
+    "new_uploads": 0,
+    "current_modified": false,
+    "scope": "Existing payload byte-readback receipts inherited; fresh index/CURRENT bytes, fresh138payload metadata accessibility, freshlocal original/canonical SHA matching."
+  },
+  "source_verification": {
+    "schema": 1,
+    "created_utc": "2026-10-17T00:21:56.914624+00:00",
+    "method": "Read-only streaming SHA256 via hashlib.file_digest, exact byte-size comparison, and current tracked-path coverage. No source/build/media changes or deletions.",
+    "tracked": {
+      "main": {
+        "expected_files": 792,
+        "matched_files": 792,
+        "matched_bytes": 126252110,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "manifest_path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/main-tracked-before.json",
+        "manifest_sha256": "ded4bf084bbba401dc3e9553e0160ed6a596373e6b3a867fcf7dc5fc15001f94",
+        "current_existing_tracked_files": 792,
+        "current_existing_tracked_paths_not_in_manifest": [],
+        "manifest_paths_no_longer_tracked": [],
+        "tracked_index_paths_already_absent_from_before_inventory_and_current_disk": []
+      },
+      "shop": {
+        "expected_files": 4912,
+        "matched_files": 4912,
+        "matched_bytes": 340830496,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "manifest_path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/shop-tracked-before.json",
+        "manifest_sha256": "8b096d3fb71870386e20e10c93a5c07a55079e669ac996ce7f11c62567500940",
+        "current_existing_tracked_files": 4912,
+        "current_existing_tracked_paths_not_in_manifest": [],
+        "manifest_paths_no_longer_tracked": [],
+        "tracked_index_paths_already_absent_from_before_inventory_and_current_disk": []
+      }
+    },
+    "protected_references": {
+      "expected_files": 284,
+      "matched_files": 284,
+      "matched_bytes": 90126355,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "manifest_path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/protected-reference-inventory.json",
+      "manifest_sha256": "2e854caf21dc72d58468511923e5aad92f9169a6e4698c7bb0e97d7861792308"
+    },
+    "original_blender_source": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored/penguin-assets/art_src/characters/penguin_motion_v1/source.blend",
+      "exists": true,
+      "expected_sha256": "7d45d18f3dfdb1852f94dffc9bc33f7c13225584abd2032793d99e686d9ca1c5",
+      "actual_sha256": "7d45d18f3dfdb1852f94dffc9bc33f7c13225584abd2032793d99e686d9ca1c5",
+      "bytes": 2671909,
+      "matches": true
+    },
+    "retained_installables": [
+      {
+        "label": "latest_final_android_apk",
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-android-final-20261014/final/waddle-revenuecat-android-final.apk",
+        "exists": true,
+        "verification_scope": "Existence/structure only; no new whole-installable hash claim.",
+        "bytes": 537018338
+      },
+      {
+        "label": "accepted_v3_android_apk",
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-outfit-v3/waddle-revenuecat-outfit-v3.apk",
+        "exists": true,
+        "verification_scope": "Existence/structure only; no new whole-installable hash claim.",
+        "bytes": 537017354
+      },
+      {
+        "label": "phone_app",
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-phone-full-quality-20261015/WaddleRevenueCatTest.app",
+        "exists": true,
+        "verification_scope": "Existence/structure only; no new whole-installable hash claim.",
+        "required_members": {
+          "Info.plist": true,
+          "WaddleRevenueCatTest": true,
+          "WaddleRevenueCatTest.pck": true,
+          "_CodeSignature/CodeResources": true
+        }
+      }
+    ],
+    "cleanup_receipts": [
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/build-batch1-receipt.json",
+        "sha256": "faa300f56407be25598d2a0f245f46f5c4b7df3c9aceb78c4be16fda0f0db634"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/build-batch2-receipt.json",
+        "sha256": "4639d2c00a261c36f07ed23be9ab5104b6a2afa3e177fcfc652b7cc6fb7eef43"
+      }
+    ],
+    "status": "pass",
+    "summary": {
+      "tracked_files_matched": 5704,
+      "protected_reference_files_matched": 284,
+      "mismatches": 0,
+      "blender_source_matches": true,
+      "retained_installables_present": 3
+    }
+  },
+  "studio_validation": {
+    "local_links_checked": 1374,
+    "output_hashes_checked": 2309,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": []
+  },
+  "canonical_live_dependency_root": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+  "canonical_warning": "Retain canonical restored originals: six older Studio trees now link here. Full Drive restore remains portable. Main canonical archive and original object caches were not deleted.",
+  "protected": [
+    "All tracked sources and existing untracked authoring work",
+    "284 reference files plus original source.blend",
+    "Current gait/reference Studio and all gallery baselines",
+    "All unmatched or unverified QA media",
+    "Latest finalAndroid/V3 APKs, phone and Simulator app bundles, canonical engine binaries",
+    "All recipes/configs/logs/receipts/native/custom engine sources"
+  ],
+  "limits": [
+    "Nominal file sizes include APFS shared blocks; actual free space also changes with unrelated system activity.",
+    "V1-V4 reference originals remain local and unuploaded.",
+    "Rejected gait supplement upload remains unverified; local ZIP and originals preserved.",
+    "No worktrees or chats archived; no Git clean/reset/push, no remoteCI or deployment."
+  ],
+  "audit_files": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/build-batch1-receipt.json",
+      "bytes": 38542,
+      "sha256": "faa300f56407be25598d2a0f245f46f5c4b7df3c9aceb78c4be16fda0f0db634"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/build-batch2-receipt.json",
+      "bytes": 31616,
+      "sha256": "4639d2c00a261c36f07ed23be9ab5104b6a2afa3e177fcfc652b7cc6fb7eef43"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/qa-link-receipt.json",
+      "bytes": 5178618,
+      "sha256": "19dc70620c2f87af14efacc711379d5a4f5f02aef9b8ff8268b8ea7127bf5701"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/drive-dependency-access.json",
+      "bytes": 109213,
+      "sha256": "ae4d5cd2023682d55e679642de7b831efeef2c33882332c1133efeda851f1904"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/final-source-verification.json",
+      "bytes": 4211,
+      "sha256": "2ff46a08536bacd39fd1160db5a66fe04087369d897f7b07fe7e6c2e20a5ad2a"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261016-second/studio-validation.json",
+      "bytes": 424,
+      "sha256": "e6912dfac3efc2fa5de394ed2c6599e93038e99b5d46c37529820cdade301611"
+    }
+  ],
+  "removed_build_paths": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904452271464000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904452271464000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904774754160000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904774754160000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904901197645000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/shop-local/builds/1791904901197645000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911268562064000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911268562064000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911393635694000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911393635694000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911588272629000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791911588272629000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791912837894685000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791912837894685000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791920958491145000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791920958491145000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791930679848336000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791930679848336000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791936783628639000/index.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-local/builds/1791936783628639000/index.wasm",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-final-20261014/android/build/src/main/assets/.godot",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-test-candidate-verified/android/build/src/main/assets/.godot",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/bin/obj",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-metal-simulator-source/bin/obj",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-final-20261014/android/build/build/outputs/apk/standard/debug/android_debug.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-test-candidate-verified/android/build/build/outputs/apk/standard/debug/android_debug.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/build/ios-half3d/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/ios/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/ios-final/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/build/ios-observer/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/build/ios-quarter3d/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/build/ios-softwaregl/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/build/ios-final/WaddleRevenueCatTest.xcframework/ios-arm64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-metal-simulator-source/bin/libgodot.ios.template_debug.arm64.simulator.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/ios-metal/WaddleRevenueCatTest.xcframework/ios-arm64_x86_64-simulator/libgodot.a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-half3d/build/ios-half3d/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/ios/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-ingame/build/ios-final/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-metal-20261014/build/ios-metal/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-observer/build/ios-observer/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-quarter3d/build/ios-quarter3d/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-softwaregl/build/ios-softwaregl/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-test-candidate-v3-20261014/build/ios-final/WaddleRevenueCatTest.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-coldstart-20261015/candidate-half.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-coldstart-20261015/candidate-quarter.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-coldstart-20261015/final/game.pck",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/context-refresh/waddle-revenuecat-test-context.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-context-refresh/waddle-revenuecat-test-official.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-adapter-refresh/waddle-revenuecat-test-adapter.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-context-final/waddle-revenuecat-test-final.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-reviewed-apparel/waddle-revenuecat-reviewed-apparel.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-android-final-20261014/waddle-revenuecat-native-current.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/official-android-final-20261014/no-swappy/current-no-swappy.apk",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/android-test-candidate-verified/build/waddle-revenuecat-test.apk"
+  ],
+  "observed_total_free_increase_bytes": 10948927488
+}

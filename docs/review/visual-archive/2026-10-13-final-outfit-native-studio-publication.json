@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "published_and_raw_readback_verified",
+  "verified_utc": "2026-10-14T02:03:46.775734+00:00",
+  "snapshot_id": "waddle-studio-native-final-20261013",
+  "folder_id": "19U4QFKPS6sMFzEh4Uvnf-NIFl1rd_Gin",
+  "current": {
+    "id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 14487,
+    "sha256": "bb9b96a23000356f44f5d972de0ab7837836ac79b74d740ef8d0a2aca0e26fac",
+    "prior_sha256": "c985d2ace044f0d35fbd3f71bfff5464a70cbfe0b17a1397d2e146bb46af3692",
+    "prior_text_preserved_exactly": true,
+    "published_last_after_archive_verification": true,
+    "target_ids_and_hashes_verified": true
+  },
+  "archive_index": {
+    "bytes": 1861386,
+    "drive_id": "1skdzNT-j6OLh5kakZAO9ZjDsgPgCSWR4",
+    "key": "archive-index.json",
+    "remote_bytes": 1861386,
+    "remote_sha256": "e9a7b2c3b949cb2cdf01234e3d8b293a788a3d71e6f202ded4b14b42b1f64a18",
+    "sha256": "e9a7b2c3b949cb2cdf01234e3d8b293a788a3d71e6f202ded4b14b42b1f64a18",
+    "verified_utc": "2026-10-14T01:57:36.714394+00:00"
+  },
+  "restore_kit": {
+    "bytes": 773156,
+    "drive_id": "16fNh0umleAD-QMe6JgkE0bWmWsjvrDpF",
+    "key": "Waddle-Wars-Studio-Native-RestoreKit-20261013.zip",
+    "remote_bytes": 773156,
+    "remote_sha256": "d8decc54a696a3db499e4d117aa4302f01c535ddad04884559f7684aff8ab0df",
+    "sha256": "d8decc54a696a3db499e4d117aa4302f01c535ddad04884559f7684aff8ab0df",
+    "verified_utc": "2026-10-14T01:59:28.782474+00:00"
+  },
+  "verification_receipt": {
+    "bytes": 25341,
+    "drive_id": "1UZVRpvgRXAWeouX0vloY3v0pR0u3TupA",
+    "key": "publication-verification.json",
+    "remote_bytes": 25341,
+    "remote_sha256": "1a3cef537334667632b1d62b3d0cb93880c44ea233643e9705967e45974f3467",
+    "sha256": "1a3cef537334667632b1d62b3d0cb93880c44ea233643e9705967e45974f3467",
+    "verified_utc": "2026-10-14T02:01:43.045709+00:00"
+  },
+  "manifest_sha256": "ea067b9575036aaa702d702027ad50f914d353303653c20a79b1a1e56e15bf43",
+  "full_restore": {
+    "logical_paths": 7479,
+    "unique_objects": 3410,
+    "logical_bytes": 7152906318,
+    "bundles": 31,
+    "new_bundles": 13,
+    "raw_objects": 91,
+    "movie_parts": 10,
+    "whole_original_movies": 2
+  },
+  "studio": {
+    "url": "http://127.0.0.1:60253/",
+    "served_from_verified_restore": true,
+    "entrypoint": "studio-native-ingame-20261013/index.html",
+    "index_sha256": "2f65712bd1b28fa3441a2a01695b8bbe7b96d235e04c86b90e8b489956698d14",
+    "gallery_pages": 67,
+    "accepted_views": 134,
+    "fresh_views": 100,
+    "retained_views": 34,
+    "fit_views": 40,
+    "native_media_entries": 49,
+    "verified_hashes": 2225,
+    "verified_local_links": 1265,
+    "missing_links": 0
+  },
+  "sources": {
+    "authored_files": 99,
+    "manifest_sha256": "2d4c4eeb856f4d1e414d7b2be4f38478c80aa098c7d2e3be1d1cecd3b9315606",
+    "baseline_commit": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+    "tracked_patch_roundtrip_verified": true
+  },
+  "kit_validation": {
+    "fresh_extracted_focused_checks": 20,
+    "independent_clean_folder_checks": 6,
+    "independent_final_audit_sha256": "78119ae5997fa0ae5b08666c8e4487f35b8a78ee678bf50cc3db33c9b2a53954",
+    "material_gaps": []
+  },
+  "billing_scope": "Android native and iOS WKWebView local Test Store purchase/restore/equipped gameplay accepted; native Godot iOS software-OpenGL cold startup remains unresolved. Original historical and rejected iterations retained.",
+  "runtime_checks": {
+    "renderer": 262,
+    "apparel": 1234,
+    "variants": 69,
+    "total": 1565
+  },
+  "historical_gaps": "Original October12 full-resolution captures and removed historical gameplay recordings remain partly unrecovered; recovered display and fresh replacement evidence retain distinct labels.",
+  "publication_actions": {
+    "sharing_changed": false,
+    "media_added_to_git": false,
+    "push_or_remote_ci": false,
+    "worktrees_or_original_evidence_removed": false,
+    "emulators_running_at_handoff": false
+  },
+  "remaining_work": "Native Godot iOS software-OpenGL cold-start failure unresolved. No production billing or physical-device acceptance claim."
+}

@@ -1,0 +1,72 @@
+{
+  "assignment": "WW-20261023-WEB-ART-REGISTRATION",
+  "revision": "r2-warm-export-review",
+  "status": "accepted_static_and_artifact_verification",
+  "completed_utc": "2026-10-23T20:28:09.701455+00:00",
+  "candidate": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2",
+  "build_id": "web-20261023-91a893e46aea",
+  "source_fingerprint": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "pack_sha256": "e5decd03631d4c82cc2d68a0b49330dd29163408ba66cdb3c5a3f5a56939ee73",
+  "recipe": {
+    "path": "build/web-prod-20261023/prepare-warm.py",
+    "sha256": "d48eb843d7e736622c4f72ca8e2b93f94612a2ebc94e44c8994965cdb9cbd7df",
+    "production_base_sha256": "6ed319435b0b745b53089863b431b592aa4cb92b304c5727a4b31710ee62f8f0",
+    "diff_exactly_root_relocation_plus_cache_insertion": true,
+    "all_original_release_assertions_preserved": true
+  },
+  "reuse": {
+    "assets_independently_reverified": 741,
+    "cached_files": 1497,
+    "source_sha256_settings_sha256_source_md5_destination_md5_copied_sha256_all_match": true,
+    "engine_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f",
+    "full_serial_import_and_export_completed": true,
+    "import_seconds": 5.79,
+    "export_seconds": 7.04
+  },
+  "pack": {
+    "entry_count": 1784,
+    "added_or_removed_entries": 0,
+    "changed_entries": [
+      ".godot/exported/133200997/export-03968e25061fff4f6f7323488227e8ef-customize.scn",
+      ".godot/exported/133200997/export-05de75f9dfcb6bfde76b9965ad490be3-runner_day_signal_pylon_v1.scn",
+      ".godot/exported/133200997/export-1302cfc07397fdf7ce7502d50c0fed6c-leaderboard.scn",
+      ".godot/exported/133200997/export-169a6a2cbc3111173e8e7c2330683678-title.scn",
+      ".godot/exported/133200997/export-436bc0793428049cc0ba68ef5144e958-controls.scn",
+      ".godot/exported/133200997/export-43a2ec361f63b485f35a45cdee1d695f-runner_day_iceberg_cluster_v1.scn",
+      ".godot/exported/133200997/export-45ddf8a7ff6ee09e1798e317c07890ea-race.scn",
+      ".godot/exported/133200997/export-49114eafc7e23664a90ba16f932e544d-cosmetic_shop.scn",
+      ".godot/exported/133200997/export-4d5f6d6a6574e84e8e64c1af7ce01b73-achievements.scn",
+      ".godot/exported/133200997/export-64421cbc2d058d726601f6dbcedcd555-settings.scn",
+      ".godot/exported/133200997/export-904bc245103761507ca130d7fb9acfc1-main.scn",
+      ".godot/exported/133200997/export-9699a2a6423c9311a6626860b48fd503-runner_day_deck_kerb_c_v1.scn",
+      ".godot/exported/133200997/export-c18b555e0426141d8710d37a57325f4c-mode_select.scn",
+      ".godot/exported/133200997/export-d1bd54a73e748befc34c8823b90f0791-runner_day_deck_kerb_v1.scn",
+      ".godot/exported/133200997/export-e1f24802ffe9d7c23ff0e786d1059468-credits.scn",
+      ".godot/exported/133200997/export-e69d9df72280bf4451ff7d2f9e6147d1-runner_day_deck_kerb_b_v1.scn",
+      ".godot/exported/133200997/export-eb5af2b7fb65a65c74c1bcf59f18eeec-runner.scn",
+      ".godot/exported/133200997/export-ece8630bd382a8cadc76f40c3c277210-runner_day_research_lab_v1.scn",
+      ".godot/exported/133200997/export-f47f7d670953862d9d781ab785fd547c-main_menu.scn",
+      ".godot/exported/133200997/export-fc2f08eb6d70ff0733783ddb151953c4-results.scn",
+      "assets/art/art_manifest.json",
+      "scripts/utilities/game_config.gdc"
+    ],
+    "exact_current_art_manifest_present": true,
+    "manifest_sha256": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5",
+    "changed_compiled_scripts": [
+      "scripts/utilities/game_config.gdc"
+    ],
+    "converted_scene_limitation": "20 binary Godot scene outputs differ between exports; all copied assets/data/scenes/scripts/addons/project source bytes independently match current source except declared BUILD_ID stamp. No byte-identical converted-scene claim; ordinary release browser smoke remains required."
+  },
+  "runtime_source": {
+    "all_current_scripts_and_scenes_match_isolated_project_except_exact_build_id_stamp": true,
+    "normal_audio": true,
+    "qa_bridge": false,
+    "ordinary_release_assertions_unchanged": true,
+    "all_copied_runtime_source_files_verified": 1248,
+    "only_source_derivation": [
+      "scripts/utilities/game_config.gd"
+    ]
+  },
+  "limits": "Read-only code/artifact verification; no engine, test rerun, browser or publication. Ordinary release browser smoke remains coordinator gate.",
+  "cleanup": "No processes or scratch trees created."
+}

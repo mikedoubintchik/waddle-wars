@@ -1,0 +1,99 @@
+{
+  "assignment_id": "WW-20261023-PLAYTEST-CHALLENGES",
+  "revision": "r1",
+  "worker": "/root/playtest_challenges",
+  "status": "implemented_pending_coordinator_validation",
+  "created_at": "2026-10-23T20:57:13.741383+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "baseline_runtime_sha256": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "source_identity": "af88b26de88afabd961d82035b2cfc5daaefffb7d8ac4419f73fb6780c2655bd",
+  "assignment_diff_sha256": "291a7c10807ec8177b3258d12810d2ada19ac6cc6e063e90d39eca91471ea5fb",
+  "changed_files": [
+    {
+      "path": "scripts/runner/runner_missions.gd",
+      "before_sha256": "ce0a58666562c3bae82a4e0be7dbe4be8e28ce6d836c657dfbe276cdbef65420",
+      "after_sha256": "f37965757ba473a2cc0f431601aedc9203ca246decf1bd326d78429332f2040f",
+      "bytes": 32593
+    },
+    {
+      "path": "tests/runner_repeat_play_test.gd",
+      "before_sha256": "bebe8ae0f8cd32679f646f3544596d01e115bd0bc845af9cd5713cdd9188675c",
+      "after_sha256": "f5038e4b902f02933d99072e6e9198cb6fc652c9c316cff59f991bd012a277b3",
+      "bytes": 22936
+    }
+  ],
+  "cause_findings": [
+    {
+      "issue": 1,
+      "finding": "No pickup accounting defect found in traced path. 150 is the second starter board cumulative fish_total target. HUD omitted cumulative scope on completed rows, allowing current-run fish15 and cumulative150 completion to appear contradictory. Owner save not inspected; this is source-supported explanation, not a reconstruction of their exact run.",
+      "path": [
+        "RunnerTrack.RunnerFish.collect(): one-shot value; repeated overlap returns0",
+        "RunnerPlayer._resolve_overlaps(): only positive pickup values emitted",
+        "RunnerGame._on_fish_collected(value): same value increments run fish and feeds missions.note_fish(value)",
+        "RunnerMissions.note_fish(): positive pickup delta only",
+        "note_run_ended(): ignores fish total; board rewards/lifetime stats never feed note_fish()"
+      ],
+      "fix_owner": "/root/playtest_hud",
+      "copy_contract": "Collect150 fish total / FISH TOTAL remain explicit, including completed row; one-run goals use this run."
+    },
+    {
+      "issue": 2,
+      "finding": "Fresh onboarding already guaranteed jump15 before second-board slide15. Saved/random boards could display an unfinished slide ahead of an unfinished jump.",
+      "fix": "rows() uses a cached presentation array to put active jumps before active slides. Authoritative saved slot order, IDs, counts, targets and rewards remain unchanged.",
+      "preservation": "Existing partial, completed, custom and valid stage-two slide goals remain intact. No new save marker or migration. No claim that existing slide-only board is reset to a jump board."
+    }
+  ],
+  "regression_coverage_added": [
+    "135 prior-run pickups +14 current remains incomplete149; +1 completes150 exactly once",
+    "run-end totals/replay, wallet grants, lifetime stats, nonpositive feed values cannot credit pickups",
+    "reload/retry does not reannounce completed goal; board rollover starts fish at0; one-run goal resets",
+    "fresh starter jump\u2192slide progression across8 seeds remains stable through reload",
+    "early saved stage-two slide retains identity/progress, including partial, earned and custom goals",
+    "persisted mixed jump/slide board displays jump first but stores/feed-updates original slots"
+  ],
+  "actual_checks": [
+    {
+      "name": "Scoped original/current diff and source inspection",
+      "status": "complete",
+      "passed": null,
+      "failed": null
+    },
+    {
+      "name": "git diff --check scoped to changed files",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "name": "Direct whitespace inspection of untracked test and runtime",
+      "status": "pass",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "name": "Engine/import/export/browser/test execution",
+      "status": "not_run",
+      "reason": "Coordinator owns serialized final batch; worker explicitly prohibited from starting these."
+    }
+  ],
+  "required_local_test_labels": [
+    "runner_repeat_play",
+    "runner_pacing_calibration",
+    "runner_repeat_play_ui",
+    "mission_map_progression"
+  ],
+  "restored_unchanged": {
+    "scripts/runner/runner_mission_pacing.gd": "a2ebda35e86ff4f3a9125979d8a8c6b405aa265dfd7ac81b13cf328acc6f33e6"
+  },
+  "validation_gaps": [
+    "New regression assertions not executed yet. Await coordinator final suite and visual acceptance.",
+    "No owner save/device data used; cumulative interpretation remains source-supported diagnosis."
+  ],
+  "cleanup": {
+    "processes_or_servers_started": 0,
+    "builds_or_exports_started": 0,
+    "browser_tabs_opened": 0,
+    "source_and_evidence_deleted": 0,
+    "temporary_before_copies": "/tmp/ww-playtest-challenges-before plus /tmp/ww-playtest-challenges-before.json retained for exact worker diff; remove after coordinator disposition if no longer needed.",
+    "broad_cleanup": "Not performed; unrelated to owned code task."
+  },
+  "next_step": "Coordinator runs required local labels in final batch; inspect cumulative labels and jump-first presentation in integrated HUD comparison. No deployment performed."
+}

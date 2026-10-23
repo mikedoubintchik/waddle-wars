@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "utc": "2026-10-17T05:07:05.685888+00:00",
+  "version": "1.1.0",
+  "runtime_fingerprint": "96e191e43bb05303e360777192d735019ab8072ce191a3bc399a33fe4286df83",
+  "web": {
+    "state": "live_public_game_verified",
+    "url": "https://play.waddlewars.io/",
+    "build_id": "web-20261017-897540db34de",
+    "root_sha256": "a28b3934c2ed492ac18cdbe612f89430cd62550086e1d723529e7e0e59119b71",
+    "rollback_sha256": "256c26eabdeecbd57cdd9a41c3b2aa4091f36bd77b217a9469678a80400a8953",
+    "cache_control": "no-store",
+    "full_pack_and_all_assets_https_sha_verified": true,
+    "qa_bridge": false,
+    "public_actual_run": "451m run completed; ordinary Run Again renders current rear Emperor and visible powder banks at33m gap; current faster gait remains source-pinned",
+    "public_screenshot_sha256": "6b390cf58378c0c4ae73647d4a4163aa1ffa552aa564acc1afa1fe086d2f28d3"
+  },
+  "android": {
+    "state": "Google Play production update in review",
+    "version": "1.1.0",
+    "version_code": 45,
+    "aab_sha256": "944670a578da613e74cc1568a1968687fbc20e4b455116ba08dbe64f16ac80c4",
+    "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b45-20261017",
+    "review_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/publishing",
+    "managed_publishing": true,
+    "production_public_version_still": "1.0.0 (40) until Google review and managed publish complete",
+    "device_support_lost": 0,
+    "warnings": [
+      "No deobfuscation file; R8/proguard optimization not enabled",
+      "Native debug symbols not uploaded"
+    ],
+    "native_qa_signer_is_not_Play_signer": true
+  },
+  "validation": {
+    "runtime_fingerprint": "96e191e43bb05303e360777192d735019ab8072ce191a3bc399a33fe4286df83",
+    "version": "1.1.0",
+    "android_build": 45,
+    "android_aab_sha256": "944670a578da613e74cc1568a1968687fbc20e4b455116ba08dbe64f16ac80c4",
+    "web_build": "web-20261017-897540db34de",
+    "checks": {
+      "prior_full_game_groups_passed": 171,
+      "prior_release_tool_tests_passed": 619,
+      "prior_gallery_tests_passed": 26,
+      "prior_worker_tests_passed": 20,
+      "avalanche_runner_groups_passed": 56,
+      "final_bank_affected_groups_passed": 8,
+      "version_native_tests_passed": 161,
+      "version_settings_tests_passed": 1255,
+      "final_gallery_views_accepted": 134,
+      "pending_gallery_views": 0
+    },
+    "scope_note": "Prior broad groups precede avalanche changes; 56 runner groups plus 8 final bank groups validate affected game code. Final version-only changes rerun native/settings groups and refresh full catalogue. All affected hashes bound in evidence.",
+    "known_gaps": [
+      "Historical duplicate-geometry surface comparison skipped because historical --baseline-dir unavailable; current geometry unchanged.",
+      "Dusk raster diagnostic covers 4 of 6 surfaces, not full shader coverage.",
+      "Native smoke uses emulator and test signer, not Play-delivered APK."
+    ],
+    "ci_workflows": [],
+    "remote_ci_dispatched": false,
+    "web_production_promoted": true,
+    "android_review_submitted": true,
+    "web_public_index_sha256": "a28b3934c2ed492ac18cdbe612f89430cd62550086e1d723529e7e0e59119b71",
+    "native_smoke_receipt_sha256": "8def6007aba3c6b78be9af2380b0948b79530e4fafd736c4eb7fcb30b30b83dc"
+  },
+  "approved_waddle_source_sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+  "gallery": {
+    "accepted": 134,
+    "pending": 0,
+    "plan_id": "c69dce6d7c16c302a7935c9431b3f46053c389fbeef15e4daf6504c6abc70ac8",
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/avalanche-reference-fix-20261016/gallery",
+    "archive_state": "Local evidence only; no new Drive archive/CURRENT published"
+  },
+  "evidence": {
+    "build/avalanche-reference-fix-20261016/web-110-staged-results.jpg": "903b7c7e2c03027c067c0e9de401185828d1c5806241528f3eab3ac71e09ae02",
+    "build/avalanche-reference-fix-20261016/play-110-in-review.jpg": "175df8c6a7e21b23255ef31bbd4fc6a355d4997f54ecba9bed6fb871cc3192f9",
+    "build/avalanche-reference-fix-20261016/android-110-smoke-receipt.json": "8def6007aba3c6b78be9af2380b0948b79530e4fafd736c4eb7fcb30b30b83dc",
+    "build/avalanche-reference-fix-20261016/validation-110.json": "894c1282068ffb1d5bb205879cd33ba0612cf5b3eb7be261a423b6efb8571769",
+    "build/avalanche-reference-fix-20261016/web-110-public-game.jpg": "6b390cf58378c0c4ae73647d4a4163aa1ffa552aa564acc1afa1fe086d2f28d3"
+  },
+  "ios_app_store_build44_review_queue_untouched": true,
+  "paid_packs_still_gated": true,
+  "no_remote_ci_run": true,
+  "no_unique_media_deleted": true,
+  "cleanup_receipt": "2026-10-17-build-storage-cleanup.json"
+}

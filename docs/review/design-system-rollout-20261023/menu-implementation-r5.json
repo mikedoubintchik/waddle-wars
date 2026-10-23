@@ -1,0 +1,151 @@
+{
+  "assignment": "WW-20261023-UI-MENU-IMPLEMENT",
+  "revision": "r5",
+  "recorded_at": "2026-10-23T19:11:46.069089+00:00",
+  "status": "source frozen; coordinator native and final actual visual review pending",
+  "prior_receipt": {
+    "path": "docs/review/design-system-rollout-20261023/menu-implementation-r4.json",
+    "sha256": "acde88de0c6b01b5bdb80adb326f4cfdf32415c9fd3e68d74cf1098a0f429d8c",
+    "preserved": true
+  },
+  "changed_since_r4": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "624852ea22f0427fe03af4d412aa5ccfa55bd9757c3f563a390243b0aff5522d"
+    },
+    {
+      "path": "tests/achievement_detail_reference_test.gd",
+      "sha256": "f60864e4f9ec7fe03544ad7d626fc206a75313d92a7737818d0d224d88387808"
+    }
+  ],
+  "scope_fingerprint": "7c846abac330e6f8d8fe7a6f1403e33b535a677afe6fbfb0ae99bc079c756fb0",
+  "evidence": {
+    "path": "qa_shots/design-system-rollout-20261023/checks/native-r4-retry.log",
+    "sha256": "6c006da9d4e0fa42e1b7ce2dfc84f8d6f420b930510d4726f07973f7ba148e53",
+    "batch_summary": "14 passed, 6 failed; menu owns exactly 3 failed suites",
+    "owned_failures": [
+      {
+        "suite": "achievement_detail_reference",
+        "passed": 1404,
+        "total": 1470,
+        "obsolete_ceiling_failures": 64,
+        "real_description_failures": [
+          "runner_near_gold",
+          "runner_near_diamond"
+        ],
+        "reason": "The previous tile-relative font ceiling is below the accepted 18px-at360 objective floor. Narrow portrait near-miss goals also exceed the unchanged three-line maximum."
+      },
+      {
+        "suite": "menu_composition_fidelity",
+        "passed": 240,
+        "total": 241,
+        "viewport": [
+          800,
+          1422
+        ],
+        "detail_rect": [
+          28,
+          1000,
+          732,
+          453
+        ],
+        "bottom_overflow_logical": 31,
+        "reason": "Large badge and reward columns force the now-readable Fish Finder heading onto a second line; selected detail exceeds first viewport."
+      },
+      {
+        "suite": "runner_repeat_menu",
+        "passed": 198,
+        "total": 199,
+        "output_pixels": [
+          430,
+          932
+        ],
+        "viewport": [
+          800,
+          1733
+        ],
+        "safe_insets": [
+          24,
+          109.707085,
+          24,
+          63.22103
+        ],
+        "card_stack_height": 521,
+        "scroll_height": 514,
+        "bottom_overflow_logical": 7,
+        "reason": "Recorded safe-area fixture has insufficient inter-card whitespace budget after the support type floor increase. Narrow360 fixture passes."
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "file": "scripts/ui/main_menu_premium.gd",
+      "change": "Tall portrait mission-card gap factor 0.006 to0.0035; short portrait and desktop unchanged. At the failed1733logical height, gap10 to6 reclaims8logical across two gaps, yielding predicted513-high card stack inside514-high viewport.",
+      "preserved": [
+        "all text fonts and copy",
+        "card top/bottom painted insets",
+        "mission frame and map/plaque positions",
+        "pinned reward panel",
+        "Run action height/position reservation",
+        "all-card enclosure assertion"
+      ]
+    },
+    {
+      "file": "scripts/ui/achievements_premium.gd",
+      "change": "Portrait selected-detail badge/reward width reservations .65/.60 to.45/.45 tile; row gap18 to12. Desktop unchanged. Copy receives recovered horizontal width; row and existing artwork remain.",
+      "preserved": [
+        "20px-at360 heading",
+        "18px-at360 objective",
+        "16px-at360 progress",
+        "catalog text, targets, progress and XP",
+        "opaque card insets",
+        "original three-line description bound",
+        "all reward and explanation enclosure assertions"
+      ]
+    },
+    {
+      "file": "tests/achievement_detail_reference_test.gd",
+      "change": "Portrait body-size test now checks18 through19 physical pixels at360width, retaining a narrow ceiling to detect repeated scaling. Desktop retains existing tile-relative ceiling. Existing description line and enclosure assertions unchanged; added failure-only geometry diagnostics."
+    }
+  ],
+  "non_engine_measurement": {
+    "tool": "Pillow font advances and greedy word wrapping, supporting estimate only",
+    "font": "assets/fonts/LilitaOne-Regular.ttf",
+    "narrow_width": 444,
+    "narrow_copy_width_approx_before": 150.3,
+    "narrow_copy_width_approx_after": 197.1,
+    "near_diamond_lines_before": 4,
+    "near_diamond_lines_after": 3,
+    "standard_width": 800,
+    "standard_copy_width_approx_before": 364.7,
+    "standard_copy_width_approx_after": 459.3,
+    "fish_heading_lines_before": 2,
+    "fish_heading_lines_after": 1,
+    "limitation": "Uses conservative800XP reward width, wider than actual maximum300XP. Does not replace Godot container, font shaping or viewport acceptance."
+  },
+  "verification": {
+    "assigned_diff_whitespace": "pass",
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "captures": 0,
+    "runtime_acceptance": "pending"
+  },
+  "required_coordinator_checks": [
+    "achievement_detail_reference",
+    "menu_composition_fidelity",
+    "runner_repeat_menu",
+    "home_missions_fidelity",
+    "mission_map_progression",
+    "menu_fidelity"
+  ],
+  "visual_followup": [
+    "Achievements initial full viewport at short portrait and selected near-miss diamond at narrow portrait",
+    "Missions complete3-card board with430x932 recorded safe area and360x780",
+    "Compare approved objective component typography; no target regeneration"
+  ],
+  "coordination": "Root confirmed full batch complete before freeze. ui_refs informed of narrow decorative-column/gap correction; no reference edits requested."
+}

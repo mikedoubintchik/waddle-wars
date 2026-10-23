@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T02:04:36.071574+00:00",
+  "status": "reference_v6_ready_awaiting_user_visual_approval",
+  "user_feedback": "no, it's not good. i think we need to adjust the reference. the penguin pauses at the ends of the waddle, but it should be smooth back and forth",
+  "url": "http://127.0.0.1:60254/penguin-reference-v6-20261017/index.html",
+  "change": "Replace V3 finite body-roll holds with 8-degree sine: sin(tau*(phase-.08)); footwork/model/material/camera unchanged",
+  "old_hold_seconds_per_side": 0.336,
+  "old_total_hold_fraction": 0.56,
+  "new_finite_hold_seconds": 0,
+  "duration_seconds": 1.2,
+  "frame_count": 36,
+  "fps": 30,
+  "reference_user_approved": false,
+  "in_game_user_approved": false,
+  "runtime_changed": false,
+  "deployed": false,
+  "earlier_originals_preserved": true,
+  "browser": {
+    "normal_speed_dropped_frames": 0,
+    "normal_speed_sample_seconds": 1.5,
+    "all_requested_speeds_work": true,
+    "speed_controls": [
+      1,
+      2,
+      3
+    ],
+    "high_speed_drops_recorded_in_sidecar": true
+  },
+  "archive": {
+    "status": "local originals and sources preserved; Drive upload/readback pending",
+    "current_pointer_changed": false
+  },
+  "files": [
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/render_reference.py",
+      "sha256": "0631036064378b8bca939f30f82bfeb83393a6e6f950bf856fbbce2a97933a9d",
+      "bytes": 11263
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/encode_reference.py",
+      "sha256": "7facb7e667e91786ac2256d84e669436eb39adb803d6d83ae7b11355227e13dd",
+      "bytes": 2181
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/recipe-change-receipt.json",
+      "sha256": "6764623c25eb8cfedb113ccb104bd508110da41759a0a3560cecd730c9b5831a",
+      "bytes": 412
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/reference-kinematic-audit.json",
+      "sha256": "9d5fb7699ffbd19893379831a988a68784ff948573c860a7fb3ee2de8c487541",
+      "bytes": 2891
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/reference-receipt.json",
+      "sha256": "2972fff76441cd2d93e800de3e9c7a65a7db318a94e95e357f77cc784dd26f7a",
+      "bytes": 23208
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/comparison-receipt.json",
+      "sha256": "3d90f621bc6cfb849c5968bb6946955e3340fdc54f033a7c4c0fd9d217c6048b",
+      "bytes": 13746
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/waddle-reference.mp4",
+      "sha256": "ca807b0878c6a8d6cd1724f63e979fa17a04a23ab224b7266df672e4950c6d0c",
+      "bytes": 130844
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/comparison.mp4",
+      "sha256": "48376fb8cfd7f3f3a583deae62a11c8fa096b681738a07988f50defb6d1755eb",
+      "bytes": 258910
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/studio-review.jpg",
+      "sha256": "3ead103846a5fb4f10d9be14f1233ce83bb890f0b6b16772024470fd22f13a26",
+      "bytes": 362280
+    },
+    {
+      "path": "qa_shots/penguin-waddle-reference-20261016/v6/studio-review.json",
+      "sha256": "f5138c8690c69776095c4831650638e76ed8777f4c8c5b7900bb4316dc931ec9",
+      "bytes": 1180
+    }
+  ]
+}

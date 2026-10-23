@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "finalized_at_utc": "2026-10-14T15:33:54.573728+00:00",
+  "reviewer": "purchase_flow_audit",
+  "status": "PASS_FOR_BOUNDED_NATIVE_IOS_ON_MAC_TEST_STORE_WORKFLOW",
+  "summary": "Actual native iPhoneOS ARM64 game runs with Metal on Apple-silicon Mac, using the shared CommerceClient and official native RevenueCat SDK Test Store. Three purchases, cancellation/failure, explicit paid-cache clear then Restore, account isolation, persisted ownership after rebuild/relaunch, and sampled 3D outfit gameplay verified. Stock-GLES iOS Simulator cold startup remains failed and separately preserved.",
+  "platform_scope": {
+    "native": true,
+    "engine": "Godot native iPhoneOS ARM64",
+    "execution_host": "Apple-silicon Mac Designed for iPad/iPhone",
+    "renderer": "mobile/Metal",
+    "main_viewport_3d_scale": 1.0,
+    "simulator": false,
+    "webview": false,
+    "catalyst": false,
+    "physical_iphone_ipad": false,
+    "store": "RevenueCat official native SDK Test Store; no charges",
+    "apple_storekit_sandbox": false,
+    "production_purchase": false
+  },
+  "final_artifacts": [
+    {
+      "file": "WaddleRevenueCatTest",
+      "bytes": 130796336,
+      "sha256": "99c22abff9e5718d4bb34e0591a6c509a8c0617482686dca2f1a225b18e9bc32"
+    },
+    {
+      "file": "WaddleRevenueCatTest.pck",
+      "bytes": 459203480,
+      "sha256": "646a34bd0177c1410e4b5a647abb1fe96c1a5c194cb4e0fcf910f0106baaea83"
+    },
+    {
+      "file": "Info.plist",
+      "bytes": 2224,
+      "sha256": "7a9d98145051082d74a09d320e89577210bc791a0eda2e8e1355918478fb20aa"
+    }
+  ],
+  "gallery_plan_id": "b23604122fa2519e8731c51a8c124c2cd5d8010f142136d1529ef0873bbeb635",
+  "bindings": {
+    "original_purchase_artifact": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/actual-runtime-binding.json",
+      "bytes": 5804,
+      "sha256": "3db7556ee4d0e3f19398d3bfe816e693547be6a8f17efad898116450d33bc68f"
+    },
+    "final_rebuilt_artifact": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/actual-runtime-binding.json",
+      "bytes": 60294,
+      "sha256": "376ea40a9715db04c9153f8be5ec66fc2d142b6d84f40674e8857ba73941c12b"
+    },
+    "final_relaunch": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/relaunch-runtime-binding.json",
+      "bytes": 2431,
+      "sha256": "26ec9638dfcbb923b9783590952d9ff75c335e5387f190b85acc3391b82ef277"
+    },
+    "all_current_runtime_sources": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/current-runtime-source.json",
+      "bytes": 171812,
+      "sha256": "a4e0efaa1b476dae692d506a51dcef1ede788f8806f06b469599be2b54b7bf92"
+    },
+    "source_check": {
+      "runtime_files_matched_frozen_plan": 1277,
+      "candidate_gameplay_text_files_matched_root": 224,
+      "mismatches": 0
+    }
+  },
+  "artifact_sequence": "New purchases/cancel/failure/firstRestore/isolation occurred on original Metal artifact. Final rebuild changed Shop input hit-testing; shared commerce client/adapter unchanged. On final artifact, paid ownership persisted and actual cache-clear/SDKRestore was repeated after gameplay with positive fish balance. No assertion of fresh repurchase on final rebuilt PCK.",
+  "billing": {
+    "first_stage": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/billing-stage-review.json",
+      "bytes": 19158,
+      "sha256": "2f896416866db6f41bc86a0bce6780097d05338c37d608795e6ee996f8564bcb"
+    },
+    "three_purchase_products": [
+      "cozy_expedition",
+      "research_crew",
+      "aurora_celebration"
+    ],
+    "official_popup_prices": [
+      "$2.99",
+      "$3.99",
+      "$4.99"
+    ],
+    "cancellation_no_grant": true,
+    "failure_no_grant": true,
+    "A_all3_B_empty_isolation": true,
+    "final_restore": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/final-restore-scalar-review.json",
+      "bytes": 5282,
+      "sha256": "072bfd4e95f80df00b81ceb7c4a9f53e26af6bca5cbfb5cf857df0c4eeda3696"
+    },
+    "final_provider": {
+      "A": [
+        "aurora_celebration",
+        "cozy_expedition",
+        "research_crew"
+      ],
+      "B": []
+    },
+    "fish_before_and_after_final_restore": 137,
+    "species_count_before_and_after_final_restore": 4,
+    "earned_hash_unchanged_final_restore": true,
+    "first_stage_balance": "Fish0 and original1earned item preserved through purchases,Restore and isolation."
+  },
+  "provider_readbacks": [
+    {
+      "path": "qa_shots/ios-native-coldstart-20261014/provider/before.json",
+      "bytes": 964,
+      "sha256": "23d5fd0b84925bcc99bcadf39c9225096db9f2da03aa015a7f15662b4111c5c9"
+    },
+    {
+      "path": "qa_shots/ios-native-coldstart-20261014/provider/after-cancel-fail.json",
+      "bytes": 1200,
+      "sha256": "9507d2f05f8e2a0c6053c5bcec59eadee2e6706a30e416d1305d6159bfd347e9"
+    },
+    {
+      "path": "qa_shots/ios-native-coldstart-20261014/provider/after-three-native-purchases.json",
+      "bytes": 2818,
+      "sha256": "bd1f882e05931d65a0f38028b943c5d041c238ed02674f7f8dfcf8a19ee1a862"
+    },
+    {
+      "path": "qa_shots/ios-native-coldstart-20261014/provider/after-final-native-restore.json",
+      "bytes": 2818,
+      "sha256": "b227df30891b5d86ef79112217c4cd396f0bf43d9e87eb729c1e848851a71cfd"
+    }
+  ],
+  "gameplay_load_observations": {
+    "first_observed_Metal_process": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/runtime-stage-snapshot-01.json",
+      "bytes": 61943,
+      "sha256": "513f9ba4d47c2bff66c8903064efe8e8e543cb30cfe1b6dd4cebc2627db494b4"
+    },
+    "final_rebuilt_process": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/runtime-observation-01.json",
+      "bytes": 475685,
+      "sha256": "0d48039ad61a1b992e2f89f6b716b927c7f57e1d8778e2abc676e32f3652823e"
+    },
+    "species_relaunch": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/relaunch-species-observation.json",
+      "bytes": 194931,
+      "sha256": "0bde6d9790c7040583a1b4e6db66c28c974a56205c70b0b09ae625858607d4f6"
+    },
+    "final_rebuilt_first_run_build_ms": 13112,
+    "final_rebuilt_later_runs_build_ms": [
+      1933,
+      1807
+    ],
+    "species_relaunch_runs_build_ms": [
+      2829,
+      2018,
+      1637
+    ],
+    "no_observed_loading_recovery_in_final_processes": true,
+    "limits": [
+      "build_finished precedes final presentation/countdown; first running times are separately recorded.",
+      "Rebuild/relaunch retained prior app container/cache; these are process/first-entry timings, not an empty-driver-cache benchmark.",
+      "No timeout, resolution or art reduction used in this accepted Metal route.",
+      "Unsupported mouse_get_position warning observed; no script/crash/fatal markers in bounded final logs."
+    ]
+  },
+  "native_visual_review": {
+    "receipts": [
+      {
+        "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-visual-review-v1.json",
+        "bytes": 13551,
+        "sha256": "17cf13b31ecf4e4fdd27cf364a1a9a728dcb6bf6eb7b9769ebc3413c79eea137"
+      },
+      {
+        "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-visual-review-v2-supplement.json",
+        "bytes": 9788,
+        "sha256": "3002dbe904bbedd473770817caf95362f851b4c4cc51a5146c5807ac5651be85"
+      },
+      {
+        "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-visual-review-v3-supplement.json",
+        "bytes": 11114,
+        "sha256": "049c3330e5049f5025f0f996b4204055bfda1a54f60e69222e3da5da7f86df26"
+      },
+      {
+        "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-visual-dimensions-correction.json",
+        "bytes": 20310,
+        "sha256": "44c2eaddc70f5fb9f8f0597b7a0ad37c4f6a92de471841ff04cc0becf89bcbd3"
+      }
+    ],
+    "dimensions_correction_authoritative": true,
+    "decoded_original_format": "JPEG payload despite .png filenames",
+    "decoded_original_dimensions": [
+      1838,
+      1348
+    ],
+    "original_bytes_unchanged": true,
+    "referenced_evidence_hashes_verified": 40,
+    "counts": {
+      "native_action_candidate_originals_inspected": 27,
+      "accepted_for_bounded_visible_scope": 19,
+      "rejected_for_outfit_or_action": 8,
+      "wardrobe_illustrations_reviewed_ui_only": 3,
+      "reviewed_species": 4,
+      "selected_species_outfit_combinations": 6
+    },
+    "coverage_by_combination": {
+      "emperor/cozy": [
+        "upright_run",
+        "belly_slide"
+      ],
+      "emperor/research": [
+        "upright_run",
+        "airborne_jump",
+        "belly_slide"
+      ],
+      "emperor/aurora": [
+        "upright_run",
+        "airborne_jump"
+      ],
+      "little_blue/aurora": [
+        "upright_run",
+        "airborne_jump",
+        "belly_slide"
+      ],
+      "macaroni/aurora": [
+        "upright_run",
+        "airborne_jump",
+        "belly_slide"
+      ],
+      "rockhopper/research": [
+        "upright_run",
+        "airborne_jump",
+        "belly_slide"
+      ]
+    },
+    "acceptance_scope": "Inspected native gameplay originals cover all4 reviewed species across6 selected species/outfit combinations: Emperor Cozy/Research/Aurora, LittleBlue Aurora, Macaroni Aurora, Rockhopper Research. Accepted only for no obvious clipping/floating/detachment on visible rear/rear-quarter surfaces at normal gameplay framing.",
+    "limitations": [
+      "Emperor Cozy clearly airborne still not captured/accepted",
+      "Emperor Aurora belly-slide still not captured/accepted",
+      "Native6 selected combinations are not all12 species/paid-outfit combinations",
+      "Front surfaces, hidden bowtie/lenses and every continuous animation phase not established",
+      "Earlier40 accepted views were Web; not recounted as native",
+      "Species fixture is not earned or paid acquisition evidence"
+    ],
+    "earlier_web40_not_recounted_as_native": true
+  },
+  "species_fixture": {
+    "receipt": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/species-visual-fixture.json",
+      "bytes": 8187,
+      "sha256": "4de5fd007a799fc7b7e4795b1b8a05fef9460402e25471deb03246cc7f8338e7"
+    },
+    "scope": "Only appended body_snowy/body_rockhopper/body_macaroni while game quit. Fish62, commerce, wallet, equipment and all24 other fields invariant. Raw save/backup private, excluded from archive.",
+    "acquisition_claim": "Visual fixture only; these3 species are not paid or earned acquisition evidence. Packs were genuinely purchased through Test Store."
+  },
+  "native_navigation": {
+    "Shop_Back": "Root performed actual native Back tap after final rebuild; destination original shows Base Camp. Prior bug reproduced with real GUI pointer fixture and fixed.",
+    "original": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/shop-back-tap-passed.png",
+      "bytes": 650460,
+      "sha256": "9f7b3b1c8d5ad538f32229b722d97a17466567db4101cb103db543011c9484e0"
+    },
+    "persistence_original": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/purchases-persist-after-rebuild.png",
+      "bytes": 612613,
+      "sha256": "c868211e7db25e7ca6483551a35571eec4f9b07860b22a1030434429a6e22dba"
+    },
+    "fixture_validation": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/shop-back-fix-validation.json",
+      "bytes": 2608,
+      "sha256": "b3eadc62b57cc7dc05e307e110d0a97a746241e94fd3d4eace45a39c3502d9ed"
+    },
+    "historical_pending_note_superseded": "Shop fix receipt predates final native rebuild; its pending-native line is superseded only by this final navigation evidence.",
+    "input_scope": "Native touch/mouse-as-touch flow on Mac; not physical multitouch-device validation."
+  },
+  "local_validation": {
+    "warmup_recovery_presentation": {
+      "path": "qa_shots/ios-native-coldstart-20261014/diagnostics/local-validation.json",
+      "bytes": 2327,
+      "sha256": "2cc88258a23f54780ae7a50979031fadae08f949292fd40c597c52a648a25644"
+    },
+    "shop": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/shop-back-fix-validation.json",
+      "bytes": 2608,
+      "sha256": "b3eadc62b57cc7dc05e307e110d0a97a746241e94fd3d4eace45a39c3502d9ed"
+    },
+    "pass_counts": {
+      "initial_visual_warmup": 130,
+      "scene_router_recovery": 123,
+      "scene_router_presentation": 68,
+      "runner_covered_world": 62,
+      "native_revenuecat_server": 8,
+      "shop_reference_bounds": 351,
+      "shop_functionality": 193
+    },
+    "fail_counts": 0,
+    "not_run": "Windowed scene_router_initial_warmup fixture remains unrun in historical local-validation receipt; actual native rendering/gameplay observations provide separate evidence, not a claim that fixture ran."
+  },
+  "preserved_failure": {
+    "receipt": {
+      "path": "qa_shots/ios-native-coldstart-20261014/diagnostics/native-cold-failure.json",
+      "bytes": 4244,
+      "sha256": "7e95f347fe0e3d3e1d649ce682e4b279f94deb25131757591379131514df2aa2"
+    },
+    "status": "FAILED_STOCK_GLES_IOS_SIMULATOR_COLD_START",
+    "conclusion": "Isolated-batch warmup change alone insufficient on software GLES. Accepted native Metal-on-Mac route does not erase or relabel that failure."
+  },
+  "known_limits": [
+    "No physical iPhone/iPad run or Apple StoreKit sandbox purchase validated.",
+    "Native stills cover6 selected species/outfit combinations, not all12; rear/rear-quarter visible surfaces only.",
+    "EmperorCozy airborne still and EmperorAurora belly-slide still not accepted; rejected/misnamed/occluded originals remain historical.",
+    "No continuous full-animation acceptance inferred from stills.",
+    "Some changing challenge counters/text partially clip or wrap in individual frames; no general UI/performance certification.",
+    "Debug Test Store panel can overlay menu heading; it is hidden during running gameplay.",
+    "Raw provider responses, account IDs, credentials, raw save backups and private unified logs excluded.",
+    "Google Drive preservation/publication is a separate final gate; this local receipt alone is not archive completion."
+  ],
+  "evidence_freeze": {
+    "test_captures_complete_reported_by": "root",
+    "scalar_collector_stopped": true,
+    "collector_pid": 77876,
+    "frozen_event_log": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-test-events.jsonl",
+      "bytes": 31388,
+      "sha256": "f98a4e5e07430d8708be8a3a02f723446728cd1c62675d81c75010d7524b5553"
+    },
+    "frozen_latest_state": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/native-test-evidence.json",
+      "bytes": 24444,
+      "sha256": "fdc24986851615c470d0b946faf7456b8725fef9152c32c2e084e5471bdf74ce"
+    },
+    "final_original": {
+      "path": "qa_shots/ios-native-coldstart-20261014/native-metal/final-build/final-restored-after-gameplay.png",
+      "bytes": 587633,
+      "sha256": "dbabffcb6270a0dc717515165a20e4d322e056e104aca4da87721c327eb994d2"
+    },
+    "root_may_return_deliverable_to_Emperor_Cozy_after_test_freeze": true,
+    "no_runtime_source_edits_by_this_audit": true
+  }
+}

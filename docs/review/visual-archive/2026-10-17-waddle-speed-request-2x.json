@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "date": "2026-10-17",
+  "status": "cadence_change_requested_game_visual_review_pending",
+  "user_quote": "I think initial speed should be what is currently 2x",
+  "request": {
+    "waddle_cadence_multiplier_relative_to_previous_game_candidate": 2,
+    "new_viewer_default_playback_rate": 1,
+    "applies_to": "waddle-only game animation cadence",
+    "motion_shape_reference": "B / Draft 6",
+    "jump_slide_speed_change_requested": false
+  },
+  "preceding_game_candidate": {
+    "path": "qa_shots/penguin-waddle-b-20261017/final-media-manifest.json",
+    "sha256": "dbe2f176490209acb7b5329a4ac7ecd96e9d72180d79809d61392a5c2e6fbe4f",
+    "bytes": 6399
+  },
+  "selected_reference_approval": {
+    "path": "docs/review/visual-archive/2026-10-17-waddle-reference-selection-B.json",
+    "sha256": "55cdb84b3cb2a44665f2ba10118c114abb1f2aafcd2a256b0ccefbef94d47561",
+    "bytes": 1944
+  },
+  "selected_original_reference": {
+    "path": "qa_shots/penguin-waddle-reference-20261016/v6/waddle-reference.mp4",
+    "sha256": "ca807b0878c6a8d6cd1724f63e979fa17a04a23ab224b7266df672e4950c6d0c",
+    "bytes": 130844
+  },
+  "reference_original_bytes_unchanged": true,
+  "reference_comparison_ui_playback_rate": 2,
+  "new_fast_game_visually_approved": false,
+  "deployment_visually_approved": false,
+  "prior_receipts_and_media_preserved": true,
+  "drive_publication_performed": false
+}

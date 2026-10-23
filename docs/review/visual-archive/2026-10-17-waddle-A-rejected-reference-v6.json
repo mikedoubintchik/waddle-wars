@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T02:00:50.921271+00:00",
+  "user_feedback": "no, it's not good. i think we need to adjust the reference. the penguin pauses at the ends of the waddle, but it should be smooth back and forth",
+  "reviewed_candidate": "penguin-waddle-a-20261017",
+  "reference_previously_selected": "Draft3 / A",
+  "in_game_user_approved": false,
+  "status": "game_candidate_rejected_reference_revision_in_progress",
+  "rejected_candidate_preserved": true,
+  "next_reference": "Draft6 continuous lean based on Draft3",
+  "scope": "standalone reference only; no runtime edits or deployment",
+  "media_storage": "local originals preserved; new candidate Drive upload/readback pending"
+}

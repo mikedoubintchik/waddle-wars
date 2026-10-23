@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-UTILITY-IMPLEMENT-r6",
+  "status": "spacing-only correction frozen; parent native rerun pending",
+  "baseline_source_fingerprint": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+  "changed_files": {
+    "scripts/ui/settings_premium.gd": "bb5f45ddef59f58bb889c88cb251a779bb455a69b19083521b6b3d082d0dea76",
+    "scripts/ui/controls_menu.gd": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+    "scripts/ui/account_name_prompt.gd": "39b98ea22a90c9f3eb0554cbed4fed6419e080faea7e520d892721b5eb75b8c5",
+    "scripts/ui/save_progress_prompt.gd": "f63abceae8b94c64797097fbe82018d5d37ee2baa63b99028886a13eac5056be",
+    "scripts/ui/feedback_form.gd": "4ba2d1927724d8bfad3e4899c6a940f428e4b4b78c616ca49d094e4d27ac664b",
+    "scripts/ui/credits_premium.gd": "5f9349f9973614dfe4943af3844cc86fdee48f5fb30cda6d5e9e131d5c721dc4",
+    "tests/controls_binding_icons_test.gd": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+    "tests/settings_tabs_reference_test.gd": "4953a2c610eef6f27f279e391f9cc0770c487d3a38ae95ec8984168322905459",
+    "tests/utility_frontend_test.gd": "28434a28362609519dc614e8b8d28497d274ebb2f1a331bb250752975d607fa2",
+    "tests/feedback_form_test.gd": "be646c1ddabd578d11588fcae9b074931b035ec33a7d6b514e81b14801f3b09d"
+  },
+  "runtime_before_sha256": {
+    "scripts/ui/settings_premium.gd": "3be58e1522f264c0643f8216020b3266f5bfe9433cf5e6c98f6a2c01f566a836",
+    "scripts/ui/controls_menu.gd": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499",
+    "scripts/ui/account_name_prompt.gd": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+    "scripts/ui/save_progress_prompt.gd": "7622ee99d2580fe17a41d7f386658e8d1e8455fe2fa761f505dc41d0307a7cea",
+    "scripts/ui/feedback_form.gd": "e7eccf2d5c78220902e7ab1ccf4100831a9f703cf359ef6804fc1f14c89301f1",
+    "scripts/ui/credits_premium.gd": "a9f524e187530a631706899d809811530573016a8b89bd5f3f8eab51d754db8c"
+  },
+  "scope_diff_sha256": "16ac14ecac5bc292ee409a59ea0efdfd19d73e8952ba0a578ab9807073d9380b",
+  "diff_scope_note": "Git HEAD diff includes previously accepted dirty changes; before/after source SHA identifies this handoff without claiming the whole dirty diff is new.",
+  "outcomes": {
+    "U1": "Desktop slide explains short timed duration and airborne fast-fall; touch guide unchanged.",
+    "U2": "Phone Settings autosave/support captions16px and controls/auth/deletion helpers18px at360px output; account deletion action moves below text on portrait, returns beside it on desktop. Existing settings values and auth/deletion availability retained.",
+    "U3": "Name modal readable26/18/16 type and48px fields/actions, safe width minus24; existing focus-follow scroll retained. Signin442px card,28/18/16 text,56/48px actions, explicit natural short lines, callback/dismiss behavior unchanged.",
+    "U4": "Feedback phone inputs18px and labels/disclosure16px; reserves520px live-form budget and yields illustration height on shorter phones. Message content remains64px input with internal text scrolling; complete outer form has existing scroll fallback. Send/categories remain functional.",
+    "U6": "Credits phone20px section heading/18px real body, compact section rhythm; existing scroll exposes full attribution. Desktop section expansion retained."
+  },
+  "reference_metrics": "All phone px values are canonical360-wide, scaled by viewport width/360, producing21.5px body at430. Shared canvas scaling avoids unrelated host-window geometry in SubViewport tests. Reference worker notified directly.",
+  "actual_checks": [
+    {
+      "command": "git diff --check -- <9 changed source/test paths>",
+      "result": "pass",
+      "exit_code": 0
+    }
+  ],
+  "pending_checks": [
+    "controls_binding_icons",
+    "settings_tabs_reference",
+    "settings_account_reference",
+    "utility_frontend",
+    "save_progress_prompt",
+    "feedback_form",
+    "utility_final_bounds"
+  ],
+  "pending_checks_note": "No engine, test runner, import, export, browser or capture launched by worker. Existing save_progress and feedback suites inspected; assertions retained. Root owns combined native run and final screenshots.",
+  "test_changes": [
+    "Controls assertions reject held-slide wording and preserve air-drop/rebinding semantics.",
+    "Settings caption16/helper18 physical-output floors plus complete wrapped lines.",
+    "Utility frontend checks360/430/800-logical viewports: Name containment/readability/action size; Signin sequential contained roles; Feedback input/disclosure readability; Credits untruncated readable real text."
+  ],
+  "risks": [
+    "Larger Settings roles require parent native fit checks at constrained safe areas; no acceptance until those pass.",
+    "Name/Signin/Feedback caption font metrics changed; parent checks containment/rotation and final comparison.",
+    "Credits attribution remains scrollable; all content preserved."
+  ],
+  "cleanup": "No temporary media, caches, devices or archives created/deleted.",
+  "revision_correction": {
+    "previous_hashes": {
+      "scripts/ui/settings_premium.gd": "b28626459979ea027e54643ed2dddf055f57fe95d6c4e36571136c10cb4fe2d2",
+      "scripts/ui/save_progress_prompt.gd": "21a4ccf5a3518f198b5d8affabf76ec6eaa5bdb59b589ca6af527b9ef2da5a79"
+    },
+    "cause_and_fix": [
+      "Signin desktop placement used prior portrait four-line/wrapped minimum because original desktop text/font/wrap reset occurred after rectangles were assigned. Reset those inputs before any placement.",
+      "Signin rotation could read preceding forced safe-area policy synchronously inside resize callback. Defer layout until size and inset policy settle; initial mount remains immediate.",
+      "Larger readable Settings footers/helpers reduced old control viewport. Reclaim decorative phone header height:100 authored units rather132\u2013210; retain lower title offset and same fonts. Hero shrinks to110 authored height.",
+      "Account auth copy was constrained beside240-unit avatar.145-unit portrait avatar gives live helper more width, reducing wraps without shrinking text."
+    ],
+    "tests_changed_for_correction": [],
+    "assertions_preserved": "All previously failing safe-area, overlap, all-eight-Comfort, VSync-above-footer and AccountPrivacy-visible assertions unchanged.",
+    "checks": "Scoped git diff --check passed. No engine/test/import/export/browser launched.",
+    "pending_focused_checks": [
+      "save_progress_prompt",
+      "settings_tabs_reference",
+      "utility_frontend"
+    ],
+    "references": "ui_refs notified of smaller decorative header/avatar; reference review functional corrections remain separate."
+  },
+  "previous_receipt_r2": {
+    "assignment": "WW-20261023-UI-UTILITY-IMPLEMENT-r2",
+    "changed_files": {
+      "scripts/ui/settings_premium.gd": "3f1163cb21eada0f5a0ca2d05eff8263f4df2217921c39248d81bd76a63256cd",
+      "scripts/ui/controls_menu.gd": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+      "scripts/ui/account_name_prompt.gd": "1c23d4e2c0a8f7c78b47766c79585fc0208cbe587e89dfbfcffd3f7519bd36c5",
+      "scripts/ui/save_progress_prompt.gd": "a3cb39c7f03f6f3eb5c96ef275b5315a2451d394a044f2268a8865c22e4c8c08",
+      "scripts/ui/feedback_form.gd": "ab50168dc58930df0d77288762f87ac62b7f17210fc1644dfd03866de1b0df9d",
+      "scripts/ui/credits_premium.gd": "0054204b2f049ada63974a5008af5ec01a1695a8bf539cef84c9d9be3e7b2f0c",
+      "tests/controls_binding_icons_test.gd": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+      "tests/settings_tabs_reference_test.gd": "ffdc4c03e6e99da3820c1b46194dc1c62288ca78778da1a15df9465fd5c92a5d",
+      "tests/utility_frontend_test.gd": "10146687ff72fdc77439c58a07793cd4a1e7f4131f013c6bbfe105f42ea46678"
+    },
+    "scope_diff_sha256": "4be1014aee5a98767b0bd82a75c62d7fa3759f83450880df7e2ff67a2f10e566",
+    "risks": [
+      "Final native font/container measurements remain pending; short Feedback fit must pass existing first-view/no-scroll assertions.",
+      "Name keyboard behavior and utility scrolling preserved structurally, not physically device-tested here.",
+      "Settings main row/segment typography and navigation tabs intentionally unchanged; correction targets audited helper/footer failures without broadly expanding dense controls.",
+      "Credits full attribution intentionally scrollable; no fake no-scroll success by hiding entries.",
+      "U5 main-menu account fish/stat changes reserved to other worker; no modifications here."
+    ]
+  },
+  "visual_correction_r4": {
+    "inspected_originals": [
+      "qa_shots/design-system-rollout-20261023/originals/mobile/settings_accessibility.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/settings_audio.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/settings_display.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/settings_gameplay.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/settings_online.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/signin.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/account_name.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/feedback.jpg",
+      "qa_shots/design-system-rollout-20261023/originals/mobile/credits.jpg"
+    ],
+    "corrections": [
+      "Settings phone row labels16px, choices/readouts14px; major actions20px/48px. Camera choices stack below full caption to retain readability. Existing desktop styling/navigation unchanged.",
+      "Settings body helper/auth/deletion text navy; section/caption/support/autosave display face blue. Account name20px; name section16px. Exact helper/disclosure/action semantics preserved.",
+      "Signin notice and Name validation use blue display caption; already-navy body retained.",
+      "Feedback exact heading balanced on two phone lines; field/status/count display blue; input placeholders navy. Existing validation colors and scroll fallback preserved.",
+      "Credits attribution navy; existing body size, full copy and scroll unchanged."
+    ],
+    "tests": "Added physical label/choice/action floors and approved font/color-role assertions; existing fit/behavior assertions intact.",
+    "actual_checks": [
+      "Scoped git diff --check passed"
+    ],
+    "pending_checks": [
+      "settings_tabs_reference",
+      "utility_frontend",
+      "save_progress_prompt",
+      "feedback_form",
+      "utility_final_bounds"
+    ],
+    "runtime_tests_run_by_worker": false
+  },
+  "preserved_r4_receipt": {
+    "schema": 1,
+    "assignment": "WW-20261023-UI-UTILITY-IMPLEMENT-r4",
+    "status": "visual correction frozen; native checks and final comparison pending",
+    "baseline_source_fingerprint": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+    "changed_files": {
+      "scripts/ui/settings_premium.gd": "ff99b722236765fa57c997e17e3a2bb01f7f712cc693b59516cf1317bf788d21",
+      "scripts/ui/controls_menu.gd": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+      "scripts/ui/account_name_prompt.gd": "39b98ea22a90c9f3eb0554cbed4fed6419e080faea7e520d892721b5eb75b8c5",
+      "scripts/ui/save_progress_prompt.gd": "f63abceae8b94c64797097fbe82018d5d37ee2baa63b99028886a13eac5056be",
+      "scripts/ui/feedback_form.gd": "4ba2d1927724d8bfad3e4899c6a940f428e4b4b78c616ca49d094e4d27ac664b",
+      "scripts/ui/credits_premium.gd": "5f9349f9973614dfe4943af3844cc86fdee48f5fb30cda6d5e9e131d5c721dc4",
+      "tests/controls_binding_icons_test.gd": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+      "tests/settings_tabs_reference_test.gd": "4953a2c610eef6f27f279e391f9cc0770c487d3a38ae95ec8984168322905459",
+      "tests/utility_frontend_test.gd": "28434a28362609519dc614e8b8d28497d274ebb2f1a331bb250752975d607fa2"
+    },
+    "runtime_before_sha256": {
+      "scripts/ui/settings_premium.gd": "3be58e1522f264c0643f8216020b3266f5bfe9433cf5e6c98f6a2c01f566a836",
+      "scripts/ui/controls_menu.gd": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499",
+      "scripts/ui/account_name_prompt.gd": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+      "scripts/ui/save_progress_prompt.gd": "7622ee99d2580fe17a41d7f386658e8d1e8455fe2fa761f505dc41d0307a7cea",
+      "scripts/ui/feedback_form.gd": "e7eccf2d5c78220902e7ab1ccf4100831a9f703cf359ef6804fc1f14c89301f1",
+      "scripts/ui/credits_premium.gd": "a9f524e187530a631706899d809811530573016a8b89bd5f3f8eab51d754db8c"
+    },
+    "scope_diff_sha256": "d0d06c9b262db3426de4fcd0e87364ed6742baf15c420ef7cba28a92e9810017",
+    "diff_scope_note": "Git HEAD diff includes previously accepted dirty changes; before/after source SHA identifies this handoff without claiming the whole dirty diff is new.",
+    "outcomes": {
+      "U1": "Desktop slide explains short timed duration and airborne fast-fall; touch guide unchanged.",
+      "U2": "Phone Settings autosave/support captions16px and controls/auth/deletion helpers18px at360px output; account deletion action moves below text on portrait, returns beside it on desktop. Existing settings values and auth/deletion availability retained.",
+      "U3": "Name modal readable26/18/16 type and48px fields/actions, safe width minus24; existing focus-follow scroll retained. Signin442px card,28/18/16 text,56/48px actions, explicit natural short lines, callback/dismiss behavior unchanged.",
+      "U4": "Feedback phone inputs18px and labels/disclosure16px; reserves520px live-form budget and yields illustration height on shorter phones. Message content remains64px input with internal text scrolling; complete outer form has existing scroll fallback. Send/categories remain functional.",
+      "U6": "Credits phone20px section heading/18px real body, compact section rhythm; existing scroll exposes full attribution. Desktop section expansion retained."
+    },
+    "reference_metrics": "All phone px values are canonical360-wide, scaled by viewport width/360, producing21.5px body at430. Shared canvas scaling avoids unrelated host-window geometry in SubViewport tests. Reference worker notified directly.",
+    "actual_checks": [
+      {
+        "command": "git diff --check -- <9 changed source/test paths>",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "pending_checks": [
+      "controls_binding_icons",
+      "settings_tabs_reference",
+      "settings_account_reference",
+      "utility_frontend",
+      "save_progress_prompt",
+      "feedback_form",
+      "utility_final_bounds"
+    ],
+    "pending_checks_note": "No engine, test runner, import, export, browser or capture launched by worker. Existing save_progress and feedback suites inspected; assertions retained. Root owns combined native run and final screenshots.",
+    "test_changes": [
+      "Controls assertions reject held-slide wording and preserve air-drop/rebinding semantics.",
+      "Settings caption16/helper18 physical-output floors plus complete wrapped lines.",
+      "Utility frontend checks360/430/800-logical viewports: Name containment/readability/action size; Signin sequential contained roles; Feedback input/disclosure readability; Credits untruncated readable real text."
+    ],
+    "risks": [
+      "Larger Settings roles require parent native fit checks at constrained safe areas; no acceptance until those pass.",
+      "Name/Signin/Feedback caption font metrics changed; parent checks containment/rotation and final comparison.",
+      "Credits attribution remains scrollable; all content preserved."
+    ],
+    "cleanup": "No temporary media, caches, devices or archives created/deleted.",
+    "revision_correction": {
+      "previous_hashes": {
+        "scripts/ui/settings_premium.gd": "b28626459979ea027e54643ed2dddf055f57fe95d6c4e36571136c10cb4fe2d2",
+        "scripts/ui/save_progress_prompt.gd": "21a4ccf5a3518f198b5d8affabf76ec6eaa5bdb59b589ca6af527b9ef2da5a79"
+      },
+      "cause_and_fix": [
+        "Signin desktop placement used prior portrait four-line/wrapped minimum because original desktop text/font/wrap reset occurred after rectangles were assigned. Reset those inputs before any placement.",
+        "Signin rotation could read preceding forced safe-area policy synchronously inside resize callback. Defer layout until size and inset policy settle; initial mount remains immediate.",
+        "Larger readable Settings footers/helpers reduced old control viewport. Reclaim decorative phone header height:100 authored units rather132\u2013210; retain lower title offset and same fonts. Hero shrinks to110 authored height.",
+        "Account auth copy was constrained beside240-unit avatar.145-unit portrait avatar gives live helper more width, reducing wraps without shrinking text."
+      ],
+      "tests_changed_for_correction": [],
+      "assertions_preserved": "All previously failing safe-area, overlap, all-eight-Comfort, VSync-above-footer and AccountPrivacy-visible assertions unchanged.",
+      "checks": "Scoped git diff --check passed. No engine/test/import/export/browser launched.",
+      "pending_focused_checks": [
+        "save_progress_prompt",
+        "settings_tabs_reference",
+        "utility_frontend"
+      ],
+      "references": "ui_refs notified of smaller decorative header/avatar; reference review functional corrections remain separate."
+    },
+    "previous_receipt_r2": {
+      "assignment": "WW-20261023-UI-UTILITY-IMPLEMENT-r2",
+      "changed_files": {
+        "scripts/ui/settings_premium.gd": "3f1163cb21eada0f5a0ca2d05eff8263f4df2217921c39248d81bd76a63256cd",
+        "scripts/ui/controls_menu.gd": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+        "scripts/ui/account_name_prompt.gd": "1c23d4e2c0a8f7c78b47766c79585fc0208cbe587e89dfbfcffd3f7519bd36c5",
+        "scripts/ui/save_progress_prompt.gd": "a3cb39c7f03f6f3eb5c96ef275b5315a2451d394a044f2268a8865c22e4c8c08",
+        "scripts/ui/feedback_form.gd": "ab50168dc58930df0d77288762f87ac62b7f17210fc1644dfd03866de1b0df9d",
+        "scripts/ui/credits_premium.gd": "0054204b2f049ada63974a5008af5ec01a1695a8bf539cef84c9d9be3e7b2f0c",
+        "tests/controls_binding_icons_test.gd": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+        "tests/settings_tabs_reference_test.gd": "ffdc4c03e6e99da3820c1b46194dc1c62288ca78778da1a15df9465fd5c92a5d",
+        "tests/utility_frontend_test.gd": "10146687ff72fdc77439c58a07793cd4a1e7f4131f013c6bbfe105f42ea46678"
+      },
+      "scope_diff_sha256": "4be1014aee5a98767b0bd82a75c62d7fa3759f83450880df7e2ff67a2f10e566",
+      "risks": [
+        "Final native font/container measurements remain pending; short Feedback fit must pass existing first-view/no-scroll assertions.",
+        "Name keyboard behavior and utility scrolling preserved structurally, not physically device-tested here.",
+        "Settings main row/segment typography and navigation tabs intentionally unchanged; correction targets audited helper/footer failures without broadly expanding dense controls.",
+        "Credits full attribution intentionally scrollable; no fake no-scroll success by hiding entries.",
+        "U5 main-menu account fish/stat changes reserved to other worker; no modifications here."
+      ]
+    },
+    "visual_correction_r4": {
+      "inspected_originals": [
+        "qa_shots/design-system-rollout-20261023/originals/mobile/settings_accessibility.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/settings_audio.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/settings_display.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/settings_gameplay.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/settings_online.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/signin.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/account_name.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/feedback.jpg",
+        "qa_shots/design-system-rollout-20261023/originals/mobile/credits.jpg"
+      ],
+      "corrections": [
+        "Settings phone row labels16px, choices/readouts14px; major actions20px/48px. Camera choices stack below full caption to retain readability. Existing desktop styling/navigation unchanged.",
+        "Settings body helper/auth/deletion text navy; section/caption/support/autosave display face blue. Account name20px; name section16px. Exact helper/disclosure/action semantics preserved.",
+        "Signin notice and Name validation use blue display caption; already-navy body retained.",
+        "Feedback exact heading balanced on two phone lines; field/status/count display blue; input placeholders navy. Existing validation colors and scroll fallback preserved.",
+        "Credits attribution navy; existing body size, full copy and scroll unchanged."
+      ],
+      "tests": "Added physical label/choice/action floors and approved font/color-role assertions; existing fit/behavior assertions intact.",
+      "actual_checks": [
+        "Scoped git diff --check passed"
+      ],
+      "pending_checks": [
+        "settings_tabs_reference",
+        "utility_frontend",
+        "save_progress_prompt",
+        "feedback_form",
+        "utility_final_bounds"
+      ],
+      "runtime_tests_run_by_worker": false
+    }
+  },
+  "revision5_status": "frozen",
+  "correction_r5": {
+    "measured_failures": [
+      "Choice_full39px violates existing44px minimum.",
+      "Graphics VSync extends30\u201342 logical pixels beyond scroll in3 shapes.",
+      "AccountPrivacy extends3\u201322 logical pixels beyond scroll in4 shapes.",
+      "Comfort UI Scale below first view in2 constrained shapes.",
+      "Feedback7 failures require old Atkinson caption contrary to approved blue Lilita reference."
+    ],
+    "changes": [
+      "Choice min restores max(44 logical,26px phone scaled);16/14px text roles unchanged.",
+      "Camera Shake returns to inline wrapping caption and three choices, reclaiming redundant separate choice-row height.",
+      "Portrait segments override disabled skin with same compact padding. Godot largest-stylebox minimum includes disabled skin, which otherwise retains unscaled12px vertical margins. Desktop state styling unchanged.",
+      "Account name caption/action share one row; caption has100px phone width and full16px text, action preserves20px/48px. Reclaims redundant caption-row height without squeezing disclosure.",
+      "Feedback test now checks explicit blue Lilita role,16px phone/14px desktop floor and full visible count; all existing geometry/transport checks retained."
+    ],
+    "engine_reference": "https://raw.githubusercontent.com/godotengine/godot/master/scene/gui/button.cpp",
+    "checks": [
+      "Scoped git diff --check passed; no engine run by worker."
+    ],
+    "pending_checks": [
+      "settings_tabs_reference",
+      "utility_frontend",
+      "feedback_form"
+    ],
+    "r4_evidence": "qa_shots/design-system-rollout-20261023/checks/native-r4-retry.log",
+    "remaining_limits": [
+      "Runtime fit and final visual alignment await parent native run/captures; no unrun pass claims."
+    ]
+  },
+  "preserved_r5_summary": {
+    "assignment": "WW-20261023-UI-UTILITY-IMPLEMENT-r5",
+    "status": "focused correction frozen; parent native rerun pending",
+    "changed_files": {
+      "scripts/ui/settings_premium.gd": "bb5f45ddef59f58bb889c88cb251a779bb455a69b19083521b6b3d082d0dea76",
+      "scripts/ui/controls_menu.gd": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+      "scripts/ui/account_name_prompt.gd": "39b98ea22a90c9f3eb0554cbed4fed6419e080faea7e520d892721b5eb75b8c5",
+      "scripts/ui/save_progress_prompt.gd": "f63abceae8b94c64797097fbe82018d5d37ee2baa63b99028886a13eac5056be",
+      "scripts/ui/feedback_form.gd": "4ba2d1927724d8bfad3e4899c6a940f428e4b4b78c616ca49d094e4d27ac664b",
+      "scripts/ui/credits_premium.gd": "5f9349f9973614dfe4943af3844cc86fdee48f5fb30cda6d5e9e131d5c721dc4",
+      "tests/controls_binding_icons_test.gd": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+      "tests/settings_tabs_reference_test.gd": "4953a2c610eef6f27f279e391f9cc0770c487d3a38ae95ec8984168322905459",
+      "tests/utility_frontend_test.gd": "28434a28362609519dc614e8b8d28497d274ebb2f1a331bb250752975d607fa2",
+      "tests/feedback_form_test.gd": "be646c1ddabd578d11588fcae9b074931b035ec33a7d6b514e81b14801f3b09d"
+    },
+    "scope_diff_sha256": "3242b5fa757a0d172e50e19a138bb95f389e9cd2cde7917a6a435736c4035f20",
+    "correction_r5": {
+      "measured_failures": [
+        "Choice_full39px violates existing44px minimum.",
+        "Graphics VSync extends30\u201342 logical pixels beyond scroll in3 shapes.",
+        "AccountPrivacy extends3\u201322 logical pixels beyond scroll in4 shapes.",
+        "Comfort UI Scale below first view in2 constrained shapes.",
+        "Feedback7 failures require old Atkinson caption contrary to approved blue Lilita reference."
+      ],
+      "changes": [
+        "Choice min restores max(44 logical,26px phone scaled);16/14px text roles unchanged.",
+        "Camera Shake returns to inline wrapping caption and three choices, reclaiming redundant separate choice-row height.",
+        "Portrait segments override disabled skin with same compact padding. Godot largest-stylebox minimum includes disabled skin, which otherwise retains unscaled12px vertical margins. Desktop state styling unchanged.",
+        "Account name caption/action share one row; caption has100px phone width and full16px text, action preserves20px/48px. Reclaims redundant caption-row height without squeezing disclosure.",
+        "Feedback test now checks explicit blue Lilita role,16px phone/14px desktop floor and full visible count; all existing geometry/transport checks retained."
+      ],
+      "engine_reference": "https://raw.githubusercontent.com/godotengine/godot/master/scene/gui/button.cpp",
+      "checks": [
+        "Scoped git diff --check passed; no engine run by worker."
+      ],
+      "pending_checks": [
+        "settings_tabs_reference",
+        "utility_frontend",
+        "feedback_form"
+      ],
+      "r4_evidence": "qa_shots/design-system-rollout-20261023/checks/native-r4-retry.log",
+      "remaining_limits": [
+        "Runtime fit and final visual alignment await parent native run/captures; no unrun pass claims."
+      ]
+    }
+  },
+  "correction_r6": {
+    "evidence": "qa_shots/design-system-rollout-20261023/checks/native-r5.log",
+    "cause": "_compact_touch_rows was gated by logical _scale<0.65 although phone font roles follow physical output. Larger941/800 viewports incorrectly retained6-unit row padding,3-unit backing padding,6-unit row gaps.",
+    "changes": [
+      "Use compact row treatment for all portrait Comfort/Graphics logical sizes.",
+      "Dense row vertical inset0, row gap0, choice-stack gap0; original button inner text padding and44px target min unchanged.",
+      "At small logical widths only, remove section/footer container gaps. Header/card/safe area dimensions unchanged."
+    ],
+    "small444_height_budget": "Remove6 rounded row-inset pixels +5 inter-row pixels +5 stack-gap pixels +9 section-gap pixels +3 footer-gap pixels = approx28logical px, above measured25px deficit.",
+    "preserved": [
+      "All font floors, targets, actions, full content, assertions, header/card geometry and accepted Account/Signin/Feedback/Name/Credits source."
+    ],
+    "actual_checks": [
+      "Scoped git diff --check passed"
+    ],
+    "pending_checks": [
+      "settings_tabs_reference",
+      "utility_frontend"
+    ],
+    "runtime_engine_runs": 0
+  }
+}

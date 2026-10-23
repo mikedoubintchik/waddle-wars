@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "native_android_archive_published_and_independently_verified",
+  "verified_utc": "2026-10-14T18:20:49.096795+00:00",
+  "current": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "url": "https://drive.google.com/file/d/15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg/view",
+    "sha256": "03b516d8c2fb46ff462f00563eeaa6eed7035b9a35d0d4d01aa87598f30b22c0",
+    "bytes": 25167,
+    "predecessor_tail_bytes": 19760,
+    "predecessor_tail_sha256": "6a4942bf00769e1cde473ef353fd190b22c1bc74ebd892148ded02590525894a",
+    "independent_readback": {
+      "sha256": "0d26c81c4d939a9b1496bb2fbd10704098c4137d03d46ec1c66680b585d813b0",
+      "bytes": 3185
+    }
+  },
+  "collection_folder_id": "1xNCXaNZGMocWLR06YVqXrbm0-Zy3dEYv",
+  "archive_index": {
+    "drive_id": "1Jbd-leR5tkeJCAPijGEWSNERoFQ8smwp",
+    "sha256": "c45f67cd70ce947b4ce2292d8cf3b9acb6fbfdce1673e4031c6fd6c16c63a4cf",
+    "bytes": 2095768
+  },
+  "file_manifest": {
+    "drive_id": "1leeyvBaDowNC6b1qt6SGyghs99OUmncJ",
+    "sha256": "3a0f347079e79f3cc66a6a637dfb5b1421131a357506aca53641ed31dcae22c4",
+    "bytes": 4112796
+  },
+  "restore_kit": {
+    "drive_id": "1Wd_qAesBrBrVjlcOsnw4K9cmK_o-mr6e",
+    "sha256": "c1fc713ae2e3ace2d65bd191bb4c16e95a1208055d98b814267bf144429adb9d",
+    "bytes": 1197001
+  },
+  "verification_receipt": {
+    "drive_id": "1hnX8mHPEPZmuQW5MIeeJPMaBAbLXFcl6",
+    "sha256": "e922f1bc67fcb485e5de6d00c58d6129b5779286592c2ab68ea315c9056cd61c",
+    "bytes": 172446
+  },
+  "sealed_index_receipt": {
+    "drive_id": "1kZHU-7lWIpnyEM-aEd35qFVMSh6Qm_aB",
+    "sha256": "2c9e7f4b51c90e01f77982c6811eb0f3af64d712abcb904ae535fe5a1cc98e8e",
+    "bytes": 727
+  },
+  "full_restore": {
+    "logical_files": 14825,
+    "unique_objects": 3848,
+    "logical_bytes": 14238610499,
+    "all_predecessor_9894_paths_unchanged": true,
+    "bundles": 37,
+    "raw_objects": 91,
+    "original_movie_parts": 10,
+    "new_payloads_raw_readback_verified": true,
+    "inherited_byte_proof": "Prior raw-byte verification plus fresh local hashing; fresh133-ID metadata accessibility check, not new inherited remote payload downloads."
+  },
+  "studio": {
+    "entrypoint": "studio-native-android-delivery-20261014/index.html",
+    "hash_checks": 2304,
+    "local_links": 1392,
+    "catalogue_pages_preserved": 67,
+    "dated_views_preserved": 134,
+    "new_full_catalogue_captures": 0,
+    "current_web_refresh_pending": 134,
+    "root_browser_acceptance": {
+      "sha256": "4f7dbf90e562d8621c213e984c3ce9d754ec933774b15c6633d868d5aa826fed",
+      "bytes": 1373
+    }
+  },
+  "native_scope": {
+    "acceptance": {
+      "sha256": "78d1f8f255eff13972ba0a7004182d65074e3d2bfa7d0cea7276a3a5f552a09e",
+      "bytes": 4918
+    },
+    "apk_sha256": "923b15ee7f740939cf717f2802471b27d85d9eee19316f061b90150c83965dcf",
+    "source_plan_id": "851498dbb0c2c82bc4609ed633c785568b6b9803e6508683a2078fbfe4cccdf0",
+    "official_revenuecat_test_store": "Three purchases, cancellation/failure without grants, explicit Restore, separate-account isolation and relaunch Restore passed. No charges.",
+    "fish_invariant": 63,
+    "species_fixture": "Three species added only for visual testing; no paid grant fabricated.",
+    "visual": "Six selected looks; sampled rear/rear-quarter run, jump, slide and lane lean accepted; hidden/front/all-frame/all-combination acceptance excluded.",
+    "cold": "Empty per-app data/shader cache first Runner presentation28.114s; host driver cache not erased.",
+    "limits": [
+      "Native Android emulator with explicit reversible local Metal argument-buffer workaround.",
+      "No physical Android, Google Play or production billing acceptance.",
+      "Historical stock software-GL iOS Simulator cold startup remains failed; native iOS-on-Mac evidence separate."
+    ]
+  },
+  "preservation": {
+    "all_46_native_originals": true,
+    "six_movies_unchanged": true,
+    "motion_review_frames_and_recipes": true,
+    "authored_source_and_build_launcher_recipes": true,
+    "media_committed": false,
+    "cleanup": false,
+    "sharing_changes": false,
+    "raw_private_app_saves_or_credentials_archived": false
+  },
+  "publication_note": "First immutable content version retained unpublished after final Studio wording correction. Final CURRENT additionally names sealed index receipt directly; first pointer bytes/readback retained locally. No original media or history overwritten."
+}

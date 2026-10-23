@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-10-17T21:06:05.421570+00:00",
+  "scope": "Android includes deployed web keyboard, avalanche and leaderboard fixes",
+  "version": "1.1.0",
+  "version_code": 46,
+  "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b46-web-hotfix-20261017",
+  "aab": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b46-web-hotfix-20261017/project/build/waddle-wars.aab",
+  "aab_sha256": "df1895d9f59a7a45c1c2267850d1e8f137dc3f7bc4f12a4075cebee922f1d15e",
+  "source_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+  "shared_source_hashes": {
+    "scripts/ui/account_name_prompt.gd": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+    "scripts/ui/leaderboard_premium.gd": "fcea9d0907e5b90879b9553a4b757130e3c49253b7722b195c293cf1998c29d6",
+    "scripts/runner/runner_chaser.gd": "184b72eab0bd0452863d37e6e341a58cb7ce3f5a99e47459a90642d267500df1",
+    "scripts/shaders/runner_powder_flow.gdshader": "9b10deb1bba4449127fd514ae9363cf8d94269e066282f055f3eee328437677a",
+    "scripts/characters/reviewed_runner_penguin.gd": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6"
+  },
+  "signed_offline_verification_passed": true,
+  "release_tool_tests_passed": 322,
+  "game_visual_checks": {
+    "actual_native_game": true,
+    "live_board_three_remote_scores_visible": [
+      62531,
+      23473,
+      4479
+    ],
+    "local_best_preserved": 3429,
+    "fish_balance_before_gameplay": 325,
+    "subdued_animated_powder": true,
+    "gap_varied_m": [
+      24,
+      30
+    ],
+    "approved_emperor_and_faster_waddle_unchanged": true,
+    "no_shader_script_errors_observed": true
+  },
+  "keyboard": {
+    "keyboard_opened": true,
+    "keyboard_height_px": 820,
+    "typed_text_visible_in_engine": "Guest ExplorerQA",
+    "cancel_preserved_name": true,
+    "exact_shared_component": true,
+    "isolated_probe_not_production_account_ui": true,
+    "existing_android_account_policy_unchanged": true,
+    "hardware_ctrl_a_probe_note": "Earlier synthetic Ctrl+A replacement clipped at native IME initial-text limit; retained evidence. Fresh normal typing accepted both Q and A. No production account capability enabled."
+  },
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/android-web-hotfix-parity-20261017/gallery",
+    "accepted": 134,
+    "pending": 0,
+    "fresh_browser_captures": 0,
+    "unchanged_accepted_web_evidence_reused": true
+  },
+  "delivery": {
+    "track": "internal",
+    "state": "Available to internal testers",
+    "testers_unchanged": true,
+    "tester_opt_in_url": "https://play.google.com/apps/internaltest/4701677298489060686",
+    "production45": "Approved, ready to publish under managed publishing; preserved",
+    "production45_aab_sha256": "944670a578da613e74cc1568a1968687fbc20e4b455116ba08dbe64f16ac80c4",
+    "production_changes_published": false,
+    "ios_build44_review_queue_untouched": true,
+    "verified_at_utc": "2026-10-17T21:11:26.137689+00:00",
+    "internal_release_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/tracks/4701677298489060686/releases/3/details",
+    "production45_preservation_reverified": true,
+    "managed_publishing": true,
+    "production_held_changes": 1,
+    "device_support_lost": 0,
+    "play_warnings": [
+      "No deobfuscation file; R8/proguard not enabled",
+      "Native debug symbols not uploaded"
+    ]
+  },
+  "physical_phone_tested": false,
+  "play_delivered_runtime_tested": false,
+  "qa_signature_derivative_only": true,
+  "performance_certified": false,
+  "remote_ci_dispatched": false,
+  "git_push_or_pr": false,
+  "free_bytes": 14331785216,
+  "unique_qa_media_deleted": false,
+  "visual_archive_state": "Originals retained locally; no Drive CURRENT changed",
+  "evidence": {
+    "local-validation-receipt.json": "0e17993253954ced2dcc577c000319cb4e2f751f96923a42c3439a65f187a126",
+    "build46-result.json": "6ebd46077db381d9cc6c770349a6d4580a73fc84886faabbfba363cbc0f19e6e",
+    "android46-install-verification.json": "ee16eedb2373e6ba34468ff869cddadd5067c0ff94582189fe10a10c0b7fc9b8",
+    "native-keyboard-verification.json": "5c862e255c634ed376ff02520abe802b4775648ebcd0a0a1024957ff0cb4cf9d",
+    "native-leaderboard-verification.json": "ecbdc0269e4d19405c8b56c42b42b11aea210c79ad500024adfcd738130252cf",
+    "native-avalanche-verification.json": "9811ef89e9bf635c84d3bc3039ec60ff0317014847b0611a3893fe8501033e2a",
+    "android-release-tests.log": "1cc2d2dc7806e08f7bef8862fda69343cec5735635b39f10bd1264fe715eedcc",
+    "native-release-tests-node.log": "777adf73ccb2f4ebea16d971f7c74244bd76860fd9c6b3db9c163038a03c0ce3",
+    "android46-leaderboard-live.png": "81bb906da10dbcef9f557f97f7451d9bf8ce9a3207f9723fcc980e7e94aec98e",
+    "android46-avalanche.mp4": "856cdcc86de8c7bd6abc9d966cf644cd728438178df78b166daa1fe13421a370",
+    "android46-motion-contact.jpg": "6fed5c799a1b10b96bea9f5d9dcf4978709cebe46d8200a387be7a32bd8838c0",
+    "keyboard-clean-typed.png": "b9711751b028642be035253f8bbfa80671b36459a4eae8078a35f397d478db6b",
+    "keyboard-final.log": "bb185ceeeb658881eb20939dc2272f12a2358949242eeee5bca6cd8bac7cf117",
+    "staging-cleanup-receipt.json": "a647af11e25b1428eac1102adba51bb6b8d2d742d5e26a6dde0ef5313707ff68",
+    "probe-source-cleanup-receipt.json": "8fe0dcd3f33e927edb864546425928218233624019f499d74f162a6819732a6c",
+    "play46-internal-available.png": "9c4afa380aa96fc1644b843e0ac556bbe763ba4877560d7b610cad3ef594cf09",
+    "play46-internal-available.txt": "016543dd1f247430282c1affa3a763d1110c804bae8da741b470e1a87e417057",
+    "play45-approval-preserved.png": "7665d33d1eb4a180ff642db7c242b7f4e96c159708476b8686d80c9d9657e310",
+    "play45-approval-preserved.txt": "a4305f47af8f6ea42e6c0d31c4cab2d5ec44be9cdf930558fabf7449f72d6d2a",
+    "web-live-parity-readback.json": "e0cbee0406c02402b6a9e4d42e693655ba652a5ff5ec79031575290e9a158a7a",
+    "android-intermediates-cleanup-receipt.json": "060c49a7d696e949c67a0e90d05bf935d92d616b0ee7c49591c0affcf0687370",
+    "baseline-duplicate-cleanup.json": "7a7e04e5fbb66a8605ea46889a464b39d8f97177a11d060d4c48940f0d5560b6"
+  },
+  "cleanup": {
+    "staging-cleanup-receipt.json": {
+      "unique_metadata_retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/staging-unique-metadata.zip",
+      "entry_count": 4252,
+      "readback_verified": true,
+      "free_bytes_before": 7602155520,
+      "free_bytes_after": 9159196672,
+      "qa_originals_deleted": false,
+      "signed_release_artifacts_deleted": false
+    },
+    "probe-source-cleanup-receipt.json": {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/keyboard-probe-project",
+      "files": 6327,
+      "logical_bytes": 4569070497,
+      "every_file_readback_verified": true,
+      "unique_source_preserved": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/keyboard-probe-source-preserved",
+      "free_before": 18810126336,
+      "free_after": 18967678976,
+      "qa_media_deleted": false,
+      "signed_artifacts_deleted": false
+    },
+    "baseline-duplicate-cleanup.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/manual-installed-before-base.apk",
+      "bytes": 536507976,
+      "removed": true,
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/avalanche-reference-fix-20261016/android-110-native-qa.apk",
+      "sha256": "18a59c5a1b993631d8f8e4616fb33ce06aec11b60089cd4ba5e1a50e54f26f4a",
+      "readback_verified": true,
+      "free_bytes_after": 13813506048
+    },
+    "android-intermediates-cleanup-receipt.json": {
+      "removed_directories": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b46-web-hotfix-20261017/project/android/build/build",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b46-web-hotfix-20261017/project/android/build/assetPackInstallTime/build"
+      ],
+      "files": 530,
+      "logical_bytes": 2306348637,
+      "unique_bytes_retained": 1675197826,
+      "all_removed_files_have_exact_retained_source": true,
+      "signed_aab_unchanged": true,
+      "qa_originals_deleted": false,
+      "warm_gradle_dependency_cache_retained": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-waddle-1.1.0-b46-web-hotfix-20261017/gradle-user",
+      "free_bytes_before": 13810098176,
+      "free_bytes_after": 14345261056
+    }
+  },
+  "emulator_stopped": true
+}

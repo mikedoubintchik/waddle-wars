@@ -1,0 +1,10 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-56855963-a643-4ab5-b01d-554a38162678.png",
+  "sha256": "47c4cd5ca30b163bf96828842400b2f4ec545b0f2bd7c128e9e1185604a4c7ce",
+  "references": [
+    "navigation_reference_v1.png",
+    "gesture_atlas_v2.png"
+  ],
+  "label": "Design target, not runtime screenshot"
+}

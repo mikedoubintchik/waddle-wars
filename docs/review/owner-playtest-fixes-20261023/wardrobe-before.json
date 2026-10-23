@@ -1,0 +1,9 @@
+{
+  "scripts/ui/customize_premium.gd": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac",
+  "scripts/characters/penguin_visual.gd": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+  "scripts/characters/reviewed_penguin_variants.gd": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+  "tests/wardrobe_preview_flow_test.gd": "8a0d19418b4294f7340f4edb8665e400521bcc1670c10fad9804c44195a77ecd",
+  "tests/menu_composition_fidelity_test.gd": "d911abaee2c15cf155f10e01f3aff507ae17ed934953a9ca699b3148583fe437",
+  "tests/reviewed_penguin_variants_test.gd": "8b9cb036c4288e45153e72ad54ef3db5516c8b4604ce887d5b798e45cd1bdd3a",
+  "tests/reviewed_runner_penguin_test.gd": "d28f983c4b6bf0b4fdb41e9af205d75b24ba24b72976ffe7e717eb8697ee7529"
+}

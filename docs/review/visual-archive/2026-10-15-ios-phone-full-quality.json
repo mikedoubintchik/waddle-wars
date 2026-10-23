@@ -1,0 +1,172 @@
+{
+  "archive": {
+    "bytes": 3680001,
+    "drive_id": "1Ys0JxlJfKyWuE9rjOq0RtJAwvjRVMbZo",
+    "filename": "Waddle-Wars-Physical-iPhone-Full-Quality-20261015.zip",
+    "raw_readback_verified": true,
+    "sha256": "2ed4c3c5ea31a2d275a816377693706d84f7d3b5e1541ee5a32890c178eb555c",
+    "url": "https://drive.google.com/file/d/1Ys0JxlJfKyWuE9rjOq0RtJAwvjRVMbZo/view"
+  },
+  "download_verification": {
+    "exact_metadata_name_mime_size_parent_checked": true,
+    "members_independently_hashed": 16,
+    "whole_receipt_sha256": true,
+    "whole_zip_sha256": true
+  },
+  "evidence_count": 9,
+  "first_launch": {
+    "accepted": false,
+    "frames": 120,
+    "fresh_app_data_attested": true,
+    "p95_ms": 8.805,
+    "process_to_live_ms": 25073.958,
+    "reasons": [
+      "cold_launch_exceeds_15_seconds_or_unknown"
+    ],
+    "status": "fail"
+  },
+  "folder": {
+    "drive_id": "1NL6AfgA3fq_np8fPw-SjAS_uZ6Oai2XW",
+    "parent_id": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv",
+    "url": "https://drive.google.com/drive/folders/1NL6AfgA3fq_np8fPw-SjAS_uZ6Oai2XW"
+  },
+  "limits": [
+    "First-install external launch-dispatch-to-gameplay25.074s exceeds15s threshold; remains FAIL.",
+    "Retained-cache relaunch6.031s is not fresh-install evidence; analyzer fresh-data failure retained.",
+    "Launch anchors use host timestamps before devicectl dispatch; include dispatch overhead and require host/device clock agreement.",
+    "Frame timing is frame_post_draw cadence, not hardware display-present/GPU-fence timing.",
+    "Local Mac commerce server unreachable from phone; no new purchase or restore acceptance."
+  ],
+  "members": [
+    {
+      "bytes": 1875,
+      "logical_path": "README.md",
+      "sha256": "b983bd2e6a5475fb9a4f4f6289d3cf506714105bc0321fca82b5f611a0420819"
+    },
+    {
+      "bytes": 3287,
+      "logical_path": "content-manifest.json",
+      "sha256": "99dfcefeeb9a619d4e49e7c6320860d3a8ded040abb5d8700cc2f7d61a5ac69c"
+    },
+    {
+      "bytes": 1024,
+      "logical_path": "evidence/build-receipt.json",
+      "sha256": "69c54c07a91727b075df733b6f8990b3378ebfdd5773156aed38da8b5a1b125b"
+    },
+    {
+      "bytes": 1114,
+      "logical_path": "evidence/launch-1-analysis.json",
+      "sha256": "80ddd807c6d07afff4c610ed29735868b8bc6a851878df043f39bea8bdd29728"
+    },
+    {
+      "bytes": 140,
+      "logical_path": "evidence/launch-1-anchor.json",
+      "sha256": "cef17bb842fa8700b020c204326d55cb4b52625ae5784708e2ba41453ec3a9b9"
+    },
+    {
+      "bytes": 8007,
+      "logical_path": "evidence/launch-1-observer.jsonl",
+      "sha256": "9b55044461993c499590b1711f284cac312ab69ddc4e7f932e2cbcaf3a7c0585"
+    },
+    {
+      "bytes": 6136,
+      "logical_path": "evidence/launch-2-analysis.json",
+      "sha256": "fa88c8f3331d7d672dbe1b334325461b68939d7b4d8bed1ebc37bfee9bab3754"
+    },
+    {
+      "bytes": 210,
+      "logical_path": "evidence/launch-2-anchor.json",
+      "sha256": "76003d5e62a58aedff35623bdea509bd97c62c9d4657e5575ec93304bb570c36"
+    },
+    {
+      "bytes": 23542,
+      "logical_path": "evidence/launch-2-observer.jsonl",
+      "sha256": "d4565b3b33cd6f87896dc2025f7a1437b252bb07e1b7b814322f83c4954bf93e"
+    },
+    {
+      "bytes": 3655090,
+      "logical_path": "evidence/native-ios-final.png",
+      "sha256": "6b3f2b6c1049c73123c35a42f19a4f887dfb15252a435c2c0f9d86a03f518606"
+    },
+    {
+      "bytes": 2580,
+      "logical_path": "evidence/phone-run-report.json",
+      "sha256": "b2fcf2d62d3ea708d17671efab4193b9e6605e48470ceb2765abe06d6f0d330d"
+    },
+    {
+      "bytes": 3391,
+      "logical_path": "source/tools/dev/ios_simulator_metal/PERFORMANCE.md",
+      "sha256": "7684d293d94c420cd6877008389100ede092b05d7c56bf3b195c40ca57bfb6e7"
+    },
+    {
+      "bytes": 9638,
+      "logical_path": "source/tools/dev/ios_simulator_metal/analyze_performance.py",
+      "sha256": "0f4433c0c91b4d181622d2f4e2ad60f1da25f171352d7960ec91b2c8f11bcb1e"
+    },
+    {
+      "bytes": 3081,
+      "logical_path": "source/tools/dev/ios_simulator_metal/install_observer.py",
+      "sha256": "b9033a6f88276ae7fff1e5480247d31bd0c8850fe12cc90437b085cc0fb8d656"
+    },
+    {
+      "bytes": 8496,
+      "logical_path": "source/tools/dev/ios_simulator_metal/native_performance_observer.gd",
+      "sha256": "d19e5e349e95724e9079ea020ba797a082f6fd398ee996463aa915e3a8532a92"
+    },
+    {
+      "bytes": 4589,
+      "logical_path": "source/tools/dev/ios_simulator_metal/test_analyze_performance.py",
+      "sha256": "99db491fe6acdf89d40fbcd1e559620ff7fa6fb81317d352bcd16b5247e6443d"
+    }
+  ],
+  "preservation": {
+    "current_drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "current_updated": false,
+    "full_archive_index_drive_id": "1Jbd-leR5tkeJCAPijGEWSNERoFQ8smwp",
+    "media_committed_to_git": false,
+    "no_device_ui_actions_by_archiver": true,
+    "previous_media_modified_or_deleted": false,
+    "private_raw_native_logs_or_config_uploaded": false,
+    "simulator_supplement_folder_id": "1SAUfqDMbfglGngO4uj98nvBfq2sNpp04"
+  },
+  "quality": {
+    "driver": "metal",
+    "msaa": "4x",
+    "native_target": [
+      1290,
+      2796
+    ],
+    "particles": "high",
+    "quality": "high",
+    "renderer": "mobile",
+    "scale_3d": 1.0,
+    "shadow": "high"
+  },
+  "relaunch": {
+    "accepted_as_fresh_install": false,
+    "batches": 27,
+    "frames": 3240,
+    "fresh_app_data_attested": false,
+    "mean_cadence_fps": 119.45593132434266,
+    "process_to_live_ms": 6030.89,
+    "reasons": [
+      "fresh_app_data_not_attested"
+    ],
+    "shader_cache": "retained",
+    "status": "fail",
+    "worst_batch_p95_ms": 9.629
+  },
+  "schema": 1,
+  "scope": "Physical iPhone15ProMax full-quality evidence. Does not establish repaired Simulator performance.",
+  "source_helper_count": 5,
+  "status": "physical_phone_supplement_published_and_raw_readback_verified",
+  "verification_receipt": {
+    "bytes": 3961,
+    "drive_id": "1LuSjCv3pTK-uRP_aHkiTtGtg80az6ZEz",
+    "filename": "supplement-verification.json",
+    "raw_readback_verified": true,
+    "sha256": "b8fc6d84ec39454941c7a3fe62af0b85d3446ea2649688815be460c6d64e9932",
+    "url": "https://drive.google.com/file/d/1LuSjCv3pTK-uRP_aHkiTtGtg80az6ZEz/view"
+  },
+  "verified_utc": "2026-10-15T15:41:42.078751+00:00"
+}

@@ -1,0 +1,70 @@
+{
+  "status": "completed_safe_bounded_cleanup",
+  "utc": "2026-10-23T17:46:42.226361+00:00",
+  "scope": "Old Waddle builds and duplicate QA sets; verified retained bytes before deletion",
+  "regular_files_removed": 156940,
+  "symlinks_removed": 18540,
+  "qa_directory_roots_removed": 551,
+  "logical_bytes_removed": 38442278057,
+  "all_deletion_paths_accounted_for": true,
+  "all_release_package_signing_extensions_excluded": true,
+  "space": {
+    "before_available_bytes": 14859022336,
+    "after_available_bytes": 28991135744,
+    "net_available_gain_bytes": 14132113408,
+    "logical_bytes_are_not_physical_savings": true
+  },
+  "preservation": {
+    "drive_folder_id": "1dXIokKUIzy3IdfZPaOI_nLTc2zeiwuTT",
+    "inherited_index_drive_id": "10Pccbeu8c40SkHYuXd1i1a2nfdClzto8",
+    "inherited_index_sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+    "inherited_transports_unchanged_since_prior_raw_readback": 244,
+    "new_package_index_drive_id": "10Tv1mkm1eziOmZz_8mTem7n0xcJrsDFV",
+    "new_package_index_sha256": "0cae308e4b4b26907b8d5d7201d23a2abc485fcf1172a869c555019a08fcff58",
+    "new_package_versions": 57,
+    "new_package_aliases_retired": 63,
+    "new_transport_count": 19,
+    "new_transport_bytes": 962795070,
+    "all_new_transports_full_raw_readback_verified": true,
+    "current_drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "current_sha256": "a825681588718d6549474bd335f840da599aa1c35abdbe8a400a5a62402ef333",
+    "current_published_last_and_raw_readback_verified": true,
+    "recipe_drive_id": "18ELHiLoKx3WxjiizN1O4Xtkw_N_38fEu"
+  },
+  "retained": {
+    "protected_paths_present": 443,
+    "retained_catalogues_validated": 4,
+    "current_gallery_media_sidecar_hashes_verified": 1340,
+    "active_worktrees_intact": true,
+    "signed_release_artifacts_removed": 0,
+    "zip_release_archives_removed": 0,
+    "device_state_touched": false,
+    "unpreserved_unique_objects_kept_local": 27766,
+    "current_oct22_23_roots_kept": true,
+    "external_link_inputs_kept": 11
+  },
+  "future_policy": "Bounded cleanup after validated successor batches, regardless of free space; exact verified-receipt fast path with unchanged/inactive/live-reference guards; no broad scans, repeat full restore or duplicate payload uploads for unchanged archived data. Devices/releases require existing distinct authorization.",
+  "code_validation": {
+    "deletion_safety_tests_passed": 8,
+    "portable_restore_tests_passed": 4
+  },
+  "exact_paths_manifest": "/Users/ninja/.codex/archive-receipts/waddle-wars/big-build-qa-cleanup-20261023/EXACT-REMOVED-PATHS.jsonl.gz",
+  "qa_root_list": "/Users/ninja/.codex/archive-receipts/waddle-wars/big-build-qa-cleanup-20261023/REMOVED-QA-ROOTS.md",
+  "instruction_changes": "/Users/ninja/.codex/archive-receipts/waddle-wars/big-build-qa-cleanup-20261023/final-instruction-validation.json",
+  "remaining_scope": "100 GiB not reached. Active source/worktrees, signed releases, one shared full QA restore and unverified unique historical files intentionally retained. No unverified deletion or replacement full backup.",
+  "local_full_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/big-build-qa-cleanup-20261023/CLEANUP-RECEIPT.md",
+  "final_live_space_sample": {
+    "utc": "2026-10-23T17:48:16.753788+00:00",
+    "available_bytes": 27753021440,
+    "net_gain_since_start_bytes": 12893999104,
+    "note": "Final live sample after receipt upload; other work continues, so differs from prior end-of-deletion sample."
+  },
+  "final_audit_drive_readback": {
+    "name": "cleanup-final-receipts.tar.gz",
+    "drive_id": "1DhuvXkA6SueHaSpsHFR1gO40y0UEr8cn",
+    "sha256": "a1294170635d34f015cb100c42dec4121fd6b99815dcc1067e5f4ba711a734c3",
+    "bytes": 16867842,
+    "raw_readback_verified": true,
+    "utc": "2026-10-23T17:47:27.563520+00:00"
+  }
+}

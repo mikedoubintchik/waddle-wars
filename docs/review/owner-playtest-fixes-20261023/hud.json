@@ -1,0 +1,102 @@
+{
+  "assignment": "WW-20261023-PLAYTEST-HUD",
+  "revision": "r1-copy-correction",
+  "worker": "/root/playtest_hud",
+  "status": "implementation_ready_for_coordinator_validation",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "created_at": "2026-10-23T20:57:04.501742+00:00",
+  "baseline_runtime_sha256": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "changed_files": [
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "bytes": 165093
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "bytes": 89166
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "bytes": 22781
+    },
+    {
+      "path": "tests/runner_end_fidelity_test.gd",
+      "sha256": "a6b726b4e4fe1427b607422c839b918c0d85a20054acd851aa4a67553449754b",
+      "bytes": 16029
+    },
+    {
+      "path": "tests/runner_repeat_menu_test.gd",
+      "sha256": "555ec306c255fcdf4b24d8f0a0f36bb75aff1897d7c38b81d6254b96619de7fd",
+      "bytes": 13579
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "bytes": 19651
+    }
+  ],
+  "file_set_identity_sha256": "0a5e5c04aad3d20c6ab32d2113259d2816f12ba3f969615eb39024b631a500db",
+  "root_causes": [
+    "Daily caption inserted an oversized second caption line into otherwise top-aligned value/caption pairs; fixed margins were too shallow for the enlarged capsule. Score stayed at top and labels intruded into snow/rim.",
+    "Headline label intrinsic widths grew with extreme values and could enlarge the shared stat panel beyond its planned lane.",
+    "Daily entry only exposed distance and action; fixed-date route semantics versus ordinary endless mode were hidden in tooltip or absent.",
+    "Cumulative fish mission typed titles and completed compact chips removed the in-total qualifier; only first unfinished footer exposed Across runs, allowing completed fish totals to be confused with HUD current-run count."
+  ],
+  "implementation": [
+    "Kept original gauge material and total width; shifted margins inward, centered each stat pair and used same display font/caption size. Daily finish is a single-line caption.",
+    "Bounded headline value columns retain reference font size; oversized values use floored K/M/B/T or km labels, exact values remain in accessible description/tooltips.",
+    "Home daily action visibly explains 1,200 m finish and Daily: fixed course \u00b7 Run: endless. Existing card grows only by measured compact explanation; no new container surface. Tooltip explains unlimited retries and daily best.",
+    "Fish titles now distinguish TOTAL versus THIS RUN, including completed rows/chips. Existing active-goal Across runs footer remains intact. No reward/progress semantics changed."
+  ],
+  "references_inspected": [
+    "qa_shots/design-system-rollout-20261023/gallery/references/mobile-runner_hud.png",
+    "qa_shots/typography-polish-20261022/references/hud/reference-hud-objective-phone-r3.png",
+    "qa_shots/typography-polish-20261022/supplemental/mobile/runner_daily_hud.jpg",
+    "qa_shots/design-system-rollout-20261023/originals/mobile/main_menu.jpg",
+    "qa_shots/owner-playtest-fixes-20261023/owner-before/daily-hud.png"
+  ],
+  "daily_semantics_evidence": [
+    "scripts/runner/runner_daily_challenge.gd for_day derives stable UTC-date seed, target1200; summary rules specify unlimited tries.",
+    "scripts/runner/runner_track.gd setup selects daily seed when daily context exists; ordinary route uses per-run seed.",
+    "scripts/runner/runner_game.gd ordinary RNG randomizes and retry reset supplies next seed; Daily context overrides route seed."
+  ],
+  "actual_checks": [
+    {
+      "check": "git diff --check -- scripts/ui/runner_hud.gd scripts/ui/main_menu_premium.gd tests/runner_feedback_hud_test.gd tests/runner_end_fidelity_test.gd tests/runner_repeat_menu_test.gd tests/runner_inrun_art_test.gd",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "check": "source and approved-reference inspection",
+      "result": "completed; no final visual-acceptance claim"
+    }
+  ],
+  "prepared_test_suites": [
+    "runner_feedback_hud",
+    "runner_end_fidelity",
+    "runner_repeat_menu",
+    "runner_inrun_art"
+  ],
+  "added_regressions": [
+    "Daily owner values60m/433 and long live values including1,000,000,000 at native landscape/portrait and360/430 phone mappings: glyph width, ivory content margins, stat vertical centers, exact accessible amounts, no font reduction.",
+    "Completed cumulative150-fish row and total-versus-single-run receipt wording.",
+    "Daily menu definition, first-load measured enclosure/readability and read-only refresh across existing phone/desktop/safe-area fixtures."
+  ],
+  "gaps": [
+    "Engine/import/export/browser/tests intentionally not run: coordinator serializes one final batch.",
+    "Final full reference/current visual comparison pending.",
+    "Root must review/update relevant design-system source bindings after acceptance.",
+    "No release/publication performed."
+  ],
+  "cleanup": {
+    "processes_started": [],
+    "temporary_build_outputs": [],
+    "needed": false,
+    "note": "Source-only bounded task; parent owns successful QA/build batch cleanup."
+  },
+  "updated_at": "2026-10-23T20:58:12.970614+00:00",
+  "correction": "Coordinator requested explicit mode labels to avoid reading Daily as endless. Changed explanation to Daily: fixed course \u00b7 Run: endless; no other runtime edits."
+}

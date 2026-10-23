@@ -1,0 +1,52 @@
+{
+  "assignment": "WW-20261023-UI-MENU-IMPLEMENT",
+  "revision": "r6",
+  "recorded_at": "2026-10-23T19:18:36.825496+00:00",
+  "status": "frozen; native and actual visual verification pending",
+  "preserved_prior_receipt": {
+    "path": "docs/review/design-system-rollout-20261023/menu-implementation-r5.json",
+    "sha256": "8bc6284ff38db0c856c8aea35be01cac9a8ad84a329864b7ea9dbba4f94c5427"
+  },
+  "changed_since_r5": [
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256_before": "624852ea22f0427fe03af4d412aa5ccfa55bd9757c3f563a390243b0aff5522d",
+      "sha256_after": "4edd73d4ddd571c2d3ae1bfe96b4e9fa455ac9a00e371a5ab5522c337c46a071"
+    }
+  ],
+  "evidence": {
+    "path": "qa_shots/design-system-rollout-20261023/checks/native-r5.log",
+    "sha256": "7c0c2409c193e98b2ee944f0f82cff8abd5957c50b124ca2cc2f4cee7cc7f7ce",
+    "line": 352,
+    "suite": "menu_composition_fidelity",
+    "passed": 240,
+    "total": 241,
+    "detail_rect": [
+      28,
+      1000,
+      732,
+      398
+    ],
+    "clipping_ancestor_rect": [
+      28,
+      570,
+      744,
+      824
+    ],
+    "overflow_logical": 4
+  },
+  "correction": "Only portrait selected-detail VBox separation8 to6. Four children create three gaps: six units reclaimed, expected detail height392 and end1392 inside scroll end1394. Existing18-unit opaque insets, fonts, art columns and long-copy wrapping unchanged. Desktop unchanged.",
+  "tests_changed": [],
+  "verification": {
+    "assigned_diff_whitespace": "pass",
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "captures": 0,
+    "native_acceptance": "pending"
+  },
+  "required_coordinator_checks": [
+    "menu_composition_fidelity",
+    "achievement_detail_reference"
+  ],
+  "retained_r5_result": "Parent reports Missions and achievement_detail_reference passed; no changes to Missions or assertions."
+}

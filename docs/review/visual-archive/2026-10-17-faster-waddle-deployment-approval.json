@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "user_visually_approved_for_deployment",
+  "recorded_utc": "2026-10-17T02:33:05.158403+00:00",
+  "user_message": "Looks good, let’s deploy this waddle with the faster starting speed.\n\ncreate a new build to my phone",
+  "candidate_manifest_sha256": "10de238a4358f468e3f78e3a051c53eaf4b880ad5d9fc8103f4e9fa75bea9e5b",
+  "runtime_sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+  "reference": "Draft 6 B",
+  "cadence_multiplier": 2.0,
+  "authorized": [
+    "deploy approved faster waddle",
+    "new build and install on paired phone"
+  ],
+  "store_review_queue_changes_authorized": false,
+  "historical_candidate_receipts_unchanged": true
+}

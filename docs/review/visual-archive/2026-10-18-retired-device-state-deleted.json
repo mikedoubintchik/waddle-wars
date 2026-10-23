@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "recorded_utc": "2026-10-18T18:37:51.168692+00:00",
+  "user_request": "Delete old app-state backups; keep device recreation recipes",
+  "deleted_archives": [
+    {
+      "path": "/Users/ninja/.codex/device-retirement-backups/20261017/chancey-test.tar.zst",
+      "bytes": 3251032659,
+      "sha256": "3e04da1d3968d5ea15bc7075cb6602ea5bc25ec82e0e14b06029bd2a090d4057"
+    },
+    {
+      "path": "/Users/ninja/.codex/device-retirement-backups/20261017/chancey-prod-play.tar.zst",
+      "bytes": 2509956437,
+      "sha256": "695b7304b7d2d62addb2f0f9a55541c7b658a3cafd7481f27b0bec607e3dccc7"
+    },
+    {
+      "path": "/Users/ninja/.codex/device-retirement-backups/20261017/73851D87-19A0-4530-BC3E-2C16957D947C.tar.zst",
+      "bytes": 576888610,
+      "sha256": "a9b20955a4e3361e3eaf698cc1881ceed6b6749279ded0ea586699f9192e017f"
+    },
+    {
+      "path": "/Users/ninja/.codex/device-retirement-backups/20261017/9AFD0A62-5E1C-402C-BAA3-4C11DB29BCF7.tar.zst",
+      "bytes": 72011361,
+      "sha256": "5f4d30ae4d51c96d35e72f6b305adef1267f0f371311195ad28c90f0ee5781f0"
+    }
+  ],
+  "deleted_bytes": 6409889067,
+  "deleted_gib": 5.97,
+  "recipe_directory": "/Users/ninja/.codex/device-retirement-backups/20261017/recipes",
+  "recreation_guide": "/Users/ninja/.codex/device-retirement-backups/20261017/RESTORE.md",
+  "retained_recipe_files": {
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-prod-play.ini": {
+      "sha256": "de843853487395e7dd43ec1768e47e44a2f5410ae4a872c4bb7d6780a669d55b",
+      "bytes": 129
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/73851D87-19A0-4530-BC3E-2C16957D947C-device.plist": {
+      "sha256": "a659c8a4039fda4d397b82f09b33bbbd89602c05dc65b1828783df995929e7ad",
+      "bytes": 708
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/ios-devices.json": {
+      "sha256": "703e64b43490b125bf1220045ef62b6f640075c9f6d67c4801dda9a177d687e2",
+      "bytes": 2880
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/9AFD0A62-5E1C-402C-BAA3-4C11DB29BCF7-device.plist": {
+      "sha256": "1fea39d67665941b1376c084d2cf05bbc2680e839d89676c5b9b89cd461d2853",
+      "bytes": 726
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-test.ini": {
+      "sha256": "20625e61511be00af4a252c9434c529a74abf04782aa86707cbd83c70b232369",
+      "bytes": 119
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-prod-play.avd/hardware-qemu.ini": {
+      "sha256": "330906ea7b252f7b0fdd71bfcad190154d73b24f563d9ceeb53de29486514f7c",
+      "bytes": 4358
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-prod-play.avd/config.ini": {
+      "sha256": "46c18c720955aaead48caa92b04b95372b638da3899c4e90a3ab098e05c6aa28",
+      "bytes": 3892
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-test.avd/hardware-qemu.ini": {
+      "sha256": "b86e66c52f957624c40177e8ddf9c533364e375c01dc989df18835487f4d89a8",
+      "bytes": 4288
+    },
+    "/Users/ninja/.codex/device-retirement-backups/20261017/recipes/chancey-test.avd/config.ini": {
+      "sha256": "acb12d9e387749a5dea53da32dc2b201daea9daf7e528919bc193c56a8e96a34",
+      "bytes": 3864
+    }
+  },
+  "retired_ios_device_recipes": 12,
+  "retired_android_device_recipes": 2,
+  "recipe_hashes_verified_after_deletion": true,
+  "active_devices_or_userdata_modified": false,
+  "google_drive_archive_modified": false,
+  "old_app_state_recoverable": false,
+  "free_bytes_before": 36469891072,
+  "free_bytes_after": 42880131072,
+  "free_gib_after": 39.94,
+  "prior_cleanup_receipt": "2026-10-17-qa-retention-and-device-cleanup.json",
+  "note": "Supersedes previous receipt references to retained app-state archives; historical manifests remain as deletion audit."
+}

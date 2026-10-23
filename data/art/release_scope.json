@@ -1,0 +1,897 @@
+{
+  "exclusions": [
+    {
+      "id": "caught_background_desktop_v1",
+      "family": "runner_inrun_v4",
+      "path": "assets/art/ui/runner/inrun_v4/caught_background_desktop_v1.webp",
+      "sha256": "7a34f243449ebc82d59552325bd9cb352969fd058749140f73dacde01a83aa6e"
+    },
+    {
+      "id": "caught_background_portrait_v1",
+      "family": "runner_inrun_v4",
+      "path": "assets/art/ui/runner/inrun_v4/caught_background_portrait_v1.webp",
+      "sha256": "aaf7ee7b8b1cda1240643130d9a1ca6c0b1dfe308243b98e306fac563d42a36d"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_boost_marker_v1",
+      "path": "assets/art/courses/glacier/glacier_boost_marker_v1.tscn",
+      "sha256": "43356a51d2a81be0c20b4615f34a3e5420aa80b2c996d41a86c4f426a980f9d7"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_boost_marker_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_boost_marker_v1.glb",
+      "sha256": "f044ed3b56899caae397163603a6dd1996c7f549714e080f22efb7caf4cc3f88"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_camp_lamp_v1",
+      "path": "assets/art/courses/glacier/glacier_camp_lamp_v1.tscn",
+      "sha256": "4b7bc9306cc93528c32eb50d1e01e4c2a2cad2c959770613d43979cab9c89f31"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_camp_lamp_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_camp_lamp_v1.glb",
+      "sha256": "157cf9bc6faaec3d58eea176640eb25b1757cbfad72f94d668c929c4bfbb6d0d"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_cave_buttress_v1",
+      "path": "assets/art/courses/glacier/glacier_cave_buttress_v1.tscn",
+      "sha256": "dc5beb2b6c674eca6cd7e3173703f3aa0ce8ca15068ad42a53d054ee91bfdb64"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_cave_buttress_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_cave_buttress_v1.glb",
+      "sha256": "39b2776eaa60494c2a1387aa3ed0f3db888931ef1b046cb647db4b69b12f07f1"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_cracking_ice_marker_v1",
+      "path": "assets/art/courses/glacier/glacier_cracking_ice_marker_v1.tscn",
+      "sha256": "2e56b37528e3e7abcf38dbf6af00e158df1336e09e7277344b1e29ac158742c3"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_cracking_ice_marker_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_cracking_ice_marker_v1.glb",
+      "sha256": "50b5e14ab1de227c110415ba14dcab0bf8ada1a91d79b4aa7393ee9bf681af80"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_duck_gate_v1",
+      "path": "assets/art/courses/glacier/glacier_duck_gate_v1.tscn",
+      "sha256": "01f204190d9b382004daa16f16d4dea51171ae95c0f32df19da75fe5177926ab"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_duck_gate_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_duck_gate_v1.glb",
+      "sha256": "f91c8e14e5cc512d0152270acabc35b3a1c88676d56d3d0d1e5bcf9ce6f55b56"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_edge_kerb_v1",
+      "path": "assets/art/courses/glacier/glacier_edge_kerb_v1.tscn",
+      "sha256": "57e5f407725b56268aea23a23ff8b5337d84a9964277707a440b1992bd46d6c1"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_edge_kerb_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_edge_kerb_v1.glb",
+      "sha256": "e3d8912058e1c38c9475f107881cab61c97b2604a3209ca70b1634bbec15f4fe"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_expedition_crate_v1",
+      "path": "assets/art/courses/glacier/glacier_expedition_crate_v1.tscn",
+      "sha256": "37a82cea9353fcc2e36348e739dbf36f2cd3db31a5f382d114a42cdd0c25f5d5"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_expedition_crate_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_expedition_crate_v1.glb",
+      "sha256": "72f6e4240ee17d1156a0fb28930e8c8542aba0d5df96d873d9cb202d1f1f0ead"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_field_lab_v1",
+      "path": "assets/art/courses/glacier/glacier_field_lab_v1.tscn",
+      "sha256": "0b9f75b62a971ed2fa5764192a281e99506932acfc2b6e8dcc07ded0f6dd1b63"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_field_lab_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_field_lab_v1.glb",
+      "sha256": "3a3f729663dd2f4a46f138daf8132cbd66318db0c47207b84f4977a2def2c820"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_field_tent_v1",
+      "path": "assets/art/courses/glacier/glacier_field_tent_v1.tscn",
+      "sha256": "803dca350822be06ff2e5bee904d67bfa2ae6ea39dd262e6f8c4074fdeff3a9a"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_field_tent_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_field_tent_v1.glb",
+      "sha256": "56bb4d426d1d74df865b5409689e559b3cb5369a735d5c2c9c679124e6e371d0"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_frozen_fall_landmark_v1",
+      "path": "assets/art/courses/glacier/glacier_frozen_fall_landmark_v1.tscn",
+      "sha256": "d9c368c2112d7f1ec3d00a59a288b9f3d6eda4f2744a3a9d01249c0cddb6fad7"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_frozen_fall_landmark_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_frozen_fall_landmark_v1.glb",
+      "sha256": "4d2b01c76d12680edc1a2f792bcb036b9e70381f547d84c6f9718c811b0a1bd7"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_arch_landmark_v1",
+      "path": "assets/art/courses/glacier/glacier_ice_arch_landmark_v1.tscn",
+      "sha256": "7f3f9b152d803a3cb57914a4b18d82e4654a8c74f4eba2a7d349ef7b24e8479e"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_arch_landmark_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_ice_arch_landmark_v1.glb",
+      "sha256": "db42696d3af511faa73196062ae80227f9e4bd6ce21f4f05851fcb933b0c1d93"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_boulder_v1",
+      "path": "assets/art/courses/glacier/glacier_ice_boulder_v1.tscn",
+      "sha256": "af110ecb43252d0b56683f87cbc10d3f1811a8f39a0f6247d3505a1d9ae55b1c"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_boulder_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_ice_boulder_v1.glb",
+      "sha256": "edbfd96ff1f0171fe837eafee2834b2879dcfb3885086f4b7f97777f2554e630"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_spire_v1",
+      "path": "assets/art/courses/glacier/glacier_ice_spire_v1.tscn",
+      "sha256": "21a76e8264213031a217f90a04b8fc2d72518d069afa9054ada0075cf370861a"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_ice_spire_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_ice_spire_v1.glb",
+      "sha256": "03819b474dabb398e22057107268278a07f527d65adeed44325f586839a1302d"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_layered_ridge_v1",
+      "path": "assets/art/courses/glacier/glacier_layered_ridge_v1.tscn",
+      "sha256": "b827d5cdd84081b10f647ca4750723c84d5ecdb41bffddc844d699f69f7ba45d"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_layered_ridge_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_layered_ridge_v1.glb",
+      "sha256": "a9f47edb1154cd9d53fa9bb9f45a66b261ee8a6cc4e9fc16571960ad9951a204"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_rescue_sled_v1",
+      "path": "assets/art/courses/glacier/glacier_rescue_sled_v1.tscn",
+      "sha256": "88c2161da0c739490dd0a7bf9841369884c50ba9f071fb483995db165d530cd6"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_rescue_sled_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_rescue_sled_v1.glb",
+      "sha256": "b81cef4524dd49990fccb3fdaf74f1c35ae2d363c1d8d0f3c038d4eb3c80a30c"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_route_beacon_v1",
+      "path": "assets/art/courses/glacier/glacier_route_beacon_v1.tscn",
+      "sha256": "15fab58312c5afb54fafb5d80627b03a998f69549cee90fd5554e07036ed02e4"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_route_beacon_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_route_beacon_v1.glb",
+      "sha256": "aa907954b24b0629d80429384eef49c2420cfccdf1d5cc23e66a0f3b3487c541"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_route_flag_v1",
+      "path": "assets/art/courses/glacier/glacier_route_flag_v1.tscn",
+      "sha256": "4ba224364fc71c8667db88db1ffa00fba545e7c19e786273d8ebd34a8fc66b22"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_route_flag_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_route_flag_v1.glb",
+      "sha256": "033729465c53e4eea656a4451361c6a612ffe2ca38c440117262d8b27c2586fb"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snow_fence_v1",
+      "path": "assets/art/courses/glacier/glacier_snow_fence_v1.tscn",
+      "sha256": "9927c093ddc08dc0e21f47ef4310ed2940c2a982a3ca0bbee06b688231b5cb85"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snow_fence_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_snow_fence_v1.glb",
+      "sha256": "2c83836ee7f39b773312dc84849fa1c0c4b119ac21d2eab421390f2b43df8c57"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snowball_warning_v1",
+      "path": "assets/art/courses/glacier/glacier_snowball_warning_v1.tscn",
+      "sha256": "12bd73cc2ad82c603d2b48f4bf6cf3b7aa2a97fd02b3e4a4bb6d4b948c1ca877"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snowball_warning_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_snowball_warning_v1.glb",
+      "sha256": "5c3dd9245dd855129071b19bf5418cfde397a014759e332888830614869fe6bd"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snowbank_v1",
+      "path": "assets/art/courses/glacier/glacier_snowbank_v1.tscn",
+      "sha256": "5b0f6ebb313f3ee6022d5b8881b556d5b6abfc901d963478bd25f30fa69bdd11"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_snowbank_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_snowbank_v1.glb",
+      "sha256": "16379e40033aa3363c9bbd1fc29b6e36febbce7c1227768252f47b3f7f726db4"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_summit_station_landmark_v1",
+      "path": "assets/art/courses/glacier/glacier_summit_station_landmark_v1.tscn",
+      "sha256": "8e3d442f2d4247f84696c5f12a0b57ccdaed6ac17bef597bac90fe01ac5fc4a3"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_summit_station_landmark_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_summit_station_landmark_v1.glb",
+      "sha256": "3d17dc223a8bbbe7581cd7b37255825e1594d62cdff74329593f96e52fcc5dc8"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_albedo_v1",
+      "path": "assets/art/courses/glacier/textures/glacier_surface_albedo_v1.png",
+      "sha256": "0de2457de1a8ff92dc6d1c2bea23304c7407c5cd7812a72fa233588c2c99b0cb"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_inlay_v1",
+      "path": "assets/art/courses/glacier/glacier_surface_inlay_v1.tscn",
+      "sha256": "b0fd973250133a414757213ea782c274527449efc46ee6fe88bef1e268c7806b"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_inlay_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_surface_inlay_v1.glb",
+      "sha256": "fa0f8a838e2ca34d1111d61760b4d10ff3f747e27313d45cae23ecfdb9566737"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_material_v1",
+      "path": "assets/art/courses/glacier/materials/glacier_surface_v1.tres",
+      "sha256": "fc6720138b1a2a4c6086b3e9ff6dc8bd239a60f50ac07fb98f7694297c6e14cc"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_normal_v1",
+      "path": "assets/art/courses/glacier/textures/glacier_surface_normal_v1.png",
+      "sha256": "60b6fb078968c8ed620a145e8cbb8db36a7416d6c7f22d8088de36132aced50a"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_surface_orm_v1",
+      "path": "assets/art/courses/glacier/textures/glacier_surface_orm_v1.png",
+      "sha256": "4e0cc1f66d84ed18f918e07629f7b66b01e2822cb1a3f27579b81911123dea16"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_track_skin_patch_v1",
+      "path": "assets/art/courses/glacier/glacier_track_skin_patch_v1.tscn",
+      "sha256": "72afdbe91f5ad5f1db769650a2f70747573ff2ae265b3b5da27edd3627ab1ff7"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_track_skin_patch_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_track_skin_patch_v1.glb",
+      "sha256": "07ecc475acd67cf82ee4794124334acb09857810a71694420ab11606485ec3cb"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_weather_mast_v1",
+      "path": "assets/art/courses/glacier/glacier_weather_mast_v1.tscn",
+      "sha256": "9c9a52c38883f71f08763bd79eb9ce483ee499ecc96cbb0e59192e075f45bcb1"
+    },
+    {
+      "family": "glacier_gauntlet_v1",
+      "id": "glacier_weather_mast_v1_mesh",
+      "path": "assets/art/courses/glacier/glacier_weather_mast_v1.glb",
+      "sha256": "7f33266f41006fc33490864a7fed47843767f74e56b7469102388c0d3b5c09b4"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1",
+      "path": "assets/art/characters/hero_penguin_v1.tscn",
+      "sha256": "6737ba536a89f4b16f893a493549fbd1d658fdb1de3de43e844514dc092b6c5c"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_albedo",
+      "path": "assets/art/characters/textures/hero_penguin_v1_albedo.png",
+      "sha256": "be2e9ba9e6d13b97d7b7e88421e35cc2f22f32c2828c9d59527bcd7ccdeec40a"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_lod1_mesh",
+      "path": "assets/art/characters/hero_penguin_v1_lod1.glb",
+      "sha256": "11e63ebfa804c9401d59921f1a46d5fc5a2f39c719ce93c179bf09f4a38ff8bf"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_material",
+      "path": "assets/art/characters/hero_penguin_v1_material.tres",
+      "sha256": "38af3af5358abd2fd6ffaf0a5d3a6ad01a9e4dd1406bd18d4b3e1b72f37b3667"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_mesh",
+      "path": "assets/art/characters/hero_penguin_v1.glb",
+      "sha256": "cc1528969bb9603b437f6074ba8c8e806e74b2fe8f01b5289753c41c4678c915"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_normal",
+      "path": "assets/art/characters/textures/hero_penguin_v1_normal.png",
+      "sha256": "487f5731579bc23e4b3d68ef17ce00b581f2b7a6147190273ec6a2cc6d5a985a"
+    },
+    {
+      "family": "hero_penguin_v1",
+      "id": "hero_penguin_v1_orm",
+      "path": "assets/art/characters/textures/hero_penguin_v1_orm.png",
+      "sha256": "637c07536710b447368cc1a1c7ce8b644cbd82cb004301cbdd4ee97503efbb4a"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_albedo_v1",
+      "path": "assets/art/interactives/item_cache/textures/item_cache_albedo_v1.png",
+      "sha256": "9219fbff592d6a7dcab437ee7ebacd45ac69ae8c9e8a263c7171a820a5591cbd"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_lod0_v1",
+      "path": "assets/art/interactives/item_cache/item_cache_lod0_v1.glb",
+      "sha256": "daac739c645706667ab8995490650b1cc1d1468e8c5311df227117dfc6b7a8cc"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_lod1_v1",
+      "path": "assets/art/interactives/item_cache/item_cache_lod1_v1.glb",
+      "sha256": "fb844d63aa00cec165b1439dad3817164f8723e03b0e58728a13b7afcd2d3f92"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_material_v1",
+      "path": "assets/art/interactives/item_cache/materials/item_cache_v1.tres",
+      "sha256": "84a346e9aa708e02201242659e1d37564d96f97d56299eb4acef629f08e06d7f"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_normal_v1",
+      "path": "assets/art/interactives/item_cache/textures/item_cache_normal_v1.png",
+      "sha256": "729580ea306e73b59ffdc5b7071842ffc117be816bf5b72b86dbf124716eb44e"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_orm_v1",
+      "path": "assets/art/interactives/item_cache/textures/item_cache_orm_v1.png",
+      "sha256": "8d0f3a770922f4d1b9ef5f6caebe95084907aeb775cc20addbb597fcbbb2b36e"
+    },
+    {
+      "family": "item_cache_v1",
+      "id": "item_cache_v1",
+      "path": "assets/art/interactives/item_cache/item_cache_v1.tscn",
+      "sha256": "6fc595e44c6b8e3287945617b8fa2d6ffbf5a0f4d989746e505e7966d66d4681"
+    },
+    {
+      "id": "legacy_texture_achievement_fish_badge_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/achievement_fish_badge_exact_v1.webp",
+      "sha256": "842aa302cb95178f948b42f1692ef16d2f391248b7382cdaa93c141a223dc7b3"
+    },
+    {
+      "id": "legacy_texture_achievement_mountain_badge_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/achievement_mountain_badge_exact_v1.webp",
+      "sha256": "9ad3aed5f8c53e41b61550ac1f9d38046fe96dcd6a7878e0d46c2881734b42bd"
+    },
+    {
+      "id": "legacy_texture_achievement_penguin_badge_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/achievement_penguin_badge_exact_v1.webp",
+      "sha256": "878e018a8f401c226dfef7840e2d3674690f31f60522b1ea867c53f1d3789b1a"
+    },
+    {
+      "id": "legacy_texture_adelie_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/adelie_fullbody_v1.webp",
+      "sha256": "412e9e791d42bc729373593150bff8d2bd9d64681b8e4d2901e1c049b2ccd9ac"
+    },
+    {
+      "id": "legacy_texture_avalanche_front_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/runner/avalanche_front_v1.png",
+      "sha256": "b4e7f671433510a29c990f5958ebbb0a280450acf1a9242b61ce927d20c07265"
+    },
+    {
+      "id": "legacy_texture_base_achievements_icon_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/base_achievements_icon_exact_v1.webp",
+      "sha256": "a81c1aedd195ab354f97e6c5594508ea96fb54339f5adf09ac8fb48450422fa3"
+    },
+    {
+      "id": "legacy_texture_base_credits_icon_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/base_credits_icon_exact_v1.webp",
+      "sha256": "2e1cbc6f2d68c731310bcbd90fe87e61fd3cad966b279dec915c23f18dfaf87b"
+    },
+    {
+      "id": "legacy_texture_base_leaderboard_icon_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/base_leaderboard_icon_exact_v1.webp",
+      "sha256": "0d26403549539e19b88a1c3ebfc87df016ece0e7ae48bd7798b55311e2bc6921"
+    },
+    {
+      "id": "legacy_texture_base_settings_icon_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/base_settings_icon_exact_v1.webp",
+      "sha256": "24e433241a1489e2bbcd1cf43d82492cd416b4cad128af20e4703def61371449"
+    },
+    {
+      "id": "legacy_texture_base_shop_icon_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/base_shop_icon_exact_v1.webp",
+      "sha256": "9117ca05fed579d63c756b34f679d1280843ea220e399171661ac11844a88c97"
+    },
+    {
+      "id": "legacy_texture_chinstrap_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/chinstrap_fullbody_v1.webp",
+      "sha256": "dc89ed785837f5ef3ae79e888679aa8a53c64de79c994f49bd4dfc5ebc61b607"
+    },
+    {
+      "id": "legacy_texture_coral_cta_blank_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/coral_cta_blank_v1.webp",
+      "sha256": "db9c568afe24c72bf683286e27db1e299d464a99c2bd0d87856b01b41bbf1056"
+    },
+    {
+      "id": "legacy_texture_coral_shelf_blank_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/coral_shelf_blank_v1.webp",
+      "sha256": "5a79f9935a4153281581ff30f1dc2b87492d32871633ac41759badd0a2aa47ac"
+    },
+    {
+      "id": "legacy_texture_emperor_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/emperor_fullbody_v1.webp",
+      "sha256": "702d2399c51fc7f3b14ac7204c9b87feb17e11e454f1878f5156c674cf346b3e"
+    },
+    {
+      "id": "legacy_texture_gentoo_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/gentoo_fullbody_v1.webp",
+      "sha256": "36bfb83b71760660bf6b5b9d1ed2cc1b8e3bcccfb8333f7109798d590b9f330b"
+    },
+    {
+      "id": "legacy_texture_home_fish_symbol_exact_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/home_fish_symbol_exact_v1.webp",
+      "sha256": "8fd405239d50bff0fb132d0c3e9a6ea4fd5c86cd44fb325af7bb4a48719c412c"
+    },
+    {
+      "id": "legacy_texture_ivory_snow_panel_blank_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/ivory_snow_panel_blank_v1.webp",
+      "sha256": "61aa0a3a0837e849e5ea43d7ae1f5785d50d6e81cf8108c63de49fd9f5f9e7e2"
+    },
+    {
+      "id": "legacy_texture_ivory_snow_shelf_blank_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/ivory_snow_shelf_blank_v1.webp",
+      "sha256": "85fb60c0a2d8c50b13fec20d7d7bbf9ea5a7d40642d4ec5546616b17cad05224"
+    },
+    {
+      "id": "legacy_texture_king_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/king_fullbody_v1.webp",
+      "sha256": "d5f121fa09a6c9c6fa30240dd5b11a84f0a27e9d441a7a6101491241d0a8c3bd"
+    },
+    {
+      "id": "legacy_texture_little_blue_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/little_blue_fullbody_v1.webp",
+      "sha256": "cf962209600bad1151ed7a9d8955442c584cb8595d35b7ad2076a348be2ccd66"
+    },
+    {
+      "id": "legacy_texture_macaroni_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/macaroni_fullbody_v1.webp",
+      "sha256": "3d355dedc66551237dd3791ba39ec52f73a22d7145d900bb301ab0e5d3ff7374"
+    },
+    {
+      "id": "legacy_texture_missions_background_portrait_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/missions_background_portrait_v1.webp",
+      "sha256": "72e08a130f4967e739f4b50a1029a3c4a7e61a63edff877ed3ccf993026b0b44"
+    },
+    {
+      "id": "legacy_texture_race_complete_wordmark_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/race_complete_wordmark_v1.webp",
+      "sha256": "322ca8962ef46588ed77096ce38263198441c5000a04b54011a28fe879972a9c"
+    },
+    {
+      "id": "legacy_texture_race_results_background_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/race_results_background_v1.webp",
+      "sha256": "eb6d51441c068e69b37770b3308c6d140556b5c717ddc5d6cd4602352e75cf47"
+    },
+    {
+      "id": "legacy_texture_race_setup_background_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/race_setup_background_v1.webp",
+      "sha256": "d3a2b8447e87c924975e6082c496767272b3b9bf706b45293fcf9cdcbc13c7df"
+    },
+    {
+      "id": "legacy_texture_rockhopper_fullbody_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/rockhopper_fullbody_v1.webp",
+      "sha256": "a8f9bb7550c191cd075f1e3f1b4a1fd86fe8c1034c4e984da3db2b831eb43d69"
+    },
+    {
+      "id": "legacy_texture_runner_results_desktop_background_v2",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/runner_results_desktop_background_v2.webp",
+      "sha256": "373ccce6d763a066d24f701e4f9e38a76dceb42337ce006b584a2df58694c661"
+    },
+    {
+      "id": "legacy_texture_settings_background_portrait_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/settings_background_portrait_v1.webp",
+      "sha256": "1cb6476fc8976f43d87c37f979143a42c608b83c0c787d8efc5f6fd719752ae7"
+    },
+    {
+      "id": "legacy_texture_waddle_race_wordmark_v1",
+      "family": "legacy_menu_inventory_v11",
+      "path": "assets/art/ui/menu/waddle_race_wordmark_v1.webp",
+      "sha256": "d853cd9024db6922d2cefe14874b10216a22e6e564a56d9b87c5e0d7269e4423"
+    },
+    {
+      "id": "missions_background_landscape_v3",
+      "family": "race_reference_regions_v1",
+      "path": "assets/art/ui/menu/missions_background_landscape_v3.webp",
+      "sha256": "c499896e0f4e19ca7f8d230d0d203ac8a6109aa3845b6a0a6b9076c90b431df2"
+    },
+    {
+      "id": "race_flag_penguin_v1",
+      "family": "race_reference_regions_v1",
+      "path": "assets/art/ui/menu/race_flag_penguin_v1.webp",
+      "sha256": "74bd8260102b938391b5713adcec3c9b4d3f3fcd81a2ef3de447f6eae2b5b20f"
+    },
+    {
+      "id": "race_mode_reference_v1",
+      "family": "race_reference_regions_v1",
+      "path": "assets/art/ui/menu/race_mode_reference_v1.png",
+      "sha256": "613b6ede2fffd8d15d146f2106fa11cf48baeba2074ac02570ebd2375b75ad9e"
+    },
+    {
+      "id": "race_setup_background_landscape_v3",
+      "family": "race_reference_regions_v1",
+      "path": "assets/art/ui/menu/race_setup_background_landscape_v3.webp",
+      "sha256": "87a65a43ceb03d1ec668de139e13d828b66384a7e0e509dcdaf741524255ff39"
+    },
+    {
+      "id": "race_wordmark_v4",
+      "family": "menu_alignment_v4",
+      "path": "assets/art/ui/menu/race_wordmark_v4.webp",
+      "sha256": "5805ece9e7a91b0789f0a07d97b6813650c2b3bbbcad1941283bd06bceda1dd9"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_barrier_v1",
+      "path": "assets/art/runner/day/runner_day_barrier_v1.tscn",
+      "sha256": "2be79776be0b07bcb1ac59e713a8b924025d13a88a8d5291c51e165f50aa328e"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_barrier_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_barrier_v1.glb",
+      "sha256": "3a459c5434d67da446e25876e53d5c69d8ccfd81e4342bcae9b7cb4c7bc67a47"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_cargo_stack_v1",
+      "path": "assets/art/runner/day/runner_day_cargo_stack_v1.tscn",
+      "sha256": "ba6f46f01d6fecc8688dddf95dfb1d4e4646bc03571c5ee7cb576c72289b6d8d"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_cargo_stack_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_cargo_stack_v1.glb",
+      "sha256": "a9a50b23fdb30c63a301cbe8fdf9f036124a9ce3c3e7bd77bab450eaf1e807d5"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_gantry_v1",
+      "path": "assets/art/runner/day/runner_day_gantry_v1.tscn",
+      "sha256": "f2f64b35734e4ca47fb60e0cd3aa85c7f81fcc1eefbf2490a2c5958f654c6288"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_gantry_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_gantry_v1.glb",
+      "sha256": "da19d658be0ba45132d39cb2899e90d287b747d1def4bb2221aff61b131ec75a"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_icebreaker_landmark_v1",
+      "path": "assets/art/runner/day/runner_day_icebreaker_landmark_v1.tscn",
+      "sha256": "ebae6080cd08234c122302e4437e64e4b891dbdf4fa07062ae6399db63abb181"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_icebreaker_landmark_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_icebreaker_landmark_v1.glb",
+      "sha256": "b64a26e071a385f8bcfc1aa0886fade1b1406af0364d397075228cb876a799e1"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_radar_landmark_v1",
+      "path": "assets/art/runner/day/runner_day_radar_landmark_v1.tscn",
+      "sha256": "49e7623b529af0a4ef6bb1b256857f8a63eab231cbc43cd07eb39908de05b2f4"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_radar_landmark_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_radar_landmark_v1.glb",
+      "sha256": "577a575fc24e0150f9317a24cf6a0a2e92e34d9b3686994700df5c770ea57360"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_ramp_v1",
+      "path": "assets/art/runner/day/runner_day_ramp_v1.tscn",
+      "sha256": "8143c04024dddd278f8a71f6ae24a76f7eaa9dd421c52e4f2f30bbe8e1ad8019"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_ramp_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_ramp_v1.glb",
+      "sha256": "0287a13b5b5c507f03d08924a7e80b2f2e27e9584f85ecd78cf9a57aeb2b398a"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_research_hub_landmark_v1",
+      "path": "assets/art/runner/day/runner_day_research_hub_landmark_v1.tscn",
+      "sha256": "280d56abf0156a445c8afbe57fc9a4d47c4773b503718b4faa52f1ea628a48b6"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_research_hub_landmark_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_research_hub_landmark_v1.glb",
+      "sha256": "adb296d947331376748bb633cbda06628957ee670e0a5013d0c938c96c10fb32"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_shell_material_v1",
+      "path": "assets/art/runner/day/materials/runner_day_shell_v1.tres",
+      "sha256": "27ab63ac111a621e27a1a2edd7fcbc8719c42e9b9b9e4d8b1bb449f39698621f"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_shell_shader_v1",
+      "path": "assets/art/runner/day/materials/runner_day_shell_v1.gdshader",
+      "sha256": "6ad25789cf0251b2dba83ddef6ad475d0e069422379f8d5174096883b948cc84"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_snowcat_v1",
+      "path": "assets/art/runner/day/runner_day_snowcat_v1.tscn",
+      "sha256": "36004e5ffcdb046e1ab3e45ebc6756eb8aeb025a88c58f8ffd2665653f6a40ef"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_snowcat_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_snowcat_v1.glb",
+      "sha256": "a079939b1e4c681b6ffaaab6a8e9049fd7f258c47004a674a048ec579751bc24"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_tunnel_shell_v1",
+      "path": "assets/art/runner/day/runner_day_tunnel_shell_v1.tscn",
+      "sha256": "066cccac070605183aa3d3eab62c251152d148eb14538bb36aff0630134cd3a9"
+    },
+    {
+      "family": "runner_day_kit_v1",
+      "id": "runner_day_tunnel_shell_v1_mesh",
+      "path": "assets/art/runner/day/runner_day_tunnel_shell_v1.glb",
+      "sha256": "742f9a9239c9c539f4bae0b2360a12e61bd147e7fedb5455c76334f22a3173ff"
+    },
+    {
+      "id": "runner_hud_chrome_v2",
+      "family": "runner_menu_reference_v3",
+      "path": "assets/art/ui/runner/runner_hud_chrome_v2.webp",
+      "sha256": "27eb96a3af8f09c86dbded371b0b7ee5f2c75bc186070f1d7c2970b8229243be"
+    },
+    {
+      "id": "runner_hud_icons_v1",
+      "family": "runner_hud_v1",
+      "path": "assets/art/ui/runner/runner_hud_icons_v1.webp",
+      "sha256": "5226fbbcce457dd726d6a322d8bdf0fe4c22a4ca25121823bc834b18703d84d8"
+    },
+    {
+      "id": "runner_painted_ice_v1",
+      "family": "runner_painted_v1",
+      "path": "assets/art/runner/textures/runner_painted_ice_v1.webp",
+      "sha256": "78ff1c9c65e3e2c12a2402659a0d0086c0fbe7fd36ad826433b9277b997a2b8b"
+    },
+    {
+      "id": "runner_results_portrait_background_v3",
+      "family": "runner_menu_reference_v3",
+      "path": "assets/art/ui/menu/runner_results_portrait_background_v3.webp",
+      "sha256": "b287ecf29af4dd7bedf573e3961ba8f28ae794ad8edfbd270f5f3728ffe82c40"
+    },
+    {
+      "id": "wardrobe_category_icons_v2",
+      "family": "wardrobe_category_icons_v2",
+      "path": "assets/art/ui/menu/wardrobe_category_icons_v2.webp",
+      "sha256": "ab1be06e3c02c4aeb428cce33915361a32475fff0174739cf6ffbae92c021734"
+    }
+  ],
+  "guarded_sources": [
+    {
+      "path": "scripts/art/art_catalog.gd",
+      "sha256": "1818f2d33dde36b4d30383384522fa62d7bfbcd8d891d98f8a3af6d6703efed0",
+      "allowed_resources": []
+    },
+    {
+      "path": "scripts/characters/hero_penguin_rig.gd",
+      "sha256": "022de8868a38945f0560f90516df8febb8b7a9901dc683996fee9fada88b6a17",
+      "allowed_resources": [
+        "assets/art/characters/hero_penguin_v1_lod1.glb",
+        "assets/art/characters/hero_penguin_v1_material.tres"
+      ]
+    },
+    {
+      "path": "scripts/characters/penguin_visual.gd",
+      "sha256": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+      "allowed_resources": [
+        "assets/art/characters/hero_penguin_v1.tscn"
+      ]
+    },
+    {
+      "path": "scripts/courses/course_glacier.gd",
+      "sha256": "60770720b0e95fb065c010e0e67558ef8bfd9efb824467f40e38d7b59774298c",
+      "allowed_resources": [
+        "assets/art/courses/glacier/materials/glacier_surface_v1.tres"
+      ]
+    },
+    {
+      "path": "scripts/gameplay/game.gd",
+      "sha256": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+      "allowed_resources": []
+    },
+    {
+      "path": "scripts/gameplay/item_box.gd",
+      "sha256": "4fef25bd63b2bef9eccf21a59273eef1c8585593257c4879e7487e2f358b3e2f",
+      "allowed_resources": [
+        "assets/art/interactives/item_cache/item_cache_v1.tscn",
+        "assets/art/interactives/item_cache/materials/item_cache_v1.tres"
+      ]
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "sha256": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "allowed_resources": []
+    },
+    {
+      "path": "scripts/ui/expedition_menu_style.gd",
+      "sha256": "b17d44932ec6a5f9a5d2c775ad5b73f173fc903217610b7f3f7c8aa30f3e3cf1",
+      "allowed_resources": [
+        "assets/art/runner/avalanche_front_v1.png",
+        "assets/art/runner/textures/runner_painted_ice_v1.webp",
+        "assets/art/ui/menu/achievement_fish_badge_exact_v1.webp",
+        "assets/art/ui/menu/achievement_mountain_badge_exact_v1.webp",
+        "assets/art/ui/menu/achievement_penguin_badge_exact_v1.webp",
+        "assets/art/ui/menu/adelie_fullbody_v1.webp",
+        "assets/art/ui/menu/base_achievements_icon_exact_v1.webp",
+        "assets/art/ui/menu/base_credits_icon_exact_v1.webp",
+        "assets/art/ui/menu/base_leaderboard_icon_exact_v1.webp",
+        "assets/art/ui/menu/base_settings_icon_exact_v1.webp",
+        "assets/art/ui/menu/base_shop_icon_exact_v1.webp",
+        "assets/art/ui/menu/chinstrap_fullbody_v1.webp",
+        "assets/art/ui/menu/coral_cta_blank_v1.webp",
+        "assets/art/ui/menu/coral_shelf_blank_v1.webp",
+        "assets/art/ui/menu/emperor_fullbody_v1.webp",
+        "assets/art/ui/menu/gentoo_fullbody_v1.webp",
+        "assets/art/ui/menu/home_fish_symbol_exact_v1.webp",
+        "assets/art/ui/menu/ivory_snow_panel_blank_v1.webp",
+        "assets/art/ui/menu/ivory_snow_shelf_blank_v1.webp",
+        "assets/art/ui/menu/king_fullbody_v1.webp",
+        "assets/art/ui/menu/little_blue_fullbody_v1.webp",
+        "assets/art/ui/menu/macaroni_fullbody_v1.webp",
+        "assets/art/ui/menu/missions_background_landscape_v3.webp",
+        "assets/art/ui/menu/missions_background_portrait_v1.webp",
+        "assets/art/ui/menu/race_complete_wordmark_v1.webp",
+        "assets/art/ui/menu/race_flag_penguin_v1.webp",
+        "assets/art/ui/menu/race_mode_reference_v1.png",
+        "assets/art/ui/menu/race_results_background_v1.webp",
+        "assets/art/ui/menu/race_setup_background_landscape_v3.webp",
+        "assets/art/ui/menu/race_setup_background_v1.webp",
+        "assets/art/ui/menu/race_wordmark_v4.webp",
+        "assets/art/ui/menu/rockhopper_fullbody_v1.webp",
+        "assets/art/ui/menu/runner_results_desktop_background_v2.webp",
+        "assets/art/ui/menu/runner_results_portrait_background_v3.webp",
+        "assets/art/ui/menu/settings_background_portrait_v1.webp",
+        "assets/art/ui/menu/waddle_race_wordmark_v1.webp",
+        "assets/art/ui/menu/wardrobe_category_icons_v2.webp",
+        "assets/art/ui/runner/inrun_v4/caught_background_desktop_v1.webp",
+        "assets/art/ui/runner/inrun_v4/caught_background_portrait_v1.webp",
+        "assets/art/ui/runner/runner_hud_chrome_v2.webp",
+        "assets/art/ui/runner/runner_hud_icons_v1.webp"
+      ]
+    },
+    {
+      "path": "scripts/ui/mode_select.gd",
+      "sha256": "464167787cb4f02101363ae6e7527fb112295239ba3226dbd8d7c54cfaaaf515",
+      "allowed_resources": [
+        "assets/art/ui/menu/race_flag_penguin_v1.webp",
+        "assets/art/ui/menu/race_mode_reference_v1.png",
+        "assets/art/ui/menu/race_setup_background_landscape_v3.webp",
+        "assets/art/ui/menu/race_setup_background_v1.webp",
+        "assets/art/ui/menu/race_wordmark_v4.webp"
+      ]
+    },
+    {
+      "path": "scripts/ui/results.gd",
+      "sha256": "80f5da4c82470cd4f87c11bcd5c5df80b59c0bee3b2bf79d3eca75f48219d390",
+      "allowed_resources": [
+        "assets/art/ui/menu/race_complete_wordmark_v1.webp"
+      ]
+    },
+    {
+      "path": "scripts/ui/runner_hud_art.gd",
+      "sha256": "833d170a95e96b974244592413a8e8ebe3836311ddb1a8d97e6e0d075438e6eb",
+      "allowed_resources": [
+        "assets/art/ui/runner/runner_hud_icons_v1.webp"
+      ]
+    },
+    {
+      "path": "scripts/utilities/game_config.gd",
+      "sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+      "allowed_resources": []
+    },
+    {
+      "path": "scripts/utilities/scene_router.gd",
+      "sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "allowed_resources": []
+    }
+  ],
+  "schema_version": 1,
+  "scope_id": "qa_art_release_exclusions_v1"
+}

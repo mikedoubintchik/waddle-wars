@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-10-17T16:04:40.630203+00:00",
+  "source": "Authenticated App Store Connect API and public U.S. Apple lookup",
+  "submission_id": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+  "submission_state": "WAITING_FOR_REVIEW",
+  "ios_version": "1.0",
+  "version_state": "WAITING_FOR_REVIEW",
+  "release_type": "AFTER_APPROVAL",
+  "build": "44",
+  "build_processing_state": "VALID",
+  "public_us_result_count": 0,
+  "custom_pages": {
+    "e20a9113-f4f2-4796-b693-304179bf2508": "PREPARE_FOR_SUBMISSION",
+    "4400a897-814e-4551-b6b3-dea7eec0f69d": "PREPARE_FOR_SUBMISSION"
+  },
+  "founder_visible": false,
+  "http_statuses": {
+    "submission": 200,
+    "version": 200,
+    "build": 200,
+    "run_page": 200,
+    "wardrobe_page": 200,
+    "founder_page": 200,
+    "public_us": 200
+  },
+  "changed_from_last_known": false,
+  "mutations": [],
+  "review_queue_preserved": true,
+  "automation_remains_active": true,
+  "game_checks_run": false
+}

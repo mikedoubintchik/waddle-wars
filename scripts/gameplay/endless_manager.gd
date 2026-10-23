@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			_end_run()
 		elif player.progress > course.finish_offset - 30.0:
 			near_misses += 4  # completion bonus folded into score
-			_end_run("completed")
+			_end_run()
 
 	for racer: Racer in racers:
 		if racer.is_player or _eliminated.has(racer.racer_key):
@@ -133,12 +133,12 @@ func _update_storm_visual() -> void:
 	_storm_visual.global_transform = Transform3D(xform.basis, xform.origin + Vector3.UP * 10.0)
 
 
-func _end_run(reason: String = "death") -> void:
+func _end_run() -> void:
 	if _ended:
 		return
 	_ended = true
 	AudioManager.play_sfx("sfx_finish")
-	Game.finish_endless(current_score(), player.progress, player.fish_count, reason)
+	Game.finish_endless(current_score(), player.progress, player.fish_count)
 
 
 ## Endless never resolves via the finish line.

@@ -1,0 +1,27 @@
+{
+  "build_id": "web-20261023-91a893e46aea",
+  "accepted": true,
+  "at": "2026-10-23T20:33:27.605987+00:00",
+  "url": "https://play.waddlewars.io/releases/web-20261023-91a893e46aea/index.html?sound=off",
+  "browser": "Chrome via CUA",
+  "actual_observations": [
+    "Branded loading completed into actual main menu",
+    "Waddle Run clicked through ordinary menu; moving run observed at412m",
+    "Pause control opened actual Pause page",
+    "Restart Run clicked; restarted game observed at211m"
+  ],
+  "console_game_errors": [],
+  "preexisting_warnings": "Unchanged Clerkdevelopment key warning and unrelated browserextension warnings; no auth or commerce acceptance claimed.",
+  "ui_inputs": "Ordinary mouse clicks only; no QAbridge, routes, synthetic scores or save mutation. Natural gameplay can update local progress.",
+  "screenshots": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/web-prod-20261023/live/staged-pause.jpg": {
+      "bytes": 213977,
+      "sha256": "6c3f339d8a4f00e671fd16627dd0895c224ce0ff7d0949a74b2a208aa9f5f864"
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/web-prod-20261023/live/staged-restart.jpg": {
+      "bytes": 163386,
+      "sha256": "e3a89e5bedaad5f832e683621c32732c72c2616814d0cf7b406f0c163e898831"
+    }
+  },
+  "scope": "Desktop ordinary web release smoke; not physicaldevice or audio/billing testing; sound=off runtimeoption."
+}
