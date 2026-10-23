@@ -136,6 +136,7 @@ func finish_race(results: Array[Dictionary]) -> void:
 			player_row = row
 			break
 
+	Telemetry.run_ended("timeout" if bool(player_row.get("dnf", false)) else "completed", 0.0, 0, int(player_row.get("fish", 0)))
 	if mode == Mode.GRAND_PRIX:
 		for row: Dictionary in results:
 			var key := String(row.get("key", ""))
@@ -155,7 +156,8 @@ func finish_race(results: Array[Dictionary]) -> void:
 	SceneRouter.go_to(SCENE_RESULTS)
 
 
-func finish_endless(score: int, distance: float, fish: int) -> void:
+func finish_endless(score: int, distance: float, fish: int, reason: String = "death") -> void:
+	Telemetry.run_ended(reason, distance, score, fish)
 	var is_record := Progression.submit_endless_score(score, distance)
 	last_endless_result = {
 		"score": score, "distance": distance, "fish": fish, "is_record": is_record,
@@ -169,6 +171,7 @@ func finish_endless(score: int, distance: float, fish: int) -> void:
 
 
 func finish_time_trial(time_seconds: float, fish: int) -> void:
+	Telemetry.run_ended("completed", 0.0, 0, fish)
 	var is_record := Progression.submit_time(course_id, time_seconds)
 	last_race_results = [{
 		"key": "player", "name": "You", "is_player": true, "position": 1,
@@ -181,6 +184,7 @@ func finish_time_trial(time_seconds: float, fish: int) -> void:
 
 
 func finish_tutorial() -> void:
+	Telemetry.run_ended("completed")
 	Progression.complete_tutorial()
 	Progression.add_fish(50)
 	last_rewards = {"fish": 50, "xp": 100, "unlocks": []}
@@ -189,6 +193,7 @@ func finish_tutorial() -> void:
 
 
 func quit_race_to_menu() -> void:
+	Telemetry.run_ended("quit")
 	# Abandoning mid-race must not leave the next ordinary race flagged daily.
 	daily_active = false
 	SceneRouter.go_to(SCENE_MAIN_MENU)
@@ -206,6 +211,7 @@ var setup_entry_step: String = "mode"
 
 ## Leaves a race for the setup flow, at whatever step setup_entry_step names.
 func quit_race_to_setup() -> void:
+	Telemetry.run_ended("quit")
 	daily_active = false
 	SceneRouter.go_to(SCENE_MODE_SELECT)
 

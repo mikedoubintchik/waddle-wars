@@ -1,0 +1,15 @@
+{
+  "source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web/oauth-home.html",
+  "source_sha256": "4fc1475b1b3b87363edc251f2f98c6d754546a426f9eca8cd8c812f6d0fe050b",
+  "patched_sha256": "f0f9ae3636efbafe80cedb274ab5b805b4949999101d4a29f93375598b24a777",
+  "patch_sha256": "4c3ff52ce87dcb0c795239888567341d0c17ee7b0d256af4d5fac19dc1da1ad0",
+  "bridge_sha256": "040907851d71d968ce5668d8ea5e067968ae271b2e946392f0c44507fb1a5ede",
+  "validation": "git apply --check and apply in isolated temporary directory; bytes match expected output; legacy analytics removed",
+  "status": "prerequisite integration patch, not applied to implementation or live homepage",
+  "notes": [
+    "Source homepage still says App Store coming soon; this tracking patch does not rewrite release content.",
+    "Adds visible consent control; requires homepage visual QA when prerequisite is integrated.",
+    "No existing analytics event is sent before explicit anonymous consent.",
+    "Homepage surface emits only CTA counters, never game app_open/session_start/load_start."
+  ]
+}

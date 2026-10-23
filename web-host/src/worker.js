@@ -1,3 +1,5 @@
+import { handleAnalytics, purgeExpiredAnalytics } from './analytics.js';
+
 // Static host for the web export, backed by R2.
 //
 // Why not Cloudflare Pages: Pages rejects any file over 25 MiB and the Godot
@@ -34,8 +36,12 @@ function cacheControl(key) {
 }
 
 export default {
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil(purgeExpiredAnalytics(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/telemetry") return handleAnalytics(request, env);
     let key = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
     if (key === '' || key.endsWith('/')) key += 'index.html';
 

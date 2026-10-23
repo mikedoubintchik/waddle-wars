@@ -19,6 +19,7 @@ CONFIG="scripts/utilities/game_config.gd"
 cp "$CONFIG" "$CONFIG.bak"
 sed -i '' "s/^const BUILD_ID: String = \".*\"/const BUILD_ID: String = \"$BUILD_ID\"/" "$CONFIG"
 
+python3 tools/sync_web_analytics.py --check
 godot --headless --export-release "Web" build/web/index.html
 
 command mv -f "$CONFIG.bak" "$CONFIG"
@@ -39,6 +40,8 @@ import io, re, sys
 build = sys.argv[1]
 p = "build/web/index.html"
 s = io.open(p, encoding="utf-8").read()
+# Stamp the inline analytics bridge before it can report loader events.
+s = s.replace("'web-unversioned'", repr(build), 1)
 pack = "index.pck?v=%s" % build
 # Point the loader at the versioned URL.
 s = s.replace('"executable":"index"', '"executable":"index","mainPack":"%s"' % pack, 1)

@@ -38,6 +38,7 @@ var _boost: float = 1.0
 
 
 func _ready() -> void:
+	Telemetry.menu_ready()
 	UITheme.make_background(self)
 	UITheme.apply_ui_scale(self)
 	_boost = _tall_boost()

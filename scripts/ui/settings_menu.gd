@@ -1001,6 +1001,10 @@ func _build_online_section() -> void:
 	_add_text_row(body, "online", "display_name", "Leaderboard Name",
 		"2-20 letters/numbers", "Shown beside your times on the global boards.")
 	_note(body, _account_status())
+	_add_choice_row(body, "online", "analytics", "Help Improve Waddle Wars", [
+		["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]],
+		"Basic shares gameplay counts. Return Visits adds a random device ID to measure repeat play. No account name or email.")
+	_note(body, "Choose Off to stop collection and remove the local analytics ID. Native analytics remains disabled until the store release enables it.")
 
 
 ## One-line description of the leaderboard account state, so the Online section

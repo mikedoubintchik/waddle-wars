@@ -97,6 +97,7 @@ func setup_tutorial(p_course: CourseTutorial, p_powerups: PowerupSystem) -> void
 
 
 func _after_spawn() -> void:
+	Telemetry.run_started("tutorial")
 	var xform := course.start_grid_transform(0)
 	player.global_transform = xform
 	player.last_checkpoint_transform = xform

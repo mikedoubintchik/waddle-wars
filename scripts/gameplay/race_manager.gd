@@ -161,6 +161,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _start_race() -> void:
+	Telemetry.run_started(["quick_race", "grand_prix", "endless", "time_trial", "tutorial"][Game.mode])
 	started = true
 	for racer: Racer in racers:
 		racer.set_physics_process(true)

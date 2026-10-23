@@ -97,6 +97,7 @@ static func default_settings() -> Dictionary:
 			"audio_visual_cues": false,
 		},
 		"online": {
+			"analytics": "off",  # off | anonymous | retention; explicit choice only
 			"display_name": "",  # optional leaderboard name (server-sanitized)
 		},
 		"controls": {},  # action -> array of serialized input events

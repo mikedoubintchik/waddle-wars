@@ -103,6 +103,7 @@ func _change_now(scene_path: String) -> void:
 	get_tree().paused = false
 	var err := get_tree().change_scene_to_file(scene_path)
 	if err != OK:
+		Telemetry.client_error("scene_load")
 		push_error("SceneRouter: failed to change scene to %s (%d)" % [scene_path, err])
 	(func() -> void: get_tree().paused = false).call_deferred()
 	_busy = false
