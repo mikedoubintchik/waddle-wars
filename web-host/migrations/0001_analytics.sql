@@ -19,11 +19,11 @@ CREATE TABLE IF NOT EXISTS analytics_commerce (
  event_id TEXT PRIMARY KEY,
  received_at TEXT NOT NULL,
  outcome TEXT NOT NULL CHECK(outcome IN ('purchase_verified','refund')),
- provider TEXT NOT NULL CHECK(provider IN ('apple','google')),
+ provider TEXT NOT NULL CHECK(provider IN ('apple','google','stripe','revenuecat_apple','revenuecat_google','revenuecat_web')),
  product TEXT NOT NULL,
  amount_minor INTEGER CHECK(amount_minor >= 0),
  currency TEXT,
- platform TEXT NOT NULL CHECK(platform IN ('ios','android')),
+ platform TEXT NOT NULL CHECK(platform IN ('ios','android','web')),
  build TEXT NOT NULL,
  CHECK ((amount_minor IS NULL AND currency IS NULL) OR (amount_minor IS NOT NULL AND currency IS NOT NULL))
 );

@@ -19,7 +19,9 @@ CONFIG="scripts/utilities/game_config.gd"
 cp "$CONFIG" "$CONFIG.bak"
 sed -i '' "s/^const BUILD_ID: String = \".*\"/const BUILD_ID: String = \"$BUILD_ID\"/" "$CONFIG"
 
+python3 tools/sync_web_analytics.py --check
 godot --headless --export-release "Web" build/web/index.html
+python3 tools/stage_web_analytics.py --output build/web --build "$BUILD_ID"
 
 command mv -f "$CONFIG.bak" "$CONFIG"
 command cp -f web/share.png build/web/share.png
@@ -75,8 +77,10 @@ cp web/loader-*-v3.webp build/web/
 
 for f in build/web/index.* build/web/share.png build/web/manifest.webmanifest \
   build/web/icon-*.png build/web/favicon-*.png build/web/favicon.ico \
-  build/web/apple-touch-icon.png build/web/loader-*-v3.webp; do
-  b=$(basename "$f")
+  build/web/apple-touch-icon.png build/web/loader-*-v3.webp \
+  build/web/analytics.js build/web/oauth-home.html build/web/oauth-privacy.html \
+  build/web/native/privacy.html; do
+  b=${f#build/web/}
   echo "uploading $b"
   $WRANGLER r2 object put "waddle-wars-web/$b" --file "$f" \
     --content-type "$(content_type "$b")" --remote >/dev/null

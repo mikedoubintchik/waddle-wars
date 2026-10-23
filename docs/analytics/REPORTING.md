@@ -1,9 +1,11 @@
 # Analytics readout
 
 This feature branch starts at `origin/main` commit
-`f06658a2ba673b2748c988ce1732958f3619823b`. That baseline predates the live
-runner, shop, and marketing homepage. Source integration and production rollout
-are separate from this local implementation.
+`f06658a2ba673b2748c988ce1732958f3619823b`. At the owner's direction, the newer
+runtime was then imported from the selected implementation checkout; exact
+paths, hashes, source identity, and exclusions are recorded in
+`runtime-import.json`. Analytics is integrated into that imported source.
+Production rollout remains separate from this local implementation.
 
 ## Run locally
 
@@ -32,8 +34,9 @@ menu-before-run metric requires receipt order but remains affected by retries.
 
 Return cohorts measure installation IDs first observed after consent. They do
 not measure unique humans, reinstall attribution, or all players. Day 1 and day
-7 mean the exact following UTC calendar day, and only mature cohorts enter the
-denominator. Clearing storage, turning collection off, and inactivity expiry
+7 mean the exact following UTC calendar day. Cohorts enter the denominator when
+their return-observation day falls within the completed report window; first
+observation can precede the window. Clearing storage, turning collection off, and inactivity expiry
 can reset identity. Consent selection can bias the cohort.
 
 ## Apple and Google data
@@ -77,6 +80,8 @@ external publication is created here.
 5. Diagnose load failures and timing by build before attributing churn to design.
 6. Count verified purchases/refunds from the server ledger. Client intent is
    only a funnel signal and cannot establish revenue.
+   Verified outcomes with unavailable amount/currency remain null and expose
+   an unknown-amount count. Never substitute a catalogue price or zero revenue.
 
 ## Local verification
 

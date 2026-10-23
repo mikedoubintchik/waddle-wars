@@ -67,22 +67,25 @@
     .feedback-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
     footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:36px 48px;margin-top:82px;border-top:1px solid #b6e6ff25;color:#91adbf;font-size:.85rem}
     footer nav{display:flex;flex-wrap:wrap;gap:19px}footer a{color:#bdd5e5;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
-    @media(max-width:820px){.hero-body{grid-template-columns:1fr}.hero-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px}.hero-pending{width:auto;text-align:left}.features{grid-template-columns:1fr}.feature{min-height:0}.mobile{align-items:flex-start;flex-direction:column}.stores{align-items:flex-start}.feedback{grid-template-columns:1fr}}
+    .analytics-choice{display:flex;align-items:center;gap:30px;padding:26px;border:1px solid #b6e6ff31;border-radius:20px;background:#102c43}.analytics-choice h2{font-size:1.4rem;letter-spacing:-.03em}.analytics-choice p{max-width:700px;margin:10px 0 0;color:#b6ccdc;font-size:.92rem;line-height:1.6}.analytics-choice label{display:grid;gap:8px;min-width:210px;font-size:.9rem;font-weight:750}.analytics-choice select{padding:13px;border:1px solid #7bb6d370;border-radius:10px;background:#071e30;color:#f4f9ff;font:inherit}.analytics-choice select:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}.app-store-link{display:inline-flex;justify-content:center;align-items:center;min-height:52px;width:190px;padding:12px;border:1px solid #b6e6ff70;border-radius:10px;background:#071e30;color:#fff;text-align:center;text-decoration:none;font-weight:750;font-size:.92rem}
+    @media(max-width:820px){.hero-body{grid-template-columns:1fr}.hero-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px}.hero-pending{width:auto;text-align:left}.features{grid-template-columns:1fr}.feature{min-height:0}.mobile{align-items:flex-start;flex-direction:column}.stores{align-items:flex-start}.feedback{grid-template-columns:1fr}.analytics-choice{align-items:stretch;flex-direction:column}.analytics-choice label{min-width:0}}
     @media(max-width:560px){.shell{width:min(100% - 28px,1180px)}header{min-height:72px}.brand{font-size:1.06rem}.brand-mark{width:32px;height:32px}.nav{gap:10px}.nav a:not(.nav-play){display:none}.nav-play{padding:8px 11px;font-size:.78rem}.hero{border-radius:17px}.hero-body{padding:26px 21px 28px}.hero-actions{gap:4px}footer{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
   </style>
+  <script>window.WADDLE_ANALYTICS_CONFIG = {surface: 'homepage', build: 'homepage-analytics-v1', campaigns: []};</script>
+  <script defer src="/analytics.js"></script>
 </head>
 <body>
   <header class="shell">
     <a class="brand" href="/" aria-label="Waddle Wars home"><img class="brand-mark" src="/favicon-48.png" width="37" height="37" alt="">WADDLE WARS</a>
-    <nav class="nav" aria-label="Main navigation"><a href="#game">The game</a><a href="#mobile">Mobile</a><a href="#feedback">Feedback</a><a class="nav-play" href="https://play.waddlewars.io/" data-cta="play_browser" data-placement="nav">Play in browser ↗</a></nav>
+    <nav class="nav" aria-label="Main navigation"><a href="#game">The game</a><a href="#mobile">Mobile</a><a href="#feedback">Feedback</a><a class="nav-play" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="menu">Play in browser ↗</a></nav>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="hero-heading">
       <picture><source srcset="/oauth-feature-720-cd6a7d10.avif 720w, /oauth-feature-6828d07a.avif 1024w" sizes="(max-width: 560px) calc(100vw - 28px), min(100vw - 48px, 1180px)" type="image/avif"><source srcset="/oauth-feature-720-493a48cf.webp 720w, /oauth-feature-1c3e8cae.webp 1024w" sizes="(max-width: 560px) calc(100vw - 28px), min(100vw - 48px, 1180px)" type="image/webp"><img src="/oauth-feature.png" width="1024" height="500" alt="Waddle Wars penguin running through an icy expedition world" fetchpriority="high"></picture>
       <div class="hero-body">
-        <div><p class="kicker">A free penguin runner game</p><h1 id="hero-heading">Outrun the avalanche.</h1><p class="hero-copy">Play Waddle Run in your browser or on Android. Jump, slide, and weave through the ice. Collect fish, chase a new best run, and make your penguin your own.</p></div>
-        <div><div class="hero-actions"><a class="button" href="https://play.waddlewars.io/" data-cta="play_browser" data-placement="hero">Play in browser <span aria-hidden="true">→</span></a><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-cta="google_play" data-placement="hero" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></div><span class="hero-pending">App Store for iPhone and iPad coming soon.</span></div>
+        <div><p class="kicker">A free penguin runner game</p><h1 id="hero-heading">Outrun the avalanche.</h1><p class="hero-copy">Play Waddle Run in your browser, on iPhone and iPad, or on Android. Jump, slide, and weave through the ice. Collect fish, chase a new best run, and make your penguin your own.</p></div>
+        <div><div class="hero-actions"><a class="button" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="hero">Play in browser <span aria-hidden="true">→</span></a><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="hero" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></div><a class="app-store-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="hero">Download on the App Store</a></div>
       </div>
     </section>
     <section class="section" id="game" aria-labelledby="game-heading">
@@ -94,10 +97,10 @@
       </div>
     </section>
     <section class="mobile" id="mobile" aria-labelledby="mobile-heading">
-      <div><p class="kicker">Mobile release</p><h2 id="mobile-heading">Take the chase with you.</h2><p>Play now on Android through Google Play. The iPhone and iPad App Store release is coming soon.</p></div>
+      <div><p class="kicker">Mobile release</p><h2 id="mobile-heading">Take the chase with you.</h2><p>Play now on iPhone and iPad through the App Store, or on Android through Google Play.</p></div>
       <div class="stores" aria-label="Mobile store availability">
-        <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-cta="google_play" data-placement="mobile" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a>
-        <span class="store-pending">App Store coming soon</span>
+        <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="other" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a>
+        <a class="app-store-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="other">Download on the App Store</a>
       </div>
     </section>
     <section class="section feedback" id="feedback" aria-labelledby="feedback-heading">
@@ -114,15 +117,16 @@
       </form>
     </section>
   </main>
+  <section class="shell analytics-choice" aria-labelledby="analytics-heading">
+    <div><h2 id="analytics-heading">Your analytics choice</h2><p>Optional counters help us learn which links people use. No account details or persistent player identifier are sent. Game analytics has a separate choice. <a href="/oauth-privacy.html">Privacy details</a></p></div>
+    <label for="analytics-choice">Website analytics<select id="analytics-choice"><option value="off">Off</option><option value="anonymous">Anonymous counters</option></select></label>
+  </section>
   <footer class="shell"><span>© 2026 Ninja Consulting LLC</span><nav aria-label="Legal and support"><a href="#feedback">Feedback</a><a href="/oauth-privacy.html">Browser privacy</a><a href="/native/privacy.html">Mobile privacy</a><a href="/native/support.html">Support</a><a href="/native/delete-data.html">Data requests</a><a href="https://accounts.waddlewars.io/sign-in">Account</a></nav></footer>
   <script>
-    document.querySelectorAll('a[data-cta]').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (!navigator.sendBeacon) return;
-        const event = link.dataset.cta;
-        const placement = link.dataset.placement;
-        navigator.sendBeacon('/api/analytics', new Blob([JSON.stringify({ event, placement })], { type: 'application/json' }));
-      });
+    document.addEventListener('DOMContentLoaded', () => {
+      const choice = document.querySelector('#analytics-choice');
+      choice.value = window.WaddleAnalytics.getContext().consent === 'anonymous' ? 'anonymous' : 'off';
+      choice.addEventListener('change', () => window.WaddleAnalytics.setConsent(choice.value));
     });
     const feedbackForm = document.querySelector('#feedback-form');
     const feedbackStatus = document.querySelector('#feedback-status');

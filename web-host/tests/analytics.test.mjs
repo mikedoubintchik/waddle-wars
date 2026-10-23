@@ -43,6 +43,15 @@ test('run and CTA events require meaningful denominator fields',()=>{
  assert.equal(validateEvent({...base(),event:'cta_click',destination:'app_store'}),false);
  assert.equal(validateEvent({...base(),event:'client_error'}),false);
 });
+test('verification pending distinguishes reconciliation from payment outcome with bounded fields',async()=>{
+ const x=environment(); const pending={...base(),event:'purchase_verification_pending',product:'founder'};
+ for(const code of [undefined,'payment','network','unknown']) assert.equal(validateEvent({...pending,...(code ? {code} : {})},x.env),true);
+ for(const patch of [{product:undefined},{product:'unregistered'},{code:'cancelled'},{code:'runtime'},{code:'receipt for person@example.com'},{receipt:'private'},{event:'purchase_verified'},{event:'refund'}]) assert.equal(validateEvent({...pending,...patch},x.env),false,JSON.stringify(patch));
+ assert.equal((await handleAnalytics(request({...pending,code:'network'}),x.env)).status,204);
+ assert.equal(x.rows.size,1);
+ assert.equal([...x.rows.values()][0][2],'purchase_verification_pending');
+ assert.equal(x.statements.some(item=>item.sql.includes('analytics_commerce')),false);
+});
 test('endpoint stores once, does not store IP and rejects QA',async()=>{
  const x=environment();
  assert.equal((await handleAnalytics(request(base()),x.env)).status,204);
@@ -94,10 +103,17 @@ test('Worker routes telemetry before static lookup and preserves static hosting'
  x.env.SITE={get:async()=>{reads++;return null}};
  assert.equal((await worker.fetch(request(base()),x.env)).status,204);assert.equal(reads,0);
  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/missing.html'),x.env)).status,404);assert.equal(reads,1);
- let scheduled;await worker.scheduled({},x.env,{waitUntil(task){scheduled=task}});await scheduled;assert.equal(x.statements.filter(x=>x.sql.startsWith('DELETE')).length,3);
+ let scheduled;await worker.scheduled({cron:"0 12 * * *"},x.env,{waitUntil(task){scheduled=task}});await scheduled;assert.equal(x.statements.filter(x=>x.sql.startsWith('DELETE')).length,3);
 });
 
 test('verified transaction counts allow explicitly unknown amounts without fake zero revenue',async()=>{
  const x=environment();assert.equal(await recordVerifiedCommerce(x.env,{event_id:'f'.repeat(64),outcome:'refund',provider:'google',product:'founder',amount_minor:null,currency:null,platform:'android',build:'server-1'}),true);
  assert.equal(x.statements[0].args[5],null);assert.equal(x.statements[0].args[6],null);
+});
+test('legacy CTA route is retired and legacy telemetry cannot write v1 rows',async()=>{
+ const {default:worker}=await import('../src/worker.js');const x=environment();
+ const legacy=new Request('https://waddlewars.io/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'play_browser',placement:'hero'})});
+ assert.equal((await worker.fetch(legacy,x.env)).status,410);
+ assert.equal((await worker.fetch(request({event:'run_start',platform:'web',build:'old'}),x.env)).status,400);
+ assert.equal(x.rows.size,0);
 });

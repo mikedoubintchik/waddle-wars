@@ -20580,6 +20580,12 @@
       "path": "web-host/wrangler.toml",
       "sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
       "bytes": 1098
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "bytes": 767
     }
-  ]
+  ],
+  "amendment": ".gitattributes restored from selected source as required by isolated test snapshot."
 }

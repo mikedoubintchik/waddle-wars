@@ -31,9 +31,9 @@ buses/default_bus_layout="res://data/settings/default_bus_layout.tres"
 [autoload]
 
 GameConfig="*res://scripts/utilities/game_config.gd"
-Telemetry="*res://scripts/utilities/telemetry.gd"
 SaveManager="*res://scripts/save/save_manager.gd"
 SettingsManager="*res://scripts/save/settings_manager.gd"
+Telemetry="*res://scripts/utilities/telemetry.gd"
 AudioManager="*res://scripts/utilities/audio_manager.gd"
 Progression="*res://scripts/progression/progression.gd"
 Game="*res://scripts/gameplay/game.gd"

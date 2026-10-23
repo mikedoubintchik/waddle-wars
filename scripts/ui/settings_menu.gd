@@ -1159,6 +1159,11 @@ func _build_accessibility_section() -> void:
 
 func _build_online_section() -> void:
 	var body := _section("online", "Account & Progress")
+	if Telemetry.collection_available():
+		_add_choice_row(body, "online", "analytics", "Help Improve Waddle Wars", [
+			["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]],
+			"Basic shares gameplay counts. Return Visits adds a random device ID to measure repeat play. No account name or email.")
+		_note(body, "Choose Off to stop collection and remove the local analytics ID.")
 	if not AccountAuthPresentation.account_surface_enabled():
 		_account_status_label = _note(body, _account_status())
 		# There are no editable account settings in the offline mobile edition.

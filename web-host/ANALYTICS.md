@@ -1,8 +1,9 @@
 # Analytics backend setup
 
 The analytics handler is implemented but disabled until explicitly provisioned.
-Existing production hosting configuration is unchanged. No database, schedule,
-Cloudflare resource or store disclosure was changed by this branch.
+Production remains unchanged. Local configuration adds a disabled analytics flag
+and daily expiry trigger alongside the existing five-minute health checks; no
+Cloudflare resource or store disclosure has been changed remotely.
 
 ## Provisioning checklist for the release owner
 
@@ -17,8 +18,9 @@ Cloudflare resource or store disclosure was changed by this branch.
 4. Set comma-separated `ANALYTICS_CAMPAIGNS` and `ANALYTICS_PRODUCTS` registries.
    Unknown campaigns/products are rejected; raw URLs and arbitrary text are not
    accepted. Empty registries permit events without those optional fields.
-5. Add a daily scheduled trigger (`0 12 * * *`, UTC) for the implemented Worker
-   `scheduled` handler. Verify `purgeExpiredAnalytics` completes successfully.
+5. The local configuration includes a daily scheduled trigger (`0 12 * * *`,
+   UTC) for the implemented Worker `scheduled` handler. Verify
+   `purgeExpiredAnalytics` completes successfully after deployment.
    This schedule is data expiry, not a user notification automation.
 6. Verify QA traffic returns 204 without creating rows, anonymous events have no
    installation ID, retention events update cohorts, and duplicate IDs create
@@ -56,7 +58,11 @@ stored.
 ## Commerce trust boundary
 
 Client events include `shop_view`, `purchase_attempt`, `purchase_cancel`, and
-`purchase_failure`. Public ingestion rejects verified-purchase and refund events.
+`purchase_failure`. `purchase_verification_pending` means payment may have succeeded
+but receipt verification or entitlement synchronization is unresolved. It requires a
+registered `product`; optional `code` is only `payment`, `network`, or `unknown`.
+It is not a payment failure, verified purchase, or revenue. Public ingestion rejects
+verified-purchase and refund events.
 A server that has already validated a store receipt or signed notification may
 call the exported `recordVerifiedCommerce(env, event)` function. Generate its
 `event_id` as SHA-256 of provider + transaction + outcome; never pass raw receipt,
@@ -66,9 +72,33 @@ result lacks financial data, pass both amount and currency as null: count the
 verified outcome but mark its revenue unknown. Never substitute catalog price or
 zero. Do not sum unlike currencies. These anonymous commerce rows expire after 400 days.
 
-This baseline contains no receipt-verification commerce service; that service
-must call this trusted function during integration. An exported helper alone
-is not evidence of live revenue collection.
+The transplanted commerce service now calls `commerce_analytics.mjs` after
+verified native receipt persistence and authenticated store refund notifications.
+Stripe verified checkout and full-refund paths also call it; disputes are not
+classified as refunds. Bind the same dedicated `ANALYTICS_DB` to the leaderboard
+Worker, configure `ANALYTICS_PRODUCTS`, and enable its separate analytics flag.
+Native amounts remain null because the normalized provider result has no price;
+Stripe uses its verified provider amount/currency.
+
+Choose exactly one `ANALYTICS_COMMERCE_SOURCE`: `direct` (native + Stripe) or
+`revenuecat`. The RevenueCat path runs only after the server-read snapshot passes
+all identity/environment/product validation and is accepted by the durable race
+fence. It records validated transaction history; only an explicit `refunded_at`
+produces a refund. Removed entitlements alone never do. RevenueCat and direct
+store transaction IDs cannot currently be matched, so the mutually exclusive
+selector prevents double collection. Do not change sources against an existing
+reporting dataset without a documented cutover and exclusion of overlap.
+
+RevenueCat entries without explicit refund data cannot establish refund totals;
+use provider financial exports. Existing live RevenueCat product setup remains a
+separate commerce gate. Historical restores may first appear today: `received_at`
+is first analytics observation, not purchase date. Store exports remain the
+sales-period revenue authority. Analytics failures are best effort, emit only a
+fixed failure code, and never block successful purchase/refund fulfillment.
+
+Legacy `/api/analytics` responds 410. `/api/telemetry` accepts only consented v1
+payloads; old no-consent bodies cannot feed the new dataset. Historical Analytics
+Engine datasets remain separate for dated comparisons.
 
 ## Validation
 

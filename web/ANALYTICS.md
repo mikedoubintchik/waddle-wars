@@ -8,10 +8,12 @@ mode is a release gate in the existing deployment script. That script stamps the
 build ID into the inline bridge before upload. Local unstamped builds use
 `web-unversioned` until Godot supplies its build ID.
 
-Collection defaults to **off**. The API is:
+Basic browser collection defaults to **anonymous** (ephemeral session IDs only).
+An explicit Off preference is honored across visits. Retention requires an explicit
+choice. Native collection remains separately gated. The API is:
 
 ```js
-WaddleAnalytics.setConsent('off'); // or anonymous / retention after explicit choice
+WaddleAnalytics.setConsent('off'); // anonymous = basic; retention = explicit return-visit choice
 WaddleAnalytics.setBuild('web-release-123');
 WaddleAnalytics.getContext(); // consent and shared session; install ID only in retention
 WaddleAnalytics.isQA();
@@ -51,16 +53,27 @@ Allowed placements: `hero`, `footer`, `menu`, `results`, `shop`; otherwise `othe
 Only sanitized source/medium/registered campaign values are forwarded to the
 browser game link. No installation or session identifier travels in a URL.
 
-The `main` baseline has **no homepage or store CTA markup**. The delegated CTA
-binding is ready, but the current released homepage must adopt these attributes
-when integrating this branch. Nothing in this branch claims those absent links
-are instrumented. Store links remain outbound intent, not verified installs.
+The actual `web/oauth-home.html` now binds browser, Google Play and App Store
+links. Its visible control offers Off or anonymous counters. The homepage uses
+`surface: 'homepage'`, so its visits never create game app/session/load events.
+Store links remain outbound intent, not verified installs. Game return-visit
+consent is separate, per origin; no identity travels between the homepage and game.
 
-Loader counters require consent already available in this origin. A first-time
-visitor who has not opted in produces no loader events. Enabling consent during
-boot emits `load_start` and subsequent readiness/errors; the duration starts at
-shell initialization. Global error events emit only fixed error categories;
-these counters are not a complete native crash-reporting service.
+`tools/stage_web_analytics.py --output build/web --build BUILD_ID` stages the
+homepage, shared bridge and browser/native privacy notices alongside an export.
+The existing deployment script invokes this step and uploads relative paths,
+including `native/privacy.html`. Ordinary Godot exports already include the
+inline bridge; static-page previews can serve `web/` directly.
+
+The shell emits load_start/session_start/app_open once per session. Main-menu
+readiness comes from Godot after rendering, and measures duration from shell
+initialization. A handled Godot load rejection displays its native error notice;
+the existing shell observer reports that as a deduplicated loader failure.
+Global error events carry fixed categories only. Pagehide closes a session on
+actual navigation, but BFCache suspension preserves session and active-run IDs.
+These best-effort counters are not a complete native crash-reporting service.
 
 Validation: `node --test tools/tests/web_analytics.test.mjs` and
-`python3 tools/sync_web_analytics.py --check`.
+`python3 tools/sync_web_analytics.py --check`,
+`python3 -m unittest discover -s tools/tests -p test_stage_web_analytics.py`,
+`python3 tools/check_web_shell.py`, and `node tools/test_web_shell_behaviour.mjs`.

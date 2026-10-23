@@ -65,6 +65,8 @@ func _ready() -> void:
 	# preparing resources; removing the cover then exposes a second loader.
 	if OS.has_feature("web"):
 		_reveal_web_startup_cover.call_deferred()
+	elif not GameConfig.is_headless():
+		_track_native_menu_ready.call_deferred()
 	if LeaderboardClient.can_sign_in():
 		LeaderboardClient.cloud_sync_changed.connect(_refresh_account_copy)
 		LeaderboardClient.public_name_changed.connect(_refresh_account_copy)
@@ -90,6 +92,17 @@ func _reveal_web_startup_cover() -> void:
 	JavaScriptBridge.eval(
 		"if (typeof window.__wwBootReady === 'function') "
 		+ "window.__wwBootReady();", true)
+	Telemetry.menu_ready()
+
+
+func _track_native_menu_ready() -> void:
+	while SceneRouter.is_presenting() and not SceneRouter.is_loading_recovery_active():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	await RenderingServer.frame_post_draw
+	if is_inside_tree():
+		Telemetry.menu_ready()
 
 
 func _build_home() -> void:

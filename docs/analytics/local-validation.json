@@ -1,0 +1,232 @@
+{
+  "status": "implementation complete; current-runtime and visual verification pending",
+  "at": "2026-10-23T21:14:20.932918+00:00",
+  "branch": "codex/analytics-funnel",
+  "base_main": "f06658a2ba673b2748c988ce1732958f3619823b",
+  "runtime_import_commit": "0def141",
+  "changed_files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412"
+    },
+    {
+      "path": "docs/analytics/GAME_CLIENT.md",
+      "sha256": "b30758b8b217dd565f1e58849674e85fac91608cc114fc9f6113ca16a10cc993"
+    },
+    {
+      "path": "docs/analytics/REPORTING.md",
+      "sha256": "020fca9835f1ab5186a848c2027bb04cb55595f976c66f1e0fe4f2dfa994a751"
+    },
+    {
+      "path": "docs/analytics/integration/homepage-receipt.json",
+      "sha256": null
+    },
+    {
+      "path": "docs/analytics/integration/homepage.patch",
+      "sha256": null
+    },
+    {
+      "path": "docs/analytics/resource-release.json",
+      "sha256": "69788ac72c0e83b50fb8685aca393710e875889ded3d27510645afecfb1c1f2d"
+    },
+    {
+      "path": "docs/analytics/runtime-import.json",
+      "sha256": "fff2b1b4cf94febc460cb6d12a908edf219a2448b61eb7d2d5755b6b8b1d3635"
+    },
+    {
+      "path": "export_presets.cfg",
+      "sha256": "ad1826817cd25961f0244fcaad76d6d0eae13a241433422e3feef10101ce1717"
+    },
+    {
+      "path": "leaderboard/src/commerce.mjs",
+      "sha256": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6"
+    },
+    {
+      "path": "leaderboard/src/commerce_analytics.mjs",
+      "sha256": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9"
+    },
+    {
+      "path": "leaderboard/src/commerce_notifications.mjs",
+      "sha256": "6d1320db79e1037a23b3212799e4a4f81f171e37816088cc1d84017372591f63"
+    },
+    {
+      "path": "leaderboard/src/commerce_revenuecat.mjs",
+      "sha256": "e6d1e820ff8554221e33d3c36b47beba7ad6adbea0ddbde55c2371d689b96173"
+    },
+    {
+      "path": "leaderboard/wrangler.toml",
+      "sha256": "af16eda9d049a50b308e7acdfbcb82d0dfad7e4b62bba8d2b3a6ef6396c38e49"
+    },
+    {
+      "path": "project.godot",
+      "sha256": "6b8cb7ba12ee7ebedfc3d0619167352275dd23d3a77cac3f61e8dec21d653ad4"
+    },
+    {
+      "path": "run_tests.sh",
+      "sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f"
+    },
+    {
+      "path": "scripts/commerce/commerce_client.gd",
+      "sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f"
+    },
+    {
+      "path": "scripts/commerce/native_billing_adapter.gd",
+      "sha256": "de3351fa83dd82c1f9c5a5c90a599ae8b2fb78039cfe84ad4ef07503e723bb7b"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b"
+    },
+    {
+      "path": "scripts/gameplay/endless_manager.gd",
+      "sha256": "4393ebe21e154216184e31bcf1ee5ca013f8a3fba4d745d2b658bd34954fbfca"
+    },
+    {
+      "path": "scripts/gameplay/game.gd",
+      "sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930"
+    },
+    {
+      "path": "scripts/gameplay/race_manager.gd",
+      "sha256": "be0dae63ded830933bd3e2c6e698f058e29f737cf6d02f948543c480a0a9b692"
+    },
+    {
+      "path": "scripts/gameplay/tutorial_manager.gd",
+      "sha256": "1b4c448f2bb91885b46e5e8d99822aa1b11a4e55bb83ce9c727d6bc17da94d8c"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "sha256": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3"
+    },
+    {
+      "path": "scripts/save/settings_manager.gd",
+      "sha256": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e"
+    },
+    {
+      "path": "scripts/ui/main_menu.gd",
+      "sha256": "bdbf693b1ad45420256bf5b1b97ed124a5b98e82e023eecec2adcf9f15a31560"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3"
+    },
+    {
+      "path": "scripts/ui/settings_menu.gd",
+      "sha256": "a912ad2c295c16e62ebe9c9c4860dff132b0f0004f28f4e33292591b57559b8d"
+    },
+    {
+      "path": "scripts/utilities/telemetry.gd",
+      "sha256": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1"
+    },
+    {
+      "path": "tests/analytics/test_report.py",
+      "sha256": "d5d3f769e2c3198cb765a076b186012694196c9a2d3f4e38ba1d487d000e7e51"
+    },
+    {
+      "path": "tests/commerce_analytics.test.mjs",
+      "sha256": "fa2f179b1e2c209c4ed619b94887b59823c11224cf96d6c57eb6c0ecb9d9d5f8"
+    },
+    {
+      "path": "tests/commerce_notifications.test.mjs",
+      "sha256": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8"
+    },
+    {
+      "path": "tests/telemetry_test.gd",
+      "sha256": "ebc8daf7aa9fbd9f73042ef22eebbc7381d4639e959272953ed0dc009a8c5983"
+    },
+    {
+      "path": "tools/analytics/report.py",
+      "sha256": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794"
+    },
+    {
+      "path": "tools/deploy_cloudflare.sh",
+      "sha256": "4abbc645d5a2e994cc050d5002dfe4c81308fe4eff92157f5332054761ea356e"
+    },
+    {
+      "path": "tools/stage_web_analytics.py",
+      "sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f"
+    },
+    {
+      "path": "tools/test_web_shell_behaviour.mjs",
+      "sha256": "3f8adaf834ce317aaa4f6ebc49504c9302c69d211b4929f54886aaee23ee5a25"
+    },
+    {
+      "path": "tools/tests/test_stage_web_analytics.py",
+      "sha256": "abd9f2651f56da4ca180827c35896767d386ec34c96a6c3cc45df6c16085ee56"
+    },
+    {
+      "path": "tools/tests/web_analytics.test.mjs",
+      "sha256": "327e226594b724ad76665023098cc0eaa4df5bd130a597940711c6909d08b7ef"
+    },
+    {
+      "path": "web-host/ANALYTICS.md",
+      "sha256": "e256881ea419e09cea5d6334f048747eae4a009add820d65dc137444fd671dff"
+    },
+    {
+      "path": "web-host/migrations/0001_analytics.sql",
+      "sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7"
+    },
+    {
+      "path": "web-host/src/analytics.js",
+      "sha256": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6"
+    },
+    {
+      "path": "web-host/src/telemetry.js",
+      "sha256": "ab6cc2b5bfb2a668fd1b4ad31a628a8e5a7647bb511b4ecd6c3dcc3d34b8a825"
+    },
+    {
+      "path": "web-host/src/telemetry.test.mjs",
+      "sha256": "14ecea75b03d41ded19b50e3eecfced21b33b4a386b5231b64988dd2fecc07e4"
+    },
+    {
+      "path": "web-host/src/worker.js",
+      "sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2"
+    },
+    {
+      "path": "web-host/src/worker.test.mjs",
+      "sha256": "e2be0c3138021ac10c34c69968441154c101e93160d71398fec93bf04e0e35ce"
+    },
+    {
+      "path": "web-host/tests/analytics.test.mjs",
+      "sha256": "fcaa1162f6b76b6ba37c9000456b362088598482c2aad02dcfdac68e9bd45fbe"
+    },
+    {
+      "path": "web-host/wrangler.toml",
+      "sha256": "fe40c287da4142d8e1f3ed27f36da75169a93ebb277534126f76f5ffd537d150"
+    },
+    {
+      "path": "web/ANALYTICS.md",
+      "sha256": "06ba925009e76251c83afd5b737b35144ca2b7ca8bd265e2c9c33f0de2c13850"
+    },
+    {
+      "path": "web/analytics.js",
+      "sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85"
+    },
+    {
+      "path": "web/native/privacy.html",
+      "sha256": "74fc27a2da447e828a0e757d8f5b715984e7f87bc8ea1c314c2dd094ccb83fb8"
+    },
+    {
+      "path": "web/oauth-home.html",
+      "sha256": "af9b21a0f5cb092171ce0edf0d665a320293c87ebb3948818f3b5ee01b2d4309"
+    },
+    {
+      "path": "web/oauth-privacy.html",
+      "sha256": "2ea15b0f2e9455ccff96d9f2a9a01fb0a54bc2527bf9388b0cff30b26d31e6d0"
+    }
+  ],
+  "passed": {
+    "backend": 144,
+    "reporting": 4,
+    "web_analytics": 21,
+    "web_staging": 3,
+    "shell_behavior_checks": 110,
+    "embedded_scripts_parse": 12
+  },
+  "pending": [
+    "39 Godot telemetry assertions and applicable current-runtime regressions",
+    "Final gallery capture and acceptance after source freeze",
+    "Bounded final QA batch cleanup"
+  ],
+  "blocker": "Coordinator retains serialized engine/export/Chrome lease in primary docs/HANDOFFS.json",
+  "release": "No push, PR, deployment, database provisioning, native collection activation or storefront disclosure update performed."
+}

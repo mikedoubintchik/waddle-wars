@@ -40,8 +40,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(web["retention"]["day_7"], {"eligible": 1, "returned": 1, "rate": 1})
         self.assertEqual(web["retention"]["day_1"]["eligible"], 1)
         self.assertEqual(web["matched_run_ends"], 1)
-        self.assertEqual(web["mean_finished_run_duration_ms"], 10000)
+        self.assertEqual(web["mean_ended_run_duration_ms"], 10000)
         self.assertEqual(out["stores"]["status"], "unavailable")
+        later = report.readout(self.db, "2026-10-08", "2026-10-09")["platforms"]["web"]
+        self.assertEqual(later["retention"]["day_7"]["eligible"], 1)
+        self.assertEqual(later["retention"]["day_7"]["returned"], 1)
 
     def test_store_currency_and_duplicate_guard(self):
         path = pathlib.Path(self.temp.name) / "store.csv"
@@ -52,6 +55,18 @@ class ReportTests(unittest.TestCase):
         path.write_text(header + "2026-10-01,ios,impressions,5,count,Apple\n" * 2)
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             report.store_metrics(path, "2026-10-01", "2026-10-02")
+
+    def test_homepage_clicks_do_not_inflate_game_sessions(self):
+        self.event("cta", "2026-10-01", "cta_click")
+        self.con.execute("UPDATE analytics_events SET source='reddit',medium='social',campaign='launch',destination='app_store',placement='hero' WHERE event_id='cta'")
+        self.event("game", "2026-10-02", "app_open")
+        self.event("start", "2026-10-02", "run_start", run="run")
+        self.con.commit()
+        web = report.readout(self.db, "2026-10-01", "2026-10-03")["platforms"]["web"]
+        self.assertEqual(web["sessions"], 1)
+        self.assertEqual(web["runs_per_observed_session"], 1)
+        self.assertEqual(web["cta_clicks"][0]["campaign"], "launch")
+        self.assertEqual(web["cta_clicks"][0]["destination"], "app_store")
 
     def test_missing_database_is_not_created(self):
         path = pathlib.Path(self.temp.name) / "missing.sqlite"

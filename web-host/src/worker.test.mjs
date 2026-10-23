@@ -128,26 +128,18 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   assert.equal(missing.status, 404);
 });
 
-test('CTA analytics records allowlisted clicks without visitor data', async () => {
+test('legacy CTA endpoint is retired on apex and never records without v1 consent', async () => {
   const points = [];
   const env = { CTA_CLICKS: { writeDataPoint: point => points.push(point) },
     CTA_LIMITER: { limit: async () => ({ success: true }) } };
-  const post = (body, headers = {}) => worker.fetch(new Request('https://waddlewars.io/api/analytics', {
-    method: 'POST', headers: { Origin: 'https://waddlewars.io', 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify(body),
-  }), env);
-  assert.equal((await post({ event: 'google_play', placement: 'hero' })).status, 204);
-  assert.deepEqual(points, [{ blobs: ['google_play', 'hero'], indexes: ['google_play'] }]);
-  assert.equal((await post({ event: 'google_play', placement: 'nav' })).status, 400);
-  assert.equal((await post({ event: 'play_browser', placement: 'hero' }, { Origin: 'https://other.example' })).status, 403);
-  assert.equal((await post({ event: 'play_browser', placement: 'hero' }, { 'Content-Type': 'text/plain' })).status, 415);
-  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/api/analytics'), env)).status, 404);
-  assert.equal(points.length, 1);
-  assert.equal((await worker.fetch(new Request('https://waddlewars.io/api/analytics', {
-    method: 'POST', headers: { Origin: 'https://waddlewars.io', 'Content-Type': 'application/json' },
-    body: '{"event":"google_play","placement":"hero"}',
-  }), { ...env, CTA_LIMITER: { limit: async () => ({ success: false }) } })).status, 429);
-  assert.equal(points.length, 1);
+  for (const body of [{event:'google_play',placement:'hero'},{event:'play_browser',placement:'hero'},{event:'made_up'}]) {
+    const response = await worker.fetch(new Request('https://waddlewars.io/api/analytics', {
+      method:'POST',headers:{Origin:'https://waddlewars.io','Content-Type':'application/json'},body:JSON.stringify(body)
+    }),env);
+    assert.equal(response.status,410);assert.equal(response.headers.get('Cache-Control'),'no-store');
+  }
+  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/api/analytics'),env)).status,404);
+  assert.deepEqual(points,[]);
 });
 
 test('feedback is routed only on apex and accepts game preflight without touching R2', async () => {

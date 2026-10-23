@@ -1,6 +1,6 @@
 // Privacy-bounded first-party analytics. No raw URLs, IP addresses, account IDs,
 // receipt bodies, or arbitrary properties enter storage.
-const EVENTS = new Set(['load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure']);
+const EVENTS = new Set(['load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
 const ENUMS = {
   platform: ['web', 'ios', 'android'], environment: ['production', 'qa'], consent: ['anonymous', 'retention'],
   mode: ['runner', 'race', 'quick_race', 'grand_prix', 'time_trial', 'tutorial', 'endless', 'unknown'],
@@ -30,7 +30,9 @@ export function validateEvent(body, env = {}) {
   for (const [key, max] of [['duration_ms', 86400000], ['distance', 1000000000], ['score', 1000000000], ['fish', 1000000000]]) {
     if (body[key] !== undefined && (typeof body[key] !== 'number' || !Number.isFinite(body[key]) || body[key] < 0 || body[key] > max || (key !== 'distance' && !Number.isInteger(body[key])))) return false;
   }
+  if (body.event !== 'run_end' && ['distance','score','fish'].some(key => body[key] !== undefined)) return false;
   if (body.event === 'client_error' && !body.code) return false;
+  if (body.event === 'purchase_verification_pending' && (!body.product || (body.code !== undefined && !['payment', 'network', 'unknown'].includes(body.code)))) return false;
   if (['run_start', 'run_end', 'replay'].includes(body.event) && !body.run_id) return false;
   if (body.event === 'run_end' && (body.duration_ms === undefined || !body.reason)) return false;
   if (body.event === 'cta_click' && (!body.destination || !body.placement)) return false;
@@ -98,11 +100,33 @@ export async function handleAnalytics(request, env) {
 // verification. This function is never exposed through the public router.
 // event_id must be a SHA-256 digest of provider + transaction + outcome, keeping
 // raw store transaction IDs out of analytics while deduplicating notifications.
-export async function recordVerifiedCommerce(env, event) {
+const COMMERCE_PLATFORMS = {apple:'ios',google:'android',stripe:'web',revenuecat_apple:'ios',revenuecat_google:'android',revenuecat_web:'web'};
+function commerceRow(env, event) {
   const keys = ['event_id', 'outcome', 'provider', 'product', 'amount_minor', 'currency', 'platform', 'build'];
-  if (!event || Object.keys(event).some(k => !keys.includes(k)) || keys.some(k => event[k] === undefined) || (typeof event.event_id !== 'string' || !/^[a-f0-9]{64}$/.test(event.event_id)) || !['purchase_verified', 'refund'].includes(event.outcome) || !['apple', 'google'].includes(event.provider) || !registry(env.ANALYTICS_PRODUCTS).has(event.product) || !((event.amount_minor === null && event.currency === null) || (Number.isSafeInteger(event.amount_minor) && event.amount_minor >= 0 && event.amount_minor <= 1e9 && typeof event.currency === 'string' && /^[A-Z]{3}$/.test(event.currency))) || !['ios', 'android'].includes(event.platform) || typeof event.build !== 'string' || !TOKEN.test(event.build) || (event.provider === 'apple') !== (event.platform === 'ios')) throw new TypeError('Invalid verified commerce event');
+  const moneyValid = event && ((event.amount_minor === null && event.currency === null) ||
+    (Number.isSafeInteger(event.amount_minor) && event.amount_minor >= 0 && event.amount_minor <= 1e9 && typeof event.currency === 'string' && /^[A-Z]{3}$/.test(event.currency)));
+  if (!event || Object.keys(event).some(k => !keys.includes(k)) || keys.some(k => event[k] === undefined) ||
+      typeof event.event_id !== 'string' || !/^[a-f0-9]{64}$/.test(event.event_id) ||
+      !['purchase_verified', 'refund'].includes(event.outcome) || !Object.hasOwn(COMMERCE_PLATFORMS,event.provider) ||
+      !registry(env.ANALYTICS_PRODUCTS).has(event.product) || !moneyValid ||
+      typeof event.build !== 'string' || !TOKEN.test(event.build) || COMMERCE_PLATFORMS[event.provider] !== event.platform) throw new TypeError('Invalid verified commerce event');
+  return [event.event_id, new Date().toISOString(), event.outcome, event.provider, event.product, event.amount_minor, event.currency, event.platform, event.build];
+}
+const COMMERCE_INSERT = 'INSERT OR IGNORE INTO analytics_commerce (event_id,received_at,outcome,provider,product,amount_minor,currency,platform,build) VALUES (?,?,?,?,?,?,?,?,?)';
+export async function recordVerifiedCommerce(env, event) {
+  const row = commerceRow(env,event);
   if (env.ANALYTICS_ENABLED !== 'true' || !env.ANALYTICS_DB) return false;
-  await env.ANALYTICS_DB.prepare('INSERT OR IGNORE INTO analytics_commerce (event_id,received_at,outcome,provider,product,amount_minor,currency,platform,build) VALUES (?,?,?,?,?,?,?,?,?)').bind(event.event_id, new Date().toISOString(), event.outcome, event.provider, event.product, event.amount_minor, event.currency, event.platform, event.build).run();
+  await env.ANALYTICS_DB.prepare(COMMERCE_INSERT).bind(...row).run();
+  return true;
+}
+export async function recordVerifiedCommerceBatch(env, events) {
+  if (!Array.isArray(events) || events.length > 1024) throw new TypeError('Invalid commerce batch');
+  const rows = events.map(event => commerceRow(env,event));
+  if (env.ANALYTICS_ENABLED !== 'true' || !env.ANALYTICS_DB) return false;
+  // Bounded D1 batches avoid one subrequest per historical transaction.
+  for (let offset=0; offset<rows.length; offset+=50) {
+    await env.ANALYTICS_DB.batch(rows.slice(offset,offset+50).map(row=>env.ANALYTICS_DB.prepare(COMMERCE_INSERT).bind(...row)));
+  }
   return true;
 }
 

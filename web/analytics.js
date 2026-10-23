@@ -7,11 +7,12 @@
   var storageKey = 'ww.analytics.consent.v1';
   var installKey = 'ww.analytics.install.v1';
   var consent = 'off', session = '', install = '', build = config.build || 'web-unversioned';
-  var pending = [], sending = false, generation = 0, loadSent = false;
+  var pending = [], sending = false, generation = 0, loadSent = false, consentListener = null;
+  var firstMenuDuration = null, menuLoadReported = false;
   var started = root.performance.now(), sessionStarted = started, sessionClosed = false, menuReady = false;
   var sources = ['direct','google','bing','reddit','youtube','tiktok','instagram','facebook','discord','email','other'];
   var media = ['organic','social','email','referral','cpc','other'];
-  var events = ['load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure'];
+  var events = ['load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
   var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];
   var url = new URL(root.location.href);
   var productionHosts = ['waddlewars.io','play.waddlewars.io','waddlewars.ninjaconsulting.ai'];
@@ -54,47 +55,62 @@
       });
   }
   function track(event, fields) {
+    if (event === 'menu_ready' && firstMenuDuration === null) firstMenuDuration = Math.min(86400000,Math.round(root.performance.now()-started));
     if (consent === 'off' || qa || events.indexOf(event) < 0 || pending.length >= 100) return false;
     var payload = Object.assign({v:1,event:event,event_id:uuid(),session_id:session,consent:consent,platform:'web',build:build,environment:'production'},acquisition);
     if (consent === 'retention') payload.install_id = install;
     fields = fields || {};
     fieldNames.forEach(function (key) { if (Object.prototype.hasOwnProperty.call(fields,key)) payload[key] = fields[key]; });
-    if (event === 'menu_ready') { menuReady = true; if (payload.duration_ms === undefined) payload.duration_ms = Math.min(86400000,Math.round(root.performance.now()-started)); }
+    if (event === 'menu_ready') {
+      menuReady = true;
+      if (!menuLoadReported) { payload.duration_ms = firstMenuDuration; menuLoadReported = true; }
+      else delete payload.duration_ms; // Consent changes are not new page loads.
+    }
     pending.push({payload:payload,attempts:0}); flush(); return true;
   }
+  function notifyConsent() { if (consentListener) { try { consentListener(consent); } catch (_) {} } }
   function setConsent(value) {
     if (['off','anonymous','retention'].indexOf(value) < 0) return false;
     if (value === consent) return true;
     generation++; pending = []; sending = false; consent = value;
     write(storageKey,value);
     if (value !== 'retention') { write(installKey,null); install = ''; }
-    if (value === 'off' || qa) { session = ''; loadSent = false; return true; }
+    if (value === 'off' || qa) { session = ''; loadSent = false; notifyConsent(); return true; }
     session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
     if (value === 'retention') { install = read(installKey); if (!validID(install)) { install = uuid(); write(installKey,install); } }
     if (gamePage) {
       if (!loadSent) { loadSent = true; track('load_start'); }
       track('session_start'); track('app_open');
     }
+    notifyConsent();
     return true;
   }
+  var loaderFailed = false;
+  function loaderFailure() { if (!loaderFailed) { loaderFailed = true; track('client_error',{code:'loader'}); } }
   root.WaddleAnalytics = {
-    track:track,setConsent:setConsent,isQA:function () { return qa; },
+    track:track,setConsent:setConsent,loaderFailure:loaderFailure,
+    onConsentChange:function (callback) { consentListener = typeof callback === 'function' ? callback : null; },
+    isQA:function () { return qa; },
     setBuild:function (value) { if (typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value)) build=value; },
     getContext:function () { if (consent === 'off' || qa) return {consent:'off'}; var result=Object.assign({consent:consent,session_id:session},acquisition); if (install) result.install_id=install; return result; }
   };
-  root.addEventListener('pagehide',function () {
+  root.addEventListener('storage',function (event) {
+    if (event.key === storageKey && ['off','anonymous','retention'].indexOf(event.newValue) >= 0) setConsent(event.newValue);
+  });
+  root.addEventListener('pagehide',function (event) {
+    if (event && event.persisted) return; // BFCache preserves Godot and its active run.
     if (!gamePage || sessionClosed || consent === 'off' || qa) return;
     track('session_end',{duration_ms:Math.min(86400000,Math.round(root.performance.now()-sessionStarted)),reason:'background'});
     sessionClosed = true;
   });
-  root.addEventListener('pageshow',function () {
+  root.addEventListener('pageshow',function (event) {
+    if (event && event.persisted) return;
     if (!gamePage || !sessionClosed || consent === 'off' || qa) return;
     session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
     track('session_start'); track('app_open');
-    if (menuReady) track('menu_ready',{duration_ms:0});
   });
-  root.addEventListener('error',function () { if (!gamePage) return; track('client_error',{code:menuReady ? 'runtime' : 'loader'}); });
-  root.addEventListener('unhandledrejection',function () { if (!gamePage) return; track('client_error',{code:'runtime'}); });
+  root.addEventListener('error',function () { if (!gamePage) return; if (menuReady) track('client_error',{code:'runtime'}); else loaderFailure(); });
+  root.addEventListener('unhandledrejection',function () { if (!gamePage) return; if (menuReady) track('client_error',{code:'runtime'}); else loaderFailure(); });
   root.document.addEventListener('click',function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a[data-analytics-destination]') : null;
     if (!link) return;
@@ -108,5 +124,6 @@
     }
   });
   var saved = read(storageKey);
-  if (saved === 'anonymous' || saved === 'retention') setConsent(saved);
+  if (saved === null) setConsent('anonymous');
+  else if (saved === 'anonymous' || saved === 'retention') setConsent(saved);
 })(typeof window === 'undefined' ? null : window);

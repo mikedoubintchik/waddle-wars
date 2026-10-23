@@ -188,6 +188,7 @@ func purchase(product_id: String) -> void:
 	if not can_purchase(product_id):
 		_set_status("Purchase unavailable. Refresh the shop or restore your purchases.")
 		return
+	Telemetry.commerce_event("purchase_attempt", product_id)
 	if _uses_revenuecat():
 		_purchase_revenuecat(product_id)
 		return
@@ -199,6 +200,7 @@ func purchase(product_id: String) -> void:
 			func(ok: bool, payload: Dictionary) -> void:
 				if not ok or not bool(payload.get("approved", false)) or String(payload.get("product_id", "")) != product_id \
 					or String(payload.get("provider", "")) != provider or _native == null or not _native.available(product_id):
+					Telemetry.commerce_event("purchase_failure", product_id)
 					busy = false
 					_set_status(_error_message(String(payload.get("error", "native_sales_unavailable"))))
 					store_changed.emit()
@@ -219,6 +221,7 @@ func purchase(product_id: String) -> void:
 		"request_id": _checkout_request_id}, func(ok: bool, payload: Dictionary) -> void:
 		busy = false
 		if not ok:
+			Telemetry.commerce_event("purchase_failure", product_id)
 			_set_status(_error_message(String(payload.get("error", ""))))
 			if String(payload.get("error", "")) in ["checkout_closed", "already_owned"]:
 				_checkout_request_id = ""
@@ -227,6 +230,7 @@ func purchase(product_id: String) -> void:
 		var url := String(payload.get("checkout_url", ""))
 		# A server response still cannot open arbitrary application URLs.
 		if not url.begins_with("https://checkout.stripe.com/") or String(payload.get("product_id", "")) != product_id:
+			Telemetry.commerce_event("purchase_failure", product_id)
 			_set_status("Checkout unavailable. Try again.")
 			store_changed.emit()
 			return
@@ -454,6 +458,7 @@ func _purchase_revenuecat(product_id: String) -> void:
 	_set_status("Complete your purchase in the store.")
 	_revenuecat_request("purchase", {"product_id": product_id}, func(ok: bool, payload: Dictionary) -> void:
 		if not ok or bool(payload.get("cancelled", false)):
+			Telemetry.commerce_event("purchase_cancel" if bool(payload.get("cancelled", false)) else "purchase_failure", product_id)
 			_revenuecat_failed(payload)
 			return
 		_reconcile_revenuecat(product_id, "Purchase verified. Items unlocked."))
@@ -470,11 +475,13 @@ func _reconcile_revenuecat(product_id: String, success_message: String) -> void:
 		if ok and _accept_entitlements(payload):
 			store_available = _revenuecat_ready
 			if not product_id.is_empty() and not owns_product(product_id):
+				Telemetry.commerce_event("purchase_verification_pending", product_id)
 				_set_status("Purchase not verified yet. Restore purchases to check again.")
 			else:
 				_set_status(success_message)
 		else:
 			store_available = false
+			Telemetry.commerce_event("purchase_verification_pending", product_id)
 			_set_status("Could not verify purchases. Previous verified items remain; restore to retry.")
 		store_changed.emit())
 
@@ -517,10 +524,14 @@ func _verify_next_native_receipt() -> void:
 		_verifying_native = false
 		busy = _restore_pending
 		if ok and _accept_entitlements(payload):
+			var product_id := String(receipt.get("product_id", ""))
+			if String(payload.get("state", "")) == "active" and not owns_product(product_id):
+				Telemetry.commerce_event("purchase_verification_pending", product_id)
 			if _native != null:
 				_native.finish_verified(receipt)
 			_set_status("Purchase restored." if String(payload.get("state", "")) == "active" else "Purchase no longer active.")
 		else:
+			Telemetry.commerce_event("purchase_verification_pending", String(receipt.get("product_id", "")))
 			# Platform transactions remain unfinished and replay on restore. No
 			# local success shortcut or acknowledgment on failed verification.
 			_set_status(_error_message(String(payload.get("error", ""))))

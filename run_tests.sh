@@ -611,6 +611,7 @@ run_case "revenuecat_contract" res://tests/revenuecat_contract_test.tscn
 run_case "founder_candidate" res://tests/founder_candidate_test.tscn
 run_case "founder_candidate_browser" res://tests/founder_candidate_browser_test.tscn
 WW_TEST_CASE_TIMEOUT=0
+run_case "telemetry" res://tests/telemetry_test.tscn
 run_case "unit_tests" res://tests/unit_tests.tscn
 run_case "blizzard_lifetime" res://tests/blizzard_lifetime_test.tscn
 run_case "menu_load_test" res://tests/menu_load_test.tscn

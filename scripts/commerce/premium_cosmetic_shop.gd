@@ -15,6 +15,7 @@ var _selector_buttons: Dictionary = {}
 var _selected_banner: Label = null
 var _tile_width: float = 290.0
 var _purchase_rows: Dictionary = {}
+var _analytics_viewed: Dictionary = {}
 var _purchase_footer: VBoxContainer = null
 var _portrait_page := false
 var _purchase_info: Control = null
@@ -38,6 +39,7 @@ func _ready() -> void:
 		SceneBackground.bind(backdrop,
 			"res://assets/art/ui/menu/shop_background_portrait_v3.webp",
 			"res://assets/art/ui/menu/shop_background_desktop_v3.webp")
+	Telemetry.consent_changed.connect(_on_analytics_consent_changed)
 	_client = get_node_or_null("/root/CommerceClient")
 	_build()
 	if _client != null:
@@ -301,6 +303,8 @@ func _build_selector(parent: GridContainer, product: Dictionary) -> void:
 func _select_product(id: String) -> void:
 	if CommerceCatalog.product(id).is_empty():
 		return
+	if not _analytics_viewed.has(id) and Telemetry.commerce_event("shop_view", id):
+		_analytics_viewed[id] = true
 	_selected_product_id = id
 	if is_instance_valid(_fish_balance) and _fish_prices.has(id):
 		_fish_balance.reparent((_fish_prices[id] as Label).get_parent().get_parent())
@@ -755,3 +759,10 @@ func _bundle_art(id: String) -> String:
 func _font(size: int) -> int:
 	return maxi(1, roundi(float(UITheme.scaled_font(size)) *
 		(1.25 if UITheme.is_touch() else 1.0)))
+
+
+func _on_analytics_consent_changed(_value: String) -> void:
+	_analytics_viewed.clear()
+	if is_visible_in_tree() and not CommerceCatalog.product(_selected_product_id).is_empty():
+		if Telemetry.commerce_event("shop_view", _selected_product_id):
+			_analytics_viewed[_selected_product_id] = true

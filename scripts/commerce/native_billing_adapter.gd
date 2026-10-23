@@ -17,6 +17,7 @@ var _billing: Object = null
 var _bindings: Dictionary = {}
 var _restore_requested: bool = false
 var _started: bool = false
+var _analytics_product: String = ""
 
 
 func start(bindings: Dictionary) -> void:
@@ -70,7 +71,9 @@ func available(product_id: String) -> bool:
 
 
 func purchase(product_id: String) -> void:
+	_analytics_product = product_id
 	if not available(product_id):
+		_analytics_failure(false)
 		failed.emit("This purchase is not available. Refresh the shop and try again.")
 		return
 	var item := CommerceCatalog.product(product_id)
@@ -81,6 +84,7 @@ func purchase(product_id: String) -> void:
 		var result: Variant = _billing.call("purchase", store_id, String(detail.get("purchase_option_id", "")),
 			String(detail.get("offer_id", "")), false)
 		if not result is Dictionary or int(result.get("response_code", -1)) != 0:
+			_analytics_failure(result is Dictionary and int(result.get("response_code", -1)) == 1)
 			failed.emit("Google Play could not open the purchase. Try again.")
 	else:
 		_billing.call("purchase", store_id, String(_bindings.get("apple", "")))
@@ -154,9 +158,11 @@ func _on_google_products(response: Dictionary) -> void:
 	products_changed.emit()
 
 
-func _on_google_purchases(response: Dictionary) -> void:
+func _on_google_purchases(response: Dictionary, restoring: bool = false) -> void:
 	var code := int(response.get("response_code", -1))
 	if code != 0:
+		if not restoring:
+			_analytics_failure(code == 1)
 		failed.emit("Purchase cancelled." if code == 1 else "Google Play purchase unavailable. Try again.")
 		return
 	for raw: Variant in response.get("purchases", []):
@@ -170,13 +176,15 @@ func _on_google_purchases(response: Dictionary) -> void:
 		for store_id: String in raw.get("product_ids", []):
 			var item := CommerceCatalog.from_store_id(store_id, "google")
 			if not item.is_empty():
+				if not restoring and _analytics_product == String(item["id"]):
+					_analytics_product = ""
 				receipt_received.emit("google", String(item["id"]), {
 					"purchase_token": String(raw.get("purchase_token", "")),
 				})
 
 
 func _on_google_restore(response: Dictionary) -> void:
-	_on_google_purchases(response)
+	_on_google_purchases(response, true)
 	_on_restore_finished()
 
 
@@ -195,6 +203,7 @@ func _on_apple_products(products: Array) -> void:
 func _on_apple_purchase(receipt: Dictionary) -> void:
 	var state := String(receipt.get("state", ""))
 	if state == "cancelled":
+		_analytics_failure(true)
 		failed.emit("Purchase cancelled.")
 		return
 	if state not in ["purchased", "refunded"]:
@@ -202,10 +211,13 @@ func _on_apple_purchase(receipt: Dictionary) -> void:
 		return
 	var item := CommerceCatalog.from_store_id(String(receipt.get("product_id", "")), "apple")
 	if not item.is_empty():
+		if not _restore_requested and _analytics_product == String(item["id"]):
+			_analytics_product = ""
 		receipt_received.emit("apple", String(item["id"]), {"transaction_id": String(receipt.get("transaction_id", ""))})
 
 
 func _on_apple_failure(message: String) -> void:
+	_analytics_failure(false)
 	failed.emit(message)
 
 
@@ -217,3 +229,10 @@ func _on_restore_finished() -> void:
 func _exit_tree() -> void:
 	if provider == "google" and _billing != null:
 		_billing.call("end_connection")
+
+
+func _analytics_failure(cancelled: bool) -> void:
+	if _restore_requested or _analytics_product.is_empty():
+		return
+	Telemetry.commerce_event("purchase_cancel" if cancelled else "purchase_failure", _analytics_product)
+	_analytics_product = ""

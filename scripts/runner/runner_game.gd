@@ -686,7 +686,7 @@ func _enter_running(retry: bool) -> void:
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
 	running = true
-	Telemetry.run_started()
+	Telemetry.run_started("runner")
 	if not retry:
 		missions.begin_run()
 	player.set_input_enabled(true)
@@ -1164,7 +1164,7 @@ func _finish_run(completed: bool = false) -> void:
 		_fov_kick = 0.0
 	AudioManager.play_sfx("sfx_finish" if _daily_completed else "sfx_snowball_hit")
 	var score := int(_score)
-	Telemetry.run_ended(player.distance if player != null else 0.0, score, fish)
+	Telemetry.run_ended("completed" if completed else "death", player.distance if player != null else 0.0, score, fish, roundi(elapsed * 1000.0))
 	# Bank the whole result in one synchronous save below. Mission completion
 	# can award currency and stage the next board; saving here used to write an
 	# incomplete result and force another autosave after score/fish were added.
@@ -1263,6 +1263,7 @@ func restart() -> void:
 	# not reset the covered world or consume a seed during scene navigation.
 	if SceneRouter.is_busy():
 		return
+	Telemetry.run_ended("restart", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
 	_emit_lifecycle("runner_retry_started")
 	if _touch != null and is_instance_valid(_touch):
@@ -2011,6 +2012,7 @@ func _restore_covered_viewport() -> void:
 
 
 func _exit_tree() -> void:
+	Telemetry.run_ended("quit", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
 	if running and not _dead and missions != null:
 		missions.checkpoint()

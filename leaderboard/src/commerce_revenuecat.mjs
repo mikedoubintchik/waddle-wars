@@ -1,3 +1,4 @@
+import { recordRevenueCatOutcomes } from './commerce_analytics.mjs';
 // CustomerInfo from clients is never purchase authority. Only bounded server
 // reads can publish a complete snapshot; request generations fence local races.
 import { productById } from './commerce_catalog.mjs';
@@ -88,7 +89,7 @@ function normalize(payload, userId, config, now) {
   const purchases = dictionary(subscriber.non_subscriptions, 64);
   const subscriptions = dictionary(subscriber.subscriptions, 0);
   if (Object.keys(subscriptions).length || subscriber.next_page != null || subscriber.has_more === true) invalid();
-  const transactions = new Map(), ids = new Set();
+  const transactions = new Map(), ids = new Set(), analyticsTransactions = [];
   let count = 0;
   for (const [storeId, entries] of Object.entries(purchases)) {
     const product = config.storeProducts.get(storeId);
@@ -106,6 +107,7 @@ function normalize(payload, userId, config, now) {
       const key = `${config.mode}:${entry.store}:${entry.id}`;
       if (ids.has(key)) invalid();
       ids.add(key);
+      analyticsTransactions.push({key,store:entry.store,product_id:product.product_id,refunded:entry.refunded_at != null});
       const list = transactions.get(storeId) || [];
       list.push({ ...entry, purchasedAt, product_id: product.product_id, key });
       transactions.set(storeId, list);
@@ -130,7 +132,7 @@ function normalize(payload, userId, config, now) {
     active.push(product.product_id); claims.push(...matches.map(entry => ({ key: entry.key, product_id: product.product_id })));
   }
   if (claims.length > 64) invalid(); // Keep one D1 atomic batch below 100 statements.
-  return { at: payload.request_date_ms, product_ids: active.sort(),
+  return { at: payload.request_date_ms, product_ids: active.sort(), analytics_transactions: analyticsTransactions,
     transactions: claims.sort((a, b) => a.key.localeCompare(b.key)) };
 }
 
@@ -220,4 +222,5 @@ export async function reconcileRevenueCat(env, userId, body, { fetcher = fetch, 
   if (!saved || saved.request_seq !== seq || saved.accepted_at !== snapshot.at || saved.snapshot_hash !== digest) {
     throw new CommerceError('revenuecat_snapshot_superseded', 409);
   }
+  await recordRevenueCatOutcomes(env, snapshot.analytics_transactions);
 }
