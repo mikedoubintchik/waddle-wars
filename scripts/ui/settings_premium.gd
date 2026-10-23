@@ -593,8 +593,7 @@ func _analytics_controls(parent: VBoxContainer) -> void:
 	for item: Array in [["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]]:
 		var button := _button(String(item[1]), false, 26 if _portrait else 22, 62)
 		button.name = "AnalyticsChoice_%s" % item[0]
-		if _portrait:
-			button.add_theme_font_size_override("font_size", _phone_font(16))
+		_phone_action(button, 16)
 		button.set_meta("segment_first", true)
 		button.set_meta("segment_last", true)
 		button.accessibility_name = "Game analytics: %s" % item[1]

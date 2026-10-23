@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-23T23:54:50.676948+00:00",
+  "reviewer": "root",
+  "status": "passed scoped local rendering and selector checks",
+  "checks": [
+    "Homepage desktop/full page and430px mobile inspected: store links and analytics selector readable, no horizontal overflow",
+    "Website analytics selector changed Off to Anonymous counters and back Off; AX state confirmed both selections",
+    "Both App Store links resolve to configured app6818416048; Google Play packagecom.blubberandbyte.waddlewars and Play browser URL match intended destinations; no external navigation/submission",
+    "Browser and native privacy analytics sections readable at430px; desktop privacy copy inspected",
+    "Native notice states collection disabled pending store disclosures; browser notice separates custom choice and provider beacon",
+    "Localhost QA excludes collection; no production activation or feedback submitted",
+    "Temporary emulation cleared and QA tab closed"
+  ],
+  "evidence": [
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/native-privacy-mobile-analytics.jpg",
+      "sha256": "5e5ec8df472b5564c1df6aa47beb5387ff14a1585168befd32b5801cc32fab88",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/homepage-desktop.jpg",
+      "sha256": "042f837c8b2b3bef44078ede43ec6828648aaefca2a3e971e443abe34079ed99",
+      "dimensions": [
+        2940,
+        5888
+      ]
+    },
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/homepage-mobile.jpg",
+      "sha256": "f16e084aa1a90c8f81736ec44082d1fb811f8e7fb91ab7ba0002d37d5f525cef",
+      "dimensions": [
+        430,
+        3314
+      ]
+    },
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/browser-privacy-mobile-analytics.jpg",
+      "sha256": "699917d08b469350f872f106dec2dd422fda086502851bbab31da241ef9ce35e",
+      "dimensions": [
+        430,
+        932
+      ]
+    },
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/native-privacy-desktop-analytics.jpg",
+      "sha256": "63c41620386acedf4c4b3b023629089089cddad98816a0e12167fe034365649c",
+      "dimensions": [
+        1280,
+        900
+      ]
+    },
+    {
+      "path": "qa_shots/analytics-funnel/supplemental/browser-privacy-desktop.jpg",
+      "sha256": "735d0df1639defac569e1eade8fb155ffd3aeb28933862b6f9e2d62f2104ee33",
+      "dimensions": [
+        2940,
+        5654
+      ]
+    }
+  ],
+  "limitations": [
+    "Local rendering, not legal review or storefront disclosure update",
+    "Homepage desktop fullpage used host2940px width; mobile430px",
+    "Privacy phone screenshots show analytics section viewport; full text read via accessibility tree"
+  ]
+}

@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "reviewer": "/root/web_tracking",
+  "reviewed_at": "2026-10-23T23:49:43.646386+00:00",
+  "scope": "Static full-frame desktop originals inspected side by side against reference images; no engine/browser/runtime changes.",
+  "base_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+    "sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b"
+  },
+  "limitations": [
+    "Static visible layout only; interaction, unseen scroll states and connected service states not accepted.",
+    "Comparison derivatives preserve aspect ratio and normalize maximum dimensions to1280x720 per image; tool display further resized complete pairs to2048px width.",
+    "Current content and composition differences recorded without asserting inherited provenance unless established."
+  ],
+  "inspected_count": 18,
+  "accepted_visible_scope_count": 18,
+  "clipping_or_legibility_blockers": 0,
+  "entries": [
+    {
+      "route": "settings_online",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/settings_online.jpg",
+        "sha256": "4bf27b4a11c6af0416eac7aa4ba130710f0df97a3ddefc38cc06eb2768861c31",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_online.png",
+        "sha256": "59e55c407f3f8f1eb4c8754161cd75be976addadb9b8795ad27d556eeb76d0d5",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/settings_online.jpg",
+        "sha256": "ee0cb152ff1fab7c7edd8e1dc52adba0f82ba79b172a58ba8eb74b2d6c182c9d",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Expected Game Analytics addition visible with Off, Basic and Return Visits; explanatory copy and selected Off readable. Account fields below occupy scroll container; lower privacy rows not visible and not accepted by this frame. Sign-in error fixture differs from reference."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "main_menu",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/main_menu.jpg",
+        "sha256": "a9ed1b984edd676798c457113998c8e1c4c65f98eacd73ab569a90042203a6c0",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-main_menu.png",
+        "sha256": "e3b416110fa6717274ea3e7a879d53c11b7d99b7288182f4b39c5e9fe27e01bf",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/main_menu.jpg",
+        "sha256": "cd9b86ade10e84ce85b20b0dbb52744b28dc51e09fee9f98d45e86caa1f8a33b",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Daily Trail addition changes title and button proportions relative to reference; all primary controls and fish fixture fit."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "base_camp",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/base_camp.jpg",
+        "sha256": "b512c9349734690ac37a85b68445f4ae5ec3ac104849723c1212e42b7b3e806c",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-base_camp.png",
+        "sha256": "cfe7b376384799eb12f2c7538d7411c303a2d3806457862981fc5aa49bd6d9e9",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/base_camp.jpg",
+        "sha256": "5e8a06478718d314b3a1a81ccc800755e0bca547572e124a497af2a5b3a454cd",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Menu items, profile row and fish counter readable; smaller fixture balance and spacing differ. Feedback button remains inside viewport."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "missions",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/missions.jpg",
+        "sha256": "33ade84b058767531745e55685b92d23fb60e51e77885e0e8bd3af6b9978fa0b",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-missions.png",
+        "sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/missions.jpg",
+        "sha256": "3caefca69e5c63b356c72c8525fc238367595d3c88123c1850c5467933e040ef",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual mission goals/progress and reward summary differ from reference. Completed bars and third goal wrap fit; Run Now visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "cosmetic_shop",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/cosmetic_shop.jpg",
+        "sha256": "908f61857be94d0a9d6715475f72ecf5e680f07cff7ee544f3ed208733686a15",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-cosmetic_shop.png",
+        "sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/cosmetic_shop.jpg",
+        "sha256": "9e6516cf2f90cd37019c5ad5746cc7bea73b1a192740073e1729885dd1d2ba38",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Current bundle thumbnails/art differ from reference; sign-in/restore footer and fish balance added. Visible cards, price and View Bundle readable. Purchase interaction not tested."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "account",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/account.jpg",
+        "sha256": "fed95705b6d0754738ce5b16acaa34038e3bef1fdd4ebb827f56342936742805",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-account.png",
+        "sha256": "8d9d19942715447d696b280815983dc8815b9265115b1ce0da62702c52c3bf7a",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/account.jpg",
+        "sha256": "82997f4f2a84a12b6aa5bf5a0c9f4af9cbc4bccaaa0e2dc143d64febadc23866",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Sign-in error/retry fixture and saved totals differ from reference. Profile, stats, privacy and delete controls fit."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "achievements",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/achievements.jpg",
+        "sha256": "e3e348b15fcd662b0b0c856f201d2b9a38db3ffb594fdf02fb659b1c8f31106e",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-achievements.png",
+        "sha256": "e042beadb4e6ab3e324ed2c75b12d96320719fe26d7a4fe1170c0d5bbcd3a794",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/achievements.jpg",
+        "sha256": "372a3c511f8b2be0442ab0c1f04a03522b37f0322efa31405d7df25cf259f756",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Progress fixture 1/32 and 103/750 differs from reference. Selected badge detail readable. Lower badge row partially visible at intentional scroll viewport; unseen lower items not accepted."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "leaderboard",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/leaderboard.jpg",
+        "sha256": "f9d8ebe0a7bc03787f0352b048a62da265f5756c4aa0e77e7a59ef78635faf91",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-leaderboard.png",
+        "sha256": "5fc4a41d55b4ed3c84f53664721d226ac3975c7cfadea240ec4103372dbd3f5a",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/leaderboard.jpg",
+        "sha256": "04d7484db50ea79d6402e5a6f6f24052798acb18cdc14133cdef16b8d4c13a53",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Offline/local-best fixture replaces populated reference board. Error, local score, Challenge Friends and retry/refresh controls readable; connected board not covered."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "controls",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/controls.jpg",
+        "sha256": "5233b0d2af6d6c7b8777b96436a8d585c645eb2d84bc8940a26c2abed65a1784",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-controls.png",
+        "sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/controls.jpg",
+        "sha256": "6085171538b2ef882f9e3c242f13db8320949cee57873c1c2187073e80721dac",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Current lane-change controls include descriptions and Touch Controls link; reference deferred actions differ. Key/controller bindings and footer fit."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "credits",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/credits.jpg",
+        "sha256": "dc9eab429b41702878545dd6fc2739c26a9184ac58c038fa4deaf580be31c0a7",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-credits.png",
+        "sha256": "e1f24927fa940828c69ee4feb6f3d5d1ee2c2d912bd057f6b3a8bb0a96304af7",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/credits.jpg",
+        "sha256": "76815d41314d377d4b2b8132d8130d73bc5cb5e29d2bb2ad5f865661e56f9c1e",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual art attribution and line wrapping differ. All sections including Special Thanks, licenses/privacy and Back visible and legible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "mode_select",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/mode_select.jpg",
+        "sha256": "a9ed1b984edd676798c457113998c8e1c4c65f98eacd73ab569a90042203a6c0",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-mode_select.png",
+        "sha256": "164a46112ad9b03ba4bb7605760daa700ab5dcb41fcb6530f5773bc969598a70",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/mode_select.jpg",
+        "sha256": "73e35f60267198a39343e3376a3e3e2da2182e9eb5415d331f1285533fd678b8",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "deferred_route_home_redirect_only",
+      "findings": [
+        "Known release guard redirects deferred Race route to Home. Accept redirect coverage only, not Choose a Mode fidelity."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "feedback",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/feedback.jpg",
+        "sha256": "e18156842c48b0c9f6b09c7373dd093b7eb6ee13a98c799ac4a84f61c7323b8c",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-feedback.png",
+        "sha256": "bb26f7ca94794260b4432aae1c0563efbb2b9ee34aa7f60bde804812da136202",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/feedback.jpg",
+        "sha256": "204bb88742d48ab73e7527e55c2e1d8a5343ff36b3acfffe866811410aae1fd0",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Form closely follows reference composition; message, email, counter, metadata notice and Send visible. Submission not exercised."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "signin",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/signin.jpg",
+        "sha256": "4af0a7fb111e73d135f293372a46e6850966546472b67678c5976b07fbf9ca61",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-signin.png",
+        "sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/signin.jpg",
+        "sha256": "ab72c02e56d2459daf912b193b55e27119c657c8e7df0dfd9063babb7b67fa85",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Modal typography/decorative snow treatment differs; title, body, warning and both actions readable. Authentication not exercised."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "account_name",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/account_name.jpg",
+        "sha256": "3edcfd71c818cd85ad1d4b7e6dd271946a436bf88df6af153e2daf63f1edcbbe",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-account_name.png",
+        "sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/account_name.jpg",
+        "sha256": "e74341514ace37e6ba6e2e7bccee74c8d73e5ccc1438bd7fd3ef59fba1fed29c",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Focused selected name field uses Guest Explorer fixture. Modal larger than reference; explanation, requirements and both actions fit."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_accessibility",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/settings_accessibility.jpg",
+        "sha256": "0384e3b96fd55ae8cc510398703648530fdc0bd32edabc946940c82fb5c5806e",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_accessibility.png",
+        "sha256": "28a5e66af28ccdf7e2188b584b684e38ff3c99ea29098d189dbecaec705a46cc",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/settings_accessibility.jpg",
+        "sha256": "35ab4b540f350a22bab35befe7965d350896ee2e8ce30df730ff728518a4f964",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Two-column settings and reset fit. Toggle fixtures, header decoration and typography differ; all displayed labels readable."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_gameplay",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/settings_gameplay.jpg",
+        "sha256": "471afa09ded1c1d90786cefcd24d895ce79e365f9f9096eca3b6d864f773869c",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_gameplay.png",
+        "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/settings_gameplay.jpg",
+        "sha256": "20a76502445333e4012e2c7cc7c479db0d64e5ceeb1a6be078e99aaafbd8a6f0",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Current Opening Run Guidance and touch explanations differ from reference setting set. Both columns, bindings and reset fit."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_audio",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/settings_audio.jpg",
+        "sha256": "3b9a465f6c45c369a90fc45c5a82871c851e528d1e73f427d7ca62c4bc2015c4",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_audio.png",
+        "sha256": "b3efadad302186ff9fcfd1a018690c0b7610852f5d7ea41e611ddac44f00f205",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/settings_audio.jpg",
+        "sha256": "3bacc862383b985c832c063162ea15f2c4454b95f102a7ea6651c6bedca9c805",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "All sliders, values, mute options and reset readable; decorative penguin/header proportions differ from reference."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_display",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/settings_display.jpg",
+        "sha256": "79a962be5d6c430d278caedf55da30191af66cfe1e5d95919086591757cbf140",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_display.png",
+        "sha256": "35b391bdfd2b0c0ddb3dbafca4ce280280d7bf74d34577605c1a446a67c25f68",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-menus/settings_display.jpg",
+        "sha256": "383a1125d7595f0ce38b4c8d1ee4d6e5fa883866d42ed087bd48e5ee00b47280",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "All quality options, frame limits, V-sync and reset fit. Selected toggle rendered without reference ON label; state remains visually clear."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "reviewer": "game_tracking",
+  "reviewed_utc": "2026-10-23T23:53:19.227244+00:00",
+  "reference_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "entries": [
+    {
+      "id": "loader",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/loader.jpg",
+      "sha256": "577d16206bb9ff4b92dc6ea9d82efee973aa6e87b9bdff01442d217e766f5820",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-loader.png",
+      "reference_sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Centered loader/logo/copy fully visible; progress fraction and panel proportions differ from authored reference."
+      ]
+    },
+    {
+      "id": "runner_hud",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_hud.jpg",
+      "sha256": "169243926c108ca89f71b866a52e099b27225b70cf553eebe735e790dd7759c2",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_hud.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated."
+      ]
+    },
+    {
+      "id": "runner_jump",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_jump.jpg",
+      "sha256": "b68022260bbe2700f414fc654ce01f120e19606e2a93961151c6abcb5a0f648e",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_jump.png",
+      "reference_sha256": "aeeadf234f068ee2d7437378cd6186839ecf67ecb58fa0e5b00e8b30a17f6787",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Airborne pose and shadow visible; reference foreground jump block absent. No input/collision correctness inferred."
+      ]
+    },
+    {
+      "id": "runner_slide",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_slide.jpg",
+      "sha256": "769fb347914fcf9725f21775772ba6afbde7c193eaab1c55a6e3cce0e4b05f8b",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_slide.png",
+      "reference_sha256": "5013bf3959ca90c469d7e5e51afcdb5109829a2b2677525288c7fdf16c9540bd",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Prone pose visible; reference overhead gate absent. No input/clearance correctness inferred."
+      ]
+    },
+    {
+      "id": "pause",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/pause.jpg",
+      "sha256": "1d39beac436adb5e63dd26f8ebe895c4f54d143b126262fc2a63d1f26b42336f",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-pause.png",
+      "reference_sha256": "61fa2e2240ede58d0db4c6ca7f12be2e527ca790e24374c69302102b02a271cf",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "All pause actions and feedback fit; inherited smaller panel/background framing differ."
+      ]
+    },
+    {
+      "id": "avalanche_catch",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/avalanche_catch.jpg",
+      "sha256": "39625a493397eba2b76ce1dae7e48eaff3f9abeed43c41c635244e3361277b62",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-avalanche_catch.png",
+      "reference_sha256": "09c24e4c39d90fd5eed3dc0d8617e0e1c1ab04ef836adbb768d66152426e01b7",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Catch banner touches lower heart/fish row snowy rim but text remains distinct; rear-facing prone body differs from front-facing reference. No new clipping blocker."
+      ]
+    },
+    {
+      "id": "results",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/results.jpg",
+      "sha256": "bec64ba2e60f634fa372271c470b03712acd3fc9c4dbf38bef6383fd34fcc734",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-results.png",
+      "reference_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Substantially smaller right-side results layout and plain title versus reference large icy title. Controls and data fit but typography notably smaller; inherited composition mismatch recorded."
+      ]
+    },
+    {
+      "id": "runner_ice",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_ice.jpg",
+      "sha256": "0717adf54c543a00e3b2770172ee948469548702d7c79249cae16d2c3792af3b",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_ice.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Faceted rolling obstacles/red arrows differ from reference blue blocks. No hazard-art fidelity claim."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_one",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/avalanche_pressure_one.jpg",
+      "sha256": "c5beef3bd8e0e3633a7472c5b051439a8598349cbbebd1c4df1496caa6f050df",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-avalanche_pressure_one.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Pressure-specific hearts/gap visible; generic reference does not define exact pressure state. No timer/damage behavior inferred."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_two",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/avalanche_pressure_two.jpg",
+      "sha256": "6d22c4d2051406a0a37d6bc6afbb086bdc33eff9a1e0e734412e092a22542e37",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-avalanche_pressure_two.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Pressure-specific hearts/gap visible; generic reference does not define exact pressure state. No timer/damage behavior inferred."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_expired",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/avalanche_pressure_expired.jpg",
+      "sha256": "c011b10316baec0be482ac7eb874f5f6f32c39542dd738dbb654eeab9bda8d18",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-avalanche_pressure_expired.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Pressure-specific hearts/gap visible; generic reference does not define exact pressure state. No timer/damage behavior inferred."
+      ]
+    },
+    {
+      "id": "results_completed",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/results_completed.jpg",
+      "sha256": "67164796895ce12961adc7a47c78c65551f8b7934bebc83fc9b1a800ffa79456",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-results.png",
+      "reference_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "SCORE33/BEST SCORE183 with NEW PERSONAL BEST is forced synthetic fixture, chrome_reference_bridge.gd781-784; no production scoring acceptance. Same inherited small right-side results composition."
+      ]
+    },
+    {
+      "id": "runner_outfit_cozy",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_outfit_cozy.jpg",
+      "sha256": "c1405db8fea22062d3b4d64cd4da12fb75088211820d5017fd6cbf803bf83474",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_cozy.png",
+      "reference_sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Hat/headset/scarf identity and faint trail visible. Trails substantially smaller/fainter than authored art; below-meter sections occluded. Static partial appearance accepted only, no animation/material-fidelity claim."
+      ]
+    },
+    {
+      "id": "runner_outfit_explorer",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_outfit_explorer.jpg",
+      "sha256": "1e3ed3eeb1f551df578ace48603ef5c38c238f25871060a29ecd041e0f754b3d",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_explorer.png",
+      "reference_sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Hat/headset/scarf identity and faint trail visible. Trails substantially smaller/fainter than authored art; below-meter sections occluded. Static partial appearance accepted only, no animation/material-fidelity claim."
+      ]
+    },
+    {
+      "id": "runner_outfit_research",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_outfit_research.jpg",
+      "sha256": "16ba6f2fdbffd9644207701e58a024fa5dfda5511394cd3b2b5e793e6a0980d6",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_research.png",
+      "reference_sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Hat/headset/scarf identity and faint trail visible. Trails substantially smaller/fainter than authored art; below-meter sections occluded. Static partial appearance accepted only, no animation/material-fidelity claim."
+      ]
+    },
+    {
+      "id": "runner_outfit_royal",
+      "orientation": "desktop",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/runner_outfit_royal.jpg",
+      "sha256": "8f04109cee71de2928b199f34d2b2da51b64cef21b8ca59ec51d09cbc2deedbf",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_royal.png",
+      "reference_sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "Full1280x720 original and exact manifest reference inspected. No blocking clipped label/action or unintended UI overlap observed.",
+        "Gold fish, simpler scenery/materials and different fixture values differ from authored reference. Existing first-run keyboard lane overlay remains visible; HUD and gap meter separated.",
+        "Hat/headset/scarf identity and faint trail visible. Trails substantially smaller/fainter than authored art; below-meter sections occluded. Static partial appearance accepted only, no animation/material-fidelity claim."
+      ]
+    }
+  ],
+  "layout_blockers": [],
+  "limitations": [
+    "Only listed16 image pairs accepted for static visible-layout scope. No scoring, telemetry, animation, input, hitbox or physical-device proof.",
+    "Inherited reference mismatches documented; no pixel-perfect fidelity claim.",
+    "Persistent first-run lane overlay and forced personal-best results are synthetic fixture states."
+  ],
+  "completion_percent": 100
+}

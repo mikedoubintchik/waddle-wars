@@ -1,0 +1,113 @@
+{
+  "reviewer": "game_tracking",
+  "reviewed_utc": "2026-10-23T23:45:04.106363+00:00",
+  "scope": "Seven supplied mobile original frames and their exact manifest references inspected directly at full original430x932 size; no runtime edits, engine or browser.",
+  "reference_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "entries": [
+    {
+      "id": "settings_online",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/settings_online.jpg",
+      "sha256": "99fb99179f090ff0c234a6c0449c26d31c406af12ec679f03ea8034939806f14",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_online.png",
+      "reference_sha256": "0c038bf1f3839bf0c75c7501a151308b58a42ebecec82859bded6ed45c462c80",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "New analytics card fully visible: explanation wraps, three separate large choices, removal disclosure readable. No overlap or horizontal clipping. Existing lower account content continues below scroll viewport; fixed support footer stays distinct.",
+        "Compared reference lacks analytics; current identity card smaller and currently shows sign-in retry state. Static image does not prove scroll/click operation or actual hitbox size."
+      ]
+    },
+    {
+      "id": "main_menu",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/main_menu.jpg",
+      "sha256": "9d299ae55097be14c7acd28c9e4d781dfe0014221a1deffaf6565083fb702a64",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-main_menu.png",
+      "reference_sha256": "4301c52784462d2af0dcf883ad5a2886ddb8f1ac55dc512abae3c02d2cd4f3de",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Logo, main action, Daily Trail block and bottom navigation fit without clipping.",
+        "Inherited Daily Trail addition changes vertical composition versus reference; no new visual blocker."
+      ]
+    },
+    {
+      "id": "base_camp",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/base_camp.jpg",
+      "sha256": "38cbb190b872e040247d0b5180e856dc3a6263ebfc3f06efec1c2609ac0437a8",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-base_camp.png",
+      "reference_sha256": "c7803f43dd97afa12db39f87ddc4d0ef1921310b33e6fca4f814286c19f50d67",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "All six destination actions and sign-in row readable and separated.",
+        "Reference hero and avatar proportions differ; current compressed composition remains usable."
+      ]
+    },
+    {
+      "id": "missions",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/missions.jpg",
+      "sha256": "09c209e7dd6fbd672ef2ec4f3729347a0196bff93e3faef7b7df33d3a8953501",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-missions.png",
+      "reference_sha256": "93a20efb8ef2fc94801f0b9374214ac132f09f93c0780b95504be6a832477b32",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Three goals, progress captions, reward and Run Now action visible without clipping.",
+        "Inherited goal values, across-runs captions and reward panel differ from reference."
+      ]
+    },
+    {
+      "id": "cosmetic_shop",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/cosmetic_shop.jpg",
+      "sha256": "2ba8244ef3fc0b4eed83ebc7c091ca067050b2bc3106c33595d415732b113102",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-cosmetic_shop.png",
+      "reference_sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Three product tabs, selected product content, fish value and View Bundle action fit. Footer copy readable.",
+        "Inherited larger empty space above footer and compact product art versus reference. Footer sign-in/restore actions visually small; no new analytics-related change claimed and no hitbox validation from image."
+      ]
+    },
+    {
+      "id": "account",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/account.jpg",
+      "sha256": "f3d4b8c53a1fb862c299925ae80d39f0528c8ff7ed96755e2be7cdc9e3b63337",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-account.png",
+      "reference_sha256": "5c41fe4f42a5a582c70644562d94ce006eeff6f4722b490a7fc932d4fa90d41d",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Name, retry sign-in, stats and privacy actions visible without overlap.",
+        "Current capture shows sign-in failure/retry state; reference shows guest backup state. Smaller body copy and fish icon differ from reference. No auth-success claim."
+      ]
+    },
+    {
+      "id": "achievements",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/achievements.jpg",
+      "sha256": "ccd7a786233b1d96c54f4c9cc00474f07c124c85b547e0094562e6913adc2b75",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-achievements.png",
+      "reference_sha256": "8b9a19f1bd53b861a86f2bfa2819f5ee13224d8a0609932aa3e7e44bda4c1677",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Badges, selected detail and next tier fit; no truncation observed.",
+        "Inherited dense small explanatory text versus larger authored reference. Readable at inspected430px image but not equivalent reference typography; no smaller-screen accessibility certification."
+      ]
+    }
+  ],
+  "blockers": [],
+  "limitations": [
+    "Static visual review only. Does not validate clicks, scrolling, live authentication, purchase behavior, physical devices or unseen lower content.",
+    "Inherited composition and typography differences explicitly retained, not asserted pixel-identical to references.",
+    "Acceptance binds only listed SHA256 bytes. Smaller-target prior candidate not reviewed/accepted."
+  ],
+  "completion_percent": 100
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-10-23T23:55:11.636906+00:00",
+  "review_sha256": "c561ca7f2916cd208e94e663e2f92fa7c46ebb7f3f41d6355474b2df19697473",
+  "gallery_sha256": "f8f026ffbaa57268ea597d4340bf2584510814711332b0a7b198b44cc0046c4f",
+  "delivery_delta_sha256": "606bdb31d76457e2c24328cbc10be858689516113dab5d4016d6a3273110a4e6",
+  "accepted_views": 134,
+  "candidates": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export/project/.godot",
+      "bytes": 222487011,
+      "checks": {
+        "sources": true,
+        "settings": true,
+        "cache_identity_and_content": true,
+        "cache_count": true,
+        "cache_bytes": true,
+        "no_open_consumers": true
+      },
+      "lsof_returncode": 1,
+      "lsof_stderr": "",
+      "source_hash": "0c2fbd3a1ecd845b3c3aa7f57a16711480e379b968085b8c09d568e48c92c82e",
+      "settings_hash": "fac7e65ff2a668bf588ff4cc44f5e90c8717f2bb6128b9f0c76c91eb7d339450",
+      "cache_inventory_hash": "a3e11110e9ce76509ef16cb29c475cb82fac65ed7122a633551b6dbc0f3a5458",
+      "engine": {
+        "version": "4.7.1.stable.official.a13da4feb",
+        "executable_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f"
+      }
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-small-touch-targets/project/.godot",
+      "bytes": 222487003,
+      "checks": {
+        "sources": true,
+        "settings": true,
+        "cache_identity_and_content": true,
+        "cache_count": true,
+        "cache_bytes": true,
+        "no_open_consumers": true
+      },
+      "lsof_returncode": 1,
+      "lsof_stderr": "",
+      "source_hash": "0c2fbd3a1ecd845b3c3aa7f57a16711480e379b968085b8c09d568e48c92c82e",
+      "settings_hash": "fac7e65ff2a668bf588ff4cc44f5e90c8717f2bb6128b9f0c76c91eb7d339450",
+      "cache_inventory_hash": "3a5d0188d9f37bc961c6ab3f511c61a950460718dee3888a7c10a17f643c098a",
+      "engine": {
+        "version": "4.7.1.stable.official.a13da4feb",
+        "executable_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f"
+      }
+    }
+  ],
+  "free_bytes_before": 12319432704,
+  "deleted_paths": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export/project/.godot",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-small-touch-targets/project/.godot"
+  ],
+  "retained": "Successor export-final/project/.godot; all rejected source snapshots, web outputs, logs, manifests and visual evidence",
+  "recreation_recipe": "Use retained project snapshot and .import settings with recorded Godot4.7.1 engine; run serialized headless editor import. Import output can differ in generated scene IDs; causal web artifacts retained.",
+  "status": "completed",
+  "retired_logical_bytes": 444974014,
+  "free_bytes_after": 12776005632
+}

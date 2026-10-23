@@ -1,0 +1,254 @@
+{
+  "reviewer": "game_tracking",
+  "reviewed_utc": "2026-10-23T23:49:17.918277+00:00",
+  "reference_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "entries": [
+    {
+      "id": "loader",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/loader.jpg",
+      "sha256": "a1f92a4a708928db7e1a641b969233db1a228e35f5c5e93203a3cdda4e3b7408",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-loader.png",
+      "reference_sha256": "47805c2552816dda352a7e213282d947b4c3df794487022b7db23ae47c2f39f0",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Smaller centered loader/logo and different progress fraction than reference; copy/bar fit. No load-timing inference."
+      ]
+    },
+    {
+      "id": "runner_hud",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_hud.jpg",
+      "sha256": "56cce77e211898cf94f15a855111a638d440ee891d36b84acc583c6fd9fb2a34",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-runner_hud.png",
+      "reference_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Current procedural runner scene differs substantially from authored reference: gold fish, sparse horizon scenery, simpler runner/materials, single next-goal HUD and persistent tutorial card.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "runner_jump",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_jump.jpg",
+      "sha256": "841a8468745478abc55d425fb3a57c4cb7ed37920e0b8e14608cd435dd2f0130",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-runner_jump.png",
+      "reference_sha256": "d89cf82e16e185738803d963b93931a3fb95c04696bfdc3c8695f086535ae665",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Airborne pose shown, but no matching foreground jump obstacle and Change lanes1/3 persists. Not jump-input/clearance validation.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "runner_slide",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_slide.jpg",
+      "sha256": "0f1327572f54edf43b44493e28f5f4bdabf2ea541700df14be4e14b4c55c32c3",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-runner_slide.png",
+      "reference_sha256": "bbbe4888a88881532929e1116260d91bfeb4d11e17edfbdf1b67cb24edbd3444",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Slide pose shown, but reference overhead gate absent and Change lanes1/3 persists. Not slide-input/clearance validation.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "pause",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/pause.jpg",
+      "sha256": "76f6cd9797e6e1d9da9b1111d68b3e9b782b0402961326539b7867cc7bcc4b46",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-pause.png",
+      "reference_sha256": "e7d10ae06a8ffc5072ba3902518134c35293a7908d9c2ab31c29365b9d1fc022",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "All pause actions visible and separated; current panel smaller versus authored composition."
+      ]
+    },
+    {
+      "id": "avalanche_catch",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/avalanche_catch.jpg",
+      "sha256": "92be16e245e3e85abf351251ddd783df388594f1765911e9c5e9bd4f775b326a",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-avalanche_catch.png",
+      "reference_sha256": "0cca36ee09ae37fda480f30888fe46b2f6cd5bbf07c831f0d9dde991a0a13f6a",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Catch caption, depleted hearts and0m gap legible; animated snow/body pose differs from art."
+      ]
+    },
+    {
+      "id": "results",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/results.jpg",
+      "sha256": "97969f31726ba6463f8f0e4fdb6df21ff5993e905e0480fafe9b80f76d19c979",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-results.png",
+      "reference_sha256": "311d672b38bff4fa0754b036f44eef3360a87948af35653eaf3e316641f19f16",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Major inherited composition difference: plain title and score/actions high on page obscure hero, unlike reference large icy title and lower score/actions. Actual content fits; no claim of reference-perfect composition."
+      ]
+    },
+    {
+      "id": "runner_ice",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_ice.jpg",
+      "sha256": "420434b48819470a081b69656300a23c0e2f27136dfbd7c62305182f28e67816",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-runner_ice.png",
+      "reference_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Faceted boulders/red guidance arrows differ from blue ice-block reference; do not certify hazard art fidelity.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_one",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/avalanche_pressure_one.jpg",
+      "sha256": "35b8788ffe874416486b4e136f67b5e95742675f05b79d69ae0deaa37dae0523",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-avalanche_pressure_one.png",
+      "reference_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Two hearts and18m gap visible; generic reference does not encode this pressure state.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_two",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/avalanche_pressure_two.jpg",
+      "sha256": "ba3d4a61f2a208b72770682dcdf13165ee0af89ce8c0374a06e20ca774e7baa2",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-avalanche_pressure_two.png",
+      "reference_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "One heart and7m gap visible; generic reference does not encode this pressure state.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "avalanche_pressure_expired",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/avalanche_pressure_expired.jpg",
+      "sha256": "d032fbd034955bde423d8bbd77cd78bc0f914cc9e398460ffdb84784c3d478f0",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-avalanche_pressure_expired.png",
+      "reference_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "One heart and2m gap visible; static frame cannot prove timer expiry behavior.",
+        "Tutorial Change lanes1/3 card occupies lower course area; existing fixture state, not evidence of tutorial progression."
+      ]
+    },
+    {
+      "id": "results_completed",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/results_completed.jpg",
+      "sha256": "c5f9920eeca86d0eda8125bda4d69aac7bfc8393fe73bba1ece8210044b31150",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-results.png",
+      "reference_sha256": "311d672b38bff4fa0754b036f44eef3360a87948af35653eaf3e316641f19f16",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Same inherited results composition; SCORE34/BEST SCORE158 with NEW PERSONAL BEST is semantically inconsistent forced fixture state. Requires fixture provenance; not scoring-correctness acceptance."
+      ]
+    },
+    {
+      "id": "runner_outfit_cozy",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_outfit_cozy.jpg",
+      "sha256": "84e1242a48cc2581f4a13953ef9837ebea11a3b3daca5acc93d6e877cda7e212",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_cozy.png",
+      "reference_sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Current procedural runner scene differs substantially from authored reference: gold fish, sparse horizon scenery, simpler runner/materials, single next-goal HUD and persistent tutorial card.",
+        "Exact manifest reference is landscape, reused for mobile. Hat/scarf/headset identity visible; lower trail mostly hidden behind tutorial card. No trail-effect or whole-outfit fidelity acceptance from this frame."
+      ]
+    },
+    {
+      "id": "runner_outfit_explorer",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_outfit_explorer.jpg",
+      "sha256": "e032379c728ea6c0018b0649bf911d8577611ec78e397ae631607377a480b0b0",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_explorer.png",
+      "reference_sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Current procedural runner scene differs substantially from authored reference: gold fish, sparse horizon scenery, simpler runner/materials, single next-goal HUD and persistent tutorial card.",
+        "Exact manifest reference is landscape, reused for mobile. Hat/scarf/headset identity visible; lower trail mostly hidden behind tutorial card. No trail-effect or whole-outfit fidelity acceptance from this frame."
+      ]
+    },
+    {
+      "id": "runner_outfit_research",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_outfit_research.jpg",
+      "sha256": "49f9ca655a9fd4ea2766aac7a78f1044035b854d055bb93be2f1af3980df488c",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_research.png",
+      "reference_sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Current procedural runner scene differs substantially from authored reference: gold fish, sparse horizon scenery, simpler runner/materials, single next-goal HUD and persistent tutorial card.",
+        "Exact manifest reference is landscape, reused for mobile. Hat/scarf/headset identity visible; lower trail mostly hidden behind tutorial card. No trail-effect or whole-outfit fidelity acceptance from this frame."
+      ]
+    },
+    {
+      "id": "runner_outfit_royal",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/runner_outfit_royal.jpg",
+      "sha256": "fd757cfb2f370a30b558669d88c43d439289e22b7fc55f53bd163b061a9bfc66",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-runner_outfit_royal.png",
+      "reference_sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+      "inspected_original_and_reference": true,
+      "acceptance": "accepted_visible_layout_only_with_recorded_limitations",
+      "findings": [
+        "No clipped HUD labels/actions or unintended UI overlap observed at supplied430x932 size.",
+        "Current procedural runner scene differs substantially from authored reference: gold fish, sparse horizon scenery, simpler runner/materials, single next-goal HUD and persistent tutorial card.",
+        "Exact manifest reference is landscape, reused for mobile. Hat/scarf/headset identity visible; lower trail mostly hidden behind tutorial card. No trail-effect or whole-outfit fidelity acceptance from this frame."
+      ]
+    }
+  ],
+  "layout_blockers": [],
+  "semantic_fixture_review_required": [],
+  "limitations": [
+    "Static QA captures only; no input, collision, progression, timing, scoring, telemetry delivery or physical-device correctness inferred.",
+    "Reference-specific rendering/composition differences explicitly recorded; no pixel-fidelity acceptance.",
+    "Outfit trails occluded by tutorial; unseen effects not accepted."
+  ],
+  "completion_percent": 100,
+  "fixture_provenance": {
+    "results_completed": "Parent confirmed chrome_reference_bridge.gd lines781-784 explicitly forces is_new_best:true with actual score and saved best. Synthetic layout only; mismatch not production scoring/analytics defect.",
+    "tutorial_overlay": "Inherited first-run fixture state; gameplay tests are separate proof."
+  }
+}

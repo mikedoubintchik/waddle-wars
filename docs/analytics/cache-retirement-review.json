@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-23T23:40:33.060942+00:00",
+  "status": "reviewed_candidates_not_authorized_for_deletion",
+  "scope": "Two rejected analytics exports; source/import settings and cache readback only",
+  "candidates": [
+    {
+      "observed_root": "build/analytics-funnel/export",
+      "expected_retired_root": "build/analytics-funnel/export",
+      "cache_relative_path": "project/.godot",
+      "source_count": 741,
+      "import_settings_count": 741,
+      "sources_sha256": "0c2fbd3a1ecd845b3c3aa7f57a16711480e379b968085b8c09d568e48c92c82e",
+      "import_settings_sha256": "fac7e65ff2a668bf588ff4cc44f5e90c8717f2bb6128b9f0c76c91eb7d339450",
+      "cache_inventory_sha256": "a3e11110e9ce76509ef16cb29c475cb82fac65ed7122a633551b6dbc0f3a5458",
+      "cache_file_count": 1644,
+      "cache_bytes": 222487011,
+      "missing_or_lfs_sources": [],
+      "unmapped_imported_files": [],
+      "engine": {
+        "version": "4.7.1.stable.official.a13da4feb",
+        "executable_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f"
+      },
+      "hash_recipe": "SHA256 of compact JSON (sort_keys=True,separators=(comma,colon)). Sources/settings: sorted project-relative path -> file SHA256 map. Cache inventory: sorted .godot-relative file paths, each object path,bytes,sha256,device,inode,mtime_ns,ctime_ns; source list extracted from source_file in every .import."
+    },
+    {
+      "observed_root": "build/analytics-funnel/export-final",
+      "expected_retired_root": "build/analytics-funnel/export-small-touch-targets",
+      "cache_relative_path": "project/.godot",
+      "source_count": 741,
+      "import_settings_count": 741,
+      "sources_sha256": "0c2fbd3a1ecd845b3c3aa7f57a16711480e379b968085b8c09d568e48c92c82e",
+      "import_settings_sha256": "fac7e65ff2a668bf588ff4cc44f5e90c8717f2bb6128b9f0c76c91eb7d339450",
+      "cache_inventory_sha256": "3a5d0188d9f37bc961c6ab3f511c61a950460718dee3888a7c10a17f643c098a",
+      "cache_file_count": 1644,
+      "cache_bytes": 222487003,
+      "missing_or_lfs_sources": [],
+      "unmapped_imported_files": [],
+      "engine": {
+        "version": "4.7.1.stable.official.a13da4feb",
+        "executable_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f"
+      },
+      "hash_recipe": "SHA256 of compact JSON (sort_keys=True,separators=(comma,colon)). Sources/settings: sorted project-relative path -> file SHA256 map. Cache inventory: sorted .godot-relative file paths, each object path,bytes,sha256,device,inode,mtime_ns,ctime_ns; source list extracted from source_file in every .import."
+    }
+  ],
+  "protected": [
+    "Both rejected source snapshots outside project/.godot",
+    "Both rejected web outputs and causal build/import/export logs/manifests",
+    "All qa_shots/analytics-funnel evidence"
+  ],
+  "successor_policy": "Settings change requires cold import. Retain only successful successor export-final/project/.godot as warm cache after both reviewed old caches pass retirement checks. Never confuse new export-final with reviewed rejected tree.",
+  "pending_rechecks": [
+    "Successor build and required QA passes",
+    "Resolve rename from rejected export-final to export-small-touch-targets using reviewed identity; reject replacement tree",
+    "Recompute source/settings and cache inventory; no missing/changed/new files",
+    "No running import/export or open/live consumer requires either old cache",
+    "Preserve sources, import settings, engine recipe, logs and rejected visual evidence",
+    "Seal retirement receipt and measure free bytes before/after any later authorized deletion"
+  ],
+  "deletion_performed": false
+}

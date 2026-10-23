@@ -1,6 +1,6 @@
 {
-  "status": "premium Settings integration fixed; affected regression and new visual export pending",
-  "at": "2026-10-23T22:52:16.388130+00:00",
+  "status": "local implementation and verification complete",
+  "at": "2026-10-23T23:55:39.641557+00:00",
   "branch": "codex/analytics-funnel",
   "base_main": "f06658a2ba673b2748c988ce1732958f3619823b",
   "runtime_import_commit": "0def141",
@@ -8,6 +8,10 @@
     {
       "path": ".gitattributes",
       "sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412"
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a"
     },
     {
       "path": "docs/analytics/GAME_CLIENT.md",
@@ -18,20 +22,72 @@
       "sha256": "020fca9835f1ab5186a848c2027bb04cb55595f976c66f1e0fe4f2dfa994a751"
     },
     {
-      "path": "docs/analytics/integration/homepage-receipt.json",
-      "sha256": null
+      "path": "docs/analytics/batch-storage.json",
+      "sha256": "29d659ffd368af984d3cba3f178968fcd496bbb6ee47d37aba25291cb9e73c3b"
     },
     {
-      "path": "docs/analytics/integration/homepage.patch",
-      "sha256": null
+      "path": "docs/analytics/cache-retirement-completed.json",
+      "sha256": "6f38d0f2d81be5161316ff5b377f71bcfb594735db72ca9c110e7f3aa80ba9ce"
+    },
+    {
+      "path": "docs/analytics/cache-retirement-review.json",
+      "sha256": "c561ca7f2916cd208e94e663e2f92fa7c46ebb7f3f41d6355474b2df19697473"
+    },
+    {
+      "path": "docs/analytics/release-scope-review.json",
+      "sha256": "b7be4c59a413dd05a241f1b87142ea5e77bd35ad1a35060c1b8fd94d40767e1d"
     },
     {
       "path": "docs/analytics/resource-release.json",
-      "sha256": "69788ac72c0e83b50fb8685aca393710e875889ded3d27510645afecfb1c1f2d"
+      "sha256": "23da659c8919b42255ac59324fa0b34f932d42141a57ddb1ff2ad2b2202c6961"
     },
     {
       "path": "docs/analytics/runtime-import.json",
       "sha256": "fff2b1b4cf94febc460cb6d12a908edf219a2448b61eb7d2d5755b6b8b1d3635"
+    },
+    {
+      "path": "docs/analytics/supplemental-review.json",
+      "sha256": "dde8434b5b8e2d1c2ba7e59c5dad04346650587cc9bada302fd9ba3107a40e99"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-gameplay.json",
+      "sha256": "54242c2853a309c5b5a1c47d32830c21741895928a084e75f669294762bcf832"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-menus.json",
+      "sha256": "195b397310f04f3b3d5f25f9748626be4d2152aa5c4e4e8255d86c857b96868c"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe1.json",
+      "sha256": "9247e2712c2043391a9daa538418e4ecba0a1b7443d819653642e455d154e479"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe2.json",
+      "sha256": "eff7b5bc7f84cacf3f70f78c99816e727927b7380885dabf681ded00d0c59054"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-entry.json",
+      "sha256": "00d0a9e8cbb057ba4e678431db1233eb29dcd4e9377e18a28d4615ea9a87962a"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment1.json",
+      "sha256": "b78d8ae96b5db570c1c2a5088cf2bb67ad64cb0f6e70c58c680375021fe2572f"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment2.json",
+      "sha256": "b490cc0a6ce64d34912a15018895a342e24c3fa964c2a7f7d3feb17b1e9aa890"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-gameplay.json",
+      "sha256": "de5a678f94b572053f2b7d3f56653e3a645a209dd1c81d6515493c625deae024"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-menus.json",
+      "sha256": "174bf24273dfe07b4544466a77ece28f49088789afc498c67b42a6160812504b"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-wardrobe.json",
+      "sha256": "35efcc85440ad6daed87705c2fff1fde1469d09f1e8f15cc68490a1527618726"
     },
     {
       "path": "export_presets.cfg",
@@ -102,6 +158,10 @@
       "sha256": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e"
     },
     {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220"
+    },
+    {
       "path": "scripts/ui/main_menu.gd",
       "sha256": "bdbf693b1ad45420256bf5b1b97ed124a5b98e82e023eecec2adcf9f15a31560"
     },
@@ -112,6 +172,10 @@
     {
       "path": "scripts/ui/settings_menu.gd",
       "sha256": "a912ad2c295c16e62ebe9c9c4860dff132b0f0004f28f4e33292591b57559b8d"
+    },
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "sha256": "c4dc495dc606868de74237f18e33d39dcab125f0e63f64ca82fe7da210a5f96e"
     },
     {
       "path": "scripts/utilities/telemetry.gd",
@@ -130,12 +194,28 @@
       "sha256": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8"
     },
     {
+      "path": "tests/menu_load_test.gd",
+      "sha256": "570b7d2794e50bc3b13b403f9b7fd408c1f8645ce61a4c5c5bb72fbe8808aa10"
+    },
+    {
+      "path": "tests/settings_account_reference_test.gd",
+      "sha256": "d0433ee8b9fc92c542f3579a9b98b408c7fd45ea659921813bd60b3f8212ef97"
+    },
+    {
       "path": "tests/telemetry_test.gd",
       "sha256": "ebc8daf7aa9fbd9f73042ef22eebbc7381d4639e959272953ed0dc009a8c5983"
     },
     {
       "path": "tools/analytics/report.py",
       "sha256": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794"
+    },
+    {
+      "path": "tools/commerce/sandbox_preflight.py",
+      "sha256": "048ed83da6f6ac79beb6edf7a0d5025584a292f6d8a444ae56d2c8823aa9fb71"
+    },
+    {
+      "path": "tools/commerce/test_sandbox_preflight.py",
+      "sha256": "113b190e251f2fd0e56e697f76f53ccb7c519b402c1b7d85c1302e231c221397"
     },
     {
       "path": "tools/deploy_cloudflare.sh",
@@ -225,14 +305,13 @@
     "godot_telemetry_assertions": 39,
     "current_runtime_suites": 18,
     "unit_assertions": 129,
-    "wardrobe_menu_assertions": 119
+    "wardrobe_menu_assertions": 119,
+    "premium_settings_account_assertions": 585,
+    "visual_views": 134,
+    "visual_pages": 67
   },
-  "pending": [
-    "Run settings_account_reference after premium layout correction",
-    "Rebuild frozen export and capture/accept final134-view gallery",
-    "Bounded final visual QA batch cleanup"
-  ],
-  "blocker": "Coordinator Home-navigation QA lease; all analytics engine/server/watcher processes ended.",
+  "pending": [],
+  "blocker": null,
   "release": "No push, PR, deployment, database provisioning, native collection activation or storefront disclosure update performed.",
   "native_batch": {
     "evidence": "qa_shots/tests/waddle-wars-tests-68228-20624",
@@ -269,6 +348,28 @@
     "rejected": "qa_shots/analytics-funnel/rejected-missing-settings/desktop/settings_online.jpg",
     "cause": "Live scene uses settings_premium.gd; analytics controls had been added only to legacy settings_menu.gd",
     "capture_stopped": true,
-    "prior_export": "build/analytics-funnel/export"
-  }
+    "prior_export": "build/analytics-funnel/export",
+    "second_rejected": "qa_shots/analytics-funnel/rejected-small-touch-targets",
+    "second_cause": "Analytics choices were about30output pixels tall on430pxphone; use existing48px phone action sizing",
+    "status": "accepted134views;0pending",
+    "plan_id": "cbac2d60b10c6aa718db26a7088aab37a1ee037594c3eff964ae423a6c168efb",
+    "gallery": "qa_shots/analytics-funnel/gallery/index.html",
+    "acceptance": "qa_shots/analytics-funnel/accepted-captures.json",
+    "source_fingerprint": "b392bc29a2ce719104aaeef8e6d5b46fa9e0fb6032aef1a9c7165648f0680423",
+    "pck_sha256": "c09154433bb189a44424e7994a4df777c126e116a503d8c44c3ae06b9cf9592c",
+    "scope": "Static layout + recorded fixtures; not physical-device, live purchase, store disclosure, or scoring-fixture validation. Detailed image review receipts preserve limitations."
+  },
+  "premium_settings_regression": {
+    "log": "/tmp/waddle-analytics-touch-settings.log",
+    "sha256": "6900d8c7b9924920c76bf1ee5414be8d9ad18137646e5c7dc97ad1a8a68e7cf1",
+    "passed": 585,
+    "failed": 0
+  },
+  "rollout_pending": [
+    "Provision D1 and rate limiter; configure registries and deployment separately",
+    "Native collection remains disabled until storefront disclosures and explicit activation",
+    "Store report imports require exported data; Apple session requires sign-in",
+    "Local visual originals preserved; archive gate required before media/worktree retirement"
+  ],
+  "cleanup_receipt": "docs/analytics/cache-retirement-completed.json"
 }

@@ -1,12 +1,10 @@
 {
-  "checked_at": "2026-10-23T22:55:28.906973+00:00",
-  "scope": "analytics-funnel rejected first visual candidate",
-  "temporary_project": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.LW4WV3",
-  "temporary_project_exists": false,
-  "engine_processes": "owned game navigated to blank control; no owned engine process",
-  "cleanup": "Test harness temporary source/import workspaces removed via EXIT traps. Rejected screenshot/sidecar and causal export preserved; final successor pending.",
-  "free_bytes": 15671951360,
-  "next_lease": "Coordinator Home-navigation correction",
-  "server": "PID86478 terminated",
-  "watcher": "PID86536 terminated"
+  "checked_at": "2026-10-23T23:55:22.179252+00:00",
+  "scope": "final analytics verification",
+  "engines": "No owned native process; game navigated to blank and QA tab closed",
+  "servers": "Owned QA54636 and static54637 stopped",
+  "watcher": "Owned20310 watcher stopped after capture",
+  "emulation": "Cleared metrics and touch overrides before tab close",
+  "evidence": "All134accepted originals, supplemental screenshots, rejected originals, source snapshots and logs retained",
+  "free_bytes": 12776402944
 }

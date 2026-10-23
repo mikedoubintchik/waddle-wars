@@ -82,7 +82,8 @@ func _check_pages(dimensions: Vector2i) -> void:
 		var button := analytics.get_node("AnalyticsChoice_" + choice) as Button
 		button.pressed.emit()
 		_check(SettingsManager.get_setting("online", "analytics") == choice and button.button_pressed, "analytics choice writes and selects " + choice)
-		_check(button.size.y >= 44.0 and button.get_global_rect().position.x >= analytics_scroll.get_global_rect().position.x - 1.0 and button.get_global_rect().end.x <= analytics_scroll.get_global_rect().end.x + 1.0, "analytics touch target fits content width " + choice)
+		var minimum_height := float(settings._phone_font(48)) if dimensions.y > dimensions.x else 44.0
+		_check(button.size.y >= minimum_height and button.get_global_rect().position.x >= analytics_scroll.get_global_rect().position.x - 1.0 and button.get_global_rect().end.x <= analytics_scroll.get_global_rect().end.x + 1.0, "analytics touch target fits content width " + choice)
 	SettingsManager.set_setting("online", "analytics", "off")
 	_check((analytics.get_node("AnalyticsChoice_off") as Button).button_pressed, "external consent change updates visible premium choice")
 	settings.analytics_available = false

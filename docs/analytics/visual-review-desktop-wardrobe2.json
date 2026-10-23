@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "reviewer": "/root/web_tracking",
+  "reviewed_at": "2026-10-23T23:50:44.468579+00:00",
+  "scope": "17 complete desktop wardrobe frames inspected beside manifest references. References include standalone character/item art and generic wardrobe page, so acceptance is limited accordingly.",
+  "base_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+    "sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b"
+  },
+  "inspected_count": 17,
+  "accepted_visible_scope_count": 17,
+  "clipping_or_legibility_blockers": 0,
+  "limitations": [
+    "Static selection/try-on layout only; no purchase, equip persistence or animation verification.",
+    "Standalone asset references do not establish exact full-page fidelity.",
+    "Trail particles not visible in static character previews; only trail thumbnail identity/selection and layout accepted.",
+    "Actual fixture retains crown, aviators and rainbow scarf in other slots; reference characters generally wear selected item only."
+  ],
+  "entries": [
+    {
+      "route": "equipment_hat_headset",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_hat_headset.jpg",
+        "sha256": "307aa4f1c84401af829ac8ad85879788de3ca8fe3ae955ece7cb2a5e27317e24",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_headset.png",
+        "sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_hat_headset.jpg",
+        "sha256": "2e0dc4fafcae2f9c88753edeb4578f4122acdf56545e99ee0de127eeadb2a525",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_hat_crown",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_hat_crown.jpg",
+        "sha256": "85530df12c97ed59158fce193b3f3f8521b9a439a955cf1dc907d35d2bf4eb2c",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_crown.png",
+        "sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_hat_crown.jpg",
+        "sha256": "807c8cef6c5a624bf5c5bfadb4b1218486567191b7055c6003b734329ef17b1c",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_category_goggles",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_category_goggles.jpg",
+        "sha256": "0a075a200000690942c78702575cc64cd7b1faf10af7182e9ced48fafd5826c1",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_goggles.png",
+        "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_category_goggles.jpg",
+        "sha256": "3a71c1f5f4acc2dd3940c9f4a1844669e9c71732f50d28e1a171a291d06fdfaf",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is generic Penguins category page; actual correctly shows requested equipment category and saved selection. Composition and fish fixture differ; category-specific reference fidelity not claimed."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_goggles_none",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_goggles_none.jpg",
+        "sha256": "406954607ce17bfc43c44b050f72c0d7a9774bc47604cd1cb652ee8b5e1b884d",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_none.png",
+        "sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+        "dimensions": [
+          1136,
+          1385
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_goggles_none.jpg",
+        "sha256": "3bb3a0a7c876a3f8c66aa3b27c4f31a0e6651b08ee61a9b2dce976ee13cb2ab6",
+        "dimensions": [
+          1871,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_goggles_ski",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_goggles_ski.jpg",
+        "sha256": "e4c9415f9fe0a3a372d7855dcd99828b8c3b3ab2897a6bcc93d1623dc08fd521",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_ski.png",
+        "sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_goggles_ski.jpg",
+        "sha256": "415ffb09d6d751aaadc2dca6a0d4e88145666a8d596ad73950f5c776cd04305c",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_goggles_aviator",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_goggles_aviator.jpg",
+        "sha256": "bd4e4983d57bab20ff66a6ecdb94303c7c9b70f530d28b196b2af02d4c8bd6d9",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_aviator.png",
+        "sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_goggles_aviator.jpg",
+        "sha256": "e517b6e5b08130bad1f38eb1662e888ca3d5e235201b2d053a02acbb39ded2ee",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_category_scarf",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_category_scarf.jpg",
+        "sha256": "b7cd9c60452f6fe0bf480f23ce604378e1a42668c1e10e2210563d4ac8f64fa9",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_scarf.png",
+        "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_category_scarf.jpg",
+        "sha256": "6565dc77b17e4636aa423e86ec36c4dcbec333e3e67a2fd189bf861fc302b002",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is generic Penguins category page; actual correctly shows requested equipment category and saved selection. Composition and fish fixture differ; category-specific reference fidelity not claimed."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_scarf_none",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_scarf_none.jpg",
+        "sha256": "9e8ac0afd569505bd9d3d97af2d87eb5c8f81fc7b387792518ce1161a638bbb5",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_none.png",
+        "sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+        "dimensions": [
+          1136,
+          1385
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_scarf_none.jpg",
+        "sha256": "7967c28820d578247af5e254283ab5da267c1989086da85a758252d41fe9ece6",
+        "dimensions": [
+          1871,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_scarf_red",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_scarf_red.jpg",
+        "sha256": "c85e743db4b081effb4e4cd317daa0c85e574a578f00f7cc7ecdc439d59e3a6d",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_red.png",
+        "sha256": "10edd811ab3258ac25a04efec1fbea1613df90ffb859e8944ea110cce2b11fc1",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_scarf_red.jpg",
+        "sha256": "8a93c81cfab0bc496a6ae9977247860ffe79085060750f623f236644619d5801",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_scarf_rainbow",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_scarf_rainbow.jpg",
+        "sha256": "cf0ea04f8b30b7c51154f7c55055cd42f5e205cd6dc289bcc77d43280c140b5a",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_rainbow.png",
+        "sha256": "2a547a73fda3a16576bd13abbdb1789357f06a77f2185fe449d9146661a8629a",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_scarf_rainbow.jpg",
+        "sha256": "9f7dd6de6714379be46ca06eaf6cc5564a23fa713b5cadb4893ef4f1f1646775",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_scarf_bowtie",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_scarf_bowtie.jpg",
+        "sha256": "7dad1c749be4861f36671531c3ba1c977895b694f1ed769baa7e88548b29cae9",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_bowtie.png",
+        "sha256": "0b752d676acc0b47a31ab82cbba7c28dae0e8c48d3c3b2785b8a59830ef9549a",
+        "dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_scarf_bowtie.jpg",
+        "sha256": "0e6d9c88a9c797af4dc60323c4173410136f8192418b99b7b8daff5fb38ccc35",
+        "dimensions": [
+          1760,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Selected wearable or removal visibly reflected on character. Standalone reference artwork is compared for item identity, not exact full-page composition; other equipped slots remain visible.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_category_trail",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_category_trail.jpg",
+        "sha256": "6eb70e163636b8f9d979e7601bb14354cbc85afea987022deb35fde8f4444c99",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_trail.png",
+        "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+        "dimensions": [
+          1672,
+          941
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_category_trail.jpg",
+        "sha256": "b17fc1031516a89d52536c4b54f9b1d4e4c8bd1211bebeaf66a9c898d4747055",
+        "dimensions": [
+          2559,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is generic Penguins category page; actual correctly shows requested equipment category and saved selection. Composition and fish fixture differ; category-specific reference fidelity not claimed."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_trail_none",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_trail_none.jpg",
+        "sha256": "c59b1b74f818944b93f092c1bbb03e7c56010006bdffe313daef7c6d0527d5e6",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_none.png",
+        "sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+        "dimensions": [
+          1136,
+          1385
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_trail_none.jpg",
+        "sha256": "eb7f4e541204d798def3aced18234986e99339b5d93134419a98cf618234d722",
+        "dimensions": [
+          1871,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is standalone base character or trail asset. Selected trail thumbnail/None state visible; no animated trail effect acceptance from this still image."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_trail_snowflake",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_trail_snowflake.jpg",
+        "sha256": "056330fe7c9f60fec6358d3214c4ccb3462bb30beae8ff24d1a7f9b61ff71a69",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_snowflake.png",
+        "sha256": "bb21b142937e548fe11893579d7ce1ce24f41496ce23ccf0356848a8effc7fcd",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_trail_snowflake.jpg",
+        "sha256": "d11c5dffddcc996d7a369d93a495d27a2e4e916d964d9023d24b7eb2ed5a7aef",
+        "dimensions": [
+          2000,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is standalone base character or trail asset. Selected trail thumbnail/None state visible; no animated trail effect acceptance from this still image.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_trail_fish",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_trail_fish.jpg",
+        "sha256": "77ac7ca918630eca5abebffb4c5a36663b53a358a625866c675f998697f27087",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_fish.png",
+        "sha256": "5a5df8245686c4a7a3dae6e539f4290c2d6324fa0b27e19bd7ec93a3759b9c1e",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_trail_fish.jpg",
+        "sha256": "27bb050db2785ed58740bb83a3229e2a6a1369bfc16528473302753dd5fd15e5",
+        "dimensions": [
+          2000,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is standalone base character or trail asset. Selected trail thumbnail/None state visible; no animated trail effect acceptance from this still image.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_trail_aurora",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_trail_aurora.jpg",
+        "sha256": "b4b6c9e70863c56566faba0f4033b00addd33a0194bd5e2bf923f45d0e1b2053",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_aurora.png",
+        "sha256": "2359de571691bb6cf46f69d482a77ac63b8802c3fa75dfa180ecc1ae4937c72d",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_trail_aurora.jpg",
+        "sha256": "74f8b607f29191251b6c8f461226dfbb16b16973094bb6e728eca2a479f0ce8c",
+        "dimensions": [
+          2000,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is standalone base character or trail asset. Selected trail thumbnail/None state visible; no animated trail effect acceptance from this still image.",
+        "Insufficient-fish fixture shows matching remaining amount and Save For action; Trying On footer distinct from equipped item state."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "equipment_trail_rainbow",
+      "orientation": "desktop",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/desktop/equipment_trail_rainbow.jpg",
+        "sha256": "73e99eff18fa3b5ee80f383258f5fbd8567fb13fc2292de40198d451323051e6",
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_rainbow.png",
+        "sha256": "c468cc314fd4b121cb22c1434e333c2f74abf99374d02d7d86eea499d9575d2c",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-desktop-wardrobe2/equipment_trail_rainbow.jpg",
+        "sha256": "3b5d8cd7ceff481b904324899bc4d8c59a0ae9457222da0726a05144b434bb56",
+        "dimensions": [
+          2000,
+          750
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_and_selected_item_identity",
+      "findings": [
+        "Full page visible; title, selected card, price/status, navigation and footer readable without clipping.",
+        "Reference is standalone base character or trail asset. Selected trail thumbnail/None state visible; no animated trail effect acceptance from this still image."
+      ],
+      "visible_clipping_defect": false,
+      "legibility_blocker": false
+    }
+  ]
+}
