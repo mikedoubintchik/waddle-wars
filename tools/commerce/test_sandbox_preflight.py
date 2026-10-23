@@ -84,6 +84,32 @@ class SandboxPreflightTests(unittest.TestCase):
         self.assertFalse(result["store_ready"])
         self.assertNotIn(self.production["d1_databases"][0]["database_id"], json.dumps(result))
 
+    def test_reviewed_analytics_values_are_bounded_and_never_reported(self):
+        valid = {"ANALYTICS_ENABLED": "true", "ANALYTICS_COMMERCE_SOURCE": "revenuecat",
+                 "ANALYTICS_BUILD": "server.1-release_2", "ANALYTICS_PRODUCTS": "founder,com.waddle.pack"}
+        self.production["vars"].update(valid)
+        self.assertTrue(helper.production_public_preflight(self.production)["public_config_schema_passed"])
+        bad = {
+            "ANALYTICS_ENABLED": [True, "yes", {}, "fictional-copy-canary"],
+            "ANALYTICS_COMMERCE_SOURCE": ["both", "unknown", [], "fictional-copy-canary"],
+            "ANALYTICS_BUILD": ["", "x" * 65, "has space", "https://example.invalid", {}],
+            "ANALYTICS_PRODUCTS": ["person@example.invalid", "a,,b", "a,a", " a", "x" * 65,
+                                   ",".join("p" + str(i) for i in range(65)), {}, ["founder"]],
+        }
+        for key, values in bad.items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    changed = deepcopy(self.production)
+                    changed["vars"][key] = value
+                    result = helper.production_public_preflight(changed)
+                    self.assertFalse(result["public_config_schema_passed"])
+                    self.assertIn("reviewed_public_var_values", result["failed_checks"])
+                    self.assertNotIn("fictional-copy-canary", json.dumps(result))
+        for key in valid:
+            changed = deepcopy(self.production)
+            del changed["vars"][key]
+            self.assertFalse(helper.production_public_preflight(changed)["public_config_schema_passed"])
+
     def test_production_public_copy_gate_rejects_unknown_and_nested_keys(self):
         for key in ("env", "services", "secrets", "preview_urls"):
             with self.subTest(key=key):

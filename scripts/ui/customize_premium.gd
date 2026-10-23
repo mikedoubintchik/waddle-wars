@@ -4,6 +4,7 @@ extends "res://scripts/ui/customize_menu.gd"
 
 var _premium_page: Control = null
 const Target = preload("res://scripts/progression/cosmetic_target.gd")
+const GuidanceArt = preload("res://scripts/ui/guidance_art.gd")
 const OUTFIT_PREVIEW := preload("res://scripts/ui/wardrobe_outfit_preview.gd")
 const OUTFIT_LIBRARY := preload("res://scripts/ui/wardrobe_outfit_library.gd")
 const SELECTION_SURFACE := preload("res://scripts/ui/wardrobe_selection_surface.gd")

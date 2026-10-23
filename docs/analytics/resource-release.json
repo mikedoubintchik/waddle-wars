@@ -1,14 +1,10 @@
 {
-  "checked_at": "2026-10-23T21:04:58.768606+00:00",
-  "scope": "analytics-funnel canceled test batch",
-  "processes": {
-    "44655": "not running",
-    "44690": "not running",
-    "44691": "not running"
-  },
-  "temporary_project": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.TVsVlB",
+  "checked_at": "2026-10-23T21:56:17.314957+00:00",
+  "scope": "analytics-funnel current-runtime batch",
+  "temporary_project": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.LW4WV3",
   "temporary_project_exists": false,
-  "log": "/tmp/waddle-analytics-current-regression.log",
-  "reason": "Stopped own import after detecting concurrent selected-worktree import; coordinator retains engine lease. No current-runtime test pass claimed.",
-  "free_bytes": 16464146432
+  "engine_processes": "none observed after batch",
+  "cleanup": "Harness removed isolated temporary source/import workspace via EXIT trap. Original sources and all test logs retained. No visual originals created or removed.",
+  "free_bytes": 18296582144,
+  "next_lease": "Coordinator challenge-row check/export/browser"
 }

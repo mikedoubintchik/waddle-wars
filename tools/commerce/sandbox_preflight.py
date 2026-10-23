@@ -41,7 +41,8 @@ POLICY_FIELDS = frozenset({"schema_version", "status", "worker_name", "worker_or
     "clerk_test_publishable_key", "stripe_test_account_id", "stripe_credentials_mode", "stripe_webhook_url",
     "stripe_webhook_events", "setup_assertions"})
 PRODUCTION_FIELDS = frozenset({"name", "main", "compatibility_date", "account_id", "workers_dev", "d1_databases", "vars"})
-PRODUCTION_VAR_FIELDS = frozenset({"CLERK_ISSUER", "COMMERCE_ENABLED", "COMMERCE_APPLE_SALES_ENABLED",
+ANALYTICS_VAR_FIELDS = frozenset({"ANALYTICS_ENABLED", "ANALYTICS_PRODUCTS", "ANALYTICS_BUILD", "ANALYTICS_COMMERCE_SOURCE"})
+PRODUCTION_VAR_FIELDS = ANALYTICS_VAR_FIELDS | frozenset({"CLERK_ISSUER", "COMMERCE_ENABLED", "COMMERCE_APPLE_SALES_ENABLED",
     "COMMERCE_GOOGLE_SALES_ENABLED", "APPLE_SERVER_NOTIFICATIONS_ENABLED"})
 UNVERIFIED = [
     "Secret names alone do not prove nonempty values, test-key mode or provider account ownership.",
@@ -119,6 +120,17 @@ def _json(text):
     return json.loads(text, object_pairs_hook=_unique_object)
 
 
+def _analytics_products(value):
+    # Reviewed public product identifiers only; no URLs, nested data or free text.
+    if not isinstance(value, str) or len(value) > 4096:
+        return False
+    if value == "":
+        return True
+    items = value.split(",")
+    return len(items) <= 64 and len(items) == len(set(items)) and all(
+        re.fullmatch(r"[A-Za-z0-9._-]{1,64}", item) for item in items)
+
+
 def production_public_preflight(config):
     """Copy gate for the explicitly reviewed tracked public Wrangler schema.
 
@@ -143,7 +155,12 @@ def production_public_preflight(config):
             and isinstance(db.get("database_name"), str) and bool(re.fullmatch(r"[a-z][a-z0-9-]{2,62}", db["database_name"]))
             and _uuid(db.get("database_id")) for db in bindings)},
         {"id": "reviewed_public_var_values", "passed": bool(_https(variables.get("CLERK_ISSUER"), origin_only=True))
-            and all(variables.get(key) in ("true", "false") for key in PRODUCTION_VAR_FIELDS - {"CLERK_ISSUER"})},
+            and all(variables.get(key) in ("true", "false") for key in PRODUCTION_VAR_FIELDS - ANALYTICS_VAR_FIELDS - {"CLERK_ISSUER"})
+            and variables.get("ANALYTICS_ENABLED") in ("true", "false")
+            and variables.get("ANALYTICS_COMMERCE_SOURCE") in ("direct", "revenuecat")
+            and isinstance(variables.get("ANALYTICS_BUILD"), str)
+            and bool(re.fullmatch(r"[A-Za-z0-9._-]{1,64}", variables["ANALYTICS_BUILD"]))
+            and _analytics_products(variables.get("ANALYTICS_PRODUCTS"))},
     ]
     failed = [item["id"] for item in checks if not item["passed"]]
     return {"schema_version": 1, "status": "public_config_schema_passed" if not failed else "blocked",

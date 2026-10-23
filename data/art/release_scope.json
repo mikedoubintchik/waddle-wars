@@ -779,7 +779,7 @@
     },
     {
       "path": "scripts/characters/penguin_visual.gd",
-      "sha256": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+      "sha256": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
       "allowed_resources": [
         "assets/art/characters/hero_penguin_v1.tscn"
       ]
@@ -793,7 +793,7 @@
     },
     {
       "path": "scripts/gameplay/game.gd",
-      "sha256": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+      "sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930",
       "allowed_resources": []
     },
     {
@@ -806,7 +806,7 @@
     },
     {
       "path": "scripts/runner/runner_game.gd",
-      "sha256": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "sha256": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
       "allowed_resources": []
     },
     {

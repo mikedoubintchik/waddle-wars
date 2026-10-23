@@ -1,6 +1,6 @@
 {
-  "status": "implementation complete; current-runtime and visual verification pending",
-  "at": "2026-10-23T21:14:20.932918+00:00",
+  "status": "implementation complete; 16 of 18 current-runtime suites passed; corrected inherited wardrobe import awaits rerun and final visual QA",
+  "at": "2026-10-23T21:56:17.314957+00:00",
   "branch": "codex/analytics-funnel",
   "base_main": "f06658a2ba673b2748c988ce1732958f3619823b",
   "runtime_import_commit": "0def141",
@@ -220,13 +220,28 @@
     "web_analytics": 21,
     "web_staging": 3,
     "shell_behavior_checks": 110,
-    "embedded_scripts_parse": 12
+    "embedded_scripts_parse": 12,
+    "commerce_tool_tests": 42,
+    "godot_telemetry_assertions": 39,
+    "current_runtime_suites": 16
   },
   "pending": [
-    "39 Godot telemetry assertions and applicable current-runtime regressions",
-    "Final gallery capture and acceptance after source freeze",
-    "Bounded final QA batch cleanup"
+    "Rerun unit_tests and menu_load_test after missing GuidanceArt import correction",
+    "Final frozen export and 134-view gallery capture/acceptance",
+    "Bounded final visual QA batch cleanup"
   ],
-  "blocker": "Coordinator retains serialized engine/export/Chrome lease in primary docs/HANDOFFS.json",
-  "release": "No push, PR, deployment, database provisioning, native collection activation or storefront disclosure update performed."
+  "blocker": "Coordinator reserved next challenge-row QA lease; our current batch ended and no engine/browser remains.",
+  "release": "No push, PR, deployment, database provisioning, native collection activation or storefront disclosure update performed.",
+  "native_batch": {
+    "evidence": "qa_shots/tests/waddle-wars-tests-68228-20624",
+    "summary": "16 passed, 2 failed, 0 skipped",
+    "failed": [
+      "unit_tests",
+      "menu_load_test"
+    ],
+    "cause": "Imported customize_premium.gd lacked GuidanceArt preload. One-line correction applied after snapshot; rerun pending.",
+    "log": "/tmp/waddle-analytics-current-regression.log",
+    "log_sha256": "ace862a7ade67361d047a9322fde9f35532b91e30773298f77a3ae1e6558106f",
+    "diagnostics": "Existing exit resource warnings preserved in suite logs; no blanket clean-console claim."
+  }
 }

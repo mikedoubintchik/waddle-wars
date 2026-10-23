@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "path": "scripts/characters/penguin_visual.gd",
+      "before": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+      "after": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
+      "reason": "Imported comment-only clarification; reconstructed old bytes match prior pin; executable lines unchanged."
+    },
+    {
+      "path": "scripts/gameplay/game.gd",
+      "before": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+      "after": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930",
+      "reason": "Analytics lifecycle hooks and endless end-reason argument only; resource references unchanged."
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "before": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "after": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+      "reason": "Analytics mode/end-reason/duration hooks only; resource references unchanged."
+    }
+  ],
+  "excluded_assets": 127,
+  "exclusions_and_allowed_resources": "unchanged",
+  "penguin_prior_evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/release-scope-pin.json",
+  "reviewer": "game_tracking independent read-only review"
+}
