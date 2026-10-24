@@ -1,0 +1,45 @@
+{
+  "assignment": "WW-ANALYTICS-RESULTS-CORRECTION r1",
+  "status": "Daily font and semantic regression tests ready; awaiting root-owned desktop bounds diagnostic",
+  "before_sha256": {
+    "scripts/ui/runner_hud.gd": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2",
+    "scripts/ui/main_menu_premium.gd": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+    "tests/runner_results_rows_test.gd": "1dae030a62f6b58692e3675b3aa592d6cebb05ef9eb2beb628fa854cde26d0b4",
+    "tests/cosmetic_target_ui_test.gd": "8482526d3005dc86db328b03cf85c7b7c5c5d14e9fd46ff9c3010066197ab354",
+    "tests/runner_progression_test.gd": "cefb314badc49270c01c0f23f54ff5a6ad615661f5935708b9efe03e32c22eb5"
+  },
+  "current_sha256": {
+    "scripts/ui/runner_hud.gd": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2",
+    "scripts/ui/main_menu_premium.gd": "62abf2f9fe2861a03782c20450218d69b14fd50f215d996b46e404f24f5df637",
+    "tests/runner_results_rows_test.gd": "d08ea66ed1492613d5ddcbab6ec1980cf3bbc2025f720df883fcce2473935853",
+    "tests/cosmetic_target_ui_test.gd": "b6886df9a27851764f40f1fb381e0af972a220f21766ebfc7d7ae0cbd9607059",
+    "tests/runner_progression_test.gd": "05ad05e061971dc1805ca87a3dfb2edec977627fa4a900d382535af160a69113"
+  },
+  "implemented": [
+    "Portrait Daily summary minimum34\u219236 logical; strict0.45 output maps to16.2px rather than15.3px.",
+    "Daily retry/completion checks retain objective finish wording, connected RETRY/AGAIN actions, accessible Unlimited tries and visible fixed-course versus endless distinction.",
+    "Progression fixture uses actual RunnerPlayer capsule and production obstacle-clear scanning; checks raw inputs do not award, trailing-edge clearance is required, repeated scan does not double award, correct jump/slide slot completes and lane completes board.",
+    "Results assertions target approved compact completion chips, all full accessible objectives, readable text/painted containment and truthful unfinished objective progress; action geometry remains strict.",
+    "Explicit original-window,1280x720 desktop and540x960/360x640 phone output mappings; focused diagnostic emits complete button/card rectangles on failures."
+  ],
+  "not_changed_yet": [
+    "Desktop runtime result geometry: preserve frozen source until actual failed rectangle establishes correction."
+  ],
+  "checks": [
+    {
+      "command": "git diff --check -- scripts/ui/main_menu_premium.gd tests/runner_results_rows_test.gd tests/cosmetic_target_ui_test.gd tests/runner_progression_test.gd",
+      "status": "pass",
+      "kind": "static only"
+    }
+  ],
+  "engine_tests_run": [],
+  "remaining": [
+    "Root-owned runner_results_rows diagnostic; then minimal runtime fix if confirmed.",
+    "Root-owned runner_progression and cosmetic_target_ui checks.",
+    "Required final visual comparison for changed Daily typography/results geometry."
+  ],
+  "cleanup": "No engines/builds/captures or temporary media created.",
+  "tokens": null,
+  "cost": null,
+  "duration_seconds": null
+}

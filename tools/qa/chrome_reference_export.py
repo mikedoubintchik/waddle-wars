@@ -57,7 +57,7 @@ def engine_identity(godot):
 def import_seed_plan(out, seed, engine):
     """Read-only proof for the deliberately narrow UI-only warm-cache case.
 
-    Everything except the two reviewed UI scripts must have identical source
+    Everything except the explicitly reviewed UI scripts must have identical source
     bytes. This includes custom import scripts and their dependencies. Unknown
     engine/importer/settings/source changes take the normal fresh-import path.
     """
@@ -88,7 +88,8 @@ def import_seed_plan(out, seed, engine):
         check('.official.' in engine['version'], 'Legacy seed requires exact official engine build')
     check(manifest['web_import_profile'] == previous['web_import_profile'], 'Web import profile changed')
     check(manifest['source_preset_sha256'] == previous['source_preset_sha256'], 'Export preset changed')
-    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd'}
+    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd',
+               'scripts/ui/customize_premium.gd', 'scripts/ui/wardrobe_selection_surface.gd'}
     current_inputs, old_inputs = manifest['source_sha256'], previous['source_sha256']
     changes = sorted(p for p in current_inputs.keys() | old_inputs.keys() if current_inputs.get(p) != old_inputs.get(p))
     check(set(changes) <= allowed, 'Changed input outside reviewed UI-only cache scope: '+', '.join(set(changes)-allowed))

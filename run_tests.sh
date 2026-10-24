@@ -243,6 +243,13 @@ for WW_BACKEND_DIR in src migrations; do
         exit 2
     fi
 done
+# Commerce uses the shared analytics sink. Snapshot that exact source dependency,
+# without copying the host's credentials, Wrangler state or local databases.
+mkdir -p "$WW_TEST_PROJECT/web-host/src"
+if ! cp "$WW_PROJECT_ROOT/web-host/src/analytics.js" "$WW_TEST_PROJECT/web-host/src/analytics.js"; then
+    echo "run_tests.sh: could not snapshot shared web analytics source" >&2
+    exit 2
+fi
 if ! cp "$WW_PROJECT_ROOT/leaderboard/schema.sql" "$WW_TEST_PROJECT/leaderboard/schema.sql"; then
     echo "run_tests.sh: could not snapshot leaderboard schema.sql" >&2
     exit 2
@@ -607,6 +614,7 @@ run_case "threaded_resource_lifetime" res://tests/threaded_resource_lifetime_tes
 run_case "wardrobe_outfit_catalog" res://tests/wardrobe_outfit_catalog_test.tscn
 run_case "wardrobe_preview_flow" res://tests/wardrobe_preview_flow_test.tscn
 run_case "reviewed_runner_penguin" res://tests/reviewed_runner_penguin_test.tscn
+run_case "reviewed_penguin_variants" res://tests/reviewed_penguin_variants_test.tscn
 run_case "revenuecat_contract" res://tests/revenuecat_contract_test.tscn
 run_case "founder_candidate" res://tests/founder_candidate_test.tscn
 run_case "founder_candidate_browser" res://tests/founder_candidate_browser_test.tscn

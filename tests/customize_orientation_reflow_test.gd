@@ -240,8 +240,9 @@ func _check_reference_insets(menu: Control) -> void:
 		_check(not _wardrobe_scroll(menu).is_ancestor_of(footer), "phone footer cannot be clipped by choices scroller")
 		_check(not _wardrobe_scroll(menu).is_ancestor_of(dots), "phone page dots cannot be clipped by choices scroller")
 		var carousel := menu.find_child("WardrobeCarousel", true, false) as Control
-		_check(_wardrobe_scroll(menu).get_global_rect().grow(1).encloses(carousel.get_global_rect()), "entire phone carousel clears outer scroll edge above pagination")
-		_check(carousel.get_global_rect().end.y <= dots.get_global_rect().position.y, "phone cards and halo leave clearance before page dots")
+		var layout := "viewport=%s scroll=%s carousel=%s dots=%s" % [get_viewport().get_visible_rect(), _wardrobe_scroll(menu).get_global_rect(), carousel.get_global_rect(), dots.get_global_rect()]
+		_check(_wardrobe_scroll(menu).get_global_rect().grow(1).encloses(carousel.get_global_rect()), "entire phone carousel clears outer scroll edge above pagination: " + layout)
+		_check(carousel.get_global_rect().end.y <= dots.get_global_rect().position.y, "phone cards and halo leave clearance before page dots: " + layout)
 	for child: Control in [menu.get("_try_on_note"), menu.get("_reset_try_on_button"),
 			menu.find_child("TryOnHanger", true, false)]:
 		_check(footer_rect.encloses(child.get_global_rect()), "try-on footer encloses %s" % child.name)

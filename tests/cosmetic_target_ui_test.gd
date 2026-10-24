@@ -86,6 +86,10 @@ func check_home(pixels: Vector2) -> void:
 		"daily card uses shipped small-corner snow surface, not a capsule")
 	var daily_action := daily.find_child("DailyTrailRule", true, false) as Label
 	check(daily_action != null and daily_action.text == "PLAY", "daily shows explicit play action")
+	var explanation := daily.find_child("DailyTrailExplanation", true, false) as Label
+	check(explanation != null and explanation.text == "Daily: fixed course · Run: endless"
+		and explanation.get_visible_line_count() == explanation.get_line_count(),
+		"daily entry visibly explains fixed course versus endless run")
 	var daily_cta := daily.find_child("DailyTrailCTA", true, false) as Control
 	var daily_title := daily.find_child("DailyTrailTitle", true, false) as Label
 	var daily_target := daily.find_child("DailyTrailSummary", true, false) as Label
@@ -155,11 +159,11 @@ func check_home(pixels: Vector2) -> void:
 	if not daily_context.is_empty():
 		SaveManager.data = DailyTrail.record_result(SaveManager.data, daily_context, 500.0, 100, 5, false)
 		menu.call("_refresh_daily_entry")
-		check(daily_action.text == "RETRY" and daily_target.text == "1,200 m",
+		check(daily_action.text == "RETRY" and daily_target.text == "1,200 m finish",
 			"daily retry retains objective and explicit action")
 		SaveManager.data = DailyTrail.record_result(SaveManager.data, daily_context, 1200.0, 300, 12, true)
 		menu.call("_refresh_daily_entry")
-		check(daily_action.text == "AGAIN" and daily_target.text == "COMPLETE"
+		check(daily_action.text == "AGAIN" and daily_target.text == "1,200 m · Complete"
 			and daily.accessibility_name.contains("Unlimited tries"),
 			"daily completion remains replayable with full rules accessible")
 		SaveManager.data = before.duplicate(true)

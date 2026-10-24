@@ -23,6 +23,7 @@ from check_android_artifact import elf_failures, check
 from install_ios_billing import ARTIFACTS, verify_plugin
 from build_web_worker import validate_template, verify_source_variant
 from native_release import sha256, release_art_exclusion_paths, EXCLUDE_FILTER, ROOT
+from native_release import native_analytics_enabled, verify_native_analytics_binding
 
 
 def elf(alignment: int = 16384, address: int = 0, file_offset: int = 0, relro: bool = False) -> bytes:
@@ -352,7 +353,7 @@ class NativeReleaseTests(unittest.TestCase):
             "Our Workers logging settings do not give us control over every provider-held record",
             "do not promise a fixed retention period or immediate deletion",
             "assistance to the extent it is able and in line with applicable law",
-            "Mobile privacy policy effective October 11, 2026.",
+            "Mobile privacy policy effective October 24, 2026.",
             "We do not sell personal information",
             "A parent or guardian can contact us",
         ):
@@ -508,6 +509,47 @@ console.log('10 local static-host cases passed; no network/R2 writes');
         android = export_preset(self.config, "android", "1.0.0", 17)
         self.assertNotIn("privacy/file_timestamp_access_reasons=", android)
         self.assertNotIn("privacy/system_boot_time_access_reasons=", android)
+
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_native_analytics_is_source_bound_and_off_by_default(self, _scope) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            source = base / "source"
+            source.mkdir()
+            for index, setting in enumerate(("", "[analytics]\nnative_enabled=false\n", "[analytics]\nnative_enabled=true\n")):
+                settings = source / "project.godot"
+                settings.write_text('[application]\nconfig/name="Waddle Wars"\n' + setting)
+                before = settings.read_bytes()
+                enabled = index == 2
+                candidate = base / str(index)
+                receipt = prepare(source, candidate, self.config, "ios", "1.0.0", 17, "ABCDE12345", None)
+                self.assertIs(receipt["native_analytics_enabled"], enabled)
+                self.assertEqual(receipt["source_files"]["project.godot"], hashlib.sha256(before).hexdigest())
+                self.assertEqual(settings.read_bytes(), before)
+                self.assertIs(native_analytics_enabled(candidate / "project"), enabled)
+                self.assertIs(verify_native_analytics_binding(candidate / "project", receipt), enabled)
+                preset = (candidate / "project/export_presets.cfg").read_text()
+                declarations = [line for line in preset.splitlines() if line.startswith("privacy/collected_data/")]
+                expected = {f"privacy/collected_data/{name}/{field}" for name in (
+                    "product_interaction", "device_id", "performance_data", "other_diagnostic_data")
+                    for field in ("collected=true", "linked_to_user=true", "used_for_tracking=false", "collection_purposes=1")}
+                self.assertEqual(set(declarations), expected if enabled else set())
+                self.assertEqual(len(declarations), 16 if enabled else 0)
+                for line in ("privacy/file_timestamp_access_reasons=2", "privacy/system_boot_time_access_reasons=1", "privacy/tracking_enabled=false"):
+                    self.assertEqual(preset.splitlines().count(line), 1)
+                self.assertNotIn("privacy/collected_data/", export_preset(self.config, "android", "1.0.0", 17, source=source))
+                receipt["native_analytics_enabled"] = not enabled
+                with self.assertRaisesRegex(ValueError, "receipt differs"):
+                    verify_native_analytics_binding(candidate / "project", receipt)
+
+    def test_native_analytics_rejects_ambiguous_settings(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            for setting in ('native_enabled="false"', 'native_enabled=1', 'native_enabled=true\nnative_enabled=false',
+                            'native_enabled.ios=true', '"native_enabled.ios"=true'):
+                (project / "project.godot").write_text('[analytics]\n' + setting + '\n')
+                with self.subTest(setting=setting), self.assertRaises(ValueError):
+                    native_analytics_enabled(project)
 
     def test_free_mvp_disables_native_billing_without_changing_legacy_contract(self) -> None:
         self.assertEqual(launch_edition(self.config), "free_offline_mvp")

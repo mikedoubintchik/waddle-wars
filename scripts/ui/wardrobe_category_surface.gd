@@ -40,6 +40,10 @@ func _get_minimum_size() -> Vector2:
 func _draw(canvas: RID, rect: Rect2) -> void:
 	if not rect.has_area():
 		return
+
+	# Keep the coral face smaller than the touch target, with an ivory seam.
+	rect = rect.grow_individual(-rect.size.x * 0.025, -rect.size.y * 0.035,
+		-rect.size.x * 0.025, -rect.size.y * 0.035)
 	var radii := _radii(rect.size)
 	_set_radii(_base, radii)
 	_base.draw(canvas, rect)

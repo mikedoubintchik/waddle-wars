@@ -22,6 +22,9 @@ func luminance(color: Color) -> float:
 	return linear.r * 0.2126 + linear.g * 0.7152 + linear.b * 0.0722
 
 func _ready() -> void:
+	var original_window_size := get_window().size
+	get_window().size = Vector2i(800, 1733)
+	await get_tree().process_frame
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(800, 1733)
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -88,10 +91,20 @@ func _ready() -> void:
 	check("results and retry promote same first unfinished goal", hud._results_mission_labels[1].text == String(rows[1].text).trim_suffix(" in total")
 		and hud._results_mission_labels[1].accessibility_name == rows[1].text)
 	for shape: Vector2i in [Vector2i(800,1733), Vector2i(1920,1200), Vector2i(1920,1080)]:
+		# A SubViewport has no physical window. Synchronize its1:1 geometry
+		# fixture so output-font floors never use the unrelated launcher size.
+		get_window().size = shape
+		await get_tree().process_frame
+		check("receipt fixture physical window matches canvas %s" % shape, get_window().size == shape)
 		viewport.size = shape
 		hud._relayout()
 		await settle()
 		for child: Button in hud._game_over_buttons.get_children():
+			if not Rect2(Vector2.ZERO,Vector2(shape)).encloses(child.get_global_rect()):
+				print("[repeat-play-ui] receipt_geometry ", JSON.stringify({"window":str(get_window().size),
+					"canvas":str(shape), "card":str(hud._results_card.get_global_rect()),
+					"action":child.accessibility_name, "action_rect":str(child.get_global_rect()),
+					"output_scale":hud._results_output_scale()}))
 			check("dense receipt action stays firstview %s %s" % [shape,child.text], Rect2(Vector2.ZERO,Vector2(shape)).encloses(child.get_global_rect()))
 	var per_run := [{"id":"fish_run","text":"Collect 30 fish in one run","current":25,"target":30,"progress":25.0/30.0,"done":false,"per_run":true}]
 	hud.show_game_over({"score":10,"fish":0,"missions":[],"mission_rows":per_run})
@@ -128,5 +141,6 @@ func _ready() -> void:
 	game.queue_free()
 	viewport.queue_free()
 	await settle()
+	get_window().size = original_window_size
 	print("[repeat-play-ui] %d passed, %d failed" % [passed, failed])
 	get_tree().quit(1 if failed else 0)

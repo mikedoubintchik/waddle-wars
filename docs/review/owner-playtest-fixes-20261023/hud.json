@@ -1,6 +1,6 @@
 {
   "assignment": "WW-20261023-PLAYTEST-HUD",
-  "revision": "r1-copy-correction",
+  "revision": "r2",
   "worker": "/root/playtest_hud",
   "status": "implementation_ready_for_coordinator_validation",
   "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
@@ -9,8 +9,8 @@
   "changed_files": [
     {
       "path": "scripts/ui/runner_hud.gd",
-      "sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
-      "bytes": 165093
+      "sha256": "e09ce44957343a0311c1a9b934056af5d380963bc0a6dc0e23088d112986cb0d",
+      "bytes": 165199
     },
     {
       "path": "scripts/ui/main_menu_premium.gd",
@@ -19,8 +19,8 @@
     },
     {
       "path": "tests/runner_feedback_hud_test.gd",
-      "sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
-      "bytes": 22781
+      "sha256": "6bbc3ddfb8d314685c4f824cb4e3b7011f1ac93694152015aecfd5b6ace5e5c5",
+      "bytes": 22985
     },
     {
       "path": "tests/runner_end_fidelity_test.gd",
@@ -34,11 +34,16 @@
     },
     {
       "path": "tests/runner_inrun_art_test.gd",
-      "sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
-      "bytes": 19651
+      "sha256": "942e0124306a70201bee406d57265b9ded81af043890a9a06310fa3a2fe8bad9",
+      "bytes": 19635
+    },
+    {
+      "path": "tests/runner_repeat_play_ui_test.gd",
+      "sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "bytes": 8597
     }
   ],
-  "file_set_identity_sha256": "0a5e5c04aad3d20c6ab32d2113259d2816f12ba3f969615eb39024b631a500db",
+  "file_set_identity_sha256": "570ced3c95864c9c303f6487281c750cf3e4206c24723f68d7f630b7f25b70c4",
   "root_causes": [
     "Daily caption inserted an oversized second caption line into otherwise top-aligned value/caption pairs; fixed margins were too shallow for the enlarged capsule. Score stayed at top and labels intruded into snow/rim.",
     "Headline label intrinsic widths grew with extreme values and could enlarge the shared stat panel beyond its planned lane.",
@@ -49,7 +54,7 @@
     "Kept original gauge material and total width; shifted margins inward, centered each stat pair and used same display font/caption size. Daily finish is a single-line caption.",
     "Bounded headline value columns retain reference font size; oversized values use floored K/M/B/T or km labels, exact values remain in accessible description/tooltips.",
     "Home daily action visibly explains 1,200 m finish and Daily: fixed course \u00b7 Run: endless. Existing card grows only by measured compact explanation; no new container surface. Tooltip explains unlimited retries and daily best.",
-    "Fish titles now distinguish TOTAL versus THIS RUN, including completed rows/chips. Existing active-goal Across runs footer remains intact. No reward/progress semantics changed."
+    "Typed fish titles now read 150 fish total / 90 fish this run, keeping scope visible while dropping redundant Collect so real1,000-fish totals fit two readable lines. Completed chips also retain TOTAL / THIS RUN. Active Across runs footer and authoritative full accessible instructions remain intact. No reward/progress semantics changed."
   ],
   "references_inspected": [
     "qa_shots/design-system-rollout-20261023/gallery/references/mobile-runner_hud.png",
@@ -72,13 +77,23 @@
     {
       "check": "source and approved-reference inspection",
       "result": "completed; no final visual-acceptance claim"
+    },
+    {
+      "check": "r2 shipped font static measurement via Pillow; no Godot/test/browser",
+      "result": "LilitaOne-Regular.ttf66px: 999 km210px; allocated212px."
+    },
+    {
+      "check": "r2 git diff --check on owned files",
+      "result": "PASS",
+      "exit_code": 0
     }
   ],
   "prepared_test_suites": [
     "runner_feedback_hud",
     "runner_end_fidelity",
     "runner_repeat_menu",
-    "runner_inrun_art"
+    "runner_inrun_art",
+    "runner_repeat_play_ui"
   ],
   "added_regressions": [
     "Daily owner values60m/433 and long live values including1,000,000,000 at native landscape/portrait and360/430 phone mappings: glyph width, ivory content margins, stat vertical centers, exact accessible amounts, no font reduction.",
@@ -86,7 +101,7 @@
     "Daily menu definition, first-load measured enclosure/readability and read-only refresh across existing phone/desktop/safe-area fixtures."
   ],
   "gaps": [
-    "Engine/import/export/browser/tests intentionally not run: coordinator serializes one final batch.",
+    "Coordinator native-r1 evidence inspected and focused r2 corrections prepared; no engine/import/export/browser/tests run by worker. Focused native retry and final visual comparison remain pending.",
     "Final full reference/current visual comparison pending.",
     "Root must review/update relevant design-system source bindings after acceptance.",
     "No release/publication performed."
@@ -97,6 +112,12 @@
     "needed": false,
     "note": "Source-only bounded task; parent owns successful QA/build batch cleanup."
   },
-  "updated_at": "2026-10-23T20:58:12.970614+00:00",
-  "correction": "Coordinator requested explicit mode labels to avoid reading Daily as endless. Changed explanation to Daily: fixed course \u00b7 Run: endless; no other runtime edits."
+  "updated_at": "2026-10-23T21:13:15.933206+00:00",
+  "correction": "Coordinator requested explicit mode labels to avoid reading Daily as endless. Changed explanation to Daily: fixed course \u00b7 Run: endless; no other runtime edits.",
+  "r2_corrections": [
+    "Native-r1 feedback HUD518pass/6fail: five999km clipping cases fixed by212px stat columns. Shipped LilitaOne66px advance for999km with space is210px; total portrait card529px remains below reserved540px. Normal type unchanged.",
+    "Native-r1 Daily941px exact transformed parent/child enclosure assertion now uses same local coordinate space, avoiding independent fractional-transform endpoint roundoff; exact enclosure requirement remains. Existing glyph-width and painted-content assertions retained.",
+    "Native-r1 inrun290pass/2fail: cumulative1,000-fish title had three lines. Dropping redundant Collect retains explicit total scope and full accessible instruction while keeping two-line contract.",
+    "Native-r1 repeat-play UI41pass/2fail: geometry fixture resized SubViewport without physical host, while runtime applies output-pixel font floors from host window. Synchronize1:1 host dimensions and assert mapping, preserving first-view bounds and adding failure diagnostics. No Results runtime styles changed."
+  ]
 }

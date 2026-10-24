@@ -218,20 +218,25 @@ func _wardrobe_names() -> void:
 	var menu := load("res://scenes/menus/customize.tscn").instantiate() as Control
 	add_child(menu)
 	await _wait_layout()
-	var expected := ["Ear Warmers", "Research Headset", "Emperor's Crown", "Rainbow Scarf", "Rainbow Trail", "Snowflake Trail"]
-	var checked := 0
+	var expected := ["hat_earwarmers", "hat_headset", "hat_crown", "scarf_rainbow", "trail_rainbow", "trail_snowflake"]
+	var checked: Dictionary = {}
 	for category: String in ["hat", "scarf", "trail"]:
 		menu.call("_select_category", category)
 		await _wait_layout()
 		for tile: Node in (menu.get("_item_grid") as GridContainer).get_children():
+			var id := String(tile.get_meta("cosmetic_id", ""))
 			var label := tile.find_child("ItemName", true, false) as Label
-			if label == null or not label.text in expected:
+			if not id in expected:
 				continue
-			checked += 1
+			_expect(label != null, "wardrobe item has its visible name: " + id)
+			if label == null:
+				continue
+			checked[id] = true
+			_expect(label.text == String(CosmeticsDB.get_item(id).get("name", "")).to_upper(), "wardrobe name matches uppercase catalogue label: " + id)
 			_expect(label.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING and not label.clip_text, "wardrobe name never silently ellipsized: " + label.text)
 			_expect(label.get_line_count() <= 2 and label.get_visible_line_count() == label.get_line_count(), "wardrobe name fits two readable lines: " + label.text)
 			_expect((tile as Control).get_global_rect().grow(1.0).encloses(label.get_global_rect()), "wardrobe name inside its card: " + label.text)
-	_expect(checked == expected.size(), "all six previously truncated names checked")
+	_expect(checked.size() == expected.size(), "all six previously truncated names checked by cosmetic identity")
 	menu.free()
 	await _wait_layout()
 

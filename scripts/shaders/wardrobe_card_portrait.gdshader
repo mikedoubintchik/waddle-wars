@@ -17,12 +17,11 @@ void fragment() {
 	vec2 edge = abs(card_position - half_size) - (half_size - vec2(radius));
 	float distance_to_edge = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0) - radius;
 	float coverage = 1.0 - smoothstep(-0.75, 0.75, distance_to_edge);
-	// Fill the card's width, keeping the source top and entire head visible.
-	// Centered cover cropped the crown whenever the image area was landscape.
-	// Small side/headroom insets also keep crests clear of the rounded mask.
-	float image_width = card_size.x * 0.95;
+	// Fill the available portrait area in both orientations. Keep crown at
+	// the top; cover tall slots instead of adding an empty blue lower half.
+	float image_width = max(card_size.x * 0.98, card_size.y * source_size.x / max(source_size.y, 1.0));
 	float image_height = image_width * source_size.y / max(source_size.x, 1.0);
-	vec2 image_origin = vec2(card_size.x * 0.025, card_size.x * 0.012);
+	vec2 image_origin = vec2((card_size.x - image_width) * 0.5, 0.0);
 	vec2 source_uv = (card_position - image_origin) / max(vec2(image_width, image_height), vec2(1.0));
 	vec4 portrait = texture(TEXTURE, clamp(source_uv, vec2(0.0), vec2(1.0)));
 	if (any(lessThan(source_uv, vec2(0.0))) || any(greaterThan(source_uv, vec2(1.0)))) {

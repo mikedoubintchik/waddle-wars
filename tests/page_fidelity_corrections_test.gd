@@ -170,6 +170,26 @@ func _ready() -> void:
 			var section := credits.find_child("CreditsSection_"+name,true,false) as Control
 			print("[page-corrections] credits=%s scroll=%s section=%s" % [name,journal.get_global_rect(),section.get_global_rect()])
 			_check(section != null and journal.get_global_rect().grow(1.0).encloses(section.get_global_rect()), "complete credits section in first view: "+name)
+			if section != null:
+				for label: Label in section.find_children("*", "Label", true, false):
+					_check(label.get_visible_line_count() == label.get_line_count()
+						and section.get_global_rect().grow(1.0).encloses(label.get_global_rect()),
+						"complete attribution text remains inside credits section: " + name)
+					if shape.y > shape.x:
+						var readable_at_360 := float(label.get_theme_font_size("font_size")) * 360.0 / get_viewport().get_visible_rect().size.x
+						_check(readable_at_360 >= 14.0, "phone credit fit retains readable body font floor: " + name)
+		var attribution := ""
+		for label: Label in credits.find_child("CreditsMainSections", true, false).find_children("*", "Label", true, false):
+			attribution += label.text + "\n"
+		for required: String in ["Waddle Wars: Penguin Panic", GameConfig.STUDIO_NAME,
+			"OpenAI ImageGen", "Original game audio", "Godot Engine", "Blender",
+			"Ninja Consulting", "Our players and testers"]:
+			_check(attribution.contains(required), "first-view credit fit preserves attribution: " + required)
+		var credits_panel := credits.find_child("CreditsJournal", true, false) as Control
+		var credits_back := credits.find_child("CreditsIllustratedBack", true, false) as Control
+		_check(_on_screen(credits_panel) and _on_screen(credits_back)
+			and not credits_panel.get_global_rect().intersects(credits_back.get_global_rect()),
+			"fitted credit journal keeps Back outside and fully reachable")
 		_check(credits.find_child("CreditsSection_Typefaces",true,false) != null, "font attribution retained below main credits")
 		await _save_frame("credits",shape)
 		credits.queue_free()

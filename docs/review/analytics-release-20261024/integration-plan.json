@@ -1,0 +1,193 @@
+{
+  "base": "0def141c2f23234b58413d9a7729a5396bb502d0",
+  "analytics_tip": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+  "runtime_acceptance": {
+    "scripts/ui/customize_premium.gd": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+    "scripts/ui/wardrobe_category_surface.gd": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+    "scripts/shaders/wardrobe_card_portrait.gdshader": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+    "tests/menu_composition_fidelity_test.gd": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+    "tests/wardrobe_preview_flow_test.gd": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6"
+  },
+  "changes": [
+    {
+      "path": "AGENTS.md",
+      "import_sha256": "625ae7955e623317312f87f29d881589ed5db8465b05e0cdcda1c097c174e0a6",
+      "analytics_before_sha256": "625ae7955e623317312f87f29d881589ed5db8465b05e0cdcda1c097c174e0a6",
+      "latest_runtime_sha256": "7033ca65434c0f85ee955a1a20d1eb4942e7b3798e81df12ed3b2e2b3281a2fa",
+      "integrated_sha256": "7033ca65434c0f85ee955a1a20d1eb4942e7b3798e81df12ed3b2e2b3281a2fa",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "import_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "analytics_before_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "latest_runtime_sha256": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+      "integrated_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -793,7 +793,7 @@\n     },\n     {\n       \"path\": \"scripts/gameplay/game.gd\",\n-      \"sha256\": \"691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e\",\n+      \"sha256\": \"4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930\",\n       \"allowed_resources\": []\n     },\n     {\n@@ -806,7 +806,7 @@\n     },\n     {\n       \"path\": \"scripts/runner/runner_game.gd\",\n-      \"sha256\": \"5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844\",\n+      \"sha256\": \"baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3\",\n       \"allowed_resources\": []\n     },\n     {\n"
+    },
+    {
+      "path": "docs/design-system/system.json",
+      "import_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "analytics_before_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "latest_runtime_sha256": "a0efbb9dba6d444d672223c50073e89a5d155841573a6aad4c79167178a32efa",
+      "integrated_sha256": "a0efbb9dba6d444d672223c50073e89a5d155841573a6aad4c79167178a32efa",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "docs/review/owner-playtest-fixes-20261023/hud.json",
+      "import_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "analytics_before_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "latest_runtime_sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+      "integrated_sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "run_tests.sh",
+      "import_sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8",
+      "analytics_before_sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f",
+      "latest_runtime_sha256": "8da0ff801692fd95f0e6e93f2d100dbb88473b0cfcc56e77393363a3f6c5b257",
+      "integrated_sha256": "df6ae4afa6b24345dbf91869a6c6d4824e31bed1d6ae20e8b4fbd1c31016ebb7",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -612,6 +612,7 @@\n run_case \"founder_candidate\" res://tests/founder_candidate_test.tscn\n run_case \"founder_candidate_browser\" res://tests/founder_candidate_browser_test.tscn\n WW_TEST_CASE_TIMEOUT=0\n+run_case \"telemetry\" res://tests/telemetry_test.tscn\n run_case \"unit_tests\" res://tests/unit_tests.tscn\n run_case \"blizzard_lifetime\" res://tests/blizzard_lifetime_test.tscn\n run_case \"menu_load_test\" res://tests/menu_load_test.tscn\n"
+    },
+    {
+      "path": "scripts/shaders/wardrobe_card_portrait.gdshader",
+      "import_sha256": "699cc52ec87b1e5b9bdc2e28f4166b1e61ec948b420c9ca7f9a67ac63ae4c15f",
+      "analytics_before_sha256": "699cc52ec87b1e5b9bdc2e28f4166b1e61ec948b420c9ca7f9a67ac63ae4c15f",
+      "latest_runtime_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "integrated_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "import_sha256": "4ff2997fbae7f9d5843be4cfdadd44c7a48864a3710911fed510bea93750709c",
+      "analytics_before_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "latest_runtime_sha256": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+      "integrated_sha256": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -4,6 +4,7 @@\n \n var _premium_page: Control = null\n const Target = preload(\"res://scripts/progression/cosmetic_target.gd\")\n+const GuidanceArt = preload(\"res://scripts/ui/guidance_art.gd\")\n const OUTFIT_PREVIEW := preload(\"res://scripts/ui/wardrobe_outfit_preview.gd\")\n const OUTFIT_LIBRARY := preload(\"res://scripts/ui/wardrobe_outfit_library.gd\")\n const SELECTION_SURFACE := preload(\"res://scripts/ui/wardrobe_selection_surface.gd\")\n"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "import_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "analytics_before_sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3",
+      "latest_runtime_sha256": "1d79c2927fd7f1ba7d2853bef0833e5e5d077b290ffb2edba54d1b27be1746e2",
+      "integrated_sha256": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -65,6 +65,8 @@\n \t# preparing resources; removing the cover then exposes a second loader.\n \tif OS.has_feature(\"web\"):\n \t\t_reveal_web_startup_cover.call_deferred()\n+\telif not GameConfig.is_headless():\n+\t\t_track_native_menu_ready.call_deferred()\n \tif LeaderboardClient.can_sign_in():\n \t\tLeaderboardClient.cloud_sync_changed.connect(_refresh_account_copy)\n \t\tLeaderboardClient.public_name_changed.connect(_refresh_account_copy)\n@@ -90,6 +92,17 @@\n \tJavaScriptBridge.eval(\n \t\t\"if (typeof window.__wwBootReady === 'function') \"\n \t\t+ \"window.__wwBootReady();\", true)\n+\tTelemetry.menu_ready()\n+\n+\n+func _track_native_menu_ready() -> void:\n+\twhile SceneRouter.is_presenting() and not SceneRouter.is_loading_recovery_active():\n+\t\tawait get_tree().process_frame\n+\t\tif not is_inside_tree():\n+\t\t\treturn\n+\tawait RenderingServer.frame_post_draw\n+\tif is_inside_tree():\n+\t\tTelemetry.menu_ready()\n \n \n func _build_home() -> void:\n"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "import_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "analytics_before_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "latest_runtime_sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "integrated_sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "scripts/ui/wardrobe_category_surface.gd",
+      "import_sha256": "587c1f62d90930f999ae8c97d21e60b44000e5a1cf8be68258239b1b07e12bc1",
+      "analytics_before_sha256": "587c1f62d90930f999ae8c97d21e60b44000e5a1cf8be68258239b1b07e12bc1",
+      "latest_runtime_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "integrated_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "import_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "analytics_before_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "latest_runtime_sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+      "integrated_sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "import_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "analytics_before_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "latest_runtime_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "integrated_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/reviewed_penguin_variants_test.gd",
+      "import_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "analytics_before_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "latest_runtime_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+      "integrated_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "import_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "analytics_before_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "latest_runtime_sha256": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+      "integrated_sha256": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "import_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "analytics_before_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "latest_runtime_sha256": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+      "integrated_sha256": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/runner_repeat_play_ui_test.gd",
+      "import_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "analytics_before_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "latest_runtime_sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "integrated_sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/test_chrome_reference_export.py",
+      "import_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "analytics_before_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "latest_runtime_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "integrated_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tests/wardrobe_preview_flow_test.gd",
+      "import_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "analytics_before_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "latest_runtime_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "integrated_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tools/qa/chrome_reference_export.py",
+      "import_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "analytics_before_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "latest_runtime_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "integrated_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    },
+    {
+      "path": "tools/qa/visual_archive.md",
+      "import_sha256": "1b800c69317fad9a4577a42cd848c74643e30b92d6dc2ce850dda51abf67362c",
+      "analytics_before_sha256": "1b800c69317fad9a4577a42cd848c74643e30b92d6dc2ce850dda51abf67362c",
+      "latest_runtime_sha256": "8a312112f769be7108f83da12171f7c7b3548cd97e1e91545337434ebc47f9eb",
+      "integrated_sha256": "8a312112f769be7108f83da12171f7c7b3548cd97e1e91545337434ebc47f9eb",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null
+    }
+  ]
+}

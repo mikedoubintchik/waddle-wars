@@ -14,9 +14,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+WEB_STATIC_PATTERNS = ('share.png', 'manifest.webmanifest', 'icon-*.png', 'favicon*',
+                       'apple-touch-icon.png', 'loader-*-v3.webp')
 def module(name, path):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 
@@ -29,7 +32,30 @@ def import_sidecars():
     return {str(p.relative_to(ROOT)):sha(p) for name in ('assets','data','scenes','scripts','addons')
             for p in sorted((ROOT/name).rglob('*.import')) if p.is_file()}
 
+def static_inputs(analytics):
+    """Bind every copied static input, including nested public disclosures."""
+    paths = {ROOT/'web'/name for name in analytics.FILES}
+    paths.update(path for pattern in WEB_STATIC_PATTERNS for path in (ROOT/'web').glob(pattern))
+    for path in paths:
+        if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to((ROOT/'web').resolve()):
+            raise ValueError(f'Missing or unsafe Web static input: {path}')
+    return {path.relative_to(ROOT).as_posix(): sha(path) for path in sorted(paths)}
+
+def artifact_inventory(build, prefix):
+    files = {}
+    for path in sorted(build.rglob('*')):
+        if path.is_symlink():
+            raise ValueError(f'Symlink in release artifacts: {path}')
+        if path.is_file():
+            name = path.relative_to(build).as_posix()
+            files[name] = {'bytes': path.stat().st_size, 'sha256': sha(path), 'key': prefix+name}
+    return files
+
 def prepare(out, godot):
+    # Refuse a stale embedded bridge before copying/importing the large game.
+    subprocess.run([sys.executable, str(ROOT/'tools/sync_web_analytics.py'), '--check'],
+                   check=True, capture_output=True, text=True)
+    analytics=module('release_stage_analytics',ROOT/'tools/stage_web_analytics.py')
     gallery=module('release_inventory',ROOT/'tools/qa/gallery_iteration.py')
     web=module('release_web_preset',ROOT/'tools/qa/runner_web_perf.py')
     profile=module('release_import_profile',ROOT/'tools/release/web_import_profile.py')
@@ -37,8 +63,9 @@ def prepare(out, godot):
     serial=module('release_serial_import',ROOT/'tools/release/serial_import.py')
     source=gallery.snapshot(ROOT)
     imports=import_sidecars()
-    tooling={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__).resolve(),ROOT/'tools/release/web_import_profile.py',ROOT/'tools/release/web_pack_memory.py',ROOT/'tools/release/serial_import.py',ROOT/'tools/art/release_scope.py']}
-    identity=hashlib.sha256(json.dumps({'source':source['fingerprint'],'tooling':tooling,'import_sidecars':imports},sort_keys=True).encode()).hexdigest()
+    web_inputs=static_inputs(analytics)
+    tooling={str(p.relative_to(ROOT)):sha(p) for p in [ROOT/'tools/release/prepare_web_release.py',ROOT/'tools/release/publish_web_candidate.py',ROOT/'tools/release/web_import_profile.py',ROOT/'tools/release/web_pack_memory.py',ROOT/'tools/release/serial_import.py',ROOT/'tools/art/release_scope.py',ROOT/'tools/sync_web_analytics.py',ROOT/'tools/stage_web_analytics.py']}
+    identity=hashlib.sha256(json.dumps({'source':source['fingerprint'],'tooling':tooling,'import_sidecars':imports,'web_static_inputs':web_inputs},sort_keys=True).encode()).hexdigest()
     build_id='web-'+dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d')+'-'+identity[:12]
     out.mkdir(parents=True,exist_ok=False);project=out/'project';project.mkdir();build=out/'build';build.mkdir()
     for name in ('assets','data','scenes','scripts','addons'):
@@ -53,7 +80,7 @@ def prepare(out, godot):
     assert 'name="Web"' in preset and 'script_export_mode=2' in preset and 'tests/*,qa_shots/*,art_src/*' in preset
     (project/'export_presets.cfg').write_text(preset)
     applied=profile.apply_to_project(project,project/'data/web/ui_import_profile.json',ROOT)
-    write(out/'candidate-source.json',{'source':source,'tooling_sha256':tooling,'source_import_sidecars_sha256':imports,'release_identity':identity,'build_id':build_id,'created_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'derivations':['BUILD_ID stamped only in isolated copy.','Audited Web import profile applied only in isolated copy; images/dimensions/alpha preserved.','Reviewed Web PCK ownership handoff eliminates duplicate buffer.','Serial editor import in isolated copy; exact project settings restored before export. See serial-import.json.'],'game_config_original_sha256':hashlib.sha256(original.encode()).hexdigest(),'game_config_release_sha256':sha(config),'web_import_profile':applied,'web_preset_sha256':sha(project/'export_presets.cfg')})
+    write(out/'candidate-source.json',{'source':source,'tooling_sha256':tooling,'source_import_sidecars_sha256':imports,'web_static_inputs_sha256':web_inputs,'release_identity':identity,'build_id':build_id,'created_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'derivations':['BUILD_ID stamped only in isolated copy.','Canonical analytics head checked; notices and analytics build IDs staged before artifact manifest freeze.','Audited Web import profile applied only in isolated copy; images/dimensions/alpha preserved.','Reviewed Web PCK ownership handoff eliminates duplicate buffer.','Serial editor import in isolated copy; exact project settings restored before export. See serial-import.json.'],'game_config_original_sha256':hashlib.sha256(original.encode()).hexdigest(),'game_config_release_sha256':sha(config),'web_import_profile':applied,'web_preset_sha256':sha(project/'export_presets.cfg')})
     receipt=[]
     for phase,args in [('import',['--import']),('export',['--export-release','Web',str(build/'index.html')])]:
         began=time.monotonic();log=out/(phase+'.log')
@@ -74,8 +101,11 @@ def prepare(out, godot):
     assert '<base ' not in html and '__wwQA' not in html and 'audio-driver' not in html and 'Dummy' not in html
     prefix=f'releases/{build_id}/'
     html=html.replace('<head>',f'<head>\n<base href="/{prefix}">\n<meta name="waddle-build" content="{build_id}">',1);(build/'index.html').write_text(html)
-    for pattern in ('share.png','manifest.webmanifest','icon-*.png','favicon*','apple-touch-icon.png','loader-*-v3.webp'):
+    for pattern in WEB_STATIC_PATTERNS:
         for path in (ROOT/'web').glob(pattern):shutil.copy2(path,build/path.name)
+    analytics.stage(build,build_id)
+    html=(build/'index.html').read_text()
+    assert "'web-unversioned'" not in html,'Analytics build identity was not stamped'
     for i,script in enumerate(re.findall(r'<script[^>]*>(.*?)</script>',html,re.S)):
         path=out/f'script-{i}.js';path.write_text(script);subprocess.run(['node','--check',str(path)],check=True,capture_output=True)
     pack=build/'index.pck';parts=[]
@@ -88,11 +118,12 @@ def prepare(out, godot):
         with (build/Path(row['key']).name).open('rb') as stream:
             while chunk:=stream.read(1024*1024):joined.update(chunk)
     assert joined.hexdigest()==spec['sha256']
-    files={path.name:{'bytes':path.stat().st_size,'sha256':sha(path),'key':prefix+path.name} for path in sorted(build.iterdir()) if path.is_file()}
+    files=artifact_inventory(build,prefix)
     assert gallery.snapshot(ROOT)['fingerprint']==source['fingerprint'],'Source changed during build'
     assert import_sidecars()==imports,'Import settings changed during build'
+    assert static_inputs(analytics)==web_inputs,'Web static inputs changed during build'
     assert all(sha(ROOT/path)==digest for path,digest in tooling.items()),'Release tooling changed during build'
-    write(out/'candidate-artifacts.json',{'build_id':build_id,'prefix':prefix,'source_fingerprint':source['fingerprint'],'files':files,'upload_names':[name for name in files if name!='index.pck'],'normal_audio':True,'qa_bridge':False,'pack_reassembly_verified':True,'web_import_profile':packed})
+    write(out/'candidate-artifacts.json',{'build_id':build_id,'prefix':prefix,'source_fingerprint':source['fingerprint'],'release_identity':identity,'web_static_inputs_sha256':web_inputs,'files':files,'upload_names':[name for name in files if name!='index.pck'],'normal_audio':True,'qa_bridge':False,'pack_reassembly_verified':True,'web_import_profile':packed})
     print(json.dumps({'build_id':build_id,'pack_bytes':spec['bytes'],'profiled_textures':packed['verified_textures'],'normal_audio':True,'qa_bridge':False}))
 
 if __name__=='__main__':

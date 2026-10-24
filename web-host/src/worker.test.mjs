@@ -108,6 +108,7 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   for (const [name, mime] of Object.entries({ 'app.css': 'text/css; charset=utf-8',
     'favicon.ico': 'image/x-icon', 'sitemap.xml': 'application/xml; charset=utf-8',
     'loader.webp': 'image/webp', 'oauth-feature-6828d07a.avif': 'image/avif',
+    'app-store-badge-1234abcd.svg': 'image/svg+xml', 'plain.svg': 'image/svg+xml',
     'index.wasm': 'application/wasm' })) {
     const response = await worker.fetch(new Request(`https://play.waddlewars.io/${name}`), env);
     assert.equal(response.headers.get('Content-Type'), mime);
@@ -117,6 +118,21 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   const index = await worker.fetch(new Request('https://play.waddlewars.io/'), env);
   const hero = await worker.fetch(new Request('https://waddlewars.io/oauth-feature-6828d07a.avif'), env);
   assert.equal(hero.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
+  for (const [name, cache] of [
+    ['app-store-badge-1234abcd.svg', 'public, max-age=31536000, immutable'],
+    ['plain.svg', 'public, max-age=0, must-revalidate'],
+    ['app-store-badge-1234abc.svg', 'public, max-age=0, must-revalidate'],
+    ['nested/app-store-badge-1234abcd.svg', 'public, max-age=0, must-revalidate'],
+  ]) {
+    const request = new Request(`https://waddlewars.io/${name}`);
+    assert.equal((await worker.fetch(request, env)).headers.get('Cache-Control'), cache, name);
+    const revalidated = await worker.fetch(new Request(request, {
+      headers: { 'If-None-Match': '"fixture"' },
+    }), { SITE: { get: async () => ({ httpEtag: '"fixture"' }) } });
+    assert.equal(revalidated.status, 304, name);
+    assert.equal(revalidated.headers.get('Cache-Control'), cache, name);
+    assert.equal(await revalidated.text(), '', name);
+  }
   assert.equal(index.headers.get('Cache-Control'), 'no-store');
   assert.equal(index.headers.get('Link'), '<https://play.waddlewars.io/>; rel="canonical"');
   const staged = await worker.fetch(new Request('https://play.waddlewars.io/releases/web-test/index.html'), env);

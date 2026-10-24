@@ -1,0 +1,121 @@
+{
+  "assignment": "WW-ANALYTICS-IMMUTABLE-PUBLISHER r1",
+  "status": "implementation_and_scoped_local_checks_complete; coordinator acceptance pending",
+  "created_utc": "2026-10-24T19:09:23.002047+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "base_commit": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+  "scope": "Only immutable Web preparation/publication helpers and their dedicated local tests; concurrent runtime/disclosure changes preserved.",
+  "changed_files": [
+    {
+      "path": "tools/release/prepare_web_release.py",
+      "sha256": "2b76d1994e03ccda822941e06666768aa40e88d03a48117403ff760d1e92f2e2",
+      "bytes": 9912
+    },
+    {
+      "path": "tools/release/publish_web_candidate.py",
+      "sha256": "9a99f59611e0eae5c9ad3d83cd77d8bd1923f79c87eeda0f61ce2a34825aa34e",
+      "bytes": 7518
+    },
+    {
+      "path": "tools/release/test_web_publication.py",
+      "sha256": "436b58ef8c62bcaf015129db1669a196ecd63e7ef75f0210e4caad61f44b5a03",
+      "bytes": 20507
+    }
+  ],
+  "change_inventory_sha256": "3dbe6b9034cc39b4cacc36ee8ced795d40c317243e871378f29885ea890dcc4d",
+  "exact_diff": {
+    "sha256": "38d7edd0c510acd18f269816d71808b9fc4fdb56813811a7736567a2114bd57b",
+    "bytes": 37860,
+    "recipe": "Concatenate git diff --binary HEAD -- tools/release/prepare_web_release.py tools/release/publish_web_candidate.py with git diff --no-index --binary -- /dev/null tools/release/test_web_publication.py; includes new untracked test."
+  },
+  "implementation": [
+    "Run canonical sync_web_analytics.py --check before creating candidate/importing game.",
+    "Bind staged analytics.js, oauth-home.html, oauth-privacy.html, native/privacy.html, copied static asset hashes, and sync/stage/publisher helper hashes into release identity. Persist static input map in source and artifact receipts.",
+    "Stage notices and matching homepage/game analytics build IDs before inline JavaScript checks and artifact manifest freeze. Runtime/source originals stay unchanged.",
+    "Inventory all nested relative artifact paths recursively; reject symlinks and detect static input additions/deletions/changes during export.",
+    "Before remote commands, validate complete artifact tree, bytes/hashes, canonical in-release object keys and complete upload set. Nested paths receive upload/readback logs under matching deployment subdirectories.",
+    "Bind successful remote staging receipt to exact artifact-manifest SHA; promotion rejects rewritten manifest even when file hashes were updated. Retain browser/gallery requirements, expected-root precondition, exact old-root bytes and post-switch readback.",
+    "Immutable stage includes versioned notices only. Root promotion continues to switch index.html only; unversioned public homepage/privacy publication remains separately coordinated."
+  ],
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/release -p test_web_publication.py -v",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.899,
+      "cases": [
+        "test_changed_nested_notice_rejected_before_remote_calls",
+        "test_compare_and_swap_rejects_changed_production_and_preserves_precheck",
+        "test_dot_segment_build_identity_rejected",
+        "test_entrypoint_changed_during_gallery_revalidation_prevents_root_switch",
+        "test_manifest_rewrite_after_staging_cannot_promote_even_with_valid_file_hashes",
+        "test_missing_nested_upload_rejected_before_remote_calls",
+        "test_nested_readback_mismatch_never_creates_verified_receipt",
+        "test_nested_upload_readback_and_manifest_receipt",
+        "test_new_copied_static_asset_during_export_cannot_freeze_manifest",
+        "test_notice_change_during_export_cannot_freeze_manifest",
+        "test_notice_edit_changes_identity_even_with_same_game_fingerprint",
+        "test_notices_staged_and_recursively_frozen_with_exact_build_identity",
+        "test_path_escape_or_wrong_release_key_rejected_before_remote_calls",
+        "test_promotion_keeps_exact_rollback_and_readback",
+        "test_real_command_wrapper_creates_nested_log_parent",
+        "test_recursive_inventory_refuses_symlink",
+        "test_rejected_browser_receipt_prevents_root_switch",
+        "test_staging_tool_change_during_export_cannot_freeze_manifest",
+        "test_stale_embedded_analytics_fails_before_copy_or_engine",
+        "test_symlinked_nested_directory_rejected",
+        "test_unmanifested_nested_file_rejected_before_remote_calls"
+      ],
+      "scope": "Real preparation and publisher orchestration with tiny fake Godot output/import verification and in-memory remote store. Actual local canonical sync and inline Node syntax checks. No engine/network."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/tests -p test_stage_web_analytics.py -v",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.004,
+      "scope": "Existing analytics staging compatibility tests."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/sync_web_analytics.py --check",
+      "exit_code": 0,
+      "scope": "Actual checkout canonical analytics embed synchronized at check time."
+    },
+    {
+      "command": "git diff --check -- tools/release/prepare_web_release.py tools/release/publish_web_candidate.py tools/release/test_web_publication.py",
+      "exit_code": 0
+    }
+  ],
+  "attempts": [
+    {
+      "result": "Initial dedicated harness aborted after1 pass because fixture helper named run shadowed unittest.TestCase.run. Renamed run_command; no product gate relaxed."
+    },
+    {
+      "result": "20/20 dedicated cases passed; review then added one dot-segment build-ID rejection case. Final21/21 passed."
+    }
+  ],
+  "gaps": [
+    "No Godot import/export or real R2/Cloudflare request executed. Final integrated candidate still requires coordinator full applicable release gate and source-bound browser/gallery acceptance.",
+    "This is24 focused Python tests, not the full release-helper suite or full game suite.",
+    "Versioned public notices are staged and verified; existing root-linked analytics.js and homepage/policy URLs still require separate owner-authorized static-disclosure publication. This helper does not switch those roots or activate analytics collection.",
+    "Existing expected-root comparison remains a checked precondition, not a provider-atomic compare-and-swap operation. No publisher concurrency expansion.",
+    "Existing successful-stage receipts without manifest_sha256 cannot promote through updated helper; same immutable candidate must be verified with new stage receipt before promotion. Existing signed/released artifacts untouched."
+  ],
+  "cleanup": {
+    "temporary_outputs": "Every test candidate, fake export, fake object readback and copied source lived in unittest TemporaryDirectory and was removed automatically on exit; no package/export/cache/server retained.",
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1 on all test/check invocations; no test import cache intentionally created.",
+    "preserved": "All concurrent dirty/untracked runtime, disclosures, existing build/release artifacts, signed files and visual media.",
+    "broad_inventory": false,
+    "free_before_receipt_bytes": 19806621696,
+    "free_after_receipt_bytes": 19806609408,
+    "attributable_reclaimed_bytes": null,
+    "note": "Temporary-fixture cleanup occurred within tests; no initial free-space reading was taken before those tiny fixtures. Concurrent workers prevent attributing filesystem-space changes to this task."
+  },
+  "environment": {
+    "python": "3.14.5"
+  },
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

@@ -79,7 +79,7 @@ for f in build/web/index.* build/web/share.png build/web/manifest.webmanifest \
   build/web/icon-*.png build/web/favicon-*.png build/web/favicon.ico \
   build/web/apple-touch-icon.png build/web/loader-*-v3.webp \
   build/web/analytics.js build/web/oauth-home.html build/web/oauth-privacy.html \
-  build/web/native/privacy.html; do
+  build/web/native/privacy.html build/web/native/delete-data.html; do
   b=${f#build/web/}
   echo "uploading $b"
   $WRANGLER r2 object put "waddle-wars-web/$b" --file "$f" \

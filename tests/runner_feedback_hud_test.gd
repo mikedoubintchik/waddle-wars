@@ -40,7 +40,10 @@ func _ready() -> void:
 		_check(daily_caption.text == "DAILY · 1,200 m" and hud._distance_label.text == "340 m",
 			"daily caption gives finish while current distance remains live")
 		_check(daily_caption.get_visible_line_count() == 1 and daily_caption.get_line_count() == 1
-			and daily_caption.get_parent().get_global_rect().encloses(daily_caption.get_global_rect()),
+			# Compare parent/child in the same local coordinate space. A941px
+			# portrait root introduces fractional scaling, whose separately
+			# transformed endpoints can differ by a subpixel roundoff.
+			and Rect2(Vector2.ZERO, (daily_caption.get_parent() as Control).size).encloses(daily_caption.get_rect()),
 			"daily target caption fully readable inside existing headline")
 		_check(not hud._headline_column.get_global_rect().intersects(hud._mission_panel.get_global_rect()),
 			"daily target does not overlap mission panel")
@@ -287,8 +290,11 @@ func _check_headline_values(hud: RunnerHUD, tag: String) -> void:
 	var rows := [{"id":"fish_total","kind":RunnerMissions.Kind.FISH_TOTAL,
 		"text":"Collect 150 fish in total","target":150,"current":150,"progress":1.0,"done":true,"scope":"Across runs"}]
 	hud.set_missions(rows)
-	_check(hud._mission_labels[0].text == "Collect 150 fish total" and hud._mission_marks[0].visible,
+	_check(hud._mission_labels[0].text == "150 fish total" and hud._mission_marks[0].visible,
 		tag + " completed cumulative fish row cannot be mistaken for current-run count")
+	for frame: int in 4: await get_tree().process_frame
+	_check(not hud._mission_footers[0].visible,
+		tag + " completed challenge removes empty scope and count footer")
 	hud.set_missions([])
 
 func _check_daily_ice_heading(hud: RunnerHUD, output_ratio: float, tag: String) -> void:

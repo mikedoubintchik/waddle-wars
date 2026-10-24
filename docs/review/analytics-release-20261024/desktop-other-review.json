@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-ANALYTICS-FINAL-VISUAL",
+  "revision": "r1",
+  "reviewed_utc": "2026-10-24T20:19:58.707899+00:00",
+  "status": "VISUAL_ACCEPTANCE_CONDITIONAL_ON_COORDINATOR_SOURCE_BINDING",
+  "summary": {
+    "desktop_nonwardrobe_catalogue_views_reviewed": 34,
+    "visually_accepted": 34,
+    "rejected": 0,
+    "new_material_layout_blockers": 0,
+    "native_originals_additionally_opened": 11,
+    "all_mobile_and_customization_equipment_views_excluded": true
+  },
+  "source_binding": {
+    "gallery_end_fingerprint": "1981bc85b58a0c14c433ac1997fa6ea2689992048b7eaea4cb0a97909700382f",
+    "exporter_source_fingerprint": "580eacd8b0085424e69939d508fd3ef54a075ffce3e23377dfeae923493dba91",
+    "pack_sha256": "3d2c1f47047706b169f24507c03bfba19080318e98dc49989e22dfd2cf73ec30",
+    "scope_explanation": "Gallery and exporter fingerprints use different inventories. They must not be compared for equality. Parent coordinator owns gallery_iteration review of exact export inventory to planned source binding; this receipt accepts image content only, conditional on that validation.",
+    "capture_request": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/capture-request.json",
+      "sha256": "053f13eae518effcab7bf00e6fbfa57ef8ff4f944b78f54ab9586ea399b26bdf"
+    },
+    "export_manifest": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-final-gallery/manifest.json",
+      "sha256": "d56b600d34c7a9e355fcdbf6125a8f5712fb7742fb4691edb085c256ca181335"
+    },
+    "accepted_gallery": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/manifest.json",
+      "sha256": "b6601481113b1c6d66106abdd9558b0dc48f3a483c0349eed2df250bb105ad6a"
+    }
+  },
+  "method": {
+    "comparison": "All 34 complete reference/current/prior-accepted pages inspected in equal-width three-column composites; no page cropping. Six priority composites opened individually, remaining 28 in seven grouped sheets. Eleven current native 1600x900 originals additionally opened for text and alignment. Prior accepted runner_hud native original also opened to classify fish fly-in effect.",
+    "scale_limit": "Grouped sheets are reduced full-frame views. This is a layout/material/containment review, not pixel-diff equivalence or every-pixel inspection.",
+    "priority_native_routes": [
+      "achievements",
+      "controls",
+      "credits",
+      "feedback",
+      "main_menu",
+      "missions",
+      "results",
+      "results_completed",
+      "runner_hud",
+      "settings_gameplay",
+      "settings_online"
+    ],
+    "exact_image_and_sidecar_hashes_rechecked_after_inspection": true
+  },
+  "blockers": [],
+  "known_limits": [
+    "Settings Online lower Privacy & Data controls and lower Achievements rows are below current captured viewport; scrolling interaction is not established by this review.",
+    "Results-completed forces the personal-best flag and completed mission strings in the QA bridge; resulting numerical inconsistency is synthetic. Do not present it as actual score/progression proof.",
+    "Fish fly-in overlaps fish counter transiently in accepted/current HUD captures; static frames do not establish motion readability.",
+    "Offline account, leaderboard and commerce states are QA simulations. No live sign-in, billing, privacy network behavior, physical-device or motion acceptance inferred.",
+    "Current live layouts retain previously accepted adaptations from older painted references, notably Results, main_menu/mode_select and implemented controls. No pixel-identical claim."
+  ],
+  "fixture_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/chrome_reference_bridge.gd",
+    "sha256": "1e3b5dcaa1ed37b468b4e0e613959f5ffe0a6dd8be8f70e86b2f15d6ae0651f6",
+    "lines": "781-784: results_completed sets is_new_best=true and synthetic mission descriptions; 800 marks synthetic completed-goal descriptions"
+  },
+  "images": [
+    {
+      "route": "main_menu",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/main_menu.jpg",
+      "current_sha256": "01365272ef458dc068217895bf83fd2c62164b87fc62039a0b6779a9689327b9",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/main_menu.json",
+      "sidecar_sha256": "0958016254cf41ba7364bf88036701bdae871fd5b774f96508f5d2797e152f9a",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-main_menu.png",
+      "reference_sha256": "e3b416110fa6717274ea3e7a879d53c11b7d99b7288182f4b39c5e9fe27e01bf",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-main_menu.jpg",
+      "accepted_sha256": "09c7c1b0e9ea66105404a9004c4714b2a58c8baa1b19a4302a0f76cf01726f75",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/main_menu.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "627735240042fb8a9f74fe00bc47af3d6a7a9f400e419478ec03189fbae99452",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Daily Trail title, 1,200 m finish, Daily: fixed course / Run: endless distinction and PLAY fit within card. Larger live copy remains readable. Prior accepted main menu includes this card; original painted reference does not.",
+        "Fish balance differs with QA save state."
+      ]
+    },
+    {
+      "route": "credits",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/credits.jpg",
+      "current_sha256": "56c851d2b90c6920ce32810fd792941c52f2e0159e62cf7e26834f681e18f134",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/credits.json",
+      "sidecar_sha256": "67db9333275ab354621eaf955f2bfdeaad8122f08999f581c62e683227b36da7",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-credits.png",
+      "reference_sha256": "e1f24927fa940828c69ee4feb6f3d5d1ee2c2d912bd057f6b3a8bb0a96304af7",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-credits.jpg",
+      "accepted_sha256": "f3dd2e7620a17a79da651bf1faa7334153d9e2d01af6ec79610b1b3de5c36ae7",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/credits.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "fd605703a38e7803ce97f9cda7ef57893cdbf2a3f55467d899ad77beac084f1e",
+      "capture_synthetic_state": "",
+      "notes": [
+        "All four credit sections, license/privacy actions and BACK remain within parchment/page. Current names/tool attribution differ from painted reference but match accepted live design."
+      ]
+    },
+    {
+      "route": "settings_online",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_online.jpg",
+      "current_sha256": "a3be49c204a8c6e0af9ad8fe541ad20fed96e0d3f08a84594bf6d48c2c1e959b",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_online.json",
+      "sidecar_sha256": "ffa37778dd6fdc09c36a4330ec7f365e4f54b8ed158443b637ca660030981fbc",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-settings_online.png",
+      "reference_sha256": "59e55c407f3f8f1eb4c8754161cd75be976addadb9b8795ad27d556eeb76d0d5",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-settings_online.jpg",
+      "accepted_sha256": "caa281608752bc5701cad8d6543b464cb09f42f003eb61efc4dd77b891e22ee4",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/settings_online.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "eb11e85398f9b61f2ec839f7903375e766b7bf43f340c3c40d639e1abc7cf52c",
+      "capture_synthetic_state": "",
+      "notes": [
+        "New GAME ANALYTICS block clearly shows Off, Basic, Return Visits and explanatory copy; all visible text/buttons contained. Off is selected.",
+        "Additional analytics block places existing Privacy & Data content below initial viewport. This screenshot review does not verify its below-fold content or scrolling interaction.",
+        "Retry sign-in failure is expected offline QA state, not live account availability proof."
+      ]
+    },
+    {
+      "route": "results",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results.jpg",
+      "current_sha256": "7cf68ad662bc48e3404a1b6bfc69183d9c56cdd4cd5268401ae0c68a63dbeaa9",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results.json",
+      "sidecar_sha256": "151359c8425e7f4fcf78f607ced197944e256049224e46d6790a5cde266282b1",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-results.png",
+      "reference_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-results.jpg",
+      "accepted_sha256": "b78623baaebc017b7d45477fe5b5708f0cc9d80ef31ff06c331a8e262fc768d5",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/results.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "3a64da24bf747d49185d067153e052bd396f61bbfbbcef4a7dd0ed56d18b069d",
+      "capture_synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still",
+      "notes": [
+        "Score, NEW PERSONAL BEST capsule, Run Again/Base Camp, three stats, cause/banked-fish row and next-goal row all fit. Fish and number align in banked area.",
+        "Floating compact live composition differs from older unified painted reference; same adaptation already present in accepted evidence. Current next goal/progress reflect changed local QA state."
+      ]
+    },
+    {
+      "route": "results_completed",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results_completed.jpg",
+      "current_sha256": "77ab245a38106505efd9e5746a9a11cc917b5cb801feb277d414e44b36f0a451",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results_completed.json",
+      "sidecar_sha256": "ab2349c536f61d46d965064f1d8389d2b8733bac66d1f208cb63d97a7e5de430",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-results.png",
+      "reference_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-results_completed.jpg",
+      "accepted_sha256": "fcd95754bea7f5b232efa3187b407622a32a8dc8bb7aa0357ca0877e7d2e9e2c",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/results_completed.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "fa8e1386068a5c305bf9def3489fc37aafea97bf2afa08fe0ecc62f94b77c538",
+      "capture_synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still; two synthetic completed-goal descriptions in real Results UI, no progression mutation",
+      "notes": [
+        "Completed-goal chips and all result rows/actions fit. Banked fish icon and number align.",
+        "Synthetic fixture explicitly forces is_new_best=true and two mission descriptions. Score 34 versus best 184 is therefore not a gameplay/high-score assertion. Prior accepted screenshot similarly shows 159 versus best 183 with the badge."
+      ]
+    },
+    {
+      "route": "runner_hud",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_hud.jpg",
+      "current_sha256": "65bd08ca6d80064f19a473a231a706ed0707ac2233d3b2c2c8d342d186c8e362",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_hud.json",
+      "sidecar_sha256": "191437e6f215f2e158a6da13cf7b76708f561b2f3121629be8bfc91919ee138a",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_hud.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_hud.jpg",
+      "accepted_sha256": "64ea5657206a3efa33b1053ba7f7efc8d618e893ee001ee0173ed150b5ba5ecb",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_hud.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "1330a06d6d70823f63b3ddfe673916b921c6c77a1bcd9a732546d72f8aad6e7f",
+      "capture_synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "notes": [
+        "Score/distance centered and contained. Challenge rows, hearts, pause/power timers, tutorial and avalanche-gap areas do not overlap each other.",
+        "Transient pickup fly-in fish overlaps the fish pill/count in current frozen animation frame; equivalent effect is visible in accepted frame. This is an existing effect, not a newly introduced static layout defect.",
+        "Challenge counts and completion state differ with local QA progression. Frame includes synthetic power grants and is not an unaided playtest."
+      ]
+    },
+    {
+      "route": "account",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account.jpg",
+      "current_sha256": "3a7620a9dd68197fe457320c4d346dc59bccc198feb8a3d2389a76e0c35478ac",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account.json",
+      "sidecar_sha256": "fa826c4cb9d518694270d53d6094ebb524e51cd87c75ca17daabbdf7a59d1a01",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-account.png",
+      "reference_sha256": "8d9d19942715447d696b280815983dc8815b9265115b1ce0da62702c52c3bf7a",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-account.jpg",
+      "accepted_sha256": "014d4ccd3a861e5e6bdd41d3c48ddd91311d425baf5a94b39af35290c5d10444",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/account.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "19317e8cb2bbfc866e558f3c428ae54d63653762c1e76d13f4c4981161837ff7",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Account summary, history row, privacy actions fit; offline retry sign-in state matches accepted evidence. Totals vary with QA save."
+      ]
+    },
+    {
+      "route": "account_name",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account_name.jpg",
+      "current_sha256": "e370cd93471c83684faa4a6baf14646df608556ae53056c5841215ac78292d26",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account_name.json",
+      "sidecar_sha256": "8a062cc6dc6ffb3942954b97dd53cf370c8cdcd86ba9c12ed3ac9be263f14695",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-account_name.png",
+      "reference_sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-account_name.jpg",
+      "accepted_sha256": "91efcd54bcd90affb9fc9c8528cf6eebce7eca3b0d08ffd93344bd05d82bd9d2",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/account_name.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "de64cbc63b2d3ad75958e2a8b0c662d1a41732d703b9e7ebcdee03aeafd36a13",
+      "capture_synthetic_state": "Real name editor opened; no name submitted or account mutation",
+      "notes": [
+        "Name field, instructions and both actions contained in modal. Selection highlight present in both accepted/current captures."
+      ]
+    },
+    {
+      "route": "achievements",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/achievements.jpg",
+      "current_sha256": "62aa1b5aa21a6a23858a24bcb55ea93a3e0b41b2f60cce56cac400e650cdf05c",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/achievements.json",
+      "sidecar_sha256": "47cd39e16685341ad30962c901883a9c45f4dcfe9517aef41d033d4744fb6516",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-achievements.png",
+      "reference_sha256": "e042beadb4e6ab3e324ed2c75b12d96320719fe26d7a4fe1170c0d5bbcd3a794",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-achievements.jpg",
+      "accepted_sha256": "fb1503c36fa2852a4e008cd659e4b874b99f11b8d9e3e6d2f552ccc311a35306",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/achievements.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "18c3899720e1c0964b7a3ed6e0a430382ae8c54e9712455dbeb96721f2dbd729",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Native first view shows contained selected trophy details, explicit across-runs fish accounting and reward. Lower trophy rows intentionally continue in existing scroll pane. Below-fold interactions not reviewed here."
+      ]
+    },
+    {
+      "route": "avalanche_catch",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_catch.jpg",
+      "current_sha256": "3b4733c35e320964de4c149dc22b249e03ca1f2ab92391b1f2c66da0b5469acf",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_catch.json",
+      "sidecar_sha256": "c8d1de74fd68e64315a460fb4f193d48dfb6961a766e19475b8a6910832b3add",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-avalanche_catch.png",
+      "reference_sha256": "09c24e4c39d90fd5eed3dc0d8617e0e1c1ab04ef836adbb768d66152426e01b7",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-avalanche_catch.jpg",
+      "accepted_sha256": "21329f39343f11971b91b78b6bb7f8c1fe628c1b71fc0851e5a4070282c43ce3",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/avalanche_catch.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "b56d8716045b2e493bc12e9109bf49bc618f71e01eff208dd02f96f069a9536e",
+      "capture_synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "avalanche_pressure_expired",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_expired.jpg",
+      "current_sha256": "c76032f61f5f60b7cc6a052dff767d58cfb547c4c55e633d990458916c3a2ddf",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_expired.json",
+      "sidecar_sha256": "48f152b3ecf5fcb221c43e6f2b81e7b48e68b9906f8961cd1783ddfc39b8d338",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-avalanche_pressure_expired.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-avalanche_pressure_expired.jpg",
+      "accepted_sha256": "48bc75819766c01c686a05a9bba2b210f7d17105392cdbb8ea6f3c9f1581a623",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/avalanche_pressure_expired.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "f1e8feb6304d3f28eb81ff93440f0108b54f4a632689efe1c98cb60f7627ebf2",
+      "capture_synthetic_state": "2 real take_hit calls; 15.452 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "avalanche_pressure_one",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_one.jpg",
+      "current_sha256": "7a4dd2f81b8543003e72372170bd09bd7c7c3ab386065e6a8f1a8b4ba6ed483b",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_one.json",
+      "sidecar_sha256": "be8daf00efb554d1d5d80120a0a6fd1e085354683741a3c2d9d55167abf1146c",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-avalanche_pressure_one.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-avalanche_pressure_one.jpg",
+      "accepted_sha256": "d6a5af2b5eda2696a281090ce3e5cb5334e4164777eea3ed862a18eab4997e46",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/avalanche_pressure_one.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "33142d99a766617cfb8a8e80c47ae44e6ecc3aeb8953e0c50b62c0ab1118f99d",
+      "capture_synthetic_state": "1 real take_hit calls; 1.032 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "avalanche_pressure_two",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_two.jpg",
+      "current_sha256": "7c146c65168dc27dd6fadde2b92bfffd1ba9dc40cb0539b5d0064d0130865a7d",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_two.json",
+      "sidecar_sha256": "1cc58cfcbefbbba90f1969937bdce71cc6c042ab978d0a47bd9c529d7258cfea",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-avalanche_pressure_two.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-avalanche_pressure_two.jpg",
+      "accepted_sha256": "6d9ea649b1b80579880442b322c58b07371db0b19c546132a9636d4097633b2d",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/avalanche_pressure_two.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "4936d090ac00747d7d86ea4bfe5583d86bd76495277bc4ef2e2bc9fd860f821d",
+      "capture_synthetic_state": "2 real take_hit calls; 1.033 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "base_camp",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/base_camp.jpg",
+      "current_sha256": "8547afce17665cb61e938557431b98994c367190e51c0e320545613e939874f1",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/base_camp.json",
+      "sidecar_sha256": "186817e399c74e46b3fddcf9d6a9c10201c9b980ad0e36f353e4eb0eff54cdc6",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-base_camp.png",
+      "reference_sha256": "cfe7b376384799eb12f2c7538d7411c303a2d3806457862981fc5aa49bd6d9e9",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-base_camp.jpg",
+      "accepted_sha256": "cfc3bc16f15d636b5e45852a600e9c61b78d888e4e8820e98d9a38d70d0d61f4",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/base_camp.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "f63ed4a1987d1db7a8e195bbe0fcee5d2ce821d3cbb7d7978971c236f3723971",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Title, sign-in, balance and full navigation button stack contained; labels readable and match accepted live layout."
+      ]
+    },
+    {
+      "route": "controls",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/controls.jpg",
+      "current_sha256": "2560febf7b2bbe3654cae869c057715861d6799f10520d078af4ea6829cf673b",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/controls.json",
+      "sidecar_sha256": "376265c55e2a95933ce9a2ec0b13441d4ff8b196c16f228714319b06983e5d4a",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-controls.png",
+      "reference_sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-controls.jpg",
+      "accepted_sha256": "162d2c013e3c784cf18262e8d474a3271d4c2a13c404e6e03aad20b641423655",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/controls.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "9a8e94af41f4a24b19e1b056bae0bf132a01377335f8dc15088ef4c50ca8fdc4",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Five implemented runner controls, explanatory copy, touch-controls link, reset and back fit. Timed-slide instruction is explicit. Older reference has additional unused actions; current matches accepted five-action layout."
+      ]
+    },
+    {
+      "route": "cosmetic_shop",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/cosmetic_shop.jpg",
+      "current_sha256": "ce20f83ac72e94b79c7fd0593dbd6edaf68109b6b5a022c4b0c34633ee40e093",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/cosmetic_shop.json",
+      "sidecar_sha256": "4bec6ce55bcbe27ccbe1177509e5c9090a58f332c83cba3b3518cc37c6cdd7e2",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-cosmetic_shop.png",
+      "reference_sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-cosmetic_shop.jpg",
+      "accepted_sha256": "c06060ed2688d4839c796aa32cc012849fdd791a481d27f6f68a42ab02a94eb9",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/cosmetic_shop.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "eaaf6a85361faa08a53ea624951ef37048e15b1a66c2e4c7579182a289c8cef2",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Bundle summary, item previews, price, View Bundle and offline sign-in/restore footer fit. Native live item arrangement differs from painted reference but matches prior accepted arrangement. No purchase or restore action exercised."
+      ]
+    },
+    {
+      "route": "feedback",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/feedback.jpg",
+      "current_sha256": "828b64b286f6096c3856e794ad4d6530e519a08993c30a2959be9e9287ca38dc",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/feedback.json",
+      "sidecar_sha256": "61a92dabbdfc13b63a991975af738eb616b6a6b0bc642ae250cc507d681761f8",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-feedback.png",
+      "reference_sha256": "bb26f7ca94794260b4432aae1c0563efbb2b9ee34aa7f60bde804812da136202",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-feedback.jpg",
+      "accepted_sha256": "772bc6e10bda85d6b2c107762ce8508baceb6be2020b6ece8c8a2c3cd9668841",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/feedback.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "ada05bdad87f0669deb3f396ceae2c9fc24e757fa6cf48889f79cf431ae0165c",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Native form labels, text field, optional email, diagnostics disclosure and Send Feedback fit within panel. No message sent."
+      ]
+    },
+    {
+      "route": "leaderboard",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/leaderboard.jpg",
+      "current_sha256": "f3eb2822ef3e0cd1b8c03782a70d53a8debbcc7ab25c73d05cb5b8f62fe2fb2c",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/leaderboard.json",
+      "sidecar_sha256": "8b676514aa4a7df15ecce7fd6e32eb78ee36ce04735aa34d79728203e3710287",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-leaderboard.png",
+      "reference_sha256": "5fc4a41d55b4ed3c84f53664721d226ac3975c7cfadea240ec4103372dbd3f5a",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-leaderboard.jpg",
+      "accepted_sha256": "0df3267f7439116ed5b843b521a010ec538429aedea7073464c895a7d4261512",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/leaderboard.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "aeee7c6be4815182b423e1943f6801ad33a2dc3a0aa9a9a0d8d0b7cbdca2c078",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Offline unavailable-state message, local best row, challenge action and retry/refresh actions fit. This verifies offline-state rendering only, not online ranking or sign-in."
+      ]
+    },
+    {
+      "route": "loader",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/loader.jpg",
+      "current_sha256": "08256e095bd7a9f5b50406134bac19093fc1b682013705a5042743f26bdae085",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/loader.json",
+      "sidecar_sha256": "3d5417e8a8e0f842548c63514480115a1415dbc14769e94d50ba36a175dcb17e",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-loader.png",
+      "reference_sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-loader.jpg",
+      "accepted_sha256": "145bbf15ec04a4e8ac6b77b2938e57ffa84fda1dc44acf7ab1a03b7add659721",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/loader.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "11bd0780474c492b5d0d3bafa65b470e35caf6025f94eacb1c7ae6ebad25af27",
+      "capture_synthetic_state": "Real SceneRouter loader held at resource-request boundary; no resource load/performance claim",
+      "notes": [
+        "Logo, penguin, progress bar and status line fit. Progress amount is a captured animation state."
+      ]
+    },
+    {
+      "route": "missions",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/missions.jpg",
+      "current_sha256": "b5618be94c93040f7b8b7027f787e30f6641e4a347f39917b58821c9f8ac7695",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/missions.json",
+      "sidecar_sha256": "b8dda871a6015a4dbf99f022686ce57f3cdbcd426e43023b017cf0886fc9f151",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-missions.png",
+      "reference_sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-missions.jpg",
+      "accepted_sha256": "d60f24a5f894055d6640433dac35e8a25a01bc267acf5db9ead698252a93b823",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/missions.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "e0b0aed77a78eb846a42dec4d08ba994f7e3fa799ff2c589dc2b051842543e4a",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Native view shows all three current missions, counters/scopes, board reward and Run Now contained. Two-line jump title stays inside card. Targets differ from older art reference by previously accepted progression design."
+      ]
+    },
+    {
+      "route": "mode_select",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/mode_select.jpg",
+      "current_sha256": "efa55697c6bce215f9ca6e925c4dd6b35e542ca552d3315279227489721b8d27",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/mode_select.json",
+      "sidecar_sha256": "092a309b0757483327dd0a3e86cf3c3270811530cc332fcc76f551702c61f17f",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-mode_select.png",
+      "reference_sha256": "164a46112ad9b03ba4bb7605760daa700ab5dcb41fcb6530f5773bc969598a70",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-mode_select.jpg",
+      "accepted_sha256": "09c7c1b0e9ea66105404a9004c4714b2a58c8baa1b19a4302a0f76cf01726f75",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/mode_select.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "1f018931ef90bc41a7f74184e8cc6fa6daf6d63582e3aadcff98c352ffc73fe6",
+      "capture_synthetic_state": "Deferred Race unavailable in release; redirected Home",
+      "notes": [
+        "Legacy route resolves to current main menu, as in prior accepted evidence. Old painted four-mode reference is not the current product flow; this is not a newly missing mode picker. Daily card remains contained."
+      ]
+    },
+    {
+      "route": "pause",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/pause.jpg",
+      "current_sha256": "9f916c7f0af69ce863833e6e311aa74a05787fd6db608c3cb9bb3c9a41b7842a",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/pause.json",
+      "sidecar_sha256": "3c9ffba01be7812e2e5817c3a7d58dcb6fd919fbd445a09fe8ea4efad31a3c49",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-pause.png",
+      "reference_sha256": "61fa2e2240ede58d0db4c6ca7f12be2e527ca790e24374c69302102b02a271cf",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-pause.jpg",
+      "accepted_sha256": "8a359baebfd466977f5b659609f116f02522e1e464d710e776498811eea85787",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/pause.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "ec55dcf4a58e85197b9a04e17bea7c26ee4561439bb3703f07f982750836ebcd",
+      "capture_synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "notes": [
+        "Pause heading and four principal actions plus Feedback fit within existing card."
+      ]
+    },
+    {
+      "route": "runner_ice",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_ice.jpg",
+      "current_sha256": "1fd4fcfb14a26ae49bba62775ef22268557d190d97f031c706c209ee42b99aaa",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_ice.json",
+      "sidecar_sha256": "8431df7f75e2366c7d94975bac2cbed78c5e3bab1a390bdc64159e5556302c76",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_ice.png",
+      "reference_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_ice.jpg",
+      "accepted_sha256": "0b5aa7e773a87d66bd590d30dd1347cf6eeab25d97f6aacc819004be95dcffe4",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_ice.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "6b84be914e114742b95cce70c462b43a2d481150b78dd009729cd971f1ea98d5",
+      "capture_synthetic_state": "Fixed production track seed20261008; actual movement past warmup with temporary invulnerability; original immunity restored and normal player tick settles blink; first generated ice BLOCK8\u201312m ahead; paused for artwork review",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_jump",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_jump.jpg",
+      "current_sha256": "663432ca8d35a353e9dfaa1d3834f583e0275369f2d78cf874748fece42d9b6a",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_jump.json",
+      "sidecar_sha256": "512063e7cb30cc907765b11b9078c7cfaa8a3ff02a6a982c5dcd8ad38860dc0b",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_jump.png",
+      "reference_sha256": "aeeadf234f068ee2d7437378cd6186839ecf67ecb58fa0e5b00e8b30a17f6787",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_jump.jpg",
+      "accepted_sha256": "309d7bbb64a97ec69a265b321bafac36576602033025222996d4580c693c086b",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_jump.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "142fab185d8ab7fb4730ed61cab1b57b0858f41891f1f522684d5ba4c808e282",
+      "capture_synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still; one real player action method invoked, accepted signal observed",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_outfit_cozy",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_cozy.jpg",
+      "current_sha256": "ba15aebc49a4d2aba7f120e52ebf555626bccdfce8b131282b3724ee1a69afbb",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_cozy.json",
+      "sidecar_sha256": "1b94477aa0514e5e13b1bdbdc51fc449b88f411f138b852b83aa0e5af51f09d2",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_outfit_cozy.png",
+      "reference_sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_outfit_cozy.jpg",
+      "accepted_sha256": "05a922c46657477a04fc0cd12fefd37a69fa7d93a1917803750020308d4ed8ee",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_outfit_cozy.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "51897d282758c4c67464f3cfe1a02fd8cb7f5d792d454668d4e8ef5940c8960c",
+      "capture_synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_outfit_explorer",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_explorer.jpg",
+      "current_sha256": "6e3f8c0a49c9aa0122ad861b157dccb967e029e2869f709a4302bac08acac1c2",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_explorer.json",
+      "sidecar_sha256": "14acc0b676452c188ffbd3643dd9ba4ed55c6172eda3dd6dddc4efff4c7d9562",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_outfit_explorer.png",
+      "reference_sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_outfit_explorer.jpg",
+      "accepted_sha256": "8a93f4e56688dabd2a13298ec58b6e1048139efe1b96ebc3f3caa2fda8051a12",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_outfit_explorer.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "ebc0508aba12b709d892bd3f41edbed3f0a2f921014d45d795492016d83b67ed",
+      "capture_synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_outfit_research",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_research.jpg",
+      "current_sha256": "04f60c1ddd03ccb490116743a35f72ee02b057a67ea092b27a0b036f1987989c",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_research.json",
+      "sidecar_sha256": "a7a065090e03ec8272d84863cce0fef6aa2e78d80a336d096ad5513d07bc3214",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_outfit_research.png",
+      "reference_sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_outfit_research.jpg",
+      "accepted_sha256": "875bb63d39362a73d0aa7999df28df09ca548f2e22d8b9f865475a93b195c73d",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_outfit_research.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "6226cf63ca5ab2929096aa2549d1e6411b7cca595209485340c435cdefaa577d",
+      "capture_synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_outfit_royal",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_royal.jpg",
+      "current_sha256": "676b14c5507bc05c244eea625b1151246aaa971a3e9d5f6fbf2e95282ea11c42",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_royal.json",
+      "sidecar_sha256": "9d6c97434b478cdaeef0ffa9b483239c3db1f26f58b7e8e2c182c3080a0f3df1",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_outfit_royal.png",
+      "reference_sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_outfit_royal.jpg",
+      "accepted_sha256": "d01046eb2e5f3e52d98ae61cfceda769499a387cdb6b351254611d74f67328ff",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_outfit_royal.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "92ded6de5d9728e03324c946e4bf1a186cd34ee74ddfec8b92325a003a48299a",
+      "capture_synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "runner_slide",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_slide.jpg",
+      "current_sha256": "0679b73240faea83be8bc0fa275d43f03cc2426f6175c024b094dea96244365b",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_slide.json",
+      "sidecar_sha256": "6a52eae67750567797488c0a8d7852fdaf9a614aa02bda3659f10931072a3806",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-runner_slide.png",
+      "reference_sha256": "5013bf3959ca90c469d7e5e51afcdb5109829a2b2677525288c7fdf16c9540bd",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-runner_slide.jpg",
+      "accepted_sha256": "dc0527a497dd464a7b26fcf88dc8fd77cd82d5fdbbb73b083f383ccf7d757e24",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/runner_slide.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "3627ad7534d8cdbf62676b50224fb3df543117a36529003ea5648e263cfd35eb",
+      "capture_synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still; one real player action method invoked, accepted signal observed",
+      "notes": [
+        "World, runner pose, HUD and visible overlays retain accepted live composition. Gameplay distance/score, pickups, animated pose/camera and progress differ between frozen frames; older illustrative reference is not a pixel-identical runtime target. No new clipping or overlap observed."
+      ]
+    },
+    {
+      "route": "settings_accessibility",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_accessibility.jpg",
+      "current_sha256": "2a858fdaee5ae97b6df7d2682b48f7178092be6448a67edda107bb1234ef77bf",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_accessibility.json",
+      "sidecar_sha256": "6b3b138a2d7fb77b11cb08bf002f757455bbb07efde0bc4a7668255df536d5fc",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-settings_accessibility.png",
+      "reference_sha256": "28a5e66af28ccdf7e2188b584b684e38ff3c99ea29098d189dbecaec705a46cc",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-settings_accessibility.jpg",
+      "accepted_sha256": "a89d813a1ea0c94e1ea3401a713cc6ae33cddb59f1c3dd365bac2e9275e9efc9",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/settings_accessibility.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "b63012eb440985460d3a42745d7654bab4ca5d45cad64e4433e9f076255fd192",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Comfort switches, sliders, reset and footer fit; toggle values differ from illustrative reference but match accepted live arrangement."
+      ]
+    },
+    {
+      "route": "settings_audio",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_audio.jpg",
+      "current_sha256": "c5f10e6ee0a18d13f8c3d92fea7e85276a7b01a58e960cc55a64edff68a93a2e",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_audio.json",
+      "sidecar_sha256": "c3932779d87fc91f3f6274b24b8c4a4e6e07113cb4d43a262e68c2e30e14f2d7",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-settings_audio.png",
+      "reference_sha256": "b3efadad302186ff9fcfd1a018690c0b7610852f5d7ea41e611ddac44f00f205",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-settings_audio.jpg",
+      "accepted_sha256": "0f1725da06d6bf507f75fa729556a3695543cc751bfe48657f0356f37c3a4f2e",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/settings_audio.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "c7edcdba60b0a67351957028cfbc40a0345920ec8ad9dea8ad8de9fdca4c304b",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Sound sliders, mute switches, reset and footer fit; no new clipping or overlap."
+      ]
+    },
+    {
+      "route": "settings_display",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_display.jpg",
+      "current_sha256": "086c154c27284793f619ca84b19da42668759abe28213ef887322b2cfe7c1f93",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_display.json",
+      "sidecar_sha256": "2219902308e3d67b55cbad46bc6c46fa06225883427cad5abb5c74d033c8b96c",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-settings_display.png",
+      "reference_sha256": "35b391bdfd2b0c0ddb3dbafca4ce280280d7bf74d34577605c1a446a67c25f68",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-settings_display.jpg",
+      "accepted_sha256": "93e656f1b4f6b11597300f51b61a4915b095353354299f3847bbac5a9d649417",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/settings_display.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "cb297ae4ae306588afc01031fc7e0b6ee66c2906dd9f6fedb7c06f081c49e668",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Graphics selectors, V-sync, reset and footer fit; no new clipping or overlap."
+      ]
+    },
+    {
+      "route": "settings_gameplay",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_gameplay.jpg",
+      "current_sha256": "9916c370bb06c82cb4b5b308ba074b4e9126c4cd9e4f8fde548a763882b274ab",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_gameplay.json",
+      "sidecar_sha256": "c0700e53413b819fc2c79d3d56faed6531e52fac2d13e18a911758460f2ea589",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-settings_gameplay.png",
+      "reference_sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-settings_gameplay.jpg",
+      "accepted_sha256": "fad1f3644ca203a18143b5cb15b6222694e922f9426be0a8f0a938aa8b2ddc67",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/settings_gameplay.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": true,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "d2993f97c91a80aa700b016791c8ad9c97aab50dc1df7df0ccc2fec2b383e6b9",
+      "capture_synthetic_state": "",
+      "notes": [
+        "Native view shows guidance/touch mode, timed-slide explanation, vibration, deadzone, bindings and reset contained. Long touch explanation remains legible. Current options differ intentionally from older painted reference and match accepted current flow."
+      ]
+    },
+    {
+      "route": "signin",
+      "current_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/signin.jpg",
+      "current_sha256": "fbc390124ca8f9b2492167c49f65c652163c0ce6f154980f1c064c45f9a33887",
+      "current_dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/signin.json",
+      "sidecar_sha256": "39991d78b72aff85a850482c0f6c99a4938dd2b21f4d2ac9869f50e47a4f428a",
+      "reference_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/references/desktop-signin.png",
+      "reference_sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+      "accepted_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/captures/desktop-signin.jpg",
+      "accepted_sha256": "473e3a7ed5a7eb724e206467651614d5d3082242a039245bd4e0d10dc5997434",
+      "comparison_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other/signin.jpg",
+      "status": "visually_accepted_pending_coordinator_metadata_validation",
+      "inspection": {
+        "full_page_reference_accepted_current_side_by_side": true,
+        "native_1600x900_original_additionally_opened": false,
+        "cropped_acceptance": false
+      },
+      "comparison_sha256": "11a35bb35ec83a23c73d878e3d528522689feec24f64f267c2aac17d71328d48",
+      "capture_synthetic_state": "Real save reminder opened for design capture; no sign-in request sent",
+      "notes": [
+        "Save-progress modal text, coral sign-in and Not Now actions contained. No authentication exercised."
+      ]
+    }
+  ],
+  "derived_evidence": {
+    "directory": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/review-desktop-other",
+    "files": 42,
+    "bytes": 29658789,
+    "purpose": "Existing originals/reference compositions only; no new game capture or generated artwork."
+  },
+  "actions_and_cleanup": {
+    "runtime_changes": false,
+    "engine_runs": false,
+    "browser_interactions": false,
+    "new_game_captures": false,
+    "tests_rerun": false,
+    "deletions": false,
+    "processes_started": false,
+    "retained": "Small derived comparison images and this review receipt; all originals, references and source preserved."
+  },
+  "next_step": "Coordinator validates export-to-gallery source binding and incorporates this review with mobile/wardrobe dispositions."
+}

@@ -32,6 +32,57 @@ EXCLUDE_FILTER = (
     "*.pfx,*.pem,*.mobileprovision,*.provisionprofile,*.csr"
 )
 DEFERRED_SDK_PREFIXES = ("addons/GodotGooglePlayBilling/", "ios/plugins/WaddleStoreKit/")
+IOS_ANALYTICS_DATA_TYPES = {
+    "product_interaction": "NSPrivacyCollectedDataTypeProductInteraction",
+    "device_id": "NSPrivacyCollectedDataTypeDeviceID",
+    "performance_data": "NSPrivacyCollectedDataTypePerformanceData",
+    "other_diagnostic_data": "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+}
+
+
+def native_analytics_enabled(project: Path) -> bool:
+    """Read the frozen setting, default off; reject ambiguous release overrides."""
+    section = ""
+    values = []
+    for raw in (project / "project.godot").read_text().splitlines():
+        line = raw.split(";", 1)[0].strip()
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+        elif section == "analytics" and "=" in line:
+            key, value = (part.strip() for part in line.split("=", 1))
+            key = key.strip('"')
+            if key == "native_enabled" or key.startswith("native_enabled."):
+                if key != "native_enabled" or value not in ("true", "false"):
+                    raise ValueError("Native analytics requires one literal boolean, without feature overrides")
+                values.append(value == "true")
+    if len(values) > 1:
+        raise ValueError("Duplicate native analytics project setting")
+    return values[0] if values else False
+
+
+def ios_analytics_options() -> dict[str, bool | int]:
+    # Godot a13da4feb editor_export_platform_apple_embedded.cpp: Analytics is
+    # purpose index 0 (mask 1). This is independent of required-reason APIs.
+    return {f"privacy/collected_data/{category}/{key}": value
+            for category in IOS_ANALYTICS_DATA_TYPES
+            for key, value in (("collected", True), ("linked_to_user", True),
+                               ("used_for_tracking", False), ("collection_purposes", 1))}
+
+
+def verify_native_analytics_binding(project: Path, receipt: dict) -> bool:
+    enabled = native_analytics_enabled(project)
+    recorded = receipt.get("native_analytics_enabled", False)
+    if type(recorded) is not bool or recorded != enabled:
+        raise ValueError("Native analytics receipt differs from frozen project setting")
+    if enabled and receipt.get("platform") == "ios":
+        preset = (project / "export_presets.cfg").read_text()
+        expected = {key + "=" + (str(value).lower() if type(value) is bool else str(value))
+                    for key, value in ios_analytics_options().items()}
+        declarations = re.findall(r"(?m)^\s*privacy/collected_data/.*$", preset)
+        if (len(declarations) != len(expected) or set(declarations) != expected
+                or re.findall(r"(?m)^\s*privacy/tracking_enabled\s*=.*$", preset) != ["privacy/tracking_enabled=false"]):
+            raise ValueError("Enabled native analytics requires exact reviewed iOS collection preset")
+    return enabled
 
 
 def launch_edition(data: dict) -> str:
@@ -189,6 +240,8 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
             "user_data/accessible_from_files_app": False,
             "user_data/accessible_from_itunes_sharing": False,
         }
+        if native_analytics_enabled(source):
+            options.update(ios_analytics_options())
     header = {
         "name": name, "platform": engine_platform, "runnable": True,
         "advanced_options": True, "dedicated_server": False,
@@ -411,6 +464,7 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         "godot_version": config["godot_version"], "source_sha256": fingerprint,
         "launch_edition": edition, "omitted_deferred_sdk_files": omitted_sdks,
         "native_accounts_enabled": native_accounts_enabled(config, platform),
+        "native_analytics_enabled": native_analytics_enabled(project),
         "native_clerk_issuer": config[platform].get("clerk_issuer") if native_accounts_enabled(config, platform) else None,
         "ios_custom_template": ios_binding,
         "ios_engine_capability_policy": ios_capability,
@@ -418,6 +472,7 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         "preset_name": config[platform]["preset_name"],
         "store_ready": False, "launch_evidence": config["launch_evidence"],
     }
+    verify_native_analytics_binding(project, receipt)
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 

@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-24T19:02:57.325048+00:00",
+  "results": {
+    "node_backend": {
+      "pass": 171,
+      "fail": 0,
+      "skip": 0
+    },
+    "analytics_python": {
+      "pass": 4,
+      "fail": 0,
+      "skip": 0
+    },
+    "commerce_python": {
+      "pass": 42,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "inputs": {
+    "leaderboard/src/account_deletion_page.mjs": "816047f6d0645ba08303fc92b15d3b4d477b20fcbf1c5454855862a26c7a6ce6",
+    "leaderboard/src/account_lifecycle.mjs": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6",
+    "leaderboard/src/commerce.mjs": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6",
+    "leaderboard/src/commerce_analytics.mjs": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9",
+    "leaderboard/src/commerce_catalog.mjs": "53f0df5001b82519b71f59f4f4820e4e6de1057546ddb874cb8312186ce1b3d2",
+    "leaderboard/src/commerce_native_auth.mjs": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be",
+    "leaderboard/src/commerce_notifications.mjs": "6d1320db79e1037a23b3212799e4a4f81f171e37816088cc1d84017372591f63",
+    "leaderboard/src/commerce_providers.mjs": "9b6d06c26f078b28c91bff1cae0415f97051c6a93d626c8f460ffba670066aa0",
+    "leaderboard/src/commerce_revenuecat.mjs": "e6d1e820ff8554221e33d3c36b47beba7ad6adbea0ddbde55c2371d689b96173",
+    "leaderboard/src/native_accounts_policy.mjs": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad",
+    "tests/analytics/test_report.py": "d5d3f769e2c3198cb765a076b186012694196c9a2d3f4e38ba1d487d000e7e51",
+    "tests/commerce_analytics.test.mjs": "fa2f179b1e2c209c4ed619b94887b59823c11224cf96d6c57eb6c0ecb9d9d5f8",
+    "tests/commerce_backend.test.mjs": "b3bd585ef0eeeb160d10b0c24149fde2c3a9f4ecc587137ad70f1f0def7b86da",
+    "tests/commerce_native_auth.test.mjs": "699ed89a438c622f5a0fe8e6c74733d2d484a9e0a17d3e444f15b00cf07abd71",
+    "tests/commerce_notifications.test.mjs": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8",
+    "tests/commerce_revenuecat.test.mjs": "b01ffdb2b9605b5c8a810dee6ad1f9fe1f5e791f799aa65e3df9725a7a7ec206",
+    "tools/analytics/report.py": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794",
+    "tools/commerce/sandbox_preflight.py": "048ed83da6f6ac79beb6edf7a0d5025584a292f6d8a444ae56d2c8823aa9fb71",
+    "tools/commerce/test_sandbox_preflight.py": "113b190e251f2fd0e56e697f76f53ccb7c519b402c1b7d85c1302e231c221397",
+    "web-host/migrations/0001_analytics.sql": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7",
+    "web-host/src/analytics.js": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+    "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+    "web-host/src/feedback.test.mjs": "77b5e1e7288903e2f238e01a27660588b8ed3de11d9cdfc1b1619442e5081d50",
+    "web-host/src/monitoring.test.mjs": "89f920880745d3b37caaa337e11ccb2a89b6480f50ebd31147f26b4c3d935616",
+    "web-host/src/telemetry.js": "ab6cc2b5bfb2a668fd1b4ad31a628a8e5a7647bb511b4ecd6c3dcc3d34b8a825",
+    "web-host/src/telemetry.test.mjs": "14ecea75b03d41ded19b50e3eecfced21b33b4a386b5231b64988dd2fecc07e4",
+    "web-host/src/worker.js": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+    "web-host/src/worker.test.mjs": "e2be0c3138021ac10c34c69968441154c101e93160d71398fec93bf04e0e35ce",
+    "web-host/tests/analytics.test.mjs": "fcaa1162f6b76b6ba37c9000456b362088598482c2aad02dcfdac68e9bd45fbe"
+  },
+  "remote_policy": {
+    "main_protection": "404 Branch not protected",
+    "applicable_rules": []
+  },
+  "qualification": "Unit/mocked plus SQLite checks; actual Worker D1 integration separately pending"
+}

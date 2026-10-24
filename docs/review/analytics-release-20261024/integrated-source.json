@@ -1,0 +1,1183 @@
+{
+  "assignment": "WW-ANALYTICS-LATEST-INTEGRATION r1",
+  "status": "integrated_static_verified_pending_full_local_gate",
+  "completed_at": "2026-10-24T19:08:12.987712+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "R_unchanged": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "base_import": "0def141c2f23234b58413d9a7729a5396bb502d0",
+  "analytics_tip": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+  "analytics_foundation": "295a1403d8fa55eb863cb7ed1a57e0a01d56976b",
+  "accepted_R_runtime": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+  "source": {
+    "runtime_fingerprint": "377ddf2ddcb7f363d801ed1f90fc297c0e7e83ad2f94a5e0fd6959c8ebc89928",
+    "runtime_file_count": 1305,
+    "runtime_snapshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/runtime-snapshot.json",
+    "runtime_snapshot_sha256": "92cd940faf4bc7137f49f9654ecd6b591f58fe623a78548649eb49c4286cc733",
+    "owned_file_fingerprint": "db1cda6ffaf0b7655c841a2c10599af3d8872447fe2cae61afddd28a5f063779",
+    "owned_file_count": 40,
+    "tracked_delta_sha256": "21e7bd3aa23ac77da32e7def376dc5ab3af5e8f89e002ceb84c93e3e5d96d42b",
+    "tracked_delta_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/integration-tracked.patch",
+    "note": "Runtime snapshot includes coordinator privacy files present now. Tools/tests/support bound separately. Not a commit or final release freeze."
+  },
+  "updated_import_mapping": [
+    {
+      "path": "AGENTS.md",
+      "import_sha256": "625ae7955e623317312f87f29d881589ed5db8465b05e0cdcda1c097c174e0a6",
+      "analytics_before_sha256": "625ae7955e623317312f87f29d881589ed5db8465b05e0cdcda1c097c174e0a6",
+      "latest_runtime_sha256": "7033ca65434c0f85ee955a1a20d1eb4942e7b3798e81df12ed3b2e2b3281a2fa",
+      "integrated_sha256": "7033ca65434c0f85ee955a1a20d1eb4942e7b3798e81df12ed3b2e2b3281a2fa",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "import_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "analytics_before_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "latest_runtime_sha256": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+      "integrated_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -793,7 +793,7 @@\n     },\n     {\n       \"path\": \"scripts/gameplay/game.gd\",\n-      \"sha256\": \"691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e\",\n+      \"sha256\": \"4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930\",\n       \"allowed_resources\": []\n     },\n     {\n@@ -806,7 +806,7 @@\n     },\n     {\n       \"path\": \"scripts/runner/runner_game.gd\",\n-      \"sha256\": \"5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844\",\n+      \"sha256\": \"baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3\",\n       \"allowed_resources\": []\n     },\n     {\n",
+      "changed_vs_analytics_tip": false
+    },
+    {
+      "path": "docs/design-system/system.json",
+      "import_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "analytics_before_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "latest_runtime_sha256": "a0efbb9dba6d444d672223c50073e89a5d155841573a6aad4c79167178a32efa",
+      "integrated_sha256": "aef4c03d4efb21d990fdeaa3d5934532273aa3bb9fe09703f718b0a98dfe4a71",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true,
+      "post_merge_adjustment": "Home source pin refreshed; visual baseline updated to accepted wardrobe runtime. Fonts/materials unchanged."
+    },
+    {
+      "path": "docs/review/owner-playtest-fixes-20261023/hud.json",
+      "import_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "analytics_before_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "latest_runtime_sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+      "integrated_sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "run_tests.sh",
+      "import_sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8",
+      "analytics_before_sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f",
+      "latest_runtime_sha256": "8da0ff801692fd95f0e6e93f2d100dbb88473b0cfcc56e77393363a3f6c5b257",
+      "integrated_sha256": "df6ae4afa6b24345dbf91869a6c6d4824e31bed1d6ae20e8b4fbd1c31016ebb7",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -612,6 +612,7 @@\n run_case \"founder_candidate\" res://tests/founder_candidate_test.tscn\n run_case \"founder_candidate_browser\" res://tests/founder_candidate_browser_test.tscn\n WW_TEST_CASE_TIMEOUT=0\n+run_case \"telemetry\" res://tests/telemetry_test.tscn\n run_case \"unit_tests\" res://tests/unit_tests.tscn\n run_case \"blizzard_lifetime\" res://tests/blizzard_lifetime_test.tscn\n run_case \"menu_load_test\" res://tests/menu_load_test.tscn\n",
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "scripts/shaders/wardrobe_card_portrait.gdshader",
+      "import_sha256": "699cc52ec87b1e5b9bdc2e28f4166b1e61ec948b420c9ca7f9a67ac63ae4c15f",
+      "analytics_before_sha256": "699cc52ec87b1e5b9bdc2e28f4166b1e61ec948b420c9ca7f9a67ac63ae4c15f",
+      "latest_runtime_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "integrated_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "import_sha256": "4ff2997fbae7f9d5843be4cfdadd44c7a48864a3710911fed510bea93750709c",
+      "analytics_before_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "latest_runtime_sha256": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+      "integrated_sha256": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -4,6 +4,7 @@\n \n var _premium_page: Control = null\n const Target = preload(\"res://scripts/progression/cosmetic_target.gd\")\n+const GuidanceArt = preload(\"res://scripts/ui/guidance_art.gd\")\n const OUTFIT_PREVIEW := preload(\"res://scripts/ui/wardrobe_outfit_preview.gd\")\n const OUTFIT_LIBRARY := preload(\"res://scripts/ui/wardrobe_outfit_library.gd\")\n const SELECTION_SURFACE := preload(\"res://scripts/ui/wardrobe_selection_surface.gd\")\n",
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "import_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "analytics_before_sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3",
+      "latest_runtime_sha256": "1d79c2927fd7f1ba7d2853bef0833e5e5d077b290ffb2edba54d1b27be1746e2",
+      "integrated_sha256": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+      "method": "three_way_clean_merge",
+      "analytics_only_delta_over_latest_runtime": "--- latest-runtime\n+++ integrated\n@@ -65,6 +65,8 @@\n \t# preparing resources; removing the cover then exposes a second loader.\n \tif OS.has_feature(\"web\"):\n \t\t_reveal_web_startup_cover.call_deferred()\n+\telif not GameConfig.is_headless():\n+\t\t_track_native_menu_ready.call_deferred()\n \tif LeaderboardClient.can_sign_in():\n \t\tLeaderboardClient.cloud_sync_changed.connect(_refresh_account_copy)\n \t\tLeaderboardClient.public_name_changed.connect(_refresh_account_copy)\n@@ -90,6 +92,17 @@\n \tJavaScriptBridge.eval(\n \t\t\"if (typeof window.__wwBootReady === 'function') \"\n \t\t+ \"window.__wwBootReady();\", true)\n+\tTelemetry.menu_ready()\n+\n+\n+func _track_native_menu_ready() -> void:\n+\twhile SceneRouter.is_presenting() and not SceneRouter.is_loading_recovery_active():\n+\t\tawait get_tree().process_frame\n+\t\tif not is_inside_tree():\n+\t\t\treturn\n+\tawait RenderingServer.frame_post_draw\n+\tif is_inside_tree():\n+\t\tTelemetry.menu_ready()\n \n \n func _build_home() -> void:\n",
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "import_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "analytics_before_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "latest_runtime_sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "integrated_sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "scripts/ui/wardrobe_category_surface.gd",
+      "import_sha256": "587c1f62d90930f999ae8c97d21e60b44000e5a1cf8be68258239b1b07e12bc1",
+      "analytics_before_sha256": "587c1f62d90930f999ae8c97d21e60b44000e5a1cf8be68258239b1b07e12bc1",
+      "latest_runtime_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "integrated_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "import_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "analytics_before_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "latest_runtime_sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+      "integrated_sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "import_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "analytics_before_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "latest_runtime_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "integrated_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/reviewed_penguin_variants_test.gd",
+      "import_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "analytics_before_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "latest_runtime_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+      "integrated_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "import_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "analytics_before_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "latest_runtime_sha256": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+      "integrated_sha256": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "import_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "analytics_before_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "latest_runtime_sha256": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+      "integrated_sha256": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/runner_repeat_play_ui_test.gd",
+      "import_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "analytics_before_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "latest_runtime_sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "integrated_sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/test_chrome_reference_export.py",
+      "import_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "analytics_before_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "latest_runtime_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "integrated_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tests/wardrobe_preview_flow_test.gd",
+      "import_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "analytics_before_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "latest_runtime_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "integrated_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tools/qa/chrome_reference_export.py",
+      "import_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "analytics_before_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "latest_runtime_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "integrated_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    },
+    {
+      "path": "tools/qa/visual_archive.md",
+      "import_sha256": "1b800c69317fad9a4577a42cd848c74643e30b92d6dc2ce850dda51abf67362c",
+      "analytics_before_sha256": "1b800c69317fad9a4577a42cd848c74643e30b92d6dc2ce850dda51abf67362c",
+      "latest_runtime_sha256": "8a312112f769be7108f83da12171f7c7b3548cd97e1e91545337434ebc47f9eb",
+      "integrated_sha256": "8a312112f769be7108f83da12171f7c7b3548cd97e1e91545337434ebc47f9eb",
+      "method": "copy_exact_latest_runtime",
+      "analytics_only_delta_over_latest_runtime": null,
+      "changed_vs_analytics_tip": true
+    }
+  ],
+  "latest_wardrobe_preservation": [
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "accepted_R_sha256": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+      "integrated_sha256": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+      "preservation": "Exact R after removing sole retained A GuidanceArt preload"
+    },
+    {
+      "path": "scripts/ui/wardrobe_category_surface.gd",
+      "accepted_R_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "integrated_sha256": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "preservation": "Exact accepted R bytes"
+    },
+    {
+      "path": "scripts/shaders/wardrobe_card_portrait.gdshader",
+      "accepted_R_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "integrated_sha256": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "preservation": "Exact accepted R bytes"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "accepted_R_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "integrated_sha256": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "preservation": "Exact accepted R bytes"
+    },
+    {
+      "path": "tests/wardrobe_preview_flow_test.gd",
+      "accepted_R_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "integrated_sha256": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+      "preservation": "Exact accepted R bytes"
+    }
+  ],
+  "support_classification": [
+    {
+      "path": "tools/art/.gitignore",
+      "bytes": 33,
+      "analytics_exists": false,
+      "sha256": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+      "analytics_sha256": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e"
+    },
+    {
+      "path": "tools/qa/runner_day_course_game.gd.in",
+      "bytes": 360,
+      "analytics_exists": false,
+      "sha256": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+      "analytics_sha256": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f"
+    },
+    {
+      "path": "tools/qa/runner_day_course_game.tscn.in",
+      "bytes": 191,
+      "analytics_exists": false,
+      "sha256": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+      "analytics_sha256": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc"
+    },
+    {
+      "path": "tools/qa/runner_day_course_bridge.gd.in",
+      "bytes": 11857,
+      "analytics_exists": false,
+      "sha256": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+      "analytics_sha256": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05"
+    },
+    {
+      "path": "tools/qa/studio_viewer/.gdignore",
+      "bytes": 1,
+      "analytics_exists": false,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+      "analytics_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "tools/release/verify_ios_profile_cms.c",
+      "bytes": 4769,
+      "analytics_exists": false,
+      "sha256": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+      "analytics_sha256": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4"
+    },
+    {
+      "path": "tools/release/android_read_upload_password.swift",
+      "bytes": 1400,
+      "analytics_exists": false,
+      "sha256": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+      "analytics_sha256": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce"
+    },
+    {
+      "path": "tools/release/.gitignore",
+      "bytes": 19,
+      "analytics_exists": false,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+      "analytics_sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "tools/release/android_upload_keychain.swift",
+      "bytes": 13071,
+      "analytics_exists": false,
+      "sha256": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+      "analytics_sha256": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb"
+    },
+    {
+      "path": "tools/release/android_keychain_preflight.swift",
+      "bytes": 1449,
+      "analytics_exists": false,
+      "sha256": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+      "analytics_sha256": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0"
+    },
+    {
+      "path": "tools/release/android_upload_access_diagnostic.swift",
+      "bytes": 2701,
+      "analytics_exists": false,
+      "sha256": "6b6db52f8337a20b23f0e1aece0e72989ab21fe85a466ec701f5fe9e42e63d43",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "preserve_R_only",
+      "reason": "Standalone access diagnostic; no current release/test caller. Retained unchanged in R.",
+      "analytics_sha256": null
+    },
+    {
+      "path": "tools/release/engine_patches/emscripten-4.0.11-scissor-is-enabled.patch",
+      "bytes": 491,
+      "analytics_exists": false,
+      "sha256": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+      "analytics_sha256": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-ios-disable-disk-capacity.patch",
+      "bytes": 3449,
+      "analytics_exists": false,
+      "sha256": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+      "analytics_sha256": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-webgl-readback-current-context.patch",
+      "bytes": 700,
+      "analytics_exists": false,
+      "sha256": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+      "analytics_sha256": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-eval-main-thread.patch",
+      "bytes": 645,
+      "analytics_exists": false,
+      "sha256": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+      "analytics_sha256": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8"
+    },
+    {
+      "path": "tools/release/review_patches/android-upload-osstatus-diagnostics.patch",
+      "bytes": 4282,
+      "analytics_exists": false,
+      "sha256": "35d57f1b3906b8f0670255ac04f7ca9972eab0a6ed991818336193b2bfdf2206",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "preserve_R_only",
+      "reason": "Historical review patch; do not apply or duplicate into active release tooling.",
+      "analytics_sha256": null
+    },
+    {
+      "path": "tools/dev/test_ios_simulator_scene_router.tscn",
+      "bytes": 205,
+      "analytics_exists": false,
+      "sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+      "analytics_sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2"
+    },
+    {
+      "path": "tools/dev/test_ios_simulator_raster_profile.tscn",
+      "bytes": 208,
+      "analytics_exists": false,
+      "sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+      "analytics_sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523"
+    },
+    {
+      "path": "tools/dev/ios_webview_host/Host.swift",
+      "bytes": 4576,
+      "analytics_exists": false,
+      "sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+      "analytics_sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b"
+    },
+    {
+      "path": "tools/dev/android_emulator_driver/metal_argument_buffers.c",
+      "bytes": 891,
+      "analytics_exists": false,
+      "sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+      "analytics_sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9"
+    },
+    {
+      "path": "tools/dev/android_emulator_driver/setenv_fixture.c",
+      "bytes": 1682,
+      "analytics_exists": false,
+      "sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+      "analytics_sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57"
+    },
+    {
+      "path": "tools/dev/tests/local_commerce_test.tscn",
+      "bytes": 193,
+      "analytics_exists": false,
+      "sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "copy_dependency_exact",
+      "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+      "analytics_sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659"
+    },
+    {
+      "path": "tools/dev/ios_simulator_metal/probe_capabilities.m",
+      "bytes": 3755,
+      "analytics_exists": false,
+      "sha256": "b50594d6b6f96abc795e9272e7826b84f9bf807840cc4d03c80e3a31b335c85c",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "preserve_R_only",
+      "reason": "Standalone simulator research probe; no current release/test caller. Retained in R.",
+      "analytics_sha256": null
+    },
+    {
+      "path": "tools/dev/ios_simulator_metal/probe_render_features.m",
+      "bytes": 14781,
+      "analytics_exists": false,
+      "sha256": "6b99f5fd33f46168516d73d76ecb1d57d29244637d6fd223f75f702cfb55e27b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+      "action": "preserve_R_only",
+      "reason": "Standalone simulator research probe; no current release/test caller. Retained in R.",
+      "analytics_sha256": null
+    }
+  ],
+  "analytics_foundation_preservation": [
+    {
+      "path": ".gitattributes",
+      "tip_sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "current_sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "tip_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "current_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "disposition": "merged_latest_runtime"
+    },
+    {
+      "path": "docs/analytics/GAME_CLIENT.md",
+      "tip_sha256": "b30758b8b217dd565f1e58849674e85fac91608cc114fc9f6113ca16a10cc993",
+      "current_sha256": "b30758b8b217dd565f1e58849674e85fac91608cc114fc9f6113ca16a10cc993",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/REPORTING.md",
+      "tip_sha256": "020fca9835f1ab5186a848c2027bb04cb55595f976c66f1e0fe4f2dfa994a751",
+      "current_sha256": "020fca9835f1ab5186a848c2027bb04cb55595f976c66f1e0fe4f2dfa994a751",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/batch-storage.json",
+      "tip_sha256": "29d659ffd368af984d3cba3f178968fcd496bbb6ee47d37aba25291cb9e73c3b",
+      "current_sha256": "29d659ffd368af984d3cba3f178968fcd496bbb6ee47d37aba25291cb9e73c3b",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/cache-retirement-completed.json",
+      "tip_sha256": "6f38d0f2d81be5161316ff5b377f71bcfb594735db72ca9c110e7f3aa80ba9ce",
+      "current_sha256": "6f38d0f2d81be5161316ff5b377f71bcfb594735db72ca9c110e7f3aa80ba9ce",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/cache-retirement-review.json",
+      "tip_sha256": "c561ca7f2916cd208e94e663e2f92fa7c46ebb7f3f41d6355474b2df19697473",
+      "current_sha256": "c561ca7f2916cd208e94e663e2f92fa7c46ebb7f3f41d6355474b2df19697473",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/integration/homepage-receipt.json",
+      "tip_sha256": null,
+      "current_sha256": null,
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/integration/homepage.patch",
+      "tip_sha256": null,
+      "current_sha256": null,
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/local-validation.json",
+      "tip_sha256": "8f3348500579222531243a6308335b0f8391bf26e2a8f6aa2f0deb4ef649e5f9",
+      "current_sha256": "8f3348500579222531243a6308335b0f8391bf26e2a8f6aa2f0deb4ef649e5f9",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/release-scope-review.json",
+      "tip_sha256": "b7be4c59a413dd05a241f1b87142ea5e77bd35ad1a35060c1b8fd94d40767e1d",
+      "current_sha256": "b7be4c59a413dd05a241f1b87142ea5e77bd35ad1a35060c1b8fd94d40767e1d",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/resource-release.json",
+      "tip_sha256": "23da659c8919b42255ac59324fa0b34f932d42141a57ddb1ff2ad2b2202c6961",
+      "current_sha256": "23da659c8919b42255ac59324fa0b34f932d42141a57ddb1ff2ad2b2202c6961",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/runtime-import.json",
+      "tip_sha256": "fff2b1b4cf94febc460cb6d12a908edf219a2448b61eb7d2d5755b6b8b1d3635",
+      "current_sha256": "fff2b1b4cf94febc460cb6d12a908edf219a2448b61eb7d2d5755b6b8b1d3635",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/settings-before.sha256",
+      "tip_sha256": "042315507bf5f842720acdb2013b97a567b137f3b935ab4044c2c2333b143bac",
+      "current_sha256": "042315507bf5f842720acdb2013b97a567b137f3b935ab4044c2c2333b143bac",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/supplemental-review.json",
+      "tip_sha256": "dde8434b5b8e2d1c2ba7e59c5dad04346650587cc9bada302fd9ba3107a40e99",
+      "current_sha256": "dde8434b5b8e2d1c2ba7e59c5dad04346650587cc9bada302fd9ba3107a40e99",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-gameplay.json",
+      "tip_sha256": "54242c2853a309c5b5a1c47d32830c21741895928a084e75f669294762bcf832",
+      "current_sha256": "54242c2853a309c5b5a1c47d32830c21741895928a084e75f669294762bcf832",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-menus.json",
+      "tip_sha256": "195b397310f04f3b3d5f25f9748626be4d2152aa5c4e4e8255d86c857b96868c",
+      "current_sha256": "195b397310f04f3b3d5f25f9748626be4d2152aa5c4e4e8255d86c857b96868c",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe1.json",
+      "tip_sha256": "9247e2712c2043391a9daa538418e4ecba0a1b7443d819653642e455d154e479",
+      "current_sha256": "9247e2712c2043391a9daa538418e4ecba0a1b7443d819653642e455d154e479",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe2.json",
+      "tip_sha256": "eff7b5bc7f84cacf3f70f78c99816e727927b7380885dabf681ded00d0c59054",
+      "current_sha256": "eff7b5bc7f84cacf3f70f78c99816e727927b7380885dabf681ded00d0c59054",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-entry.json",
+      "tip_sha256": "00d0a9e8cbb057ba4e678431db1233eb29dcd4e9377e18a28d4615ea9a87962a",
+      "current_sha256": "00d0a9e8cbb057ba4e678431db1233eb29dcd4e9377e18a28d4615ea9a87962a",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment1.json",
+      "tip_sha256": "b78d8ae96b5db570c1c2a5088cf2bb67ad64cb0f6e70c58c680375021fe2572f",
+      "current_sha256": "b78d8ae96b5db570c1c2a5088cf2bb67ad64cb0f6e70c58c680375021fe2572f",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment2.json",
+      "tip_sha256": "b490cc0a6ce64d34912a15018895a342e24c3fa964c2a7f7d3feb17b1e9aa890",
+      "current_sha256": "b490cc0a6ce64d34912a15018895a342e24c3fa964c2a7f7d3feb17b1e9aa890",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-gameplay.json",
+      "tip_sha256": "de5a678f94b572053f2b7d3f56653e3a645a209dd1c81d6515493c625deae024",
+      "current_sha256": "de5a678f94b572053f2b7d3f56653e3a645a209dd1c81d6515493c625deae024",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-menus.json",
+      "tip_sha256": "174bf24273dfe07b4544466a77ece28f49088789afc498c67b42a6160812504b",
+      "current_sha256": "174bf24273dfe07b4544466a77ece28f49088789afc498c67b42a6160812504b",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-wardrobe.json",
+      "tip_sha256": "35efcc85440ad6daed87705c2fff1fde1469d09f1e8f15cc68490a1527618726",
+      "current_sha256": "35efcc85440ad6daed87705c2fff1fde1469d09f1e8f15cc68490a1527618726",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "export_presets.cfg",
+      "tip_sha256": "ad1826817cd25961f0244fcaad76d6d0eae13a241433422e3feef10101ce1717",
+      "current_sha256": "ad1826817cd25961f0244fcaad76d6d0eae13a241433422e3feef10101ce1717",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "leaderboard/src/commerce.mjs",
+      "tip_sha256": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6",
+      "current_sha256": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "leaderboard/src/commerce_analytics.mjs",
+      "tip_sha256": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9",
+      "current_sha256": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "leaderboard/src/commerce_notifications.mjs",
+      "tip_sha256": "6d1320db79e1037a23b3212799e4a4f81f171e37816088cc1d84017372591f63",
+      "current_sha256": "6d1320db79e1037a23b3212799e4a4f81f171e37816088cc1d84017372591f63",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "leaderboard/src/commerce_revenuecat.mjs",
+      "tip_sha256": "e6d1e820ff8554221e33d3c36b47beba7ad6adbea0ddbde55c2371d689b96173",
+      "current_sha256": "e6d1e820ff8554221e33d3c36b47beba7ad6adbea0ddbde55c2371d689b96173",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "leaderboard/wrangler.toml",
+      "tip_sha256": "af16eda9d049a50b308e7acdfbcb82d0dfad7e4b62bba8d2b3a6ef6396c38e49",
+      "current_sha256": "af16eda9d049a50b308e7acdfbcb82d0dfad7e4b62bba8d2b3a6ef6396c38e49",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "project.godot",
+      "tip_sha256": "6b8cb7ba12ee7ebedfc3d0619167352275dd23d3a77cac3f61e8dec21d653ad4",
+      "current_sha256": "6b8cb7ba12ee7ebedfc3d0619167352275dd23d3a77cac3f61e8dec21d653ad4",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "run_tests.sh",
+      "tip_sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f",
+      "current_sha256": "df6ae4afa6b24345dbf91869a6c6d4824e31bed1d6ae20e8b4fbd1c31016ebb7",
+      "disposition": "merged_latest_runtime"
+    },
+    {
+      "path": "scripts/commerce/commerce_client.gd",
+      "tip_sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "current_sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/commerce/native_billing_adapter.gd",
+      "tip_sha256": "de3351fa83dd82c1f9c5a5c90a599ae8b2fb78039cfe84ad4ef07503e723bb7b",
+      "current_sha256": "de3351fa83dd82c1f9c5a5c90a599ae8b2fb78039cfe84ad4ef07503e723bb7b",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "tip_sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "current_sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/gameplay/endless_manager.gd",
+      "tip_sha256": "4393ebe21e154216184e31bcf1ee5ca013f8a3fba4d745d2b658bd34954fbfca",
+      "current_sha256": "4393ebe21e154216184e31bcf1ee5ca013f8a3fba4d745d2b658bd34954fbfca",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/gameplay/game.gd",
+      "tip_sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930",
+      "current_sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/gameplay/race_manager.gd",
+      "tip_sha256": "be0dae63ded830933bd3e2c6e698f058e29f737cf6d02f948543c480a0a9b692",
+      "current_sha256": "be0dae63ded830933bd3e2c6e698f058e29f737cf6d02f948543c480a0a9b692",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/gameplay/tutorial_manager.gd",
+      "tip_sha256": "1b4c448f2bb91885b46e5e8d99822aa1b11a4e55bb83ce9c727d6bc17da94d8c",
+      "current_sha256": "1b4c448f2bb91885b46e5e8d99822aa1b11a4e55bb83ce9c727d6bc17da94d8c",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "tip_sha256": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+      "current_sha256": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/save/settings_manager.gd",
+      "tip_sha256": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e",
+      "current_sha256": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "tip_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "current_sha256": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+      "disposition": "merged_latest_runtime"
+    },
+    {
+      "path": "scripts/ui/main_menu.gd",
+      "tip_sha256": "bdbf693b1ad45420256bf5b1b97ed124a5b98e82e023eecec2adcf9f15a31560",
+      "current_sha256": "bdbf693b1ad45420256bf5b1b97ed124a5b98e82e023eecec2adcf9f15a31560",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "tip_sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3",
+      "current_sha256": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+      "disposition": "merged_latest_runtime"
+    },
+    {
+      "path": "scripts/ui/settings_menu.gd",
+      "tip_sha256": "a912ad2c295c16e62ebe9c9c4860dff132b0f0004f28f4e33292591b57559b8d",
+      "current_sha256": "a912ad2c295c16e62ebe9c9c4860dff132b0f0004f28f4e33292591b57559b8d",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "tip_sha256": "c4dc495dc606868de74237f18e33d39dcab125f0e63f64ca82fe7da210a5f96e",
+      "current_sha256": "c4dc495dc606868de74237f18e33d39dcab125f0e63f64ca82fe7da210a5f96e",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/utilities/scene_router.gd",
+      "tip_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "current_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/utilities/telemetry.gd",
+      "tip_sha256": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1",
+      "current_sha256": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "scripts/utilities/telemetry.gd.uid",
+      "tip_sha256": "3a956acae04ed11ff57587bac6584c0b527730985785208ba8f835ad2d619eb5",
+      "current_sha256": "3a956acae04ed11ff57587bac6584c0b527730985785208ba8f835ad2d619eb5",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/analytics/test_report.py",
+      "tip_sha256": "d5d3f769e2c3198cb765a076b186012694196c9a2d3f4e38ba1d487d000e7e51",
+      "current_sha256": "d5d3f769e2c3198cb765a076b186012694196c9a2d3f4e38ba1d487d000e7e51",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/commerce_analytics.test.mjs",
+      "tip_sha256": "fa2f179b1e2c209c4ed619b94887b59823c11224cf96d6c57eb6c0ecb9d9d5f8",
+      "current_sha256": "fa2f179b1e2c209c4ed619b94887b59823c11224cf96d6c57eb6c0ecb9d9d5f8",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/commerce_notifications.test.mjs",
+      "tip_sha256": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8",
+      "current_sha256": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/menu_load_test.gd",
+      "tip_sha256": "570b7d2794e50bc3b13b403f9b7fd408c1f8645ce61a4c5c5bb72fbe8808aa10",
+      "current_sha256": "570b7d2794e50bc3b13b403f9b7fd408c1f8645ce61a4c5c5bb72fbe8808aa10",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/settings_account_reference_test.gd",
+      "tip_sha256": "d0433ee8b9fc92c542f3579a9b98b408c7fd45ea659921813bd60b3f8212ef97",
+      "current_sha256": "d0433ee8b9fc92c542f3579a9b98b408c7fd45ea659921813bd60b3f8212ef97",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/telemetry_test.gd",
+      "tip_sha256": "ebc8daf7aa9fbd9f73042ef22eebbc7381d4639e959272953ed0dc009a8c5983",
+      "current_sha256": "ebc8daf7aa9fbd9f73042ef22eebbc7381d4639e959272953ed0dc009a8c5983",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tests/telemetry_test.tscn",
+      "tip_sha256": "b47b473faa44e8dc645714b0dc2a99feec19ee65c5499d38193c1458e8fa95d2",
+      "current_sha256": "b47b473faa44e8dc645714b0dc2a99feec19ee65c5499d38193c1458e8fa95d2",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/analytics/report.py",
+      "tip_sha256": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794",
+      "current_sha256": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/commerce/sandbox_preflight.py",
+      "tip_sha256": "048ed83da6f6ac79beb6edf7a0d5025584a292f6d8a444ae56d2c8823aa9fb71",
+      "current_sha256": "048ed83da6f6ac79beb6edf7a0d5025584a292f6d8a444ae56d2c8823aa9fb71",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/commerce/test_sandbox_preflight.py",
+      "tip_sha256": "113b190e251f2fd0e56e697f76f53ccb7c519b402c1b7d85c1302e231c221397",
+      "current_sha256": "113b190e251f2fd0e56e697f76f53ccb7c519b402c1b7d85c1302e231c221397",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/deploy_cloudflare.sh",
+      "tip_sha256": "4abbc645d5a2e994cc050d5002dfe4c81308fe4eff92157f5332054761ea356e",
+      "current_sha256": "4abbc645d5a2e994cc050d5002dfe4c81308fe4eff92157f5332054761ea356e",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/stage_web_analytics.py",
+      "tip_sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f",
+      "current_sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/sync_web_analytics.py",
+      "tip_sha256": "ca67b4c60bbb14aa53f9b08bccd4567e46571ed6bd1b33ebc868c85c2c9c6f66",
+      "current_sha256": "ca67b4c60bbb14aa53f9b08bccd4567e46571ed6bd1b33ebc868c85c2c9c6f66",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/test_web_shell_behaviour.mjs",
+      "tip_sha256": "3f8adaf834ce317aaa4f6ebc49504c9302c69d211b4929f54886aaee23ee5a25",
+      "current_sha256": "3f8adaf834ce317aaa4f6ebc49504c9302c69d211b4929f54886aaee23ee5a25",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/tests/test_stage_web_analytics.py",
+      "tip_sha256": "abd9f2651f56da4ca180827c35896767d386ec34c96a6c3cc45df6c16085ee56",
+      "current_sha256": "abd9f2651f56da4ca180827c35896767d386ec34c96a6c3cc45df6c16085ee56",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "tools/tests/web_analytics.test.mjs",
+      "tip_sha256": "327e226594b724ad76665023098cc0eaa4df5bd130a597940711c6909d08b7ef",
+      "current_sha256": "327e226594b724ad76665023098cc0eaa4df5bd130a597940711c6909d08b7ef",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/ANALYTICS.md",
+      "tip_sha256": "e256881ea419e09cea5d6334f048747eae4a009add820d65dc137444fd671dff",
+      "current_sha256": "e256881ea419e09cea5d6334f048747eae4a009add820d65dc137444fd671dff",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/migrations/0001_analytics.sql",
+      "tip_sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7",
+      "current_sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/src/analytics.js",
+      "tip_sha256": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+      "current_sha256": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/src/telemetry.js",
+      "tip_sha256": "ab6cc2b5bfb2a668fd1b4ad31a628a8e5a7647bb511b4ecd6c3dcc3d34b8a825",
+      "current_sha256": "ab6cc2b5bfb2a668fd1b4ad31a628a8e5a7647bb511b4ecd6c3dcc3d34b8a825",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/src/telemetry.test.mjs",
+      "tip_sha256": "14ecea75b03d41ded19b50e3eecfced21b33b4a386b5231b64988dd2fecc07e4",
+      "current_sha256": "14ecea75b03d41ded19b50e3eecfced21b33b4a386b5231b64988dd2fecc07e4",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/src/worker.js",
+      "tip_sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+      "current_sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/src/worker.test.mjs",
+      "tip_sha256": "e2be0c3138021ac10c34c69968441154c101e93160d71398fec93bf04e0e35ce",
+      "current_sha256": "e2be0c3138021ac10c34c69968441154c101e93160d71398fec93bf04e0e35ce",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/tests/analytics.test.mjs",
+      "tip_sha256": "fcaa1162f6b76b6ba37c9000456b362088598482c2aad02dcfdac68e9bd45fbe",
+      "current_sha256": "fcaa1162f6b76b6ba37c9000456b362088598482c2aad02dcfdac68e9bd45fbe",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web-host/wrangler.toml",
+      "tip_sha256": "fe40c287da4142d8e1f3ed27f36da75169a93ebb277534126f76f5ffd537d150",
+      "current_sha256": "fe40c287da4142d8e1f3ed27f36da75169a93ebb277534126f76f5ffd537d150",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web/ANALYTICS.md",
+      "tip_sha256": "06ba925009e76251c83afd5b737b35144ca2b7ca8bd265e2c9c33f0de2c13850",
+      "current_sha256": "06ba925009e76251c83afd5b737b35144ca2b7ca8bd265e2c9c33f0de2c13850",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web/analytics.js",
+      "tip_sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85",
+      "current_sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web/native/privacy.html",
+      "tip_sha256": "74fc27a2da447e828a0e757d8f5b715984e7f87bc8ea1c314c2dd094ccb83fb8",
+      "current_sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2",
+      "disposition": "separate_owner"
+    },
+    {
+      "path": "web/oauth-home.html",
+      "tip_sha256": "af9b21a0f5cb092171ce0edf0d665a320293c87ebb3948818f3b5ee01b2d4309",
+      "current_sha256": "af9b21a0f5cb092171ce0edf0d665a320293c87ebb3948818f3b5ee01b2d4309",
+      "disposition": "analytics_tip_preserved_exact"
+    },
+    {
+      "path": "web/oauth-privacy.html",
+      "tip_sha256": "2ea15b0f2e9455ccff96d9f2a9a01fb0a54bc2527bf9388b0cff30b26d31e6d0",
+      "current_sha256": "d043811ab05ec84b49866734cd4cd7f48bdf93b5951ebd8d965a6d7a45d6e411",
+      "disposition": "separate_owner"
+    }
+  ],
+  "generated_cache_exclusions": [
+    {
+      "path": "tests/analytics/__pycache__/test_report.cpython-314.pyc",
+      "reason": "Generated ignored Python bytecode, not source; historical foundation removal remains in Git. Current local cache untouched."
+    },
+    {
+      "path": "tools/analytics/__pycache__/report.cpython-314.pyc",
+      "reason": "Generated ignored Python bytecode, not source; historical foundation removal remains in Git. Current local cache untouched."
+    }
+  ],
+  "owned_files": {
+    "AGENTS.md": "7033ca65434c0f85ee955a1a20d1eb4942e7b3798e81df12ed3b2e2b3281a2fa",
+    "data/art/release_scope.json": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+    "docs/design-system/system.json": "aef4c03d4efb21d990fdeaa3d5934532273aa3bb9fe09703f718b0a98dfe4a71",
+    "docs/review/owner-playtest-fixes-20261023/hud.json": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+    "run_tests.sh": "df6ae4afa6b24345dbf91869a6c6d4824e31bed1d6ae20e8b4fbd1c31016ebb7",
+    "scripts/shaders/wardrobe_card_portrait.gdshader": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+    "scripts/ui/customize_premium.gd": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+    "scripts/ui/main_menu_premium.gd": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+    "scripts/ui/runner_hud.gd": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+    "scripts/ui/wardrobe_category_surface.gd": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+    "tests/chrome_reference_bridge_test.gd": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+    "tests/menu_composition_fidelity_test.gd": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+    "tests/reviewed_penguin_variants_test.gd": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+    "tests/runner_feedback_hud_test.gd": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+    "tests/runner_inrun_art_test.gd": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+    "tests/runner_repeat_play_ui_test.gd": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+    "tests/test_chrome_reference_export.py": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+    "tests/wardrobe_preview_flow_test.gd": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6",
+    "tools/qa/chrome_reference_export.py": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+    "tools/qa/visual_archive.md": "8a312112f769be7108f83da12171f7c7b3548cd97e1e91545337434ebc47f9eb",
+    "tools/art/.gitignore": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e",
+    "tools/qa/runner_day_course_game.gd.in": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f",
+    "tools/qa/runner_day_course_game.tscn.in": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc",
+    "tools/qa/runner_day_course_bridge.gd.in": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05",
+    "tools/qa/studio_viewer/.gdignore": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tools/release/verify_ios_profile_cms.c": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4",
+    "tools/release/android_read_upload_password.swift": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce",
+    "tools/release/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "tools/release/android_upload_keychain.swift": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb",
+    "tools/release/android_keychain_preflight.swift": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0",
+    "tools/release/engine_patches/emscripten-4.0.11-scissor-is-enabled.patch": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792",
+    "tools/release/engine_patches/godot-4.7.1-ios-disable-disk-capacity.patch": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88",
+    "tools/release/engine_patches/godot-4.7.1-webgl-readback-current-context.patch": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea",
+    "tools/release/engine_patches/godot-4.7.1-eval-main-thread.patch": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8",
+    "tools/dev/test_ios_simulator_scene_router.tscn": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2",
+    "tools/dev/test_ios_simulator_raster_profile.tscn": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523",
+    "tools/dev/ios_webview_host/Host.swift": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b",
+    "tools/dev/android_emulator_driver/metal_argument_buffers.c": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9",
+    "tools/dev/android_emulator_driver/setenv_fixture.c": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57",
+    "tools/dev/tests/local_commerce_test.tscn": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659"
+  },
+  "static_checks": {
+    "import_receipt_paths_reconciled": 4111,
+    "latest_R_changed_paths": 20,
+    "clean_three_way_files": 4,
+    "merge_conflicts": 0,
+    "latest_wardrobe_files_verified": 5,
+    "analytics_foundation_source_paths_checked": 80,
+    "foundation_is_ancestor": true,
+    "release_scope_hashes_passed": 140,
+    "python_ast_passed": 2,
+    "json_parse_passed": 3,
+    "shell_syntax": "bash -n run_tests.sh passed",
+    "owned_git_diff_check": "passed",
+    "test_registration": "telemetry and reviewed_penguin_variants both retained",
+    "design_kit": {
+      "status": "pass",
+      "sources": 8,
+      "bindings": 46,
+      "fonts": 2,
+      "assets": 12,
+      "roles": 9,
+      "contrast": {
+        "heading": 5.412146879731218,
+        "value": 14.32251223064724,
+        "body": 14.32251223064724,
+        "instruction": 14.774832857239415,
+        "caption": 5.583068407213712,
+        "progress": 8.646527058695437,
+        "primary_action": 3.283402578895783,
+        "secondary_action": 14.32251223064724,
+        "record": 6.282201489690139
+      },
+      "limitations": "Pillow reference checks; Godot layout, browser/device pixels and interaction acceptance remain separate."
+    },
+    "engine_browser_export_tests": "Not run: assignment static-only"
+  },
+  "semantics": [
+    "customize preserves latest wardrobe plus existing GuidanceArt preload; preload is compile dependency, not telemetry.",
+    "main_menu preserves fixed-height phone navigation shift and browser/native menu-ready telemetry.",
+    "Both telemetry and reviewed penguin test registrations retained.",
+    "Release-scope manifest combines correct runtime and analytics gameplay pins; all140 hashes match."
+  ],
+  "reference_media_retention": [
+    {
+      "path": "qa_shots/daily-ui-refinement-20261022/gallery/references/mobile-settings_gameplay.png",
+      "expected_sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+      "R_sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/daily-ui-refinement-20261022/gallery/references/mobile-controls.png",
+      "expected_sha256": "92b2ee8a8dfede8c62e37363729b178d296ba811a15d3cd0c7e142c4d9631f63",
+      "R_sha256": "92b2ee8a8dfede8c62e37363729b178d296ba811a15d3cd0c7e142c4d9631f63",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/title/arc-comparison.png",
+      "expected_sha256": "54484150f4c81ab036fa0a7b095a9a45ac4b122a11e0079169643e4e0c9fea64",
+      "R_sha256": "54484150f4c81ab036fa0a7b095a9a45ac4b122a11e0079169643e4e0c9fea64",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/daily-ice-heading-20261022/references-r2/reference-results-charm-phone.png",
+      "expected_sha256": "8bfc9aca56ee5aa7ad6629d50f99610105b0d01dec212ea2842254061cc5cc2e",
+      "R_sha256": "8bfc9aca56ee5aa7ad6629d50f99610105b0d01dec212ea2842254061cc5cc2e",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/results_daily_failed.jpg",
+      "expected_sha256": "36813bdc260229964aefc186e347fcab04d96c7e592d24f00a7e8c86de3ff1d8",
+      "R_sha256": "36813bdc260229964aefc186e347fcab04d96c7e592d24f00a7e8c86de3ff1d8",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/results_daily_success.jpg",
+      "expected_sha256": "9eaffeb7840237de00091bd2245ee7541acc82696b2c6a3c550d73db294d182c",
+      "R_sha256": "9eaffeb7840237de00091bd2245ee7541acc82696b2c6a3c550d73db294d182c",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/typography-polish-20261022/references/menu/reference-menu-430.png",
+      "expected_sha256": "bac94f877b32c351d2593153ea247b54619beafd8a630958faf8baf96ccaf224",
+      "R_sha256": "bac94f877b32c351d2593153ea247b54619beafd8a630958faf8baf96ccaf224",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/typography-polish-20261022/references/hud/reference-hud-objective-phone-r3.png",
+      "expected_sha256": "1c10835fdfa647dc6c9b5aff46b3e0700c56a44e016452ea25b214c1cf36ddba",
+      "R_sha256": "1c10835fdfa647dc6c9b5aff46b3e0700c56a44e016452ea25b214c1cf36ddba",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/main_menu.jpg",
+      "expected_sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+      "R_sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/runner_hud.jpg",
+      "expected_sha256": "a346678b60a7647dc816eea687300e0f7e0f1ae6931543ef5f8ee260135f5399",
+      "R_sha256": "a346678b60a7647dc816eea687300e0f7e0f1ae6931543ef5f8ee260135f5399",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "expected_sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+      "R_sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+      "expected_sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
+      "R_sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/wardrobe-hanger-reset/comparison/hanger-reference-current.png",
+      "expected_sha256": "ce179606f92f111e18056a2eba7a4323ec06789d2be4644bc18b9c6242467e21",
+      "R_sha256": "ce179606f92f111e18056a2eba7a4323ec06789d2be4644bc18b9c6242467e21",
+      "copied_to_A": false
+    },
+    {
+      "path": "qa_shots/wardrobe-footer-containment/comparison/desktop-parent-before-current.jpg",
+      "expected_sha256": "25ed0861c1747500853f5ee7995ac84c1e5d7059fc3cd07f8b6b9ad05aa72eb5",
+      "R_sha256": "25ed0861c1747500853f5ee7995ac84c1e5d7059fc3cd07f8b6b9ad05aa72eb5",
+      "copied_to_A": false
+    }
+  ],
+  "other_writers": [
+    "tools/release/prepare_web_release.py",
+    "tools/release/publish_web_candidate.py",
+    "web/native/privacy.html",
+    "web/oauth-privacy.html",
+    "publisher tests",
+    "canonical ledger"
+  ],
+  "remaining_gates": [
+    "Full applicable CI-equivalent local validation on combined source.",
+    "Final freeze/fingerprint after parallel writers finish.",
+    "Combined-source applicable visual QA; use references retained in R/shared restore.",
+    "Native/device/billing/live gates remain separate; no live operation performed."
+  ],
+  "attempts": [
+    {
+      "check": "analytics foundation preservation",
+      "first_result": "Generated ignored __pycache__ was incorrectly included as source and caused a diagnostic assertion.",
+      "correction": "Classified only two historical bytecode paths as generated caches; no source invariant weakened and caches untouched."
+    }
+  ],
+  "cleanup": "Temporary merge files removed automatically. Small reports and source patch retained. Originals, R, releases, credentials untouched. No commits, push, live calls, browser, engine or export."
+}

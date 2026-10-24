@@ -26,6 +26,7 @@ import zipfile
 from xml.parsers.expat import ExpatError
 
 from native_release import native_accounts_enabled, omitted_sdk_prefixes, validate_app_name, launch_edition, DEFERRED_SDK_PREFIXES, verify_ios_template_binding
+from native_release import IOS_ANALYTICS_DATA_TYPES, verify_native_analytics_binding
 from verify_ios_profile import certificate_fingerprint
 
 PROFILE_VERIFIER = Path(__file__).with_name("verify_ios_profile.py").resolve()
@@ -265,6 +266,8 @@ def _plist(path: Path) -> dict:
 def _identity(data: dict) -> None:
     validate_app_name(data.get("app_name"))
     launch_edition(data)
+    if type(data.get("native_analytics_enabled", False)) is not bool:
+        raise ValueError("Native analytics capability must be boolean")
     if "native_accounts_enabled" in data and type(data["native_accounts_enabled"]) is not bool:
         raise ValueError("Native accounts capability must be boolean")
     if data.get("native_accounts_enabled") is True and data.get("platform") != "ios":
@@ -296,6 +299,25 @@ def _native_account_configuration(receipt: dict, project: Path) -> None:
     if not section or any(section.group(1).splitlines().count(line) != 1 for line in
             ['deletion_enabled=true', 'auth_api_base="https://waddlewars.io"']):
         raise ValueError("Native account deletion and production auth origin must be enabled")
+
+
+def _analytics_manifest(path: Path) -> str:
+    """Require exactly the reviewed linked, nontracking analytics categories."""
+    manifest = _plist(path)
+    entries = manifest.get("NSPrivacyCollectedDataTypes")
+    fields = {"NSPrivacyCollectedDataType", "NSPrivacyCollectedDataTypeLinked",
+              "NSPrivacyCollectedDataTypeTracking", "NSPrivacyCollectedDataTypePurposes"}
+    if (manifest.get("NSPrivacyTracking") is not False
+            or manifest.get("NSPrivacyTrackingDomains", []) != []
+            or not isinstance(entries, list) or len(entries) != len(IOS_ANALYTICS_DATA_TYPES)
+            or any(not isinstance(entry, dict) or set(entry) != fields
+                   or entry["NSPrivacyCollectedDataTypeLinked"] is not True
+                   or entry["NSPrivacyCollectedDataTypeTracking"] is not False
+                   or entry["NSPrivacyCollectedDataTypePurposes"] != ["NSPrivacyCollectedDataTypePurposeAnalytics"]
+                   or not isinstance(entry["NSPrivacyCollectedDataType"], str) for entry in entries)
+            or {entry["NSPrivacyCollectedDataType"] for entry in entries} != set(IOS_ANALYTICS_DATA_TYPES.values())):
+        raise ValueError("Native analytics manifest must declare exact linked, nontracking Analytics data categories")
+    return sha256(path)
 
 
 def _candidate(candidate: Path) -> dict:
@@ -338,6 +360,13 @@ def _candidate(candidate: Path) -> dict:
     pcks = [name for name in artifacts if Path(name).name == PCK]
     if len(pcks) != 1:
         raise ValueError("Expected exactly one exported waddlewars.pck")
+    analytics_enabled = verify_native_analytics_binding(candidate / "project", receipt)
+    analytics_manifest = None
+    if analytics_enabled:
+        manifest_path = str(Path(pcks[0]).with_name("PrivacyInfo.xcprivacy"))
+        if manifest_path not in artifacts:
+            raise ValueError("Native analytics requires the frozen exported app privacy manifest")
+        analytics_manifest = _analytics_manifest(candidate / manifest_path)
     permission = receipt.get("ios_plist_policy")
     title = receipt.get("ios_display_name_policy")
     if (not isinstance(permission, dict) or permission.get("policy") != "no-camera-microphone-photo-library-v1"
@@ -360,6 +389,7 @@ def _candidate(candidate: Path) -> dict:
     return {"receipt": receipt, "receipt_sha256": receipt_sha256,
             "project_files": project_files, "pck_sha256": artifacts[pcks[0]], "pck_path": pcks[0],
             "ios_custom_template": ios_template,
+            "ios_analytics_manifest_sha256": analytics_manifest,
             "generated_uid_files": generated_uids, "supplemental_import_metadata_sha256": supplement_pin}
 
 
@@ -576,6 +606,8 @@ def _signed_app(app: Path, identity: dict, evidence: _Evidence, tools: dict[str,
         if not all(tokens.values()):
             raise ValueError("Required native billing/auth bridge tokens are missing")
     capacity_policy = identity.get("ios_engine_capability_policy")
+    analytics_enabled = identity.get("native_analytics_enabled", False)
+    analytics_manifest = _analytics_manifest(app / "PrivacyInfo.xcprivacy") if analytics_enabled else None
     capacity_checked = False
     if capacity_policy is not None:
         manifest = _plist(app / "PrivacyInfo.xcprivacy")
@@ -613,6 +645,8 @@ def _signed_app(app: Path, identity: dict, evidence: _Evidence, tools: dict[str,
             "minimum_ios_version": "15.0", "native_bridge_tokens_present": tokens,
             "launch_edition": launch_edition(identity),
             "native_accounts_enabled": native_accounts_enabled(identity),
+            "native_analytics_enabled": analytics_enabled,
+            "ios_analytics_manifest_sha256": analytics_manifest,
             "native_clerk_issuer": identity.get("native_clerk_issuer"),
             "storekit_auth_frameworks_linked": not offline_mvp or native_accounts_enabled(identity),
             "deferred_native_sdks_absent": offline_mvp and not native_accounts_enabled(identity),
@@ -652,6 +686,9 @@ def verify_archive(candidate: Path, archive: Path, evidence: Path, *, team_id: s
         files = _files(before)
         if files.get(PCK) != frozen["pck_sha256"]:
             raise ValueError("Archived waddlewars.pck differs from frozen exported runtime")
+        if (frozen["ios_analytics_manifest_sha256"] is not None
+                and files.get("PrivacyInfo.xcprivacy") != frozen["ios_analytics_manifest_sha256"]):
+            raise ValueError("Archived analytics privacy manifest differs from frozen export")
         installed_profile = _regular(installed_profile, limit=MAX_METADATA_BYTES)
         profile_sha256 = _pin(profile_sha256, "Installed profile SHA256")
         if sha256(installed_profile) != profile_sha256:
@@ -784,6 +821,8 @@ def verify_ipa(ipa: Path, archive: Path, archive_receipt: Path, evidence: Path, 
         if (frozen["receipt_sha256"] != source.get("candidate_receipt_sha256")
                 or launch_edition(frozen["receipt"]) != launch_edition(source)
                 or native_accounts_enabled(frozen["receipt"]) != native_accounts_enabled(source)
+                or frozen["receipt"].get("native_analytics_enabled", False) != source.get("native_analytics_enabled", False)
+                or frozen["ios_analytics_manifest_sha256"] != source.get("ios_analytics_manifest_sha256")
                 or frozen["receipt"].get("native_clerk_issuer") != source.get("native_clerk_issuer")
                 or frozen["supplemental_import_metadata_sha256"] != source.get("supplemental_import_metadata_sha256")
                 or frozen["generated_uid_files"] != source.get("generated_uid_files", {})

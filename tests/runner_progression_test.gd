@@ -145,19 +145,66 @@ func _test_player_action_wiring() -> void:
 	add_child(game)
 	game.player = RunnerPlayer.new()
 	game.add_child(game.player)
+	game.player.setup({})
 	game.missions = _assign(["jump_run","slide_run","lane_run"],1.0)
 	game.running = true
 	game._presentation_started = true
 	game._connect_player()
 	game.player.set_input_enabled(true)
 	game.player.slide()
-	_check(game.missions.rows()[1]["done"], "real player slide action progresses mission through game wiring")
+	_check(not game.missions.rows()[1]["done"] and game.missions.rows()[1]["current"] == 0,
+		"slide input alone never earns an obstacle challenge")
 	game.player.jump()
-	_check(game.missions.rows()[0]["done"], "real player jump action progresses mission through game wiring")
+	_check(not game.missions.rows()[0]["done"] and game.missions.rows()[0]["current"] == 0,
+		"jump input alone never earns an obstacle challenge")
+	# Use the actual player capsule and production clearance scanner. A signal
+	# emitted by the test itself would not prove the obstacle was really dodged.
+	var low := _mission_obstacle(game, "low", 0.0, 0.8)
+	game.player.position = Vector3(0.0, 1.4, 2.0)
+	game.player._scan_near_miss(0.01)
+	game.player.position.z = 0.0
+	game.player._scan_near_miss(0.01)
+	_check(not game.missions.rows()[0]["done"], "jump challenge waits for the obstacle trailing edge")
+	game.player.position.z = -1.4
+	game.player._scan_near_miss(0.01)
+	_check(game.missions.rows()[0]["done"] and not game.missions.rows()[1]["done"],
+		"real low-obstacle clearance advances only jump mission through game wiring")
+	game.player._scan_near_miss(0.01)
+	_check(Progression.get_stat("runner_missions_done") == 1,
+		"repeated scan cannot award the same obstacle twice")
+	low.free()
+	game.player._advance_vertical(2.0)
+	game.player.slide()
+	var bar := _mission_obstacle(game, "bar", 0.95, 1.6)
+	game.player.position = Vector3(0.0, 0.0, 2.0)
+	game.player._scan_near_miss(0.01)
+	game.player.position.z = 0.0
+	game.player._scan_near_miss(0.01)
+	_check(not game.missions.rows()[1]["done"], "slide challenge waits for the obstacle trailing edge")
+	game.player.position.z = -1.4
+	game.player._scan_near_miss(0.01)
+	_check(game.missions.rows()[1]["done"],
+		"real overhead-barrier clearance advances slide mission through game wiring")
+	bar.free()
 	game.player.move_lane(1)
-	_check(game.missions.stars()==1 and Progression.get_stat("runner_missions_done")==3, "real lane action clears set through game wiring")
+	_check(game.missions.stars()==1 and Progression.get_stat("runner_missions_done")==3,
+		"real lane action completes board after both obstacle-clear challenges")
 	game.running = false
 	game.free()
+
+
+func _mission_obstacle(parent: Node3D, kind: String, bottom: float, top: float) -> Area3D:
+	var hazard := Area3D.new()
+	parent.add_child(hazard)
+	hazard.add_to_group(RunnerConfig.GROUP_HAZARD)
+	hazard.set_meta("kind", kind)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.3, top - bottom, 1.6)
+	shape.shape = box
+	shape.position.y = (top + bottom) * 0.5
+	hazard.add_child(shape)
+	return hazard
 
 
 func _test_clock_and_real_events() -> void:

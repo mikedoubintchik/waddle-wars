@@ -47,6 +47,7 @@ func _ready() -> void:
 		var hud := RunnerHUD.new()
 		viewport.add_child(hud)
 		hud.setup()
+		await _check_compact_challenge_rows(hud, shape)
 		var typed_rows := [
 			{"id":"x2","kind":RunnerMissions.Kind.MULTIPLIER_RUN,"mult":4,"text":"Run 650 m at x4 or better in one run","current":0,"target":650},
 			{"id":"fish","kind":RunnerMissions.Kind.FISH_TOTAL,"text":"Collect 400 fish","current":13,"target":400},
@@ -241,6 +242,55 @@ func _ready() -> void:
 	get_tree().quit(1 if _failed > 0 else 0)
 
 
+func _check_compact_challenge_rows(hud: RunnerHUD, shape: Vector2i) -> void:
+	var rows := [
+		{"id":"owner_distance", "kind":RunnerMissions.Kind.DISTANCE_TOTAL,
+			"text":"Run 600 m in total", "current":37, "target":600, "scope":"Across runs"},
+		{"id":"owner_fish", "kind":RunnerMissions.Kind.FISH_TOTAL,
+			"text":"Collect 80 fish in total", "current":9, "target":80, "scope":"Across runs"},
+		{"id":"owner_jump", "kind":RunnerMissions.Kind.JUMP_TOTAL,
+			"text":"Jump over 15 obstacles in total", "current":0, "target":15, "scope":"Across runs"}]
+	hud.set_missions(rows)
+	for frame: int in 6: await get_tree().process_frame
+	var portrait := shape.y > shape.x
+	var inner := hud._mission_panel.get_global_rect().grow(-18.0 * hud._hud_scale)
+	for index: int in (1 if portrait else 3):
+		var title := hud._mission_labels[index]
+		var count := hud._mission_pcts[index]
+		var head := title.get_parent() as Control
+		var row := hud._mission_rows[index]
+		var groove := hud._mission_bars[index].get_parent() as Control
+		_check(inner.encloses(title.get_global_rect()) and inner.encloses(count.get_global_rect())
+			and title.get_visible_line_count() == title.get_line_count()
+			and not title.get_global_rect().intersects(count.get_global_rect()),
+			"owner challenge title and count stay complete and enclosed " + str(shape) + " row" + str(index))
+		if portrait:
+			_check(count.get_global_rect().position.y >= title.get_global_rect().end.y
+				and hud._mission_next_labels[index].is_visible_in_tree()
+				and hud._mission_next_labels[index].get_global_rect().end.y <= count.get_global_rect().position.y,
+				"phone preserves readable scope and count fallback " + str(shape))
+		else:
+			# This owner's short fish row must fit inline; long goal fixtures below
+			# retain the full-width fallback without shrinking accepted type.
+			if index == 1:
+				_check(title.text == "80 fish total" and count.text == "9 / 80"
+					and count.get_parent() == head and title.get_line_count() == 1
+					and count.get_global_rect().position.x >= title.get_global_rect().end.x
+					and absf(count.get_global_rect().get_center().y - title.get_global_rect().get_center().y) <= 1.0,
+					"desktop places exact9/80 beside80 fish total " + str(shape))
+			if count.get_parent() == head:
+				_check(absf(groove.get_global_rect().position.y - head.get_global_rect().end.y
+					- row.get_theme_constant("separation")) <= 1.0,
+					"inline challenge bar directly follows title and count " + str(shape) + " row" + str(index))
+				_check(hud._mission_footers[index].visible == (index == 0),
+					"only focused inline row reserves scope space " + str(shape) + " row" + str(index))
+			if index > 0:
+				var previous := hud._mission_rows[index - 1]
+				_check(row.get_global_rect().position.y - previous.get_global_rect().end.y
+					>= floorf(16.0 * hud._hud_scale) - 1.0,
+					"three challenge groups retain clear vertical margins " + str(shape) + " row" + str(index))
+
+
 func _present_goal(hud: RunnerHUD, rows: Array, index: int) -> void:
 	# The accepted phone HUD displays the first unfinished goal, while desktop
 	# displays the board. Advance real completion state so every row is measured
@@ -277,7 +327,7 @@ func _present_goal(hud: RunnerHUD, rows: Array, index: int) -> void:
 func _test_compact_mission_titles() -> void:
 	var expected := {
 		"dist_run":"RUN 2,200 m", "dist_total":"RUN 10,000 m", "clean_run":"DODGE 1,400 m",
-		"multi_run":"RUN 650 m AT x4+", "fish_total":"COLLECT 400 FISH TOTAL", "fish_run":"COLLECT 90 FISH THIS RUN",
+		"multi_run":"RUN 650 m AT x4+", "fish_total":"400 FISH TOTAL", "fish_run":"90 FISH THIS RUN",
 		"jump_total":"JUMP OVER 100 OBSTACLES", "jump_run":"JUMP OVER 14 OBSTACLES", "slide_total":"SLIDE UNDER 80 BARRIERS",
 		"slide_run":"SLIDE UNDER 10 BARRIERS", "lane_total":"220 LANE CHANGES", "lane_run":"40 LANE CHANGES",
 		"near_total":"25 NEAR MISSES", "near_run":"3 NEAR MISSES", "power_total":"USE 30 POWER-UPS",

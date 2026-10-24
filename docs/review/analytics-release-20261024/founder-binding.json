@@ -1,0 +1,35 @@
+{
+  "assignment": "WW-ANALYTICS-FOUNDER-BINDING r1",
+  "changes": [
+    {
+      "path": "scripts/characters/reviewed_penguin_variants.gd",
+      "old": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+      "new": "8ff3630fd82f1444f1de6ae2975baa74591ce98c2400fd0b4f4ccfb938ecb903",
+      "basis": "Accepted retained source; runner_game adds reviewed telemetry lifecycle only"
+    },
+    {
+      "path": "scripts/characters/penguin_visual.gd",
+      "old": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+      "new": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
+      "basis": "Accepted retained source; runner_game adds reviewed telemetry lifecycle only"
+    },
+    {
+      "path": "scripts/runner/runner_player.gd",
+      "old": "d069433988aacea3af242c94ab40db8b1d4e402995cbdfa975104d12dcd52336",
+      "new": "9cc933bba8bc4bd5f7f36e9d144c3fbbddd1b049d83c2fecb4c3f5a7494ec341",
+      "basis": "Accepted retained source; runner_game adds reviewed telemetry lifecycle only"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "old": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+      "new": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+      "basis": "Accepted retained source; runner_game adds reviewed telemetry lifecycle only"
+    }
+  ],
+  "binding_sha256": "9fe598921414a50e31b4173e2456d8dcf8f8b27b0d9e3873267cb97741ede418",
+  "helper_sha256": "b59daf2810a34c2f489def4168bfa03ff8823220a783cd6497be5698c60bb325",
+  "trail_sha256": "f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173",
+  "candidate_only": true,
+  "production_ready": false,
+  "checks": "Pending scoped tests; no activation"
+}

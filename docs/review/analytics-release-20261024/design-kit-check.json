@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "sources": 8,
+  "bindings": 46,
+  "fonts": 2,
+  "assets": 12,
+  "roles": 9,
+  "contrast": {
+    "heading": 5.412146879731218,
+    "value": 14.32251223064724,
+    "body": 14.32251223064724,
+    "instruction": 14.774832857239415,
+    "caption": 5.583068407213712,
+    "progress": 8.646527058695437,
+    "primary_action": 3.283402578895783,
+    "secondary_action": 14.32251223064724,
+    "record": 6.282201489690139
+  },
+  "limitations": "Pillow reference checks; Godot layout, browser/device pixels and interaction acceptance remain separate."
+}

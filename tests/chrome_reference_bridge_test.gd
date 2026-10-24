@@ -363,7 +363,10 @@ func _test_outfit_fixtures() -> void:
 		game.add_child(game.chaser)
 		game.player = RunnerPlayer.new()
 		game.add_child(game.player)
-		game.player.setup(game._player_visual_config())
+		# Every outfit stage enters the real RunnerGame.restart path below.
+		# Keep only its required old-player placeholder: constructing a renderer
+		# here immediately destroys it before its first frame and can leave a dummy
+		# renderer material update targeting the discarded per-instance material.
 		game.camera = Camera3D.new()
 		game.add_child(game.camera)
 		game.camera.position = Vector3(0.5, 3.5, 6.0)
@@ -376,6 +379,9 @@ func _test_outfit_fixtures() -> void:
 		var previous_scene := get_tree().current_scene
 		get_tree().current_scene = game
 		await fixture._stage_runner(game, route, Time.get_ticks_msec() + 7000, 7)
+		_check(game.player._visual != null and game.player._visual.has_reviewed_runner_backend()
+			and game.player._visual.is_reviewed_runner_visible(),
+			route + ": real restart initializes the visible reviewed gameplay renderer")
 		var original_camera := game.camera_at_restart
 		_check(get_tree().paused and game.elapsed >= 2.25 and game.player.distance >= 33.75
 			and game.player.powerups.is_empty() and not game._dead,

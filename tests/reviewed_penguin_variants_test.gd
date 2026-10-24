@@ -223,16 +223,28 @@ func _body_color(image: Image, uv: Vector2) -> Color:
 	return _uv_pixel(image, Vector2i(8 + roundi(uv.x * 624.0), 8 + roundi(uv.y * 1008.0)))
 
 
+func _detached_base_pixels(image: Image) -> Image:
+	# The headless renderer may return its stored Image directly. Test-side
+	# format conversion must never modify the source we are testing. Compare
+	# identical RGBA8 base-pixel encodings, while separately checking raw source
+	# bytes and variant mipmaps below.
+	var pixels := image.duplicate() as Image
+	if pixels.is_compressed():
+		_check(pixels.decompress() == OK, "species pixel fixture decompresses copied image")
+	pixels.clear_mipmaps()
+	pixels.convert(Image.FORMAT_RGBA8)
+	return pixels
+
+
 func _test_reference_species_markings() -> void:
 	var model := (load("res://assets/art/characters/runner_penguin_v1.glb") as PackedScene).instantiate() as Node3D
 	var body := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var original := body.get_active_material(0) as StandardMaterial3D
-	var source := original.albedo_texture.get_image()
-	var source_bytes := source.get_data()
-	if source.is_compressed():
-		source.decompress()
-	source.clear_mipmaps()
-	source.convert(Image.FORMAT_RGBA8)
+	var source_image := original.albedo_texture.get_image()
+	var source_bytes := source_image.get_data()
+	var source := _detached_base_pixels(source_image)
+	_check(original.albedo_texture.get_image().get_data() == source_bytes,
+		"pixel fixture preparation preserves original imported texture bytes")
 	var mesh := body.mesh
 	var head := Node3D.new()
 	model.add_child(head)
@@ -240,7 +252,8 @@ func _test_reference_species_markings() -> void:
 	for species: String in ["adelie", "gentoo", "chinstrap", "king"]:
 		var state := Variants.apply(_look(species), model, head)
 		var material := body.get_active_material(0) as StandardMaterial3D
-		var image := material.albedo_texture.get_image()
+		var variant_image := material.albedo_texture.get_image()
+		var image := _detached_base_pixels(variant_image)
 		_check(state.ok and state.recolored and state.reference == Variants.SPECIES_REFERENCES[species]
 			and ResourceLoader.exists(state.reference), species + " uses existing approved wardrobe reference")
 		_check(body.mesh == mesh and material.normal_texture == original.normal_texture
@@ -248,7 +261,7 @@ func _test_reference_species_markings() -> void:
 			and material.metallic_texture == original.metallic_texture
 			and original.albedo_texture.get_image().get_data() == source_bytes,
 			species + " leaves source geometry and PBR maps immutable")
-		_check(image.has_mipmaps() and Variants._species_textures.size() <= Variants.SPECIES_CACHE_LIMIT,
+		_check(variant_image.has_mipmaps() and Variants._species_textures.size() <= Variants.SPECIES_CACHE_LIMIT,
 			species + " has mipmapped pigment within two-texture LRU")
 		for rectangle: Rect2i in [Rect2i(648, 520, 168, 240), Rect2i(832, 520, 168, 240), Rect2i(0, 0, 8, 1024)]:
 			_check(image.get_region(rectangle).get_data() == source.get_region(rectangle).get_data(),

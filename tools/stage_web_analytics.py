@@ -6,7 +6,7 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('analytics.js', 'oauth-home.html', 'oauth-privacy.html', 'native/privacy.html')
+FILES = ('analytics.js', 'oauth-home.html', 'oauth-privacy.html', 'native/privacy.html', 'native/delete-data.html')
 
 def stage(destination: Path, build: str) -> None:
     if not re.fullmatch(r'[a-zA-Z0-9._-]{1,64}', build):

@@ -163,11 +163,22 @@ func _test_quick_retry_and_replacement() -> void:
 	game._dead = true
 	game.hud.show_game_over({"score": 0})
 	old_overlay = game.hud._game_over
+	var old_amount := old_overlay.find_child("ResultsFishBanked", true, false) as Label
+	_check(old_amount != null, "replacement fixture includes the banked fish receipt")
+	var old_amount_ref: WeakRef = weakref(old_amount)
+	# A theme refresh queued just before Retry must not dereference the removed
+	# result page or interfere with alignment on its replacement.
+	if old_amount != null:
+		old_amount.theme_changed.emit()
 	game.hud.show_game_over({"score": 5})
 	game.hud._on_results_cover_ready(old_overlay)
 	_check(game.visible and not game._world_covered, "replaced result rejects old overlay identity")
 	await get_tree().create_timer(0.26).timeout
 	_check(game._world_covered, "current replacement cover still completes")
+	var current_receipt := game.hud._game_over.find_child("ResultsBankedOpticalRow", true, false) as Control
+	_check(old_amount_ref.get_ref() == null and current_receipt != null
+		and current_receipt.has_meta("fish_ink_rect") and current_receipt.has_meta("number_ink_rect"),
+		"queued old theme notification leaves a fully aligned replacement receipt")
 	game.hud.hide_game_over()
 	_check(game.visible and not game._world_covered, "hide results restores before overlay free")
 	# Missing art cannot prove an opaque cover.

@@ -26,6 +26,7 @@ const CONTENT_TYPES = {
   webmanifest: 'application/manifest+json',
   webp: 'image/webp',
   avif: 'image/avif',
+  svg: 'image/svg+xml',
 };
 
 // The engine and its data change on every deploy and carry no version in their
@@ -37,6 +38,7 @@ const CONTENT_TYPES = {
 // what the player was running. Revalidation is only affordable because of the
 // If-None-Match handling below: without it, every reload re-downloads ~38 MB.
 function cacheControl(key) {
+  if (/^app-store-badge-[0-9a-f]{8}\.svg$/.test(key)) return 'public, max-age=31536000, immutable';
   if (/^oauth-feature(?:-720)?-[0-9a-f]{8}\.(?:avif|webp)$/.test(key)) return 'public, max-age=31536000, immutable';
   if (key.endsWith('.png')) return 'public, max-age=86400';
   // The entry document names the versioned pack URL, so holding a stale copy

@@ -1,0 +1,9 @@
+{
+  "assignment": "WW-ANALYTICS-DUSK-DISPOSITION r1",
+  "disposition": "accepted_existing_diagnostic_limitation",
+  "prior_report_sha256": "2264ecc15296fbbbd18287a123f20cfea442a8e9687266532b3c8749ee2e663c",
+  "current_report_sha256": "735f17fea38944603555888eb5086fbabca18c01fd201767f0901804427f5223",
+  "evidence": "All six result rows, camera, MSAA, lighting, geometry/material probes and validity match prior report. Seven embedded plus six supporting rendering sources match accepted R. Analytics-only lifecycle/default changes. Prior release disposition retained coverage=false.",
+  "limitation": "Not exhaustive warmup coverage or hitch elimination.",
+  "action": "No correction/rerun warranted; remaining release gates required."
+}

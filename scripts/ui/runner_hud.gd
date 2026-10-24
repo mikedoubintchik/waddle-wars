@@ -312,6 +312,7 @@ var _guidance_skip: GuidanceSkipButton = null
 var _guidance_model: Dictionary = {}
 var _guidance_layout_queued: bool = false
 var _mission_next_labels: Array[Label] = []
+var _mission_footers: Array[BoxContainer] = []
 var _mission_scopes := PackedStringArray()
 var _next_mission_index: int = -1
 
@@ -856,6 +857,7 @@ func _update_next_objective() -> void:
 		if marker.visible:
 			marker.text = _mission_scopes[index]
 			marker.accessibility_name = _mission_scopes[index]
+		_fit_mission_row(index)
 
 
 ## Card face for a HUD panel. Uses the game's shared baked card texture, so a
@@ -919,7 +921,9 @@ func _build_headline() -> void:
 	card.add_child(_top_box)
 
 	var view := _hud_design_rect()
-	var stat_width := (200.0 if view.x < NARROW_WIDTH * s else (196.0 if view.y > view.x else 218.0)) * s
+	# 212px fits the full “999 km” extreme in the reference66px type; the
+	# complete portrait card stays within the reserved540px headline width.
+	var stat_width := (212.0 if view.x < NARROW_WIDTH * s or view.y > view.x else 218.0) * s
 	_distance_label = _stat_pair(_top_box, "Distance", 66.0 * s, "0 m", stat_width)
 	_distance_caption = _distance_label.get_parent().get_child(1) as Label
 	_distance_caption.name = "RunnerDistanceCaption"
@@ -1224,7 +1228,7 @@ func _build_missions() -> void:
 	_root.add_child(_mission_panel)
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", int(maxf(GAP_S * s, 4.0)))
+	column.add_theme_constant_override("separation", int(maxf(16.0 * s, 8.0)))
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mission_panel.add_child(column)
 
@@ -1302,6 +1306,7 @@ func _build_missions() -> void:
 		next_label.hide()
 		footer.add_child(next_label)
 		footer.add_child(pct)
+		_mission_footers.append(footer)
 		_mission_next_labels.append(next_label)
 		_mission_scopes.append("")
 
@@ -1322,25 +1327,45 @@ func _build_missions() -> void:
 		_mission_done.append(false)
 
 
-## Large real totals must not squeeze an indivisible distance/unit into the
-## counter. Keep the normal reference row, moving its count below only when
-## the longest intact title word cannot fit beside that exact count.
+## Fit whole title and exact count beside each other when desktop has room.
+## Phones and long values retain a readable second line; never squeeze a word
+## or shrink type to force the compact shape. Scope precedes inline rows so
+## their progress bar sits directly beneath title/count without a blank footer.
 func _fit_mission_row(index: int) -> void:
 	if index >= _mission_labels.size(): return
 	var title := _mission_labels[index]
 	var head := title.get_parent() as BoxContainer
 	if head.size.x <= 0.0: return
+	var row := _mission_rows[index] as VBoxContainer
+	var counter := _mission_pcts[index]
+	var marker := _mission_next_labels[index]
+	var footer := _mission_footers[index]
+	var portrait := _layout != null and _layout.is_portrait()
+	var separation := float(head.get_theme_constant("separation"))
 	var check_width := _mission_marks[index].get_combined_minimum_size().x if _mission_marks[index].visible else 0.0
-	var available := maxf(head.size.x - check_width - head.get_theme_constant("separation"), 1.0)
-	var height := GuidanceArt.text_height(title, available)
+	var count_width := counter.get_combined_minimum_size().x if counter.visible else 0.0
+	var title_width := title.get_theme_font("font").get_string_size(title.text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x
+	var needed := title_width + (count_width + separation if counter.visible else 0.0) \
+		+ (check_width + separation if _mission_marks[index].visible else 0.0)
+	var inline_count := not portrait and needed <= head.size.x
+	var destination: BoxContainer = head if inline_count else footer
+	if counter.get_parent() != destination:
+		counter.reparent(destination, false)
+		if inline_count: head.move_child(counter, 1)
+	counter.size_flags_horizontal = Control.SIZE_SHRINK_END
+	counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER if inline_count else Control.SIZE_SHRINK_END
+	footer.vertical = portrait
+	footer.alignment = BoxContainer.ALIGNMENT_END
+	footer.add_theme_constant_override("separation", roundi((2.0 if portrait else 10.0) * _hud_scale))
+	footer.visible = marker.visible or (counter.visible and not inline_count)
+	var footer_index := 0 if inline_count else 1
+	if footer.get_index() != footer_index: row.move_child(footer, footer_index)
+	var available := head.size.x - (check_width + separation if _mission_marks[index].visible else 0.0)
+	if inline_count and counter.visible: available -= count_width + separation
+	var height := GuidanceArt.text_height(title, maxf(available, 1.0))
 	if not is_equal_approx(title.custom_minimum_size.y, height):
 		title.custom_minimum_size.y = height
-	# Phone scope gets the full ink width. Counts on their own row cannot
-	# turn ACROSS RUNS into a tiny two-line stub as actual totals grow.
-	var footer := _mission_pcts[index].get_parent() as BoxContainer
-	footer.vertical = _layout != null and _layout.is_portrait()
-	footer.add_theme_constant_override("separation", roundi((2.0 if footer.vertical else 10.0) * _hud_scale))
-	_mission_pcts[index].size_flags_horizontal = Control.SIZE_SHRINK_END
 
 
 ## Recessed thin channel with a progress fill inside it, the same material as
@@ -1704,7 +1729,7 @@ func _relayout() -> void:
 	var safe_bottom := _layout.safe_insets.w
 	var narrow := width < NARROW_WIDTH * s
 	if _distance_label != null:
-		var stat_width := (200.0 if narrow else (196.0 if _layout.is_portrait() else 218.0)) * s
+		var stat_width := (212.0 if narrow or _layout.is_portrait() else 218.0) * s
 		_distance_label.custom_minimum_size.x = stat_width
 		_score_label.custom_minimum_size.x = stat_width
 		_set_headline_value(_distance_label, maxi(_shown_distance, 0), true)
@@ -2530,9 +2555,9 @@ static func compact_mission_title(entry: Dictionary) -> String:
 		RunnerMissions.Kind.MULTIPLIER_RUN:
 			return "RUN %s m AT x%d+" % [target, int(entry.get("mult", 2))]
 		RunnerMissions.Kind.FISH_TOTAL:
-			return "COLLECT %s FISH TOTAL" % target
+			return "%s FISH TOTAL" % target
 		RunnerMissions.Kind.FISH_RUN:
-			return "COLLECT %s FISH THIS RUN" % target
+			return "%s FISH THIS RUN" % target
 		RunnerMissions.Kind.JUMP_TOTAL, RunnerMissions.Kind.JUMP_RUN:
 			return "JUMP OVER %s OBSTACLES" % target
 		RunnerMissions.Kind.SLIDE_TOTAL, RunnerMissions.Kind.SLIDE_RUN:
@@ -3320,8 +3345,11 @@ func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 	optical.custom_minimum_size = Vector2(maxf(128.0, receipt.get_combined_minimum_size().x + 70.0),
 		maxf(56.0, receipt.get_combined_minimum_size().y))
 	bank.custom_minimum_size.x = optical.custom_minimum_size.x
-	optical.resized.connect(_align_reward_ink.bind(optical, receipt, fish))
-	receipt.theme_changed.connect(_align_reward_ink.bind(optical, receipt, fish), CONNECT_DEFERRED)
+	# Theme notifications can remain queued after Retry replaces the result page.
+	# Bind weak references so a freed Control never reaches a typed callback.
+	var align_reward := _align_reward_ink_if_alive.bind(weakref(optical), weakref(receipt), weakref(fish))
+	optical.resized.connect(align_reward)
+	receipt.theme_changed.connect(align_reward, CONNECT_DEFERRED)
 	var banked_caption := _result_text(bank, "ResultsBankedCaption", "BANKED", 22, true)
 	banked_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var rewards: Dictionary = summary.get("mission_rewards", {})
@@ -3335,11 +3363,20 @@ func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 		_result_text(lines, "ResultsBoardReward", detail, 24, true)
 
 
+func _align_reward_ink_if_alive(row_ref: WeakRef, amount_ref: WeakRef, art_ref: WeakRef) -> void:
+	var row := row_ref.get_ref() as Control
+	var amount := amount_ref.get_ref() as Label
+	var art := art_ref.get_ref() as TextureRect
+	if row == null or amount == null or art == null:
+		return
+	_align_reward_ink(row, amount, art)
+
+
 ## Center the visible numeral ink with trimmed fish art, rather than centering
 ## their unrelated transparent rectangles. Label text remains native/accessibly
 ## exact; digit glyph metrics come from the same loaded Lilita font it draws.
 func _align_reward_ink(row: Control, amount: Label, art: TextureRect) -> void:
-	if not is_instance_valid(row) or not is_instance_valid(amount) or row.size.x <= 0.0:
+	if not is_instance_valid(row) or not is_instance_valid(amount) or not is_instance_valid(art) or row.size.x <= 0.0:
 		return
 	var font := amount.get_theme_font("font")
 	var points := amount.get_theme_font_size("font_size")

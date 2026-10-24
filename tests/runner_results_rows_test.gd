@@ -1,10 +1,17 @@
 extends Node
-## Full completed-mission labels survive responsive results layout.
+## Compact completion receipts preserve full accessible objectives and reachable actions.
 
 var _passes := 0
 var _failures := 0
 
 func _ready() -> void:
+	var original_window_size := get_window().size
+	var original_touch := GameConfig.force_touch
+	# Headless OS windows report a 64x64 placeholder, not a supported game
+	# output. Start at the shipped 1600x900 desktop window before creating UI;
+	# the explicit 1280x720 case below preserves smaller-window coverage.
+	get_window().size = Vector2i(1600, 900)
+	GameConfig.force_touch = false
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(1920, 1080)
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -12,49 +19,98 @@ func _ready() -> void:
 	var hud := RunnerHUD.new()
 	viewport.add_child(hud)
 	hud.setup()
-	var missions := PackedStringArray(["Run 250 m at x2 or better in one run", "Collect 60 fish in one run"])
+	var missions := PackedStringArray(["Run 250 m at x2 or better in one run", "Collect 60 fish in one run", "Slide under 8 barriers"])
+	var captions := PackedStringArray(["RUN 250 m", "60 FISH THIS RUN"])
 	hud.show_game_over({"distance":363.0, "fish":27, "score":1038,
 		"best":6692, "missions":missions})
 	var original: Array[Label] = hud._results_mission_labels.duplicate()
-	for shape: Vector2i in [Vector2i(1920,1080), Vector2i(1080,1920), Vector2i(792,1408)]:
+	for mapping: Dictionary in [
+		{"logical":Vector2i(1920,1080), "output":Vector2i(1600,900)},
+		{"logical":Vector2i(1920,1080), "output":Vector2i(1280,720)},
+		{"logical":Vector2i(1080,1920), "output":Vector2i(540,960)},
+		{"logical":Vector2i(792,1408), "output":Vector2i(360,640)},
+	]:
+		var shape: Vector2i = mapping.logical
+		get_window().size = mapping.output
 		viewport.size = shape
+		GameConfig.force_touch = shape.y > shape.x
 		hud._relayout()
-		for frame: int in 3:
+		for frame: int in 6:
 			await get_tree().process_frame
-		var tag := "%dx%d_" % [shape.x, shape.y]
-		_check(hud._results_mission_labels == original, tag + "rotation_preserves_mission_nodes")
-		_check(hud._results_mission_labels.size() == missions.size(), tag + "one_label_per_completed_mission")
-		for i: int in missions.size():
+		var tag := "%s at %s " % [shape, mapping.output]
+		var ratio := float(mapping.output.x) / float(shape.x)
+		_check(hud._results_mission_labels == original, tag + "rotation preserves receipt nodes")
+		_check(hud._results_mission_labels.size() == 2, tag + "completed board uses two compact visible chips")
+		var panel := hud._game_over.find_child("ResultsChallengePanel", true, false) as Control
+		_check(panel.accessibility_name == "Completed goals: " + "; ".join(missions),
+			tag + "all three full completed objectives retained accessibly")
+		var heading := panel.find_child("ResultsChallengeHeading", true, false) as Label
+		_check(heading != null and heading.text == "3 GOALS CLEARED",
+			tag + "completion count includes the third condensed objective")
+		for i: int in 2:
 			var label := hud._results_mission_labels[i]
-			# Results typography scales against the authored 1080-unit canvas.
-			# Fixed 34px rejects the accepted 28-unit face and smaller touch canvas.
-			var result_unit := float(shape.x if shape.y >= shape.x else shape.y) / 1080.0
-			_check(label.text == missions[i]
-				and label.get_theme_font_size("font_size") >= roundi(28.0 * result_unit)
-				and label.get_theme_font_size("font_size") >= 20,
-				tag + "full_readable_label_%d" % i)
+			_check(label.text == captions[i] and label.accessibility_name == "Goal completed: " + missions[i],
+				tag + "compact caption retains objective identity and complete accessible wording %d" % i)
+			_check(label.get_theme_font_size("font_size") >= 20
+				and label.get_theme_font_size("font_size") * ratio >= (14.0 if shape.y > shape.x else 18.0),
+				tag + "completion chip remains readable at displayed output %d" % i)
 			_check(label.get_visible_line_count() == label.get_line_count()
 				and label.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING,
-				tag + "all_wrapped_lines_visible_%d" % i)
-			var row := label.get_parent().get_parent().get_parent() as Control
-			_check(row.get_global_rect().encloses(label.get_global_rect()), tag + "label_inside_row_%d" % i)
-			_check(row.find_children("CompletionCheck*", "PanelContainer", true, false).size() == 1,
-				tag + "checked_completion_row_%d" % i)
-			var bars := row.find_children("*", "ProgressBar", true, false)
-			_check(bars.size() == 1 and is_equal_approx((bars[0] as ProgressBar).value, 1.0),
-				tag + "true_completion_bar_%d" % i)
-		for child: Node in hud._game_over_buttons.get_children():
-			var button := child as Button
-			_check(Rect2(Vector2.ZERO, Vector2(shape)).encloses(button.get_global_rect()),
-				tag + "action_visible_" + button.text)
+				tag + "all compact caption lines visible %d" % i)
+			var chip := label.get_parent() as Control
+			_check(chip.get_global_rect().encloses(label.get_global_rect())
+				and panel.get_global_rect().encloses(chip.get_global_rect()),
+				tag + "chip and full caption stay inside painted completion panel %d" % i)
+		_check(panel.find_children("*", "ProgressBar", true, false).is_empty(),
+			tag + "completed receipt cannot imply remaining challenge progress")
+		_check_actions(hud, shape, tag)
+	# Progress belongs to an unfinished objective. A completed chip must never
+	# borrow the next goal's counter or imply that a per-run attempt carries over.
+	hud.show_game_over({"score":100, "missions":[], "mission_rows":[{
+		"text":"Jump over 15 obstacles in total", "current":9, "target":15,
+		"progress":0.6, "done":false, "per_run":false}]})
+	for frame: int in 6: await get_tree().process_frame
+	var next_panel := hud._game_over.find_child("ResultsChallengePanel", true, false) as Control
+	var next_heading := next_panel.find_child("ResultsNextGoalHeading", true, false) as Label
+	var next_count := next_panel.find_child("ResultMissionProgress", true, false) as Label
+	var bars := next_panel.find_children("*", "ProgressBar", true, false)
+	_check(next_heading.text == "NEXT GOAL" and next_count.text == "9 / 15"
+		and bars.size() == 1 and is_equal_approx((bars[0] as ProgressBar).value, 0.6),
+		"unfinished objective alone retains truthful carried progress")
+	_check(hud._results_mission_labels.size() == 1
+		and hud._results_mission_labels[0].accessibility_name == "Jump over 15 obstacles in total",
+		"unfinished objective retains full accessible scope")
 	hud.show_game_over({"score":100, "missions":[]})
-	_check(hud._results_mission_labels.is_empty(), "empty_summary_has_no_false_completed_rows")
+	_check(hud._results_mission_labels.is_empty(), "empty summary has no false completed receipt")
 	hud.hide_game_over()
-	_check(hud._results_mission_labels.is_empty(), "retry_clears_result_label_references")
+	_check(hud._results_mission_labels.is_empty(), "retry clears result label references")
 	viewport.free()
+	get_window().size = original_window_size
+	GameConfig.force_touch = original_touch
 	await get_tree().process_frame
 	print("[runner_results_rows] DONE: %d passed, %d failed" % [_passes, _failures])
 	get_tree().quit(0 if _failures == 0 else 1)
+
+func _check_actions(hud: RunnerHUD, shape: Vector2i, tag: String) -> void:
+	var bounds := Rect2(Vector2.ZERO, Vector2(shape))
+	var score := hud._game_over.find_child("ResultsScorePanel", true, false) as Control
+	var stats := hud._game_over.find_child("ResultsStats", true, false) as Control
+	_check(score.get_global_rect().end.y <= hud._game_over_buttons.get_global_rect().position.y
+		and hud._game_over_buttons.get_global_rect().end.y <= stats.get_global_rect().position.y,
+		tag + "retry follows score before secondary detail")
+	for child: Node in hud._game_over_buttons.get_children():
+		var button := child as Button
+		var fits := bounds.encloses(button.get_global_rect())
+		if not fits:
+			print("[runner_results_rows] action geometry " + JSON.stringify({
+				"case":tag, "action":button.accessibility_name, "button":str(button.get_global_rect()),
+				"buttons":str(hud._game_over_buttons.get_global_rect()),
+				"card":str(hud._results_card.get_global_rect()),
+				"card_minimum":str(hud._results_card.get_combined_minimum_size()),
+				"window":str(get_window().size), "viewport":str(shape)}))
+		_check(fits, tag + "action fully visible " + button.accessibility_name)
+		_check(button.pressed.get_connections().size() > 0,
+			tag + "visible action remains connected " + button.accessibility_name)
 
 func _check(ok: bool, message: String) -> void:
 	if ok:

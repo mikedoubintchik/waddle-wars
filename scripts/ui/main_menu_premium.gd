@@ -374,8 +374,13 @@ func _apply_safe_area() -> void:
 		shelf_skin = desktop_shelf
 	shelf_skin.content_margin_left = _column_width * (0.018 if _profile.is_portrait() else 0.065)
 	shelf_skin.content_margin_right = _column_width * (0.018 if _profile.is_portrait() else 0.065)
-	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040)
-	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0)
+	# Move the phone destinations down within the original shelf height.
+	# Transfer padding instead of enlarging the backing, and keep every touch
+	# target above the bottom safe inset even on devices with a home indicator.
+	var phone_padding := shelf_height * 0.09
+	var destination_shift := minf(insets.w * 0.65, phone_padding * 0.75) if _profile.is_portrait() else 0.0
+	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040) + destination_shift
+	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0) - destination_shift
 	_destination_shelf.add_theme_stylebox_override("panel", shelf_skin)
 	(_hub_dock.get_child(0) as VBoxContainer).add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * (0.012 if _profile.is_portrait() else 0.015)))
 	_landscape_logo.custom_minimum_size.y = _profile.safe_rect.size.y * (0.24 if _target_card.visible else 0.31)
@@ -1776,7 +1781,7 @@ func _layout_replay_cards() -> void:
 	var title_size := roundi(height * (0.021 if portrait else 0.030))
 	var body_size := roundi(height * (0.019 if portrait else 0.024))
 	(_daily_button.find_child("DailyTrailTitle", true, false) as Label).add_theme_font_size_override("font_size", maxi(42 if portrait else 32, title_size))
-	_daily_copy.add_theme_font_size_override("font_size", maxi(34 if portrait else 30, body_size))
+	_daily_copy.add_theme_font_size_override("font_size", maxi(36 if portrait else 30, body_size))
 	(_daily_button.find_child("DailyTrailRule", true, false) as Label).add_theme_font_size_override("font_size", maxi(36 if portrait else 32, body_size))
 	var daily_touch_floor := _physical_height_floor(44)
 	# The shared menu floor covers narrow portrait; Daily Trail is also an

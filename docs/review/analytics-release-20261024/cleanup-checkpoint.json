@@ -1,0 +1,14 @@
+{
+  "batch": "full-suite interrupted and local release helpers",
+  "temporary_project": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.RiMvN3",
+  "temporary_project_removed_by_harness": true,
+  "deleted_by_coordinator": [],
+  "preserved": [
+    "current integration source and cloned test inputs",
+    "all test logs and receipts",
+    "unique QA media",
+    "existing exports/warm cache/shared restore"
+  ],
+  "free_bytes": 19327074304,
+  "note": "No broad scan; no new duplicate exports created. Required current fixture clones retained until batch validation finishes."
+}

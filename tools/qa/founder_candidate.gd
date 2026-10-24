@@ -21,9 +21,9 @@ const SOURCE_SHA256 := {
 	"scripts/characters/reviewed_penguin_gait.gd": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c",
 	"data/art/runner_penguin_waddle_v6.tres": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34",
 	"scripts/characters/runner_surface_post_import.gd": "f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c",
-	"scripts/characters/reviewed_penguin_variants.gd": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+	"scripts/characters/reviewed_penguin_variants.gd": "8ff3630fd82f1444f1de6ae2975baa74591ce98c2400fd0b4f4ccfb938ecb903",
 	"scripts/characters/penguin_apparel.gd": "ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3",
-	"scripts/characters/penguin_visual.gd": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+	"scripts/characters/penguin_visual.gd": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
 	"scripts/characters/trail_effect.gd": "89d004bff2d6af871e8c19cccf245d9b12d9215c806bfe74719cc2666846e232",
 	"scripts/art/character_look.gd": "cd73df13e4811fba6fa5a88e887524363046d0b55e4af9056cc1cdf1304a5d33",
 }

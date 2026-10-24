@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "name": "Waddle Wars Expedition UI",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "approved_date": "2026-10-23",
-  "runtime_baseline": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+  "runtime_baseline": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
   "sources": {
     "expedition": {
       "path": "scripts/ui/expedition_menu_style.gd",
@@ -19,7 +19,7 @@
     },
     "results": {
       "path": "scripts/ui/runner_hud.gd",
-      "sha256": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3"
+      "sha256": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2"
     },
     "guidance": {
       "path": "scripts/ui/guidance_art.gd",
@@ -35,7 +35,7 @@
     },
     "home": {
       "path": "scripts/ui/main_menu_premium.gd",
-      "sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
+      "sha256": "62abf2f9fe2861a03782c20450218d69b14fd50f215d996b46e404f24f5df637"
     }
   },
   "bindings": {
@@ -591,6 +591,26 @@
       "path": "qa_shots/design-system-rollout-20261023/originals/mobile/runner_hud.jpg",
       "sha256": "a346678b60a7647dc816eea687300e0f7e0f1ae6931543ef5f8ee260135f5399",
       "kind": "actual_browser_simulation"
+    },
+    "wardrobe_reset_reference": {
+      "path": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+      "kind": "revised_full_reference_owner_review_pending"
+    },
+    "wardrobe_trying_on_actual": {
+      "path": "qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
+      "kind": "actual_browser_qa"
+    },
+    "wardrobe_hanger_comparison": {
+      "path": "qa_shots/wardrobe-hanger-reset/comparison/hanger-reference-current.png",
+      "sha256": "ce179606f92f111e18056a2eba7a4323ec06789d2be4644bc18b9c6242467e21",
+      "kind": "derived_reference_actual_comparison"
+    },
+    "wardrobe_containment_comparison": {
+      "path": "qa_shots/wardrobe-footer-containment/comparison/desktop-parent-before-current.jpg",
+      "sha256": "25ed0861c1747500853f5ee7995ac84c1e5d7059fc3cd07f8b6b9ad05aa72eb5",
+      "kind": "derived_actual_before_current_comparison"
     }
   },
   "notes": [
@@ -599,6 +619,6 @@
     "Main-menu, results and HUD material families are deliberate variants. Legacy UITheme dark palette is not the painted-menu default.",
     "New guide/compositions are reference specimens; existing originals remain actual game evidence. No pixel-identical Godot rendering or full accessibility certification claimed."
   ],
-  "runtime_inventory": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
-  "runtime_baseline_status": "Local native and rendered visual acceptance complete; owner review pending; not deployed"
+  "runtime_inventory": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
+  "runtime_baseline_status": "Wardrobe category/footer containment and lower category divider accepted locally; owner review pending; not deployed"
 }
