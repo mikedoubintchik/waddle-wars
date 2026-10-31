@@ -1,0 +1,160 @@
+{
+  "changes": [
+    {
+      "after": {
+        "sha256": "43fdc4b3298054705bd95653af2b01225b7226797e9919dcbf8bdf769276a970",
+        "size": 5601,
+        "type": "file"
+      },
+      "before": {
+        "sha256": "5630aec63549eb928457f1a7367fc02338c2ebce143196ff4b752ae9d682af75",
+        "size": 4704,
+        "type": "file"
+      },
+      "path": "AGENTS.md"
+    },
+    {
+      "after": {
+        "sha256": "6fc2052a175e7762d65c92e143ea2288eaa9ec14760a4f7ac8c9706cbf64ee8a",
+        "size": 2198,
+        "type": "file"
+      },
+      "before": null,
+      "path": "art_src/reviewed_penguin_reference/README.md"
+    },
+    {
+      "after": {
+        "sha256": "b930dbfa93ce980b00f617595dadfee46628b312c1b50cbe92d7579cd7a4f1e7",
+        "size": 1206,
+        "type": "file"
+      },
+      "before": null,
+      "path": "art_src/reviewed_penguin_reference/provenance.json"
+    },
+    {
+      "after": {
+        "sha256": "1989c9d7b27ead1c1e96106de2cd49ffefd7d868f8d5712c6baa27b4eeac2083",
+        "size": 11602,
+        "type": "file"
+      },
+      "before": null,
+      "path": "art_src/reviewed_penguin_reference/v3/render_reference.py"
+    },
+    {
+      "after": {
+        "sha256": "0631036064378b8bca939f30f82bfeb83393a6e6f950bf856fbbce2a97933a9d",
+        "size": 11263,
+        "type": "file"
+      },
+      "before": null,
+      "path": "art_src/reviewed_penguin_reference/v6/render_reference.py"
+    },
+    {
+      "after": {
+        "sha256": "f1b87c4f5452d280ec7bbdfa79d63c65c1f4295b98ebb292b93540e1df8bc4c0",
+        "size": 1379,
+        "type": "file"
+      },
+      "before": null,
+      "path": "docs/IMPLEMENTATION_BASELINE.md"
+    },
+    {
+      "after": {
+        "sha256": "276fd5b66473b8c953cef4a7ac6fa63e0d2aac3057216917b4c8cdc88a7a837f",
+        "size": 4883,
+        "type": "file"
+      },
+      "before": null,
+      "path": "docs/cloudflare-monitor-fix-2026-10-15.md"
+    },
+    {
+      "after": {
+        "sha256": "78da67e9497b1a32fd8379b8b330b5209a12263860c6fe3b2b0ef2021d715d91",
+        "size": 1634,
+        "type": "file"
+      },
+      "before": null,
+      "path": "docs/cloudflare-monitor-fix-2026-10-15.receipt.json"
+    },
+    {
+      "after": {
+        "sha256": "dcb649ccbad2a5adaaba21b4287b70f3784958f0926de332593f2ed0b9627d64",
+        "size": 3920,
+        "type": "file"
+      },
+      "before": null,
+      "path": "docs/review/visual-archive/2026-10-17-preservation-before-cleanup.json"
+    },
+    {
+      "after": {
+        "sha256": "29bf98c9b0f2eef8ca9c4550ca9a0fe9a10655d3eb6cbcd313e9dea797399a38",
+        "size": 5431,
+        "type": "file"
+      },
+      "before": null,
+      "path": "docs/review/visual-archive/2026-10-17-storage-cleanup-and-preservation.json"
+    },
+    {
+      "after": {
+        "sha256": "389313bdd5ff6ff018cb9b2b0be826cc0b106d14c0e8d4b847a6f54391b0f6c5",
+        "size": 4421,
+        "type": "file"
+      },
+      "before": {
+        "sha256": "39cb4fb5dac115cf2c86f859206d92cf78647947f5067f2087071d7151b8c048",
+        "size": 3206,
+        "type": "file"
+      },
+      "path": "web-host/MONITORING.md"
+    },
+    {
+      "after": {
+        "sha256": "89f920880745d3b37caaa337e11ccb2a89b6480f50ebd31147f26b4c3d935616",
+        "size": 4280,
+        "type": "file"
+      },
+      "before": null,
+      "path": "web-host/src/monitoring.test.mjs"
+    },
+    {
+      "after": {
+        "sha256": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+        "size": 3971,
+        "type": "file"
+      },
+      "before": {
+        "sha256": "bda7cd8826d5930462e3d015aa1089c14d2f604f57f10200ed449bf2160ba10e",
+        "size": 4027,
+        "type": "file"
+      },
+      "path": "web-host/src/telemetry.test.mjs"
+    },
+    {
+      "after": {
+        "sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+        "size": 12960,
+        "type": "file"
+      },
+      "before": {
+        "sha256": "63c0be33655dca5bf7582d7ea88108d876f7e2dac7384e640ec52fcf17888604",
+        "size": 12255,
+        "type": "file"
+      },
+      "path": "web-host/src/worker.js"
+    },
+    {
+      "after": {
+        "sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+        "size": 1098,
+        "type": "file"
+      },
+      "before": {
+        "sha256": "66b30e7b2524b1c653b22f39b2f50cb85e698b8b065da24cb76e69ba8dd8023e",
+        "size": 949,
+        "type": "file"
+      },
+      "path": "web-host/wrangler.toml"
+    }
+  ],
+  "schema": 1
+}

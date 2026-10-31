@@ -1,0 +1,23 @@
+{
+  "before_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+  "after_sha256": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+  "review": "Only3commentlines changed in guarded source; executable content identical. All127asset exclusions, allowed resource sets and all other guards unchanged.",
+  "diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -1351,9 +1351,9 @@\n",
+    " \tset_render_role(look.render_role as RenderRole)",
+    " ",
+    " ",
+    "-## Runner-only selection. Emperor, Little Blue, Rockhopper and Macaroni share",
+    "-## the reviewed body with fitted apparel and pigment/crest variants. Other",
+    "-## species and front-facing race/menu presentations retain their renderer.",
+    "+## Runner-only selection. All eight catalog species share the reviewed body",
+    "+## with their own reference-backed plumage/crest variants and fitted apparel.",
+    "+## Front-facing race/menu/catch presentations retain their existing renderer.",
+    " func setup_runner_look(look: CharacterLook) -> void:",
+    " \tsetup_look(look)",
+    " \tif not RunnerPenguin.supports_look(look) or is_instance_valid(_authored_backend):"
+  ],
+  "guard_load_pass": true
+}

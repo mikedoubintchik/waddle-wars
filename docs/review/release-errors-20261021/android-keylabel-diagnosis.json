@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "assignment": "WW-REL-ANDROID-KEYLABEL-DIAGNOSIS-r1",
+  "status": "confirmed_application_platform_guard_bug_minimal_fix_ready",
+  "reviewer": "/root/release_import",
+  "completed_utc": "2026-10-21T17:24:38.661929+00:00",
+  "scope": "Read-only diagnosis; only this report written. No source, engine, build, export, browser, device or cleanup actions.",
+  "candidate": {
+    "runtime_fingerprint": "7b9d3068ced8ce85ef4dec3af09a0ccfe45be4e3cd1ef48304809379a37efbc2",
+    "native_source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+    "relevant_source_pins_match_frozen_runtime": {
+      "scripts/save/settings_manager.gd": "b86432363b14e2a9aea61b225c78b226ad4f72e6d2617ec492f8b5afd3f9ada2",
+      "scripts/runner/runner_feedback.gd": "85062f9464b20467cc5c7e11847675a785d9362d7d5a396aa39b1822597d56b7",
+      "scripts/runner/runner_game.gd": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+    }
+  },
+  "observation": {
+    "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/android-smoke-r2/logcat-adb.txt",
+    "log_sha256": "241ff26821b95e4b6d5f0852907225a21ed9f76b11ce231a48e3cda08d6bfb49",
+    "active_process": 3343,
+    "error_count": 4,
+    "at": [
+      {
+        "line": 35758,
+        "text": "10-21 13:13:45.002  3343  3371 E godot   :    at: keyboard_get_keycode_from_physical (servers/display/display_server.cpp:1224)"
+      },
+      {
+        "line": 35760,
+        "text": "10-21 13:13:45.002  3343  3371 E godot   :    at: keyboard_get_keycode_from_physical (servers/display/display_server.cpp:1224)"
+      },
+      {
+        "line": 35762,
+        "text": "10-21 13:13:45.003  3343  3371 E godot   :    at: keyboard_get_keycode_from_physical (servers/display/display_server.cpp:1224)"
+      },
+      {
+        "line": 35764,
+        "text": "10-21 13:13:45.003  3343  3371 E godot   :    at: keyboard_get_keycode_from_physical (servers/display/display_server.cpp:1224)"
+      }
+    ],
+    "error_text": "Not supported by this display server.",
+    "cold_boot_distinction": {
+      "process": 1475,
+      "lines": [
+        13079,
+        13081,
+        13082,
+        13083,
+        13094
+      ],
+      "failure": "Vulkan surface/window/display-server creation during first cold boot",
+      "separate_later_process_vulkan_start": {
+        "process": 3343,
+        "line": 27656,
+        "message": "Vulkan 1.3.0 - Forward Mobile - Using Device #0: Apple - Apple M2"
+      },
+      "interpretation": "Separate failures. The key-label errors occur in the later successful running process and are not explained away by the first cold-boot failure."
+    }
+  },
+  "root_cause": {
+    "sole_direct_game_caller": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/save/settings_manager.gd",
+      "line": 257,
+      "function": "_physical_key_name",
+      "current_guard": "GameConfig.is_headless() or OS.has_feature(\"web\")",
+      "failure": "Android/iOS reach an API implemented only by desktop display backends. Base logs an error and returns the original physical code."
+    },
+    "reachable_chain": [
+      {
+        "path": "scripts/runner/runner_game.gd",
+        "line": 1198,
+        "detail": "Results feedback eagerly requests RunnerFeedback.current_bindings(), including touch runs."
+      },
+      {
+        "path": "scripts/runner/runner_feedback.gd",
+        "line": 110,
+        "detail": "Resolves exactly four key bindings: steer_left, steer_right, jump, slide."
+      },
+      {
+        "path": "scripts/save/settings_manager.gd",
+        "line": 238,
+        "detail": "describe_action_binding caches each action/family; uncached key resolution delegates to _physical_key_name."
+      }
+    ],
+    "four_error_explanation": "Static call chain matches exactly four errors. Log contains native C++ frames rather than GDScript backtraces, so exact initiating UI event is inferred, not independently instrumented.",
+    "other_reachable_callers": [
+      "Controls menu builds/rebinds/accessibility labels, including optional keyboard guide on touch devices.",
+      "Runner guidance resolves keyboard labels when input family is key.",
+      "Deferred race HUD uses the same central label helper."
+    ],
+    "scope_of_impact": "App platform bug on Android and iOS, including physical devices using the same backend; not emulator-specific. Existing physical-name output remains usable because unsupported base returns input code despite emitting errors."
+  },
+  "primary_evidence": {
+    "godot_source_commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "local_source_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source",
+    "base_source_sha256": "b6b1d626f24d63ed6555f906c376db408321c9e2cb8e6b6d2f055e8ffcd2df5d",
+    "base_layout_count": {
+      "path": "servers/display/display_server.cpp",
+      "line": 1204,
+      "behavior": "Silently returns0."
+    },
+    "base_physical_mapping": {
+      "path": "servers/display/display_server.cpp",
+      "line": 1223,
+      "behavior": "ERR_FAIL_V_MSG(p_keycode, \"Not supported by this display server.\")."
+    },
+    "supported_backends": [
+      "Windows",
+      "macOS",
+      "macOS embedded (inherits MacOSBase)",
+      "X11",
+      "Wayland"
+    ],
+    "unsupported_inherited_base": [
+      "Android",
+      "iOS",
+      "Web",
+      "headless"
+    ],
+    "dedicated_capability_flag": false,
+    "invalid_guards": [
+      "has_method: universally bound API exists on every backend.",
+      "FEATURE_VIRTUAL_KEYBOARD: Android supports virtual keyboards but not layout translation.",
+      "is_touchscreen_available: touchscreen desktops can support layout translation."
+    ],
+    "official_documentation": "https://docs.godotengine.org/en/stable/classes/class_displayserver.html#class-displayserver-method-keyboard-get-keycode-from-physical",
+    "official_source": "https://github.com/godotengine/godot/blob/a13da4feb8d8aefc283c3763d33a2f170a18d541/servers/display/display_server.cpp#L1204",
+    "secondary_read_only_reviewer": "/root/release_import/mobile_equipment_review"
+  },
+  "minimal_correction": {
+    "requested_file_claim": [
+      "scripts/save/settings_manager.gd",
+      "tests/controls_binding_icons_test.gd"
+    ],
+    "runtime_change": "Add `or DisplayServer.keyboard_get_layout_count() <= 0` to existing _physical_key_name fallback guard. Update comment to include native mobile unsupported backends.",
+    "replacement_guard": "if GameConfig.is_headless() or OS.has_feature(\"web\") or DisplayServer.keyboard_get_layout_count() <= 0:",
+    "fallback": "return OS.get_keycode_string(code)",
+    "supported_path": "Keep OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(code)) when layouts exist.",
+    "why_robust": "The exact engine supplies a silent zero default for unsupported backends, while every current desktop implementation overrides layout count. Preserves macOS embedded support and safely handles no available layout without calling error-emitting translation.",
+    "preserve": [
+      "Binding cache and invalidation",
+      "InputMap remapping/persistence",
+      "Joypad labels",
+      "Desktop layout translation",
+      "Phone swipe instructions",
+      "All error/log checks; no filtering or suppression"
+    ],
+    "appearance": "Fallback produces the same string the Android base previously returned; only error emission removed. No graphical asset change required.",
+    "unneeded_changes": [
+      "No engine replacement, renderer downgrade, mobile input-map removal or results-only suppression.",
+      "Do not change RunnerFeedback.current_bindings merely to conceal the central unsupported call."
+    ]
+  },
+  "focused_validation_plan": {
+    "commands": [
+      [
+        "./run_tests.sh",
+        "controls_binding_icons",
+        "runner_guidance",
+        "runner_feedback"
+      ]
+    ],
+    "expected_groups": [
+      "controls_binding_icons",
+      "runner_guidance",
+      "runner_guidance_hud",
+      "runner_feedback",
+      "runner_feedback_hud"
+    ],
+    "new_regression_expectations": [
+      "Zero-layout path returns physical names for all four default arrows, letters and modifier-bearing keys without invoking physical translation. Use a tiny controlled capability/mapper seam if deterministic branch coverage is needed; retain real backend integration separately.",
+      "Positive-layout path retains actual desktop translation and remapped labels; avoid hardcoded QWERTY expectations for layout-sensitive letters.",
+      "Existing reset/rebind/reload, joypad and phone touch/optional keyboard guide tests remain unchanged."
+    ],
+    "limits": "Existing headless tests alone cannot prove Android branch: old code already avoids the API under headless. Native run-end results and Controls\u2192keyboard guide on rebuilt corrected candidate must have zero matching Godot errors.",
+    "native_acceptance": [
+      "Preserve first failed log as evidence.",
+      "Build source successor after correction and required applicable gates; do not claim current artifacts corrected.",
+      "On actual Android backend finish a run to show results, open Controls and optional keyboard guide; collect process-specific logs and require zero unsupported physical-key mapping errors.",
+      "Verify iOS supported native route also remains free of this error."
+    ],
+    "tests_executed_in_this_assignment": []
+  },
+  "cleanup": {
+    "deletions": 0,
+    "new_processes_retained": 0,
+    "new_devices_or_sessions": 0
+  }
+}

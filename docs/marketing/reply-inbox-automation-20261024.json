@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-10-25T02:20:07.664937+00:00",
+  "automation_id": "waddle-wars-marketing-pilot",
+  "kind": "heartbeat",
+  "status": "ACTIVE",
+  "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+  "schedule": "Daily noon America/New_York, unchanged",
+  "native_update_and_readback_verified": true,
+  "prior_prompt_preserved": true,
+  "prompt_sha256": "d533d108bf4eb849633741696230ac919671b81de3f8e49ae2533dd8797e0dd5",
+  "primary_inbox": "https://old.reddit.com/message/comments/",
+  "workflow": [
+    "Verify signed-in account",
+    "Reconcile unseen and already-read unhandled reply IDs",
+    "Open parent context and check for existing answer",
+    "Prioritize substantive questions/corrections",
+    "Record answered/no_reply_needed/pending/inaccessible",
+    "Verify authored reply and retain exact text/URL/evidence",
+    "Advance only successfully triaged checkpoint; retain pending items",
+    "Fallback to tracked permalinks on inbox failure; keep checkpoint"
+  ],
+  "notifications": "Quiet on unchanged/non-actionable state",
+  "goal_count": 61,
+  "remaining": 39
+}

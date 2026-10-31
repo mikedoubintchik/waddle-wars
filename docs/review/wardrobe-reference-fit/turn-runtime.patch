@@ -1,0 +1,491 @@
+--- before/scripts/ui/customize_premium.gd
++++ after/scripts/ui/customize_premium.gd
+@@ -213,7 +213,10 @@
+ 	# The fuller reference footer needs 20 more logical pixels at 800x1422.
+ 	# Recover that space from the hero reserve, preserving card/type minima.
+ 	# Larger accessibility text can still use the wardrobe scroller.
+-	_outfit_stage.custom_minimum_size.y = _profile.safe_rect.size.y * (0.33 if portrait else 0.435)
++	_outfit_stage.custom_minimum_size.y = _profile.safe_rect.size.y * 0.435
++	if portrait:
++		# Taller phones give extra scene height to the hero, not blue card padding.
++		_outfit_stage.custom_minimum_size.y = minf(_profile.safe_rect.size.y, 1422.0) * 0.29 + maxf(0.0, _profile.safe_rect.size.y - 1422.0) * 0.70
+ 	_outfit_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	if portrait:
+ 		hero_host.add_child(_outfit_stage)
+@@ -333,8 +336,9 @@
+ 	var changed := 0
+ 	for category: String in CosmeticsDB.CATEGORIES:
+ 		changed += int(String(_try_on_loadout.get(category, "")) != Progression.get_equipped(category))
+-	_try_on_note.text = "EQUIPPED OUTFIT" if changed == 0 else "TRYING ON · %d %s" % [changed, "ITEM" if changed == 1 else "ITEMS"]
+-	_try_on_instruction.text = "Choose an item" if changed == 0 else "Equip each item to keep it"
++	_try_on_note.text = "YOUR OUTFIT" if changed == 0 else "TRYING ON"
++	_try_on_instruction.text = ""
++	_try_on_instruction.visible = not _purchase_error.is_empty()
+ 	_try_on_note.tooltip_text = "Your saved outfit." if changed == 0 else "Temporary preview: %d unequipped %s. Use Equip to save each item." % [changed, "item" if changed == 1 else "items"]
+ 	if not _purchase_error.is_empty():
+ 		_try_on_instruction.text = _purchase_error
+@@ -547,49 +551,41 @@
+ 
+ 
+ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+-	var fixed_page := parent.get_parent().get_parent() as VBoxContainer
+-	var footer_parent: Control = fixed_page
++	var choices_scroll := parent.get_parent() as ScrollContainer
++	var fixed_page := choices_scroll.get_parent() as VBoxContainer
+ 	if not portrait:
+-		var choices_scroll := parent.get_parent() as ScrollContainer
+-		# The reference's enclosure includes its footer. Keep that same visual
+-		# hierarchy while leaving Reset fixed and the choices scrollable.
+ 		for child: Control in parent.get_children():
+ 			child.reparent(fixed_page)
+ 			fixed_page.move_child(child, choices_scroll.get_index())
+-		var enclosure := ExpeditionMenuStyle.panel(fixed_page)
+-		enclosure.name = "WardrobeEnclosure"
+-		enclosure.size_flags_vertical = Control.SIZE_EXPAND_FILL
+-		var enclosure_face := ExpeditionMenuStyle.material_card(
+-			_profile.safe_rect.size.x * 0.009, _profile.safe_rect.size.y * 0.010)
+-		# The painted lower rim/shadow consumes the old logical padding. Keep
+-		# a visible ivory gutter below the footer without growing the enclosure.
+-		enclosure_face.content_margin_top = _profile.safe_rect.size.y * 0.028
+-		enclosure_face.content_margin_bottom = _profile.safe_rect.size.y * 0.030
+-		enclosure.add_theme_stylebox_override("panel", enclosure_face)
+-		var enclosure_stack := VBoxContainer.new()
+-		enclosure_stack.name = "WardrobeEnclosureContent"
+-		enclosure_stack.add_theme_constant_override("separation", _gap(6))
+-		enclosure.add_child(enclosure_stack)
+-		choices_scroll.reparent(enclosure_stack)
+-		footer_parent = enclosure_stack
++	# Both orientations share the reference's ivory enclosure. The expanding
++	# carousel spends available height on portraits, never an empty spacer.
++	var enclosure := ExpeditionMenuStyle.panel(fixed_page)
++	enclosure.name = "WardrobeEnclosure"
++	enclosure.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	var enclosure_face := ExpeditionMenuStyle.material_card(
++		_profile.safe_rect.size.x * (0.018 if portrait else 0.014), 0.0)
++	enclosure_face.content_margin_top = _profile.safe_rect.size.y * (0.026 if portrait else 0.042)
++	enclosure_face.content_margin_bottom = _profile.safe_rect.size.y * (0.020 if portrait else 0.030)
++	enclosure.add_theme_stylebox_override("panel", enclosure_face)
++	var enclosure_stack := VBoxContainer.new()
++	enclosure_stack.name = "WardrobeEnclosureContent"
++	# Dimensions already use the responsive viewport. Legacy touch helpers
++	# would scale these gaps twice and differ from headless geometry checks.
++	enclosure_stack.add_theme_constant_override("separation", 0)
++	enclosure.add_child(enclosure_stack)
++	choices_scroll.reparent(enclosure_stack)
++	choices_scroll.resized.connect(_layout_gallery_tiles)
++	parent.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	var footer_parent: Control = enclosure_stack
+ 	var wardrobe := VBoxContainer.new()
+ 	wardrobe.name = "WardrobeChoices"
+ 	wardrobe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	# Four units of the existing shelf/carousel gap belong to its lower bevel.
+-	wardrobe.add_theme_constant_override("separation", 6)
++	wardrobe.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	wardrobe.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * 0.005))
+ 	parent.add_child(wardrobe)
+ 	var tab_shelf := ExpeditionMenuStyle.panel(wardrobe)
+ 	tab_shelf.name = "WardrobeCategoryShelf"
+-	# End-cap selections follow the ivory shelf, with a visible ivory gutter.
+-	if portrait:
+-		var shelf_face := ExpeditionMenuStyle.material_box(false,
+-			_profile.safe_rect.size.x * 0.016, _profile.safe_rect.size.y * 0.007)
+-		# Snow pixels are not a content gutter. Inset the complete selected
+-		# tab and its icon beneath the painted upper edge.
+-		shelf_face.content_margin_top = _profile.safe_rect.size.y * 0.018
+-		tab_shelf.add_theme_stylebox_override("panel", shelf_face)
+-	else:
+-		tab_shelf.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
++	tab_shelf.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+ 	var tab_stack := VBoxContainer.new()
+ 	tab_stack.add_theme_constant_override("separation", 0)
+ 	tab_shelf.add_child(tab_stack)
+@@ -600,7 +596,7 @@
+ 	category_scroll.name = "WardrobeCategoryScroll"
+ 	category_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+ 	category_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+-	category_scroll.custom_minimum_size.y = _v(66.0) if portrait else _v(54.0)
++	category_scroll.custom_minimum_size.y = 0.0
+ 	category_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	TouchScroll.attach(category_scroll)
+ 	tab_row.add_child(category_scroll)
+@@ -612,7 +608,7 @@
+ 	for category: String in ["body", "hat", "goggles", "scarf", "trail"]:
+ 		var tab := Button.new()
+ 		tab.name = "Category_%s" % category
+-		tab.custom_minimum_size.x = _profile.safe_rect.size.x * (0.18 if portrait else 0.075)
++		tab.custom_minimum_size.x = _profile.safe_rect.size.x * (0.17 if portrait else 0.075)
+ 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 		tab.toggle_mode = true
+ 		tab.add_theme_font_override("font", UITheme.bold_font())
+@@ -667,7 +663,7 @@
+ 	divider_inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	for side: String in ["left", "right"]:
+ 		divider_inset.add_theme_constant_override("margin_%s" % side, roundi(_profile.safe_rect.size.x * 0.012))
+-	divider_inset.add_theme_constant_override("margin_top", 2)
++	divider_inset.add_theme_constant_override("margin_top", roundi(_profile.safe_rect.size.y * (0.007 if portrait else 0.009)))
+ 	tab_stack.add_child(divider_inset)
+ 	var shelf_divider := ColorRect.new()
+ 	shelf_divider.name = "WardrobeCategoryUnderline"
+@@ -677,10 +673,10 @@
+ 	divider_inset.add_child(shelf_divider)
+ 	var gallery := HBoxContainer.new()
+ 	gallery.name = "WardrobeCarousel"
+-	gallery.add_theme_constant_override("separation", _gap(5))
++	gallery.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	gallery.add_theme_constant_override("separation", 5)
+ 	wardrobe.add_child(gallery)
+-	var arrow_extent := maxf(_profile.safe_rect.size.x * (0.065 if portrait else 0.025),
+-		48.0 * _profile.viewport_size.x / maxf(1.0, float(get_window().size.x)))
++	var arrow_extent := 44.0 * _profile.viewport_size.x / maxf(1.0, float(get_window().size.x)) if portrait else _profile.viewport_size.x * 34.0 / 1280.0
+ 	for direction: int in [-1, 1]:
+ 		if direction == 1:
+ 			_gallery_scroll = ScrollContainer.new()
+@@ -693,23 +689,27 @@
+ 				_gallery_reveal_revision += 1)
+ 			_gallery_scroll.resized.connect(_layout_gallery_tiles)
+ 			_gallery_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-			_gallery_scroll.custom_minimum_size.y = _profile.safe_rect.size.y * (0.155 if portrait else 0.26)
++			_gallery_scroll.custom_minimum_size.y = 0.0
++			_gallery_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 			TouchScroll.attach(_gallery_scroll)
+ 			gallery.add_child(_gallery_scroll)
+ 			_gallery_inset = MarginContainer.new()
+ 			_gallery_inset.name = "WardrobeSelectionHaloSpace"
++			_gallery_inset.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 			for side: String in ["left", "right", "top", "bottom"]:
+ 				_gallery_inset.add_theme_constant_override("margin_%s" % side, 10)
+ 			_gallery_scroll.add_child(_gallery_inset)
+ 			_item_grid = GridContainer.new()
+ 			_item_grid.name = "WardrobeItems"
+ 			_item_grid.columns = 99
+-			_item_grid.add_theme_constant_override("h_separation", _gap(8))
++			_item_grid.add_theme_constant_override("h_separation", 8)
+ 			_gallery_inset.add_child(_item_grid)
+ 		var arrow := ExpeditionMenuStyle.back_button(arrow_extent)
+ 		arrow.name = "PreviousPenguins" if direction < 0 else "NextPenguins"
+ 		arrow.accessibility_name = "Previous wardrobe choices" if direction < 0 else "Next wardrobe choices"
+-		arrow.custom_minimum_size = Vector2(arrow_extent, maxf(arrow_extent, _profile.safe_rect.size.y * 0.07))
++		arrow.custom_minimum_size = Vector2.ONE * arrow_extent
++		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
++			arrow.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+ 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 		arrow.icon = null
+ 		var arrow_art := TextureRect.new()
+@@ -719,14 +719,35 @@
+ 		arrow_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		arrow_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		arrow_art.set_anchors_preset(Control.PRESET_FULL_RECT)
++		var arrow_inset := arrow_extent * (0.16 if portrait else -0.14)
++		arrow_art.offset_left = arrow_inset
++		arrow_art.offset_right = -arrow_inset
++		arrow_art.offset_top = arrow_inset
++		arrow_art.offset_bottom = -arrow_inset
+ 		arrow_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		arrow.add_child(arrow_art)
+ 		arrow.pressed.connect(_page_gallery.bind(direction))
+-		gallery.add_child(arrow)
++		if portrait:
++			# Full touch target, smaller layout gutter: three reference-sized cards
++			# should not lose their width to two oversized arrow columns.
++			var arrow_host := Control.new()
++			arrow_host.name = "GalleryArrowGutter"
++			arrow_host.custom_minimum_size = Vector2(_profile.viewport_size.x * 30.0 / 430.0, arrow_extent)
++			arrow_host.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++			gallery.add_child(arrow_host)
++			arrow_host.add_child(arrow)
++			arrow.set_anchors_preset(Control.PRESET_CENTER)
++			var inward := -float(direction) * (arrow_extent - arrow_host.custom_minimum_size.x) / 2.0
++			arrow.offset_left = -arrow_extent / 2.0 + inward
++			arrow.offset_right = arrow_extent / 2.0 + inward
++			arrow.offset_top = -arrow_extent / 2.0
++			arrow.offset_bottom = arrow_extent / 2.0
++		else:
++			gallery.add_child(arrow)
+ 	_gallery_dots = HBoxContainer.new()
+ 	_gallery_dots.name = "WardrobePages"
+ 	_gallery_dots.alignment = BoxContainer.ALIGNMENT_CENTER
+-	_gallery_dots.add_theme_constant_override("separation", _gap(8))
++	_gallery_dots.add_theme_constant_override("separation", 8)
+ 	wardrobe.add_child(_gallery_dots)
+ 	_build_try_on_footer(wardrobe, portrait)
+ 	# Both remain outside the choices scroller, but desktop keeps them inside
+@@ -743,11 +764,11 @@
+ 	inset.name = "TryOnFooterInset"
+ 	for side: String in ["left", "right"]:
+ 		inset.add_theme_constant_override("margin_%s" % side,
+-			roundi(_profile.safe_rect.size.x * (0.04 if portrait else 0.004)))
++			roundi(_profile.safe_rect.size.x * 0.004))
+ 	parent.add_child(inset)
+ 	var plate := PanelContainer.new()
+ 	plate.name = "TryOnFooter"
+-	plate.custom_minimum_size.y = _profile.safe_rect.size.y * (0.065 if portrait else 0.090)
++	plate.custom_minimum_size.y = _profile.safe_rect.size.y * (0.058 if portrait else 0.075)
+ 	plate.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
+ 		_profile.safe_rect.size.x * (0.025 if portrait else 0.018), _profile.safe_rect.size.y * (0.009 if portrait else 0.012)))
+ 	inset.add_child(plate)
+@@ -776,7 +797,7 @@
+ 	var hanger := TextureRect.new()
+ 	hanger.name = "TryOnHanger"
+ 	hanger.texture = _cached_icon(TRY_ON_ICON_SVG)
+-	hanger.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.042 if portrait else 0.065)
++	hanger.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.036 if portrait else 0.050)
+ 	hanger.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	hanger.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	hanger.mouse_filter = Control.MOUSE_FILTER_IGNORE
+@@ -788,7 +809,7 @@
+ 	status_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 	status_text.add_theme_constant_override("separation", 4)
+ 	status_group.add_child(status_text)
+-	var heading_size := maxi(46, roundi(_profile.safe_rect.size.y * 0.026)) if portrait else roundi(_profile.safe_rect.size.y * 0.031)
++	var heading_size := maxi(42, roundi(_profile.safe_rect.size.y * 0.025)) if portrait else roundi(_profile.safe_rect.size.y * 0.032)
+ 	_try_on_note = ExpeditionMenuStyle.label("", heading_size)
+ 	_try_on_note.name = "TryingOnHeading"
+ 	_try_on_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+@@ -806,7 +827,7 @@
+ 	_reset_try_on_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 	_reset_try_on_button.custom_minimum_size = Vector2(
+ 		reset_width,
+-		44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)))
++		44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)) if portrait else 32.0 * _profile.viewport_size.x / 1280.0)
+ 	_reset_try_on_button.tooltip_text = "Return preview to your equipped outfit. No purchases or equipment changes."
+ 	for state: String in ["normal", "hover", "pressed", "disabled"]:
+ 		_reset_try_on_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+@@ -815,6 +836,7 @@
+ 	row.add_child(_reset_try_on_button)
+ 	_try_on_instruction = ExpeditionMenuStyle.label("", maxi(36, roundi(_profile.safe_rect.size.y * 0.020)) if portrait else roundi(_profile.safe_rect.size.y * 0.024), ExpeditionMenuStyle.INK_MUTED)
+ 	_try_on_instruction.name = "TryingOnInstruction"
++	_try_on_instruction.hide()
+ 	_try_on_instruction.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	_try_on_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	_try_on_instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+@@ -825,11 +847,23 @@
+ 	if _gallery_scroll == null or _item_grid == null or _gallery_inset == null:
+ 		return
+ 	var pad := ceili(_gallery_scroll.size.x / 3.0 * 0.055)
+-	for side: String in ["left", "right", "top", "bottom"]:
++	var tile_width := maxf(1.0, (_gallery_scroll.size.x - float(pad * 2 + 8 * 2)) / 3.0)
++	var vertical_pad := ceili(tile_width * 0.045) + 1
++	for side: String in ["left", "right"]:
+ 		_gallery_inset.add_theme_constant_override("margin_%s" % side, pad)
+-	var tile_width := maxf(1.0, (_gallery_scroll.size.x - float(pad * 2 + _gap(8) * 2)) / 3.0)
++	for side: String in ["top", "bottom"]:
++		_gallery_inset.add_theme_constant_override("margin_%s" % side, vertical_pad)
++	var choices := find_child("WardrobeChoices", true, false) as VBoxContainer
++	var choices_scroll := find_child("ExpeditionContentScroll", true, false) as ScrollContainer
++	var shelf := find_child("WardrobeCategoryShelf", true, false) as Control
++	var available := choices_scroll.size.y - shelf.size.y - choices.get_theme_constant("separation") - vertical_pad * 2
++	var preferred := _profile.safe_rect.size.y * (0.165 if _profile.is_portrait() else 0.275)
++	var minimum := _profile.safe_rect.size.y * (0.140 if _profile.is_portrait() else 0.20)
++	var card_height := clampf(available, minimum, preferred)
+ 	for tile: Control in _item_grid.get_children():
+ 		tile.custom_minimum_size.x = tile_width
++		tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
++		tile.set_meta("reference_card_height", card_height)
+ 		_fit_item_contents(tile)
+ 
+ 
+@@ -855,8 +889,8 @@
+ 	card.set_corner_radius_all(roundi(short_side * (0.18 if _profile.is_portrait() else 0.13)))
+ 	var portrait := tile.find_child("ItemPortrait", true, false) as TextureRect
+ 	var reference_height := float(tile.get_meta("reference_card_height"))
+-	if not _profile.is_portrait() and portrait != null:
+-		portrait.custom_minimum_size.y = reference_height * 0.46
++	if portrait != null:
++		portrait.custom_minimum_size.y = reference_height * 0.50
+ 	var content_height := 0.0
+ 	var visible_children := 0
+ 	for child: Control in stack.get_children():
+@@ -872,10 +906,11 @@
+ 	# Reserve real wrapped names and badge height inside the card budget.
+ 	# A long name borrows portrait space rather than pushing the whole gallery
+ 	# below the first-view viewport. Keep labels and ownership actions full size.
+-	if not _profile.is_portrait() and portrait != null:
++	if portrait != null:
+ 		var overflow := maxf(0.0, content_height + inset * 2.0 - reference_height)
+ 		var old_height := portrait.custom_minimum_size.y
+-		portrait.custom_minimum_size.y = maxf(reference_height * 0.25, old_height - overflow)
++		var art_floor := ceilf(40.0 * _profile.viewport_size.x / (430.0 if _profile.is_portrait() else 1280.0))
++		portrait.custom_minimum_size.y = maxf(art_floor, old_height - overflow)
+ 		content_height -= old_height - portrait.custom_minimum_size.y
+ 	tile.custom_minimum_size.y = maxf(reference_height, content_height + inset * 2.0)
+ 
+@@ -885,12 +920,11 @@
+ 		return 0.0
+ 	var font: Font = label.get_theme_font("font")
+ 	var points: int = label.get_theme_font_size("font_size")
+-	# Match the card Label's WORD_SMART breaking, including a long single
+-	# species name such as ROCKHOPPER. Default Font measurement only breaks
+-	# between words and undercounts this row, pushing its badge outside.
++	# Match whole-word card wrapping. Width checks preserve species names
++	# without splitting the final letter onto its own line.
+ 	var measured: Vector2 = font.get_multiline_string_size(label.text,
+ 		HORIZONTAL_ALIGNMENT_LEFT, maxf(floorf(width), 1.0), points, -1,
+-		TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
++		TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND)
+ 	var line_height: float = maxf(font.get_height(points), 1.0)
+ 	var lines: float = maxf(ceilf(measured.y / line_height), 1.0)
+ 	return ceilf(measured.y + (lines - 1.0) * label.get_theme_constant("line_spacing") + 2.0)
+@@ -981,7 +1015,7 @@
+ func _style_category_tab(tab: Button, selected: bool) -> void:
+ 	var portrait := _profile != null and _profile.is_portrait()
+ 	var size := maxi(_f(18), 15 if portrait else 18)
+-	var height := _profile.safe_rect.size.y * (0.060 if portrait else 0.084)
++	var height := _profile.safe_rect.size.y * (0.050 if portrait else 0.084)
+ 	if portrait:
+ 		# Preserve a 44 px target even on the narrowest supported phone.
+ 		height = maxf(height, 44.0 * _profile.viewport_size.x / 360.0)
+@@ -1034,7 +1068,7 @@
+ 	var tile_width := _profile.safe_rect.size.x * (0.243 if portrait else 0.122)
+ 	# Reserve the lower painted gutter from thumbnail height, preserving
+ 	# readable item labels/badges and the fixed enclosure/footer sizes.
+-	var tile_height := _profile.safe_rect.size.y * (0.145 if portrait else 0.24)
++	var tile_height := _profile.safe_rect.size.y * (0.165 if portrait else 0.275)
+ 	var tile := ExpeditionMenuStyle.button("", false, _f(18), tile_height)
+ 	tile.custom_minimum_size.x = tile_width
+ 	var card := StyleBoxFlat.new()
+@@ -1066,7 +1100,7 @@
+ 	stack.offset_right = -_u(5.0)
+ 	stack.offset_top = _v(6.0)
+ 	stack.offset_bottom = -_v(6.0)
+-	stack.add_theme_constant_override("separation", _gap(6))
++	stack.add_theme_constant_override("separation", 3 if portrait else 6)
+ 	stack.alignment = BoxContainer.ALIGNMENT_BEGIN
+ 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	tile.add_child(stack)
+@@ -1080,10 +1114,8 @@
+ 		icon.texture = TrailEffect._particle_texture(id)
+ 	if icon.texture == null:
+ 		icon.texture = _cached_icon(_swatch_svg(id))
+-	icon.custom_minimum_size = Vector2(0.0, tile_height * (0.86 if portrait else 0.46))
+-	if portrait:
+-		icon.custom_minimum_size.y = 0.0
+-		icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	icon.custom_minimum_size = Vector2(0.0, tile_height * 0.50)
++	icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	icon.stretch_mode = TextureRect.STRETCH_SCALE if PORTRAIT_BY_BODY.has(id) else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	icon.clip_contents = true
+@@ -1112,10 +1144,17 @@
+ 	var name := ExpeditionMenuStyle.label("NONE" if none else String(info.get(
+ 		"name", id)).to_upper(), roundi(_profile.safe_rect.size.y * 0.030), ExpeditionMenuStyle.INK)
+ 	name.name = "ItemName"
+-	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	# Card copy is a short label; full catalog name remains in the hero detail.
++	if portrait:
++		if id == "hat_crown": name.text = "CROWN"
++		elif id == "hat_headset": name.text = "HEADSET"
++		elif String(info.get("category", "")) == "trail": name.text = name.text.trim_suffix(" TRAIL")
++	name.autowrap_mode = TextServer.AUTOWRAP_WORD
+ 	name.clip_text = false
+ 	name.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+-	name.visible = not portrait
++	name.visible = true
++	if portrait:
++		name.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 12.0 / 360.0))
+ 	name.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+@@ -1127,22 +1166,22 @@
+ 		"OWNED" if owned else ExpeditionMenuStyle.grouped_amount(int(info.get("cost", 0))))
+ 	var badge := PanelContainer.new()
+ 	badge.name = "ItemStatusBadge"
+-	badge.visible = not portrait
++	badge.visible = true
+ 	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	badge.custom_minimum_size.y = _profile.safe_rect.size.y * 0.052
++	badge.custom_minimum_size.y = _profile.safe_rect.size.y * (0.028 if portrait else 0.052)
+ 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	badge.add_theme_stylebox_override("panel", _item_status_face(owned))
+ 	stack.add_child(badge)
+ 	var status_row := HBoxContainer.new()
+ 	status_row.alignment = BoxContainer.ALIGNMENT_CENTER
+-	status_row.add_theme_constant_override("separation", _gap(6))
++	status_row.add_theme_constant_override("separation", 2 if portrait else 6)
+ 	status_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	badge.add_child(status_row)
+ 	if owned:
+ 		var check := TextureRect.new()
+ 		check.name = "ItemOwnedCheck"
+ 		check.texture = _cached_icon(OWNED_CHECK_SVG)
+-		check.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * 0.028
++		check.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.012 if portrait else 0.028)
+ 		check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+@@ -1152,7 +1191,7 @@
+ 		var fish := TextureRect.new()
+ 		fish.name = "ItemPriceFish"
+ 		fish.texture = _price_fish()
+-		fish.custom_minimum_size = Vector2(0.047, 0.028) * _profile.safe_rect.size.y
++		fish.custom_minimum_size = Vector2(0.025, 0.015) * _profile.safe_rect.size.y if portrait else Vector2(0.047, 0.028) * _profile.safe_rect.size.y
+ 		fish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		fish.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		fish.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+@@ -1161,6 +1200,8 @@
+ 	var caption := ExpeditionMenuStyle.label(state, roundi(_profile.safe_rect.size.y * (0.031 if state == "OWNED" else 0.0265)),
+ 		Color.WHITE)
+ 	caption.name = "ItemPriceOrState"
++	if portrait:
++		caption.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 10.0 / 360.0))
+ 	caption.add_theme_color_override("font_outline_color", Color("075026") if owned else Color("125079"))
+ 	caption.add_theme_constant_override("outline_size", 2)
+ 	caption.add_theme_color_override("font_shadow_color", Color("075026") if owned else Color("125079"))
+@@ -1188,7 +1229,7 @@
+ func _item_status_face(owned: bool) -> StyleBox:
+ 	# Reuse the authored rounded material so ownership has the reference's
+ 	# highlight, texture and lower bevel instead of a flat CSS-like pill.
+-	return ExpeditionMenuStyle.material_box(false, _u(6.0), _v(3.0),
++	return ExpeditionMenuStyle.material_box(false, 6.0, 3.0,
+ 		Color("30c860") if owned else Color("3cb1f3"))
+ 
+ 
+@@ -1203,7 +1244,7 @@
+ 		return
+ 	var equipped := Progression.get_equipped(_current_category) == id
+ 	caption.text = "EQUIPPED" if equipped else ("TRYING ON" if id == selected_id else "OWNED")
+-	caption.add_theme_font_size_override("font_size", roundi(_profile.safe_rect.size.y * (0.031 if caption.text == "OWNED" else 0.0265)))
++	caption.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 10.0 / 360.0) if _profile.is_portrait() else roundi(_profile.safe_rect.size.y * (0.031 if caption.text == "OWNED" else 0.0265)))
+ 
+ 
+ func _rebuild_items() -> void:
+@@ -1260,7 +1301,7 @@
+ 	row.add_child(_saving_status)
+ 	_saving_button = ExpeditionMenuStyle.button("SAVE FOR", false,
+ 		support_size,
+-		maxf(44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)), _profile.safe_rect.size.y * 0.060))
++		maxf(44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)), _profile.safe_rect.size.y * 0.060) if portrait else _profile.safe_rect.size.y * 0.045)
+ 	_saving_button.name = "SavingForAction"
+ 	_saving_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+ 	_saving_button.custom_minimum_size.x = _profile.safe_rect.size.x * (0.27 if portrait else 0.13)
+--- before/scripts/ui/wardrobe_category_surface.gd
++++ after/scripts/ui/wardrobe_category_surface.gd
+@@ -40,6 +40,10 @@
+ func _draw(canvas: RID, rect: Rect2) -> void:
+ 	if not rect.has_area():
+ 		return
++
++	# Keep the coral face smaller than the touch target, with an ivory seam.
++	rect = rect.grow_individual(-rect.size.x * 0.025, -rect.size.y * 0.035,
++		-rect.size.x * 0.025, -rect.size.y * 0.035)
+ 	var radii := _radii(rect.size)
+ 	_set_radii(_base, radii)
+ 	_base.draw(canvas, rect)
+--- before/scripts/shaders/wardrobe_card_portrait.gdshader
++++ after/scripts/shaders/wardrobe_card_portrait.gdshader
+@@ -17,12 +17,11 @@
+ 	vec2 edge = abs(card_position - half_size) - (half_size - vec2(radius));
+ 	float distance_to_edge = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0) - radius;
+ 	float coverage = 1.0 - smoothstep(-0.75, 0.75, distance_to_edge);
+-	// Fill the card's width, keeping the source top and entire head visible.
+-	// Centered cover cropped the crown whenever the image area was landscape.
+-	// Small side/headroom insets also keep crests clear of the rounded mask.
+-	float image_width = card_size.x * 0.95;
++	// Fill the available portrait area in both orientations. Keep crown at
++	// the top; cover tall slots instead of adding an empty blue lower half.
++	float image_width = max(card_size.x * 0.98, card_size.y * source_size.x / max(source_size.y, 1.0));
+ 	float image_height = image_width * source_size.y / max(source_size.x, 1.0);
+-	vec2 image_origin = vec2(card_size.x * 0.025, card_size.x * 0.012);
++	vec2 image_origin = vec2((card_size.x - image_width) * 0.5, 0.0);
+ 	vec2 source_uv = (card_position - image_origin) / max(vec2(image_width, image_height), vec2(1.0));
+ 	vec4 portrait = texture(TEXTURE, clamp(source_uv, vec2(0.0), vec2(1.0)));
+ 	if (any(lessThan(source_uv, vec2(0.0))) || any(greaterThan(source_uv, vec2(1.0)))) {

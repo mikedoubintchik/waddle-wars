@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-29T00:35:00.207246+00:00",
+  "source": "Signed-in Google Play Console visible UI",
+  "app": "com.blubberandbyte.waddlewars",
+  "overview_period": "Last28days as displayed; explicit dates not shown in overview",
+  "device_acquisitions": 1,
+  "monthly_active_devices": 1,
+  "revenue": "dash/unavailable, not zero",
+  "statistics_selected_period": "2026-09-30 through2026-10-27",
+  "latest_displayed_complete_day": "2026-10-26",
+  "metric": "Installed audience; unique users per daily interval",
+  "latest_value": 1,
+  "track_label": "Production",
+  "limitation": "Small sample includes possible owner/testing. Installed audience is not daily active usage; rolling totals are not additive daily metrics. API vitals separate from console acquisition."
+}

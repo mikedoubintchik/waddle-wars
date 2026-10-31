@@ -1,0 +1,8 @@
+{
+  "build_id": "web-20261027-8fb12e45f2ee",
+  "accepted": true,
+  "utc": "2026-10-27T15:49:00.977512+00:00",
+  "browser": "Chrome",
+  "result": "Production main menu rendered; loader absent; zero observed console errors. Normal audio package muted only by sound=off query. Existing full desktop/phone gameplay visual evidence reused.",
+  "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/seal-jump12/staged-boot.png"
+}

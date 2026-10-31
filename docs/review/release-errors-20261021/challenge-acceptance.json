@@ -1,0 +1,77 @@
+{
+  "assignment": "WW-REL-CHALLENGE-BALANCE",
+  "revision": 2,
+  "accepted_at": "2026-10-21T15:42:50.695379+00:00",
+  "status": "implementation_source_review_and_local_checks_passed_visual_and_release_pending",
+  "runtime_fingerprint": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "implementation_identity": "15de20cfc8e2481ab61809fd1fa982d193bc8ca5a5d5ab2f15f9d2d809dfd54a",
+  "checks": [
+    {
+      "case": "runner_repeat_play",
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_repeat_play-current-r2.stdout",
+      "sha256": "2506bf6a0ab3ec02965779551b9c37c6cb2d5a1f51503972f7a8f1516b0dc336"
+    },
+    {
+      "case": "runner_repeat_play_ui",
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_repeat_play_ui-current-r1.stdout",
+      "sha256": "4990aa56546f5f48a0ab8236133a592bd7e41b62e6cb614f548b8dfd620afec7"
+    },
+    {
+      "case": "runner_repeat_menu",
+      "passed": 148,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_repeat_menu-current-r1.stdout",
+      "sha256": "a3b32395e5479d27ac27a43a56e01f8658a977580280e57b247166357e3f7665"
+    },
+    {
+      "case": "runner_pacing_calibration",
+      "passed": 2674,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_pacing_calibration-current-r1.stdout",
+      "sha256": "3e9ff30a983ccbe2e724ec081d1ed74b7439743fed01f50e29f524f73d365523"
+    },
+    {
+      "case": "cloud_save_reconcile",
+      "passed": 457,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/cloud_save_reconcile-current-r2.stdout",
+      "sha256": "70920a6e648538f5bc7d40d2fee29f5d16f4e98d4213773bad807aea954c332b"
+    }
+  ],
+  "totals": {
+    "passed_assertions": 3422,
+    "failed_assertions": 0,
+    "skipped_assertions": 0
+  },
+  "boards": [
+    "600m /80fish /15jumps",
+    "1200m /150fish /15slides (20jumps if slidechannelunproven)",
+    "1800m /250fish /50lanechanges (30jumps if lanechannelunproven)"
+  ],
+  "preservation": [
+    "Earnedgoals keeporiginaltargets/doneflags",
+    "Rawprogress, rewards, walletancestry andpendingnextboard retained",
+    "Customtargets andfuturemarker4 notretargeted",
+    "No v2 biome discovery regrant"
+  ],
+  "diagnostics": "Known fixture shutdown ObjectDB/resource-in-use warnings retained; no runtime assertion or parser failure. No physical/userplaytest claim.",
+  "failed_attempts_retained": [
+    "runner_repeat_play-current-r1:90/91; integer/float deepDictionarycomparison",
+    "cloud_save_reconcile-current-r1:389/445; same numericrepresentation mismatch in earnedrow comparison"
+  ],
+  "corrective_evidence": [
+    "future-marker-diagnostic.stdout",
+    "earned-row-diagnostic.stdout"
+  ],
+  "preview_bridge_sha256": "ab859bee08af11d8191b6123c6e3d782513820f221024ef980b9b21823c3ebe8",
+  "preview_change": "SyntheticResults rewards fixture now80fish/15jump withcorrect12/80fraction; sameexplicitQA/no-grant label. Actualrenderreviewpending."
+}

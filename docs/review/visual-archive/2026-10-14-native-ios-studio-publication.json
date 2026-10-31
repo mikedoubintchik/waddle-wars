@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "published_and_independently_readback_verified",
+  "completed_utc": "2026-10-14T16:00:52.826639+00:00",
+  "run_scope": "User explicitly selected Mac-only. Actual native iPhoneOS/Metal app on Apple Silicon Mac.",
+  "current": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "url": "https://drive.google.com/file/d/15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg/view?usp=drivesdk",
+    "bytes": 19760,
+    "sha256": "6a4942bf00769e1cde473ef353fd190b22c1bc74ebd892148ded02590525894a",
+    "independent_readback_checks": 24,
+    "prior_pointer_bytes_preserved": 14487
+  },
+  "collection_folder_id": "1ZQwOSfELB4x1box5Ie_k8kSK_3x_3MZ8",
+  "archive_index": {
+    "bytes": 1935142,
+    "drive_id": "1Hz20hTgxyHJC726kR3uAme8TwBMYAMI6",
+    "filename": "archive-index.json",
+    "key": "archive-index.json",
+    "raw_readback_verified": true,
+    "sha256": "9cb540899313a6f2350d3c9b4619b6c98a91370249d3096b8fdc7a3256baf95f"
+  },
+  "manifest": {
+    "bytes": 2723068,
+    "drive_id": "1lbpufHQgtWCgf8CWLTtzVy5Vp4uNSC5x",
+    "filename": "upload-file-manifest.json",
+    "key": "upload-file-manifest.json",
+    "raw_readback_verified": true,
+    "sha256": "93ac09b76b3baebd2dcbaf7e470526e75e9074dde10db558088495f1372d5924"
+  },
+  "restore_kit": {
+    "bytes": 911456,
+    "drive_id": "17RMFz9PASkG6plp9G6RG4IFEBXxLgCck",
+    "filename": "Waddle-Wars-Studio-Native-iOS-RestoreKit-20261014.zip",
+    "key": "Waddle-Wars-Studio-Native-iOS-RestoreKit-20261014.zip",
+    "raw_readback_verified": true,
+    "sha256": "cff70ed231676d9bba558182a88a6bae52eea82b687f3d626e30b972eed864b3"
+  },
+  "verification_receipt": {
+    "bytes": 12752,
+    "drive_id": "1lzWshw91lJNq0Hd2Roz3OR1xM03ALOzA",
+    "key": "publication-verification.json",
+    "remote_bytes": 12752,
+    "remote_sha256": "a3cd9f0fce19bbd1fd6c76c6804db945a108c15e5091c77ae7de20da2b68d0c7",
+    "sha256": "a3cd9f0fce19bbd1fd6c76c6804db945a108c15e5091c77ae7de20da2b68d0c7",
+    "verified_utc": "2026-10-14T15:57:49.451746+00:00"
+  },
+  "full_restore": {
+    "archive_index_sha256": "9cb540899313a6f2350d3c9b4619b6c98a91370249d3096b8fdc7a3256baf95f",
+    "bundled_objects": 3454,
+    "logical_files": 9894,
+    "manifest_sha256": "93ac09b76b3baebd2dcbaf7e470526e75e9074dde10db558088495f1372d5924",
+    "network_access": false,
+    "new_capture_or_acceptance": false,
+    "restored_bytes": 9423732466,
+    "reused_objects": 93,
+    "status": "restored_and_hash_verified",
+    "unique_objects": 3547,
+    "verified_bundles": 32
+  },
+  "studio_validation": {
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": [],
+    "local_links_checked": 1301,
+    "localhost_dependencies": [],
+    "missing": [],
+    "output_hashes_checked": 2269
+  },
+  "independent_archive_audit": {
+    "bytes": 5973,
+    "checks": 29,
+    "material_findings": [],
+    "sha256": "b894f2605567169ada90de012bbdcd36c2e616f672faf217d0afeae9049d848c"
+  },
+  "independent_current_receipt": {
+    "filename": "2026-10-14-native-ios-current-readback.json",
+    "bytes": 5310,
+    "sha256": "fb95ccd8b5e5d862a72e997823a7c1b3d7b1174c9d5822ec21f238da45ce8e83"
+  },
+  "native_acceptance_sha256": "0f65c01c77b87d7cb51d8e44c4fc7739e3e737299cd65e147606913f84fcf399",
+  "source_manifest_sha256": "fcff736bf00fc932777bdf29c98e10c751713295dab197d807f1ca97f5bf94c1",
+  "runtime_plan": "b23604122fa2519e8731c51a8c124c2cd5d8010f142136d1529ef0873bbeb635",
+  "local_checks_passed": 935,
+  "studio_url": "http://127.0.0.1:60253/#collection=native-ios-metal-20261014",
+  "served_from_verified_restore": true,
+  "native_game_left_open": true,
+  "all_predecessor_paths_preserved": 7479,
+  "known_limits": [
+    "Simulator graphics startup remains blocked.",
+    "Physical iPhone/iPad and Apple StoreKit sandbox untested.",
+    "Six selected native outfit combinations and visible surfaces only.",
+    "Historical67-page/134-view catalogue retains dates; current full-catalogue refresh pending.",
+    "Missing historical originals remain labeled."
+  ],
+  "media_committed_to_git": false,
+  "source_or_media_removed": false,
+  "remote_ci_triggered": false
+}

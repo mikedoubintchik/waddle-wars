@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-GAMEPLAY-FIXTURES-r1",
+  "revision": 1,
+  "status": "fixtures_corrected_pending_root_engine_run",
+  "at_utc": "2026-10-21T05:48:48.778102+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_audio_warmup_test.gd",
+      "sha256": "0986859b39f76c84a808898aa02b588ecfd249197f153c806d9875087d9c9525",
+      "before_sha256": "552f6573a2c2f7bfb734af404ac37449a534a5cef1d872ff0c34db133c7f6029"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_golden_slice.gd",
+      "sha256": "dcc7e23b16157277be8c5ebf0f59b3508f04eaa65bba0e0f45b946b00281085a",
+      "before_sha256": "7e5b080c8cf7ec6fb2bd350c1f6d06aa323c5c95d7afe5f228d4baa22c34bc3b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_banner_timing_test.gd",
+      "sha256": "9f8108288b421b98d8b5ad59c9910f5d8382b00d35c1784454629f00a0c528e5",
+      "before_sha256": "249a0e95b27a55dd5198d620c20dc600e40afa9fb8bd8a5b1e08f1ac37d8dee4"
+    }
+  ],
+  "owned_git_diff_sha256": "ca5adcff5d1c91dc9a698020f5dbd821872b2c6f685da0d2ac93f3320d9413c5",
+  "runtime_changes": false,
+  "accepted_runtime_continuity": {
+    "scripts/runner/runner_game.gd": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd",
+      "sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+      "matches_accepted_source_freeze": true
+    },
+    "scripts/runner/runner_track.gd": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_track.gd",
+      "sha256": "51eb639ebfc312044a0c12334f9a59a60eadc43175d2a31df1f9b784746dbd75",
+      "matches_accepted_source_freeze": true
+    },
+    "scripts/runner/runner_route_sequences.gd": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_route_sequences.gd",
+      "sha256": "8072fa86bcca137c7312a794968d41e8b76a90003b5617105df9fa2d7e95e466",
+      "matches_accepted_source_freeze": true
+    }
+  },
+  "accepted_banner_continuity": {
+    "accepted_HUD": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47/project/scripts/ui/runner_hud.gd",
+      "sha256": "473176d4a367267c24b6801e67d8d549dc1b3d9ded9ab5ae6e51cfea0922a68b"
+    },
+    "accepted_source_freeze": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-source-freeze.json",
+      "sha256": "7d4fb73e91a9748c04f210a074334eece58745359c1b3cdcaae4b4b4dfa1124b"
+    },
+    "current_HUD": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/runner_hud.gd",
+      "sha256": "4c7aeb901c75cc847f89457f400f6b84419eb701f282fd9f5065d391028bbe11"
+    },
+    "show_mission_complete_body_identical": true,
+    "function_body_sha256": "32fa201e9ed13bfc9957494a1fad7fbbbd9ec5037230637c1dc63128561f753e",
+    "note": "Current full HUD differs for separate coordinator-owned Results correction; exact mission-banner body remains accepted bytes."
+  },
+  "acceptance_receipts": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/repeat-play-local-acceptance.json",
+      "sha256": "e4ab1e483598bdd43d60229cf3bf00531f8912a766a82107c126cebf6d6089f5"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json",
+      "sha256": "ecb1dddefe9fdc9de9613545649422cb783905f904f56e11006f735801232aa3"
+    }
+  ],
+  "diagnoses": [
+    {
+      "suite": "runner_audio_warmup",
+      "before": "70 pass, 1 fail: death_uses_existing_snow_impact_sound",
+      "cause": "Assertion looked only in _on_death; accepted daily completion moved end-run work to cause-aware _finish_run(false).",
+      "correction": "Assert unsuccessful delegation, daily-only success flag, exactly one finish/catch sound expression, and early _dead guard/latch before reentrant player.kill() and audio. All warmup/inventory/cache assertions retained."
+    },
+    {
+      "suite": "runner_golden_slice",
+      "before": "28 pass, 1 fail: golden_all_patterns; actual pattern IDs0..9",
+      "cause": "Global Pattern enum grew with AUTHORED_ROUTE. Frozen360m golden showcase still deliberately contains original ten archetypes; authored route scheduling starts chunk12/432m.",
+      "correction": "Require exact ordered original-ten sequence, absence of authored route in showcase, route schedule empty for every showcase chunk, and showcase ends before first authored route. Keep360m, all-lanes-safe, obstacle families, pickup/powerup, RNG, camera/presentation/retry contracts."
+    },
+    {
+      "suite": "runner_banner_timing",
+      "before": "8 pass, 5 fail: old transparent entry and fade/hide timings",
+      "cause": "This fixture exercises mission rewards, not GO. Accepted mission banner starts opaque/static, holds2.5s, hides directly. Separate GO contract requires at least3s.",
+      "correction": "Require opaque/static entry and through2.49s; hidden by2.51s; replacement cancels old exit, survives old deadline, receives full new2.5s; reduced motion gets same fixed reading window and no scale animation."
+    }
+  ],
+  "validation": {
+    "git_diff_check": "pass",
+    "independent_static_contract_and_timing_predicates": {
+      "passed": 10,
+      "failed": 0,
+      "engine_execution": false
+    },
+    "gdtoolkit_parser_available": false,
+    "existing_fullsuite": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+      "sha256": "c85f8b6d6765b6429bfa7b2dd193ae9fe3582679a7293944776269c76cf6fb18",
+      "runner_route_sequences": "186 checks, 0 failures",
+      "runner_one_more_run": "PASS",
+      "runner_repeat_play_ui": "PASS"
+    },
+    "engine_checks_pending": [
+      "res://tests/runner_audio_warmup_test.tscn",
+      "res://tests/runner_golden_slice.tscn",
+      "res://tests/runner_banner_timing_test.tscn"
+    ],
+    "engine_owner": "/root"
+  },
+  "visual_review": {
+    "new_capture_required": false,
+    "reason": "Only obsolete fixtures corrected; no runtime or asset bytes written. Accepted exact implementation retained."
+  },
+  "blockers": [],
+  "cleanup": {
+    "engine_browser_device_or_server_started": false,
+    "source_assets_or_evidence_deleted": false,
+    "storage_cleanup": false
+  },
+  "next": "Root consolidated engine rerun; accept only after actual corrected suite passes."
+}

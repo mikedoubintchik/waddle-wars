@@ -1,0 +1,22 @@
+{
+  "assignment": "WW12-STAR-CLEANUP",
+  "revision": 1,
+  "status": "unsealed_plan_ready",
+  "checked_utc": "2026-10-29T15:16:37.582117+00:00",
+  "plan": "/Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/b50-wrapper-retention-plan.json",
+  "free_bytes": 15909744640,
+  "logical_bytes": 288392850,
+  "file_count": 318,
+  "checks": [
+    "All5 prior recipe hashes unchanged",
+    "318 files and exact logical byte count unchanged",
+    "build_batch.shape passed read-only",
+    "build_batch.cache_inputs passed read-only"
+  ],
+  "execution": [
+    "python3 tools/storage/build_batch.py seal --plan /Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/b50-wrapper-retention-plan.json --output /Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/b50-wrapper-sealed.json",
+    "python3 tools/storage/build_batch.py run --plan /Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/b50-wrapper-sealed.json -- /usr/bin/true"
+  ],
+  "blocker_for_additional_1GB": "No additional proven eligible non-warm Gradle cache known from prior bounded inventory. b51 warm cache remains protected. Further duplicate/Drive proof outside scope required. No broad audit repeated.",
+  "limits": "Not sealed or run. Coordinator must serialize after current batch and enforce seal/activity checks. No deletion or shared-state mutation. APFS physical recovery unproven until measured."
+}

@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-25T00:27:26.851715+00:00",
+  "owner_authorization": "Bring both forward; check rules and eligibility then post WebGames and freegames now if allowed; remove weekly restriction.",
+  "posts": [
+    {
+      "id": "M05",
+      "platform_id": "1xeo6ny",
+      "date": "2026-10-24",
+      "community": "WebGames",
+      "url": "https://www.reddit.com/r/WebGames/comments/1xeo6ny/waddle_wars_penguin_panic_outrun_an_avalanche/",
+      "title": "Waddle Wars: Penguin Panic - outrun an avalanche, dodge ice, and risk it all for one more fish",
+      "status": "published_verified",
+      "flair": "[ARC]",
+      "proof": "qa_shots/marketing-pilot/webgames-published-20261024.png",
+      "verified_at": "2026-10-25T00:27:26.851715+00:00",
+      "direct_link": "https://play.waddlewars.io/",
+      "brand_affiliate": true,
+      "creator_disclosed": true,
+      "all_platform_links": true
+    },
+    {
+      "id": "M08",
+      "platform_id": "1xeo7xm",
+      "date": "2026-10-24",
+      "community": "freegames",
+      "url": "https://www.reddit.com/r/freegames/comments/1xeo7xm/free_browser_waddle_wars_penguin_panic_a_penguin/",
+      "title": "[Free] [Browser] Waddle Wars: Penguin Panic - a penguin runner with an avalanche problem",
+      "status": "removed_by_automoderator",
+      "flair": "Free to Play",
+      "reason": "AutoModerator reports account has less than 10 total karma. This threshold was absent from expanded sidebar rules and composer.",
+      "moderation_comment": "https://www.reddit.com/r/freegames/comments/1xeo7xm/comment/19rlvldhfgs3o/",
+      "proof": "qa_shots/marketing-pilot/freegames-removed-20261024.png",
+      "verified_at": "2026-10-25T00:27:26.851715+00:00",
+      "direct_link": "https://play.waddlewars.io/",
+      "brand_affiliate": true,
+      "creator_disclosed": true,
+      "all_platform_links": true
+    }
+  ],
+  "preflight": {
+    "duplicate_query": "\"Waddle Wars\" OR url:waddlewars.io",
+    "duplicate_results": "No results in either community before submission",
+    "WebGames": "Browser game, direct single-game link, no signup/referral/plugins; title starts game name; three-month repost limit; no visible account threshold. Pinned AI thread asks opinions, not a published prohibition.",
+    "freegames": "Expanded three rules permit F2P, original links; prohibit trials, demos, warez, collections/blogspam. No visible karma threshold; composer enabled. Hidden 10 total karma gate revealed only after submission.",
+    "eligibility_limit": "Composer availability does not prove undisclosed AutoModerator eligibility."
+  },
+  "automation": {
+    "id": "waddle-wars-marketing-pilot",
+    "status": "ACTIVE",
+    "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+    "rrule": "FREQ=DAILY;BYHOUR=12;BYMINUTE=0;BYSECOND=0",
+    "verified": "native update + view + persisted configuration"
+  },
+  "remaining_reddit_submissions": 1,
+  "cleanup": "Closed own completed capture tab 356893486; preserved all unique media and proof screenshots; no new build batch or removable intermediate."
+}

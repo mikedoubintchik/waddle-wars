@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "state": "source_and_native_provider_inventory_recorded",
+  "prepared_at_utc": "2026-10-21T05:54:08.815632+00:00",
+  "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+  "version": "1.1.0",
+  "build_number": 47,
+  "release": "iOS 1.1.0 (47); optional production accounts; free_offline_mvp; no native purchases",
+  "provider_observations": {
+    "issuer": "https://clerk.waddlewars.io",
+    "current47_native_UI": {
+      "status": "observed",
+      "observed_at_utc": "2026-10-21T06:26:50.651270+00:00",
+      "environment": "ios_simulator",
+      "device_udid": "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+      "visible_providers": [
+        "Apple",
+        "Google",
+        "email"
+      ],
+      "host": "waddlewars.io",
+      "secure_Clerk_sheet": true,
+      "successful_signin_claimed": false,
+      "scope_consent_replayed": false,
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+          "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/production-signin.png",
+          "sha256": "507c4a74dc78f3e5ae6c23d2461e89fecf9b89ccfbb11ad6b15f9db26dcba906"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/signin-cancel-guest.png",
+          "sha256": "d377abe21796e487195191f745fabf63c518673e4ac835ac70fd7147a3aabf02"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-simulator-static.json",
+          "sha256": "fd2ff90b72b7fa5198c59eae9d18cf7bb105d7ebf5fc2d21d65ef7a6a931282d"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/install-receipt.json",
+          "sha256": "833f32f08b7ec84adbb8ecef3d32919a5f9a2030101d73aa4ac2e8f5a50350e4"
+        }
+      ]
+    },
+    "google": {
+      "last_observed": "2026-10-06 UTC",
+      "scope": [
+        "openid",
+        "userinfo.email",
+        "userinfo.profile"
+      ],
+      "identity_fields": [
+        "provider account identifier",
+        "email",
+        "name and profile picture when supplied"
+      ],
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/clerk_google_production_20261005.md",
+        "sha256": "a64cb066001595dc34f144463c141b93686cad8f492d271f1fdcb326baa78433"
+      },
+      "limitation": "Dated production configuration/hosted-login evidence; scope consent not replayed for build47."
+    },
+    "apple": {
+      "last_observed": "2026-10-09",
+      "scope": [
+        "name",
+        "email"
+      ],
+      "provider_enabled_and_hosted_web_authorization_observed": true,
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/clerk_apple_production_20261009.md",
+        "sha256": "633f898f3ac8281875da9449f02003b3a53128b6e4fce0d5fbcccad1d7c596ab"
+      },
+      "limitation": "Historical production web authorization is not current native-game sign-in or physical-iPhone acceptance."
+    },
+    "email": {
+      "last_observed": "2026-10-09",
+      "fact": "Historical native sheet exposed email input; email-code enabled noted in release guide. No fresh email submission or verification.",
+      "evidence": {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/native/ios-account-acceptance-20261009-b41-v3/account-data-inventory.json",
+        "sha256": "d60f74fc8130113dca3fdca9fc2d980f3ff43bbfce9a02372191de63cd2299ca"
+      }
+    },
+    "current_configuration_changes_performed": false
+  },
+  "data_flows": [
+    {
+      "surface": "Clerk and chosen provider authentication",
+      "fields": [
+        "provider identifier",
+        "email",
+        "provider-supplied name/profile image",
+        "provider cookies",
+        "network/security information"
+      ],
+      "purpose": "Optional sign-in; private identity never automatically becomes public alias.",
+      "retention": "Clerk/provider practices apply; identity-removal request does not promise fixed provider security/backup erasure."
+    },
+    {
+      "surface": "Native auth memory and backend session records",
+      "fields": [
+        "short-lived JWT",
+        "PKCE verifier in memory",
+        "request/session identifier",
+        "server verifier hash and expiry"
+      ],
+      "purpose": "Production-only secure session exchange/refresh; backend owner namespace clerk_live: separates development issuer.",
+      "retention": "Credentials omitted from save/feedback; cancellation invalidates game capability. System authentication cookies remain provider-managed."
+    },
+    {
+      "surface": "Public leaderboard/profile",
+      "fields": [
+        "chosen public alias or Penguin default",
+        "mode/course",
+        "best result",
+        "rank"
+      ],
+      "purpose": "Signed-in completed-run scores or explicit Post Local Best; no private social-name/email copy.",
+      "retention": "Active profile/scores removed through deletion; retirement fence retained."
+    },
+    {
+      "surface": "Cloud progress",
+      "fields": [
+        "earned fish and wallet reconciliation state",
+        "unlocked/equipped cosmetics",
+        "achievements",
+        "mission/run/tutorial progress",
+        "best results and gameplay statistics",
+        "revision/replica state",
+        "runner_daily_records",
+        "cosmetic_target"
+      ],
+      "new_optional_fields": {
+        "runner_daily_records": "Finite daily-course progress/results, normalized and merged by independent maxima/finish OR; bounded to latest14 dates.",
+        "cosmetic_target": "Preferred earned cosmetic target; local choice including explicit clear wins, cloud restores absent choice; invalid/already-owned target cleared."
+      },
+      "purpose": "Explicit account-associated gameplay save/restore/reconciliation; no new economic entitlement or backend schema.",
+      "privacy_boundary": "Reconciler strips commerce, account_deletion, account_deletion_receipt, account_deletion_receipts, account_deletion_recovery_owner, _cloud_owner. Game settings and time-trial ghost files remain separate local files.",
+      "retention": "Active cloud save removed by deletion; earned local progress preserved. Optional gameplay fields excluded from wallet ancestry signature."
+    },
+    {
+      "surface": "Deletion/recovery",
+      "fields": [
+        "minimal retirement marker",
+        "hashed server recovery receipt",
+        "identity/game deletion status",
+        "retry timing",
+        "local recovery receipt"
+      ],
+      "purpose": "Fence stale writes and recover interrupted requests.",
+      "retention": "Retained security/status/receipt records remain; provider cleanup and retained-record review separate. No total-erasure claim."
+    },
+    {
+      "surface": "Public information websites and optional support",
+      "fields": [
+        "Cloudflare network/security records",
+        "website beacon visit/performance information",
+        "user-entered feedback/category/optional reply email",
+        "version/platform"
+      ],
+      "purpose": "Hosting, website measurement and requested support; website beacon separate from native gameplay.",
+      "retention": "Published policy discloses Cloudflare, Clerk/chosen provider, SES and Gmail where applicable; routine support mailbox90days after resolution with disclosed exceptions. Provider records follow provider practices."
+    }
+  ],
+  "native_payments": {
+    "source_guard": "free_offline_mvp retains native payment/restore guard while native_accounts enables iOS auth.",
+    "source_and_local_contract_checks": "passed",
+    "build47_native_UI_and_verified_IPA": "IPA guard verified; native purchase/restore-entry absence not observed; guest gameplay blocked in software renderer.",
+    "real_billing_test_performed": false,
+    "verified_IPA_edition_features": "free_offline_mvp + native_accounts, production issuer; strict verifier passed"
+  },
+  "published_policies": {
+    "support.html": {
+      "url": "https://waddlewars.io/native/support.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-21T05:26:32.320Z",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/policies-browser/support.html",
+        "sha256": "39b31b0c96996ccdf0dd02f40b458bcdf8a3964dcea378b4487fa29de70be5b1"
+      },
+      "method": "Chrome HTTPS Network.getResponseBody; untouched decompressed response"
+    },
+    "delete-data.html": {
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-21T05:27:06.472Z",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/policies-browser/delete-data.html",
+        "sha256": "a277ea97e1d9a202d684f85c17de4133ea5b58ba33a5e1bca6d022998e3a15ee"
+      },
+      "method": "Chrome HTTPS Network.getResponseBody; untouched decompressed response"
+    },
+    "privacy.html": {
+      "url": "https://waddlewars.io/native/privacy.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-21T05:27:24.829Z",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/policies-browser/privacy.html",
+        "sha256": "8be48d946a73ffdbea695eb6fe05aa513d7bf512873b2ade13618309b6d0ac20"
+      },
+      "method": "Chrome HTTPS Network.getResponseBody; untouched decompressed response"
+    }
+  },
+  "policy_comparisons": {
+    "privacy.html": {
+      "matches": true,
+      "method": "exact_source_with_pinned_cloudflare_beacon",
+      "source_sha256": "e82cc4a635fb66043584864a249a9dbc9bde75c58d50e6eb836ebb3ab3919cbb",
+      "raw_https_sha256": "8be48d946a73ffdbea695eb6fe05aa513d7bf512873b2ade13618309b6d0ac20",
+      "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+    },
+    "support.html": {
+      "matches": true,
+      "method": "exact_source_with_pinned_cloudflare_beacon",
+      "source_sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef",
+      "raw_https_sha256": "39b31b0c96996ccdf0dd02f40b458bcdf8a3964dcea378b4487fa29de70be5b1",
+      "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+    },
+    "delete-data.html": {
+      "matches": true,
+      "method": "exact_source_with_pinned_cloudflare_beacon",
+      "source_sha256": "ba7b2c248bb5b95aa75f37e39e45e957ad01a0d6c354b30ce3b31236eb268adf",
+      "raw_https_sha256": "a277ea97e1d9a202d684f85c17de4133ea5b58ba33a5e1bca6d022998e3a15ee",
+      "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+    }
+  },
+  "runtime_sources": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/commerce/native_auth_client.gd",
+      "sha256": "a46ec8de7a265710dff4a0891a86fdd92828518c81b002df1195cf86e0601af6",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/network/account_lifecycle_client.gd",
+      "sha256": "6c92c3be7d88578ebc91b1f71577de2d28547f760a862087b9a4a4d6312d5ada",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/network/leaderboard_client.gd",
+      "sha256": "278141b35824513000728dfbcbf975094427f91f9e60b7dfe0461d4e81917ad5",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/save/save_manager.gd",
+      "sha256": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/save/cloud_save_reconciler.gd",
+      "sha256": "fcea1a9738a809d2e780d34e976fbd1e07ae28d8213a2b0d0f483d37f9dd67df",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/commerce/commerce_client.gd",
+      "sha256": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "2bd2cd4be1d00498b22be591feb1b047d31266f5ae66c67bce813cc4c99a3f57",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/game_config.gd",
+      "sha256": "9ebea56aae634910644ed242fce8ac1632e4f0bc71347bc902c26efd4a425dea",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_daily_challenge.gd",
+      "sha256": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/progression/cosmetic_target.gd",
+      "sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803",
+      "full_suite_source_unchanged": true,
+      "candidate_source_matches": true,
+      "candidate_r3_source_matches": true
+    }
+  ],
+  "test_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+    "sha256": "c85f8b6d6765b6429bfa7b2dd193ae9fe3582679a7293944776269c76cf6fb18"
+  },
+  "limits": [
+    "Current simulator production Clerk sheet/provider visibility and cancellation observed; successful sign-in, native token refresh and signed-in sign-out not observed.",
+    "Guest gameplay/retry/save/reopen blocked in simulator software rendering; no physical-phone failure or pass inferred.",
+    "Provider scopes retain their original dated evidence; native provider visibility does not replay consent or prove account login.",
+    "No provider settings/privacy/review-queue/paid activation changed.",
+    "Internal-upload inventory only; App Review metadata and provider-retention review remain separate."
+  ],
+  "runtime_fingerprint": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+  "rebound_at_utc": "2026-10-21T06:19:47.497340+00:00",
+  "ipa_sha256": "4741bfc0839296bb89572926121953e4c32eaedc4954760e0a8754db61bf815c",
+  "final_artifact": {
+    "candidate": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/receipt.json",
+      "sha256": "34205c827f416df7aa9723709e6676475001dd9ca7dce6d9dec0b4df5a6beaf4"
+    },
+    "ipa": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-export/waddlewars.ipa",
+      "sha256": "4741bfc0839296bb89572926121953e4c32eaedc4954760e0a8754db61bf815c",
+      "bytes": 486604029
+    },
+    "invocation": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-invocation.json",
+      "sha256": "23aa25f9b5dd526d187b141734debdd745644a6cd635eb2a72125699caa65c02"
+    },
+    "verification": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-verification-receipt.json",
+      "sha256": "90b79c9e026c2558bc92fe71d7c12571da57d4053a0e4fe54add98a87fc0bf98"
+    },
+    "native_accounts_enabled": true,
+    "native_clerk_issuer": "https://clerk.waddlewars.io",
+    "launch_edition": "free_offline_mvp",
+    "strict_IPA_verified": true,
+    "device_acceptance_passed": false,
+    "direct_device_installation_proven": false,
+    "store_ready": false
+  },
+  "observed_at_utc": "2026-10-21T06:26:50.651270+00:00",
+  "native_runtime_environment": "ios_simulator",
+  "native_observation": {
+    "status": "partial_native_observation_complete_gameplay_blocked",
+    "observed_at_utc": "2026-10-21T06:26:50.651270+00:00",
+    "environment": "ios_simulator",
+    "device": {
+      "udid": "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+      "model": "iPhone 15 Pro Max",
+      "name": "WaddleWars iPhone 15 Pro Max QA41",
+      "runtime": "iOS 26.5",
+      "runtime_basis": "Visible screenshot title and verified simulator SDK/runtime context."
+    },
+    "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+    "runtime_fingerprint": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+    "installed_executable_sha256": "a35fafc13c5bdf88034d4e265f73749f19fd1e4aa35ab971887105e1ec95d1c1",
+    "installed_PCK_sha256": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15",
+    "release_PCK_exact_match": true,
+    "derivative": "Genuine Debug arm64 simulator engine, current1.2.0 simulator auth plugin and simulator MoltenVK; game PCK unchanged from final Release IPA.",
+    "native_sheet_and_cancel": {
+      "status": "passed",
+      "displayed_production_host": "waddlewars.io",
+      "visible_providers": [
+        "Apple",
+        "Google",
+        "email"
+      ],
+      "Clerk_branding_visible": true,
+      "cancel_return": "Guest Explorer; Sign-in cancelled.",
+      "unchanged_guest_progress": {
+        "best": 0,
+        "fish": 0,
+        "missions": 0
+      }
+    },
+    "successful_production_signin_observed": false,
+    "token_refresh_observed_in_native_UI": false,
+    "signed_in_signout_observed_in_native_UI": false,
+    "isolated_refresh_signout_error_evidence": "Separate retained current native_accounts_client27/online_auth_contract79/account_auth_ui104 plus exact v10 isolated real-D1 cancellation/refresh; not inferred from native Cancel.",
+    "guest_gameplay": {
+      "status": "blocked",
+      "last_observed": "Guest Waddle Run selected; loading stayed Polishing the ice.",
+      "cause_evidence": "Sample main thread glDrawElementsInstanced -> GLRendererFloat -> glvmInterpretFPTransformFour identifies simulator software rendering.",
+      "play_passed": false,
+      "retry_passed": false,
+      "save_reopen_passed": false,
+      "physical_game_failure_claimed": false
+    },
+    "native_payment_controls": "Release configuration/strict IPA/current automated guards verified; purchase/restore-entry absence not newly observed in native UI. No billing exercised.",
+    "physical_phone_observation": "Not performed; source receipt labels waived_not_passed. No physical result inferred from simulator.",
+    "evidence": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+        "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/install-receipt.json",
+        "sha256": "833f32f08b7ec84adbb8ecef3d32919a5f9a2030101d73aa4ac2e8f5a50350e4"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-simulator-static.json",
+        "sha256": "fd2ff90b72b7fa5198c59eae9d18cf7bb105d7ebf5fc2d21d65ef7a6a931282d"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/gameplay-loading-blocked.png",
+        "sha256": "6ab186cdb991496986c56b49b1c7efba2bfa2abdc664e601e56e524e5640ed2b"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/production-signin.png",
+        "sha256": "507c4a74dc78f3e5ae6c23d2461e89fecf9b89ccfbb11ad6b15f9db26dcba906"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/signin-cancel-guest.png",
+        "sha256": "d377abe21796e487195191f745fabf63c518673e4ac835ac70fd7147a3aabf02"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/loading-sample.txt",
+        "sha256": "876440a33a7888811ab84d8529dd72dad5ba069572ea320882ef5dddec080fe5"
+      }
+    ]
+  },
+  "observation_integrated_at_utc": "2026-10-21T06:29:48.910255+00:00"
+}

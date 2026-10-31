@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "utc": "2026-10-17T05:09:15.615755+00:00",
+  "policy_saved_in_both_repos": true,
+  "policy": {
+    "android_prebuild_reserve_gib": 10,
+    "web_prebuild_reserve_gib": 6,
+    "package_builds_at_once": 1,
+    "retain_one_warm_cache_per_platform": true,
+    "delete_unique_visual_media_only_after_verified_Drive_preservation": true
+  },
+  "free_bytes": 8649400320,
+  "latest_copy_on_write_cleanup": {
+    "files_preserved_as_independent_apfs_clones": 28182,
+    "duplicate_logical_bytes": 21444143054,
+    "free_before": 5341638656,
+    "free_after": 8701534208,
+    "observed_free_increase": 3359895552,
+    "sources_signed_apps_original_captures_untouched": true,
+    "media_removed": 0,
+    "hashes_verified_before_and_after": true
+  },
+  "receipts": {
+    "build/avalanche-reference-fix-20261016/version-110-prebuild-cleanup.json": "030b7ec6ab7b610f62e62be7b5b72160e2016598bf84f8a327f7000020fd9765",
+    "build/avalanche-reference-fix-20261016/version-110-packed-assets-cleanup.json": "4d7469978c445bbc32c8f8da25764ea4388a5fa493929cf72b78421068a419f6",
+    "build/avalanche-reference-fix-20261016/android-110-postbuild-cleanup.json": "d79a904c0d300a22b165cb43bd86e71a8fc253a675e3b45651ede359e8361383",
+    "build/avalanche-reference-fix-20261016/android-110-qa-postbuild-cleanup.json": "7093dbddee871604f2c30e42caf38e7a97fcb68bbf81d0094c8776291611ed1b",
+    "build/avalanche-reference-fix-20261016/superseded-web-cache-followup-cleanup.json": "b9473cf7cf7b2715ac322d6c510fe19a987304ca097cee3b817e5a2f9d4096f8",
+    "build/avalanche-reference-fix-20261016/apfs-identical-copies-summary.json": "e5509114207f3fc700ffa24d44cc9dc2686a101698e5cb49098f26a921dc7dab",
+    "build/avalanche-reference-fix-20261016/apfs-postrelease-identical-copies-summary.json": "62de57d6e0ee77acddfd95cd1e6343f783d21281eb1c68ed5d8eb9587c3f8ff7"
+  },
+  "original_media_deleted": 0,
+  "signed_release_aabs_retained": true,
+  "saves_preserved": true,
+  "new_drive_current_written": false,
+  "detail_journals_retained_locally": [
+    "build/avalanche-reference-fix-20261016/apfs-identical-copies.jsonl",
+    "build/avalanche-reference-fix-20261016/apfs-postrelease-identical-copies.jsonl"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "assignment": "WW-20261023-CHALLENGE-ROWS",
+  "revision": "r1",
+  "status": "ready_for_coordinator_validation",
+  "baseline_runtime_sha256": "cfd12c49ba9a4bd7380e2da3b1192949bcd28860bc5f52a34ec5b71aaacba529",
+  "before_files": {
+    "scripts/ui/runner_hud.gd": "e09ce44957343a0311c1a9b934056af5d380963bc0a6dc0e23088d112986cb0d",
+    "tests/runner_repeat_play_ui_test.gd": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+    "tests/runner_feedback_hud_test.gd": "6bbc3ddfb8d314685c4f824cb4e3b7011f1ac93694152015aecfd5b6ace5e5c5",
+    "tests/runner_inrun_art_test.gd": "942e0124306a70201bee406d57265b9ded81af043890a9a06310fa3a2fe8bad9"
+  },
+  "completed_at": "2026-10-23T21:55:58.439975+00:00",
+  "root_cause": "Every challenge counter occupied a separate footer regardless of spare title-row width. Row groups used only6-unit spacing and unused footer containers remained visible.",
+  "changes": [
+    "Measure complete title plus exact count at existing type sizes; fitting desktop rows place count right of title with the progress bar directly below.",
+    "Keep full-width title/scope/count fallback on phones or long desktop values; no font shrinking or clipped words.",
+    "Place focused scope before compact desktop title row; hide unused footers; increase challenge-group spacing to16 units (minimum8).",
+    "Preserve snowy surface, interior padding, colors, fonts, authoritative counts and shared Daily/endless HUD semantics."
+  ],
+  "changed_files": [
+    "scripts/ui/runner_hud.gd",
+    "tests/runner_inrun_art_test.gd",
+    "tests/runner_feedback_hud_test.gd"
+  ],
+  "after_files": {
+    "scripts/ui/runner_hud.gd": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+    "tests/runner_inrun_art_test.gd": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+    "tests/runner_feedback_hud_test.gd": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11"
+  },
+  "delta_sha256": "f4ab8fedd97caead3f6b045937607068924c834e853b227ac145ad509dcd9f85",
+  "focused_regressions": [
+    "Exact owner80 fish total /9 /80 desktop row: horizontal placement, centered counts, bar adjacency and inter-row gaps.",
+    "Portrait scope/count fallback remains visible and contained.",
+    "Completed rows reserve no empty scope/count footer.",
+    "Existing long-goal, large-count, growing-counter, phone/desktop type-floor and enclosure tests retained unchanged."
+  ],
+  "required_coordinator_checks": [
+    "runner_inrun_art",
+    "runner_feedback_hud",
+    "runner_repeat_play_ui"
+  ],
+  "checks_actual": [
+    {
+      "check": "git diff --check on owned runtime and named tests",
+      "result": "pass"
+    },
+    {
+      "check": "Trailing-whitespace scan including untracked changed test files",
+      "result": "pass"
+    },
+    {
+      "check": "Review scoped layout edits against approved design-system instructions",
+      "result": "done; visual acceptance still pending"
+    }
+  ],
+  "tests_run": false,
+  "pass_count": null,
+  "fail_count": null,
+  "limitations": [
+    "No engine, native tests, export, browser or captures run by worker as instructed.",
+    "Coordinator must run required shared checks and compare final full-reference/current phone and desktop views before visual acceptance."
+  ],
+  "cleanup": {
+    "created_builds": false,
+    "cleanup_run": false,
+    "reason": "No build outputs created; cleanup explicitly excluded from assignment."
+  },
+  "scope_state": "frozen; released to coordinator"
+}

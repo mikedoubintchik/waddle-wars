@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-31T01:20:11.305250+00:00",
+  "automation_id": "waddle-wars-marketing-pilot",
+  "exact_prompt_readback": true,
+  "previous_prompt_preserved": true,
+  "schedule_status_thread_preserved": true,
+  "minimum_inspected_threads": 12,
+  "minimum_communities": 3,
+  "daily_comment_ceiling": 20,
+  "requirements": [
+    "Read original post and relevant replies; snippets do not count",
+    "Record per-thread decisions and real reasons",
+    "Execute qualified contributions, within remaining budget",
+    "Insufficient search due to access/time/resources is incomplete, not scarcity",
+    "Daily ledger reconciliation and inbox between batches"
+  ],
+  "prompt_sha256": "fe354a59493cefd05c917074caa6d80e5768398f1ef420bef82e54728d92477f"
+}

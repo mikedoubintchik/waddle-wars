@@ -1,0 +1,584 @@
+{
+  "assignment": "WW-WARDROBE-FIT-COMPARISON r4 desktop review",
+  "reviewed_at_utc": "2026-10-24T18:50:05.112122+00:00",
+  "status": "accepted",
+  "scope": "33 desktop wardrobe browser QA views; 27 unique image hashes inspected at full 1280x720 size in native-size sheets. No engine, browser or capture work.",
+  "source": {
+    "export_fingerprint": "6a5e9491f499dc218449914868db040d73f7815cc1b770cd286a0ffdb17ee050",
+    "runtime_inventory": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+    "pack_sha256": "2372b7cec360f8390583a294ac1e484adadc1742b7630d95369724ca9740affa"
+  },
+  "capture_proof": {
+    "ready": 33,
+    "errors": 0,
+    "audio": "Dummy",
+    "auth": "offline_visual_qa",
+    "environment": "desktop browser QA; not physical-device evidence"
+  },
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+  },
+  "coverage": {
+    "routes": 33,
+    "unique_images": 27,
+    "accepted": 33,
+    "blocked": 0,
+    "prior_r2_exact_hash_reuse": 0
+  },
+  "observations": [
+    "Selected coral category material is inset inside the painted ivory shelf; icons and labels do not cross its top rim.",
+    "Thin warm divider sits below the category row with visible clearance; selected material does not touch it.",
+    "Shared enclosure contains cards and compact footer. Card-to-footer whitespace is reduced and retains pagination room.",
+    "All three fully visible card names and badges fit. Long desktop labels use whole-word lines; no word fragments in active cards.",
+    "Hanger, status text and Reset remain contained; no footer text overlaps.",
+    "Native carousel arrows differ from the reference, which contains none. Their visible buttons and the partially visible next card on middle body pages remain inside the carousel mask/enclosure.",
+    "Reference samples, outfit, inventory prices and hero pose differ. Compact TRYING ON / YOUR OUTFIT plus Reset is the owner-authorized copy deviation.",
+    "Screenshot review establishes visual containment only; hit-target behavior is not inferred from pixels."
+  ],
+  "routes": [
+    {
+      "route": "customize",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize.jpg",
+      "sha256": "491270f373b64133d92e24130952d0b2568046b88697e62f44b34496b2fc30eb",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize.json",
+      "sidecar_sha256": "edbf746e7835a6ea29194c295ea1fb11e43f071bbf5cb2219286a76f1924bd4e",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "customize",
+      "blocking_findings": []
+    },
+    {
+      "route": "customize_insufficient",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize_insufficient.jpg",
+      "sha256": "b9704898a3e3805946ed774693ca32802bd1533f00ac03b45c7477365112645a",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize_insufficient.json",
+      "sidecar_sha256": "faa8e9cccd5a9c9cdf04bbdb2cb4de6db6d9f9133091a24224be4956239f6aca",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "customize_insufficient",
+      "blocking_findings": []
+    },
+    {
+      "route": "customize_trails",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize_trails.jpg",
+      "sha256": "b756161448a94880352467fc87b6922d4186d2c6ebc5e24098f7ae553e31a4a9",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize_trails.json",
+      "sidecar_sha256": "9567c13c1934159c9c22ed98996675eee43ad740c51ed5c1d48a65bfe61a4347",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "customize_trails",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_adelie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "361112d48482b32f06c5aadc45f81253062884ede2dd37555046eaa90d58d981",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_adelie.json",
+      "sidecar_sha256": "6fa6b8e26fbbbe2fa11b6d4bc003c79321eeb5020d4d51899fc837d94f0a172e",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_adelie",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_chinstrap",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "2c6497f929fcf864104e4623de13912e4a2aec9023bab625c47e49b91f51ed01",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_chinstrap.json",
+      "sidecar_sha256": "28eda9219b9374106686d7c7614e3ffd910480c96d66e5f3430980cbbf49f34b",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_chinstrap",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_classic",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_classic.jpg",
+      "sha256": "491270f373b64133d92e24130952d0b2568046b88697e62f44b34496b2fc30eb",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_classic.json",
+      "sidecar_sha256": "9570a83646a83b0edaeaa637a20f2ea90f10f645348435fa879a35a1f6a20b75",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "customize",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_gentoo",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "0a591ad9f73e006eea3338a7d1a68584ad951c06af4c768908fa734294e57993",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_gentoo.json",
+      "sidecar_sha256": "444a2a5668c8844c0e6c768e4367e7d78adfc919aa76bf2e59fa569b71d14dae",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_gentoo",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_macaroni",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "97959a032e5fa4183e315f22ade04f657908a2a76f40e4da1a8a991608661ec1",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_macaroni.json",
+      "sidecar_sha256": "bb158f139234b831d0c684c413197685061be28fe1445f45054a8c6e3ebdd6fe",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_macaroni",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_midnight",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "a49d529af57df55ad6aeb63b521d696711e99711dda5ee0f7fce273f698b25fe",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_midnight.json",
+      "sidecar_sha256": "25e78bb47e8ed37203f85d210b80efb68b076146b99a0114e80cb60e2ff9a14b",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_midnight",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_rockhopper",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "315f46f43a4a0eea83f942f9b0e3d65bf2c0beedeeb353b8f5e865f936c89bd5",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_rockhopper.json",
+      "sidecar_sha256": "5699ee7889e672559dc9df2806da372596d700e9216b382a1ab52625ca710b45",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_rockhopper",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_body_snowy",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "75879130729dedbfe73469cdf29492a226cc6cc81580b51e7696189915500d6a",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_snowy.json",
+      "sidecar_sha256": "1d119f84c5dff702e1f5e80d78e842d0074e97a29f8128de4968034c1141f2a0",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_body_snowy",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_category_body",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_body.jpg",
+      "sha256": "491270f373b64133d92e24130952d0b2568046b88697e62f44b34496b2fc30eb",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_body.json",
+      "sidecar_sha256": "f25c4d76dd6cdfc38c0feb3e852026b94167d0d363fc651f3d8c058e1041b548",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "customize",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_category_goggles",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "38c8690b330911f54244d396f3502cd62f770207d252afeaa6cf1d228a7d18d1",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_goggles.json",
+      "sidecar_sha256": "f06af4f025bb083eba7ed0b349763413f285f5170cf58896c358bf06faac4ff4",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_category_goggles",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_category_hat",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_hat.jpg",
+      "sha256": "f1059f00ccbd47f9c1c70e4dc8b8c2c03df55664199d399c43a36c7ffb99facb",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_hat.json",
+      "sidecar_sha256": "7311c62ed94da74b8daea08f70da551143efb4f98ade228d97f93bae8bf72976",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_category_hat",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_category_scarf",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "ff72953942edd1718f34f37ea5c95196edf46be8f0be36f474b57e93de247944",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_scarf.json",
+      "sidecar_sha256": "077f32b4e88acc0a2faf0706dcfb2229ca22aab858afdf755486c8587cddaf4d",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_category_scarf",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_category_trail",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_trail.jpg",
+      "sha256": "9174153baf070408b5ca7d5bd16f1862aff5b5fcf6860069a857fede5b075036",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_category_trail.json",
+      "sidecar_sha256": "1fcd497bd5b50f4c4dd330aa626128ee744b98cad8b506f5e6a5d1f2990b4556",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_category_trail",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_goggles_aviator",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "7a991f14dfa2ae26aae6f5fe217e6f000fe58a16d0db1bedaa9b99b6b6757e2d",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_aviator.json",
+      "sidecar_sha256": "344035d7e2da38b20e926f09b1bba6b7546baa65c92f6381287ab6f6f1a3e082",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_goggles_aviator",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_goggles_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "38c8690b330911f54244d396f3502cd62f770207d252afeaa6cf1d228a7d18d1",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_none.json",
+      "sidecar_sha256": "fcc5e1f612c03c540a816e0f43af55074430e1cf784b8235d3ac5c1675944067",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "equipment_category_goggles",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_goggles_ski",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "3f3ad7be2db9933421d25d3c42a05344053bd74e166ba2aaffbb83218dbc18bf",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_goggles_ski.json",
+      "sidecar_sha256": "e58002f9243a19e90b4fc6bfccb972f9936d022b702e5a584989b230abb6e8e1",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_goggles_ski",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_hat_beanie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "55bf121a143ba3a9e0ebd26ccd6d83394afdf36f37efddf9e246c67740d10aff",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_beanie.json",
+      "sidecar_sha256": "416870585940d845ef46315ec7b670d3f724d8601f86aec601de27d499062b6b",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_hat_beanie",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_hat_crown",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "02cecce2d43e8d51f4096fa4ef0b9f1f571b1e99037eb26748c9f57e9dcdfc4a",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_crown.json",
+      "sidecar_sha256": "d967be28844369fc66221eb6439323d4f5a011d356bab8f215d94d07a8203486",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_hat_crown",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_hat_earwarmers",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "34cfb3132ff8cca80fc623aa785eb588cb36550d59c6419d85c9abfa8798c7b9",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "a97fb6d6ec1fd6339feaeb5145b2566203b29d1709b68f0898f8c647dba44817",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_hat_earwarmers",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_hat_headset",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "5e9e2e245d22ce695dc108a4e150be0d872fb5210f570e076eb59568e8eec73a",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_headset.json",
+      "sidecar_sha256": "fd1925b1f25b0bedb34f049ed247c60b1713be009c316a48b7de763e827cf6dc",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_hat_headset",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_hat_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_none.jpg",
+      "sha256": "f1059f00ccbd47f9c1c70e4dc8b8c2c03df55664199d399c43a36c7ffb99facb",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_none.json",
+      "sidecar_sha256": "7fd1024b589fa5e9141b2da78c1255b949228dcc2fcd77485613a41b43e6f4a5",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "equipment_category_hat",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_scarf_bowtie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "23fbc7e0b8dfab85e7c3997f7678f17fb386b14be727c67e73680cba753d9c37",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "a816b1a1050eb4c09e39f6e334ee565f796c9d6233f39c3b00534b0e9dfe5e57",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_scarf_bowtie",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_scarf_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "ff72953942edd1718f34f37ea5c95196edf46be8f0be36f474b57e93de247944",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_none.json",
+      "sidecar_sha256": "7974c92273ae8bf4e6672ff0be523d3a284a20ea84bcd666eddfc736d1a28d0b",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "equipment_category_scarf",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_scarf_rainbow",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "9eb0d27eab741c7068d2c93496513a35dd2e09e76e8e75668965010d4912ffc9",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "2f5883c3b6a357acaf398d229bb90cc90e0fc1af14ad8a067391832681e8e41e",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_scarf_rainbow",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_scarf_red",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "9e3fb3818399d2782036af1d9a18c900be9ce4c7cdd97711765fb05cf7fa7e88",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_scarf_red.json",
+      "sidecar_sha256": "5ddefed81bc6ee7c27f5aae36ca9fb1fc60368a17f193b2349d840b6d16e7784",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_scarf_red",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_trail_aurora",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "d5df2f4bb08d9c5490ef0edc1337596924587015302272a27f044a57f3f97f56",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_aurora.json",
+      "sidecar_sha256": "c1c149cd1601b89e394f8cbecdf09e5c592068da72ca334a23c15dafbc2654a9",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_trail_aurora",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_trail_fish",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "b9a549feda8c090b090bd86b24fe2ec7595dfe672da6be992c9af085e1ed44a5",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_fish.json",
+      "sidecar_sha256": "85e6fc49a7460eb8935d8d0eb6639994c4bb16680eeb0464e611a3d4caec7e5d",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_trail_fish",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_trail_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_none.jpg",
+      "sha256": "9174153baf070408b5ca7d5bd16f1862aff5b5fcf6860069a857fede5b075036",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_none.json",
+      "sidecar_sha256": "ebc5884821c86c5cbdf27ffcc532a48d8e7f3afb8f8fb4fc1d2bcca94d7195a4",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "exact image-hash duplicate of inspected full frame",
+      "inspected_representative": "equipment_category_trail",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_trail_rainbow",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "5e49aae6f1929d2fc9b270629132a5deeeb0106f7ec2bddfdd1809b9caac7458",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_rainbow.json",
+      "sidecar_sha256": "ade50a78f55ddf3975fc84486a5ccb7921f4931036c630dff98423f70dacc6e1",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_trail_rainbow",
+      "blocking_findings": []
+    },
+    {
+      "route": "equipment_trail_snowflake",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "b5d98ac92e08b4ae80dbad633841ce64270aaa76499ce82a8b7d8d77eeae69f7",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_trail_snowflake.json",
+      "sidecar_sha256": "889e48220d60a44962de98bfa00aca328010205280dd4f6763458e94fbe7da35",
+      "canvas": [
+        1280,
+        720
+      ],
+      "verdict": "accept",
+      "method": "full native-size frame inspected",
+      "inspected_representative": "equipment_trail_snowflake",
+      "blocking_findings": []
+    }
+  ],
+  "review_sheets": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-1.jpg",
+      "sha256": "68bfe9472defddd00b2bed16b669514a9ac19b0c187ac240bfe272903a22481b",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-2.jpg",
+      "sha256": "849e1015e6b83e3e7c06c13737f67ba8efd898a47ec6a6ed2f6636d30133da4c",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-3.jpg",
+      "sha256": "0d28d07900ccc409b57b9399f0c31bfa2018a9a2db4565f5ffd3ecf1ccb8cc3d",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-4.jpg",
+      "sha256": "78992c43e94b4bae8f129251058e8b074a17b2e345143ebc454d1adbc4531535",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-5.jpg",
+      "sha256": "966d35cd4a496481b3bf6c6ac92101ef1367e75f7599320716a2d440ef40aa8e",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-6.jpg",
+      "sha256": "1eed25632673a209a64b8867d30216d7baace2d786b40bdb148ea2ef4513b447",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-7.jpg",
+      "sha256": "f2cdbea4de105b226663f3e3736bcb76b26a29cdc30169779a1618aafa8dcf0f",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-8.jpg",
+      "sha256": "d836e37f996f7c73c20d63616ad1dd1c2926cc7997a909215e7c31ee81c4018a",
+      "full_frames_not_thumbnails": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/review-desktop/full-9.jpg",
+      "sha256": "3b70f87342125a515b7ebd3565019ba67bae73cc2e27a5e5565d40de48792dec",
+      "full_frames_not_thumbnails": true
+    }
+  ],
+  "cleanup": "Originals untouched. Native-size review sheets are disposable derivatives retained for coordinator batch cleanup; no source or unique evidence deleted."
+}

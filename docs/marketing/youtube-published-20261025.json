@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-25T15:18:28.205411+00:00",
+  "publication": {
+    "id": "M03",
+    "platform_id": "qKXDosCgcqY",
+    "date": "2026-10-25",
+    "url": "https://youtube.com/shorts/qKXDosCgcqY",
+    "title": "I went back for the fish \ud83d\udc27 #WaddleWars",
+    "source_build": "web-20261024-55941c393525",
+    "sha256": "8710fce58f4c2144a25fd4f58181ffa241b80f5d89935fe99debed5db453fd39",
+    "status": "published_verified",
+    "checks": "Copyright and Community Guidelines complete: No issues found",
+    "verification": "Video published dialog and public Shorts playback with correct channel/title",
+    "description_links": [
+      "https://apps.apple.com/app/id6818416048",
+      "https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+      "https://play.waddlewars.io/"
+    ],
+    "receipt": "docs/marketing/youtube-published-20261025.json"
+  },
+  "advanced_features": "Enabled confirmed live",
+  "screenshot": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/youtube-published-20261025.png",
+  "next": "M04 October30; do not repeat M03 October27",
+  "preservation": "Originals retained; no new encoding/build batch or cleanup eligible derivatives."
+}

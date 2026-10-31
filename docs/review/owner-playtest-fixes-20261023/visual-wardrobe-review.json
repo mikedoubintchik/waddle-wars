@@ -1,0 +1,1897 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-20261023-PLAYTEST-VISUAL-WARDROBE",
+  "revision": "final-r3",
+  "reviewer": "/root/playtest_challenges",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "candidate_runtime_fingerprint": "cfd12c49ba9a4bd7380e2da3b1192949bcd28860bc5f52a34ec5b71aaacba529",
+  "export_source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+  "export_pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+  "evidence_root": "qa_shots/owner-playtest-fixes-20261023",
+  "disposition": "accepted_for_scoped_visual_regression_review",
+  "blocking_findings": [],
+  "summary": {
+    "catalogue_images": 66,
+    "supplemental_images": 2,
+    "accepted_images": 68,
+    "unique_images_visually_inspected": 58,
+    "exact_byte_duplicates_covered": 10,
+    "desktop_canvas": [
+      1280,
+      720
+    ],
+    "mobile_canvas": [
+      430,
+      932
+    ],
+    "result": "No material containment, typography, first-entry card sizing or equip-guidance regression found in the scoped final captures. All 68 sidecars report ready with empty error and the same final-r3 PCK.",
+    "first_entry": "Both supplemental normal scene entries inspected. Desktop retained the existing saved Hat target; mobile entered Emperor/body normally. Sidecars explicitly report first_open=true and category_rebuilt_by_fixture=false. Full normal user interaction remains coordinator-owned."
+  },
+  "observations": [
+    "Compact desktop cards remain within the snowy ivory carousel, including multiline Emperor's Crown, Research Headset, Rainbow Scarf and trail titles. The previously reported giant first-load empty card space is absent.",
+    "All phone headers, hero plaques, action buttons, reward strips, categories, carousel arrows, dots and outfit bars fit within the complete screenshot. Long selected item names remain contained.",
+    "Owned unequipped body states display EQUIP PENGUIN. Preview states use TRYING ON and EQUIP EACH ITEM TO KEEP IT. The phone instruction wraps inside its lower bar without clipping; equipped states show EQUIPPED OUTFIT.",
+    "Adelie, Gentoo, Chinstrap and King hero art matches the saved species references in this static review; no old procedural penguin rig visible in the reviewed wardrobe images.",
+    "Approved portrait reference omits individual card names. Their absence in phone captures is intentional and was not treated as a defect."
+  ],
+  "nonblocking_notes": [
+    {
+      "id": "portrait-thumbnail-fit",
+      "observation": "Portrait penguin tiles retain a visible flat-blue band below the width-fitted portrait artwork, unlike the near-square filled portraits in the approved phone reference.",
+      "evidence": [
+        "supplemental/mobile/customize_first_open.jpg",
+        "originals/mobile/equipment_body_classic.jpg",
+        "references/wardrobe-phone.png"
+      ],
+      "disposition": "Known pre-existing reference deviation, not a regression introduced by this candidate. Coordinator confirmed unchanged width-fit shader. Recorded without reopening style work."
+    }
+  ],
+  "checks": {
+    "actual": [
+      "Viewed all unique assigned final screenshots directly from preserved originals.",
+      "Compared desktop and phone layouts with the saved approved full-page wardrobe references and species art.",
+      "Verified exact SHA-256 equality for ten duplicate route screenshots against actually inspected images.",
+      "Verified all 68 capture sidecars are ready, have empty error and identify the expected final-r3 PCK/source fingerprint."
+    ],
+    "not_performed": [
+      "No browser interaction, engine execution, export, capture or runtime edits in this assignment.",
+      "Static browser QA simulations do not prove physical-device behavior, billing, animation quality, tap targets or persistence after normal equip interactions.",
+      "Coordinator's pending normal interaction pass is not closed by this report."
+    ]
+  },
+  "references": [
+    {
+      "path": "references/wardrobe-desktop.png",
+      "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "bytes": 2371504
+    },
+    {
+      "path": "references/wardrobe-phone.png",
+      "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "bytes": 2383033
+    },
+    {
+      "path": "references/species-adelie.webp",
+      "sha256": "790027b8c4eb1c31cdbabab4a28f90a77e4a33570dba1c6f69d33b08257873a7",
+      "bytes": 53918
+    },
+    {
+      "path": "references/species-gentoo.webp",
+      "sha256": "dfa3df623694c1b4f129ffdb322047c6d4fb05f4ecc8eae5e3fff319d71924d3",
+      "bytes": 53574
+    },
+    {
+      "path": "references/species-chinstrap.webp",
+      "sha256": "7e30d6c880c883d38ab13b2aa320c09b1ace3147822825ff040c317ee4cf7f01",
+      "bytes": 54916
+    },
+    {
+      "path": "references/species-midnight.webp",
+      "sha256": "b4ca1faf3b42104ac1b8cd71f5f091184ac585b80f72f60cbc493c6015e66f45",
+      "bytes": 57094
+    }
+  ],
+  "images": [
+    {
+      "path": "originals/desktop/customize.jpg",
+      "sha256": "ec3e110f6743b1f55014266d2c09da61f43f5fbfeac1b3961e6010de9fcf379d",
+      "bytes": 274819,
+      "sidecar_sha256": "34906a3e4585e2c5c02adc90a2b879d4cba3482760df8bfa406ff9564fd4aaa6",
+      "route": "customize",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:11.050Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/customize_insufficient.jpg",
+      "sha256": "2c6dfd305b29fd48c666d911cd7ae4f4112ea5f955d57d7940920606537af992",
+      "bytes": 277268,
+      "sidecar_sha256": "aaff4d348c518d32f6f48e953c060426d3204079d939798ec7d45636cc4e00b4",
+      "route": "customize_insufficient",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:18.316Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/customize_trails.jpg",
+      "sha256": "8ea40c19f90587ce45da75f53fef3315084d0bc7866822393538a2041f3f071d",
+      "bytes": 272654,
+      "sidecar_sha256": "6c63a2a324fe5df42329959f47be8c59be3a1cd588e17cdb601c7fbc91ac2664",
+      "route": "customize_trails",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:17.199Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "8cd2711464fdb4d2929b1d0767f24740be82fca3cb91971e1ec13d20e9d49842",
+      "bytes": 269853,
+      "sidecar_sha256": "783dfb1f0ac90a06de8c9c43fe1afcddb4fc8fa28e08c69b7d364620d2081739",
+      "route": "equipment_body_adelie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:22.116Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_adelie",
+        "none": false,
+        "outfit_key": "body_adelie__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "bb57c72047c7b5f34a5aea9cd5a5d4dcc800a0e783955a1e3e3f58e0733e4a78",
+      "bytes": 270684,
+      "sidecar_sha256": "6c5b337318eafb0613f7d88618e51bad895bc321e18da9466592ac1f64f6d9f7",
+      "route": "equipment_body_chinstrap",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:24.815Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_chinstrap",
+        "none": false,
+        "outfit_key": "body_chinstrap__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_classic.jpg",
+      "sha256": "14e9a52a20a6328b1e9a98d933de1fb9f059cd66657020f65dbf199bad746d89",
+      "bytes": 268589,
+      "sidecar_sha256": "4da50ad0a625acadd72f292d1062fe4d8b522e58c31d7bd6f11f863120c0d19c",
+      "route": "equipment_body_classic",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:20.807Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_classic",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "2ec80f3184720a604cba6f2d96a037410938bd942bff4286bc1b44c715d781fb",
+      "bytes": 268439,
+      "sidecar_sha256": "3467a01cb9a746f7a2cb48cafd9500404167f9caf2468d3eb3aa15155b10c8fc",
+      "route": "equipment_body_gentoo",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:23.465Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_gentoo",
+        "none": false,
+        "outfit_key": "body_gentoo__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "8900d3cfd4d2382bf9d3c6bc948ed928e96961284551f94b13f764f67374589d",
+      "bytes": 279082,
+      "sidecar_sha256": "1f7b9237af5e8613ba2d4b86a49113080f52653a7f8861ed8c59fc594f525abe",
+      "route": "equipment_body_macaroni",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:49.166Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_macaroni",
+        "none": false,
+        "outfit_key": "body_macaroni__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "1be563e184e756a7672a94827073674742a154d89df196053e82702857651d36",
+      "bytes": 268173,
+      "sidecar_sha256": "66943e2d674566d61608e4a8f6f391b7c3c569cadfafd9eb384a3a7531c6d83e",
+      "route": "equipment_body_midnight",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:27.572Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_midnight",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "06d435ab54bb91746f9eca91ecc9f65630827269d5ca5fbc24cceb00090da29a",
+      "bytes": 279829,
+      "sidecar_sha256": "6221af6fb97fbe42ac46b245f6fb14536020789aebf796dc98cc5ed159cfe4d8",
+      "route": "equipment_body_rockhopper",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:28.860Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_rockhopper",
+        "none": false,
+        "outfit_key": "body_rockhopper__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "78105e6eaa30bb9b95c984138d4e19bbcc21b36ad4ae04febb324ba38a6d7656",
+      "bytes": 268369,
+      "sidecar_sha256": "8a02961d2bede8703bfc9dfa5bdccfe7640fa841e8070927680753279a5eb5e8",
+      "route": "equipment_body_snowy",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:26.103Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_snowy",
+        "none": false,
+        "outfit_key": "body_snowy__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_body.jpg",
+      "sha256": "14e9a52a20a6328b1e9a98d933de1fb9f059cd66657020f65dbf199bad746d89",
+      "bytes": 268589,
+      "sidecar_sha256": "4bf5e89d85737a2c4fc2db21cb74eb1a0fd30719bd92d555343a7abaf32229a1",
+      "route": "equipment_category_body",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:19.571Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "category_page": true,
+        "item_id": "body_classic",
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/desktop/equipment_body_classic.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "82e4aa050f3b0278cc9eeed775e1ec55e0a76aab6686063903781dd177773772",
+      "bytes": 270946,
+      "sidecar_sha256": "38d91a8f65e68487443c6023b6937ba979954cbb1d663d7d073d79371a3fbf06",
+      "route": "equipment_category_goggles",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:57.466Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_hat.jpg",
+      "sha256": "2bd5fa3245df4461c182405bcd867f9ce4bc5927b4f126ac777207e1e5a0e6bc",
+      "bytes": 267751,
+      "sidecar_sha256": "bfe587f3415d75410f037481216a971e614232b1daba7ff1af95095a9364c6cf",
+      "route": "equipment_category_hat",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:50.246Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "be1bec665297e30c210944443c2a9fc1c6eb296180eb7a415e0527c3e2f497a9",
+      "bytes": 268830,
+      "sidecar_sha256": "a41fe33203a32bc07fd3611df8adf1dc3d1d2d82ae500e0dc1cdb3ef05154a23",
+      "route": "equipment_category_scarf",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:02.533Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_trail.jpg",
+      "sha256": "4e850c3df5452761fd31a390e0388271e386b42f4ed3f24d7cbb04cae93e9876",
+      "bytes": 266399,
+      "sidecar_sha256": "8c9e78460bf86f6817ba8c021d2a300cb37df40694523087c0ad18e535dbd706",
+      "route": "equipment_category_trail",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:17.683Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "c1616c70af72e021e6aca6476617b18f5be5a1283b174059d39c3c00818385c0",
+      "bytes": 277401,
+      "sidecar_sha256": "7d825811a6b7b9bb778fe6ad1cc5be2ebe5f7c26a90fc898647c9c81a3cb2e2f",
+      "route": "equipment_goggles_aviator",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:01.265Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "goggles_aviator",
+        "none": false,
+        "outfit_key": "body_classic__none__goggles_aviator__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "82e4aa050f3b0278cc9eeed775e1ec55e0a76aab6686063903781dd177773772",
+      "bytes": 270946,
+      "sidecar_sha256": "19a3daa568d5fda798fe7de639a23a35e7264aa812d34494d9e0b1929dadb9b9",
+      "route": "equipment_goggles_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:58.703Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/desktop/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "8197153de166be9f854fc6b19ccf560b5f2896aace81658f070e365b8427217b",
+      "bytes": 277719,
+      "sidecar_sha256": "02499b62add6c1bdc9dedea9efd42ebf65e2f3888009e532633b2bda486cf1d0",
+      "route": "equipment_goggles_ski",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:00.030Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "goggles_ski",
+        "none": false,
+        "outfit_key": "body_classic__none__goggles_ski__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "6168a1faaf931390a83bae1bc526c412970f8a30269de65a56b9f5e141e26048",
+      "bytes": 276903,
+      "sidecar_sha256": "3cd13d98347f6572e2af7e1634e9d1a31891be7f4d701c7f67aa5c3d7ee775cf",
+      "route": "equipment_hat_beanie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:25:35.661Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_beanie",
+        "none": false,
+        "outfit_key": "body_classic__hat_beanie__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "3f49fea6f63c82721a9a7b9efe807f739ce674803e4a32ee665d2d04fab8cf25",
+      "bytes": 283658,
+      "sidecar_sha256": "65410e7caabf5d9f4057a6619262b73ea047a4d75da11098a618b1034732fbfd",
+      "route": "equipment_hat_crown",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:56.269Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_crown",
+        "none": false,
+        "outfit_key": "body_classic__hat_crown__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "ce286e821ffd2f238e3fd1f0995cfc3cf33f7f5170ffdbf47cce10ae9c2b5c36",
+      "bytes": 276041,
+      "sidecar_sha256": "03b95047143f7f38cad4428c8e7b3a786237e2b1249d7be5ca396b3977810cb6",
+      "route": "equipment_hat_earwarmers",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:52.975Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_earwarmers",
+        "none": false,
+        "outfit_key": "body_classic__hat_earwarmers__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "c10d823137475c5a75a1601f105c9285722cc28293148b18542a793a09c96bd8",
+      "bytes": 282855,
+      "sidecar_sha256": "1199cc475723e71611d4401f0da99885e48227afbf53a9c98101b8ec0aae077a",
+      "route": "equipment_hat_headset",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:54.704Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_headset",
+        "none": false,
+        "outfit_key": "body_classic__hat_headset__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_none.jpg",
+      "sha256": "2bd5fa3245df4461c182405bcd867f9ce4bc5927b4f126ac777207e1e5a0e6bc",
+      "bytes": 267751,
+      "sidecar_sha256": "5d22687d467f60949ec0c75dc462d3c66a22b8bb649593c2e605ee16343ebd76",
+      "route": "equipment_hat_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:27:51.432Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/desktop/equipment_category_hat.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "29d160873ec9a8213ff29cf4def7f58b7bc49ff93ea2775969e45d7bc8084262",
+      "bytes": 275102,
+      "sidecar_sha256": "5855a302c192524e195778a5f23aaae88b6399993fe7654622bfd37c353391b4",
+      "route": "equipment_scarf_bowtie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:16.450Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_bowtie",
+        "none": false,
+        "outfit_key": "body_classic__none__none__scarf_bowtie",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "be1bec665297e30c210944443c2a9fc1c6eb296180eb7a415e0527c3e2f497a9",
+      "bytes": 268830,
+      "sidecar_sha256": "bd65289d53f4c2f81e8d2e07d2bca235b78387b4787405cb4e40f8c97aee0d62",
+      "route": "equipment_scarf_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:03.762Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/desktop/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "f245d07e493a0d39e1cdb5fd0c2466e79c4f5b1357374008df57f9ecf1168ce7",
+      "bytes": 284839,
+      "sidecar_sha256": "ff85aef925a4d02c51d8f3730a885fd9925d7b104498f655877fec8ea4c8cdb4",
+      "route": "equipment_scarf_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:15.143Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_rainbow",
+        "none": false,
+        "outfit_key": "body_classic__none__none__scarf_rainbow",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "ea0761721cce78d8479f733a50b96f300d2aa8e370adc27622b996d895c7bc8a",
+      "bytes": 281831,
+      "sidecar_sha256": "597069ccb248d2f40bbe47e41e6f239dcae5e6ca53fa1ccbe078e16dbf7341c0",
+      "route": "equipment_scarf_red",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:13.582Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_red",
+        "none": false,
+        "outfit_key": "body_classic__none__none__scarf_red",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "ec3f2a677e09dc4f81efe88df7139800f9c548c7a956d89747e5b0e448f6feb4",
+      "bytes": 271134,
+      "sidecar_sha256": "94eac816f98eb17137d522fad4ee97bebfa29f2312f0a38a87782b8c03c59b5a",
+      "route": "equipment_trail_aurora",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:22.439Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_aurora",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "3a76832369197d2f5d53cce2a0afef355c1adf4f833a3e54c518bd2c0d4e7d7f",
+      "bytes": 270689,
+      "sidecar_sha256": "b4fc94d83c76037268c133780e8981de1ba9ca8539de08bc101bca9752d4b448",
+      "route": "equipment_trail_fish",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:21.195Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_fish",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_none.jpg",
+      "sha256": "4e850c3df5452761fd31a390e0388271e386b42f4ed3f24d7cbb04cae93e9876",
+      "bytes": 266399,
+      "sidecar_sha256": "cf5235d8e8666cb4584e978fc68ac5b5df89298489071bfa1c3973ea012c516e",
+      "route": "equipment_trail_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:18.747Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/desktop/equipment_category_trail.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "b2a9a9105f03de32c716212ccf3a859a47965f3587211cf49c5fade78ce9b2f6",
+      "bytes": 272086,
+      "sidecar_sha256": "ff4c89bea26d94a9c9137e19f45e0477bcf76bf4028996ac5f74f7667a36aa15",
+      "route": "equipment_trail_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:23.500Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_rainbow",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "3dd76be76f23de71ff457022f32e1659863b777fc99f4185498c75e11a4d814d",
+      "bytes": 272264,
+      "sidecar_sha256": "1be89e538315eac9263e8e2ee2a6d14d4ba7a3e21c9d7f37d4edd371f959cbd0",
+      "route": "equipment_trail_snowflake",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:28:19.941Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_snowflake",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize.jpg",
+      "sha256": "7bfa2fe7742eff45ef3a5443da8bb5e464491c2a2deb5b56d9f5d25600d4e9ab",
+      "bytes": 155896,
+      "sidecar_sha256": "99148b98e084c6eecca46837465075a73fc02ed608e42dda8c1b52334f7f3d08",
+      "route": "customize",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:47.230Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize_insufficient.jpg",
+      "sha256": "79437db3e56b0f060c85acb24030e319bdfb4d265f9ed3fb80a198adaac23cc3",
+      "bytes": 157766,
+      "sidecar_sha256": "0e0e4256cc2b04a1f0cb8fe7fb16acb7ca8b3e5243fb5ec045f5eca2c6819e8e",
+      "route": "customize_insufficient",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:49.564Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize_trails.jpg",
+      "sha256": "b329e5bfb35fa83d1e84b91249424babdbf20b7d643232bc55d11046689daeba",
+      "bytes": 155564,
+      "sidecar_sha256": "bb821ddec88cb58ebf2596db62122ca73020ff2c0985430f36af11b4f18c46f0",
+      "route": "customize_trails",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:48.465Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": null,
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "f5cff2d61fdb2b2772fe11ad1819e91051ce57cf0a9e3f686650ce5523391c67",
+      "bytes": 156102,
+      "sidecar_sha256": "8397521dc3f970363b6d36e008456802fbd3516c6ddad1bf0174591ab444b05d",
+      "route": "equipment_body_adelie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:53.348Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_adelie",
+        "none": false,
+        "outfit_key": "body_adelie__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "dcaab60b61baec5b2ca6197e923806560950f55d70b258165dacc4b0de426426",
+      "bytes": 155184,
+      "sidecar_sha256": "508628d29cdb01d4e61809d3766a9eb41572544889645a734f53a929723281c2",
+      "route": "equipment_body_chinstrap",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:03.232Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_chinstrap",
+        "none": false,
+        "outfit_key": "body_chinstrap__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_classic.jpg",
+      "sha256": "2c69bd0a23057045d025ee3bb18a1a8a71622cae0eaca69d3061dcf91399a83f",
+      "bytes": 157510,
+      "sidecar_sha256": "29129eb5e8cbebdf09f6e8031f88dadd05bbf1adc8c8eb712c81246aed322e6f",
+      "route": "equipment_body_classic",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:52.041Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_classic",
+        "none": false,
+        "outfit_key": "body_classic__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "5ba043228b36caa78cf9b173bff0b3839a2700c453268c3a30c01184b1dfeba4",
+      "bytes": 155591,
+      "sidecar_sha256": "49ea21e628f85bd7f4e217e74160530431864384c11a4c0c7387e2341e91511a",
+      "route": "equipment_body_gentoo",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:54.449Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_gentoo",
+        "none": false,
+        "outfit_key": "body_gentoo__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "c9bc7b60582ae6ce46975d3bc9c3c2994d500c83449ffdaa18ca010a4ee21437",
+      "bytes": 158624,
+      "sidecar_sha256": "c3a066ce7fc90cb55be83b110a44ec44cc64bca55e0165e8b18bbebfaffd9ecf",
+      "route": "equipment_body_macaroni",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:08.549Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_macaroni",
+        "none": false,
+        "outfit_key": "body_macaroni__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "330eaba5274d203f3ef58665de8f50e73d6e7c2c8caf6d4d8b06c1f950e9b272",
+      "bytes": 152568,
+      "sidecar_sha256": "5b3138d4309a406b1f572deb9abb9cd90beb11b7812ad013d9b19715bf06913d",
+      "route": "equipment_body_midnight",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:05.719Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_midnight",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "76a3112a40189abf578286a5831f2c852d54c7c49aa58369b0e727429eea6d34",
+      "bytes": 159305,
+      "sidecar_sha256": "7c1b36dc7bc97cd3612a8541b6a7f80bff4767940f6d32d11b6913810cc5fac1",
+      "route": "equipment_body_rockhopper",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:07.035Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_rockhopper",
+        "none": false,
+        "outfit_key": "body_rockhopper__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "a385c310767b6b8b7693652976097ad0b065c83e5b0a16678e666d898fca6f2a",
+      "bytes": 153673,
+      "sidecar_sha256": "41f771b6ef31f06592aad52ed64a8c98286fa1fb159333b2fe99c50c60438610",
+      "route": "equipment_body_snowy",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:04.499Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "item_id": "body_snowy",
+        "none": false,
+        "outfit_key": "body_snowy__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_body.jpg",
+      "sha256": "330eaba5274d203f3ef58665de8f50e73d6e7c2c8caf6d4d8b06c1f950e9b272",
+      "bytes": 152568,
+      "sidecar_sha256": "83fb33985ba120a93468f52c6573d08bce0bf51ff157f020a0a4a5172ee47325",
+      "route": "equipment_category_body",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:32:50.787Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "body",
+        "category_page": true,
+        "item_id": "body_midnight",
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/mobile/equipment_body_midnight.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "7977361bd2589343650405fe780af1ac31f9d7d2cfd804d3c2ff28b87f623144",
+      "bytes": 152758,
+      "sidecar_sha256": "11953d1191fdfff0c41f2938e2f519f8880188cef76665514568e152c104761f",
+      "route": "equipment_category_goggles",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:16.922Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_hat.jpg",
+      "sha256": "c4db6615f390cd0294cac0b557d23b5d43978d0e1a6bd45ecf4fcfd2356d8c55",
+      "bytes": 153272,
+      "sidecar_sha256": "87c92210c160dbafd5924ab319b51d8918cdf8e9325ca8765002a2b796cd0261",
+      "route": "equipment_category_hat",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:09.583Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "6c9116be026d2b44de913033fe172254e36382d4eef316b7e21a8c2ee9c1fe3c",
+      "bytes": 153670,
+      "sidecar_sha256": "d43d0474fbf485886104e33587a52ce0a96291170c31f98f6fdb64ec14b2b16b",
+      "route": "equipment_category_scarf",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:39.198Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_trail.jpg",
+      "sha256": "eeea5b469ee83717f0fd2eade6fd7b8f6db6dfe5e94c31266616221e0244e9eb",
+      "bytes": 152176,
+      "sidecar_sha256": "6858ab44c0e9d8a0c330e5ce0491c31558323df70a9e8fca31d109e685bc4f7e",
+      "route": "equipment_category_trail",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:45.650Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "category_page": true,
+        "item_id": "",
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "a6ecdee69e26a52709e41c491f5ced478cfb18d9422327e74a1676429dfefa7d",
+      "bytes": 154100,
+      "sidecar_sha256": "a683a0acefcfc9791ee9f512494f7daa2fa268f1b016457eea9b934eab92e158",
+      "route": "equipment_goggles_aviator",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:38.137Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "goggles_aviator",
+        "none": false,
+        "outfit_key": "body_midnight__none__goggles_aviator__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "7977361bd2589343650405fe780af1ac31f9d7d2cfd804d3c2ff28b87f623144",
+      "bytes": 152758,
+      "sidecar_sha256": "911cdedfc7a04de6994d2cafd90887d2d1518c2748d3f137cdc4e42f8d7298de",
+      "route": "equipment_goggles_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:35.650Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/mobile/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "9b1ddb6fe31932ea5b0ab4121c7959fb725a8721a6c34f817e4bd081de58ce26",
+      "bytes": 154880,
+      "sidecar_sha256": "de41f7c7a0d6a2c93f4cd0863e875c683043f6417973e9de611f0cbbaae8ad72",
+      "route": "equipment_goggles_ski",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:36.935Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "goggles",
+        "item_id": "goggles_ski",
+        "none": false,
+        "outfit_key": "body_midnight__none__goggles_ski__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "eb506deaae0a49746430d5dfcd02ddd4cc8b4c7ffefb69d9d62dc3939cccfaeb",
+      "bytes": 157187,
+      "sidecar_sha256": "f0ea7b49de6d24f3d13a4dadccff82fac621fde1d9a2102563ac9f7a7ee030d8",
+      "route": "equipment_hat_beanie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:11.766Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_beanie",
+        "none": false,
+        "outfit_key": "body_midnight__hat_beanie__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "e8e248e954886fa16c072a14983a3f3481d78c6310e5bc218f49c97ee19b924f",
+      "bytes": 158190,
+      "sidecar_sha256": "c3828ddb1863fa2fc5d905c14aa5bb155bf6e0ce65bdfe7b38a821bb54d84bfd",
+      "route": "equipment_hat_crown",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:15.683Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_crown",
+        "none": false,
+        "outfit_key": "body_midnight__hat_crown__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "f304ac877a67ed4480f8a9445f152acfbd6716ec9d6b61c2b74c8201d5bcaba8",
+      "bytes": 156031,
+      "sidecar_sha256": "2e047c4e3dec9d0da7d4661c8b104d47d9d8ae30037dee621f3d381c6fb4fb63",
+      "route": "equipment_hat_earwarmers",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:13.461Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_earwarmers",
+        "none": false,
+        "outfit_key": "body_midnight__hat_earwarmers__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "61443502745d6463d9d0417a8fd5e516991a399f98645a335a05945b8f65f0ea",
+      "bytes": 157883,
+      "sidecar_sha256": "db3abe9fffb6f295c1d017670016a746b42f78604fee220c0c372952e3caa63f",
+      "route": "equipment_hat_headset",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:14.566Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "hat_headset",
+        "none": false,
+        "outfit_key": "body_midnight__hat_headset__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_none.jpg",
+      "sha256": "c4db6615f390cd0294cac0b557d23b5d43978d0e1a6bd45ecf4fcfd2356d8c55",
+      "bytes": 153272,
+      "sidecar_sha256": "8b5eadf892a60cd42cb4d0c66677a9cfe0ec25c7ee64900d0be97905aac26c93",
+      "route": "equipment_hat_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:10.650Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "hat",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/mobile/equipment_category_hat.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "bc9fbe205be3e690de4159de0b607ecb9bad09c837c53034d9147aafb89d8b90",
+      "bytes": 154918,
+      "sidecar_sha256": "d7d1ba69bd3e095be0f355f308980b91b2bcd02701031e2a6036cdcb6794b867",
+      "route": "equipment_scarf_bowtie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:44.398Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_bowtie",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__scarf_bowtie",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "6c9116be026d2b44de913033fe172254e36382d4eef316b7e21a8c2ee9c1fe3c",
+      "bytes": 153670,
+      "sidecar_sha256": "9381a5648f31b31d7154b6e3dad827dcd320efd022d18593d74eb070d3fd3060",
+      "route": "equipment_scarf_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:40.248Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/mobile/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "6c9639f8186147778906d7b8036fc74d469d7406c58f889fa0acaff217ad3b50",
+      "bytes": 159794,
+      "sidecar_sha256": "f795d64df2edddfd24fc2340c6b59847b6637ef0a71c460c65913aaad0811003",
+      "route": "equipment_scarf_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:43.001Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_rainbow",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__scarf_rainbow",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "ab81aaa5541c4ee06bd1efe4cc04f9f127809a7ae39788533a5ae207696cbb1f",
+      "bytes": 157877,
+      "sidecar_sha256": "dd04d8a4a84a4c7acb728b877e47385de67104e455f1e79fece915c7c157bd3a",
+      "route": "equipment_scarf_red",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:41.547Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "scarf",
+        "item_id": "scarf_red",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__scarf_red",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "200e88895db89dc56a450f670213d202743b391e618c4662bfe89d63b3f3d303",
+      "bytes": 152190,
+      "sidecar_sha256": "bf1d77355acc7e6bc7537459659d51ac9da9b8d601a348f8bac60fdf128f91b0",
+      "route": "equipment_trail_aurora",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:57.608Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_aurora",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "101809c214aa3a4e6517695acace8ce339364bb27deb63f8e2c3ce3a111fe6ce",
+      "bytes": 152683,
+      "sidecar_sha256": "b88210a48257b2dcf77dd6f105cf4e3724bbf1e8adf9738725f9b9e2c4da160e",
+      "route": "equipment_trail_fish",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:49.440Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_fish",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_none.jpg",
+      "sha256": "eeea5b469ee83717f0fd2eade6fd7b8f6db6dfe5e94c31266616221e0244e9eb",
+      "bytes": 152176,
+      "sidecar_sha256": "82afcf043134f044ca94c00e8ca4993ca946e1b3419a1fecfb37cfb69f76c1ca",
+      "route": "equipment_trail_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:46.843Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "",
+        "none": true,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_image",
+      "duplicate_of": "originals/mobile/equipment_category_trail.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "f012c82478ac5799c1aa05d10dd64e813e271394278028cb790bafb907d4c709",
+      "bytes": 152581,
+      "sidecar_sha256": "64abb175dc77d136ba0da5ce82f2319abf559ed2a6c946b79afd9ad280a2d2c2",
+      "route": "equipment_trail_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:58.665Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_rainbow",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "a204113bf9393dcf404d923833e4fc90339883038785445d9689ce5301024ef9",
+      "bytes": 153619,
+      "sidecar_sha256": "c8aef3e1ceeafb30803a46ab2e2925c9883c9c814d3288db3178c2d22ff66325",
+      "route": "equipment_trail_snowflake",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:33:47.899Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category": "trail",
+        "item_id": "trail_snowflake",
+        "none": false,
+        "outfit_key": "body_midnight__none__none__none",
+        "outfit_state": "ready",
+        "saved_equipment_unchanged": true,
+        "temporary_preview": true
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "supplemental/desktop/customize_first_open.jpg",
+      "sha256": "6168a1faaf931390a83bae1bc526c412970f8a30269de65a56b9f5e141e26048",
+      "bytes": 276903,
+      "sidecar_sha256": "410ca405f5024ba6e4945ac43daecf7d64b1a53af2172df7b8d8907f61608abb",
+      "route": "customize_first_open",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:25:34.368Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category_rebuilt_by_fixture": false,
+        "first_open": true,
+        "item_id": "hat_beanie",
+        "outfit_state": "ready"
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "supplemental/mobile/customize_first_open.jpg",
+      "sha256": "a0b412ba9a6989bcfa2f016f7ce699192f3eb542f62c654285738e0f66ab9901",
+      "bytes": 156803,
+      "sidecar_sha256": "7a29fda324cb33a4e4a95666e036d75aafc45ca3f2ba6983904bea58dd7c026a",
+      "route": "customize_first_open",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T21:23:54.797Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+      "source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+      "equipment": {
+        "category_rebuilt_by_fixture": false,
+        "first_open": true,
+        "item_id": "body_classic",
+        "outfit_state": "ready"
+      },
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    }
+  ],
+  "cleanup": {
+    "created_files": [
+      "docs/review/owner-playtest-fixes-20261023/visual-wardrobe-review.json"
+    ],
+    "runtime_mutations": false,
+    "temporary_outputs": [],
+    "media_preserved": true,
+    "note": "Read-only review produced this receipt only; shared QA batch cleanup remains coordinator-owned."
+  }
+}

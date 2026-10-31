@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-21T07:36:27.641302+00:00",
+  "version": "1.1.0",
+  "build_number": 47,
+  "runtime": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+  "source_sha256": "63e41e3a82f201a5c114daeea92113fdbe48cce195796593777999e7d0bbb79a",
+  "android": {
+    "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r2/receipt.json",
+    "receipt_sha256": "701c3b3f6e9af72e86f1fc9293feb992932ec15dd9a225b8fceca5f7d1a8b573",
+    "state": "android_upload_artifact_verified_offline",
+    "artifact": {
+      "path": "project/build/waddle-wars.aab",
+      "sha256": "41af9e9e2e7b71fdfaa0ca5415d6f459ae24e81a3d2e5c078d0c11279ea89710",
+      "bytes": 480129801
+    },
+    "destination": "internal testing",
+    "uploaded": false
+  },
+  "ios": {
+    "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r2/ipa-verification-receipt.json",
+    "receipt_sha256": "5aefc21c2be11bf39f88fbd4f6df6229dc7e7168c412051242eb8b5683699dde",
+    "state": "ipa_verified",
+    "artifact": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r2/ipa-export/waddlewars.ipa",
+      "sha256": "d67e3de49cde1547babb6569ac5ed9718dc363de1a2d4e2f4648ad1d5a75c204",
+      "bytes": 486604421
+    },
+    "pck_sha256": "2094688c6031ea497449d5c4b09df32f110147a9f0d7fc030d707cb539b08ec7",
+    "destination": "TestFlight Waddle Wars Internal",
+    "uploaded": false,
+    "account_gate": "6/7 checks; pending offline_guest_and_no_payments; exact final audit failed with2 known acceptance-state errors, no source/artifact/policy mismatch",
+    "audit": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-final-account-audit.json"
+  },
+  "web": {
+    "state": "exported_verified_locally",
+    "build_id": "web-20261021-9f66dfb1671f",
+    "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r3",
+    "manifest_sha256": "621dfaecfc7e2a3c820efcf6a0f12ad2e1750d71b9935c381f065b9587853298",
+    "normal_audio": true,
+    "qa_bridge": false,
+    "artifact": {
+      "bytes": 219187840,
+      "sha256": "27e0e87d85bc0b8244b420f8a573526b160cdac30ab52a28a4e1f46087099776",
+      "key": "releases/web-20261021-9f66dfb1671f/index.pck"
+    },
+    "uploaded": false
+  },
+  "remaining": [
+    "Explicit one-revision exception for strict art catalogue on three destinations",
+    "Explicit current Android interactive smoke exception for internal47 only",
+    "Explicit current iOS gameplay/retry/save/no-payment smoke and dependent account-release audit exception for internal47 only",
+    "Three remote deliveries, processing/group assignment and staged/production readbacks"
+  ],
+  "web_export": {
+    "state": "superseded_r5_retained",
+    "build_id": "web-20261021-1ad255373658",
+    "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r2",
+    "pack_bytes": 219187744,
+    "normal_audio": true,
+    "qa_bridge": false,
+    "published": false
+  },
+  "android_smoke": {
+    "state": "installed47_source_equivalent_startup_only",
+    "ui_blocker": "CUA cannot bind standalone qemu app; Android Studio running-device surface cannot mirror this externally-started emulator. No alternative UI-control technology used.",
+    "signer_resolution": "Existing emulator uses Android Debug certificate; bundletool universal APK already matched. Installed exact matching-signer payload with -r, no erase.",
+    "device_shutdown_restored": true,
+    "scope": "Prior r5 equivalent build47 startup evidence; final r6 same native setup with portrait Results source correction. Final current interactive smoke not performed."
+  },
+  "superseded_r5_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/release-candidate-r5.json",
+  "status": "prepared_pending_explicit_named_release_exceptions",
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/gallery/manifest.json",
+    "sha256": "a586f4d4cee1287607a01ce6a7d96f80e2bb8f7a7545b3a201fa708c5d4b4670",
+    "bytes": 500398
+  },
+  "gallery_summary": {
+    "pages": 67,
+    "accepted": 134,
+    "pending": 0,
+    "fresh": 32,
+    "retained_unchanged_relevant_source": 102
+  },
+  "web_smoke": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-smoke-r2/receipt.json",
+    "sha256": "063e6c7e7d2231bd6275ac0bc6afb575e08927072b07dfff160f88db8a8b6318",
+    "bytes": 3941
+  },
+  "progress": {
+    "artifact_builds_verified": 3,
+    "artifact_builds_total": 3,
+    "artifact_build_percent": 100,
+    "published": 0,
+    "destinations": 3,
+    "deployment_percent": 0,
+    "overall_release_milestones_verified": 1,
+    "overall_release_milestones_total": 6,
+    "overall_percent": 17
+  }
+}

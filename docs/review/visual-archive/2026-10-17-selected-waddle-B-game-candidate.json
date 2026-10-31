@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T02:15:34.491368+00:00",
+  "status": "approved_B_integrated_awaiting_in_game_visual_approval",
+  "reference_user_approved": true,
+  "reference_user_quote": "B looks right",
+  "in_game_user_approved": false,
+  "deployed": false,
+  "url": "http://127.0.0.1:60254/penguin-waddle-b-20261017/index.html",
+  "runtime_revision": "approved-draft-6-v1",
+  "validation": {
+    "passed": 879,
+    "failed": 0,
+    "suites": 6,
+    "maximum_skinned_vertex_error_m": 4.2e-07,
+    "finite_endpoint_holds": false,
+    "slide_jump_outfits_physics_preserved": true
+  },
+  "capture": {
+    "stills": [
+      "desktop",
+      "mobile"
+    ],
+    "motion": "mobile Chrome phone viewport, actual game runner",
+    "high_quality": true,
+    "render_scale": 1,
+    "reference_renderer_replacement": false,
+    "physical_phone_test": false,
+    "packet_count": 73,
+    "duration_packet_span_seconds": 2.371,
+    "median_gap_ms": 33,
+    "maximum_gap_ms": 65,
+    "gaps_over_100ms": 0,
+    "engine_reported_fps_start_end": [
+      60,
+      60
+    ],
+    "warmup": "8seconds ordinary play before same-route restart. No coldstart performance claim.",
+    "rejected_originals": [
+      "evidence/rejected-mobile-vp9",
+      "evidence/rejected-mobile-vp8-cold"
+    ]
+  },
+  "catalogue": {
+    "historical_pages": 67,
+    "views": 134,
+    "fresh_accepted": 0,
+    "pending": 134,
+    "publication": "blocked; scoped waddle review creates no catalogue acceptance"
+  },
+  "archive": {
+    "new_media": "local originals preserved; Drive upload/readback pending",
+    "current_pointer_changed": false
+  },
+  "files": [
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/final-media-manifest.json",
+      "sha256": "dbe2f176490209acb7b5329a4ac7ecd96e9d72180d79809d61392a5c2e6fbe4f",
+      "bytes": 6399
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/validation/focused-validation.json",
+      "sha256": "20101b3be717e851863de1840cde1255a9e802aa93861bc14536220e9cd95f0b",
+      "bytes": 11735
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/validation/draft-6-structural-parity.json",
+      "sha256": "75cb4d01e38a9debadb4603507f76fe488c29d8ec150c64efbb5dacc70efd31c",
+      "bytes": 1530
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/media-timing.json",
+      "sha256": "f0cd094872022e8fd0270c0a97f87d72d406c97fafa5b96d144c34d3c4720cba",
+      "bytes": 797
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/validation/studio-final-validation.json",
+      "sha256": "7035cb3add9674deedcb689a498a473ce9c9d6e518729cc8455e4b42db27c23f",
+      "bytes": 424
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/studio/site/provenance/build-receipt.json",
+      "sha256": "25e8b49fbe7a2169af3014bceed047c78bfb008d540221aba36081b92beaf690",
+      "bytes": 2561
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/evidence/studio-review.jpg",
+      "sha256": "34d6dc181048efbf0b0557a80259269c8aeba643ff41bdec3dd75b7d664f2a1c",
+      "bytes": 382551
+    },
+    {
+      "path": "qa_shots/penguin-waddle-b-20261017/evidence/studio-review.json",
+      "sha256": "bccead9f2a150c1257e281a49e3b4c36c9a107c742e4cf1b89dde46e0819f8ba",
+      "bytes": 725
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "scripts/characters/reviewed_penguin_gait.gd",
+      "sha256": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c"
+    },
+    {
+      "path": "data/art/runner_penguin_waddle_v6.tres",
+      "sha256": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34"
+    },
+    {
+      "path": "tools/art/bake_reviewed_penguin_waddle_v6.py",
+      "sha256": "63b03f9ef6e94bc846a8ef92e5ed2f393bfb4d385be9b499b97f67a0ac6cd0f1"
+    },
+    {
+      "path": "assets/art/characters/runner_penguin_v1.glb",
+      "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2"
+    }
+  ]
+}

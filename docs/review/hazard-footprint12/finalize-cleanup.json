@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "hazard-footprint12-finalize",
+  "status": "cleanup_complete",
+  "plan_identity": "4c4fe7409a174c4a3e70371dabefe8cea4f4ffaabd167c6605ebbfbcbfabceb3",
+  "operations": [],
+  "available_bytes_before": 32615628800,
+  "utc": "2026-10-27T03:04:56.054856+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 32615616512,
+  "actual_available_change_bytes": -12288,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Reuse registered current QA batch and one existing fallback; frozen replay12 preview export. Preserve prior evidence.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

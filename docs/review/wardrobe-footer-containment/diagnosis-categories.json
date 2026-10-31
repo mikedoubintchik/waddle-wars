@@ -1,0 +1,53 @@
+{
+  "assignment": "WW-FOOTER-DIAGNOSIS r1 category extension",
+  "status": "correction_required_before_final_capture",
+  "input_runtime_inventory_sha256": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_body.jpg",
+      "sha256": "4756dca22738093c0df9556f4e87f103aebd84c90fdafa24aa29e472cdb589ab"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_body.jpg",
+      "sha256": "72a239763706aff7762e3f2b119bb0905d9a47c294faa07a2729cae7227c7c27"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "8c57b80c2c164e8e14df843551d0edd62aa720a2274952c0cfc1cb81206d8737"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "7e00dfe4164e234e783e84fa951fd6408f98e0daa0dd59878cb4e671e9d391bd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+    }
+  ],
+  "finding": "Selected coral category backgrounds reach above the painted opaque ivory face. Unselected category icon ink sits against the top snow/rim. Both desktop enclosure and phone category shelf need actual painted-edge clearance. This is separate from the footer containment defect.",
+  "reference_contract": "Approved full-page reference retains an ivory rim around the category group, moderately rounded selected surface, recognizable large category artwork and readable navy/white labels. Do not use raw control rectangles as painted containment proof.",
+  "proposal_disposition": "Top inset with equal height recovered from category content is appropriate; final geometry and images must verify it does not grow shelf or panel.",
+  "initial_visual_targets_physical_px": {
+    "desktop_top_addition": [
+      10,
+      12
+    ],
+    "phone_top_addition": [
+      6,
+      8
+    ],
+    "caveat": "Approximate starting targets from full-frame visual inspection, not measured or accepted final values."
+  },
+  "constraints": [
+    "Recover room from category-button top/bottom padding first. Reduce icon height only for residual space; avoid making category artwork visibly too small versus reference.",
+    "Preserve label font sizes, readable label spacing and all five categories. Do not truncate Eyewear or Neckwear to solve vertical fit.",
+    "_style_category_tab reapplies minimum button height of safe_height * 0.060 on phone or 0.084 on desktop via max(height, current_minimum). This can negate child padding/icon reductions and grow the row; account for this floor in fixed-height arithmetic.",
+    "Keep full clickable category target at least 44 physical pixels high. Visual artwork may be smaller inside that hit area.",
+    "Preserve original phone shelf height and desktop outer enclosure bounds. Category/footer inset changes must consume available inner space, not expand the containing surface.",
+    "Check selected end-cap Penguins and selected central Hats/Eyewear against their local curved painted edge, plus unselected icons and dividers.",
+    "Check actual icon ink, full selected coral surface and its border/shadow. All must sit inside the opaque ivory face with visible separation from snow/rim.",
+    "Preserve touch horizontal navigation, keyboard focus bounds and category label alignment. No new reference art needed."
+  ],
+  "acceptance_pending": "Inspect final full reference/current desktop and phone frames only after root finishes the combined correction and required checks. These findings do not accept an uncaptured implementation.",
+  "ownership_cleanup": "Root remains sole runtime writer. Only this diagnosis report written; no engine, browser, tests, capture, reference changes, temporary media or deletions."
+}

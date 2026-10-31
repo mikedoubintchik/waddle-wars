@@ -1,0 +1,5 @@
+import subprocess,json
+from pathlib import Path
+D=Path('/Users/ninja/Fun/waddle-wars/docs/review/native12-release')
+cmd=['/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14', '-I', '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/android_upload_signing.py', 'build', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52', '--jdk', '/Applications/Android Studio.app/Contents/jbr/Contents/Home', '--bundletool', '/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar', '--godot', '/Applications/Godot.app/Contents/MacOS/Godot', '--android-sdk', '/Users/ninja/Library/Android/sdk', '--python', '/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14', '--version', '1.2.0', '--build-number', '52', '--leaderboard-environment', 'production']
+with (D/"android-build.log").open("w") as log: subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True)

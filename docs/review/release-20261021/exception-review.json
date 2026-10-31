@@ -1,0 +1,282 @@
+{
+  "assignment_id": "WW-REL-EXCEPTION-REVIEW-r1",
+  "revision": 2,
+  "recorded_at_utc": "2026-10-21T07:36:27.641302+00:00",
+  "status": "FINAL_ARTIFACT_BOUND_EXCEPTION_REQUEST_READY_NO_APPROVAL_GRANTED",
+  "scope": "Read-only policy/evidence reconciliation; only this report written. No new audit, tests, engine, UI, source, remote changes or release authority.",
+  "candidate": {
+    "runtime": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+    "native_source": "63e41e3a82f201a5c114daeea92113fdbe48cce195796593777999e7d0bbb79a",
+    "release_candidate": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/release-candidate.json",
+      "sha256": "36bbc4f605001dd21f361233d09a6551de4908056c7c5a3e722240034f4f6378",
+      "bytes": 4937
+    },
+    "android": {
+      "path": "project/build/waddle-wars.aab",
+      "sha256": "41af9e9e2e7b71fdfaa0ca5415d6f459ae24e81a3d2e5c078d0c11279ea89710",
+      "bytes": 480129801
+    },
+    "ios": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r2/ipa-export/waddlewars.ipa",
+      "sha256": "d67e3de49cde1547babb6569ac5ed9718dc363de1a2d4e2f4648ad1d5a75c204",
+      "bytes": 486604421
+    },
+    "web": {
+      "bytes": 219187840,
+      "sha256": "27e0e87d85bc0b8244b420f8a573526b160cdac30ab52a28a4e1f46087099776",
+      "key": "releases/web-20261021-9f66dfb1671f/index.pck"
+    },
+    "web_build_id": "web-20261021-9f66dfb1671f"
+  },
+  "standing_authority": "Owner authorized Android internal, TestFlight and production web deployment; generic deploy is not an explicit exception to a named failed or unverified mandatory check.",
+  "exception_authority": {
+    "source": "Owner-provided AGENTS.md instructions in this conversation; no corresponding global file was found/read in this assignment.",
+    "exact_quote": "Never bypass this gate with --no-verify, disabled hooks, skip flags, weakened tests, or a helper's automatic retry. Generic instructions such as \"proceed\", \"deploy\", \"merge\", or \"fix\" do not waive the gate. Only an explicit user exception for the named unverified check does.",
+    "interpretation": "The owner can grant a narrow one-revision project QA exception. The assistant cannot infer it, change requirements silently or fabricate a passed check."
+  },
+  "rules": [
+    "A generic deployment instruction is not this named exception.",
+    "Approval must explicitly name the check, exact candidate and destination; record owner response without rewriting a failure as a pass.",
+    "No exception extends to later revisions or another build number; changed relevant source/configuration/artifacts require renewed validation and, if still needed, a fresh named exception.",
+    "Do not request approval until independent applicable work is complete and concrete source/artifact/visual receipts are available."
+  ],
+  "checks_requiring_exception_if_shipping_without_missing_evidence": [
+    {
+      "id": "ART-STRICT-47",
+      "named_check": "python3 tools/art/validate_art.py \u2014 strict repository-wide production art catalogue release gate",
+      "destinations": [
+        "Android internal1.1.0(47)",
+        "TestFlight Waddle Wars Internal1.1.0(47)",
+        "Production web web-20261021-9f66dfb1671f"
+      ],
+      "status": "OPEN_FAILED_STRICT_GATE_NO_EXCEPTION_GRANTED",
+      "policy": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/data/art/fragments/README.md",
+        "start_line": 44,
+        "end_line": 52,
+        "sha256": "fe47a7e2844b44c0c0bcf3c7ada4b02e9fe91c137d425cda174facb9b24e0fd2",
+        "exact_text": "The strict release gate remains:\n\n```bash\npython3 tools/art/validate_art.py\n```\n\nIt rejects unregistered review files and any central entry that is not\nproduction ready. Keep that gate open until the art itself has passed review;\nnever copy review fragments into production merely to make this command pass."
+      },
+      "observed_gap": "Final strict check exited1 with1502errors. Truthful20record fragment registration and19integrity checks passed, but repository-wide central readiness/provenance catalogue remains nonconformant.217legacy false entries match previously shipped46source bytes,92have literal runtime references; two new runtime textures have provenance/rendered review but false readiness remains.",
+      "bounded_evidence": "217legacy false entries match build46 source bytes and exported package;92have literal runtime references, so they are not all dormant. Two additional current fish/gesture textures have generated provenance and local rendered acceptance but retain false readiness flags. Review-fragment integrity is not production readiness.",
+      "minimum_legitimate_correction": "Do not mass-promote readiness or weaken validator. Comprehensive production catalogue conformance requires per-asset review and export-scope reconciliation beyond this bounded release. No safe automatic small correction established.",
+      "may_owner_grant_one_revision_exception": true,
+      "exception_meaning": "Owner may explicitly authorize these three exact deliveries while this named strict catalogue gate stays failed/open, using verified provenance/hash integrity, build46 legacy-byte parity, current final visual acceptance and exact release artifact integrity as limited substitute evidence. This does not declare any individual unapproved asset production-ready.",
+      "prerequisites": [
+        "Final134-view gallery explicitly accepted against frozen revision.",
+        "All applicable game, export/import, package, signing, configuration and source-continuity checks complete.",
+        "Review integrity remains passing with no unregistered current source/hash/license defect.",
+        "Current artifact hashes bound to approval."
+      ],
+      "does_not_cover": [
+        "Current new-source provenance/hash/license defects",
+        "Unrelated runtime failures or missing visual acceptance",
+        "Paid Founder activation or deferred Founder-motion approval",
+        "Physical-device/performance claims",
+        "App Store public review queue changes or Android production rollout"
+      ],
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/strict-art-gap.json",
+          "sha256": "654ea393fccc36be49d97963babc69750cc2fc392dea8a49c07b88eb5c44057b",
+          "bytes": 133827
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/art-strict-final.log",
+          "sha256": "61061e0177c6209512de7d54096cf457183ef032d7aac510b5f8594e5dc1f3e8",
+          "bytes": 173812
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/art-registration.json",
+          "sha256": "9dcf5b2d2605308bcc41b229593dd10afdd08dd033bb27a3da905864577a9ade",
+          "bytes": 37432
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/gallery/manifest.json",
+          "sha256": "a586f4d4cee1287607a01ce6a7d96f80e2bb8f7a7545b3a201fa708c5d4b4670",
+          "bytes": 500398
+        }
+      ]
+    },
+    {
+      "id": "ANDROID-INTERACTIVE-47",
+      "named_check": "Current Android build47 source-equivalent emulator interactive smoke required by LAUNCH_RUNBOOK section3.1",
+      "destinations": [
+        "Android internal testing only,1.1.0(47)"
+      ],
+      "status": "OPEN_INTERACTIVE_BEHAVIOR_NOT_VERIFIED",
+      "policy": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/LAUNCH_RUNBOOK.md",
+        "start_line": 44,
+        "end_line": 44,
+        "sha256": "501376a855bf938c056294863e17760c98049e9df9a1ede93a0f8527c75bfebc",
+        "exact_text": "1. Perform the owner-selected simulator/emulator smoke from source-equivalent QA derivatives: cold title/load, Waddle Run, swipe/jump/slide, pause/resume/retry, one race/tutorial path, portrait/landscape safe areas, local save after relaunch, Feedback, privacy/support links, and no account/payment entry points. Record virtual device/OS/build and failures. After upload, verify exact build processing in TestFlight and Play internal testing; use a Play-generated package for delivered Android signature and 16-KB runtime evidence. Physical phone testing is waived, not passed."
+      },
+      "observed_gap": "Exact payload-equivalent QA APK installed using -r and matching existing AndroidDebug signer, preserving device data. Clean Godot main-loop startup logs do not establish interactive behavior. CUA cannot bind the unbundled qemu process by name/path; Android Studio did not offer a mirror for the externally started emulator. No ADB UI or alternative UI-control workaround used.",
+      "missing_observations": [
+        "Cold title/load completion through actual UI",
+        "Waddle Run and swipe/jump/slide",
+        "Pause/resume/retry",
+        "One race/tutorial path",
+        "Portrait/landscape safe areas in current Android runtime",
+        "Local save after relaunch",
+        "Feedback and privacy/support navigation",
+        "No unauthorized account/payment entry points in current native UI"
+      ],
+      "already_verified": "Final r6 AAB signature, package/version/source/payload and16KB structural checks passed. Prior r5 source-equivalent QA APK install/startup passed. r6 changes only portrait Results geometry; prior startup is scoped reuse, not current interactive acceptance.",
+      "may_owner_grant_one_revision_exception": true,
+      "exception_meaning": "Explicit owner exception may permit uploading and distributing this exact verified AAB to internal testers despite unperformed current Android interactive smoke. It does not permit public Android promotion, UI tool-policy bypass, deletion of current device data, or a native gameplay pass claim.",
+      "unblock_without_exception": "A CUA-accessible emulator/device showing current source-equivalent build47, followed by the existing bounded interactive smoke; no speculative toolchain rebuild required.",
+      "cleanup": "Coordinator closed Android Studio and shut down its owned AVD, preserving data and prior state.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/release-candidate.json",
+          "sha256": "36bbc4f605001dd21f361233d09a6551de4908056c7c5a3e722240034f4f6378",
+          "bytes": 4937
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/android-smoke-recipe.json",
+          "sha256": "c5c5415fdda5c4ece91376dad1db500c17c83d73ebfee83bc638d9fc81c932e6",
+          "bytes": 27563
+        }
+      ],
+      "evidence_limit": "Installer/startup/parity facts above are recorded coordinator observations and release-candidate metadata; this read-only assignment did not independently reinstall or retest."
+    },
+    {
+      "id": "IOS-INTERACTIVE-47",
+      "named_check": "Current iOS build47 source-equivalent simulator gameplay/retry/save smoke required by LAUNCH_RUNBOOK section3.1",
+      "destinations": [
+        "TestFlight Waddle Wars Internal only,1.1.0(47)"
+      ],
+      "status": "OPEN_GAMEPLAY_LOADING_STALL_OBSERVED_IN_SIMULATOR",
+      "policy": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/LAUNCH_RUNBOOK.md",
+        "start_line": 44,
+        "end_line": 44,
+        "sha256": "501376a855bf938c056294863e17760c98049e9df9a1ede93a0f8527c75bfebc",
+        "exact_text": "1. Perform the owner-selected simulator/emulator smoke from source-equivalent QA derivatives: cold title/load, Waddle Run, swipe/jump/slide, pause/resume/retry, one race/tutorial path, portrait/landscape safe areas, local save after relaunch, Feedback, privacy/support links, and no account/payment entry points. Record virtual device/OS/build and failures. After upload, verify exact build processing in TestFlight and Play internal testing; use a Play-generated package for delivered Android signature and 16-KB runtime evidence. Physical phone testing is waived, not passed."
+      },
+      "observed_gap": "Prior r5/current account-dependency-equivalent Simulator menu and production Apple/Google/email sign-in/cancel worked; guest0/0/0retained. Gameplay stayed at Polishing the ice. Two-second sample showed softwareGL draw bottleneck, approximately195%CPU; physical-device impact unknown. Final r6 changes portrait Results geometry only. Native gameplay/retry/save/no-payment-entry remains unverified.",
+      "missing_observations": [
+        "Completed current native Waddle Run load",
+        "Swipe/jump/slide in current native gameplay",
+        "Pause/resume/retry",
+        "Local save persistence after a gameplay run and relaunch",
+        "One race/tutorial gameplay path",
+        "Current native gameplay portrait/landscape safe areas",
+        "Complete native payment-entry absence review"
+      ],
+      "already_verified": "Current source-matched native authentication sheet and safe cancel-to-guest observation; signed archive/IPA verification separately retained. No successful live sign-in, payment transaction or physical-phone gameplay claimed.",
+      "may_owner_grant_one_revision_exception": true,
+      "exception_meaning": "Explicit owner exception may permit exact signed IPA upload and internal TestFlight distribution with this observed simulator loading stall and missing gameplay/retry/save coverage disclosed. It is not a finding that a physical phone fails, nor proof that the issue is confined to Simulator. Internal testers must be told gameplay/load behavior remains unverified.",
+      "unblock_without_exception": "A supported CUA-accessible native environment completes current-source loading and the existing smoke; no engine/rendering hack, rebuild or new scope proposed here.",
+      "account_policy_distinction": {
+        "source": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/IOS_ACCOUNT_RELEASE.md",
+          "start_line": 97,
+          "end_line": 104,
+          "sha256": "fae5fe83da55fc10bd4ea600b2edc5134eb0c35d46b3af583cacc61a39b0c94c",
+          "exact_text": "The gate verifies receipt/file continuity and fails on stale source, different\nIPA, missing native evidence or unmatched published policies. A pass means\n`ready_for_internal_testflight_upload`, never `store_ready`. It cannot infer the\ntruth of an observation from a test log or fabricate acceptance. Its behavior\nchecks use isolated real D1 plus native-client integration; the required live\nscope is native authentication UI and read-only deployment/configuration\nobservations. Missing or failed checks stay pending in their stated environment.\nNo live destructive account test is required or authorized by this gate."
+        },
+        "meaning": "Final account audit now ran against final r4 candidate/r2 IPA: source/artifact/policy continuity verified,6/7 checks complete. offline_guest_and_no_payments pending; overall pending state also triggers generic missing native identity/date error. Separate named narrow exception IOS-ACCOUNT-GUEST-47 required for these exact two errors; no waiver for provenance/source/signing/policy/deletion behavior."
+      },
+      "cleanup": "Coordinator reports terminating the owned app and shutting down its simulator to prior state while preserving data.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+          "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33",
+          "bytes": 1713
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-evidence-preparation.json",
+          "sha256": "34da3e7b1238fb0591b4a8871bc63bc3f513e66ab914fb9eb7a5d81450c38b81",
+          "bytes": 50701
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-final-account-audit.json",
+          "sha256": "fecd3fe61ed67f8e217543aeeff72445fad340abd634272fc15e259a9235def4",
+          "bytes": 3577
+        }
+      ]
+    },
+    {
+      "id": "IOS-ACCOUNT-GUEST-47",
+      "named_check": "tools/release/ios_account_release_audit.py final build47 audit: pending offline_guest_and_no_payments and consequent pending overall acceptance state",
+      "destinations": [
+        "TestFlight Waddle Wars Internal1.1.0(47)"
+      ],
+      "status": "FAILED_EXPECTED_PENDING_NATIVE_GUEST_EVIDENCE",
+      "observed_gap": "6/7 acceptance checks complete;2 audit errors, no source/artifact/published-policy mismatch. Native gameplay stall prevents complete guest/no-payment-entry observation. Exact errors retained; no passed state fabricated.",
+      "errors": [
+        "Account acceptance is missing explicit native runtime/production identity/date",
+        "Account acceptance pending: offline_guest_and_no_payments"
+      ],
+      "exception_meaning": "One-revision internal-TestFlight exception for only the pending native guest observation and consequent overall-state failure. Does not waive other account evidence, source/IPA identity, published policies, isolated D1/native-client tests, or authorize production account mutations.",
+      "policy": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/IOS_ACCOUNT_RELEASE.md",
+        "start_line": 97,
+        "end_line": 104,
+        "sha256": "fae5fe83da55fc10bd4ea600b2edc5134eb0c35d46b3af583cacc61a39b0c94c",
+        "exact_text": "The gate verifies receipt/file continuity and fails on stale source, different\nIPA, missing native evidence or unmatched published policies. A pass means\n`ready_for_internal_testflight_upload`, never `store_ready`. It cannot infer the\ntruth of an observation from a test log or fabricate acceptance. Its behavior\nchecks use isolated real D1 plus native-client integration; the required live\nscope is native authentication UI and read-only deployment/configuration\nobservations. Missing or failed checks stay pending in their stated environment.\nNo live destructive account test is required or authorized by this gate."
+      },
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-account-acceptance.json",
+          "sha256": "7df657bb519ce044da14ef03b3a99fecbbd197f2501b86c6e1acb5a7e36b32ce",
+          "bytes": 24614
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-final-account-audit.json",
+          "sha256": "fecd3fe61ed67f8e217543aeeff72445fad340abd634272fc15e259a9235def4",
+          "bytes": 3577
+        }
+      ]
+    }
+  ],
+  "not_exception_requests": [
+    {
+      "item": "Final gallery/ordinary web/artifact integrity",
+      "status": "Complete;134accepted views/zero pending, ordinary web smoke passed, three artifact receipts verified."
+    },
+    {
+      "item": "Game matrix",
+      "status": "194passing dispositions plus1validDusk diagnostic; historical175P/14F/6S retained,9affected groups1345assertions passed after final fix."
+    },
+    {
+      "item": "Physical phones, actual billing, Founder motion",
+      "status": "Not passed; external/deferred gates. Purchases remain disabled; no public mobile promotion, AppStore build44 replacement/review change, privacy change or Apple monitor change."
+    }
+  ],
+  "minimal_owner_request_after_prerequisites": {
+    "status": "READY_TO_ASK",
+    "text": "Approve one-time exceptions for the strict art-catalogue gate across these three exact releases, Android interactive smoke for internal47, and iOS gameplay/save/no-payment smoke plus its dependent pending account-release audit for internal47?",
+    "reason": "Your user-provided AGENTS instruction says generic deploy authorization does not waive checks: Only an explicit user exception for the named unverified check does. Project art and native release policies name these gates."
+  },
+  "approval_granted": false,
+  "new_permissions_requested_from_owner_by_this_agent": false,
+  "ownership_returned": true,
+  "cleanup": "All workers returned; browser/emulation/audio restored, engines and local servers stopped. Source/saves/evidence retained. No upload or publication.",
+  "prerequisites_completed": {
+    "final_gallery": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/gallery/manifest.json",
+      "sha256": "a586f4d4cee1287607a01ce6a7d96f80e2bb8f7a7545b3a201fa708c5d4b4670",
+      "bytes": 500398
+    },
+    "ordinary_web": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-smoke-r2/receipt.json",
+      "sha256": "063e6c7e7d2231bd6275ac0bc6afb575e08927072b07dfff160f88db8a8b6318",
+      "bytes": 3941
+    },
+    "game_gates": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/final-game-gates-r6.json",
+      "sha256": "db64ac2a64cf319b9ec5739fbb33f03353baab003d99f01e0e4c101903f3c857",
+      "bytes": 64470
+    },
+    "artifact_receipts": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r2/receipt.json",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r2/ipa-verification-receipt.json",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r3/candidate-artifacts.json"
+    ]
+  }
+}

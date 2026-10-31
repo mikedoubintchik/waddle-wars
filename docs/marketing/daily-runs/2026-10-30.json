@@ -1,0 +1,258 @@
+{
+  "date": "2026-10-30",
+  "timezone": "America/New_York",
+  "checked_at": "2026-10-30T23:51:14.987460+00:00",
+  "status": "complete",
+  "goal": {
+    "status": "complete",
+    "estimated_completion_percent": 100,
+    "completed_milestones": [
+      "Inbox reconciled; prior visibility issue resolved",
+      "Two fresh promotion candidates checked; M26 published and verified",
+      "Current-build ramp clip captured, decoded and played; due M04 published and verified",
+      "Friday results reviewed with evidence limits",
+      "Two active discussions read; one substantive comment published and verified",
+      "Capture batch cleanup complete",
+      "Publication IDs, counts, hash, follow-up queues and four-workstream validator reconciled"
+    ],
+    "remaining_work": [],
+    "blockers": [],
+    "objective": "Complete October30 marketing run: inbox triage, two fresh promotion decisions and qualified publication, due M04 current-media publication, Friday review, useful gaming participation, verified receipts."
+  },
+  "inbox": {
+    "status": "complete",
+    "evidence": [
+      "Authenticated NinjaConsultingLLC inbox reached previous boundary19rttqs5k5s3k; new19rualipfh94x acknowledges our now-visible19ru6hz5jak5f; no question needs answer.",
+      {
+        "reply_id": "19rualipfh94x",
+        "parent_id": "19ru6hz5jak5f",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rualipfh94x/?context=3",
+        "context": "Developer acknowledges diagnostic information and keeps their load bug open; no further request.",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment without question; no filler. Our preceding19ru6hz5jak5f is now public in context.",
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/poudreuse-resolved.png",
+        "next_action": "Monitor substantive new response only."
+      },
+      "End-of-run inbox returned same gaming checkpoint; no new gaming questions."
+    ],
+    "actions": [
+      "Resolved prior reply visibility; no duplicate sent."
+    ],
+    "next_action": "Next daily inbox pass; existing visibility blocker resolved."
+  },
+  "promotion": {
+    "status": "complete",
+    "evidence": [
+      "UnnoticedIndieGames restricted to approved users; IndieGamesDevel rules empty, wiki disabled, no duplicate search results, native video allowed, no published numeric karma gate. Account2post109comment,3months; hidden filters unknown."
+    ],
+    "actions": [
+      {
+        "id": "M26",
+        "date": "2026-10-30",
+        "platform_id": "1xjv73m",
+        "community": "IndieGamesDevel",
+        "url": "https://www.reddit.com/r/IndieGamesDevel/comments/1xjv73m/a_fish_magnet_makes_the_ramps_more_fun/",
+        "title": "A fish magnet makes the ramps more fun",
+        "body": "I’m making Waddle Wars, a penguin runner. The magnet pulls in fish while you’re airborne, so the ramps let you scoop up a whole trail. This is a run from today’s browser version.\n\nPlay free: https://play.waddlewars.io/\niPhone/iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+        "asset_id": "current-20261030-ramp-jump",
+        "sha256": "cb0c5c59bc01d9b3ce6430f0d6290f6da8ac43da79c3dd8f6de3c8c85bd7058a",
+        "source_build": "web-20261030-296b4bf86b36",
+        "status": "published_verified",
+        "verification": "Community feed visible; permalink reload retains video and all links with no removal notice; player advanced0:07/0:08. Future moderation unknown.",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/reddit-published.png",
+        "observed_views": 2,
+        "observed_score": 1,
+        "observed_comments": 0,
+        "checked_at": "2026-10-30T23:51:14.987460+00:00"
+      }
+    ],
+    "next_action": "Monitor M26 replies and moderation; discover fresh candidates without repeating unchanged exclusions.",
+    "candidates": [
+      {
+        "community": "UnnoticedIndieGames",
+        "source_urls": [
+          "https://old.reddit.com/r/UnnoticedIndieGames/"
+        ],
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "eligibility_evidence": "Submissions restricted to approved users. Sidebar title format GAME by DEVELOPER(PLATFORMS); latest visible posts3yearsold. No numeric gate published; account2post109comment,3months. No previous campaign publication. Approval restriction stops composer check.",
+        "decision": "Excluded; no submission.",
+        "blocker": "Approved-user-only submissions; inactive audience.",
+        "next_action": "Do not revisit without rule/activity change."
+      },
+      {
+        "community": "IndieGamesDevel",
+        "source_urls": [
+          "https://old.reddit.com/r/IndieGamesDevel/",
+          "https://www.reddit.com/r/IndieGamesDevel/",
+          "https://old.reddit.com/r/IndieGamesDevel/about/rules/",
+          "https://old.reddit.com/r/IndieGamesDevel/wiki/index",
+          "https://old.reddit.com/r/IndieGamesDevel/search?q=waddle&restrict_sr=on",
+          "https://www.reddit.com/r/IndieGamesDevel/submit/"
+        ],
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "eligibility_evidence": "Public gaming community; no additional sidebar rules/pinned guidance, formal rules empty, wiki disabled. Search waddle no results, ledger no prior post. Account2post109comment,3months; no published numeric gate, hidden filters unknown. Composer accepts native video, tags unavailable. Other developer native media visible2daysold;97weeklyvisitors/5contributions. Explicit creator body.",
+        "decision": "Published M26 and verified permalink/reload/native playback.",
+        "blocker": null,
+        "next_action": "Monitor replies/moderation; do not duplicate."
+      }
+    ]
+  },
+  "youtube": {
+    "status": "complete",
+    "evidence": [
+      "Before upload2publicShorts plus1unlisted store preview; no M04 duplicate.",
+      "Fresh web1.2 footage replaces obsolete prepared seal visuals; accepted hash cb0c5c59bc01d9b3ce6430f0d6290f6da8ac43da79c3dd8f6de3c8c85bd7058a",
+      "Copyright and Community Guidelines clear; published confirmation and public playback verified.3/8publicShorts. Store preview remains unlisted."
+    ],
+    "actions": [
+      {
+        "id": "M04",
+        "date": "2026-10-30",
+        "platform_id": "Kle_26WcnsI",
+        "url": "https://youtube.com/shorts/Kle_26WcnsI",
+        "title": "Penguins can jump 🐧 #WaddleWars",
+        "description": "A ramp, a fish magnet, and a little penguin airtime. 🐧\n\nWaddle Wars: Penguin Panic\nPlay through the links on our channel profile:\niPhone & iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars\nBrowser: https://play.waddlewars.io/\n\nWeb gameplay recorded October 30. Game music added.\n#WaddleWars #PenguinPanic #IndieGame",
+        "asset_id": "current-20261030-ramp-jump",
+        "sha256": "cb0c5c59bc01d9b3ce6430f0d6290f6da8ac43da79c3dd8f6de3c8c85bd7058a",
+        "source_build": "web-20261030-296b4bf86b36",
+        "status": "published_verified",
+        "checks": "Copyright and Community Guidelines: No issues found.",
+        "verification": "Published dialog Oct30; public Shorts playback with correct title/channel.",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/youtube-public.png",
+        "receipt": "docs/marketing/daily-runs/2026-10-30.json"
+      }
+    ],
+    "next_action": "M06 due November3; select distinct current obstacle/slide footage, do not reuse ramp moment for same audience. Recheck deployment before next capture."
+  },
+  "participation": {
+    "status": "complete",
+    "evidence": [
+      "r/gamedesign/new sidebar rules read.",
+      "Read full9-comment city-builder conflict thread1xjl43n; opportunity-cost, risk and retreat suggestions already covered; skipped repetition.",
+      "Read full7-comment third-person horror thread1xjqksv; useful prototype suggestion added and exact permalink publicly verified."
+    ],
+    "actions": [
+      {
+        "reply_id": "19rwjb5coohur",
+        "comment_id": "19rwjb5coohur",
+        "parent_id": "1xjqksv",
+        "community": "gamedesign",
+        "date": "2026-10-30",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xjqksv/how_can_i_make_a_3rd_person_game_scary/19rwjb5coohur/",
+        "text": "Try one hallway where you can hear something around the corner, but have to turn away from it to unlock the exit. Give the player enough warning to choose whether to keep unlocking or stop and look. That tests tension from a vulnerable action, even when the camera lets you see your character.",
+        "status": "published_verified",
+        "verified": true,
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/gaming-comment.png",
+        "selection_rationale": "Three-hour-old question,7comments and several participants; existing answers name games/fixed cameras. Adds concrete prototype for vulnerability and player choice without repeating them.",
+        "observed_score": 1,
+        "karma_attribution": "unknown",
+        "next_action": "Monitor genuine follow-up in comment-replies inbox."
+      }
+    ],
+    "count": 1,
+    "ceiling": 20,
+    "next_action": "Check replies at next daily inbox pass;1/20used, no filler to meet ceiling.",
+    "verified_count": 1
+  },
+  "friday_review": {
+    "task": "M13",
+    "status": "complete",
+    "checked_at": "2026-10-30T23:51:14.987460+00:00",
+    "youtube": {
+      "period": "Oct2–29 last28days",
+      "views": 588,
+      "watch_time_hours": 0.5,
+      "subscribers": 0,
+      "last48h_views": 1,
+      "videos": [
+        {
+          "id": "frAdb6St-4E",
+          "views": 529,
+          "average_view_duration": "0:13",
+          "average_percentage_viewed": 65.2
+        },
+        {
+          "id": "qKXDosCgcqY",
+          "views": 40,
+          "average_view_duration": "0:32",
+          "average_percentage_viewed": 248.7
+        },
+        {
+          "id": "fz0K3TSrS2A",
+          "views": 2,
+          "average_view_duration": "0:16",
+          "average_percentage_viewed": 94.2
+        }
+      ],
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/friday-youtube.png"
+    },
+    "reddit": {
+      "M25": {
+        "views": 355,
+        "score": 0,
+        "comments": 1,
+        "comment_context": "Previously handled image reaction; no new question."
+      },
+      "account": {
+        "post_karma": 2,
+        "comment_karma": 109,
+        "total": 111,
+        "attribution": "unknown; unrelated account activity exists"
+      }
+    },
+    "limitations": [
+      "Analytics aggregate588 differs from displayed top3sum571; do not force reconciliation or invent missing source.",
+      "Short repeat playback can yield >100% average viewed;40views is too small to crown a winner.",
+      "Engaged views, acquisition clicks and installs not observed; no conversion claim."
+    ],
+    "decision": "Keep Tuesday/Friday cadence and test a clear single-action hook using current gameplay. Today ramp/magnet8.6s; next M06 should show distinct jump/slide choice. No volume increase justified by these results.",
+    "next_review": "2026-11-06"
+  },
+  "media": {
+    "asset": {
+      "asset_id": "current-20261030-ramp-jump",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/Penguins-can-jump.mp4",
+      "sha256": "cb0c5c59bc01d9b3ce6430f0d6290f6da8ac43da79c3dd8f6de3c8c85bd7058a",
+      "source_build": "web-20261030-296b4bf86b36",
+      "source_identity": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+      "duration_seconds": 8.634,
+      "source_frames": [
+        140,
+        380
+      ],
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/run",
+      "audio": "Game music added; not live-recorded audio.",
+      "claim": "Real ramp jump and fish magnet,186m to324m. No record or mobile parity claim.",
+      "status": "published_verified",
+      "verification": "Full ffmpeg decode passed; QuickTime playback0 to8.634s inspected; source interval has no >=0.3s capture gaps. Reddit native player advanced to0:07/0:08. Public YouTube playback verified under WaddleWarsPenguinPanic.",
+      "recipe": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/render_recipe.py",
+      "acceptance_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/media-receipt.json",
+      "published_uses": [
+        {
+          "platform": "youtube",
+          "date": "2026-10-30",
+          "publication_id": "Kle_26WcnsI",
+          "url": "https://youtube.com/shorts/Kle_26WcnsI"
+        },
+        {
+          "platform": "reddit",
+          "community": "IndieGamesDevel",
+          "date": "2026-10-30",
+          "publication_id": "1xjv73m",
+          "url": "https://www.reddit.com/r/IndieGamesDevel/comments/1xjv73m/a_fish_magnet_makes_the_ramps_more_fun/"
+        }
+      ],
+      "approval": "Existing gameplay-media/publication authority; community and current-media checks required at each future use.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "status": "current_build_captured"
+      }
+    },
+    "cleanup_receipt": "docs/marketing/daily-runs/2026-10-30-cleanup.json",
+    "storage_status": "cleanup_complete",
+    "next_batch": "No additional capture/build batch while native Android/iOS release batches need shared lock."
+  },
+  "validation": "PASS: four-workstream validator; exact asset hash; single M04/M26 IDs;3/8publicShorts;1/20comments; cleanup complete."
+}

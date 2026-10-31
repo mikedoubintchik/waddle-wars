@@ -1,0 +1,55 @@
+{
+  "assignment": "WW-20261022-SPACE-REFINE-r1",
+  "continuations": [
+    {
+      "free_after_bytes": 9384439808,
+      "free_before_bytes": 9239937024,
+      "free_delta_bytes": 144502784,
+      "preservation_checks": {
+        "export_manifest_sha256_before_after": {
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-ui-refinement-20261022/export-final": "53139fbab17e1e58f176233f113f31c762d457313e8078fccae88d9a17d543d6",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-ui-refinement-20261022/export-r1": "0ae1ca0264da49fd0659901f6b2b8ee1bff4f7636d32213ab5b087b43418ea63",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-ui-challenges-20261022/export-r5": "0fbf44484864f1b5e20834186221f83344349000210c71dbc47cd064659d7fbc"
+        },
+        "profile_absent": true,
+        "profile_processes": [],
+        "r5_qa_port_18771_listening": false
+      },
+      "removed": {
+        "allocated_file_bytes": 144306176,
+        "files": 595,
+        "logical_file_bytes": 156145233,
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-ui-refinement-20261022/chrome-profile",
+        "regenerable_reason": "Isolated QA Chrome profile after final capture/gallery; no process referenced exact profile and QA server port 18771 was not listening."
+      },
+      "safe_boundary": "All named warm exports retained. No source, QA originals/references/logs, devices, signed artifacts or other cache touched. Stop despite free space remaining below 15GB.",
+      "timestamp_local": "2026-10-22T14:50:45-0400"
+    }
+  ],
+  "free_after_bytes": 9898504192,
+  "free_before_bytes": 9748656128,
+  "free_delta_bytes": 149848064,
+  "latest_free_bytes": 9384439808,
+  "preservation_checks": {
+    "profile_absent": true,
+    "profile_processes": [],
+    "r5_export_retained": true,
+    "r5_manifest_sha256_before_after": "0fbf44484864f1b5e20834186221f83344349000210c71dbc47cd064659d7fbc",
+    "r5_qa_port_18771_listening": false,
+    "r5_web_retained": true,
+    "rejected_r3_original_dir_retained": true,
+    "rejected_r4_original_dir_retained": true
+  },
+  "removed": [
+    {
+      "allocated_file_bytes": 148905984,
+      "files": 554,
+      "logical_file_bytes": 154977092,
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-ui-challenges-20261022/chrome-profile-r5",
+      "regenerable_reason": "Isolated Chrome QA profile created for rejected r5 browser capture; no Chrome process named this profile and r5 QA port 18771 not listening. No unique source or evidence stored here."
+    }
+  ],
+  "safe_boundary": "Below 15GB after this bounded known-cache removal. r5 export is current warm import seed; current .godot, source, signed artifacts, QA originals, active devices and other unproven caches were not touched. No broad scan authorized in this assignment.",
+  "timestamp_local": "2026-10-22T14:15:46-0400",
+  "trigger_threshold_bytes": 15000000000
+}

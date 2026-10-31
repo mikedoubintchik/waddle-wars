@@ -1,0 +1,964 @@
+======================================================================
+ERROR: test_exact_deployed_bundle_only_plus_access_guard (test_prepare_guest_leaderboard_release.StagingV2Preparation.test_exact_deployed_bundle_only_plus_access_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_prepare_guest_leaderboard_release.py", line 31, in test_exact_deployed_bundle_only_plus_access_guard
+    receipt = PREP.prepare_staging_v2(source, output, deployment_receipt=deployment)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/prepare_guest_leaderboard_release.py", line 158, in prepare_staging_v2
+    access = (ROOT / 'leaderboard/src/staging_access.mjs').read_bytes()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/leaderboard/src/staging_access.mjs'
+
+======================================================================
+ERROR: test_environment_examples_remain_trackable (test_private_artifacts.PrivateArtifactTests.test_environment_examples_remain_trackable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 53, in test_environment_examples_remain_trackable
+    self.assertEqual(set(), self.ignored_paths(names))
+                            ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 27, in ignored_paths
+    (directory / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/.gitignore'
+
+======================================================================
+ERROR: test_environment_secrets_ignored_at_root_and_nested (test_private_artifacts.PrivateArtifactTests.test_environment_secrets_ignored_at_root_and_nested)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 47, in test_environment_secrets_ignored_at_root_and_nested
+    self.assertEqual(set(names), self.ignored_paths(names))
+                                 ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 27, in ignored_paths
+    (directory / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/.gitignore'
+
+======================================================================
+ERROR: test_public_verifier_certificates_not_blanket_ignored (test_private_artifacts.PrivateArtifactTests.test_public_verifier_certificates_not_blanket_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 66, in test_public_verifier_certificates_not_blanket_ignored
+    self.assertEqual(set(), self.ignored_paths(names))
+                            ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 27, in ignored_paths
+    (directory / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/.gitignore'
+
+======================================================================
+ERROR: test_signing_outputs_ignored_case_insensitively_everywhere (test_private_artifacts.PrivateArtifactTests.test_signing_outputs_ignored_case_insensitively_everywhere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 61, in test_signing_outputs_ignored_case_insensitively_everywhere
+    self.assertEqual(set(names), self.ignored_paths(names))
+                                 ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_private_artifacts.py", line 27, in ignored_paths
+    (directory / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/.gitignore'
+
+======================================================================
+FAIL: test_android_prepare_remains_snapshot_only_not_signing_or_building (test_fastlane_android.FastlaneAndroidTests.test_android_prepare_remains_snapshot_only_not_signing_or_building)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 257, in test_android_prepare_remains_snapshot_only_not_signing_or_building
+    result = self.evaluate(options, lane="prepare")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_argument_metacharacters_remain_separate_argv_not_shell_code (test_fastlane_android.FastlaneAndroidTests.test_argument_metacharacters_remain_separate_argv_not_shell_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 228, in test_argument_metacharacters_remain_separate_argv_not_shell_code
+    result = self.evaluate({**self.options, "godot": tool})
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_broken_candidate_and_launch_symlinks_are_rejected (test_fastlane_android.FastlaneAndroidTests.test_broken_candidate_and_launch_symlinks_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 200, in test_broken_candidate_and_launch_symlinks_are_rejected
+    self.reject(self.options, "symlinks")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_build_uses_only_safe_existing_signer_and_explicit_python (test_fastlane_android.FastlaneAndroidTests.test_build_uses_only_safe_existing_signer_and_explicit_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 115, in test_build_uses_only_safe_existing_signer_and_explicit_python
+    result = self.evaluate()
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_checkout_traversal_and_missing_parent_are_rejected (test_fastlane_android.FastlaneAndroidTests.test_checkout_traversal_and_missing_parent_are_rejected) (candidate='/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 214, in test_checkout_traversal_and_missing_parent_are_rejected
+    self.reject({**self.options, "candidate": candidate}, "outside the checkout")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_checkout_traversal_and_missing_parent_are_rejected (test_fastlane_android.FastlaneAndroidTests.test_checkout_traversal_and_missing_parent_are_rejected) (candidate='/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 214, in test_checkout_traversal_and_missing_parent_are_rejected
+    self.reject({**self.options, "candidate": candidate}, "outside the checkout")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_checkout_traversal_and_missing_parent_are_rejected (test_fastlane_android.FastlaneAndroidTests.test_checkout_traversal_and_missing_parent_are_rejected) (candidate='/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 214, in test_checkout_traversal_and_missing_parent_are_rejected
+    self.reject({**self.options, "candidate": candidate}, "outside the checkout")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_checkout_traversal_and_missing_parent_are_rejected (test_fastlane_android.FastlaneAndroidTests.test_checkout_traversal_and_missing_parent_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 215, in test_checkout_traversal_and_missing_parent_are_rejected
+    self.reject({**self.options, "candidate": str(self.root / "unused" / ".." / "fresh")}, "without traversal")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='python')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='jdk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='bundletool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='godot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='android_sdk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_every_tool_and_version_option_is_explicit (test_fastlane_android.FastlaneAndroidTests.test_every_tool_and_version_option_is_explicit) (name='build_number')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 164, in test_every_tool_and_version_option_is_explicit
+    self.reject(options, "Missing required option " + name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_existing_android_and_ios_verification_helpers_are_preserved (test_fastlane_android.FastlaneAndroidTests.test_existing_android_and_ios_verification_helpers_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 280, in test_existing_android_and_ios_verification_helpers_are_preserved
+    structural = self.evaluate({"artifact": str(self.root / "synthetic.apk"), "zipalign": str(self.root / "zipalign")},
+                               lane="verify_artifact")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_existing_candidate_file_is_rejected (test_fastlane_android.FastlaneAndroidTests.test_existing_candidate_file_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 189, in test_existing_candidate_file_is_rejected
+    self.reject(self.options, "already exists")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_existing_prepared_candidate_is_rejected_without_reading_receipt (test_fastlane_android.FastlaneAndroidTests.test_existing_prepared_candidate_is_rejected_without_reading_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 184, in test_existing_prepared_candidate_is_rejected_without_reading_receipt
+    self.reject(self.options, "already exists")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_existing_signing_launch_receipt_is_rejected_without_overwrite (test_fastlane_android.FastlaneAndroidTests.test_existing_signing_launch_receipt_is_rejected_without_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 195, in test_existing_signing_launch_receipt_is_rejected_without_overwrite
+    self.reject(self.options, "already exists")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_explicit_production_channel_forwarded_through_native_build_and_prepare_lanes (test_fastlane_android.FastlaneAndroidTests.test_explicit_production_channel_forwarded_through_native_build_and_prepare_lanes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 131, in test_explicit_production_channel_forwarded_through_native_build_and_prepare_lanes
+    built = self.evaluate({**self.options, "leaderboard_environment":"production"})
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_environment_rejected_without_echo_or_helper_invocation (test_fastlane_android.FastlaneAndroidTests.test_invalid_environment_rejected_without_echo_or_helper_invocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 151, in test_invalid_environment_rejected_without_echo_or_helper_invocation
+    rejected = self.reject({**self.options, "leaderboard_environment":value}, "staging or production")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (version='1.0-beta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 221, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "version": version}, "Missing required option" if not version else "numeric major.minor.patch")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (version='1.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 221, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "version": version}, "Missing required option" if not version else "numeric major.minor.patch")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (version='1.2.3\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 221, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "version": version}, "Missing required option" if not version else "numeric major.minor.patch")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (version='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 221, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "version": version}, "Missing required option" if not version else "numeric major.minor.patch")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (version='--setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 221, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "version": version}, "Missing required option" if not version else "numeric major.minor.patch")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='2100000001')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='17\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_invalid_version_or_build_number_fails_before_dispatch (test_fastlane_android.FastlaneAndroidTests.test_invalid_version_or_build_number_fails_before_dispatch) (build='--setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 224, in test_invalid_version_or_build_number_fails_before_dispatch
+    self.reject({**self.options, "build_number": build}, "unused build number")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_ios_prepare_and_build_keep_existing_helpers (test_fastlane_android.FastlaneAndroidTests.test_ios_prepare_and_build_keep_existing_helpers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 266, in test_ios_prepare_and_build_keep_existing_helpers
+    prepared = self.evaluate({"destination": str(self.candidate), "version": "1.2.3", "build_number": "17",
+                              "team_id": "ABCDE12345"}, platform="ios", lane="prepare")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_lane_registration_and_pinned_fastlane_are_preserved (test_fastlane_android.FastlaneAndroidTests.test_lane_registration_and_pinned_fastlane_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 247, in test_lane_registration_and_pinned_fastlane_are_preserved
+    result = self.evaluate(lane=None)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_legacy_android_prepared_build_method_cannot_be_called (test_fastlane_android.FastlaneAndroidTests.test_legacy_android_prepared_build_method_cannot_be_called)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 242, in test_legacy_android_prepared_build_method_cannot_be_called
+    result = self.evaluate(direct_legacy_android=True)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_nonzero_signing_helper_status_fails_without_fallback_or_bootstrap (test_fastlane_android.FastlaneAndroidTests.test_nonzero_signing_helper_status_fails_without_fallback_or_bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 235, in test_nonzero_signing_helper_status_fails_without_fallback_or_bootstrap
+    result = self.evaluate(helper_exit_code=9)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_symlink_parent_is_rejected (test_fastlane_android.FastlaneAndroidTests.test_symlink_parent_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 209, in test_symlink_parent_is_rejected
+    self.reject({**self.options, "candidate": str(parent / "fresh")}, "symlinks")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='python')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='jdk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='bundletool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='godot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_tools_must_be_absolute_without_path_search_fallback (test_fastlane_android.FastlaneAndroidTests.test_tools_must_be_absolute_without_path_search_fallback) (name='android_sdk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 169, in test_tools_must_be_absolute_without_path_search_fallback
+    self.reject({**self.options, name: "relative-tool"}, "must be an absolute path")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='password')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='release_password')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='keystore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='release_keystore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='keychain_password')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='upload_certificate_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='templates')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='bootstrap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='unknown')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded (test_fastlane_android.FastlaneAndroidTests.test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded) (name='SYNTHETIC_SECRET_KEY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 176, in test_unknown_secret_and_legacy_options_are_not_echoed_or_forwarded
+    result = self.reject({**self.options, name: "SYNTHETIC_SECRET_VALUE"}, "not allowed")
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 108, in reject
+    result = self.evaluate(options)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_fastlane_android.py", line 102, in evaluate
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -e:32:in `load': cannot load such file -- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/fastlane/Fastfile (LoadError)
+	from -e:32:in `<main>'
+
+
+======================================================================
+FAIL: test_mobile_policy_host_content_types_and_revalidation (test_native_release.NativeReleaseTests.test_mobile_policy_host_content_types_and_revalidation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/test_native_release.py", line 570, in test_mobile_policy_host_content_types_and_revalidation
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/web-host/src/worker.js' imported from /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/[eval1]
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:860:10)
+    at defaultResolve (node:internal/modules/esm/resolve:984:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:642:21) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/web-host/src/worker.js'
+}
+
+Node.js v22.16.0
+
+
+----------------------------------------------------------------------
+Ran 720 tests in 18.191s
+
+FAILED (failures=56, errors=5)

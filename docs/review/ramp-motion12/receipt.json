@@ -1,0 +1,36 @@
+{
+  "assignment": "WW12-RAMP-MOTION r1",
+  "status": "locally_complete",
+  "checks_passed": 169,
+  "source_fingerprint": "cfccd6a77be848f24c42600b49740baecd88fcf5e89d08e56c50aa2cbf162953",
+  "build": {
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "pack_sha256": "ee59b9949546ff20ad39492d97d1d5bb0f29f2028424855d8c32e8dfcdd7cf73",
+    "production_head_sha256": "c966ddafe2b7c6bdb5ec73e7d20a36d5d6640bd8dba4acdf03af3acdca6c94ed",
+    "qa_auth_isolation": "offline_visual_qa",
+    "runtime_audio_driver": "Dummy",
+    "source_fingerprint": "1d78e5513728376403fecebff6dd7d3a57edc5b653254da23eef0afdd4a7a3f7",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+  },
+  "files": {
+    "scripts/runner/runner_expedition_obstacles.gd": "a38fa5dbc9a31b59f7be3b60db96ee49e01a4513dd7684814c508a8363ec55cb",
+    "scripts/runner/runner_track.gd": "14ff4d112462e6fffe066e40e89e01dc28208f7337a78992a11aff06f15726e4",
+    "assets/art/runner/materials/runner_ramp_arrows_v1.gdshader": "9db9e401a449356cc48972fa9e64f9a057080fde1433668d2a1c3802bd13e646",
+    "tests/runner_world_pickups_test.gd": "ad3ffb0feeb0391bb2a2467aeb100c064b7414af693436eeb11c78ba2fa12c8c"
+  },
+  "visuals": {
+    "views": 2,
+    "phone": "Chrome touch emulation",
+    "motion_frames": 36,
+    "span_ms": 6643,
+    "arrow_patch_red_range": [
+      156.22,
+      174.12
+    ],
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/ramp-motion12/comparison/index.html"
+  },
+  "scope": "Ramp painted-arrow highlight only; existing geometry/collision and golden pickups preserved",
+  "surfaces": "Assessment only; surface-review.json",
+  "cleanup": "Own batches complete; test browser/server closed; prior broad-cache cleanup guard blocker unchanged, no repeated destructive attempt",
+  "release": "Not deployed; focused local evidence only, full gallery not refreshed"
+}

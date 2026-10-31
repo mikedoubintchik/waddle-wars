@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "completed_at": "2026-10-20T04:30:22.010505+00:00",
+  "scope": "Owner-requested controls/tutorial fidelity, collectible fish reference/implementation and monetization proposal",
+  "status": "accepted_locally",
+  "local_visual_package_percent": 100,
+  "strategy_delivery_percent": 100,
+  "founder_storefront_integrated": false,
+  "owner_design_approval": false,
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "baseline_runtime": "eb7ef4796481701712ccd97885fd009ca1f6cffdc907162134fc1a1e313e1f26",
+  "runtime": "87f9944159ea8f26d84df97f3c949f6c38cf9346af1b527b1ba94aff5985fbc4",
+  "plan_id": "52973293626f0eda1fc5f6f8cbef38131ea23181c01f682bbed99dbd51e603f2",
+  "runtime_changes": [
+    {
+      "path": "assets/art/runner/collectible_fish_v1.png",
+      "before": null,
+      "after": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+      "kind": "added"
+    },
+    {
+      "path": "assets/art/ui/guidance/gesture_atlas_v2.png",
+      "before": null,
+      "after": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "before": "7927e8a7babfd9448d2287f67a4f9bd9f208a82285690354150f670fbf23efe6",
+      "after": "8fd8a2f7dbfff61716f842f2b2da5a2487aed56f816d68f7109e57f63135dced",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/controls_menu.gd",
+      "before": "42e7186dadd4634a45ef79e4bed887ee569c4699f61cd0df058c239d8bc355ee",
+      "after": "69e3abb04e46f3036993f69c6bd42addc0b4054e1097477a4a3abee71745b503",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/guidance_art.gd",
+      "before": null,
+      "after": "641be826a8ce208ec96cf63ef06cab9d3f241ccb24922327eaad0315afd6eca3",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "6a4eed4a2d44768504867313fce39a149a84578bcc59a30318b1276386c1a02b",
+      "after": "70067f2d1793ddda8e9c9fd862e14539eddc0af3792b9ea1bd16341195d105fe",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/runner_hud_art.gd",
+      "before": "8a5951ad2d2bc90f752912e92c7823f72344a2a95b95ebe5307535ad697fd3bb",
+      "after": "cd803ad60646e0e1be18dcf3ea6d29fb16f0e2ad249391ef548eec9424967990",
+      "kind": "modified"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "scripts/ui/controls_menu.gd",
+      "sha256": "69e3abb04e46f3036993f69c6bd42addc0b4054e1097477a4a3abee71745b503",
+      "bytes": 39496
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "sha256": "70067f2d1793ddda8e9c9fd862e14539eddc0af3792b9ea1bd16341195d105fe",
+      "bytes": 140624
+    },
+    {
+      "path": "scripts/ui/runner_hud_art.gd",
+      "sha256": "cd803ad60646e0e1be18dcf3ea6d29fb16f0e2ad249391ef548eec9424967990",
+      "bytes": 6521
+    },
+    {
+      "path": "scripts/ui/guidance_art.gd",
+      "sha256": "641be826a8ce208ec96cf63ef06cab9d3f241ccb24922327eaad0315afd6eca3",
+      "bytes": 2024
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "sha256": "8fd8a2f7dbfff61716f842f2b2da5a2487aed56f816d68f7109e57f63135dced",
+      "bytes": 229671
+    },
+    {
+      "path": "assets/art/ui/guidance/gesture_atlas_v2.png",
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "bytes": 1065768
+    },
+    {
+      "path": "assets/art/ui/guidance/gesture_atlas_v2.png.import",
+      "sha256": "63b11a99a407cc88f4f81a762fa7e6ec3a80e71f6b7c6e096372f8bcfb1b98e3",
+      "bytes": 975
+    },
+    {
+      "path": "assets/art/runner/collectible_fish_v1.png",
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+      "bytes": 1451290
+    },
+    {
+      "path": "assets/art/runner/collectible_fish_v1.png.import",
+      "sha256": "06a59bde4a023a91a28e2dc50b56eff7bcd761b841629e05b09611d53084755d",
+      "bytes": 980
+    },
+    {
+      "path": "tests/controls_binding_icons_test.gd",
+      "sha256": "b8f426aeb3f7723310b5511c8a7e6cbf98a455d1edbe6fa3395e4fee7e2eb9da",
+      "bytes": 9118
+    },
+    {
+      "path": "tests/runner_guidance_hud_test.gd",
+      "sha256": "52729acd68e839fcddc6f9c3b2129c85c26c5aaac828e2c2db8f0d9dfe627d49",
+      "bytes": 17065
+    },
+    {
+      "path": "tests/runner_fish_art_test.gd",
+      "sha256": "7b0edf8de8a347a0cfcb17a54d904cad0c3177fb264244fdd24793e798169cc9",
+      "bytes": 5696
+    },
+    {
+      "path": "tests/runner_fish_art_test.tscn",
+      "sha256": "7c1708163b8a1291d95a6c49ee289a60a5d1ef0eb9d3660f1a941fc084e9063e",
+      "bytes": 186
+    },
+    {
+      "path": "tools/qa/gallery_dependencies.json",
+      "sha256": "5dd48273fbe18ac79a576a4a4e427ce9398402d860d8fa250f792e4f6ee6b43f",
+      "bytes": 5271
+    }
+  ],
+  "checks": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/checks/runner_guidance.log",
+      "sha256": "639f90865a4d7f5e174c933d604de5225ce5259e0fee21af5e26c1f7e8e4d4eb",
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/checks/runner_guidance_hud-r4.log",
+      "sha256": "56dd78606685292adbf712a5a30048a325721df36bdac088d148c93144d61ce3",
+      "passed": 84,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/checks/controls_binding_icons-r3.log",
+      "sha256": "6189d5025b89b942b8ec727720ff8daba0aae454ac04e7a8d946d9158716ab9e",
+      "passed": 207,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/checks/runner_fish_art-rendered.log",
+      "sha256": "5a1afaf273ba2eeed4d688bc334017f2e65a6a8511200ae7b06713759077027d",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/checks/runner_retry_hud.log",
+      "sha256": "47a4391fa3beeb1d30f10ba04e4e275912b0acb87936f8b3cc6d62054f327fb3",
+      "passed": 71,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "checks_total": 440,
+  "checks_limitations": [
+    "Focused local suites, not the full mandatory pre-push gate; no push or remote CI.",
+    "Initial fish Dummy-renderer transform tests failed because Dummy ignores MultiMesh transforms. Same assertions passed on actual OpenGL; initial log preserved.",
+    "Retry fixture exits 0 with known shutdown resource-in-use warning."
+  ],
+  "gallery": {
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/manifest.json",
+    "sha256": "2754d554fff4aa93bb392e279153c01f33e1f2187881047c8a66674ee77bc229",
+    "pages": 67,
+    "accepted_views": 134,
+    "pending": 0,
+    "fresh_r4_views": 133,
+    "historical_r3_views": 1,
+    "historical_note": "Mobile Controls unchanged by r4 HUD-only correction; historical export and original bytes verified.",
+    "supplemental_guidance_views": 8,
+    "scope": "Static desktop and browser phone simulation, not physical-device or motion/performance proof."
+  },
+  "visual_reviews": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/mobile-visual-review.json",
+      "sha256": "2b9febfd005ea288cdc1174344c0b707461bb96f8bb3b5e0f329278053d0bc9c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/desktop-visual-review.json",
+      "sha256": "b80f2bcc61bc21ae20d9c6ad6ed727e236da3410ac2979031116cfd6aa45b3cd"
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/guidance/navigation_reference_v1.png",
+      "sha256": "1021361beffb97768898bd1aff08aefed1f37ae3f460ee72576871aa83737da4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/guidance/tutorial_reference_v2.png",
+      "sha256": "47c4cd5ca30b163bf96828842400b2f4ec545b0f2bd7c128e9e1185604a4c7ce"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/runner/fish/collectible_fish_reference_v1.png",
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/ui/guidance/gesture_atlas_v2.png",
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/collectible_fish_v1.png",
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65"
+    }
+  ],
+  "export": {
+    "source_fingerprint": "12c46075f00199070ddbb9cb5660f6013360834503bb5663e7955c1a16f857e3",
+    "pack_sha256": "46523854d1545bdc4a7ba9875bc46c36eebb69c2555606ae1b1aa73969150e53",
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/export-r4",
+    "audio": "Dummy",
+    "auth": "offline_visual_qa"
+  },
+  "attempts": [
+    "Initial rendered Controls too small; enlarged cards/type after explicit visual rejection; controls207 pass. Rejected original preserved.",
+    "Independent HUD scale0.8 overlap corrected and tested.",
+    "Tutorial supporting hints incorrectly hidden during prior-action confirmation; fixed and HUD84 pass; rejected frames preserved.",
+    "Mobile reviewer initial missing-Skip concern withdrawn after exact original-resolution re-review. No unnecessary correction or recapture.",
+    "Current immutable dependency map treats new shared helper/art as unknown, requiring full134 views. Future consumer mapping added without altering turn-start snapshot."
+  ],
+  "product_notes": [
+    "Actual generated hand art shared by mobile controls and in-run guidance; desktop instructions use live keys.",
+    "Reference fish used directly by world collectibles, run counter, pickup floater and results; fish value, collision, collection and economy unchanged.",
+    "Existing menu/mission currency icons retain older blue style; not part of this collectible refresh."
+  ],
+  "strategy": {
+    "canonical": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/monetization-strategy.json",
+    "canvas": "/Users/ninja/.cursor/projects/Users-ninja-Fun-waddle-wars/canvases/monetization-strategy.canvas.tsx",
+    "scope": "Proposal only; no price/catalogue/ads/analytics or live action change.",
+    "recommendation": "Distinctive optional character experience first; permanent expedition content is stronger future purchase value. Prices2.99/4.99 are hypotheses, historical1.99 drafts unchanged.",
+    "implementation_gap": "Paid-only cosmetics cannot use current cost-zero auto-unlock; explicit acquisition ownership required."
+  },
+  "review_page": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261019/index.html",
+  "owner_page_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/navigation-fish-owner-page.json",
+  "cleanup": {
+    "owned_tab_closed": "356889688",
+    "owned_servers_stopped": [
+      13020,
+      13237
+    ],
+    "watcher": {
+      "reason": "Observed QA renderer exited; stop watcher",
+      "utc": "2026-10-20T04:26:33.776990+00:00",
+      "renderer_pid": 13247,
+      "engine_stop_requested": false
+    },
+    "active_owned_processes": [],
+    "free_bytes": 55437746176,
+    "storage_cleanup": false,
+    "reason": "Above owner15GB threshold; no cleanup scan, archive preparation or deletion.",
+    "source_media_devices_worktrees_preserved": true
+  },
+  "archive": {
+    "new_media": "Local originals/references preserved; Drive upload pending.",
+    "canonical_current": "Unchanged; no remote archive writes or deletion.",
+    "delta": {
+      "new_files": 540,
+      "reused_files": 88,
+      "new_bytes": 131892120
+    }
+  },
+  "external_gates": [
+    "Owner review of revised visuals",
+    "Founder authored motion fidelity and owner approval",
+    "Physical phones",
+    "Actual Apple/Google billing",
+    "Full release gate and separate live authorization"
+  ],
+  "next_step": "Owner review of visuals and proposed purchase value. Choose one bounded paid-offer prototype before expanding scope; existing Founder runtime/shop integration remains open.",
+  "continuation": "PAUSED; no Goal or new automatic backlog"
+}

@@ -1,0 +1,17 @@
+{
+  "assignment": "WW12-ICE-SNOW-REVIEW r1",
+  "status": "accepted_read_only",
+  "current": {
+    "ice_roughness": 0.44,
+    "ice_specular": 0.26,
+    "snow_roughness": 0.86,
+    "snow_specular": 0.15,
+    "effects": "Near flakes, low spindrift, foot/slide spray and landing puffs exist",
+    "reduced_motion_gap": "Near flakes ignore Reduced Motion"
+  },
+  "recommendations": [
+    "Patchy ice roughness using existing paint sample; trial0.30\u20130.48/specular0.35; snow matte; preserve far calming",
+    "Gentle shoulder spindrift gusts and consistent Reduced Motion; keep central lanes clear"
+  ],
+  "not_implemented": true
+}

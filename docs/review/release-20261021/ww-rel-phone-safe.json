@@ -1,0 +1,104 @@
+{
+  "assignment_id": "WW-REL-PHONE-SAFE",
+  "revision": 1,
+  "status": "fixture_geometry_corrected_frozen_runtime_validation_pending",
+  "recorded_at_utc": "2026-10-21T05:45:54.837331+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "file_sha256": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/phone_safe_header_test.gd": "5a8b78d78bfec513d938c415e9ea209ae1e9b9e6a52288501e7c6b8e247ada1e"
+  },
+  "unchanged_runtime_sha256": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/main_menu.gd": "f836a9137b65cc086bec3c9a6dbf398e68e21b216d5398178b5fd10bfd5014e5",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/main_menu_premium.gd": "1f6e70e75079fdc20d5f74dea2052814edebf3f430fb37b9b15a2474914da0bd"
+  },
+  "diagnosis": {
+    "failures": "8/472: three Home destination bounds plus shelf bottom in each portrait fixture800x1734 and800x1422. Not landscape; assertions are inside shape.y>shape.x.",
+    "cause": "SubViewport fixture never set root Window size/content_scale_size. Production physical touch floor divides its logical viewport height by get_window().size.y. The new Daily Trail applies this existing floor, so default headless64px window yields1192.125 logical px at1734px canvas height, forcing shelf below first view.",
+    "corroboration": "mobile_ui_audit.gd header documents same SubViewport/window mismatch. Independent wardrobe plaque587.5px at1734x800 equals physical action floor44*800/64, divided by0.44 then multiplied0.47. This is source/log inference; corrected fixture awaits engine execution.",
+    "accepted_design": "Main scene uses main_menu_premium.gd; runtime code unmodified and premium hash matches accepted source-freeze-r3."
+  },
+  "change": "Align root physical/CSS window and logical content scale before each SubViewport; retain all existing472 assertions and add12 checks:4 window-geometry assertions and8 Daily Trail safe-bounds/touch-height assertions.",
+  "fixtures": [
+    {
+      "logical": [
+        800,
+        1734
+      ],
+      "physical_css": [
+        430,
+        932
+      ],
+      "notch_css": [
+        0,
+        59,
+        0,
+        34
+      ],
+      "touch_floor_logical_correct": 81.86266094420601,
+      "touch_floor_logical_if_root64": 1192.125
+    },
+    {
+      "logical": [
+        1734,
+        800
+      ],
+      "physical_css": [
+        932,
+        430
+      ],
+      "notch_css": [
+        59,
+        0,
+        59,
+        21
+      ],
+      "touch_floor_logical_correct": 81.86046511627907,
+      "touch_floor_logical_if_root64": 550.0
+    },
+    {
+      "logical": [
+        800,
+        1422
+      ],
+      "physical_css": [
+        540,
+        960
+      ],
+      "notch_css": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "touch_floor_logical_correct": 65.175,
+      "touch_floor_logical_if_root64": 977.625
+    },
+    {
+      "logical": [
+        1280,
+        720
+      ],
+      "physical_css": [
+        1280,
+        720
+      ],
+      "notch_css": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "touch_floor_logical_correct": 44.0,
+      "touch_floor_logical_if_root64": 495.0
+    }
+  ],
+  "checks": {
+    "diff_check": "passed",
+    "source_checks": "Original three shelf/destination assertions retained verbatim; root geometry is set before SubViewport construction; accepted runtime unchanged",
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "native_test_runs": 0
+  },
+  "required_coordinator_validation": "Run phone_safe_header_test against corrected snapshot: expected484 assertions. If any actual bounds failure remains with matching root window geometry, retain rect diagnostics and fix runtime within new explicit file ownership; do not weaken limits. Continue physical-device evidence as separate gate.",
+  "cleanup": "No engine/browser/cache/media/source cleanup. Assigned ownership returned; no runtime changes, so runtime source fingerprint remains unaffected by this assignment."
+}

@@ -1,0 +1,377 @@
+{
+  "at": "2026-10-24T19:15:49.312445+00:00",
+  "workers": {
+    "waddle-wars-web": {
+      "schedules": {
+        "result": {
+          "schedules": [
+            {
+              "cron": "*/5 * * * *",
+              "created_on": "2026-10-11T16:32:22.044385Z",
+              "modified_on": "2026-10-11T16:44:25.981966Z"
+            }
+          ]
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      },
+      "deployments": {
+        "result": {
+          "deployments": [
+            {
+              "id": "60c0b823-a95d-4787-83d2-6b6a4dacd0a6",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "b152efb0-649a-4006-ab77-b662013d3fab",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-22T14:22:07.151573Z"
+            },
+            {
+              "id": "1cbe36f0-9df4-4e6d-ad3f-24cb4576cb4b",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-15T19:48:48.351144Z"
+            },
+            {
+              "id": "c2b368a4-61ee-4e11-92cf-1646deb65594",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "d6a126d0-d0e9-4212-9d11-1a7033551ef6",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-11T16:44:24.285456Z"
+            },
+            {
+              "id": "c26ef036-e48a-438a-8105-6a5cb2d1ba19",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "fd1b650a-6374-462e-b7f8-f09c03925d77",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-11T16:32:20.108783Z"
+            },
+            {
+              "id": "b3df9e6e-def5-44a1-8788-d51a95b9c006",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "5eeecf84-d695-48e3-90a1-98e0e2699ab2",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-11T16:23:50.937183Z"
+            },
+            {
+              "id": "0fda642d-8112-4e11-9194-0af60305892e",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "6c18a8bc-e3e2-4d25-9e6d-5c296bc44b67",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-09T03:16:01.751688Z"
+            },
+            {
+              "id": "78ed95c0-87da-433f-97aa-3823184fcef2",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "224ee915-4e6d-4ef1-8ab9-731fba8a1f32",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-07T16:33:33.148267Z"
+            },
+            {
+              "id": "8707667e-887c-4c02-86d6-bbd4986ba3b5",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "85a5071a-818d-4d85-b662-a79674bfcf7a",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-07T15:05:25.614149Z"
+            },
+            {
+              "id": "32d66ebd-6115-4996-9190-87783b6dc18e",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "d10b11d3-dd7c-4c7b-a01c-8ec5926d1f32",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-07T15:03:31.02754Z"
+            },
+            {
+              "id": "1a4af19f-ce7b-49f4-82fb-d5298ba73d1f",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "secret"
+              },
+              "versions": [
+                {
+                  "version_id": "d81ac226-926e-4a91-81c0-d838b356e07b",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-07T14:45:45.315131Z"
+            }
+          ]
+        },
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result_info": {
+          "page": 1,
+          "per_page": 10,
+          "count": 10,
+          "total_count": 73,
+          "total_pages": 8
+        }
+      },
+      "subdomain": {
+        "result": {
+          "enabled": true,
+          "previews_enabled": true
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      }
+    },
+    "waddle-wars-leaderboard": {
+      "schedules": {
+        "result": {
+          "schedules": [
+            {
+              "cron": "17 * * * *",
+              "created_on": "2026-10-09T15:14:52.692708Z",
+              "modified_on": "2026-10-09T17:21:56.812738Z"
+            }
+          ]
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      },
+      "deployments": {
+        "result": {
+          "deployments": [
+            {
+              "id": "4f6ada5b-5368-4927-85fa-5ae7183c5f94",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "245c2505-dd75-43a5-9568-7ae2303dc321",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-09T17:21:54.820408Z"
+            },
+            {
+              "id": "ca4f9012-b378-4827-bda2-c0bb70ce0122",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "b908aa76-104a-472c-8e02-7fcdc2750727",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-09T15:14:50.586185Z"
+            },
+            {
+              "id": "94c5adc7-76b8-4763-a98b-d9582af317a1",
+              "source": "dash",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/message": "Deployed version f55fa3b0",
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "f55fa3b0-bcce-4c6f-b930-ffcbfbec73ed",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-09T15:12:34.217743Z"
+            },
+            {
+              "id": "d37b7a17-690f-4a8f-b2e4-c7830d88c4d8",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "1ea99c29-fc08-4ccf-a170-a250372bbb74",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-10-09T12:33:36.731771Z"
+            },
+            {
+              "id": "d77b9d03-b30a-421b-865d-c3bde2d54e6e",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "e4e238cf-81ed-46aa-b0d9-549a980c6763",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-08-06T04:13:06.744146Z"
+            },
+            {
+              "id": "977ead15-5924-4922-86a0-8444749cedf4",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "deployment"
+              },
+              "versions": [
+                {
+                  "version_id": "2e3bab3e-fe01-40d0-b914-0c1835100031",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-08-06T02:57:23.784485Z"
+            },
+            {
+              "id": "55f23eee-a670-4c3e-8291-9d00db3a2a09",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/triggered_by": "secret"
+              },
+              "versions": [
+                {
+                  "version_id": "313690c8-a550-41ad-bdb9-d0e4f3b5f056",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-08-06T02:57:20.878731Z"
+            },
+            {
+              "id": "56845398-bf71-4bb6-b4ec-11ae8a9b6874",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "author_email": "ninjaconsultingllc@gmail.com",
+              "annotations": {
+                "workers/message": "Automatic deployment on upload.",
+                "workers/triggered_by": "upload"
+              },
+              "versions": [
+                {
+                  "version_id": "a0102d83-4cbf-49e7-962e-c5dee90a93cc",
+                  "percentage": 100
+                }
+              ],
+              "created_on": "2026-08-06T02:57:20.127539Z"
+            }
+          ]
+        },
+        "success": true,
+        "errors": [],
+        "messages": [],
+        "result_info": {
+          "page": 1,
+          "per_page": 10,
+          "count": 8,
+          "total_count": 8,
+          "total_pages": 1
+        }
+      },
+      "subdomain": {
+        "result": {
+          "enabled": true,
+          "previews_enabled": true
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      }
+    }
+  }
+}

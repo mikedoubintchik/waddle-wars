@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "batch_id": "native12-ios-b52",
+  "platform": "ios",
+  "recipe": "Frozen graphics-only1.2.0 build52; existing signing; complete package/verification. Owner one-time retain50/51 exception linked.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates"
+  ],
+  "current": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive"
+  ],
+  "fallback": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/ios-cleanup.json",
+  "deferred_retirement": [
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "reason": "Owner-approved one-time build52 retention deferral",
+      "authorization": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/retention-exception.json",
+      "authorization_sha256": "84d695266832ef4438eda9009bb6191626343b068498af6462700e9e8f7b7ed2"
+    }
+  ]
+}

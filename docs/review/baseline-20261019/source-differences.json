@@ -1,0 +1,5862 @@
+[
+  {
+    "kind": "different",
+    "path": ".gitattributes",
+    "primary": {
+      "sha256": "32b149d29c7872a06359431f252f222bcd122be19250bf6e6f134dada55a5bc8",
+      "size": 343,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "size": 767,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": ".gitignore",
+    "primary": {
+      "sha256": "1865790249b75886f6b448f2dd01f73d7e2dba521f01393f66c976c7e2a561ee",
+      "size": 890,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "96f4d91b73e7a6cd61a1f38029f574edd25330f60c6b69b163ebb7b6cfe47ef3",
+      "size": 1151,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "AGENTS.md",
+    "primary": {
+      "sha256": "e009f2b8dc70286e99339d91f6c1f110b76afcc42ba2d2858005dfc46c8aaded",
+      "size": 5286,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "5630aec63549eb928457f1a7367fc02338c2ebce143196ff4b752ae9d682af75",
+      "size": 4704,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "WaddleStoreKit-1.abi.json",
+    "primary": {
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "size": 149,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "WaddleStoreKit-1.swiftdoc",
+    "primary": {
+      "sha256": "95869eaf059dd8ccb4ca08961c7f567df98b27c908fdb414a16a124cd2db9def",
+      "size": 416,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "WaddleStoreKit-1.swiftmodule",
+    "primary": {
+      "sha256": "92b9ce0475c539d9caaaa4cb0f06fc57b65a764e2cf0eaf2de53513528d63572",
+      "size": 77724,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "WaddleStoreKit-1.swiftsourceinfo",
+    "primary": {
+      "sha256": "1325bf3462f74f4ca5456cfbaded8d291c016d56f5d0a03f9fa7f06a4ea28ee1",
+      "size": 3664,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "different",
+    "path": "addons/GodotGooglePlayBilling/BillingClient.gd",
+    "primary": {
+      "sha256": "4f9c0c7c223e5c3b04493dca4abeecd5ccb3e439711c812438bc604eb95ab149",
+      "size": 6728,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "6fd5bf69d8034779201742dec60f4c1331e2c15c783c420739afb6fe90455ddd",
+      "size": 6727,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/blender-action-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1af9e3c823ee8d818759f0af6b2b19d2fe397f14fac9cce1c35215b41d203659",
+      "size": 859,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/blender-action-verification.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "143556225ad7c7d69ca583ad8491881e08be1f398218be371488345c0d431113",
+      "size": 704,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "91d3ebe7b2fefc30286e51c899ec27473c573bcef267aef021a675fbf9bdb0b6",
+      "size": 540,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "size": 4064376,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/gltf-validation.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0f5205870000d05c8976185057b1b6a649f3d50817b4e146c6955fbfa6d61bb2",
+      "size": 1778,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6df3c3f62ca66940071b2129229d0698e15148d413abc2d6f7f1421656ece990",
+      "size": 301,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e87fe42bcda62db6430afb4958ea6f862ead96bd133871cdc9b39a6d7ca82d5f",
+      "size": 17642,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/motion-base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "756b3160681caf090d86e135f5dc872d072b9d0df7b58bf6255b1b8563e8b594",
+      "size": 1014928,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/motion-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "cbb8799c2a29404fb2657d52581b43258c4718c15e15bc23fbd5140331a4ed40",
+      "size": 221576,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/source-skin.npz",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0a6593bd2ce2986e9fbd5b87ea8afa64b562682bf1280cfbd9c23a5aa65ee711",
+      "size": 69067,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7d45d18f3dfdb1852f94dffc9bc33f7c13225584abd2032793d99e686d9ca1c5",
+      "size": 2671909,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_motion_v1/verify_blender_motion.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "90c0ca3f0fcfd7b280c90114987addddb9ac5bdad1fed22220b48e4ab4261bf6",
+      "size": 2671,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/archive.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "569ef642f0a95d9cc95c2b72aebd8f887d4ed44b846efe4e3d417ac7be86034b",
+      "size": 956,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4338b2661cf7e1e8b47f186b0669b94c2cbac1d4e528bb0754e6716919dd84ab",
+      "size": 3759,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "194616c97daf4c83dec7c2dac25d42dce37b9ee87a6c74befea529d67ff31e48",
+      "size": 20059,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "cfcca134d9cb532aaff3bc5e4d07fc30c1def284f860428a420ad425d539dc49",
+      "size": 225876,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f391a22767eee263b89b2b1c056dcb21bc58886540fa578098ff9d8f485cb580",
+      "size": 3228,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e8c209b3bf9e01d42bc7b67c7c9db3249812698724351821fe37a6c167b36572",
+      "size": 1312,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f02bbda7e11ef6adf7a62993c14e14c3c7ee749054e0176fc7970722b399764a",
+      "size": 3465,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v5/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ba27bb0b6c3018c7cbb3cb98f4e4c3b026a05ff87ee6802e2508fc0358166b75",
+      "size": 240017,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8a10541043af08a1bea0961ff1c9052fa5c4bf4cf41019d609929a44cad0f870",
+      "size": 7281,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7bff43a77a4bef1cf2c9b5e50859e308664b854d6970b84abf75c66fcceb6896",
+      "size": 22055,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1c3deac8a4999d3a9d31517f0255e631815254b05f4301331fcf91f2f64b138f",
+      "size": 239700,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "fb7202407e7aa49b2bf01b1cc03cebba014f42dfddf5a164c9810eac74a4f617",
+      "size": 4763,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "834fa1dfb82b1c0eb0a76cfe6ffce79b288e63a8f25ce0a0f484aab961944657",
+      "size": 4224,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e5d746ac61899d38c90a0134f85da29efef4ed2f19c6babf58263b9da48ce0fe",
+      "size": 8258,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-rejected-v7-blobs/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "88287b0c218de1e7fe304b5ceddaed94f96983407356bd0efc2f852109243667",
+      "size": 256016,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/archive.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b8940b945839f9c95ecf7606f5ac53ea7438e0dbadf21c9af8eda9b0017e84c2",
+      "size": 998,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6120885f7acf903797c57559280d7ed67a337281b79b9473fea58db5de09ee01",
+      "size": 3119,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c462045f45c0c5850b3e487110986a4131d139cc95f3552f8d92c21f26230229",
+      "size": 16656,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1b06c511a0c346edeebf36ae7fb096c74d4c522376cb45bb39cada119b3b1414",
+      "size": 191316,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2c2ccb7deef8169e3d752aef53b092cb475bc6e85f1fcffc5dbf4c49e438381e",
+      "size": 2728,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b655ddfb4de61b36c6d446ae617d9df39ac1b9acf25ac615a9243ac11acb9d7d",
+      "size": 601,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "637d7b9d795f6aabf444a4f98358d3d582bf697572bd83e67cfd60d14b24f7ab",
+      "size": 2568,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/human-reviewed-v3/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "212d298fe01013bd6e9ea4e5c9dde43d9235519aabd86d82ad19a54a371d31a5",
+      "size": 214729,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e5156c2991572806999be29d3a09a4d0c0d234d20be6068ca0628ce4bf3e9cc5",
+      "size": 4473,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f857af8fc29f14002c95303922f388f7f6e591bb415e3a40ab67528dab6fdc43",
+      "size": 20097,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b878dc27b8d1d4551e4c5822fc7d9d0973f78e94c8d670a9d809e36a85857beb",
+      "size": 225876,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1384f6c1de03ead4364328fb7a3ae33a2c293685dfe35990141f3838de63d79e",
+      "size": 4790,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5ae8f02095fcf76ad1cedf9fc0720afd2702191e7fe661ab73e4df02cbf2cf47",
+      "size": 4446,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/numerical-fit8/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "270d3d0eec7f4cd9bf6339c45d47fa5efc9c41ca51f7517bd4f05b8e6b2da8cb",
+      "size": 244381,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/archive.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ed97a9cdc7d7432038cfd2bd047d15c4e6bf6f71d8bef27524e75154ddb985a3",
+      "size": 896,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "370fa676b28c19e50a27e09688dece4f692f93db68fa8a8c5f027374a559d9cf",
+      "size": 2915,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c4269559cfb32d2d29ed10e8de563a15ccbb3bf7c1e022c8dde28064ae9f15ce",
+      "size": 15492,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "83584fcb4e5d5509a871e5bc16453d6711d1f3fd094e2eb747bb546240526747",
+      "size": 179792,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "737d953927f414e69b2a4d7460484e2aa6d58321ccab246ddc6ed8aa3c349dd1",
+      "size": 1461,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5452f2b1e556f59d3fa9e5aa35e9af54d3cd3c50b89b5d5533f4fd5f05407f27",
+      "size": 385,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b8866e585e7cc32046f2a2eed49769ba560f0b0583ea09a36becc4e367961989",
+      "size": 2358,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v1/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d74423a302a182700da89c86c29ce8573440ad5bc63b009242594226a93dfe4e",
+      "size": 206831,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/archive.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "983083232e4b072e9173996b9f29c5d570da5ba784d29d84cc648091a5556e6a",
+      "size": 889,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e32cdddeb5e0fa0325fd7526083faf1fcfee1f04e1a2b0025f142382118c3fcb",
+      "size": 3054,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "952c86dee7ec9b4c16cf2cab23cbb1eed44362cf1f792e43bd7bc4cce5a56fab",
+      "size": 15732,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "39d8b1d41d9e49c51a4a0a497f325b8bfea6de02a732139d8e654351647e40c8",
+      "size": 191316,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "91926a56a60622b8ce6382c522eb9a53ea949e42539f6bd242b11c8db21ff7c3",
+      "size": 2441,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "83d521db39da24c949fcfb27f6cb3c43267c141adfa2e50352cc4b4b071a30f9",
+      "size": 492,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ac2f9367426636b11ed354dc6bff916d74e44452ec58b328044c3fa4b46b5e09",
+      "size": 2499,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v2/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "07140c3cfc41ab1adf43632adebc857b1435702d5c26eb3420114c09f1769f77",
+      "size": 214930,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/archive.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "798a39bc0e0eca8945c55e4d019078251da0d0a8414824cd0547134cffd7bf3d",
+      "size": 950,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ef452026ad62d051746318ac461e66c0965cdba6e165a14a1443208b4193234c",
+      "size": 3800,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5439a18083c9606c3630df011869020189637d3f51f2163e284c5f7640afb573",
+      "size": 19564,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7d0b6ee56a3b4ca5af7236bfeb1fea6c10d9f2516c684b8b36247738cc307498",
+      "size": 216660,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5b1fc4aabf2f73e11e1cfe2ee42243a27b5e2af1651603b9ad87346d3cf16e4b",
+      "size": 3178,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "48b50d4557a6a3b75c7d1c09c93b4d8c879060b8e1eae68291992602ef30d3ae",
+      "size": 1258,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "648d2cced0e5b68b27224bbf36d113aa837697ec7447b2eb27c9377f3dc3534a",
+      "size": 3505,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v4/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b538ce6c8c406f22ccb5d5591234ebc8f0920a314aa4cf2d1e5b0ac5af2e76a2",
+      "size": 232809,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9f03f67828fa038cc21e38287e2af3fda18ee6210f57085cc275ad2524747921",
+      "size": 4589,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "988a4bb2f98b2a3ded5ec681a30b6ba9b52b78303cdd4b0b16eb89b88a78fed0",
+      "size": 20756,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a9c89964adaa403c940571f1d3a4951002f3ca0c514fdb9e3636554b6aaad377",
+      "size": 225876,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6d435811b105d91be93129f8a04684604d5ae177bc08f4f318acd05bf3434a11",
+      "size": 4773,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "00771e72bc74e2f56a5cf08fd34a103dfb3910940cf482caba5c2aa218f8d971",
+      "size": 5748,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a49cb6d9bc50de6d117fc98bc558753595211f4281227e6a906b7c180e87c5e1",
+      "size": 4554,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/archive/rejected-v6-foot-undercut/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bbbde3d83321c8876a6db29d5bb25442d2c402ae08ac650d4747058d6ffdc2af",
+      "size": 246876,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/attachment-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "369b1df4d17105e086b611b77857b21502a6e36fcbc0ed1bf30372d02c19d3eb",
+      "size": 869,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a1575415ab1a8ec2fc68062846220e61462efe0abb8ec98d4ae8a4696848270c",
+      "size": 9640,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "94f30dc898acb8abb85230ddad569e8e9530e8fca9bfe84a05a2ac8a34732fd1",
+      "size": 354900,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/config.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "985eccaf09c9ccbfc15bc6aaa844f8df014a2db2fac8f39daf4142d9d97507a3",
+      "size": 5380,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/feature-tags.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f67799b80908b02646d63d47c1d009de8aa5d2143d1aa7e54249ead9ecfded79",
+      "size": 11183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "49794ba8c46de2023d51d14cd358dff6299c35fa8eb21420ebdd1efab3394a5c",
+      "size": 11243,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6380ac0e31153067a60f023bc7809a30b4df9b2910918d4e523c539ef5e224a2",
+      "size": 183,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "35773d1afdb87ea6be038b9eb90f9b58d97826b74b947bccac3d560981015878",
+      "size": 11378,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_blockout_v1/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d6606c43e4f1bf7cd592f33827fe2f79bc232b88a7ae37f2b9d35368b46ce681",
+      "size": 331035,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "14c664757caf8bf020fbf9de67f1fd13c51e68c96a99e6a48a7fc279ce73be3e",
+      "size": 965678,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "62f3abde310af7f77ed2d95f8965f002f9fc8cee359777fda01394ed27edca48",
+      "size": 7659,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/build_penguin_rear_surface.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8964165419513986aefebef4ba161735f4552585440693033886e3a5f0aac7b9",
+      "size": 17878,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "12ad1f63c9cb938a36bbc6ddfe556845d2ecbe3763e719a9936a3e5f03608483",
+      "size": 2722972,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b3fac137d80f93d58ed10b190b01719e20547ca9d86886cca73446516f768d18",
+      "size": 182,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b5131742c664b129332c1239b9db9ff43164512e80f2720a6caab44e65f2c334",
+      "size": 8232,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/metallic-roughness.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "930b182d946abfddf20474ffb7b36ed94a34f6c4bcd54925c6cd73ed91829900",
+      "size": 505543,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/normal.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0f76ac07789fc8bbc2bfd601b68407e377dbd56e92d1344c17f04624fbc2420d",
+      "size": 772944,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/relief-diagnostic.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "eb1701cd861070bcd942db6bd516e16619dd4843c34b3d2cb5b82d50a2368ad2",
+      "size": 1724648,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/archive/initial-atlas/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4a3d8e94c16374cbdf0db707ea333a4d8107c5e3d1295d33673224852bc9d1a1",
+      "size": 2545131,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/atlas-diagnostics.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c9989e22fabbcaff2556541351f53eb27ef96b88dd7bd55d220cf959549359a5",
+      "size": 459751,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/authored-mapping-proof.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bf3dda1e8ca005ad17910a102e72cb6e26b4e7fa5a9e17b967d398890620f642",
+      "size": 418877,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "18e05c52d147ec460f6318e83ec73cf070b10e3a90e82eb388a80677b363ed8a",
+      "size": 600383,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "13892507f8433addd492a0f340436f6945cc61afb547ab6000186e87d0d8f699",
+      "size": 9801,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b21ca5327a7798b31b1b5b7aa098a4452c623db2c95044244aa490fb72fc7484",
+      "size": 2189172,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7f237dbf6e8688ef48462a7aa87668c96d23af341db94b65c22244f445a412a7",
+      "size": 2965,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b3fac137d80f93d58ed10b190b01719e20547ca9d86886cca73446516f768d18",
+      "size": 182,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/lossless-encoding-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "535eaa6b759ccde39d7a01aa5900ff5a141b9609e18ffb72a2a3207fc3f80bbf",
+      "size": 1106,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/feather-source-v1-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8879880766bd4ae214b27ddfcd455bf1c8d3deaaaf6aa7aa229932eac49ab5dc",
+      "size": 1650,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/feather-source-v1.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f413ffef0bf809a4b6e8f5806ef7a236a91d78d46efa7c6b3a70fbb5c0908583",
+      "size": 2396633,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/feather-source-v2-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a54d643607448cc4abe3e0744b4745e4b50ce49c7e561a3ecf74605ab0136fa6",
+      "size": 1779,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/feather-source-v2.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c0bc96ee273edfcfaf6350fb4319cf15af9c5a175332bd961609ec5b02adb4cc",
+      "size": 2786319,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/pre-lossless-v2/base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3b8daea2d5b4489210347942ebe07f3133848aa4941c7a2f3b85b33d54f19ee0",
+      "size": 843936,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/pre-lossless-v2/metallic-roughness.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a383a17d253859a05d48f3ed3454754f8bba69943f0ce124e31c544f081b143b",
+      "size": 466277,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/material_sources/pre-lossless-v2/normal.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "86fcd430eaf473888b8a353d91dc66ae74bbb7ec3f51a76ac566f996dcf580c0",
+      "size": 1097929,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2e2985831efc645ddb69e6643adc2dbabbc2ab1a92d8d69982779833d25a9c4f",
+      "size": 10662,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/metallic-roughness.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "87c623281e4a9dc2cde74dc2a9ab02a82678e4c1dd1927f80ad142250840486f",
+      "size": 352590,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/normal.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "129581c3b83b47efaceee14bb2cd9fc79d972e68c25995958ed6d217c056f3db",
+      "size": 757390,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/relief-diagnostic.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "16af7b04083cdcbfc33a427e387ea36e90b2f7909f399d4121821b5aa90e86f1",
+      "size": 539392,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/resolution-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7503437793261c990882d212015a09bae996c0dca684924461fae264a03accd9",
+      "size": 746,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7253e147302eb8476524d9694cb6f8eb0032cac7a37ca58bd730e7723fde98b2",
+      "size": 2087811,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/surface-signal-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e87b07b122515f7b165e7e4054be2399f7944d6226013d2e0dd36235251e0ecf",
+      "size": 6102,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v1/verify_source.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7ec96f9ce004f2a37aa50c3bb5f7cbba4905aed4f1ceb5d47b4b83cdc66fd06d",
+      "size": 11351,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/atlas-diagnostics.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2b4c1e4d37f58885bb0d02b2924d9966c481d360a923f61044033e48153c72c4",
+      "size": 498266,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7368f9c94da43bac5a890f2fa8d1393050d9b9f3c04fba9373ac0770b9456d4c",
+      "size": 618969,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7ed1106e14587bd387cdc3a8ee0fa90d4ad2181bbd79ad54e4732a72c2d5a7f8",
+      "size": 33729,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7cc6cf708ce5c2f58d3f160339d7b7177a8e5eb729b28140145e726f84a7db85",
+      "size": 2248192,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a976b7204e21ec13d9ec965f88cdc5619800e13f7a5591f31511fb53aa9085e9",
+      "size": 6722,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7ea3cd6fa38acd46432f3caa1a7d2d37701fc0b166c95c1ca8b837f04f2fad99",
+      "size": 182,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/material_sources/feather-source-v2-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a54d643607448cc4abe3e0744b4745e4b50ce49c7e561a3ecf74605ab0136fa6",
+      "size": 1779,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/material_sources/feather-source-v2.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c0bc96ee273edfcfaf6350fb4319cf15af9c5a175332bd961609ec5b02adb4cc",
+      "size": 2786319,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b9e5d733ac1a677f19554d7faa69f8f73de4f98311a2de37c8cd2f09c6e34c70",
+      "size": 43623,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/metallic-roughness.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5677a6ef7a0d0024ee28db8616b48d105c06587f7f2a9c0d4e70c4c589244d27",
+      "size": 362168,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/normal.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6e5b60a572d7c85c650196aeb2a00eafa7b915c6c9801b5d3958789f2ad2d7f2",
+      "size": 788248,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/relief-diagnostic.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "65c105ab06493b810277e0a2320cc8cc8c1a57f2243f73f1255cb7d163165de3",
+      "size": 549693,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b658f5235e7a014cd4f5bc20840c1fb9b40564324e6684c1a9269b5064736aa1",
+      "size": 2146654,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/surface-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1ab3c58d7c9d424a0a81926dbb1315a91d69fca026235ce538d72ff9dfc74d5e",
+      "size": 33645,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v2/verify_source.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "72029c0f548acb013970ad8e682827315346ab93dec42e1497f5b52adcdef669",
+      "size": 7725,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/atlas-diagnostics.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "719d75e5d79c9ffa956e43f6c21711133c9f842ebf8598bb94d5adc836cb3e9b",
+      "size": 500400,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/base-color.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "46253671996aba6272f65c3c4c0b1da24c4b1be696887bf1ad1b14bd041d1ee1",
+      "size": 631391,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/build.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "94d048edd9220a6716c2d40bff02bcd2dcab5ba63dbf05acbdf79ee36cc559e7",
+      "size": 36165,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/build_inputs/README.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0b095787ba0c3c3613506e28629ba9651342fc13c9a303ae3619ebf4cf7faa30",
+      "size": 788,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/build_inputs/preserved_normals_c380.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c380a0f91dd2149936f9dd6bb5de9a8fb4e2a6631090a8e27e731d47a1a01dc5",
+      "size": 2259236,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/build_inputs/provenance.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e86748436c2990c0c88248c8f752598472edad4e55320f030f56dae62fe905a9",
+      "size": 569,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/candidate.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c895c19f310f71d8667cc871b1947d9a5d635653c99ee5acca4035fcb063c62c",
+      "size": 2267120,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/geometry-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b999634487ac4ea1e09be1fbdf09c0b60d87c723ec302e73ef996dca14838db5",
+      "size": 6722,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/gltf-validation.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0e1c3eda340ebe07e2a62f7ad34487c0a4a5444a937353559ebe12ae7effc07a",
+      "size": 182,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/material_sources/feather-source-v1-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8879880766bd4ae214b27ddfcd455bf1c8d3deaaaf6aa7aa229932eac49ab5dc",
+      "size": 1650,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/material_sources/feather-source-v1.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f413ffef0bf809a4b6e8f5806ef7a236a91d78d46efa7c6b3a70fbb5c0908583",
+      "size": 2396633,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/material_sources/feather-source-v2-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a54d643607448cc4abe3e0744b4745e4b50ce49c7e561a3ecf74605ab0136fa6",
+      "size": 1779,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/material_sources/feather-source-v2.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c0bc96ee273edfcfaf6350fb4319cf15af9c5a175332bd961609ec5b02adb4cc",
+      "size": 2786319,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/metadata.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "94d85f3eafb7b6dc8dfee2be555c928d0586da11cbadb4b611a87039811cccca",
+      "size": 47113,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/metallic-roughness.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "42225c3b59a23c37f8cc36321e6bcf5eda7557c4d48f412b7603926169752675",
+      "size": 362002,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/normal.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e7081b4e87a1174a0c249048baab0fedf9c05fdf9f68e91ed1cc358aca2e684a",
+      "size": 794919,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/projection-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "238fb57c99c61622c8ae8fc49dd9af55ebfe21e0f194918757c0d094deac2fce",
+      "size": 4049,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/relief-diagnostic.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "066e91cf418a5dd36034cb50e196165912e82b5e17cdb1bde131f60a6841da89",
+      "size": 555456,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/source.blend",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ba68b1f4f5e77f4712b4c80d16dfd7b4588b6624b0ac504b7a7e47e7ab5f97f2",
+      "size": 2169064,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/surface-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1f2ae9d81acfaf773544eb9a59df19237be144754ca917aeeba787b30b0fbf80",
+      "size": 36952,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/tail-material-verification.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4d2290d4d5246c9f9e77f026c8dccd7f85416ebc88d6448970662293c520c5a8",
+      "size": 1509,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/penguin_rear_surface_v3/verify_source.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7515ef06b861046ee91a0e14e2d47d9f745c4faecb8b85f642c8536716719a56",
+      "size": 7725,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v1-20261011/character-angles-and-actions.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6b384e6c2622cb8e5a9fda09205afe0573753f172e9d8b3e459f6af90858e9a1",
+      "size": 2287590,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v1-20261011/gameplay-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f3a66cac0a99e9e634d32f037d5d1bb1651b67ac58f32d8cb08a662cabcb7490",
+      "size": 3080,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v1-20261011/gameplay-run-jump-slide.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bb570fd4b5d56db19ed83b8e6beee242d6c4145958bca019da4484d281dcb3c6",
+      "size": 2155852,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v1-20261011/master-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "eda17851352a8fd61756065f6fdb6e54701a63b79b5942da8c55641f7ec2cb5f",
+      "size": 3604,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v1-20261011/reference-manifest.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f777aee528c785a45a768fe7aca067752476b94cf5aea8cf1b9a0d63cf1fc3ae",
+      "size": 2380,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/angles-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1fce79de0f1b5011244ace1fca4b4e23d9e31e478d1669494762c4f72faf183f",
+      "size": 2257,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/angles-strong-lean-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "92086312489c5ea773d65b7a3cf1fe0c575aec35b1d4c02826be2ba0e500a147",
+      "size": 1941,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-01.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b1967a434730a0db5e76b4980c4496aa8b2e695e3589b68e364ed55dab1b3d79",
+      "size": 229081,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-02.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c349a30121d00c5444d173ba73952b7838a6f831f78f9be22700939c1f447365",
+      "size": 228664,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-03.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e98ee9363656e12b78148025e492248eaffe034c8c5bd92d6ed532b13d4c63ab",
+      "size": 228797,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-04.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "edcf7e3e31d8595dc7ea600a1fcbb3157b47f016b0d38147e45108eeeb0a39bb",
+      "size": 227885,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-05.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "83da179a89e6f2a14b667ddaf34c5d4cc2458335271baa84a8253b9b934721df",
+      "size": 233628,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-06.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ff6f914fc0980ea46d69670ae9098302511bab4ccd9e0878af8d6ad959328c22",
+      "size": 232840,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-07.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "676750be0e8181065db0d2c2c9285433a5cfbc9297d14bb70d6cb4c909ab8a7d",
+      "size": 230772,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-frame-08.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e9391c76490e2da78718040328bce1470dbb7c7a169f01ce72b906b776b7f244",
+      "size": 227327,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-receipt.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e7a54101934a1cf069d9645c9ed10e3d217b6d26a5eb2ba88f0337dcf5de4e5a",
+      "size": 5955,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle-timing.ffconcat",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8096339fb022b7e7c803df8d40b72663c61f8bb1b7e447f5a12b2d067f86d9d8",
+      "size": 565,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle.gif",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "32cb262a835dcccd7bfb465fdecdd9d7e867dd723e56e22db578d581524b6505",
+      "size": 523609,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics-strong-lean/waddle.mp4",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "11cf307374cf84b3d36e34a347d32f311fd709022a427c9865a56f5b48f04bc4",
+      "size": 218193,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-01.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6c8cd59f37ae6f79b6c86b1618cd020f393358f24338e76f4c73a21a781c924d",
+      "size": 232245,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-02.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b8093e863677b87cc49c3d4af55db0d3097c2ccd00cd827a6a40211ee4e2a029",
+      "size": 227518,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-03.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "86d477881e257e57aca61f027c291259e5f6163e74ada2ba95818bb9e900e594",
+      "size": 232512,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-04.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "33516ef9bbe0be49edc40f344d55738cb2970ebcab318376a76545edee038841",
+      "size": 233019,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-05.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9986d6e9679890bdcf2e319733c747044e3d5105a4c95fc2a47bdf7f085210a8",
+      "size": 232089,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-06.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "678146b8714988b651c5e56a730afe2a30c4cc85b79c6a04e8c6148a6d96874e",
+      "size": 232645,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-07.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c6ef4a22d3e834447dcc22663ddf53180a959bad61092bed8a953e4724936226",
+      "size": 224613,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-frame-08.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "570f2308eca3c81c62d6726a6862a11461e12cb3e245a104e3a9bd4fdb68d707",
+      "size": 231695,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-receipt.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "19474adc505334af0c2a81bda3ab31ff90880700c3e380a9eb8d1136b3057223",
+      "size": 5990,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump-timing.ffconcat",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "544fe6d40cdcfd1a02eb9a9d4b916b486907d4b0c5315a769da07d08e963b21b",
+      "size": 547,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump.gif",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6ca3fdcba11668544bd79e6fbe00ff51a8958b0e52e0953a4c549187cb7eca5c",
+      "size": 530612,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/jump.mp4",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "89c90782d73a1a5a8da4629abc544c694140351e65bc04b458d674972d3e8308",
+      "size": 228962,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-01.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8438c0b64322abcbc4846a66efaac8d854cee1d31d949afd914de92ed9d35cfe",
+      "size": 253595,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-02.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "88e698d870f689cabacd5c117784a56d98405e109ef0c662dbdc2334fdb8f2f5",
+      "size": 255315,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-03.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "77486e0234fb96e68bc59777d7da2d6e745260f76b5ef106ebad0af7a2e736d0",
+      "size": 255038,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-04.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8de6821514481fdae9701ce9c5ba73b90e2accd8fc6c5536df27db31b86433a4",
+      "size": 253283,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-05.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bc6dd4c474da70c6221b125d19cc66a72e1e07848e2a4c34d96d98f17e5aec24",
+      "size": 255723,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-06.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "09b4c412a6f046777969a7da341573882387f42aac355c413da3980f6a2f9205",
+      "size": 257559,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-07.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b974a33bfda1d2ed741bd6e7e7bb477a68346945b809e6413275fffe1fb59574",
+      "size": 254117,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-frame-08.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a0139970bb77c79b0c29ca3ba82c09fe3b1e4e4202a834d5a2b718f8f238508e",
+      "size": 253926,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-receipt.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c7791379318857af5ae9e8f7f372afb9a07448ebae2d99e248ffa71e86d2dc99",
+      "size": 5931,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide-timing.ffconcat",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8909362db4bbf258c37b9561ffae9e55fa85b19fcb40b1ff2a0edbf768ef201c",
+      "size": 556,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide.gif",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f80a9eb2d5b40d1cf4af21f92f962879b5566b188ed4cd996ab275d865ea3b2d",
+      "size": 624197,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/slide.mp4",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2b71a2f903b9d2626f0a6f7c0b3e60920b8dc012be817c0ce675defe6731a66c",
+      "size": 237851,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-01.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "cfc8d17f38f723121840a48292934796be71429852d5abc906069259f8056ea7",
+      "size": 244506,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-02.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "68d0a1d3ed6d23953359812e3dfd12e334cc055396deef9f1b458dea4116de3d",
+      "size": 245390,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-03.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "83345c9f474008a6215d047f70c011b9d54d5ba789541085bff9d16a6b658498",
+      "size": 246071,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-04.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9a11152cfb89711f2a68969f1c88cdb67cdaf3fe22d50611ba7bed5094e23903",
+      "size": 243962,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-05.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "78f8ae1ada7b8057c0009c74efc192628e088947be3e3c33b70bd2414df98f34",
+      "size": 246340,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-06.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d56c1867b2f1036249f3ffac3f230af3e702fc18a0c1a7efd9cfd58cd13a4c91",
+      "size": 245975,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-07.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c14daaad57077e4930e54c3e34c7e5dc8139d253ddc187563f7a8c322a60dee7",
+      "size": 242743,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-frame-08.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "186654ea183cf0e497135bf7ecfee75e87f539d80f7bf15503c6feec661c7c85",
+      "size": 244074,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-receipt.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f9d011a6ef0499bcf319e4a6c4c0e0c971d4a6df0f447500a869091b1ec49406",
+      "size": 5943,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle-timing.ffconcat",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8096339fb022b7e7c803df8d40b72663c61f8bb1b7e447f5a12b2d067f86d9d8",
+      "size": 565,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle.gif",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "73f1072386e1ea1e865d1e9b22f4b03c57c7978be0b54378d6006b618c895249",
+      "size": 559358,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/animatics/waddle.mp4",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "47929f27ee344481d51526a2865bf1f53e72de9ad6dbf08a1520ce075073302c",
+      "size": 228236,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/assemble_animatic.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1fe11f629d83a7b346768909adff2634ad6ab0b378b48df5a4bfc9de6925310c",
+      "size": 7392,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/character-angle-strong-lean-waddle.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "169d1919f2c790026c52da5d7015c0302be78249abdd6d9765821b1047a8117e",
+      "size": 2139980,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/character-angle-waddle.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0eba3aed830ec5870ee23df925225374665981baa265f81aa20fccfec563971f",
+      "size": 2200297,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/index.html",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9d5e3a154252c0aedfbdc903e7a5ac7b41a4d6738a10a7c355a109cb6f91164b",
+      "size": 4670,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/jump-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c93fee097838f6cb6cbffdc52f544746418de8bce9e958918bbe581e533d1407",
+      "size": 3159,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/jump-rear-sequence.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e0e1fde4977ef9eea73269909401f86af4f0ae51034277d01d67d29c08a31333",
+      "size": 2001004,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/rear-only-review-page.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b8c0d9516d16a3f53363eb3f8570abd9958435b451fa9f7f5ffbf28bd935af2e",
+      "size": 281812,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/reference-manifest.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "dce3d8cd1547acf388f7b16b35623f010485832e0af61249d5d7a59909de3624",
+      "size": 45698,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/review-page.jpg",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0106845f010dd42759172964045102160600bce5c68de7457a489308043fd464",
+      "size": 309315,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/slide-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2ca41a005aa89359d7db2e168267dad81cbed4fda04d4a05bb29fddd88f84c72",
+      "size": 3650,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/slide-rear-sequence.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d90d4a1823135fa2af535cd7d56ba6e96abbde30fa5d28636f03be6690274e8e",
+      "size": 2192614,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-passing-poses-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "44534f420d34a42a596ba6c6fc92efee82a14d3844c1e64a450b8f496d60f282",
+      "size": 1405,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e946dff59e4e385fdd9f72cc788cdf5cfb92008427571dad2940d7c0012f43f9",
+      "size": 3440,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-rear-sequence.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "02e5d86ad922831bafea2dde956d015f1b79f0f66700170e22b53ed7b84199ac",
+      "size": 2097512,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-rear-strong-lean-sequence.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "764acf53aecf29958e7ffc986bea753627b0af4f3ea95bf31f03a99c0f2ecac9",
+      "size": 1959650,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-strong-lean-initial-sequence.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1076624bc6f0a4e928a603cc0ad7e78b90c224f060dddb7e50e31df4a97f2519",
+      "size": 2016461,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "art_src/characters/reference_boards/penguin-gameplay-v2-20261011/waddle-strong-lean-prompt.txt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "fc87057e4e129a8515e9b0525baf296201c46384299c7dfc1039a5cfdf6893a5",
+      "size": 3058,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "art_src/runner/painted/runner_painted_v1.prompt.md",
+    "primary": {
+      "sha256": "5641ffaf6439383171b35db362f93dbc40115f8bb5f8abfbfe1a8165880db043",
+      "size": 3084,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "c3c1871742e1a1449ccdb875b068ca7b5ba2980de7cc5a24d45714e734862ad2",
+      "size": 3083,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "art_src/runner/painted/runner_water_v1.prompt.md",
+    "primary": {
+      "sha256": "7b3334da3fc62bc6e07118f1cac140ca832c466ccbe1dd42f4dcb0090963f110",
+      "size": 982,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "fa351f0793a084299406cba0eb36b89e811eb576b6726eec061357a92314a4e1",
+      "size": 981,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "art_src/runner/source_manifest.json",
+    "primary": {
+      "sha256": "277a8660c9eaaaf1203e8e2ccdea00dce70995418045e7668b248a1d9234cba5",
+      "size": 13626,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b59a5a8c7f177dbd6c2d45bc97d89ffcadc8ceb927a72b4a2dde6bbc4282306d",
+      "size": 19436,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "art_src/runner/source_manifest.schema.json",
+    "primary": {
+      "sha256": "fd9fcfa509d1bfe078c4ab66979c921dc0b487dd7726e951be2a378ba11d1abc",
+      "size": 16047,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "8de2e61acbe00690a292ab2c15c5570795aa00460ae93d740311d97174abac2e",
+      "size": 19577,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "art_src/ui/drive_archive_20261007/Waddle-Wars-Imagegen-Assets-20261007-part01.zip",
+    "primary": {
+      "sha256": "9e07ade732efde3ee78a2630a4965365b5fd07b210720b27c1b7df616d03a105",
+      "size": 65370749,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "art_src/ui/drive_archive_20261007/Waddle-Wars-Imagegen-Assets-20261007-part02.zip",
+    "primary": {
+      "sha256": "7556396ae37481d733c2473cfa45acf486a6b40af04c86ad60e127ed2634c61c",
+      "size": 65650241,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "art_src/ui/drive_archive_20261007/Waddle-Wars-Imagegen-Assets-20261007-part03.zip",
+    "primary": {
+      "sha256": "05550742ba3985fdd8b460865f18c5ebfcb4238dc7550f293eab81ade7f413e1",
+      "size": 65978056,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "art_src/ui/drive_archive_20261007/Waddle-Wars-Imagegen-Assets-20261007-part04.zip",
+    "primary": {
+      "sha256": "70a1f7b3d07ad2f8971e1215e664e370a8923e1bf5c0406dcf4328f2b55c75b8",
+      "size": 4058941,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "art_src/ui/drive_archive_20261007/Waddle-Wars-Imagegen-Assets-20261007.zip",
+    "primary": {
+      "sha256": "9f5b9dafcd290ec67cd6956a245e998cb159b5e668e4e952720b5ad4c25d789a",
+      "size": 201056246,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "different",
+    "path": "art_src/ui/menu/submenu_concepts_v1.prompt.md",
+    "primary": {
+      "sha256": "2379c736a099e49f2357f73aeeb9fcac83f3e3145f5f47ba9c8b9dd8cfc77fdc",
+      "size": 20013,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "8322101dff7974d8ff448c819fee36ad3781aa8c113033355ba5389e3f9dc46a",
+      "size": 20012,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "art_src/ui/runner/runner_hud_v1.prompt.md",
+    "primary": {
+      "sha256": "b665ad79d900b8aa0a787261dfe83fb64d783aaa157fcbf65d55c09cd5b7136e",
+      "size": 3604,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "45757b2f1937b14d2705b9ad68e10307a6e4702dbd9c8f6ee6a1209bc14747a3",
+      "size": 3603,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "assets/art/art_manifest.schema.json",
+    "primary": {
+      "sha256": "cc2f2d9039e7b8503401e56240d2e637ab2669f625b8a956db07f6e8b98e9a27",
+      "size": 7794,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "8b16b82bb6139d6f053f9d738e8d6d250b7a469797189e4a0acb2ec42a8d753f",
+      "size": 7820,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "assets/art/characters/runner_penguin_v1.glb",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "size": 4064376,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "assets/art/characters/runner_penguin_v1.glb.import",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "46ee53430bcba0d537ee28fc65789b8ff6244c465ad03724822658b115333b3f",
+      "size": 1345,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "assets/art/characters/runner_penguin_v1.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e4bc51071f6725b2e89e7c6c9354cf090a76133c54e033375394a5ce8cd36dd1",
+      "size": 54083,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "assets/art/runner/materials/runner_painted_sea_v1.gdshader",
+    "primary": {
+      "sha256": "6e6f02a4f28b17c459a9e02ba116dd2f9bde2f1f77408048c87284f19ee989ac",
+      "size": 2676,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "17c87e4b1f9aaecec97f053ee31e762cc9fba44f138b61daef8b9f925ec63f90",
+      "size": 5512,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "assets/fonts/LilitaOne-OFL.txt",
+    "primary": {
+      "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+      "size": 4392,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "9c14147639ea90cfa41b0645c77b4fa642494d11696e2a9f5cd2d9b5843c1a6e",
+      "size": 4390,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "data/art/course_profiles/runner_day.tres",
+    "primary": {
+      "sha256": "0d8cd8f3428eb260d8b2420128823c470db059c218f1bf480a1073155e7d2d0d",
+      "size": 978,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "ad3ae0d379d4bf86aea6e36163db6798406c627e9edfc456d00a3d922251ee15",
+      "size": 974,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "data/art/fragments/README.md",
+    "primary": {
+      "sha256": "779c3ab3b892e393a065cb504f9518fb343da88e14c1f55a66c6a0c37f372089",
+      "size": 2381,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "fe47a7e2844b44c0c0bcf3c7ada4b02e9fe91c137d425cda174facb9b24e0fd2",
+      "size": 3327,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "data/art/fragments/runner_painted_v1.json",
+    "primary": {
+      "sha256": "7e6728fa502f0b596f00c74ec3ced803c55bda6ec7716937ee57fbbb0fbce534",
+      "size": 4609,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "05d6dcb94b10de03765c4c1729ad56721285e0516eab79cf0744bb81fdf2355e",
+      "size": 4609,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "data/art/fragments/runner_penguin_v1.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4cc62ff858aebf68cf43bb475f4141a822a8a9641d3c6e5fc96fb1f3297fb3ee",
+      "size": 962,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "data/art/runner_penguin_waddle_v3.tres",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "aea5281e7761173f7bfd3e0808a14b7e73e86a6ca3949bc8b10e9f3fca6d11cc",
+      "size": 71999,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "data/art/runner_penguin_waddle_v6.tres",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34",
+      "size": 72412,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/ACTIVE_STATE.md",
+    "primary": {
+      "sha256": "814d0371ee6693b5e7a9afc201163b9bf54b50f5b7c5095e958c439c574e9deb",
+      "size": 3784,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/NEXT_ITERATION.md",
+    "primary": {
+      "sha256": "0f6c33bd0afdb77fb8070009be67db4e33f0dead1c339f2fff8981f6b8f3d367",
+      "size": 11291,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/ORCHESTRATION.md",
+    "primary": {
+      "sha256": "f2224a41a39fbbe9c694f713184b0a4902a3221806abae13e002d56708d9faf2",
+      "size": 10276,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-candidate-preview.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "54c5c24dc38832973e358df5a8a5be1355c3ad61fd26ea0f84b7728082aca3d9",
+      "size": 4257,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/authored-v11-study-20261004.png",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "28c0e851d604fad05a48c1d761863d162b0d1f4153a65476682d22374a15e9cf",
+      "size": 559344,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/authored-v11-study-20261004.png.import",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "263ded7f40fcec743b4eee5507e2641f945f64711f7a83a2bad4b4a24a1e126e",
+      "size": 1019,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/provenance.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "620b9c9d18c43c564b083759ea400220892010c6c86670f5ec2e8df48071313f",
+      "size": 1027,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/runner-mobile-20261009.jpg",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "58efcad87165dafbe23012660cc0ee9ab24ebd5349e16b3ef910022fa2286185",
+      "size": 103214,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/runner-mobile-20261009.jpg.import",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0d94b2b7fcabd08f2d19f20d4c35b03183ce475c351bad527acb83a7f97a6f80",
+      "size": 1005,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-strategy-evidence/unified-face-retopology-20261002.log",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "46832ece241437f14d538d9b675d25cb1bf2193692e90993827d4382b19aabea",
+      "size": 10170,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-surface-material-ledger.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0a622e28047eaaaa7f12625313349302c1a513262e30d29a5bb907f319662280",
+      "size": 7131,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/art/penguin-visual-strategy.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5e0de72151a0af324969bd43748d9931eac85c7c33485d8773d4b6206f21104a",
+      "size": 32169,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/cloudflare-monitor-fix-2026-10-15.md",
+    "primary": {
+      "sha256": "276fd5b66473b8c953cef4a7ac6fa63e0d2aac3057216917b4c8cdc88a7a837f",
+      "size": 4883,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/cloudflare-monitor-fix-2026-10-15.receipt.json",
+    "primary": {
+      "sha256": "78da67e9497b1a32fd8379b8b330b5209a12263860c6fe3b2b0ef2021d715d91",
+      "size": 1634,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/review/2026-10-15-ios-simulator-cold-start.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5877d8dc696711a2c6f22027e28fbab294019edde027e49d8c1075a788700a70",
+      "size": 3823,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/review/combined-integration-validation.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "73c72ce9f72a3ce046fb0198ea7451c67ced74caee15d05c92661716b47744a3",
+      "size": 6491,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/review/visual-archive/2026-10-13-native-local-delivery-pending.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1c6d755edfe3e9a6769b839a9460c83ac0e5b33fbc051190534f5e5545d264c8",
+      "size": 13877,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "docs/review/visual-archive/2026-10-13-native-webkit-local-delivery.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d9b69c71579b1c2548e58fb5134b1a6a833d5f0bb1719bcbda0ef24e17ef4e5e",
+      "size": 15043,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "docs/review/visual-archive/2026-10-17-android-web-hotfix-parity.json",
+    "primary": {
+      "sha256": "aa14482a987920bbdd252cb8bf0357ddc2fde9ec3dc89971f6a01737207d94d8",
+      "size": 8807,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "09a0139edce99a9967350e5f35dbe20cdce7d8b8ab6417b165125e3f5a1b9184",
+      "size": 8807,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/review/visual-archive/2026-10-17-preservation-before-cleanup.json",
+    "primary": {
+      "sha256": "dcb649ccbad2a5adaaba21b4287b70f3784958f0926de332593f2ed0b9627d64",
+      "size": 3920,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "docs/review/visual-archive/2026-10-17-storage-cleanup-and-preservation.json",
+    "primary": {
+      "sha256": "29bf98c9b0f2eef8ca9c4550ca9a0fe9a10655d3eb6cbcd313e9dea797399a38",
+      "size": 5431,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "different",
+    "path": "export_presets.cfg",
+    "primary": {
+      "sha256": "d9e2dff7f078eba7cad9e2e8c60684ac52f57b847992ee5dd044d650a5024ded",
+      "size": 41995,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "99f3dfdf398579be191b124c42b8ef7de8d410f779de2dc64ee98ac6731cf857",
+      "size": 41994,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/REVENUECAT.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "944b24de878cee4de86031c5323d1e22394468033ef0d4b3b32f3aa9e69084a6",
+      "size": 6439,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/addon/export_plugin.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "15642a6106bd533e53bbcaceab6de8cb65bb25d0bcee52d95027c4dc4d657b01",
+      "size": 867,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/addon/plugin.cfg",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0f14decb6c12fa6ec9980832d9fb6a39ea631686616c1e64da58f71c5e331dfb",
+      "size": 180,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/build.gradle.kts",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d74c8977ceeab973dd0c885ba1d44aeded46318744dc5a88b69569ea7cc6e6bd",
+      "size": 549,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/gradle.properties",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9f6b6e3789e842d6fa57cd364d5e407a19a41bef42224e33192770f6ace3f368",
+      "size": 54,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/settings.gradle.kts",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f421193fcb8d8f92a337bb6275e077a54a91e8f5514dfbf523f844af5f8b725a",
+      "size": 200,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/src/main/AndroidManifest.xml",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b43c92170969f278b6878a53548379cfa8d016435f6b1c57144286f942b037b0",
+      "size": 352,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/android/WaddleRevenueCat/src/main/java/com/blubberandbyte/waddlewars/revenuecat/WaddleRevenueCat.kt",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "72ecae2c62924c2ba2ea49f552b191c1c77a27efcfefea4ace21df47cf8ec969",
+      "size": 7369,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/Package.resolved",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "49e0ca63141df139f91fc41ecc20734bb07b4a580b423d2947bd6c38b85f40cb",
+      "size": 314,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/Package.swift",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2bc3ec68df6c777e07c9708594240577805dd1992843b9ff8823db2aa96f846e",
+      "size": 521,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/Sources/WaddleRevenueCatBridge/WWRevenueCatBridge.swift",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d2f9068c014f58a48f9ba683e4bfbff21138ff80f27145482d786929fe5dd184",
+      "size": 5844,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/WaddleRevenueCat.gdip",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "dd62d636bfef7253fbb5fbdc581c82ef1e7d36fac2aa77cee815745711533d1d",
+      "size": 295,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/waddle_revenuecat.h",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6c1d94f4335c7a3b69f80679ab442ece10b02b6ef12560ed5e58fe669ae2d35a",
+      "size": 374,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "native/ios/WaddleRevenueCat/waddle_revenuecat.mm",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6fd758fb59ffa42d1893360cecc6b91a82d83a7f384ad6a94fbdf524ff22c3a4",
+      "size": 1638,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "project.godot",
+    "primary": {
+      "sha256": "f95f407456316677cee376b6f1614d35ad0eaa48438ac8ac7fec9d440119e426",
+      "size": 14233,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+      "size": 14431,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "run_tests.sh",
+    "primary": {
+      "sha256": "7b6a6c9106ccf9b9b1dc0119574581b0d80784aecdd40a7a99fcfd01ea29f6d8",
+      "size": 27777,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "af0d0e6de4d73afb899dfe292352ca2669a70f1e180b7cc46a8b6354d0c286a8",
+      "size": 35020,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/characters/penguin_apparel.gd",
+    "primary": {
+      "sha256": "fe07f849f0d69bfa058f23cec779f52228078bc68e0d3c2bba60685388aa6b6c",
+      "size": 18585,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3",
+      "size": 23853,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/characters/penguin_visual.gd",
+    "primary": {
+      "sha256": "9eee819341b16076817335b11efe655f2ead9cbb0658789ea208348d7a63f3ed",
+      "size": 99384,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e",
+      "size": 102782,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_penguin_gait.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c",
+      "size": 6036,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_penguin_gait.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ad866fb171404ff606d3ba83ea1e107520dd1997a3291af2e46eec72b6636128",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_penguin_variants.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+      "size": 9970,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_penguin_variants.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "83e265d27807493a2dca3ea6351496e0ce69a358239215405592418a8fcaca81",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_runner_penguin.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+      "size": 13228,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/reviewed_runner_penguin.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "36207dfd7ffec4220643a46d4ba0c46be136b07032c48b38e3ca61036a90db0c",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/runner_penguin_post_import.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8f8a12647d1d71ddfedf211859cc108b2a87b6296fee6e708ff5e8e67c6918e9",
+      "size": 5856,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/runner_penguin_post_import.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0996e801e7e8501aca8d87cfb76659a5fcec8b80db0e2d92586bab45e6d28563",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/runner_surface_post_import.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c",
+      "size": 2478,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/characters/runner_surface_post_import.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bc25a7d5a4d47b9792b3003270535ccee11ec76d25a99587ace362bb87ce0209",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/commerce/commerce_client.gd",
+    "primary": {
+      "sha256": "79dd6a61386223850be00b3978387dfdde54822d8ed57083080e1c7249524e4c",
+      "size": 23814,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "6d0119999d65b20a3d155ca3bcf16b0c3587451fe935514c2b5fe6d5b3a21b94",
+      "size": 29393,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/commerce/premium_cosmetic_shop.gd",
+    "primary": {
+      "sha256": "78e1dca8e032b0cc07345c29694ac646c87cefa52dcfd1b9d2ebc1a6bc5ce8b6",
+      "size": 34630,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "f5ad4bdfac1c04095f04e4e7985b3d482ca906e6ea7d987865bfd73b1170e8d5",
+      "size": 34929,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/commerce/revenuecat_adapter.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ebba52d71e335227852df8cd485e13c0ef5c8b89db4d45acd2444bd6f6b5056c",
+      "size": 3231,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/commerce/revenuecat_adapter.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "15f8b944ca04168f47ef32a27eb033e7c5a846c4d4948fb6ece32ad825f041d0",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_camera_composition.gd",
+    "primary": {
+      "sha256": "42e750a3067eb68efe7cc3c1d39fcb60216af9073900fc73693b79f842afb04f",
+      "size": 3632,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd",
+      "size": 3768,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_chaser.gd",
+    "primary": {
+      "sha256": "c132635bbbb3c904a0ff0f62ed140c0abb650a035a5db0675e25854543662fe0",
+      "size": 20806,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "184b72eab0bd0452863d37e6e341a58cb7ce3f5a99e47459a90642d267500df1",
+      "size": 23721,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_game.gd",
+    "primary": {
+      "sha256": "48c8fcf13078c5083883838a91328c12a657e48cead3cdd8738132e50dd89faf",
+      "size": 73232,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "5093ca2f019a57cebdb97c3093a32ebce8c6d39f964f04121508a7eac44f2a44",
+      "size": 74196,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_painted_sea.gd",
+    "primary": {
+      "sha256": "87a6b592e7f856c948f2c3ae761ff113ee3f8d0b3a635985360141b4306cb066",
+      "size": 2898,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "1fec3cf5c64aeccf8f7c969f5788a8027ab799e296f309c5e9c3d5ba172d1b69",
+      "size": 4408,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_player.gd",
+    "primary": {
+      "sha256": "5e56666df437222ec0bd9d41bc3386934428142ab65b4e409e348c6524310d1b",
+      "size": 29483,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "e8efa0a3f433330627a97ed1f8617dde28d5591880dde4484f171a5553156c03",
+      "size": 30221,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/runner/runner_track.gd",
+    "primary": {
+      "sha256": "a826ac2d121c5121899cb44e568881a9815802d221b1ab6cf9a93f4a21653561",
+      "size": 232283,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "7927e8a7babfd9448d2287f67a4f9bd9f208a82285690354150f670fbf23efe6",
+      "size": 232281,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "scripts/shaders/runner_powder_flow.gdshader",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9b10deb1bba4449127fd514ae9363cf8d94269e066282f055f3eee328437677a",
+      "size": 589,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/ui/account_name_prompt.gd",
+    "primary": {
+      "sha256": "ec03c05703f26ed5e76c423abfe552dade9f58996f3044cc4189e45eb665d6c3",
+      "size": 5507,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+      "size": 5608,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/ui/customize_premium.gd",
+    "primary": {
+      "sha256": "0ff5e1c689dfc700d9368822d73f5dc1e3ae08f1274449475f2f297ad708b86e",
+      "size": 44289,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "11ee6ffb23a43e5ae0f17977f6abeb503b82859bb7d33bb6e9908b78c4cdd543",
+      "size": 44998,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/ui/leaderboard_premium.gd",
+    "primary": {
+      "sha256": "32fdc7823c7c55f51d87e09c94242c311f8575d33f7d4f7ac6b0838e4cdcec06",
+      "size": 26689,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "fcea9d0907e5b90879b9553a4b757130e3c49253b7722b195c293cf1998c29d6",
+      "size": 26939,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/ui/settings_premium.gd",
+    "primary": {
+      "sha256": "26875566e0cda749628944bfefe8fd21df5cc66f52ab9fe8a1fc660f5671dd80",
+      "size": 48115,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "120408f6e716cb76b1f7ab2ca0215a04a201d2beeec196965e2d8c4122ae99ef",
+      "size": 48114,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/utilities/game_config.gd",
+    "primary": {
+      "sha256": "1afad64d021bb34ca4093ef7cfad63b148a8b7cc58777f91ca741b119df0f428",
+      "size": 4616,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "9ebea56aae634910644ed242fce8ac1632e4f0bc71347bc902c26efd4a425dea",
+      "size": 4616,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/utilities/initial_visual_warmup.gd",
+    "primary": {
+      "sha256": "37ec8d19d5b570cc7ebcfda72d535447a5be10cfba69d69fc27c140f5a02e183",
+      "size": 9414,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178",
+      "size": 10955,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "scripts/utilities/scene_router.gd",
+    "primary": {
+      "sha256": "2435b292643eea6bebbcfa36997a080bc2d7fb43e22844cb558704bad7fdc015",
+      "size": 47744,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9",
+      "size": 47943,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/chrome_reference_bridge_shell.test.mjs",
+    "primary": {
+      "sha256": "ca0a5bba9f2e6aa26e8075f9fee85483b263ad0075aa2c04744782af950b6af5",
+      "size": 2021,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "14bb767ff0b4c36b367c42be0d45bf0e256d86658f528d8531018c1680ee8f1f",
+      "size": 4366,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/chrome_reference_bridge_test.gd",
+    "primary": {
+      "sha256": "07d8b5e75cae6dad219d50bf039909ae1f2a3bc45d4a9328717564e23507975c",
+      "size": 15661,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b2f3a48437c29fe6c7f482c24d55c153969aec34c3cd78afb68acc997cc3143e",
+      "size": 18982,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/customize_orientation_reflow_test.gd",
+    "primary": {
+      "sha256": "04a1f0e826aab2f2a340942d43210b22804c4728b0817041951e9ae5ee843731",
+      "size": 14121,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "acba91e21102535e7bd4187c83ca3b6e2e18844672f18559d41743d31bb34c43",
+      "size": 14739,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/dusk_warmup_raster_test.gd",
+    "primary": {
+      "sha256": "7b799bfe078a625cdd60e2c73f5205a3232a63a54a3f658a4bdeb00e22175b7b",
+      "size": 19303,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "fac13877750030477c1ba108d9ff2f942d6a1b1e7a505391c3909f94ff383da5",
+      "size": 19449,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/equipment_art_test.gd",
+    "primary": {
+      "sha256": "e1c169c3911e8552a5d8555b9511565ad8e2a0ef48533e9f1727dec99dacb267",
+      "size": 4794,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "6de2735e4bea2c3ee05602bff26cb852511ca8e6570d6fec745f7fda839b744b",
+      "size": 5844,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/reviewed_waddle_v3/approved_poses.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ce333f0696da195108cec8df8c42abb47a76b17e1476b1b4b1d6f1c98e8ca521",
+      "size": 102135,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/reviewed_waddle_v3/extract_reference.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3e899af5a60bb357a68067709efdb437f221c9147bc6e9d757d4c279718cdd8f",
+      "size": 3925,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/reviewed_waddle_v6/approved_poses.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3adf9f399ebdcae7b38360c7c861bc35a5255d5d4a9da9aaea8691e0d9ca1182",
+      "size": 102305,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/reviewed_waddle_v6/extract_reference.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "596d5975356cf648f1f4a2b724c91b5c4ee8e20a91a14172b95644fe8d4976fa",
+      "size": 3925,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/.gdignore",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "eacea0bf1c386614870f3ee7b85331f171f47590bf217a06c6c155b43c01773f",
+      "size": 72,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/assets/art/runner/materials/runner_painted_sea_v1.gdshader",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6e6f02a4f28b17c459a9e02ba116dd2f9bde2f1f77408048c87284f19ee989ac",
+      "size": 2676,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/data/art/course_profiles/runner_day.tres",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0d8cd8f3428eb260d8b2420128823c470db059c218f1bf480a1073155e7d2d0d",
+      "size": 978,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/scripts/runner/runner_game.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "48c8fcf13078c5083883838a91328c12a657e48cead3cdd8738132e50dd89faf",
+      "size": 73232,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/scripts/runner/runner_painted_sea.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "87a6b592e7f856c948f2c3ae761ff113ee3f8d0b3a635985360141b4306cb066",
+      "size": 2898,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/fixtures/runner_day_before_water_v6/scripts/runner/runner_track.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a826ac2d121c5121899cb44e568881a9815802d221b1ab6cf9a93f4a21653561",
+      "size": 232283,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_motion.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6d97f5615bdee908c092f7b1f94493493f9b69372aac83a975b4ed2fb4839e7e",
+      "size": 2772,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_motion.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3206acc787164732753ce25c79334e8afe5e1110d7375a0d8c5bbbba369d6545",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_session.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2fcc89004743f7acda280a9aa44eeba6e66dff5716f368105612faf760ecb690",
+      "size": 4774,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_session.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a10df6a29b06d59045e554aa74ecc1796caca70ebdc84e99b2e39ddbd5cb7a6e",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_session_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e7f66ff3168b9b2909bf1a7129a355b354388ce2a8c8609fa3c3baf57923707e",
+      "size": 5127,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_session_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9909fe9f922d07e19543717f0a0c5d5814b7b5c0d5a7b924645242981ec144f7",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_candidate_session_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f82843acb81238e55b30db39b7d872067ecc8e9cb0d972354c6ff259796cfa6e",
+      "size": 198,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_runtime_review_rig.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "525ffeec7cb6fa6b0e3d9007d8e7b3cfa79bf6deedb09de302c859c34e519dd4",
+      "size": 3863,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/hero_runtime_review_rig.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f5c42a07596e63408ff1278fac113558933579c71fab88289dbbb4324dd208dd",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/hero_v12_atlas_review_rig.gd",
+    "primary": {
+      "sha256": "ad6ce4d2f2afb8739e06071f069fa9c5d695dcb4784fa2c737af8d014de1db47",
+      "size": 9162,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "d5ed14f45d0719c023199a92a6840ca891bd1c3832c0b790070f571da7c86c5f",
+      "size": 9941,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/hero_v12_facade_capture.gd",
+    "primary": {
+      "sha256": "0c56b8b03f505f0d4c72183399867dc1154d37c65d99a45550d607c30684402c",
+      "size": 3633,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "177b68b5804d007c90ea27cd7d0a819f847c825b898283e0778c5d8d415cf418",
+      "size": 5052,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/hero_v12_review_rig.gd",
+    "primary": {
+      "sha256": "85d2c34aa114bb967303b103fafc9b03365bfcd509f1ce1b3afe2cf1a6f5b05b",
+      "size": 6198,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "3606ca846eba55ecb33d46fcb89d98653ac6037d54a7b09d016728f1719f440f",
+      "size": 4532,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/hero_v12_runner_capture.gd",
+    "primary": {
+      "sha256": "624f5ec345dcf87de78708cecb9cbf86efcd7be2365d6e3ff7f1d9733dba119c",
+      "size": 3702,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "01e89056450e1f8d2ca95124624b763f930382bd8bcc018d34bcd004c77e53a1",
+      "size": 7586,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/initial_visual_warmup_tests.gd",
+    "primary": {
+      "sha256": "63bed970b2d4f51f3d5ee61a11eb37a8c7228a9422fd13ffddb7386fb8afaa5d",
+      "size": 15396,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "12ff002c0354fe2d5154d5d85da8b9719abfbaf2e9fa1ea4b0ccd4622a6afd99",
+      "size": 22477,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/leaderboard_reference_test.gd",
+    "primary": {
+      "sha256": "1ee20dfd6968e5109f51a23355005f3c6e6047f8bc86fd3f8f67295f3c5ddb22",
+      "size": 8197,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "f68ae37942b2b3dc41b29b47796cbb271b774efd588b725a67f0af0d77f7606e",
+      "size": 9275,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/menu_composition_fidelity_test.gd",
+    "primary": {
+      "sha256": "d7bf9d8c41a6c0ae89a9c175b884f6083964afa1038dd1e4867339ef85742a69",
+      "size": 10107,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "4f1f1d53dad62e65121479780c3ca131496e3fff2f8adeead8eb6715d2e869c0",
+      "size": 10287,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/menu_navigation_history_test.gd",
+    "primary": {
+      "sha256": "5a58bb089296f00172818e2c26db4940f3988a652bf7a61b47c2669e97436323",
+      "size": 14384,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "6def55e49b56ab6cf3b66d6b4575a2d2cf6dc610759159d5dcc7bc3309e9dbb3",
+      "size": 14990,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/motion_candidate_import_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "66d25501bee3b342a8c21dbfe32624afd0a8f5e49edaae3fa450b076838db8a8",
+      "size": 13952,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/motion_candidate_import_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a707d2c526b77762f343a09e208fce95cf67cd9cc2b056daf6469bc0b004ef34",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/motion_candidate_playback_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e82d9b634cae6f7e4df4f51456e0d9e71465731d76618ee39fabe6395d0f0bb9",
+      "size": 5851,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/motion_candidate_playback_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2b76690771d5aae280c1a63f04880377ed62fdde5026eee084162c893ba79250",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/page_fidelity_corrections_test.gd",
+    "primary": {
+      "sha256": "6d18a746f9d6de3690869a4d49403b2a65cef603ba79d630e5e718ca14ecfc94",
+      "size": 13882,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "5af94730faa54bb84cb826d7b0acc2e8ef1e81fb76218012168ffcfec237632a",
+      "size": 14204,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_contract_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "01fb9bb5050b259ae6ae5c98d4ea538733a60592c9632bc122cb05633537110f",
+      "size": 10691,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_contract_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8e2d9f74b8f4409047e52cc566ece5089f621f298505cc64aa4b337c07d4a3cb",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_contract_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c0710db559c48d15f12d6c2e48c1837ad1a328821310d5f12dfd84da1f624cf1",
+      "size": 193,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_native_context_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "729def28a82ba11e187271b133995e09db9b8b1e57f1a251c67727110f336c85",
+      "size": 9692,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_native_context_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "98fa32bad1a95ebf27ffe27481d7c34122c432b55778950b3ff94948666bdf51",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/revenuecat_native_context_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8aa3c4e8afb668a86047b7a487c2f8b9bba7f411ac64f457f20911291570c6a9",
+      "size": 204,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_penguin_gait_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bbe45ecb7d2d55e4586ea98de09e3173f9d239c173d6f92fdf207f032c939b86",
+      "size": 21742,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_penguin_gait_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e5bf8e3d3c01d07f7d9ad9d0485dc06cc3bf552e121696b391dc2e04d02988b6",
+      "size": 196,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_penguin_variants_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8b9cb036c4288e45153e72ad54ef3db5516c8b4604ce887d5b798e45cd1bdd3a",
+      "size": 9755,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_penguin_variants_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "fe34ffd569da7d9c037356f05011aac744de4768b146b2a844015d89e9a72e36",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_penguin_variants_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3aa0fb73da7dcd18662611275bac554b24c7186fa8544509e07af7434caea7a9",
+      "size": 204,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_runner_penguin_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "464044a2b4de50a2a5991d169b750668fff7424e0c77d793b2bf8dba0ec3f9ce",
+      "size": 32035,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_runner_penguin_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2fe218523c919c30e38df5652efcddc35d86bec4e53bfeac643e298edfa6ab85",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/reviewed_runner_penguin_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0f9d1ae99e5bae12d53a2cce77c1068bb9dbee9906f6c39d54e28ecfeb84353d",
+      "size": 200,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_biome_readability_test.gd",
+    "primary": {
+      "sha256": "51af5e0f08d6d6c7b13adb24975714103fd86464e426d0b5aec2bce5597ee708",
+      "size": 6481,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b3b643375aec9e8251a3fb3fa138b518e657758d78f706c79d078960adb25d55",
+      "size": 6998,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_camera_composition_test.gd",
+    "primary": {
+      "sha256": "b1eb37b857c70050db5841337fc28d55f416de274ac273d8579434e60445613b",
+      "size": 3267,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "35ddf805f135549a1c6fe8e71e7c87637130d9a784727100218646c6079cdd1b",
+      "size": 4687,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_catch_pose_test.gd",
+    "primary": {
+      "sha256": "95b42816eb3834cca555ad30468aa8ae476fa75d2a050785ae7f36c774de050f",
+      "size": 7437,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "d1660fba239914c73b90b4e1293e10e2d4def85cfe89523bda0112ce78f078e0",
+      "size": 8380,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_golden_slice.gd",
+    "primary": {
+      "sha256": "815cf9a9bfa309531d9f098aefcc3a55b16f3a74379e4bdc4a2d64309e9ca248",
+      "size": 12765,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "7e5b080c8cf7ec6fb2bd350c1f6d06aa323c5c95d7afe5f228d4baa22c34bc3b",
+      "size": 13055,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_hud_shader_warmup_test.gd",
+    "primary": {
+      "sha256": "8b8abea6dd5c30a1b3f885a3d504b200b72f696962003908f097fed25e1c9418",
+      "size": 4709,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "2722147562fe23f95e33b5466d273f5b48be3507194b031c47ad8f85d1250e8d",
+      "size": 5306,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_life_pressure_test.gd",
+    "primary": {
+      "sha256": "99d8a57e0ee2a6cbe531dd7024e8b703f5cae25f12b8ee9c7c40ac6e3cb8b234",
+      "size": 9455,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "1175526a75af998aeb2dda131125a9887a4a289c17e868452971058f14cafe6b",
+      "size": 11209,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_platform_tests.gd",
+    "primary": {
+      "sha256": "0f514950436ad0358cb761a641d0927faac5aa818e0d731ab9ef9a709c6b7aa3",
+      "size": 48996,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "e348aedd0d5f7ad1d583c683720ec74e13f02bcdecad68debd9ede25cf11cf31",
+      "size": 49083,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_powder_bounds_test.gd",
+    "primary": {
+      "sha256": "898b3f6c4f27db46ebcd17619dcda691a53d808d6c1b74876321ffd6a6a87653",
+      "size": 5400,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "d8cd34f403ec9483841b9e3c750eb994661193cf80376a01228325b0180619e4",
+      "size": 8467,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_readability_test.gd",
+    "primary": {
+      "sha256": "641a4d2b6de9ec6b0527664a600e06b657108921d4299466ad7b54cf98072a79",
+      "size": 7779,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "5c4c5762ee591d93250507d2bf9b1cdd8d80d366372562d6a674868dceb7044a",
+      "size": 8236,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/runner_retry_hud_test.gd",
+    "primary": {
+      "sha256": "e2bdf7e187d0cc95097befb590ed5dadbaa879b23e384823cdf4bc0fbdbad6ad",
+      "size": 16101,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "ef76e3035aa61a52a8d65c644ff0011b0a4a69eab4ebc0abda20f1597b50cc76",
+      "size": 17230,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/scene_router_recovery_test.gd",
+    "primary": {
+      "sha256": "56916736cadc55db591dcb524affd748b39426281ca17d3f22e24dba1af845f2",
+      "size": 39114,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "f58ed6fd6068ca0db50057ad5f8f3365312d84f303dca733bee792d97b3dc930",
+      "size": 43916,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/settings_account_reference_test.gd",
+    "primary": {
+      "sha256": "3a1dca92231a0fe4f843b50acaf2ec218b338f8444a81a6070ffd9922a59b9d3",
+      "size": 10394,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "2b7a85c54ce30bc198864a26a0955d725ebfe90b96244f40f74e8f35487f1be2",
+      "size": 10553,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/shape_candidate_color_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "97442fd4269a4fe4182731085b216cd3f40aebfb50e1af9faeb954622dd81e9b",
+      "size": 9419,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/shape_candidate_color_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2ecbe87634f8e2bda998ad269e64c8d821ec80ffb620c02d96e55ef90f005428",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/shape_surface_import_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3b76c5944033b0c7f8d82008ec9bd59daf4d82cbc1629178947a00964288c7d2",
+      "size": 3988,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/shape_surface_import_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9ee441fc135a460841ceae29ffd323719482f6beb9be610ab0d7d38cfc5b2a6b",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/shop_reference_bounds_test.gd",
+    "primary": {
+      "sha256": "d8b45ecf8b3f0327e98a1242f382b0cf1b4b8e8bc7fb87d67ee5efb7e5418a48",
+      "size": 7973,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "38f6fed12105cc39d630d434e4fbb64b0ae2f2111bdab6345b9fb8fd651e023d",
+      "size": 8878,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tests/test_chrome_reference_export.py",
+    "primary": {
+      "sha256": "65971b4c09e47860c5fe6eb8a46abc2f8587a51e050f97370b7c45b9022279e5",
+      "size": 5798,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "size": 9402,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_hero_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4cb05ac38e69b04f70882f87e0918fdf9ed4eabd4d00bcbbd6f47d639fbf3d57",
+      "size": 23117,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_hero_candidate_session.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "37ccfc738efd2c1cb18bfddd54e1b494d7f0c116d8e87ea6b8398792ab3b787e",
+      "size": 4012,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_motion_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "063a80dd61c38f42937243198a7720dd36e7407c05e12cf46f485900954bd027",
+      "size": 21498,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_motion_pose_expectations.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "45fc810478c8571b7512c6335e3afd00f9785a1f8b5ed176c0234ded05eb4c1e",
+      "size": 1505,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_penguin_build_inputs.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2fd7e79e8f8dd0bd0f48fd07715cf1e7a8c5a492f179a4d459acc31d81e5852c",
+      "size": 3323,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_penguin_silhouette_projection.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3955b8efcdc72af4c62ae20a36d82bcc892622642dab3b54ad955d47abb3bd5f",
+      "size": 8096,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_runner_color_candidate.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9491f6f7ece7c3aee550ca5ab0a8346840f50c5396eb18730d401261208f35e9",
+      "size": 19072,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_shape_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "790a9a6fa0f8b0c501377f653de5405a0c4f976c621d2aa17f5c550c3b75e2ee",
+      "size": 13590,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_shape_local_surface_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "16b4ba145579a432b1241996127a31488199e957da7d54e95b82bc4d674f9214",
+      "size": 5646,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tests/test_shape_surface_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "00f30414ba35fc0a6dfb7aad5c60da73df350bde0b750f1ab22f7fd1ceb0dab1",
+      "size": 6969,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/bake_reviewed_penguin_waddle_v3.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "21ee5f271a8cd89332c98f785d4205b7a1b90c0bbbcb036122730ddc6e3dcebe",
+      "size": 9414,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/bake_reviewed_penguin_waddle_v6.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "63b03f9ef6e94bc846a8ef92e5ed2f393bfb4d385be9b499b97f67a0ac6cd0f1",
+      "size": 9166,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/build_penguin_motion_v1.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ae7f7d2e41e9c383133861faf6403703489034d7abe1b34ad1d481c62f809d9f",
+      "size": 31201,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/build_penguin_rear_blockout.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b88422d896d3a57efe062e003035c4480bd3f7bc1cdbb16481470ca98cbc8a5d",
+      "size": 29805,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/build_penguin_rear_surface.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8fb828a22695d19a98e93efef8b0c1a6a6b67e2c04d39dc80c16f8a661cc5442",
+      "size": 24146,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/build_penguin_rear_surface_v2.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6fa6d0185fede5292bc5c87f24254b79630d1c036b0bf2d03cd4741d9bb09f60",
+      "size": 29988,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/build_penguin_rear_surface_v3.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "8d22cceb91c3d5dd3196581464f61c73258e05bcd83c9a22e56589ec04afd26d",
+      "size": 42376,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/penguin_motion_anatomy.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0a75e75bb64157dadf97771995dabe76a4dbcfa728207ad0a8823400f0c0f61b",
+      "size": 4196,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/penguin_motion_surface.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "062613b8afd3e43378482c7c71105bfc31e24ca5163a09949ea9f969a4cc4c7d",
+      "size": 7799,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/penguin_silhouette_compare.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "fcef8c1def80225206b20c45a0ef9963ee37d97906323d50c429291e89b30ce4",
+      "size": 3649,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/penguin_silhouette_projection.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "33ceeaa9b65dd333951044aa4be9d20f20f97c14157c514017364b8f2f405183",
+      "size": 29943,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/art/run_hero_v12_atlas_runner_review.py",
+    "primary": {
+      "sha256": "ec30dcc68e0c01a3298e26faa0007684bb178bb92d7ec34b16f64dbea5cef24b",
+      "size": 18896,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "07b0928bf94e4c94bc91ffaf43080945d8941d59734d8ca6bbda5dd4fe4d87ce",
+      "size": 19360,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/art/run_hero_v12_runner_review.py",
+    "primary": {
+      "sha256": "76afbc1a774240f3e81180aa3a58ad166b5a2e76da3da68e6db090b67b3b0fba",
+      "size": 14391,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "d01f16abf77ecd8918569c332ccfb00ea0bb462926a7aa1e266beb5e8fc13414",
+      "size": 18122,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/runtime_promotions/README.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ee6d3ad273ff0c3b50ff5f3182f467e544088e84d12390517d78bf33462de4e3",
+      "size": 5723,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/art/runtime_promotions/runner_day_water_v6.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3c51f98dd495f4677a118c4581e1fadee57118898c8b58de40fe022704ec8120",
+      "size": 1810,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/art/validate_art.py",
+    "primary": {
+      "sha256": "deb51396d132f3543a95ee6b788dbd63d756aaceef9b87ad41218e7cf3d9727d",
+      "size": 45299,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "2392d9d27ea70dbf2d1d46dd4d7dcd8f2c0ae6f3696fe73d4eaa252d452d6e57",
+      "size": 51947,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/commerce/CHAT_HANDOFF_20261013.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a0c5428a541b9e919ff9c59257ad9a497a7d34c9d9f02f94fc1e410bfe357324",
+      "size": 19297,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/commerce/web-sdk/build.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "602a43b39364d02cb6026fa002990f2af4b3459547a42c2428f660073901bc55",
+      "size": 445,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/commerce/web-sdk/entry.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "68f68975c106108eb7e8fa73e627e47ebca49136c30e4f0bce6711d4c0da404e",
+      "size": 227,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/commerce/web-sdk/package-lock.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7664f7eaa584e05ff00db18b7103ef726503641e734c2f01050c35d3c2786ce0",
+      "size": 14935,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/commerce/web-sdk/package.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "16cc016b59a2c02b4bab0df5b840f237db23509527f8d8ecee3aede7135a7050",
+      "size": 236,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/README.md",
+    "primary": {
+      "sha256": "d487d42e1c60640e4edab88afdc55c4df4e8d5217a29218d7ea47adf53a48b71",
+      "size": 3234,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "bd896680a2734814fe94bcf16ced03558edebdfee1173b1ec143d786f334ac0e",
+      "size": 11725,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/analyze_ios_native_run.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "08de006476143f97685f7647f861869ae262bf9e80e019d8810b5dfbf0da92b1",
+      "size": 15493,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/README.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6991a9b9a9dbcb72b2849c2806992b50ee4014422c434364007cc26280ba1909",
+      "size": 3717,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/build.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "92bf1fdcd9de04e8143f79fdb6ad177985083fc0f3e090220a629fc4bbddd5aa",
+      "size": 4037,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/launch.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "cafaacb736c336028e747b4399d4cad4ca47fa4dbb837c58f7de35af5ada8cc8",
+      "size": 5116,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/metal_argument_buffers.c",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9",
+      "size": 891,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/setenv_fixture.c",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57",
+      "size": 1682,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/android_emulator_driver/test_launch.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "68b0ba03004b0093821c53effffeb08863bb8b04d827ce2fc172be6cebf494ee",
+      "size": 4763,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/check_local_commerce.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "31d97b26cd395d77a0f0af65ae53d264407aefa8a84e51ea0d2d2681fc8ae0fc",
+      "size": 1859,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/check_revenuecat_provider.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6c2d6a25df35c0e88fcfa100d8abc34bda539ccdbe6f23a9e9034a34037afdf9",
+      "size": 6820,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/index.html",
+    "primary": {
+      "sha256": "0a16f2f8079385d96560cad6a0bade25d862395204f6873eb08e0cb1ee787c5d",
+      "size": 947,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "ca8905ede9bb06191d81c534b3923aa676617095abbd4332f8ea6a42f814e267",
+      "size": 3944,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios-simulator-software-raster.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b5bc253cd8a014688e0803dde81c357892b54dea23580c4ba3fda77c25406eee",
+      "size": 3103,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_half_resolution.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "761d65ffef16918f7b25b2522ec9cbc4c2d8786a6be8b8fa112b0689bdb3d096",
+      "size": 1373,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_half_resolution.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "45a56170d702bdca80b9c48ed1f119ef45d38c650648ffe690c39e044c9036fe",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/PERFORMANCE.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7684d293d94c420cd6877008389100ede092b05d7c56bf3b195c40ca57bfb6e7",
+      "size": 3391,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/analyze_performance.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "0f4433c0c91b4d181622d2f4e2ad60f1da25f171352d7960ec91b2c8f11bcb1e",
+      "size": 9638,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/install_observer.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b9033a6f88276ae7fff1e5480247d31bd0c8850fe12cc90437b085cc0fb8d656",
+      "size": 3081,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/native_performance_observer.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d19e5e349e95724e9079ea020ba797a082f6fd398ee996463aa915e3a8532a92",
+      "size": 8496,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/probe_capabilities.m",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b50594d6b6f96abc795e9272e7826b84f9bf807840cc4d03c80e3a31b335c85c",
+      "size": 3755,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/probe_render_features.m",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6b99f5fd33f46168516d73d76ecb1d57d29244637d6fd223f75f702cfb55e27b",
+      "size": 14781,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_metal/test_analyze_performance.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "99db491fe6acdf89d40fbcd1e559620ff7fa6fb81317d352bcd16b5247e6443d",
+      "size": 4589,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_raster_profile.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bab73d51dd02de968037befc019eec86cb0228e7f23c6aed0a2a434430063500",
+      "size": 6291,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_scene_router.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "1383f420cfbf2feba7fea89d7a6195fdf3359eb87f94dfcb6971cccf1ba2722a",
+      "size": 2100,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_simulator_scene_router.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c9a76d784c61bf000dfd31fd4df50dc4689eb954e84a83e70d33479b62f2c0c0",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_webview_host/Host.swift",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b",
+      "size": 4576,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_webview_host/README.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5a68f9bd1050ae6dbb7283a9f9a3463c4fa3e3541b7268ce891c8663632084d8",
+      "size": 5044,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/ios_webview_host/build.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6f52c62eb9e9ec54fed7fb03becdbdd4fdadb4b7196cf1de9198d074bcf48314",
+      "size": 3871,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/local_commerce.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c25e4353d0d1eb15394cc3323b524678564032bae1ea35ba1eb32a8410551919",
+      "size": 15447,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/local_commerce.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "be2c922cf71519220dc2b2baee112cc57c8cb32a21e3f518e6f3e1fcc85fec09",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/native-simulator-notes.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3dc902c4c620a75d038c1c3d1b93a457faa8588251a8da67812288e275768fef",
+      "size": 13603,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/native_revenuecat_server.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "17a0e364c3be68284f011dcef5e8af0e3fbecdd94cd0bc8e2ff01ec944096bae",
+      "size": 5016,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/navigation_bridge.gd",
+    "primary": {
+      "sha256": "3d6f2a0c678b8abad8c06d626eb8c7c1be498a8f69dbfee8e249dca1e989eb49",
+      "size": 1902,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "57ab0853ebb608f0e1a0f598462814db5066ccccd0c9af19bbb4b74ae28bfb90",
+      "size": 2154,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/package_ios_revenuecat_simulator.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a4ca9b3ed25f920e5e77cb52decfd08fee7d679700c421d848883115ecf2557b",
+      "size": 4037,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/prepare_revenuecat_native.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e82d7136a203f7165801e48f8891237c32292f50bc7aaffe6253a5ae4b8bcc5b",
+      "size": 13732,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_backend.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "35522cf7e129e790411e4548588ffbbd754f9a95e9d6c95dc557e98b85bebd0b",
+      "size": 14198,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_bootstrap.js",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9a6efd6b979251c892b6fad779d87beb7e6ccf63053ddebb3a8a358ef86a157b",
+      "size": 167,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_context.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c32c121d2df485e6c18583e4ca8d4340c36b227e7ae9bf6b45a6ac081dcdebd5",
+      "size": 3504,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_context.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f47d4096db2fa45b851ad77844972bec1a13ed0bbe2d2d125611b53740a514eb",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_controls.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c6117ec593c0f37cc6629420e4d74a243af0d43829f4f413b719977079d57b5b",
+      "size": 3147,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_native_context.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a0b5c29e5ac70f8fafed348a4d96ef4993fe764c32bf6633b75c402ec72df7ec",
+      "size": 13259,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/revenuecat_native_context.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e31b3731ddb15d051a29f2568dc5c17033bc678dd28db93b704153f2234c0597",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/shell.mjs",
+    "primary": {
+      "sha256": "bf885a182b59f21b5388ebaeb41bed823f5cc3160ccc61b1f06448c0b35c6405",
+      "size": 2983,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "358230d69c67dfc4cb61562507520d2473f4dd520c8713bf9dabd792f6381a30",
+      "size": 4475,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/shop_bridge.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f4c8d5fe6a9cbbcd04868c1240f6177a1f6d4fd9e79d4bc46d4a865d8698784e",
+      "size": 1743,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/shop_bridge.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f02a1e1624c4e72941df578eb5f3478eb5d43886a4a55a0c4927f860b338cc4c",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/shop_controls.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "919d38cb183c9356f2ea3a35479549b8b224cea710b8b8aaa40fb3a39fb25e95",
+      "size": 10243,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_analyze_ios_native_run.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e0fb9508918ceda322c8d9135742673a768657b63da8f93db71f078016947947",
+      "size": 10025,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_check_revenuecat_provider.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b727c6bbaed8e1442e7169069773eb185cfa11ad1e4297881d078cf2a904f103",
+      "size": 2936,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_ios_simulator_raster_profile.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5067e1dd221c71e2cd2fcecdc0a3f40ddeb8187989f10ba2a41fc5e831554ec8",
+      "size": 8486,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_ios_simulator_raster_profile.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523",
+      "size": 208,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_ios_simulator_scene_router.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "4bb7572d61799c64bf6a7e071d34ad6fab5029fc633220ffba653682a2bf3b39",
+      "size": 5789,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_ios_simulator_scene_router.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "32994fd1cbc063592927cf4d48e7aa510f2790929858b1cdbee477f1b228bfbc",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_ios_simulator_scene_router.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2",
+      "size": 205,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_native_revenuecat_server.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a5733373099fddff617c039a04129ce07ea548eb5c937dd57276cb25c8bd440a",
+      "size": 9632,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_prepare_revenuecat_native.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "aaa7ee6ecf065d0d17db01988c01cc3e80ec7baf3095db062ec9a0199e066b34",
+      "size": 11915,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_revenuecat_backend.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "47f748db8ade2f4ef3b64aee2262c6e9729e5daee7e4eacf714f44d533a2ddcf",
+      "size": 15861,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_revenuecat_bridge.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9d69b0b23777494052952b3edf017dc33cf01a6e354d517a12fe55931d6f1978",
+      "size": 9314,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_revenuecat_controls.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "93ed98d7d4a3c3b30e6b79773df145b02d852ef84b72a55de30126bce099a628",
+      "size": 8843,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/test_shop_controls.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c5b6ebd7bd3e629bee510325ca55a235151009fbd55a1b882dff3a292f43bb74",
+      "size": 10119,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/test_web_preview.py",
+    "primary": {
+      "sha256": "4b99ea76840894cd29168741c3290e7c2b86fffdcce1f4c9435404e35416f9f2",
+      "size": 6464,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "1f564d5f749a6961827bd917eb760fb5d50bf81b855882a480dbfa53b029bf4b",
+      "size": 20403,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/tests/local_commerce_test.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "9adcca33b778b5c54f90623b3be3e95796634765bd2a29d24c384b9e5c828125",
+      "size": 11282,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/tests/local_commerce_test.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "49247458a9bafe86fda5afdeecfa336619dc86c0710f5defd4dc6fea2ed94cbf",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/dev/tests/local_commerce_test.tscn",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659",
+      "size": 193,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/dev/web_preview.py",
+    "primary": {
+      "sha256": "c6a34d51e0132e4832720fbd0a4e83b939246259af04fa67e112188c3e4e397e",
+      "size": 12822,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "7c1bf3a0698e403278164ede99eff16d0f00fc1e0537e5b8d48f25807d67a7ad",
+      "size": 21391,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/build_waddle_studio.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "907b264015c8a358c76c1d27a46c38db8da9245fd595c8a58d262ec38b49920e",
+      "size": 37837,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/build_water_review.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "74cc4dca6662ca3bbe315080bdf1f0038105b626edd371ecbd5e47baf53ec3cf",
+      "size": 28488,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/chrome_process_sampler.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "070a8df7fb9fb4627f20f8c7d1495d796644464ef51512e22e28fbb4151f3d44",
+      "size": 3677,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/chrome_reference_bridge.gd",
+    "primary": {
+      "sha256": "47cead704498fdfff05f7ebe25a022d97aaa85cbe910cbc291fbe85d386fb03e",
+      "size": 35209,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "948424d8e0388906e1c54bf67df42f6bf44b38d023a5e251b73c7e00f3151632",
+      "size": 41109,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/chrome_reference_bridge.js",
+    "primary": {
+      "sha256": "ae59f940d1a41147f5c908fb50242a1fe48ebe527e704c2fbae4fd3d8b499712",
+      "size": 1350,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "2340755b90a96490b69c0af34af24eab4cb86e92960e1ad6e6b16c2ab1527a54",
+      "size": 1931,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/chrome_reference_export.py",
+    "primary": {
+      "sha256": "a1e328512780a6545ad297364509c7b949cc9519e0e0b694466e97d004c86c38",
+      "size": 12585,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b7e8232a7e9c70981c83c7d20875bcbccf13d243e99d75cafc056194481c25ff",
+      "size": 21316,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/chrome_reference_watch.py",
+    "primary": {
+      "sha256": "7db1368a8b4ff19224059d2038ef65e58edac7294743fe1c3308f95b59863d6b",
+      "size": 4396,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "de5020355f93f557dd906a5ef5c3bbe4f3b2217c02976619a6686767e84bf0ad",
+      "size": 4374,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/gallery_assets/gallery.js",
+    "primary": {
+      "sha256": "b88829628791f14bb9c9154adad705b696e27196cff325ab01b378c567fb679b",
+      "size": 7846,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "7b6ea2689fb87efa82f06b82b0338aa2f8aed619442bf89821d178505165d7ef",
+      "size": 10763,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/gallery_assets/gallery.test.mjs",
+    "primary": {
+      "sha256": "f5980c594d4405fb653ae7a641ff1fe73faf70c8fbfffcdb06adbd00f9419917",
+      "size": 4962,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "2178afd901f3b539376da5f8f39ad6c2a3e28fb56a8c61c9750454a234f9f529",
+      "size": 11447,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/gallery_assets/template.html",
+    "primary": {
+      "sha256": "b0be8034a6a977be3b3bf7a44566b46aca660de8ae1e77456bfd40fafabacc4a",
+      "size": 6622,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "90dc1c09ff250e2be5688496d04b56198e719441ab7d6c4069a26cb4fba36700",
+      "size": 7312,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/gallery_iteration.md",
+    "primary": {
+      "sha256": "b93595c09c4b4789228d8f60f2536f5b7004c50d12c692d2d2209de12e819dd0",
+      "size": 8263,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "79ef110595807a020e8f01a33989f6a4ee59618e71be7444d989cbf8394185cf",
+      "size": 9107,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/gallery_iteration.py",
+    "primary": {
+      "sha256": "e0b3d21a9edcbbecdcdc8c58481f2190ee6a0aee40d4982ec62210f4d50c838f",
+      "size": 32674,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "598d432e73f6b608a398c7b22f9c7fe67eb5d883965864f428e0ca053a692092",
+      "size": 32857,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/hero_candidate_browser.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "fbf2458392e8d31ff4f476cdc89710f1bc636037862a077ff757fa4a9e522714",
+      "size": 11116,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/hero_candidate_browser.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a6b13b0e579bce563adf62a1bcfabe766b6108f7c0d31b3688601c7a086ebcca",
+      "size": 19,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/hero_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f8f94da1984382dd5f9c273549379c3e4e9d5a230163d6687a40ce2a7095c2ce",
+      "size": 12982,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/memory_scalar_helper.js",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d4b5d3fe0981e1655d3a20e038a5ca64f1051bdd8d2f61952d50e11fd79fe0c6",
+      "size": 1747,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_browser.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "b024198dfc1631ad554f309b12f116dd1284b355d55e5cf2e726b4a720ca403c",
+      "size": 43940,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_browser.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "e993d35c3dd1e30a762e967c116e39731766c177eb2bb327408c2e4bb8f4dfc4",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2d4ff3df7a973be44ea5d104c0cd0d36bf4fbb177832ae90f0f1d6a016b9e205",
+      "size": 31063,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_pose_expectations.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "cc21f28e187efc201c0fdb7644ccd7623e95347d72788609ecdf8eee95f545a3",
+      "size": 5070,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_post_import.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d94a45bd884d8a14f427361476ed32e51ddf2a16caddd3ead4a7b3e4e1d383be",
+      "size": 5646,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/motion_candidate_post_import.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "bcc2944c881b36ec17261e58ae45569cf5a9869e2b8d1985f7d90d600834ab29",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/plan_visual_archive_delta.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ac49bb445f1d232e517b76e2b50f5eaa31d311ec199ae66af114db9b271a47ef",
+      "size": 15490,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/runner_color_candidate.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "791dca645b0d6a1cc67343e6168b1cc6353f98e469a6b40b31bb26d0171503a2",
+      "size": 15579,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/shape_candidate_browser.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f5a809b1de2535f7cc6924ddab8e8c9db3296256a2d1f222fabbf97536840e6d",
+      "size": 30196,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/shape_candidate_browser.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2471fa94d4b370ff485080d67fd2c0ecec30ac5af4a7d8022d770a5ca1016923",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/shape_candidate_export.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "d0c3e9329bea1ebcb55af3e6f04930668290f02ecf922cad25830f0777dc0758",
+      "size": 36381,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_assets/penguin.css",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "900506a9beb566ae1c36e5dd99e2619c73449585955af84d20133bf5cdceb24a",
+      "size": 2464,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_assets/penguin.html",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "44ddac97952253b39de4c5bc38c4a2f1019f1071cfc5ab818dfd1868a70170b2",
+      "size": 3813,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_assets/penguin.js",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "2dddae0c74130a97c78c1198a78916f2f45472c76127c75079fe0114d39ac75b",
+      "size": 4173,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_viewer/build.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "a438ab59ed73fad983a2ba4578e0d33e3f5a45f81247fdbbfc43bcfb808d2bbf",
+      "size": 1284,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_viewer/package-lock.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "5c1ab1271eaf64bb2176d16b76a964694ffc88dc17235d052724a15c86624644",
+      "size": 14868,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_viewer/package.json",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "70974e3b24efbebd64cd77f391d281039a5d73a0343b77a5aa5e74257b24a44c",
+      "size": 254,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_viewer/viewer.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6f1525acd9590b57f479bccdea79ac42118261f82a53edb084cef4932c6302aa",
+      "size": 9102,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/studio_viewer/viewer.test.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "6b63c34298bd2263f93312ffce721da167ba320ed5d6eafc87f67b3a41e9310a",
+      "size": 1830,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/surface_candidate_post_import.gd",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "142a54fcc61b13b9cac544b80bc7a99eb71a46d111f60ae31f07573569fd2613",
+      "size": 2465,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/surface_candidate_post_import.gd.uid",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "781d6e004d66ac3a4cb48d412f4e1fa363f0d5a1580d21c1c6ddbbe341d1a27c",
+      "size": 20,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/test_build_waddle_studio.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "ed1a798b85511fe6e960e5ead92695f1233d257736cc59b65a1d4625f0354389",
+      "size": 18938,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/test_build_water_review.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7a9a09535ae48bbb9d0404a332998cb12916476d119fec2c5e9cae8998776f06",
+      "size": 19593,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/qa/test_gallery_iteration.py",
+    "primary": {
+      "sha256": "638fdfa75a0c113d89693f13b9bd6ad543724a1c436dfea5367016420a9147fb",
+      "size": 15613,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "897c4abd70eccdf10cc4edafe33ee9ac6af185556b39ce63ed25b4d3598142fc",
+      "size": 16605,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/test_plan_visual_archive_delta.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "f8e2aae7e920cd4013ff98bd94639c0eb200c37f30be293181566a34181d0b47",
+      "size": 10625,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/test_validate_water_capture.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "7bf62dfbae49e15d8979216f35b46d5626573e94021cc9d25be59c2d505819bd",
+      "size": 3160,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/validate_water_capture.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "efea9f88fca85792f3ab8e7bb4a8b94a62b360ed18c5179c1aa2964fee221059",
+      "size": 8521,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/visual_archive_delta.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3872609da5095b6c3f8ee444526bba63a98eda3e5dd902ad9b274186a5e57cd7",
+      "size": 9889,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/qa/waddle_studio.md",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "c52cfa96953f667ffd0cd29459caab2b1cb8dec96fdd92ed51d64a2224049319",
+      "size": 12755,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/release/android_upload_signing.py",
+    "primary": {
+      "sha256": "5d5dbb0422097537783b7e852fe032fb42f64bd54b9c4d8df61c58dc618b3af4",
+      "size": 20777,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "b90a862415164e067fc4777ee56ec938312848ed272f82233f5933ef29021612",
+      "size": 21382,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "tools/release/build_ios_revenuecat.py",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "38b5c797ca9a7e9971e06b8e328f40b2a849eec3006cb82c3bf1bbd9630e0d36",
+      "size": 5797,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "tools/release/test_android_upload_signing.py",
+    "primary": {
+      "sha256": "8e2604ca7cdbc3f31023fe2c67e79dbf594abfc302b7449894bd7d4f69abc3c1",
+      "size": 28140,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "e27af81725eea57ba79035ff892411d2f8c572b423e8bdc6b5c5aba7b5f81010",
+      "size": 29680,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "web-host/MONITORING.md",
+    "primary": {
+      "sha256": "389313bdd5ff6ff018cb9b2b0be826cc0b106d14c0e8d4b847a6f54391b0f6c5",
+      "size": 4421,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "39cb4fb5dac115cf2c86f859206d92cf78647947f5067f2087071d7151b8c048",
+      "size": 3206,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "primary_only",
+    "path": "web-host/qa_shots/tests/feedback-fidelity-20261007/worker-build/worker.js",
+    "primary": {
+      "sha256": "c0f6043bb50eeeca6ec5de54d3784ba745ac8e783831644232914cbe8f6eada4",
+      "size": 9270,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "web-host/qa_shots/tests/feedback-fidelity-20261007/worker-build/worker.js.map",
+    "primary": {
+      "sha256": "135a695c0242161d1181d28f7991f80d9ff42feaeaf0a99dfdaf2f1a79cd57eb",
+      "size": 17156,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "web-host/qa_shots/tests/web-release-20261008-final/worker-bundle/worker.js",
+    "primary": {
+      "sha256": "ad078f9706dfc04d3c65ebe2f10e3619e0107e86a22a70c28fd40c0b76eaaca6",
+      "size": 12338,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "web-host/qa_shots/tests/web-release-20261008-final/worker-bundle/worker.js.map",
+    "primary": {
+      "sha256": "d3ffa12bfd848b51e59cd2a4902b52d86e52096cdcf98e9ea5c81f1b4e99b3e7",
+      "size": 22826,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "primary_only",
+    "path": "web-host/src/monitoring.test.mjs",
+    "primary": {
+      "sha256": "89f920880745d3b37caaa337e11ccb2a89b6480f50ebd31147f26b4c3d935616",
+      "size": 4280,
+      "type": "file"
+    },
+    "release_worktree": null
+  },
+  {
+    "kind": "different",
+    "path": "web-host/src/telemetry.test.mjs",
+    "primary": {
+      "sha256": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+      "size": 3971,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "bda7cd8826d5930462e3d015aa1089c14d2f604f57f10200ed449bf2160ba10e",
+      "size": 4027,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "web-host/src/worker.js",
+    "primary": {
+      "sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+      "size": 12960,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "63c0be33655dca5bf7582d7ea88108d876f7e2dac7384e640ec52fcf17888604",
+      "size": 12255,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "different",
+    "path": "web-host/wrangler.toml",
+    "primary": {
+      "sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+      "size": 1098,
+      "type": "file"
+    },
+    "release_worktree": {
+      "sha256": "66b30e7b2524b1c653b22f39b2f50cb85e698b8b065da24cb76e69ba8dd8023e",
+      "size": 949,
+      "type": "file"
+    }
+  },
+  {
+    "kind": "release_only",
+    "path": "web/commerce/revenuecat_bridge.mjs",
+    "primary": null,
+    "release_worktree": {
+      "sha256": "3f0457673268aad26030b326c32912c55b981ea7a64c9821b81ad9ec849154d0",
+      "size": 3660,
+      "type": "file"
+    }
+  }
+]

@@ -1,0 +1,143 @@
+--- turn-start/scripts/ui/customize_premium.gd
++++ current/scripts/ui/customize_premium.gd
+@@ -559,8 +559,13 @@
+ 		var enclosure := ExpeditionMenuStyle.panel(fixed_page)
+ 		enclosure.name = "WardrobeEnclosure"
+ 		enclosure.size_flags_vertical = Control.SIZE_EXPAND_FILL
+-		enclosure.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(
+-			_profile.safe_rect.size.x * 0.009, _profile.safe_rect.size.y * 0.010))
++		var enclosure_face := ExpeditionMenuStyle.material_card(
++			_profile.safe_rect.size.x * 0.009, _profile.safe_rect.size.y * 0.010)
++		# The painted lower rim/shadow consumes the old logical padding. Keep
++		# a visible ivory gutter below the footer without growing the enclosure.
++		enclosure_face.content_margin_top = _profile.safe_rect.size.y * 0.028
++		enclosure_face.content_margin_bottom = _profile.safe_rect.size.y * 0.030
++		enclosure.add_theme_stylebox_override("panel", enclosure_face)
+ 		var enclosure_stack := VBoxContainer.new()
+ 		enclosure_stack.name = "WardrobeEnclosureContent"
+ 		enclosure_stack.add_theme_constant_override("separation", _gap(6))
+@@ -570,16 +575,27 @@
+ 	var wardrobe := VBoxContainer.new()
+ 	wardrobe.name = "WardrobeChoices"
+ 	wardrobe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	wardrobe.add_theme_constant_override("separation", 10)
++	# Four units of the existing shelf/carousel gap belong to its lower bevel.
++	wardrobe.add_theme_constant_override("separation", 6)
+ 	parent.add_child(wardrobe)
+ 	var tab_shelf := ExpeditionMenuStyle.panel(wardrobe)
+ 	tab_shelf.name = "WardrobeCategoryShelf"
+ 	# End-cap selections follow the ivory shelf, with a visible ivory gutter.
+-	tab_shelf.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
+-		_profile.safe_rect.size.x * 0.016, _profile.safe_rect.size.y * 0.007) if portrait else StyleBoxEmpty.new())
++	if portrait:
++		var shelf_face := ExpeditionMenuStyle.material_box(false,
++			_profile.safe_rect.size.x * 0.016, _profile.safe_rect.size.y * 0.007)
++		# Snow pixels are not a content gutter. Inset the complete selected
++		# tab and its icon beneath the painted upper edge.
++		shelf_face.content_margin_top = _profile.safe_rect.size.y * 0.018
++		tab_shelf.add_theme_stylebox_override("panel", shelf_face)
++	else:
++		tab_shelf.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
++	var tab_stack := VBoxContainer.new()
++	tab_stack.add_theme_constant_override("separation", 0)
++	tab_shelf.add_child(tab_stack)
+ 	var tab_row := HBoxContainer.new()
+ 	tab_row.add_theme_constant_override("separation", _gap(4))
+-	tab_shelf.add_child(tab_row)
++	tab_stack.add_child(tab_row)
+ 	var category_scroll := ScrollContainer.new()
+ 	category_scroll.name = "WardrobeCategoryScroll"
+ 	category_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+@@ -605,7 +621,7 @@
+ 		tabs.add_child(tab)
+ 		var tab_content := VBoxContainer.new()
+ 		tab_content.set_anchors_preset(Control.PRESET_FULL_RECT)
+-		var tab_inset := _profile.safe_rect.size.y * (0.006 if portrait else 0.007)
++		var tab_inset := _profile.safe_rect.size.y * 0.004
+ 		tab_content.offset_top = tab_inset
+ 		tab_content.offset_bottom = -tab_inset
+ 		tab_content.alignment = BoxContainer.ALIGNMENT_CENTER
+@@ -615,7 +631,7 @@
+ 		var category_icon := TextureRect.new()
+ 		category_icon.name = "CategoryIcon"
+ 		category_icon.texture = _category_icon(category)
+-		category_icon.custom_minimum_size.y = _profile.safe_rect.size.y * (0.033 if portrait else 0.050)
++		category_icon.custom_minimum_size.y = _profile.safe_rect.size.y * (0.028 if portrait else 0.040)
+ 		category_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		category_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		category_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+@@ -645,6 +661,20 @@
+ 			divider.anchor_bottom = 0.88
+ 			divider.offset_right = 1.0
+ 			divider_host.add_child(divider)
++	# The reference shelf has a quiet warm edge below every category, including
++	# the selected one. Keep it inside the ivory face and out of the card budget.
++	var divider_inset := MarginContainer.new()
++	divider_inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	for side: String in ["left", "right"]:
++		divider_inset.add_theme_constant_override("margin_%s" % side, roundi(_profile.safe_rect.size.x * 0.012))
++	divider_inset.add_theme_constant_override("margin_top", 2)
++	tab_stack.add_child(divider_inset)
++	var shelf_divider := ColorRect.new()
++	shelf_divider.name = "WardrobeCategoryUnderline"
++	shelf_divider.color = Color("ded5c5")
++	shelf_divider.custom_minimum_size.y = 2.0
++	shelf_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	divider_inset.add_child(shelf_divider)
+ 	var gallery := HBoxContainer.new()
+ 	gallery.name = "WardrobeCarousel"
+ 	gallery.add_theme_constant_override("separation", _gap(5))
+@@ -663,7 +693,7 @@
+ 				_gallery_reveal_revision += 1)
+ 			_gallery_scroll.resized.connect(_layout_gallery_tiles)
+ 			_gallery_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-			_gallery_scroll.custom_minimum_size.y = _profile.safe_rect.size.y * (0.155 if portrait else 0.28)
++			_gallery_scroll.custom_minimum_size.y = _profile.safe_rect.size.y * (0.155 if portrait else 0.26)
+ 			TouchScroll.attach(_gallery_scroll)
+ 			gallery.add_child(_gallery_scroll)
+ 			_gallery_inset = MarginContainer.new()
+@@ -951,7 +981,10 @@
+ func _style_category_tab(tab: Button, selected: bool) -> void:
+ 	var portrait := _profile != null and _profile.is_portrait()
+ 	var size := maxi(_f(18), 15 if portrait else 18)
+-	var height := _profile.safe_rect.size.y * (0.071 if portrait else 0.102)
++	var height := _profile.safe_rect.size.y * (0.060 if portrait else 0.084)
++	if portrait:
++		# Preserve a 44 px target even on the narrowest supported phone.
++		height = maxf(height, 44.0 * _profile.viewport_size.x / 360.0)
+ 	tab.custom_minimum_size.y = maxf(height, tab.custom_minimum_size.y)
+ 	tab.add_theme_font_size_override("font_size", size)
+ 	for state: String in ["normal", "pressed", "hover_pressed", "hover"]:
+@@ -999,7 +1032,9 @@
+ 	var equipped := Progression.get_equipped(_current_category) == id
+ 	var portrait := _profile.is_portrait()
+ 	var tile_width := _profile.safe_rect.size.x * (0.243 if portrait else 0.122)
+-	var tile_height := _profile.safe_rect.size.y * (0.145 if portrait else 0.26)
++	# Reserve the lower painted gutter from thumbnail height, preserving
++	# readable item labels/badges and the fixed enclosure/footer sizes.
++	var tile_height := _profile.safe_rect.size.y * (0.145 if portrait else 0.24)
+ 	var tile := ExpeditionMenuStyle.button("", false, _f(18), tile_height)
+ 	tile.custom_minimum_size.x = tile_width
+ 	var card := StyleBoxFlat.new()
+--- turn-start/tests/menu_composition_fidelity_test.gd
++++ current/tests/menu_composition_fidelity_test.gd
+@@ -263,7 +263,19 @@
+ 	_check(note.get_theme_font_size("font_size") * output_scale >= 20.0
+ 		and instruction.get_theme_font_size("font_size") * output_scale >= 16.0,
+ 		"footer heading and instruction retain readable reference scale")
++	var category_host := menu.find_child("WardrobeCategoryShelf" if shape.y > shape.x else "WardrobeEnclosure", true, false) as Control
++	for tab: Button in menu._tab_buttons.values():
++		var upper_gutter := (tab.get_global_rect().position.y - category_host.get_global_rect().position.y) * output_scale
++		_check(upper_gutter >= (10.0 if shape.y > shape.x else 12.0), "category selection stays below painted upper rim: " + tab.name)
++		var icon := tab.find_child("CategoryIcon", true, false) as Control
++		var caption := tab.find_child("CategoryLabel", true, false) as Control
++		_check(tab.get_global_rect().encloses(icon.get_global_rect()) and tab.get_global_rect().encloses(caption.get_global_rect()),
++			"category icon and label fit selected button: " + tab.name)
++		_check(tab.size.y * output_scale >= 44.0, "category retains touch-sized target: " + tab.name)
+ 	if shape.x > shape.y:
++		var enclosure := menu.find_child("WardrobeEnclosure", true, false) as Control
++		var lower_gutter := (enclosure.get_global_rect().end.y - footer.get_global_rect().end.y) * output_scale
++		_check(lower_gutter >= 12.0, "Trying on strip leaves a visible ivory gutter above the outer wardrobe rim")
+ 		for tile: Control in menu._item_grid.get_children():
+ 			var badge := tile.find_child("ItemStatusBadge", true, false) as PanelContainer
+ 			var caption := tile.find_child("ItemPriceOrState", true, false) as Label

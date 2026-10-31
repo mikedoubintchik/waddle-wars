@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "date": "2026-10-16",
+  "version": "v5",
+  "role": "standalone_animation_comparison",
+  "status": "awaiting_user_visual_review",
+  "user_approved": false,
+  "preferred_predecessor": "A / Draft3",
+  "runtime_unchanged_hashes": {
+    "assets/art/characters/runner_penguin_v1.glb": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "scripts/characters/reviewed_penguin_gait.gd": "d1c2e5b3e1106fc2a4a034fc5a9e394336540f85d95ebf42b8775d023452801a",
+    "scripts/characters/reviewed_runner_penguin.gd": "a1de121731cea16742eae4865c4879963febbddae8c4ef69fce181bada1330a2"
+  },
+  "game_integration": false,
+  "deployed": false,
+  "drive_status": "not_uploaded_keep_all_local_originals",
+  "url": "http://127.0.0.1:60254/penguin-reference-v5-20261016/index.html",
+  "description": "Connected single-leg hip/foot endpoints, world-planted stance,25mm swing lift,100mm root travel/cycle,6degree support lean. No knee or rigid leg IK claimed.",
+  "kinematics": {
+    "frames_checked": 36,
+    "hip_anchor_max_error_m": 2.9802322387695312e-08,
+    "cap_endpoint_max_error_m": 4.2146848510894035e-08,
+    "rigid_toe_max_error_m": 0.0,
+    "actual_skinned_foot_min_z_m": 0.0,
+    "stance_world_drift_max_m": 0.0,
+    "leg_length_ratio_min": 0.813081118787353,
+    "leg_length_ratio_max": 1.0611380753465307,
+    "cap_ring_points_inside_body": 17424,
+    "cap_ring_points_checked": 17424,
+    "cap_centers_inside_all": true,
+    "axial_deformation_disclosed": true,
+    "mesh_geometry_materials_source_unchanged": true,
+    "passed": true
+  },
+  "browser_verified_rates": [
+    1,
+    2,
+    3
+  ],
+  "browser_loop_all_rates": true,
+  "browser_errors": [],
+  "studio_validation": {
+    "local_links_checked": 1390,
+    "output_hashes_checked": 2319,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": []
+  },
+  "original_frames": 36,
+  "fps": 30,
+  "duration_seconds": 1.2,
+  "comparison_resolution": [
+    1024,
+    640
+  ],
+  "files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/comparison-poster.png",
+      "bytes": 719735,
+      "sha256": "4066b336f4e3fbfa9ff988056873f4dc55bf0f3cb9c400209634df3a33ccca21"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/comparison-receipt.json",
+      "bytes": 2178,
+      "sha256": "2ab0b15bcaaa15c81eb6be332ba91abecdd3dd37976966ed1cf5c43ebf972673"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/comparison.mp4",
+      "bytes": 240897,
+      "sha256": "98e793e43a75ae2d8ae1f43740683d4c93fc93a4a66283fef27a5128aed3e82c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/connected_gait.py",
+      "bytes": 6918,
+      "sha256": "d653794df96d96276161ea29c8f55672750c8c823ae974a3f1c41b167cf3cdd8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/encode_reference.py",
+      "bytes": 2670,
+      "sha256": "10d854058d0253b9fb4b2c902b6b27d778fe7ec5140087969c5495d0e0c7edf6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-000.png",
+      "bytes": 376093,
+      "sha256": "f4521b72fd29896d8c32fcb107f61291df1cf243649d648ee3f073c7ef3086af"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-001.png",
+      "bytes": 376335,
+      "sha256": "352197d210b0f43cb7201718ae4408eac7a8eae4ca5829c6e84b021b0c7e5abe"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-002.png",
+      "bytes": 376294,
+      "sha256": "586e7cb43cadb2e9ef9e50749159676f432bf7a6e0417fdb93d4229db0239b4c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-003.png",
+      "bytes": 376269,
+      "sha256": "14feddf05bfcd48eb48e96f42d546a306c93610a8fef7a3e8f5d524690f73f26"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-004.png",
+      "bytes": 375862,
+      "sha256": "5088e36674c7591707ebb1d1865baba91e0189026be0da414bbf3b74844f3945"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-005.png",
+      "bytes": 375696,
+      "sha256": "486f9ee424e95bc45fde3a1ccb752c1165ae4cd520d5f2dedf8d5e2e291cbb87"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-006.png",
+      "bytes": 375507,
+      "sha256": "a6d59a9267794efe993fb9a40ee4ff1dd8561d99a6c1b0f7cd810c1048ead947"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-007.png",
+      "bytes": 375009,
+      "sha256": "8fe543e00a0cbb369c166dced565c9d7e24a9e0611095551d285eb08cd1988c3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-008.png",
+      "bytes": 374166,
+      "sha256": "70a86e8b12662ee6606874c46424408f294fe114a371f8697a98a65c49eb5c1c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-009.png",
+      "bytes": 374129,
+      "sha256": "6107097bfe082c535acc6e9e205588f0a5a478ef7f4b24702ac03c0e53ec0de8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-010.png",
+      "bytes": 373643,
+      "sha256": "1228d3345fd219c822457ecfaae8431637d1b8fc78962acda879a57812f46676"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-011.png",
+      "bytes": 373006,
+      "sha256": "d02571c45f8db96bce2a0dd104907937d62dde911099e60641126c226c2e0514"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-012.png",
+      "bytes": 372774,
+      "sha256": "7ac3531a89063753b927468745323ec513da56770517332d57db5bbc7610db8a"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-013.png",
+      "bytes": 373096,
+      "sha256": "866db2590e7f582b34c19a28d8fe084b756a9473cf3ac65736bfb2a72b19e8bd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-014.png",
+      "bytes": 373204,
+      "sha256": "916c84e4248668641e947c98faa68a5519ec36018978db3094abdf6992301621"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-015.png",
+      "bytes": 373604,
+      "sha256": "a000aba3104ee90abc949dfa2fae41d8159b82a60cc73e6b9ae3b38b1ef0cab0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-016.png",
+      "bytes": 373538,
+      "sha256": "95986547d125faaa2557a232da2dce8e0443e4e8294f3187e79fe342640aeeff"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-017.png",
+      "bytes": 374021,
+      "sha256": "8359afca5304d87ad06f83709590eae3f2eb5878244d5bf8052ebaed8f2d25b0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-018.png",
+      "bytes": 373890,
+      "sha256": "10ce36d7f727063862c9b9b8fe6f09522b079e0af7f98f4bcc07b49b1ce456c5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-019.png",
+      "bytes": 374031,
+      "sha256": "ee0db7cf6f28f6a022fd940874b895a71869b79a58f7e59bae7fc66c63a98041"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-020.png",
+      "bytes": 374006,
+      "sha256": "6f16268718166845cc5eead7a7fc684cc27094c8d4a6579015401c36b96f9fc3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-021.png",
+      "bytes": 373745,
+      "sha256": "7c51383cc4f7093903a9b149a129ee9853e71453b85a3b9e12403ab40542b8d5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-022.png",
+      "bytes": 373977,
+      "sha256": "fe0dbaabd79a1f01e8122cdc605d30e617a462bd40cf4f77c792da833d32cb87"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-023.png",
+      "bytes": 374132,
+      "sha256": "fc95afce1c0b2cacad77dc054e6996549feb6aa7407836ba5ff332bf06cb6505"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-024.png",
+      "bytes": 374779,
+      "sha256": "503b729db9606e678f19c3bfc684b569c78285e466b1752cc2164f6f809f6042"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-025.png",
+      "bytes": 375440,
+      "sha256": "c01c0b44d85e730ff481946c56e1b31b69f4a7acc381f82d82114bbec2083691"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-026.png",
+      "bytes": 375979,
+      "sha256": "18af55176cf9aad158d31bc371ca5ab5a4691d0ac9af3c36dc82a01d29d96b92"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-027.png",
+      "bytes": 376602,
+      "sha256": "04bc87c0f51813ed02907c7d335c44dd3d571afb6512eecfa570207f6c47a4b9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-028.png",
+      "bytes": 376606,
+      "sha256": "c4e3e883ae1e2fe65a2feee25503c87bcf8bb660753e1f7ca39a03d48ec42286"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-029.png",
+      "bytes": 377766,
+      "sha256": "cce43cdef0c8fb46ee2cf3259aede4958c2183775bf8fd3f7e0858443ae6988c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-030.png",
+      "bytes": 377649,
+      "sha256": "8e36a702ffd083d5eaec2c64910e36a65cabeba9bc934be09bb81be591903e46"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-031.png",
+      "bytes": 377567,
+      "sha256": "fd7326817fc53fc7e691f59efc2578c6b9c90e9a4671459543da5ab8bd012ea4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-032.png",
+      "bytes": 377864,
+      "sha256": "c8b42ffe1e01d3a3f7aca8aac28e52dc8db07c64953a50f6e5e23e179fbd6903"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-033.png",
+      "bytes": 377729,
+      "sha256": "7a18d5d2f1406f500017cdf6ea4b58becc2153529cfb50d6f80e92bdea1275f1"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-034.png",
+      "bytes": 376737,
+      "sha256": "d8df442cf3d12f372836d878495f0d2706e5e20b901c3efb20c4d19ed1bd63be"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-035.png",
+      "bytes": 376611,
+      "sha256": "c03829644b919d9fbcb84c3245dfbb335d254296eb3c97845dcf78fcd00a599b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/frames/rear-receipt.json",
+      "bytes": 54765,
+      "sha256": "ebe5f7c108adc55abe05cefff73730981330e7e3c95c79787fd2d7144dc974b5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/independent-kinematic-review.json",
+      "bytes": 4172,
+      "sha256": "35f15bd459401d49630ca2e52a04cbbe97db4e73c6075ea4f5b4cd5f05e2b212"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/kinematic-receipt.json",
+      "bytes": 53644,
+      "sha256": "1f448a1bcca88a49a6ff0649aa8eb1ec5af780e79bed7abd1ed373378e1eaa50"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/loop-render.log",
+      "bytes": 46064,
+      "sha256": "e96cded5eca6249ba7cd11b5f8a786022f8c983ca001ec77edcb8eb7ec09da43"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/manual-reference-review.json",
+      "bytes": 2168,
+      "sha256": "1a498b20b8a0901932bf8d4096c1cca683272deef0f3fe5d1298772ab5450555"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/poster.png",
+      "bytes": 376269,
+      "sha256": "14feddf05bfcd48eb48e96f42d546a306c93610a8fef7a3e8f5d524690f73f26"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/reference-receipt.json",
+      "bytes": 62490,
+      "sha256": "11cfd1a762778634eb72b62f82faf60797c0e2c3f0ca7f3bfa88dd4748cc474d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/render_reference.py",
+      "bytes": 9284,
+      "sha256": "dfee2ddcb7f227280a0bcb2b2a51efad7ce44638e2e0f2e753286197992a4777"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/studio-review.jpg",
+      "bytes": 337655,
+      "sha256": "1934ea18ead60a0258d0859c5ebac4bb97e8bc1b71c3d993cb539c62764ca563"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/studio-review.json",
+      "bytes": 1931,
+      "sha256": "843b740d1aeba7ef54baf89a98954328e6d2c4f7b254c6f04779231736b77fb7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/studio-validation.json",
+      "bytes": 424,
+      "sha256": "af0ae6b21ecc4e50b2ae90b9cdcb95642ea2e095d944a868ec51050f71143797"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v5/waddle-reference.mp4",
+      "bytes": 109607,
+      "sha256": "ecce9c2f27761205cae1d98185e1d92bc791369c6b0876dcdf3fe19109abc55b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/prepare_comparison_v5.py",
+      "bytes": 8806,
+      "sha256": "6bb9f3b119dc37babc164dfbaeb8a00766b4becda86ab69636980794b90a1846"
+    }
+  ],
+  "limits": [
+    "Discrete36-pose kinematic/mesh checks; not a physical balance simulation.",
+    "Axial leg shortening/extension measured0.813\u20131.061; foot itself stays rigid.",
+    "User motion approval pending; numeric correctness is not visual acceptance.",
+    "Original reference media and recipes retained locally; no Drive preservation claimed for these new drafts."
+  ]
+}

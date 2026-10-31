@@ -1,0 +1,82 @@
+{
+  "assignment_id": "WW-20261023-PLAYTEST-REVIEW",
+  "revision": "r1",
+  "worker": "/root/playtest_challenges",
+  "status": "no_material_defect_found_in_read_only_scope",
+  "created_at": "2026-10-23T21:02:07.773770+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "baseline": "build/web-prod-20261023/candidate-r2/project",
+  "hud_file_set_expected": "0a5e5c04aad3d20c6ab32d2113259d2816f12ba3f969615eb39024b631a500db",
+  "hud_file_hashes_match": true,
+  "reviewed_files": [
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "current_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "deployed_sha256": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "current_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "deployed_sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "current_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "deployed_sha256": null
+    },
+    {
+      "path": "tests/runner_end_fidelity_test.gd",
+      "current_sha256": "a6b726b4e4fe1427b607422c839b918c0d85a20054acd851aa4a67553449754b",
+      "deployed_sha256": null
+    },
+    {
+      "path": "tests/runner_repeat_menu_test.gd",
+      "current_sha256": "555ec306c255fcdf4b24d8f0a0f36bb75aff1897d7c38b81d6254b96619de7fd",
+      "deployed_sha256": null
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "current_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "deployed_sha256": null
+    },
+    {
+      "path": "tools/qa/chrome_reference_bridge.gd",
+      "current_sha256": "1e3b5dcaa1ed37b468b4e0e613959f5ffe0a6dd8be8f70e86b2f15d6ae0651f6",
+      "deployed_sha256": null
+    },
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "current_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "deployed_sha256": null
+    }
+  ],
+  "findings": [],
+  "reviewed_behaviors": [
+    "HUD bounded headline columns, text-width abbreviation/flooring, exact accessible values, Daily caption single line, vertical group alignment and relayout preservation.",
+    "Completed cumulative fish titles and receipt chips retain total wording; one-run wording remains distinct.",
+    "Daily menu fixed-course/finish versus endless copy, native action/accessibility names, measured content height and first-layout ordering.",
+    "QA customize_first_open forces a fresh scene through Home only when currently in wardrobe, then uses normal routing; it does not call item/category rebuilding. Existing artwork ready/timeout/draw-settle gates retained.",
+    "Added fit-route bodies validate against canonical CosmeticsDB IDs, including King mapped to body_midnight; existing isolated fixture restore mechanism retained."
+  ],
+  "coverage_assessment": [
+    "runner_feedback_hud covers owner 60m/433 values, common phone/desktop mappings, painted inset enclosure, glyph widths, stat vertical centers, large-value bounds and completed150-total wording.",
+    "runner_repeat_menu covers new Daily definition and control bounds at fresh first entry on phone/desktop/safe-area fixtures.",
+    "runner_end_fidelity asserts cumulative/one-run receipt caption distinction.",
+    "Bridge route/parser tests cover new allowed route and canonical fit mappings; actual first-entry artwork/layout evidence remains coordinator browser/native validation, not proven by static review."
+  ],
+  "limits": [
+    "No engine, import, export, browser or tests run for this assignment.",
+    "Deployed candidate omits tests and QA bridge. Bridge review limited to coordinator-declared this-pass delta; no exact before-copy exists. HUD/menu runtime compared directly against preserved deployed source.",
+    "Wardrobe implementation still editing during review and excluded. This report is not wardrobe acceptance.",
+    "Daily completed and clock-unavailable copy states not exercised by added fresh-entry menu assertion; no concrete defect established from source. Final visual/runtime acceptance remains pending."
+  ],
+  "cleanup": {
+    "processes_started": 0,
+    "browser_tabs_opened": 0,
+    "build_outputs_created": 0,
+    "writes": [
+      "docs/review/owner-playtest-fixes-20261023/code-review.json"
+    ]
+  },
+  "next_step": "Coordinator runs serialized affected checks and reviews frozen-source side-by-side evidence. No correction requested from this bounded source review."
+}

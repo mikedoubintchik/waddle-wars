@@ -1,0 +1,75 @@
+{
+  "total_passed": 1893,
+  "failed": 0,
+  "skipped": 0,
+  "failed_attempts": [
+    "footer-final",
+    "geometry-r1",
+    "geometry-r2",
+    "footer-final-r3",
+    "footer-final-r4"
+  ],
+  "limits": "Scoped native suites. No physical-device, billing or full pre-push claim.",
+  "prior_native_results": [
+    {
+      "case": "menu_composition_fidelity",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[menu-composition] 973/973 passed; 0 frames"
+      ],
+      "seconds": 6.56
+    },
+    {
+      "case": "wardrobe_preview_flow",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[wardrobe-preview] 170/170 passed; 0 captures; catalog 480/480"
+      ],
+      "seconds": 6.26
+    }
+  ],
+  "final_results": [
+    {
+      "case": "menu_composition_fidelity",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[menu-composition] 1012/1012 passed; 0 frames; scope=all-menus; touch_scaling_required=false"
+      ],
+      "seconds": 5.75
+    },
+    {
+      "case": "wardrobe_preview_flow",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[wardrobe-preview] 170/170 passed; 0 captures; catalog 480/480"
+      ],
+      "seconds": 3.94
+    }
+  ],
+  "windowed_touch": {
+    "exit_code": 0,
+    "errors": [],
+    "summary": [
+      "[wardrobe-touch-fixture] {\"display_server\":\"macOS\",\"logical_size\":[800.0,1422.0],\"menu_scale\":1.45,\"shape\":[540,960],\"touch\":true}",
+      "[wardrobe-touch-fixture] {\"display_server\":\"macOS\",\"logical_size\":[800.0,1733.0],\"menu_scale\":1.45,\"shape\":[430,932],\"touch\":true}",
+      "[wardrobe-touch-fixture] {\"display_server\":\"macOS\",\"logical_size\":[1920.0,1080.0],\"menu_scale\":1.0,\"shape\":[960,540],\"touch\":false}",
+      "[menu-composition] 711/711 passed; 0 frames; scope=wardrobe-only; touch_scaling_required=true"
+    ],
+    "seconds": 7.347864165960345
+  },
+  "touch_fixture": "macOS windowed Dummy renderer,711 wardrobe assertions,actualtouchscale1.45 at800x1422 and800x1733;desktop1.0. No captures.",
+  "design_kit": "pass 8sources/46bindings/2fonts/12assets",
+  "browser_failure": "Three rejected candidate attempts preserved. Final r4 independent phone and desktop reviews accepted."
+}

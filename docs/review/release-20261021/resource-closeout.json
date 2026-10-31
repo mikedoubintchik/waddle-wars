@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-21T07:36:27.641302+00:00",
+  "space_trigger_bytes": 15000000000,
+  "current_free_bytes": 14701371392,
+  "cache_cleanup_receipts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/receipt.json",
+      "sha256": "d20c850c6c1a87dbe4ce16703b4121492acf86eb694006dd64c43d3fd22f9238",
+      "bytes": 87284
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/gradle-cache-receipt.json",
+      "sha256": "e1f4f5a75ccd4aac2f1b9213a80b419bec2047c221da97362f5f3f4ca9b7fb47",
+      "bytes": 1242
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/older-gradle-cache-receipt.json",
+      "sha256": "9dd3df9adfa4ebd598107683e879e4f6cb06c248839c2cf9f6762e61e33c52b3",
+      "bytes": 990
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/final-cache-receipt.json",
+      "sha256": "d4fff4c7603d14fd459c31d69b7b41fb199f60c89c32a65ba3173cb75d113f16",
+      "bytes": 660150
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/android-import-cache-receipt.json",
+      "sha256": "295d3f4649e20710402631515952905c976070fdc81e3c0a6bd30f9ea8848946",
+      "bytes": 628558
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/storage-r6/old-ios-compiler-cache-receipt.json",
+      "sha256": "18a8fb1a9b461877dd634a15a98a05d299a89543c7151903475e9c7aa0d0156a",
+      "bytes": 1055
+    }
+  ],
+  "scope": "Cleanup occurred only during measured sub15GB conditions; old regenerable Android intermediates/Gradle caches and mapped legacy native import outputs. Current warm platform caches retained. No signed artifacts/source/visual evidence/current device saves deleted. See receipts for exact paths, logical bytes and preservation checks.",
+  "stopped": true,
+  "resources": {
+    "engines_builds": "finished",
+    "owned_local_servers": "8873 and8874 stopped, exit130 intentional KeyboardInterrupt",
+    "task_browser": "game unloaded; emulation reset; localhost Unmute Site selected; owned tab356889912 closed",
+    "native_devices": "Owned Android AVD and iOS QA41 shut down preserving current data",
+    "workers": "All assigned workers returned ownership"
+  },
+  "media_archive": "New media retained locally; GoogleDrive CURRENT unchanged; no media retirement",
+  "known_non_destructive_attempts": [
+    "Initial storage preflight identified export-generated XML hash changes; deletion deferred until retained successor matched",
+    "Old46intermediates path absent; assertion before deletion, no deletion",
+    "Gallery review invoked once from canonical checkout by mistake; failed missing iteration.json, no media mutation. Correct implementation checkout review validated32fresh frames."
+  ],
+  "stop_reason": "Bounded compiler-cache pass below15GB completed; APFS shared blocks freed only3.6MB from228MBlogical. No further builds active. Further cache work deferred to next necessary build; no broad cleanup search."
+}

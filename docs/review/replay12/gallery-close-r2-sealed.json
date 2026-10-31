@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch_id": "replay12-gallery-close-r2",
+  "platform": "qa",
+  "recipe": "Reuse registered current QA batch and one existing fallback; frozen replay12 preview export. Preserve prior evidence.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/replay12",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/replay12/final-gallery",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/replay12/hud-tests",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/replay12/hud-correction"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/replay12/gallery-close-r2-cleanup.json",
+  "sealed_utc": "2026-10-26T18:59:05.296358+00:00"
+}

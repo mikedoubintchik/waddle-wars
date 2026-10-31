@@ -1,0 +1,36 @@
+{
+  "status": "observed_producer_retention_gap_not_fixed_in_cleanup_scope",
+  "evidence": [
+    {
+      "plan": "/Users/ninja/Fun/waddle-wars/docs/review/pickup-gold12/build-sealed.json",
+      "current": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+      ],
+      "owned_output_count": 35,
+      "retirement_count": 0
+    },
+    {
+      "plan": "/Users/ninja/Fun/waddle-wars/docs/review/pickup-gold12/evidence-sealed.json",
+      "current": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+      ],
+      "owned_output_count": 35,
+      "retirement_count": 0
+    },
+    {
+      "plan": "/Users/ninja/Fun/waddle-wars/docs/review/pickup-gold12/visual-sealed.json",
+      "current": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+      ],
+      "owned_output_count": 35,
+      "retirement_count": 0
+    }
+  ],
+  "code_locations": [
+    "tools/storage/build_batch.py:454",
+    "tools/storage/build_batch.py:524"
+  ],
+  "finding": "Tracked old output is accepted when beneath a current/fallback root; producer plans retain broad parent and historical child paths while retire is empty. Cleanup-complete receipt therefore does not imply all superseded child generations archived/disposable.",
+  "required_correction": "Register immutable leaf batch generations with lifecycle state, protected pins and sealed preservation receipts; completion gate must dispose superseded generations or name a concrete pending preservation failure. Age cutoff selects only already-verified inactive disposable batches. Cleanup verifies unchanged identities/live pins, not repeated full archive/hash passes.",
+  "changes_performed": "None to runtime or storage tooling; report only."
+}

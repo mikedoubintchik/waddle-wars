@@ -1,0 +1,139 @@
+{
+  "candidate_runtime": "2aa136222dec4b8df253ab26a221d838627052aca6721b966f9ab5726a2cc8df",
+  "applicable_suites_passed": 18,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Affected native regression subset; not full prepush/device/billing gate",
+  "cold_import": "qa_shots/tests/waddle-wars-tests-44255-15471/import.log",
+  "reuse": "Same imported isolated project with recorded GDScript-only changes; relevant unchanged passes retained",
+  "cases": [
+    {
+      "suite": "menu_composition_fidelity",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/menu_composition_fidelity.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "runner_apparel",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/runner_apparel.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "runner_end_fidelity",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_end_fidelity.stdout.txt",
+      "summary": [
+        "[runner_end_fidelity] DONE: 220 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_pacing_calibration",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/runner_pacing_calibration.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "wardrobe_preview_flow",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/wardrobe_preview_flow.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "reviewed_runner_penguin",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/reviewed_runner_penguin.stdout.txt",
+      "summary": [
+        "[reviewed_runner_penguin] 333 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "reviewed_penguin_variants",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/reviewed_penguin_variants.stdout.txt",
+      "summary": [
+        "[reviewed_penguin_variants] 117 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_guidance_hud",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_guidance_hud.stdout.txt",
+      "summary": [
+        "[runner_guidance_hud] DONE: 320 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_feedback_hud",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_feedback_hud.stdout.txt",
+      "summary": [
+        "[runner_feedback_hud] DONE: 524 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_daily_challenge",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/runner_daily_challenge.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "one_more_run_bridge",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/one_more_run_bridge.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "chrome_reference_bridge",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r4/chrome_reference_bridge.stdout.txt",
+      "summary": [
+        "[chrome_reference_bridge] DONE: 606 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_repeat_play",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/runner_repeat_play.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "runner_repeat_play_ui",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_repeat_play_ui.stdout.txt",
+      "summary": [
+        "[repeat-play-ui] 46 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_repeat_menu",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_repeat_menu.stdout.txt",
+      "summary": [
+        "[runner-repeat-menu] DONE: 239 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "mission_map_progression",
+      "passed": true,
+      "source_evidence": "qa_shots/tests/waddle-wars-tests-44255-15471/mission_map_progression.stdout.txt",
+      "summary": []
+    },
+    {
+      "suite": "runner_retry_hud",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_retry_hud.stdout.txt",
+      "summary": [
+        "[runner_retry_hud] DONE: 72 passed, 0 failed"
+      ]
+    },
+    {
+      "suite": "runner_inrun_art",
+      "passed": true,
+      "source_evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/runner_inrun_art.stdout.txt",
+      "summary": [
+        "[runner_inrun_art] DONE: 292 passed, 0 failed"
+      ]
+    }
+  ]
+}

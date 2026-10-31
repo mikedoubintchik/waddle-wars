@@ -1,0 +1,71 @@
+{
+  "assignment_id": "WW-REL-FOUNDER-FIXTURE",
+  "revision": 1,
+  "status": "frozen_nonengine_checks_passed_native_fixture_pending",
+  "recorded_at_utc": "2026-10-21T05:35:27.730949+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changes": {
+    "qa_binding": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_candidate_v1.json",
+    "browser_fixture": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/founder_candidate_browser_test.gd"
+  },
+  "file_sha256": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_candidate_v1.json": "b45d46fe3871201eeb2969af89e9191f376403bd244289d98a67bc729c9fc3ed",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/founder_candidate_browser_test.gd": "bbcc1d464eedfafaa0227a6c031b5b157dd2e8714341aca73c9d3526e751ddde"
+  },
+  "original_binding": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/founder-binding-before.json",
+    "sha256": "5739592f0564a90d8b8cc5401167b54e7f074f5aa259a51f29e7cfffbe8c816b",
+    "preserved_exact_bytes": true
+  },
+  "repins": {
+    "scripts/runner/runner_player.gd": {
+      "before": "272cd813e83510866204f48befd7c1f7b5f5c4fe48dcbf834af21e17f11da178",
+      "after": "d069433988aacea3af242c94ab40db8b1d4e402995cbdfa975104d12dcd52336"
+    },
+    "scripts/runner/runner_game.gd": {
+      "before": "ca90add7c5fc16450739f272e3cf36872d897e0d6bd404ea0503241f59d35971",
+      "after": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+    }
+  },
+  "acceptance_evidence": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json",
+    "source_freeze": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/source-freeze-r3.json",
+    "source_freeze_sha256": "7d4fb73e91a9748c04f210a074334eece58745359c1b3cdcaae4b4b4dfa1124b",
+    "matches_accepted_receipt": true,
+    "accepted_runtime_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e"
+  },
+  "diagnosis": "All20 source entries checked: exactly runner_player.gd and runner_game.gd stale after accepted one-more-run work. Both current hashes match pinned accepted source-freeze-r3. All5 reference entries and all11 Candidate.SOURCE_SHA256 strict guard entries match unchanged. Browser fixture ignored rejected binding, continued into dependent assertions, dereferenced null candidate during catch and never reached quit.",
+  "failure_handling": "Check binding/preview setup once, record actual failure reason, then cleanup host and fixture nodes, check save/restoration, restore QA opt-in and exit1. Successful path keeps all prior assertions. Catch assertion additionally short-circuits null candidate as false. Setup failure cannot masquerade as a pass or wait for outer timeout.",
+  "checks": {
+    "python_unit_command": "python3 -m unittest discover -s tools/qa -p 'test_founder_candidate_export.py' -v",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "actual_source_validation": "founder_candidate_export.validate_source(R) passed including all strict source/import policies",
+    "static_assertions": "Only two manifest values changed; source/reference/strict pins all match; both early-return guards and cleanup order verified",
+    "diff_check": "passed",
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "native_test_runs": 0
+  },
+  "unchanged_limits": {
+    "candidate_only": true,
+    "production_ready": false,
+    "owner_visual_approval": "pending",
+    "authored_portrait_fidelity": false,
+    "runtime_shop_integration": "deferred; no new approval",
+    "strict_helper_sha256": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+    "binding_limits": [
+      "Unreleased isolated appearance candidate. No ownership/catalog/price/restore/refund integration.",
+      "Reviewed rig remains rear-oriented without authored face. Explicit front preview uses existing procedural Emperor geometry; not portrait fidelity or full-angle authored completion.",
+      "Silver scalp marking visually unaccepted; cannot establish front-face fidelity.",
+      "Owner motion approval and physical-phone/performance evidence remain pending.",
+      "Ordinary gameplay, save, economy, rig, approved cadence and shared source resources must remain unchanged."
+    ]
+  },
+  "required_coordinator_checks": [
+    "Run founder_candidate_test and founder_candidate_browser_test against corrected snapshot.",
+    "Run negative browser-fixture attempt in isolated copy with deliberately stale pin: expected prompt exit1, retained FAIL output, no Nil dereference/harness timeout, QA opt-in restored; do not treat expected negative exit as a passing candidate."
+  ],
+  "cleanup": "Only standard unit-test synthetic temporary folders removed. No engine/browser/build/source-cache cleanup. Changed-source ownership returned; original binding retained."
+}

@@ -1,0 +1,550 @@
+{
+  "assignment_id": "WW-REL-ANDROID-SMOKE-PLAN-r1",
+  "status": "ready_recipe_not_executed",
+  "created_at_utc": "2026-10-21T06:10:41.989636+00:00",
+  "scope": "Report only; no engine/build/emulator/ADB/browser actions; no new device, erase, cleanup or source edit.",
+  "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+  "runtime_sha256": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+  "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47",
+  "observed_candidate_state": "android_unsigned_building",
+  "candidate_ready_gate": "Wait for receipt state android_upload_artifact_verified_offline; require version1.1.0/build47/source hash above and rehash exact artifact. Do not read incomplete AAB as accepted. Final artifact hash remains null until completed.",
+  "signed_aab_sha256": null,
+  "authority": {
+    "virtual_required": "LAUNCH_RUNBOOK.md:44 and README.md:90\u2013105 require owner-selected simulator/emulator smoke on source-equivalent current build. Previous build observations do not pass current47.",
+    "physical_waiver": "LAUNCH_RUNBOOK.md:44 explicitly: Physical phone testing is waived, not passed. README.md:323 repeats waiver and stop device polling. Do not create a fresh physical-device prerequisite for internal upload.",
+    "later_scope": "iOS accounts enabled is a later explicit exception; Android remains free_offline_mvp with native accounts disabled. Runbook historical no-account line applies to Android here, not a reason to disable iOS account configuration. Actual billing/Founder acceptance remains deferred; this smoke does not activate them.",
+    "post_upload": "Verify exact47 internal-track processing/availability. Play-delivered signature and16KB runtime are distinct outstanding evidence, not provided by debug-signed derivative or API35 ARM64 alone. Existing prior launch receipt explicitly retained these limitations."
+  },
+  "minimal_build_strategy": "Adapt preserved build45 AAB-to-universal-APK recipe to47. Build46 parity/publication receipts reused same native source family but are historical; no old script executed unchanged. Generate no new Godot export. Existing debug signer preserves installed QA saves when certificate matches.",
+  "historical_inputs": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/avalanche-reference-fix-20261016/prepare_android_110_qa.py",
+      "sha256": "d9b55a3e2680067aeecf3d0e64ad284029d003f47ed68b4c03f2749f7f3c9c9c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/avalanche-reference-fix-20261016/android-110-smoke-receipt.json",
+      "sha256": "8def6007aba3c6b78be9af2380b0948b79530e4fafd736c4eb7fcb30b30b83dc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/avalanche-reference-fix-20261016/android-110-qa-derivative.json",
+      "sha256": "1fe5a97af7a3099829ec6d5c126493837459fc02297579715969817b4047c3a8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/visual-archive/2026-10-17-android-web-hotfix-parity.json",
+      "sha256": "09a0139edce99a9967350e5f35dbe20cdce7d8b8ab6417b165125e3f5a1b9184"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/visual-archive/2026-10-17-android46-production-publication.json",
+      "sha256": "30855583df05fb2bde5bab4d87071e0e8b896c5d95dfe8704c5c2541e1fe0aa4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/LAUNCH_RUNBOOK.md",
+      "sha256": "501376a855bf938c056294863e17760c98049e9df9a1ede93a0f8527c75bfebc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/README.md",
+      "sha256": "1fbb19cb4ecd474c4ac64cd05df3497445c4734035ea86f813461abeb7731809"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/launch.py",
+      "sha256": "cafaacb736c336028e747b4399d4cad4ca47fa4dbb837c58f7de35af5ada8cc8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/README.md",
+      "sha256": "6991a9b9a9dbcb72b2849c2806992b50ee4014422c434364007cc26280ba1909"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.json",
+      "sha256": "aa44d1f7570471aa89a5303edadd2aa7b49c9af2a0766da126c87863e0250467"
+    }
+  ],
+  "historical_debug_cert_sha256": "4d17616e7a6590ffee73f0eae6d68434e8b85bf5ff4589e1758d467416c0ab83",
+  "signer_rule": "Verify new APK cert and installed APK cert match; historical cert is supporting evidence, not current installed-state proof. If mismatch, stop; never uninstall/clear current data.",
+  "tools": {
+    "jdk": "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+    "sdk": "/Users/ninja/Library/Android/sdk",
+    "bundletool": "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+    "debug_keystore": "/Users/ninja/Library/Application Support/Godot/keystores/debug.keystore",
+    "godot_editor_settings": "/Users/ninja/Library/Application Support/Godot/editor_settings-4.7.tres",
+    "default_bundletool_debug_keystore": "/Users/ninja/.android/debug.keystore"
+  },
+  "confirmed_read_only_inputs": {
+    "configured_debug_keystore_exists": true,
+    "existing_bundletool_default_debug_keystore_exists": true,
+    "avd_ini_exists": true,
+    "avd_config_exists": true
+  },
+  "derivative": {
+    "output_directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1",
+    "directory_creation": "Create only after candidate ready; require directory absent or existing empty owned directory. Preserve failed outputs; never overwrite.",
+    "python_recipe": "from pathlib import Path\nimport subprocess,zipfile,json,hashlib,re,os\nROOT=Path('/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars');base=ROOT/'build/release-20261021/android-smoke-r1';c=Path('/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47');r=json.loads((c/'receipt.json').read_text());assert r['state']=='android_upload_artifact_verified_offline';assert r['build_number']==47 and r['version']=='1.1.0';assert r['source_sha256']=='dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48';assert base.is_dir();assert (Path.home()/'.android/debug.keystore').is_file()\naab=c/r['artifact']['path'];jdk=Path('/Applications/Android Studio.app/Contents/jbr/Contents/Home');sdk=Path('/Users/ninja/Library/Android/sdk');bundle=Path('/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar')\ndef sha(p):\n with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nassert sha(aab)==r['artifact']['sha256'];apks=base/'release-47-qa.apks';generic=base/'qa-47-universal-staging.apk';final=base/'android-47-native-qa.apk';assert not any(p.exists() for p in [apks,generic,final])\nwith (base/'bundletool-47-qa.log').open('w') as f:subprocess.run([str(jdk/'bin/java'),'-jar',str(bundle),'build-apks','--bundle='+str(aab),'--output='+str(apks),'--mode=universal'],stdout=f,stderr=subprocess.STDOUT,check=True,timeout=180)\nwith zipfile.ZipFile(apks) as z:\n with z.open('universal.apk') as src,generic.open('xb') as out:\n  import shutil;shutil.copyfileobj(src,out)\nwith zipfile.ZipFile(aab) as z,zipfile.ZipFile(generic) as apk:\n for entry in z.namelist():\n  prefix='assetPackInstallTime/' if entry.startswith('assetPackInstallTime/assets/') else ('base/' if entry.startswith(('base/lib/','base/assets/')) else None)\n  if prefix and not entry.endswith('/'):\n   dest=entry[len(prefix):]\n   with z.open(entry) as f,apk.open(dest) as g:assert hashlib.file_digest(f,'sha256').hexdigest()==hashlib.file_digest(g,'sha256').hexdigest(),dest\nsettings=Path('/Users/ninja/Library/Application Support/Godot/editor_settings-4.7.tres').read_text();values={}\nfor name in ['debug_keystore','debug_keystore_pass']:\n m=re.search(r'^export/android/'+name+r'\\s*=\\s*(\".*\")$',settings,re.M);assert m,name;values[name]=json.loads(m[1])\nenv=os.environ.copy();env['WW_ANDROID_QA_KEYSTORE_PASSWORD']=values['debug_keystore_pass'];apksigner=sdk/'build-tools/36.1.0/apksigner';assert apksigner.is_file()\nlisted=subprocess.run([str(jdk/'bin/keytool'),'-list','-v','-keystore',values['debug_keystore'],'-storepass:env','WW_ANDROID_QA_KEYSTORE_PASSWORD'],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=180)\naliases=re.findall(r'^Alias name:\\s*(.+)$',listed.stdout,re.M);assert len(aliases)==1\nvalues['debug_keystore_user']=aliases[0]\nwith (base/'47-apk-sign.log').open('w') as f:subprocess.run([str(apksigner),'sign','--ks',values['debug_keystore'],'--ks-key-alias',values['debug_keystore_user'],'--ks-pass','env:WW_ANDROID_QA_KEYSTORE_PASSWORD','--key-pass','env:WW_ANDROID_QA_KEYSTORE_PASSWORD','--out',str(final),str(generic)],env=env,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=180)\nwith (base/'47-apk-verify.log').open('w') as f:subprocess.run([str(apksigner),'verify','--verbose','--print-certs',str(final)],stdout=f,stderr=subprocess.STDOUT,check=True,timeout=180)\nsubprocess.run([str(sdk/'build-tools/36.1.0/zipalign'),'-c','-P','16','4',str(final)],check=True,stdout=subprocess.DEVNULL)\ndef payload(p):\n with zipfile.ZipFile(p) as z:return {x.filename:hashlib.sha256(z.read(x)).hexdigest() for x in z.infolist() if not x.is_dir() and not x.filename.startswith('META-INF/')}\nbefore=payload(generic);assert payload(final)==before\nreceipt={'source_aab':str(aab),'source_aab_sha256':sha(aab),'source_artifact_verified_offline':True,'apk':str(final),'apk_sha256':sha(final),'qa_signer':'Existing Godot debug key, preserving installed app save data','release_signer_unchanged':True,'payload_entries_unchanged_by_qa_signing':len(before),'payload_fingerprint':hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest(),'signature_and_16k_alignment_verified':True,'not_a_play_delivered_apk':True}\n(base/'android-47-qa-derivative.json').write_text(json.dumps(receipt,indent=2)+'\\n');print(json.dumps({'apk':str(final),'payload_entries':len(before),'verified':True}),flush=True)\n\nassert sha(aab)==r['artifact']['sha256'], 'signed source AAB changed'\n",
+    "recipe_usage": "Coordinator may execute this report field as Python after preparing fresh output directory. No invocation occurred here. Each build/sign subprocess bounded180s. Password read only into memory from existing Godot debug settings, passed solely through child environment WW_ANDROID_QA_KEYSTORE_PASSWORD; never argv/log/report. keytool lists public alias/certificate into captured memory. Do not print values/settings/environment.",
+    "default_debug_key_note": "bundletool build-apks default staging signature uses existing ~/.android/debug.keystore; assert file already exists to prevent automatic key generation. Final APK is re-signed with separately configured existing Godot debug key. If default key inaccessible, stop rather than generate new one.",
+    "payload_gate": "All assetPackInstallTime/assets plus base/lib and base/assets entries byte-match corresponding universal APK entries. Re-signing must leave every non-META-INF ZIP entry hash unchanged. Signed source AAB hash unchanged before/after. Full signed AAB verifier remains its release gate.",
+    "outputs": [
+      "release-47-qa.apks",
+      "qa-47-universal-staging.apk",
+      "android-47-native-qa.apk",
+      "android-47-qa-derivative.json",
+      "bundletool-47-qa.log",
+      "47-apk-sign.log",
+      "47-apk-verify.log"
+    ],
+    "not_play_delivered": true
+  },
+  "device": {
+    "avd": "WaddleWarsPlayBillingQA_20261011",
+    "ini": "/Users/ninja/.android/avd/WaddleWarsPlayBillingQA_20261011.ini",
+    "config": "/Users/ninja/.android/avd/WaddleWarsPlayBillingQA_20261011.avd/config.ini",
+    "device_model": "pixel_9_pro",
+    "api": 35,
+    "abi": "arm64-v8a",
+    "image": "system-images/android-35/google_apis_playstore/arm64-v8a/",
+    "recorded_PlayStore_enabled": "no",
+    "boot_state": null,
+    "boot_state_owner": "Coordinator queries once; no device command was run by this assignment.",
+    "when_stopped_argv": [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/launch.py",
+      "--enable-metal-argument-buffers",
+      "--avd",
+      "WaddleWarsPlayBillingQA_20261011"
+    ],
+    "when_running": "Reuse current emulator. Do not launch competing process or stop/relaunch merely to apply workaround. If graphics fail and workaround absent, record exact failure before separate bounded existing recipe.",
+    "known_workaround": "Existing launch.py enables host GPU/Metal argument buffers, no snapshot load/save, no audio,2048MiB/four cores. It creates no AVD and wipes no userdata. Verify actual MoltenVK log says Descriptor sets binding resources using Metal3 argument buffers or Metal argument buffers if workaround used. This is a local diagnostic workaround, not physical or official emulator certification."
+  },
+  "commands": [
+    {
+      "id": "inventory",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "devices",
+        "-l"
+      ],
+      "timeout_seconds": 10,
+      "note": "Select existing emulator only; do not operate physical devices or create another AVD."
+    },
+    {
+      "id": "virtual_identity",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "getprop",
+        "ro.kernel.qemu"
+      ],
+      "timeout_seconds": 10,
+      "require_stdout": "1"
+    },
+    {
+      "id": "avd_name",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "timeout_seconds": 10,
+      "require_contains": "WaddleWarsPlayBillingQA_20261011"
+    },
+    {
+      "id": "boot",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "timeout_seconds": 10,
+      "require_stdout": "1",
+      "bounded_wait": "If booting, repeat only within120s total boot bound; no wipe/recreation retry."
+    },
+    {
+      "id": "api",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "timeout_seconds": 10,
+      "expected": "35"
+    },
+    {
+      "id": "abi",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abi"
+      ],
+      "timeout_seconds": 10,
+      "expected": "arm64-v8a"
+    },
+    {
+      "id": "window",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "wm",
+        "size"
+      ],
+      "timeout_seconds": 10,
+      "note": "Read geometry; do not change display size/density."
+    },
+    {
+      "id": "existing_package",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "dumpsys",
+        "package",
+        "com.blubberandbyte.waddlewars"
+      ],
+      "timeout_seconds": 15,
+      "note": "Retain installed version, firstInstallTime, lastUpdateTime and signer information if present; no clear/uninstall."
+    },
+    {
+      "id": "existing_apk_path",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "pm",
+        "path",
+        "com.blubberandbyte.waddlewars"
+      ],
+      "timeout_seconds": 10,
+      "note": "If installed, pull reported base.apk to evidence and compare public signer certificate before update."
+    },
+    {
+      "id": "pull_existing_apk",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "pull",
+        "<EXACT_REPORTED_BASE_APK_DEVICE_PATH>",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1/installed-before.apk"
+      ],
+      "timeout_seconds": 60,
+      "conditional": "Only installed package; preserves device bytes."
+    },
+    {
+      "id": "existing_signer",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/build-tools/36.1.0/apksigner",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1/installed-before.apk"
+      ],
+      "timeout_seconds": 30,
+      "conditional": "Only installed package; compare against final QA derivative cert. Never uninstall on mismatch."
+    },
+    {
+      "id": "new_apk_identity",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/build-tools/36.1.0/aapt2",
+        "dump",
+        "badging",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1/android-47-native-qa.apk"
+      ],
+      "timeout_seconds": 30,
+      "require_package": "com.blubberandbyte.waddlewars",
+      "require_version_code": "47",
+      "require_version_name": "1.1.0"
+    },
+    {
+      "id": "install_update",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "install",
+        "-r",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1/android-47-native-qa.apk"
+      ],
+      "timeout_seconds": 120,
+      "require_stdout": "Success",
+      "note": "Preserves current saves. No -d, pm clear, uninstall, or fresh userdata. On signature mismatch stop."
+    },
+    {
+      "id": "installed_readback",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "dumpsys",
+        "package",
+        "com.blubberandbyte.waddlewars"
+      ],
+      "timeout_seconds": 15,
+      "require_version_code": "47",
+      "require_version_name": "1.1.0"
+    },
+    {
+      "id": "resolve_launcher",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "cmd",
+        "package",
+        "resolve-activity",
+        "--brief",
+        "com.blubberandbyte.waddlewars"
+      ],
+      "timeout_seconds": 15,
+      "note": "Use returned component in launch argv; do not infer activity name."
+    },
+    {
+      "id": "start_retained_logcat",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "logcat",
+        "-v",
+        "threadtime",
+        "-T",
+        "1"
+      ],
+      "timeout_seconds": 600,
+      "background": "Capture until owned smoke completes; terminate only this log collector. Do not logcat -c. Retain app-relevant errors and timestamps."
+    },
+    {
+      "id": "cold_force_stop",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "am",
+        "force-stop",
+        "com.blubberandbyte.waddlewars"
+      ],
+      "timeout_seconds": 10,
+      "note": "Cold app process only; saves retained, no app data erase."
+    },
+    {
+      "id": "cold_launch",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "<RESOLVED_COMPONENT>"
+      ],
+      "timeout_seconds": 30,
+      "note": "Observe title/menu within120s total. am start timing is activity launch, not gameplay startup proof."
+    },
+    {
+      "id": "frame",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "timeout_seconds": 15,
+      "note": "Write raw stdout bytes to a fresh dated PNG; inspect before choosing tap targets. Capture final evidence once source/checks complete."
+    },
+    {
+      "id": "tap",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "input",
+        "tap",
+        "<CURRENT_SCREEN_X>",
+        "<CURRENT_SCREEN_Y>"
+      ],
+      "timeout_seconds": 10,
+      "note": "Use only targets observed on current emulator screenshots/UI. Do not replay old fixed coordinates."
+    },
+    {
+      "id": "swipe",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "input",
+        "swipe",
+        "<X1>",
+        "<Y1>",
+        "<X2>",
+        "<Y2>",
+        "180"
+      ],
+      "timeout_seconds": 10,
+      "note": "Test left/right, upward jump, downward slide inside observed run view; verify actual character/action response rather than event counters alone."
+    },
+    {
+      "id": "pause_escape",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "input",
+        "keyevent",
+        "111"
+      ],
+      "timeout_seconds": 10,
+      "note": "Historical valid emulator Pause path; also verify visible touch Pause target where available."
+    },
+    {
+      "id": "home_resume",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "shell",
+        "input",
+        "keyevent",
+        "3"
+      ],
+      "timeout_seconds": 10,
+      "note": "Home then launch resolved existing activity again; verify live app resumes without fatal errors."
+    },
+    {
+      "id": "logcat_readback",
+      "argv": [
+        "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+        "logcat",
+        "-d",
+        "-v",
+        "threadtime",
+        "-T",
+        "2000"
+      ],
+      "timeout_seconds": 30,
+      "note": "Supplement retained live collector. Do not clear prior logs."
+    }
+  ],
+  "minimal_smoke_sequence": [
+    {
+      "item": "current package and cold start",
+      "accept": "Installed1.1.0(47), retained existing save visible, title/menu renders then Waddle Run loads. Record device/OS/build/source/APK SHA and startup observations; no timing claim without measured start/end."
+    },
+    {
+      "item": "runner controls and lifecycle",
+      "accept": "Observe left/right lane response, jump airborne, slide prone, pause/resume, natural results and one Retry. Verify return Base Camp, Home/resume, then force-stop/relaunch preserving observed fish/progression. One bounded natural run plus retry is enough; do not repeat unchanged scenarios."
+    },
+    {
+      "item": "one alternate path",
+      "accept": "One existing race/tutorial path opens and responds; do not expand to all modes or new tests."
+    },
+    {
+      "item": "portrait/landscape",
+      "accept": "Inspect both existing supported orientations/safe edges, primary controls and navigation reachable. Use current emulator rotation control; record prior rotation and restore after if changed. No global display reconfiguration."
+    },
+    {
+      "item": "policies and offer boundaries",
+      "accept": "Open current Feedback, privacy and support entry points; observe intended destination then return, without sending feedback. Android has no account/payment acquisition entry; earned fish shop may remain. No purchase/account mutation."
+    },
+    {
+      "item": "diagnostics",
+      "accept": "Retain screenshots/motion where useful and app logs. Fail on FATAL EXCEPTION/ANR/SCRIPT ERROR/parse/resource/Vulkan pipeline/shader failures or malformed graphics. Prior host pcmWrite audio limitation may be disclosed, never counted physical-speaker pass."
+    }
+  ],
+  "orientation_optional_exact_argv": {
+    "read_accelerometer": [
+      "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+      "shell",
+      "settings",
+      "get",
+      "system",
+      "accelerometer_rotation"
+    ],
+    "read_rotation": [
+      "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+      "shell",
+      "settings",
+      "get",
+      "system",
+      "user_rotation"
+    ],
+    "set_manual": [
+      "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+      "shell",
+      "settings",
+      "put",
+      "system",
+      "accelerometer_rotation",
+      "0"
+    ],
+    "landscape": [
+      "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+      "shell",
+      "settings",
+      "put",
+      "system",
+      "user_rotation",
+      "1"
+    ],
+    "portrait": [
+      "/Users/ninja/Library/Android/sdk/platform-tools/adb",
+      "-s",
+      "<VERIFIED_EXISTING_EMULATOR_SERIAL>",
+      "shell",
+      "settings",
+      "put",
+      "system",
+      "user_rotation",
+      "0"
+    ],
+    "restore": "Restore both exact previously observed values afterward; if setting originally absent, delete only the temporary setting. Prefer existing emulator UI rotation if already suitable; never change resolution/density."
+  },
+  "stopping_rules": [
+    "No install until signed candidate/payload/signature/alignment gates pass.",
+    "Never uninstall, pm clear, wipe-data, recreate AVD, downgrade package, reset purchases or replace a signer.",
+    "On missing boot/graphics/input/signer prerequisite, record exact blocker and stop dependent smoke; one evidence-supported diagnostic only, no generic retry loop.",
+    "Do not use emulator observations to close physical-device, Play signing,16KB runtime, billing or owner Founder motion approvals.",
+    "Preserve active emulator data, signed AAB, APK derivative, logs and required evidence. No storage cleanup while >=15GB free."
+  ],
+  "checks_performed": [
+    "Read prior launch/waiver contracts and build45/46 receipts; current release state and candidate source metadata.",
+    "Read existing AVD ini/config and signer path existence only; no device state queried.",
+    "Adapted prior AAB derivative recipe in report text; AST parse passed. No build invoked."
+  ],
+  "actual_checks_passed": null,
+  "actual_device_duration_seconds": null,
+  "cleanup": "None; no engine/device/browser process or temporary source copy created."
+}

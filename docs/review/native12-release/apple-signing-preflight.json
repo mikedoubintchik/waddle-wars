@@ -1,0 +1,8 @@
+{
+  "state": "ios_private_key_access_verified",
+  "identity_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+  "compile_exit": 0,
+  "codesign_exit": 0,
+  "verify_exit": 0,
+  "ready_for_codesign": true
+}

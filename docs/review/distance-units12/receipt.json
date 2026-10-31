@@ -1,0 +1,51 @@
+{
+  "assignment": "WW12-DISTANCE-UNITS",
+  "status": "distance_fix_complete_locally; unrelated_baseline_HUD_failures_open",
+  "source_fingerprint": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a",
+  "qa_source": "c34a5b00fd75dee49258d246fcb28b9fb305df5e0251b3698b06b03bec4d73dd",
+  "pck": "3a12a32313bb11fdeade2d5472e68594d29cb5cab7d91e706a516036e81e7b81",
+  "cause": "Width-dependent abbreviation flips between m/km as proportional digits change.",
+  "fix": "Fixed1000m threshold; deterministic magnitude-based precision; exact accessible metres retained.",
+  "checks": {
+    "distance_regression": {
+      "passed": 10,
+      "failed": 0,
+      "sweep": "each metre0\u201320000 at212px and218px; plus extreme values"
+    },
+    "red_baseline": {
+      "passed": 6,
+      "failed": 4,
+      "expected": true
+    },
+    "broader_hud": {
+      "passed": 528,
+      "failed": 3
+    },
+    "baseline_broader_hud": {
+      "passed": 528,
+      "failed": 3
+    },
+    "known_failure": "daily target does not overlap mission panel fails identically before and after formatter change; separate existing layout issue, not waived for release"
+  },
+  "visuals": {
+    "fresh": 10,
+    "retained": 124,
+    "supplemental_km_fixture": 2,
+    "pending": 0,
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/distance-units12/comparison/index.html",
+    "label": "Browser QA1120m metric fixture, actual shipping formatter; phone touch emulation"
+  },
+  "attempts": [
+    "Import-cache reuse safely fell back due import settings mismatch; one final export.",
+    "Broader HUD failures reproduced on unchanged baseline; build failure reconciled.",
+    "Comparison directory creation omission corrected; failed metadata batch reconciled."
+  ],
+  "cleanup": "All batches complete; browser/server closed; unique evidence retained; no broad deletion.",
+  "release": "Not deployed; release readiness blocked by existing3 Daily Trail layout failures.",
+  "changed_files": {
+    "scripts/ui/runner_hud.gd": "7580a520b370e4c0a2f09ba0210dcfb2a6ce2c270c795545ed2b5f5fb424ae23",
+    "tests/runner_distance_units_test.gd": "c52e7db52dda7284e3fd501453c4e27b52b0e4ad9acdb97fee1017f1c6a5aec1",
+    "tests/runner_distance_units_test.tscn": "c00d490ac21f2cc31483372a9c6b220fd24f87c23f010d512903551d4c80711c",
+    "tools/qa/chrome_reference_bridge.gd": "93c94d066e31d4c02c0d8e3526d81b2b34c7f6d2b7262e7472f29dd4a48f12dc"
+  }
+}

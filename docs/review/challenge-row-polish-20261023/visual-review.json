@@ -1,0 +1,1404 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-20261023-CHALLENGE-WARDROBE-REVIEW",
+  "assignment_revision": "r1",
+  "reviewed_candidate_revision": "final-r2",
+  "reviewer": "/root/playtest_challenges",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "runtime_fingerprint": "0cf1a6628fb11b486857fb8e27f22999567d1c130a34e9e299a543734a2172cf",
+  "export_source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+  "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+  "capture_request_sha256": "c778c6fa7da24301b49df6e061b3b9bcb2311932cbc9ab5ea168ec7e2a1ff062",
+  "evidence_root": "qa_shots/challenge-row-polish-20261023",
+  "disposition": "accepted_with_documented_reference_adaptations",
+  "blocking_findings": [],
+  "summary": {
+    "accepted_images": 66,
+    "desktop": 33,
+    "mobile": 33,
+    "unique_originals_visually_inspected": 55,
+    "exact_byte_duplicates": 11,
+    "result": "Final corrected header, ownership badges and outfit footer preserve the approved wardrobe hierarchy/material family. No clipped live wording, giant card, footer overlap or opaque-surface escape found across the scoped catalogue.",
+    "comparison_scope": "Actual full-page final originals compared with the pinned desktop and phone references for page-relative scale, spacing, navy type, snowy ivory materials, ownership state and containment. This is visual fidelity acceptance of a native live UI adaptation, not pixel-equivalence to painted reference lettering."
+  },
+  "references": [
+    {
+      "path": "qa_shots/challenge-row-polish-20261023/references/wardrobe-desktop.png",
+      "bytes": 2371504,
+      "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae"
+    },
+    {
+      "path": "qa_shots/challenge-row-polish-20261023/references/wardrobe-phone.png",
+      "bytes": 2383033,
+      "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248"
+    }
+  ],
+  "preliminary_review": {
+    "disposition": "correction_needed_before_full_batch",
+    "source_fingerprint": "d06fee2b67bc3af82c4051d1febfb13252e4d0249f8955bf8a6bf067a302db80",
+    "pack_sha256": "87770a420d285b8c3ccd14c090716c4e000106582cc194298eb5848aa629e60c",
+    "images": [
+      {
+        "path": "originals/desktop/customize.jpg",
+        "sha256": "3628078ce0368f2d77fb2bfb074192b07129ceccb82f22f494b380ac24e38d64"
+      },
+      {
+        "path": "originals/desktop/equipment_hat_beanie.jpg",
+        "sha256": "427dbcfd62c36b2b557d36814d0ced11bbeb34421a970688510cfd10eb65c971"
+      }
+    ],
+    "findings": [
+      {
+        "component": "footer",
+        "finding": "Helper line sits against the lower material edge.",
+        "owner_already_correcting": true
+      },
+      {
+        "component": "header",
+        "finding": "PENGUINS title remains smaller and flatter than approved reference at equivalent page width; strengthen existing dimensional navy treatment and scale."
+      },
+      {
+        "component": "owned",
+        "finding": "Correct check icon and broad pill geometry restored, but face is dark forest green/flat and ownership text small versus the brighter dimensional green reference."
+      }
+    ],
+    "passed": [
+      "No giant cards in these two desktop views",
+      "Item titles and badges stay contained",
+      "Per-item equip wording remains explicit"
+    ],
+    "pending": "Corrected final captures; no acceptance granted.",
+    "resolution": "The two preliminary originals were not accepted. Final-r2 enlarges and adds depth to the header, replaces flat dark ownership pills with brighter painted material and larger outlined live text, and groups the footer title/helper with clear interior spacing.",
+    "superseded_acceptance": false
+  },
+  "final_observations": [
+    {
+      "component": "Header",
+      "result": "Larger navy PENGUINS lettering and its dark edge restore hierarchy relative to the approved header. Icon/title group, Back and fish balance stay inside the snowy ivory face on desktop and phone."
+    },
+    {
+      "component": "Ownership and price badges",
+      "result": "Desktop Owned/Equipped/Trying on states use broad bright-green painted pills, clear white checks and stronger live lettering. Price badges use the related blue material with aligned fish/count groups. Text distinguishes states independently of color."
+    },
+    {
+      "component": "Trying on footer",
+      "result": "Hanger, live title and helper now form one clear group inside the ivory footer. Equip each item to keep it stays on one readable helper line in the reviewed phone states. Reset remains separated; no overlap with carousel dots or page bottom."
+    },
+    {
+      "component": "Long-content and fixture states",
+      "result": "Research Headset, Emperor's Crown, Rainbow Scarf, Snowflake Trail, four-digit prices and two-item previews remain contained. Existing equipment and unaffordable previews retain explicit state/action wording."
+    },
+    {
+      "component": "First-view composition",
+      "result": "All reviewed full pages contain their active controls without scrolling or the previously reported giant empty cards. This assessment concerns the captured settled states; no new cold-load or interaction test was performed by this reviewer."
+    }
+  ],
+  "reference_adaptations": [
+    {
+      "id": "native-live-text",
+      "note": "Godot live font/shadow/edge treatment approximates the dimensional navy family; painted reference letter contours, bevels and specular highlights are not pixel-identical. Badges use existing painted material with live text/checks instead of baking reference text into images."
+    },
+    {
+      "id": "phone-cards",
+      "note": "Approved phone reference uses portrait-only thumbnails without Owned/name/price labels inside each card. Final phone catalogue intentionally preserves this distinction; selected item name/action and persistent outfit guidance carry live state."
+    },
+    {
+      "id": "persistent-guidance",
+      "note": "Save-for reward strip, current wallet/item data, per-item equip instruction and Reset are functional additions/adaptations absent from some reference compositions. They reduce the phone hero's share of the page while preserving visible controls and safe spacing."
+    },
+    {
+      "id": "pre-existing-thumbnail-padding",
+      "note": "Phone species thumbnails retain the pre-existing flat-blue band below their width-fitted portraits, unlike the reference's filled near-square thumbnails. Recorded as known out-of-scope reference deviation; no new style iteration or false exact-match claim."
+    }
+  ],
+  "verification": {
+    "actual": [
+      "Inspected 55 unique final original images.",
+      "Matched 11 additional route images by exact SHA-256 to inspected originals.",
+      "Verified all 66 sidecars report ready with empty error and the same final-r2 export PCK/source fingerprint.",
+      "Verified capture-request runtime identity and every reviewed image hash after the completed matrix became available."
+    ],
+    "not_performed": [
+      "No engine, browser, input interaction, capture, export or runtime/source modification.",
+      "No physical-device, billing, cold-load or animation-performance claim.",
+      "HUD/gameplay captures remain coordinator-owned; this receipt accepts wardrobe routes only."
+    ]
+  },
+  "images": [
+    {
+      "path": "originals/desktop/customize.jpg",
+      "sha256": "de3c9865e9dfc5133fe81ea8bb794f9480e0b73d22571856c59ba40b01bfd67b",
+      "bytes": 283694,
+      "sidecar_sha256": "9e1bf8f28aa6931ca9530c968e4e4b2998b794fc03dba1150002214dd86d26b2",
+      "route": "customize",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:28:28.605Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/customize_insufficient.jpg",
+      "sha256": "337ded2bd6ae00eb47fd0058a482ad967457297cfc8820bdd97b932584a3f938",
+      "bytes": 285657,
+      "sidecar_sha256": "9a047c9580b7ecabc28583ee4e31c97297592ea828b30bcb645599c225fdbccc",
+      "route": "customize_insufficient",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:16.839Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/customize_trails.jpg",
+      "sha256": "ca19462bd9d7b711ecfb7655f6100b004735b62f07ebba28bdeaa821dc939f23",
+      "bytes": 284441,
+      "sidecar_sha256": "09fb87c4addb59b498d6abfea6a986d21675e2b3cb6b7322f1a112ac73b94a75",
+      "route": "customize_trails",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:15.636Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "5698fcfa13be7894ce92119aa7562591d04a95f13d82491fad7f2c30ac12a3cf",
+      "bytes": 283272,
+      "sidecar_sha256": "8155246c61149f5c420d4bb065a679918cb67573175f46bf8fe0245d2c9c8fbb",
+      "route": "equipment_body_adelie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:20.439Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "8915e7eb98ba6e8e66d17bb150ddabb7ffdac519c4280e9276cc795eba74bd36",
+      "bytes": 278737,
+      "sidecar_sha256": "224e1e896ae78bfdc164fe354e53d9d3fde7f6cce3fcc1ea46454f5238520780",
+      "route": "equipment_body_chinstrap",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:23.212Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_classic.jpg",
+      "sha256": "de3c9865e9dfc5133fe81ea8bb794f9480e0b73d22571856c59ba40b01bfd67b",
+      "bytes": 283694,
+      "sidecar_sha256": "8d6287357605b11e6b8143ee8d4f52446667d96de01ab144d2cb14d916cd2924",
+      "route": "equipment_body_classic",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:19.162Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/customize.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "5536f17c880f732801510b5ee1ca0eddda7628d2923ae81e767b71ef9d3038de",
+      "bytes": 281930,
+      "sidecar_sha256": "f414696b0eb8777c81baeb4c8179fbf90a10d99a16fa5be52a33157f28657844",
+      "route": "equipment_body_gentoo",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:21.956Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "f8fad43ee7e300b906c9da07eebb5a365b9792bf819da32885d3128bd289928f",
+      "bytes": 286991,
+      "sidecar_sha256": "a183f52576a287e174066edfa20e6cf02ebfbeb9da3fded5545e91429a0a5db4",
+      "route": "equipment_body_macaroni",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:35.632Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "32ef983fef69195dbdf8fcf5095c66060bf810f072591de7362635b6afb3647f",
+      "bytes": 276109,
+      "sidecar_sha256": "fee671c56d2c39e67d1564749d00af5778a05adbcd3e1d53eface69ac58ac0cc",
+      "route": "equipment_body_midnight",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:25.729Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "32c5df8ed829db46035c12e9a01deaaef0245e697f7c296254b89f5ae5077b73",
+      "bytes": 287688,
+      "sidecar_sha256": "8834439bd62ffe74257b99d35603c50efc5eea0782b8478b62b6b6d5c67addd2",
+      "route": "equipment_body_rockhopper",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:27.319Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "1b4d207e905df50915c3ab08af9e7f386c6e14eb0fe68bd6334e85eac2992370",
+      "bytes": 276570,
+      "sidecar_sha256": "72072ce931992a9adfdc88b69d348e2ba79fa8ce1b4d328d5bcd2424faf46e71",
+      "route": "equipment_body_snowy",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:24.421Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_body.jpg",
+      "sha256": "de3c9865e9dfc5133fe81ea8bb794f9480e0b73d22571856c59ba40b01bfd67b",
+      "bytes": 283694,
+      "sidecar_sha256": "4e0b4824560d65b01e8bad6f1f304cc63d3797c023d85dbf8c30a0546961db32",
+      "route": "equipment_category_body",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:17.905Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/customize.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "34503f4202ebc674842989583103a603dc23e3f76484c47e4ddc0d7701f13eb7",
+      "bytes": 286061,
+      "sidecar_sha256": "d3eec26d1a5edb74c20a979dc218a83530a29e3c6dcd40ecf93598bd7006df94",
+      "route": "equipment_category_goggles",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:43.456Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_hat.jpg",
+      "sha256": "f77eafeeadb8e2e97cfe268bd6981f4e50cfb4c724c24b5f2775dc5ff187cad0",
+      "bytes": 280896,
+      "sidecar_sha256": "39e43c79e51c8ad7058835abe5ba4da43ffc99dd8f3de4079d69ea9d81248dd8",
+      "route": "equipment_category_hat",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:36.706Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "346d5ef64ea8927a063f700b283a62f66ed68c6dbf60ba4187985207dd21b74f",
+      "bytes": 283029,
+      "sidecar_sha256": "79628e95f9e287e999a79866d2229a564844a146c0511a460d3d50e9a73dc470",
+      "route": "equipment_category_scarf",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:48.566Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_category_trail.jpg",
+      "sha256": "e0f6f34b11087ef7fd275306894a4d30861254c858b7f1703679239e4f7138d1",
+      "bytes": 279999,
+      "sidecar_sha256": "7deca6691eb784e1fc599b8dbf9ba225d583e0b39ada8498c40a2b9ec63767dd",
+      "route": "equipment_category_trail",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:05.458Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "68aece7dfc13acde45832c5929666ce426b3bf095d2f42aa5696d4739ebe7350",
+      "bytes": 286394,
+      "sidecar_sha256": "8bd7aabf2046e32dd3e1141958a1cf78aea6d184263a2e8894dcd32313ccbe4f",
+      "route": "equipment_goggles_aviator",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:47.307Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "34503f4202ebc674842989583103a603dc23e3f76484c47e4ddc0d7701f13eb7",
+      "bytes": 286061,
+      "sidecar_sha256": "d955c24c296c75c1b6b1b142e91172b21151ac33c1ec9acb77986adff55ee0e3",
+      "route": "equipment_goggles_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:44.676Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "42e0858fe262dd4060432785e0fa39b3ac98782dbe4bd3808bc0bebd0602fb3c",
+      "bytes": 286892,
+      "sidecar_sha256": "f5b1a32034ca2159afb5a388def4d29ae09d98e117fb5d29c43291ea9ded6845",
+      "route": "equipment_goggles_ski",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:46.006Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "5b47e74565d81ca3582eca40ce28a3a83fbe3bb4b5ffa751bfa193f5d0c30a17",
+      "bytes": 284485,
+      "sidecar_sha256": "9b01127335f60aa6def4e9811f166625864c090580784c9a87a5ea01d99af8b5",
+      "route": "equipment_hat_beanie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:28:29.970Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "ec7d3d4d0bad431b2a953d73cfab2131406aea2d467606879b1c847ced073e66",
+      "bytes": 287900,
+      "sidecar_sha256": "349930442d7465a381408779cba3e5ab3675a924d13bf490736b7286f7263b94",
+      "route": "equipment_hat_crown",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:42.195Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "db3ddded889caacc472b8034369d6de39c0dcc9657702c44e56ecf410184aceb",
+      "bytes": 283017,
+      "sidecar_sha256": "a33a99695a9efb5d8e96521811b431521b9ef09b5fe0cbf99b588e5b52925277",
+      "route": "equipment_hat_earwarmers",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:39.273Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "80beab4aec0a81bc130b853261302e0c2ed27a5f85d1ad014bd896bd99d5cd72",
+      "bytes": 287267,
+      "sidecar_sha256": "1c1c140164173b6ff00420b0b43e9c8d09eb3aad63698a42c9612570db2493b3",
+      "route": "equipment_hat_headset",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:40.638Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_hat_none.jpg",
+      "sha256": "f77eafeeadb8e2e97cfe268bd6981f4e50cfb4c724c24b5f2775dc5ff187cad0",
+      "bytes": 280896,
+      "sidecar_sha256": "3fb0eff197074cbe2eb90158fd8dd6ae9af38d8696dd519968ab0c623eb710cb",
+      "route": "equipment_hat_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:37.940Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/equipment_category_hat.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "2e7b0ab8a8b5b3ca20aba9655074310333dda12836a3501a4cd51ca978b5e715",
+      "bytes": 283287,
+      "sidecar_sha256": "8827e2d9693381a3c8c18314f3fdcfceb781af1e698ceeaba9fe167af7fa7627",
+      "route": "equipment_scarf_bowtie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:53.360Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "346d5ef64ea8927a063f700b283a62f66ed68c6dbf60ba4187985207dd21b74f",
+      "bytes": 283029,
+      "sidecar_sha256": "515a4e17cb6bbeea5bc6e2fa34e0dd31162f5e90c2870bb82d2b8bf081fafc2d",
+      "route": "equipment_scarf_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:49.655Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "8549ba857441dec97c6928ed5cf262be57e72595442d15d7cc814654919be04c",
+      "bytes": 291152,
+      "sidecar_sha256": "7768109426841af2bd40ad023fb336cd933ad11b80ce9e00ee213010ba5becc3",
+      "route": "equipment_scarf_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:52.119Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "bb351673a01ec5891cb88e7492c4a46d48663086190b91bd8959dd455e1804f9",
+      "bytes": 290254,
+      "sidecar_sha256": "87f2551c4d5a8483489e08d6d0ee6cfc78fbf3a7816fca906805f6b07d840a82",
+      "route": "equipment_scarf_red",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:29:50.790Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "482cf2422f20af98df562d64f01015929b7b54c492b293cc744f85bbb272a849",
+      "bytes": 278051,
+      "sidecar_sha256": "9a742ad3b9934f276bb4a014e0dbcd96ae23d2499706b1c3683aa813657a9216",
+      "route": "equipment_trail_aurora",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:10.258Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "b901eef29cfead5ba521cd2b78018951ad5c836b911e992a9c0f2a13e06315d5",
+      "bytes": 277884,
+      "sidecar_sha256": "b4d4cc983b64379175184de6430a202316dd6bbfe5f4f033b200f945f0e80dfd",
+      "route": "equipment_trail_fish",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:09.052Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_none.jpg",
+      "sha256": "e0f6f34b11087ef7fd275306894a4d30861254c858b7f1703679239e4f7138d1",
+      "bytes": 279999,
+      "sidecar_sha256": "592bd1782663ab3d495c4ed20874cfd7db3f38e2d1c2a2a15b2fb61b6c6d8cc2",
+      "route": "equipment_trail_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:06.656Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/desktop/equipment_category_trail.jpg"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "70d961d1337cacc49bc8cb7b4824654e5d333516ce8d339e7b458c906f7f1e58",
+      "bytes": 279060,
+      "sidecar_sha256": "c5a1fc33206bf34246213f207b4a344921f5deb7e32081a117c38dccffed4e97",
+      "route": "equipment_trail_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:11.479Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "8c0940dbba787259c001f21cd06e7c7db7bdf517d11294a7e6c72a10517dc720",
+      "bytes": 279716,
+      "sidecar_sha256": "7f1efce09936e91f0b060eab06b7cdabdec45815a62000c8f6ffcb3779ad039d",
+      "route": "equipment_trail_snowflake",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:30:07.808Z",
+      "canvas": [
+        1280,
+        720
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize.jpg",
+      "sha256": "759e9a6ec7a7c66fb71ddb703ae704b8907a41f7ca6f90d1f63ebea0fd55b377",
+      "bytes": 157984,
+      "sidecar_sha256": "48715d2c38b6c8f63bb1d7f1c22dc45b04b49169e9c1d297029c4f64df67e346",
+      "route": "customize",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:32:35.879Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize_insufficient.jpg",
+      "sha256": "bea275632e210a6defa9f18f28a01b16e1c8e9ae6086f3421abaf85087a3e4ee",
+      "bytes": 156040,
+      "sidecar_sha256": "7e134c59999f7b41d409d0e6b3040b0ce6b5c376a191de5ab3563300374966de",
+      "route": "customize_insufficient",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:18.142Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/customize_trails.jpg",
+      "sha256": "afa6c7be1273cdc2195961ab54748f4f074c4f9e1d2c8770a1552fb4c84f813f",
+      "bytes": 156041,
+      "sidecar_sha256": "c94474773c4852fac0b9b052b9b9650793acfa8593e0eea54ed342158ef2a171",
+      "route": "customize_trails",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:17.013Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "80115480405fa36b4713e51367eb1b4512db8a9952cb1a558531f1c32623d2f2",
+      "bytes": 155271,
+      "sidecar_sha256": "f44ae093f919af8852e7522c3604f90b51f4f7608aa810a2c36a9c9dd31975a4",
+      "route": "equipment_body_adelie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:21.771Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "593a68c510d83e02eeaf3103860ca6795c11dd6815cc58a8381c9d70d39938ff",
+      "bytes": 153858,
+      "sidecar_sha256": "3d2e13d6d91635df79d3a8ff38bcb5453911ac3e8b3e99259fe5c87681d28b63",
+      "route": "equipment_body_chinstrap",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:24.369Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_classic.jpg",
+      "sha256": "0fb9a782886e23e180bc8a9adabbb787d348bf9b01478e5887276b1ef38e0b3a",
+      "bytes": 156673,
+      "sidecar_sha256": "9d02d80d8e416b3251e6dcb5dc9581ba2fb26c7ecb886a7ba359c5182985de88",
+      "route": "equipment_body_classic",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:20.470Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "f537e4a30cdb5bce7b25db2db877ec5fbd0678f5f0e26e742375e771d03dd5ed",
+      "bytes": 154888,
+      "sidecar_sha256": "2b1e03a555c2c9d2180da2e6d6f64ada5b988389c67438e8acca8e8b5cf2c320",
+      "route": "equipment_body_gentoo",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:23.081Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "3317a9adb23c6575e9843a1fc4bb905d09305699d6076cd85e2a35df6dc440df",
+      "bytes": 157626,
+      "sidecar_sha256": "df9ad3fe545770e623355c665454a8b619176b82e89c0ccd57a9f622561f1873",
+      "route": "equipment_body_macaroni",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:29.763Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "c7aed6d7f3a7f8f5dd0e175e7e7d74f008c2514a84c3259abcf370b834844270",
+      "bytes": 152017,
+      "sidecar_sha256": "1e0b20294d9dcb41d89e92618e9ff694516d54e67059058a536001e302777d4f",
+      "route": "equipment_body_midnight",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:26.980Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "3505e38962a5a9a810652f7a00365539fbbfe32be430f7c538ff91f70beb660c",
+      "bytes": 158057,
+      "sidecar_sha256": "183d53584c4cb0a7479eba06abc67abbfabc513b7386711c2f9de61c31d1d6bb",
+      "route": "equipment_body_rockhopper",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:28.262Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "b6d83fc48fdd3b21f16c56aac5ad53ad9e9092e0467fc3b23328982dc7a7e965",
+      "bytes": 152823,
+      "sidecar_sha256": "f0353f2709162449fcdea64236bbc8fc15fa7e4d44fe558d7417de2863ae281f",
+      "route": "equipment_body_snowy",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:25.663Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_body.jpg",
+      "sha256": "0fb9a782886e23e180bc8a9adabbb787d348bf9b01478e5887276b1ef38e0b3a",
+      "bytes": 156673,
+      "sidecar_sha256": "086aecaf6f88d4db73d480dbe9222fcd5d8327becba639a18d84afb25c4af44d",
+      "route": "equipment_category_body",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:19.247Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/mobile/equipment_body_classic.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "9f9b6b9e5f759cb360846a85adfc5015ddc845ef124eeb4f842ff5ccb3b4311e",
+      "bytes": 154937,
+      "sidecar_sha256": "da5f717758c530dbf1a1035493f89545d462d6b91eddacd47cf3fc2c2661bb7c",
+      "route": "equipment_category_goggles",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:08.298Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_hat.jpg",
+      "sha256": "f8b7dff76eaf618f63e547f4084366a24ea534b89ea2fed918c7f03839eda2a4",
+      "bytes": 155677,
+      "sidecar_sha256": "c907180643e2c79c9b30881f4ee082dd3213e1d57f9f39b6677a94871f9f0143",
+      "route": "equipment_category_hat",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:30.829Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "3e8b258f28f188ff920b6cc7ef8b43f27cd2e1d224d351281d7af465d96eb4b4",
+      "bytes": 156118,
+      "sidecar_sha256": "550b61bf02acff021bdb7d3349881bd9228240dccb5060d0497c2d8c1858c015",
+      "route": "equipment_category_scarf",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:13.172Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_category_trail.jpg",
+      "sha256": "88723f733e0aa164b8c8181455c80e0b4796a35acb452bd13773b07c7a8223d9",
+      "bytes": 154726,
+      "sidecar_sha256": "4d82b8e5bc6aa443f722420325fdc8b2263fac77f5e16e7eac52489941c2be8b",
+      "route": "equipment_category_trail",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:19.164Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "3e21e3f7e2856073fc53e13ee863b2bf813e5a305fb4738543a00fa672ef97c8",
+      "bytes": 154914,
+      "sidecar_sha256": "bf13cf0290e1750989c31e23454492ed29c820e5299193fcec8d7505ac057244",
+      "route": "equipment_goggles_aviator",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:11.914Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "9f9b6b9e5f759cb360846a85adfc5015ddc845ef124eeb4f842ff5ccb3b4311e",
+      "bytes": 154937,
+      "sidecar_sha256": "db8ea517886b78c4b07bec01bae56b6c28943c46daba066534628084cab7b3ee",
+      "route": "equipment_goggles_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:09.348Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/mobile/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "134905051d727120ec09688b4e793c2647de4ead3cbff48c1a9c8d0c6423d35f",
+      "bytes": 155089,
+      "sidecar_sha256": "d9b57433682d2a3dcadd85b00ac20dbc89cc7a65cfcb8ef546f55960adff2e97",
+      "route": "equipment_goggles_ski",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:10.637Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "f0ea01a7ea55813394b115ac0f9ce5e3b2c871aa37938c2500d2f14b9038ec0f",
+      "bytes": 157992,
+      "sidecar_sha256": "284f86b507603e8edd89bb5ca084ff4d8a2915380ed7b0286520cddacce98542",
+      "route": "equipment_hat_beanie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:32:36.961Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "be8dc7d03eef587f1dcff4476e62479ec05b66932249f8a8089133deab7b82ee",
+      "bytes": 157927,
+      "sidecar_sha256": "834b75d436cca87160889621c1b781fbe8084695057a85cb238fc497ba152010",
+      "route": "equipment_hat_crown",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:07.263Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "2b7aace1c3e2c7793399b0b4df416861670ec7cf3e4436dc87b779b2394ca3d8",
+      "bytes": 156605,
+      "sidecar_sha256": "ad16532d4d923201f1177266c1e5095d337396c40b574e55d193f4fc2e247b2f",
+      "route": "equipment_hat_earwarmers",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:33.189Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "b55d6eb65e0bfe6a13c577a862b615e169194b59f6998837f9c26a203ed5c10d",
+      "bytes": 157576,
+      "sidecar_sha256": "ac99f19912caf305d35e06465f08935ecf43565ddbf64e83952d6769cfe4be78",
+      "route": "equipment_hat_headset",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:34.514Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_hat_none.jpg",
+      "sha256": "f8b7dff76eaf618f63e547f4084366a24ea534b89ea2fed918c7f03839eda2a4",
+      "bytes": 155677,
+      "sidecar_sha256": "bc36d36e1bd9bafeefa407f64f9e3a6c633a8d202dd99e122d1ef5a00fa96e6c",
+      "route": "equipment_hat_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:33:31.893Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/mobile/equipment_category_hat.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "e078403b407ed7059ed10aaaf39326619ae879e250d674b96da9b4934a9697ab",
+      "bytes": 155611,
+      "sidecar_sha256": "c3fc223fe82efce7c99d85096deb7818ed308bd655ccafc51eff13a0fe54f147",
+      "route": "equipment_scarf_bowtie",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:18.131Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "3e8b258f28f188ff920b6cc7ef8b43f27cd2e1d224d351281d7af465d96eb4b4",
+      "bytes": 156118,
+      "sidecar_sha256": "909623c8482312109d704ed2f7a900dd865e9d6d946ff871353f08df9e77724e",
+      "route": "equipment_scarf_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:14.417Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/mobile/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "0d0c851b0a0b9c73fec3b9a701b649074d75c946c9b01a18c580bd69d74f9c8e",
+      "bytes": 159889,
+      "sidecar_sha256": "c2af998746641b1ba08191870324caa1e1e7f1255c7e1939605f23979bf12e0d",
+      "route": "equipment_scarf_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:17.005Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "0cbdfc6ca7b9a36195624df098fa6d53bf9ef2cfec1f615ea8eaee28226af248",
+      "bytes": 158220,
+      "sidecar_sha256": "6d65f31f64b067898a624f9ebcc08527c73fb7f56412cdf1f3464e69675b2d15",
+      "route": "equipment_scarf_red",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:15.707Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "01eafd936f771cc8db8884e19ae1a9c7614694a9828707d6bc92fc2bb7c35310",
+      "bytes": 153809,
+      "sidecar_sha256": "1b0df39a5b9a4214c11ef6097f8a64749be1a48d9beafbb4e572d0f6d4d6f154",
+      "route": "equipment_trail_aurora",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:23.571Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "331b3e5cb5f0f97a2f60eae992703777875346e90fccb9111aaa2e07607d589c",
+      "bytes": 154296,
+      "sidecar_sha256": "aaa189e53191fc041a4a5f4046f2e0ae943fdaba2017f81b9eae03d77bd9c00e",
+      "route": "equipment_trail_fish",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:22.540Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_none.jpg",
+      "sha256": "88723f733e0aa164b8c8181455c80e0b4796a35acb452bd13773b07c7a8223d9",
+      "bytes": 154726,
+      "sidecar_sha256": "d017cd04357441a5d83d50e8f32c8f8f23d024f6aad116a8d53b334f0b554f6f",
+      "route": "equipment_trail_none",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:20.214Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "sha256_identical_to_visually_inspected_original",
+      "duplicate_of": "originals/mobile/equipment_category_trail.jpg"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "f23ab8ef3724d9d24c0a102559d4806c21a785eed6f5e3a6a8be4c5fe78bd97a",
+      "bytes": 154005,
+      "sidecar_sha256": "94de4ce8da937872f6639c159311184f6013d9f81f3b21054350e23d2df7a151",
+      "route": "equipment_trail_rainbow",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:34.333Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    },
+    {
+      "path": "originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "d111c88ca74d1e73d4c5c0fd5b813b5ae09b14f4e3b631e0abd8225e6eb5b330",
+      "bytes": 154832,
+      "sidecar_sha256": "3e192b9e4db2a42efac5564125d72e6077e0233dbe53681815c7a4fb55f99a3b",
+      "route": "equipment_trail_snowflake",
+      "status": "ready",
+      "error": "",
+      "capture_utc": "2026-10-23T22:34:21.298Z",
+      "canvas": [
+        430,
+        932
+      ],
+      "safe_insets": "Vector4(24, 24, 24, 24)",
+      "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+      "source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+      "disposition": "accepted",
+      "review_method": "original_visually_inspected"
+    }
+  ],
+  "cleanup": {
+    "created_files": [
+      "docs/review/challenge-row-polish-20261023/visual-review.json"
+    ],
+    "temporary_files": [],
+    "screenshots_or_references_generated": 0,
+    "original_media_preserved": true,
+    "runtime_mutations": false,
+    "batch_cleanup": "Coordinator-owned."
+  }
+}

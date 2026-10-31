@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "snapshot_id": "waddle-visual-archive-20261013",
+  "status": "published_readback_and_full_restore_verified",
+  "completed_utc": "2026-10-13T16:38:21.871907+00:00",
+  "folder_id": "1V7ycQVQfm1BnPgstLSaC7qvKf8WhLVDu",
+  "folder_url": "https://drive.google.com/drive/folders/1V7ycQVQfm1BnPgstLSaC7qvKf8WhLVDu",
+  "current": {
+    "bytes": 5233,
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "sha256": "e614a58ce4b8e8f58b91428c9b7f9a6b6bbdb357b61afe3e529a8eb5dda38480",
+    "verified_utc": "2026-10-13T16:35:07.560441+00:00"
+  },
+  "readable_guide": {
+    "status": "readable_derived_google_doc_content_verified",
+    "drive_id": "1SIOjmelcmEho2lDOghc95U4go_b8npJ7wPZkEz4pFX8",
+    "source_sha256": "e614a58ce4b8e8f58b91428c9b7f9a6b6bbdb357b61afe3e529a8eb5dda38480",
+    "paragraphs_verified": 34,
+    "links_verified": 12,
+    "note": "Drive browser upload imported Markdown into a native Google Doc. Exported text and hyperlinks match; not claimed byte-identical to Markdown. Raw Markdown CURRENT has separate byte verification."
+  },
+  "publication_files": [
+    {
+      "name": "verified-bundle-receipt.json",
+      "sha256": "b37c749bc595dd8d587998b1cce6420695716b7f5567bd6ad60f5e57491620f1",
+      "bytes": 275126,
+      "drive_id": "1NUF84V4lSv7NnNeiANldFQPWH4Pk3gD4",
+      "status": "verified"
+    },
+    {
+      "name": "archive-index.json",
+      "sha256": "2d00322eccc2a8477c4bfed7034ea928aa8eb8a20a174a3b28a5fed061f23c37",
+      "bytes": 660144,
+      "drive_id": "1iWP43uiB44yvnaT8m-DowceZdHA0TeWi",
+      "status": "verified"
+    },
+    {
+      "name": "Waddle-Visual-Archive-20261013-restore-kit.zip",
+      "sha256": "e7d7317d3d95b6832b61654959e82bb51404a089c1ba00d7626e962540f799ff",
+      "bytes": 270653,
+      "drive_id": "1byc1l2S4eC1pbdAoavzFLMlO48TJJ5bN",
+      "status": "verified"
+    }
+  ],
+  "bundles": [
+    {
+      "key": "Waddle-Visual-Archive-20261013-part01.zip",
+      "sha256": "f6b11cae224be04f77d6c5fa093ba8510ed289ca4add4635644bb11ae3eeac9e",
+      "bytes": 53253646,
+      "drive_id": "17k3_NbDju5kBJxFuylUhQMQrnVL25kqx",
+      "verified_utc": "2026-10-13T16:18:40.605326+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part02.zip",
+      "sha256": "ad2312e0230e00f2722f9ffe51b9634d77b570d4857013742a51ff8fe1bb43e6",
+      "bytes": 53880340,
+      "drive_id": "1xDfoF4VmVAnJ3LIUyPB8R-QPpFqIOOVN",
+      "verified_utc": "2026-10-13T16:19:36.330567+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part03.zip",
+      "sha256": "5677792d27e5cf6abae5eefb0802c9b8ef5c518ceefb1afee929ce53c9067566",
+      "bytes": 52204760,
+      "drive_id": "1SVFXPdK9DuJ8DHbBejTRz9c_qAVB5OQX",
+      "verified_utc": "2026-10-13T16:19:39.955768+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part04.zip",
+      "sha256": "8e1acfcae6eb85e464bb6139d62a7ddd1fd1dbaab64789bba583546efa68d9fa",
+      "bytes": 53487318,
+      "drive_id": "1Mv8RMPKFLPKYOFyV3iBfhtbhQYnLtcJg",
+      "verified_utc": "2026-10-13T16:20:34.045100+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part05.zip",
+      "sha256": "8d2b30cc0476a9ed572eab29c4f8e597a8eb3c71ccb0823cc628a4d0fc4f480e",
+      "bytes": 51904590,
+      "drive_id": "1DjE_qAn7rZVk94e3Nz-7W32YnAnAJkcH",
+      "verified_utc": "2026-10-13T16:20:14.492775+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part06.zip",
+      "sha256": "a71147b12380e5f11a4a86e94dedb96ae38e11dfce94b64e37bcaa32aea9aef0",
+      "bytes": 54343654,
+      "drive_id": "1ER_b7yYdXgaV38R_iJFSGQlYjbtYU8te",
+      "verified_utc": "2026-10-13T16:21:17.125789+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part07.zip",
+      "sha256": "6aff1f4b5ff6d329aafa60b188b521ebd33596e878228e67d77cdee2ebf300de",
+      "bytes": 53969207,
+      "drive_id": "1bDyMwvl-GcZRDJW6yXaWccTYl4uDy3Tz",
+      "verified_utc": "2026-10-13T16:25:28.422362+00:00"
+    },
+    {
+      "key": "Waddle-Visual-Archive-20261013-part08.zip",
+      "sha256": "6a1993f02e65d467bbcbc3fc0deeff2825fa53eb6e33045379540282fdd50f03",
+      "bytes": 26735105,
+      "drive_id": "1p5l9Xj3jxbVUI23jMcFbkAgX9Z68zsNN",
+      "verified_utc": "2026-10-13T16:25:28.498648+00:00"
+    }
+  ],
+  "summary": {
+    "logical_paths": 1327,
+    "logical_bytes": 715146484,
+    "unique_objects": 1222,
+    "unique_object_bytes": 571324551,
+    "bundles": 8,
+    "bundled_objects": 1149,
+    "reused_drive_objects": 73,
+    "reused_object_bytes": 147504135,
+    "all_remote_content_readbacks_verified": true,
+    "dated_catalogue": {
+      "date": "2026-10-09",
+      "pages": 67,
+      "desktop_views": 67,
+      "mobile_views": 67,
+      "status": "complete_dated_catalogue"
+    },
+    "latest_contact_sheets": {
+      "date": "2026-10-12",
+      "exact_original_sheets": 34,
+      "desktop_sheets": 17,
+      "mobile_sheets": 17,
+      "pages": 67,
+      "unique_route_views": 134,
+      "status": "complete_route_coverage_at_original_overview_resolution"
+    },
+    "runtime_animation": {
+      "clips": [
+        "waddle",
+        "jump",
+        "slide"
+      ],
+      "clip_count": 3,
+      "rigged_model_sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "source_blender_and_motion_recipe_preserved": true
+    },
+    "stepped_reference_animatics": {
+      "mp4_files": 4,
+      "gif_files": 4,
+      "total_files": 8,
+      "description": "Generated still-pose references with authored timing; not gameplay preview movies."
+    }
+  },
+  "restore": {
+    "status": "restored_and_hash_verified",
+    "manifest_sha256": "154efb7d7c316ae0dfd465cf2a21124f1c1171db61590be451c6b8f569b8d0b0",
+    "logical_files": 1327,
+    "unique_objects": 1222,
+    "restored_bytes": 715146484,
+    "network_access": false,
+    "new_capture_or_acceptance": false,
+    "archive_index_sha256": "2d00322eccc2a8477c4bfed7034ea928aa8eb8a20a174a3b28a5fed061f23c37",
+    "verified_bundles": 8,
+    "bundled_objects": 1149,
+    "reused_objects": 73,
+    "verification_source": "All objects materialized from exact raw Google Drive downloads; local staging not used."
+  },
+  "browser_validation": {
+    "status": "passed",
+    "served_from": "restored-from-drive/gallery",
+    "page_links": 67,
+    "dated_desktop_and_phone_images_loaded": true,
+    "latest_desktop_and_mobile_sheets_loaded": true,
+    "penguin_images": 314,
+    "drive_folder_and_all_eight_bundles_visible": true,
+    "new_game_capture": false
+  },
+  "limitations": [
+    "Exact October12 full-gallery manifest and complete acceptance file remain missing.",
+    "Most October12 full-resolution original gallery captures/sidecars and the old ignored gameplay preview movies/sequences remain unrecovered.",
+    "October12 contact sheets are exact historical overview images; October9 catalogue is dated evidence. Neither is relabeled as new full-resolution capture evidence.",
+    "Rigged GLB clips and Blender sources are actual animation assets. Stepped reference animatics and recovered stills do not replace missing rendered gameplay animations."
+  ],
+  "git_storage": "Archive media remains in Drive and ignored local caches. Only small receipts, documentation and restore tools are repository changes. Existing runtime assets/history unchanged.",
+  "sharing": "Existing permissions and previous collections unchanged."
+}

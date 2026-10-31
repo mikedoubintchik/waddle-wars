@@ -1,0 +1,199 @@
+{
+  "assignment": "WW12-MEDIA-PLAN",
+  "status": "read_only_assessment_complete",
+  "source_identity": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+  "mutations": "Only this plan written; no captures/builds/uploads/deletions",
+  "existing_current_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/graphics-release12/originals/mobile/runner_hud.jpg",
+    "sha256": "3e43d1bce3649290355d07236e1f5ddb61151aec24c830464c1c2eb1bbfbab44",
+    "dimensions": [
+      430,
+      932
+    ],
+    "visual_review": "Current HUD, danger meter and ice shown accurately; too low resolution and wrong aspect ratios for Apple destinations. Do not stretch this into iPad/Duo."
+  },
+  "minimal_replacement": [
+    {
+      "name": "phone",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "recommended_capture_argv": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+        "res://tests/offscreen_frontend_shot.tscn",
+        "--",
+        "capture=runner",
+        "phone_preview=1",
+        "w=1206",
+        "h=2622",
+        "at=13",
+        "out=ABSOLUTE_NEW_CAPTURE_ROOT/phone-gameplay.png"
+      ],
+      "output_suffix": "_0.png",
+      "note": "Actual Godot rendering using autopilot input; not physical device evidence. Coordinator serialized sealed capture batch; inspect rendered view before upload.",
+      "preserved_reusable_candidates": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-menu.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-customize.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-missions.png"
+      ]
+    },
+    {
+      "name": "ipad",
+      "dimensions": [
+        2048,
+        2732
+      ],
+      "recommended_capture_argv": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+        "res://tests/offscreen_frontend_shot.tscn",
+        "--",
+        "capture=runner",
+        "phone_preview=1",
+        "w=2048",
+        "h=2732",
+        "at=13",
+        "out=ABSOLUTE_NEW_CAPTURE_ROOT/ipad-gameplay.png"
+      ],
+      "output_suffix": "_0.png",
+      "note": "Actual Godot rendering using autopilot input; not physical device evidence. Coordinator serialized sealed capture batch; inspect rendered view before upload.",
+      "preserved_reusable_candidates": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-menu.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-customize.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-missions.png"
+      ]
+    },
+    {
+      "name": "duo-inner",
+      "dimensions": [
+        2007,
+        2853
+      ],
+      "recommended_capture_argv": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+        "res://tests/offscreen_frontend_shot.tscn",
+        "--",
+        "capture=runner",
+        "phone_preview=1",
+        "w=2007",
+        "h=2853",
+        "at=13",
+        "out=ABSOLUTE_NEW_CAPTURE_ROOT/duo-inner-gameplay.png"
+      ],
+      "output_suffix": "_0.png",
+      "note": "Actual Godot rendering using autopilot input; not physical device evidence. Coordinator serialized sealed capture batch; inspect rendered view before upload.",
+      "preserved_reusable_candidates": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-menu.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-customize.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-missions.png"
+      ]
+    },
+    {
+      "name": "google-phone",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "recommended_capture_argv": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+        "res://tests/offscreen_frontend_shot.tscn",
+        "--",
+        "capture=runner",
+        "phone_preview=1",
+        "w=1080",
+        "h=1920",
+        "at=13",
+        "out=ABSOLUTE_NEW_CAPTURE_ROOT/google-phone-gameplay.png"
+      ],
+      "output_suffix": "_0.png",
+      "note": "Actual Godot rendering using autopilot input; not physical device evidence. Coordinator serialized sealed capture batch; inspect rendered view before upload.",
+      "preserved_reusable_candidates": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-menu.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-customize.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-missions.png"
+      ]
+    }
+  ],
+  "reuse": {
+    "unchanged_menu_customize": "Preserved exact-size files listed below; compare current source-bound gallery before reuse. No native-device claim.",
+    "missions": "Board pacing changed; inspect current missions against prior before retaining. No claim of equivalence from this read-only assessment.",
+    "icon_feature": "No changed icon/feature artwork requested."
+  },
+  "apple": {
+    "version_id": "df4d48d6-e9af-43e5-993a-4dd1f9aa6054",
+    "localization_id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+    "discover_fresh_sets": "GET /v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appScreenshotSets; do not use old1.1 set IDs",
+    "displays": [
+      "APP_IPHONE_61",
+      "APP_IPAD_PRO_3GEN_129",
+      "APP_IPHONE_DUO"
+    ],
+    "duo": "Only four unique scenes in shared Duo set; retain inner2007x2853. Do not append outer duplicates.",
+    "helper": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/store-media-20261024/apple_media_upload.py",
+    "upload_pattern": "python apple_media_upload.py --auth-helper AUTH_HELPER upload --kind screenshot --set-id NEW_VERSION_SET_ID --file FILE --sha256 SHA256 --ledger NEW_LEDGER --execute",
+    "helper_gap": "Default /tmp/ww_release_api.py absent. Supply current release helper implementing apple() auth; no credential logging.",
+    "ordering": "Helper order requires ALL existing IDs. Upload replacement, verify COMPLETE, retire only stale current-draft screenshot, then order gameplay/menu/customize/missions."
+  },
+  "google": {
+    "existing_hash_mapping": [
+      {
+        "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-gameplay.png",
+        "sha256": "59bed5c1d08ef51fbe326b483809304ad5260d24effd6aeb83b5183aa9f4b89e",
+        "dimensions": [
+          1080,
+          1920
+        ]
+      },
+      {
+        "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-menu.png",
+        "sha256": "05aaab58848b83f3428e8cbe694ea3897bc127565c5d9dc117abbf52d66471fd",
+        "dimensions": [
+          1080,
+          1920
+        ]
+      },
+      {
+        "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-customize.png",
+        "sha256": "200c1f1119447e9bdbbd143be6e8a03950ab4f28a47c220e20c23feaaac9186a",
+        "dimensions": [
+          1080,
+          1920
+        ]
+      },
+      {
+        "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-missions.png",
+        "sha256": "2d59c0297e6823ebb6ca6ecb62f87773fd3834ee21689b290a6272787b5d41e0",
+        "dimensions": [
+          1080,
+          1920
+        ]
+      }
+    ],
+    "minimal": "Replace first gameplay screenshot in same release edit; preserve accurate other3. Verify image list/hash readback before commit."
+  },
+  "preview": {
+    "old": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/waddle-wars-app-preview49.mp4",
+    "old_format": {
+      "dimensions": [
+        886,
+        1920
+      ],
+      "seconds": 16,
+      "fps": 30,
+      "video": "H264",
+      "audio": "AAC stereo48kHz"
+    },
+    "current_motion_evidence": "Short QA GIFs cover separate pickup/weather/catch fixtures only; not a coherent store preview. Do not relabel them native gameplay.",
+    "recommendation": "Produce one new 16\u201330s actual gameplay clip from frozen Godot source at886x1920 using existing movie pipeline; verify dimensions/content and full decode once. Upload to new draft existing preview set with bounded helper, reconcile COMPLETE. If unavailable within release scope, omit obsolete Apple preview and clear Google video rather than ship false1.2 media; report preview deferred explicitly.",
+    "google_old_url": "https://www.youtube.com/watch?v=fz0K3TSrS2A",
+    "google_new_preview": "Requires new unlisted YouTube upload; separate distribution step, not available through Play upload API."
+  }
+}

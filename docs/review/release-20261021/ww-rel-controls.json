@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-CONTROLS-r1",
+  "revision": 1,
+  "status": "fixture_corrected_pending_root_engine_check",
+  "at_utc": "2026-10-21T05:33:19.051477+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/page_fidelity_corrections_test.gd",
+      "sha256": "26af9a788d1fdd67c7c5668969edad3638b5417e3fdbee33d43544ea5de93478"
+    }
+  ],
+  "runtime_changes": false,
+  "runtime_controls_identity": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/controls_menu.gd",
+    "sha256": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499"
+  },
+  "diagnosis": {
+    "kind": "stale_hidden_guide_fixture",
+    "evidence": "All11 controls failures occur portrait540x960/logical800x1422. Phone intentionally opens TouchFieldGuide and hides KeyboardFieldGuide. Hidden caps overlap scroll origin; ControlsRebindHelp remains width1,height1197. Desktop1920x1080 keyboard guide passes original geometry/help bounds.",
+    "log": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+      "sha256": "674361d68a89061b07e0e0eb7d680d26878afe3918ce7334f560c6deed6b5600"
+    },
+    "relevant_lines": [
+      2315,
+      2319,
+      2379,
+      2380,
+      2395,
+      2396
+    ],
+    "accepted_design": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg",
+        "sha256": "aeacfe48339921104fece28a7bf6a0eb09c3d17685f8ee57c1b4d9826421e8c8"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg",
+        "sha256": "9f6829c6f79ac5765dcfd4fe67a2662c983d8640733f955e8d62c7f44919fa2e"
+      }
+    ],
+    "existing_current_fixture": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/controls_binding_icons_test.gd",
+      "sha256": "c9460bdc275c8f57378e3cae1450e8097245833ffc9ae3f8c08bc997b0d1e88a"
+    },
+    "existing_fixture_basis": "Already switches ShowKeyboardFieldGuide before asserting visible keyboard geometry; no reason to show keyboard by default on phone."
+  },
+  "correction": [
+    "Assert both input guides exist and initial visible guide matches active input method.",
+    "Assert guide switch visible/on-screen; phone Swipe to Play heading visible.",
+    "Use actual button press and await settled layout before all existing keyboard icon/name/cap/help bounds tests.",
+    "Add visible-in-tree requirements to icon/caps/help; icon must have positive size. Existing non-overlap, full-text, real-binding, first-view bounds and capture/cancel checks retained.",
+    "Switch phone back to swipe guide, verify visibility/button label/scroll reset before any default-view screenshot."
+  ],
+  "validation": {
+    "git_diff_check": "passed for owned files",
+    "static_contract_check": "passed: actual switch precedes expected-action geometry loop; both switch directions present; original four geometry/help assertions retained",
+    "engine_execution": "not run; root owns engine",
+    "browser_execution": "not run; no new runtime screenshot needed for unchanged source",
+    "required_root_check": "Run tests/page_fidelity_corrections_test.tscn on root isolated current source; reuse existing controls_binding_icons current-suite result if unchanged and passing. Any remaining visible geometry failure is real/focused followup, not assumed accepted."
+  },
+  "cleanup": {
+    "processes_started": false,
+    "tabs_created": false,
+    "source_deleted": false,
+    "ownership_returned": true
+  }
+}

@@ -1,0 +1,25 @@
+Build failed; outputs preserved. Inspect failure, then resume bounded cleanup before next batch.
+Build failed; outputs preserved. Inspect failure, then resume bounded cleanup before next batch.
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/build_batch.py", line 420, in require_lease
+    require(str(output) in plan['owned_outputs'], f'Output absent from batch plan: {output}')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/build_batch.py", line 30, in require
+    raise ValueError(message)
+ValueError: Output absent from batch plan: /private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-retention-test-64y9oi50/build/unlisted
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import runpy; m=runpy.run_path('/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/build_batch.py');m['require_lease'].__globals__['STATE_ROOT']=__import__('pathlib').Path('/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-retention-test-64y9oi50/state');m['require_lease']('/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-retention-test-64y9oi50/build/unlisted')
+                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/build_batch.py", line 432, in require_lease
+    raise ValueError('Build/QA requires tools/storage/build_batch.py run --plan <sealed-plan> -- <command>; cleanup cannot be skipped') from error
+ValueError: Build/QA requires tools/storage/build_batch.py run --plan <sealed-plan> -- <command>; cleanup cannot be skipped
+Build failed; outputs preserved. Inspect failure, then resume bounded cleanup before next batch.
+Build failed; outputs preserved. Inspect failure, then resume bounded cleanup before next batch.
+----------------------------------------------------------------------
+Ran 49 tests in 3.308s
+
+OK

@@ -1,0 +1,47 @@
+{
+  "assignment": "WW-Q2-FOUNDER-QA-r1",
+  "accepted_at": "2026-10-19T22:38:16.953913+00:00",
+  "source": {
+    "tools/qa/founder_candidate.gd": "09fc951084258a85bb270debb7a3aa1775514907331306296e14283c1271c651",
+    "art_src/commerce/founder_candidate_v1.json": "bf1cc5c474c03b931534cded3bf43c0775b5995f3b017f06c5a4780a123f52ef",
+    "tests/founder_candidate_test.gd": "e68f22aa276a072f04a4cc87a4ea1aa0562cf5ecfd51f5fd6acbd8e103ec1ebf",
+    "tests/founder_candidate_test.tscn": "56b4d4f1be5bf24aceb0bb89ec546840c3eb65d78d92927bae47f2a0eff77b27",
+    "tools/qa/founder_candidate_preview.gd": "c6c1ff7dec0bbe6ff19116ce6c36524a45ac4ae026665d8e176aae872229e87b",
+    "tools/qa/founder_candidate_browser.gd": "c5fb9f0a55346ab5ece475e89f74d92998d7bf7cebb2a8a1000abbc0a5a5eb3b",
+    "tools/qa/founder_candidate_export.py": "85ca4d22376ac76d18d3ea8d74e449042cd0e9c9a2cfb1e00f39fd802c4abe89",
+    "tools/qa/test_founder_candidate_export.py": "e7975ee100177cb54a2cf88963b03117c93a14ce209ab3ada12d3bd892a679ca",
+    "tools/qa/chrome_reference_export.py": "e594bf8ab7c7a797987441e2ffab7da2a0aa30f8816c4224192bc113aa8e8049",
+    "tools/qa/gallery_iteration.py": "502c33e8b9eb1376979f2035c3cb1c186c323e16a2baac77f0b7342d07833a92",
+    "tools/qa/test_gallery_iteration.py": "026619d71733a7892ec996fd72a4c1ea6576f0a6f262000b2d6a26b1d3f774ad",
+    "tests/founder_candidate_browser_test.gd": "1f022d247824ed2aaf916442947ca86186a8e3d55f0effa2b845632229bfd8fc",
+    "tests/founder_candidate_browser_test.tscn": "84a7da71cccce9d683c919e17f779ee292fe5fb32686cd5a446883988bba445b",
+    "run_tests.sh": "034b02322ece583717cea38ceb6aace20be5f1499f0643e1cd9ff39ccf9f828a"
+  },
+  "checks": {
+    "native_host": {
+      "pass": 81,
+      "fail": 0,
+      "skip": 0,
+      "engine_errors": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-contract-attempt-6.log"
+    },
+    "python_helpers": {
+      "pass": 41,
+      "fail": 0,
+      "skip": 0,
+      "evidence": "worker execution result"
+    },
+    "standard_export_contract": {
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/standard-export-contract.log"
+    }
+  },
+  "cleanup": "Temporary project/profiles removed; engine lease released. No visual capture yet.",
+  "limitations": [
+    "Actual browser/visual review pending",
+    "Front/catch fidelity unresolved",
+    "Owner approval and physical-phone evidence pending"
+  ]
+}

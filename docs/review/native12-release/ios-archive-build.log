@@ -1,0 +1,24 @@
+ios archive
+Local Xcode process PID: 30640
+{
+  "state": "ios_archive_verified_offline",
+  "source_sha256": "471e4e7af884c9a369ceb78bb6d390e01085c694bd266041062bc01b736bad28",
+  "build_number": 52,
+  "artifact": null,
+  "store_ready": false,
+  "uploaded": false
+}
+ios ipa
+Local Xcode process PID: 30815
+{
+  "state": "ios_ipa_verified_offline",
+  "source_sha256": "471e4e7af884c9a369ceb78bb6d390e01085c694bd266041062bc01b736bad28",
+  "build_number": 52,
+  "artifact": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive/ipa-export/waddlewars.ipa",
+    "sha256": "9f5483a9c0ce9c78c3aee2a67c22725f2658bdbbda04e774eda167e6c25ea2be",
+    "bytes": 439189120
+  },
+  "store_ready": false,
+  "uploaded": false
+}

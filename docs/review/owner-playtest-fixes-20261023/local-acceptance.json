@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "completed_at": "2026-10-23T21:48:17.686633+00:00",
+  "status": "100% locally complete; not deployed",
+  "milestones": {
+    "verified": 4,
+    "total": 4,
+    "names": [
+      "Causes and acceptance scoped",
+      "Implementation and affected checks pass",
+      "Final reference and normal interaction review accepted",
+      "Evidence, resource cleanup and checkpoint complete"
+    ]
+  },
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source": {
+    "runtime_fingerprint": "cfd12c49ba9a4bd7380e2da3b1192949bcd28860bc5f52a34ec5b71aaacba529",
+    "baseline_runtime_fingerprint": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+    "plan_id": "350fd358bab910d3980e0410c5680ed38ef78e130a377753ce9a3ae183eea70d",
+    "export_source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+    "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+    "changed_runtime_files": [
+      {
+        "path": "data/art/release_scope.json",
+        "before": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+        "after": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/characters/penguin_visual.gd",
+        "before": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+        "after": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/characters/reviewed_penguin_variants.gd",
+        "before": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+        "after": "8ff3630fd82f1444f1de6ae2975baa74591ce98c2400fd0b4f4ccfb938ecb903",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/runner/runner_missions.gd",
+        "before": "ce0a58666562c3bae82a4e0be7dbe4be8e28ce6d836c657dfbe276cdbef65420",
+        "after": "f37965757ba473a2cc0f431601aedc9203ca246decf1bd326d78429332f2040f",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/ui/customize_premium.gd",
+        "before": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac",
+        "after": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/ui/main_menu_premium.gd",
+        "before": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f",
+        "after": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+        "kind": "modified"
+      },
+      {
+        "path": "scripts/ui/runner_hud.gd",
+        "before": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3",
+        "after": "e09ce44957343a0311c1a9b934056af5d380963bc0a6dc0e23088d112986cb0d",
+        "kind": "modified"
+      }
+    ],
+    "export": "build/owner-playtest-fixes-20261023/export-final-r3",
+    "preservation": "Dirty/untracked source retained. Git HEAD is not candidate identity."
+  },
+  "outcomes": [
+    "Fish labels distinguish total across runs from this run;149-to150 regression passes, no early pickup-credit bug reproduced. Exact owner save was not inspected.",
+    "Jump shown before slide; saved slots and earned progress preserved.",
+    "Daily HUD distance and score groups centered within fixed-width ivory backing, concise finish caption.",
+    "Home distinguishes Daily fixed course with1200m finish from endless Run.",
+    "First-entry wardrobe cards measured from final width; no giant empty first-load sizing.",
+    "Per-item Equip buttons and explicit equip-each-item instruction.",
+    "TRYING ON replaces TRY-ON.",
+    "Adelie/Gentoo/Chinstrap/King use existing reviewed rear-running GLB/rig/clips with existing art-derived species pigment; all8 supported."
+  ],
+  "validation": {
+    "native_suites": 18,
+    "failed": 0,
+    "skipped": 0,
+    "web_shell_assertions": 39,
+    "mocked_export_host_tests": 3,
+    "catalogue_views": 134,
+    "fresh_views": 110,
+    "reused_views": 24,
+    "pending_views": 0,
+    "supplemental_reviewed": 12,
+    "comparison_pairs": 16,
+    "normal_interaction": "One ordinary Adelie select/Equip/run flow,4preserved steps",
+    "comparison_local_links_checked": 98,
+    "full_pre_push_gate_claimed": false,
+    "physical_device_or_billing_claimed": false
+  },
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/native-validation.json",
+      "sha256": "353936665b1d4ee133958263491a2de522d5a32fd863d4e8256c64685449439c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/hud.json",
+      "sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/wardrobe.json",
+      "sha256": "9667edaab649acec245056c18e50ffdaf269229fd3b31d972c0b573be977282d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/challenges.json",
+      "sha256": "86a002543652fa2dde2458a461674855d874d256050390da000fc1d6fe88cadd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/release-scope-pin.json",
+      "sha256": "b23364b04121236d50959492637a1126a269e48ec35fd91aba2241e975528765"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/visual-gameplay-review.json",
+      "sha256": "53cf287ef6ca7ce616ca27a24e8d6b337e4c492b5bd28d8b3b17ca402bab0811"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/visual-menu-review.json",
+      "sha256": "d374c59eee992be529fddbfa46b89b74479d4d4e85cd967011067234ebd9c8e8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/visual-wardrobe-review.json",
+      "sha256": "82facbc8f1aec1ab4170918f8cf9aff6e7e02b7271ffe942442844e1709a4e2f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/owner-playtest-fixes-20261023/interaction-check.json",
+      "sha256": "625e1df34a81a2450def32a87b657d965ad704c35b1fbb8fd994b505a623c0cc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023/gallery/manifest.json",
+      "sha256": "b1cf108838833420df1571013064bcfe29d96933b23af397826ddfa91f175e7b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023/accepted-captures.json",
+      "sha256": "910586776d902d2eba988dd13f88ab53411034bca5c783c07de1fa14fad9c1b3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023/delivery-delta.json",
+      "sha256": "1727d37596e961cc6b56839d3a6bc10f68e3fb3326c683f5a09b857ba19ad7a0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023/comparison/visual-acceptance.json",
+      "sha256": "e97cba366e429f5a81e93c98c0e296b0a9f36a796705825d113b719a85a97cff"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023/comparison/index.html",
+      "sha256": "317d135e8d9657d400f7912461460f7c7be5f1cfcad254932263585a8179db6f"
+    }
+  ],
+  "attempts": [
+    "Initial cold import exposed missing GuidanceArt preload; fixed before final checks. Focused geometry/material-normalization fixture corrections passed r3.",
+    "Redundant test player setup caused null-material lifecycle diagnostic; removed redundant setup, retained real restart/backend assertion; r4bridge606passed.",
+    "Initial export guard found stale hash on comment-only penguin_visual.gd; executable source identical, only guard hash updated.",
+    "r2warm-reuse assertion rejected new QA identity; partial owned export stopped, no result accepted. Final-r3 verified741unchanged source/import pairs then normal import/export/PCK guards passed."
+  ],
+  "limitations": [
+    "No production publish, push, remote CI, paid activation, privacy or review-queue change this turn.",
+    "Front/catch/race presentation still has existing renderer gap; this species correction covers normal rear/rear-quarter runner.",
+    "Phone captures are Chrome touch simulations; static rear images do not certify animation/device performance.",
+    "Pre-existing portrait thumbnail blue padding and smaller desktop Home logo when reward objective is present retained and documented.",
+    "Final browser diagnostic tail contains20Dummy-audio sample warnings plus20stack lines, no unrelated error in that40-entry tail; not a complete-console no-error claim."
+  ],
+  "cleanup": {
+    "qa_fixture": "Returned to main_menu ready; restores isolated fixture keys",
+    "emulation": "Device metrics cleared, touch emulation disabled",
+    "owned_tab": "356890685closed; other user tabs preserved",
+    "server": "Session86598terminated;port54616has no listener",
+    "watcher": "Session28919completed",
+    "agents": "All assigned workers completed, no runtime writers",
+    "free_bytes": 16188555264,
+    "storage_cleanup": "Skipped; available storage remains at or above15GB",
+    "media": "All originals, references, failed-attempt logs and release artifacts retained; new-media Drive preservation pending before any deletion/worktree archive"
+  },
+  "next": "Owner review of saved comparisons. Current production remains web-20261023-91a893e46aea; release needs its exact local publication gate. No automatic new work or Goal; heartbeat remains PAUSED."
+}

@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "docs/design-references/world-pickups-20261028/world-reference-v1.png",
+  "generated_original": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-628d77c5-49a4-4ec0-b2bd-b94f2198f955.png",
+  "saved_asset": "assets/art/runner/world_pickups/obstacle_surfaces_v2.png",
+  "prompt": "Production square 2x2 texture atlas derived from approved reference: top-left ivory ice-coated ramp planks, blue cracks, two teal upward chevrons, snow edges; top-right coral weathered barrier wood, ivory bands, downward V, snow cap; bottom-left navy timber grain/seams/bolts; bottom-right sculpted powder snow. Flat orthographic UV surfaces, edge-to-edge quadrants, no labels/gutters/scene. Faithful polished family-game materials, not new concept art.",
+  "mapping": "UVs follow real curved ramp and dimensional barrier. Beam center segmented to retain emblem aspect across widths. Existing collision independent."
+}

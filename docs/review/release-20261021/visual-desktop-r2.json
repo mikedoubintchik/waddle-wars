@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-REL-VISUAL-DESKTOP-r2",
+  "status": "accepted_for_static_desktop_visual_review",
+  "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+  "coordinator": "/root/release_import",
+  "completion_percent": 100,
+  "candidate_runtime_sha256": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+  "native_source_sha256": "63e41e3a82f201a5c114daeea92113fdbe48cce195796593777999e7d0bbb79a",
+  "plan_id": "a22e98c181570d27c9e6b17f392c11a57f287582618cc8a0d34738f5d551ef09",
+  "qa_source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+  "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+  "orientation": "desktop",
+  "expected": 16,
+  "accepted": 16,
+  "failed": 0,
+  "pending": 0,
+  "scope": "Only the16 named successor desktop views in r6-required-routes.json; sole runtime correction reserves portrait Results safe-bottom space. No broad67-view rerun.",
+  "summary": [
+    "All16 exact new originals inspected at readable original size before comparison; every corresponding r1 original and saved design/reference family compared.",
+    "No desktop regression found. Results score, ledger and actions preserve r1 geometry; both actions remain visible. Dense normal Results ledger intentionally scrolls, with its Next Goal row below the initial ledger viewport.",
+    "Current slide powerups fully inside the right edge. No clipping failure inferred from prior composites.",
+    "Outfits, loader, pause and avalanche pressure/catch states remain contained. Variations in scores, fish, scenery, particles, feedback timing and collectible overlaps are captured state."
+  ],
+  "capture_request": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/capture-request.json",
+    "sha256": "2208a586232644393f4e293090a9b3e65f3e4a2b8f5461ede8b03ce6f89cc183",
+    "bytes": 71993
+  },
+  "required_routes": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/r6-required-routes.json",
+    "sha256": "c9754c19dbafd5c3076beda287adc4a47e8260facf586a8e9a23f25f5df4fe2a",
+    "bytes": 343
+  },
+  "prior_desktop_acceptance": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/visual-desktop.json",
+    "sha256": "099c9a45e758d6aed09a7c4a3d71918201fffb306a6d343dc05a5103860b38c5",
+    "bytes": 161772
+  },
+  "prior_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/manifest.json",
+    "sha256": "48cca1a9d0aea44d5d00c8e282d14820c09f12a8a86399e2575b2d6b3a82b110",
+    "bytes": 489199
+  },
+  "qa_export_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/gallery-export-r2/manifest.json",
+    "sha256": "d42102291e26c1e44ffecb57d214226704d355798fd388e2c0574f2383f579e4",
+    "bytes": 337093
+  },
+  "qa_export_build": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/gallery-export-r2/build.json",
+    "sha256": "a4d5be307b2a6ea8f3ccb64e8caa4f87f6a6916329d150dbabb91e5a3d203977",
+    "bytes": 5651
+  },
+  "qa_derivative_build": {
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+    "production_head_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+    "qa_auth_isolation": "offline_visual_qa",
+    "runtime_audio_driver": "Dummy",
+    "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+  },
+  "delegated_review": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/desktop-review-r2/outfits-loader-pause.json",
+    "sha256": "3ffd3624d5c8791154c5ff3d27c454303b0a269cbceee5b2453ff023124e466d",
+    "bytes": 22178,
+    "worker": "/root/release_import/mobile_equipment_review",
+    "accepted": 6,
+    "failed": 0,
+    "coordinator_disposition": "accept and close locally"
+  },
+  "integrity_checks": {
+    "new_image_dimensions_verified": 16,
+    "sidecars_ready_no_error": 16,
+    "exact_new_QA_source_pack_pin_matches": 16,
+    "prior_r1_accepted_image_hash_matches": 16,
+    "saved_reference_manifest_hash_matches": 16,
+    "reference_shared_byte_identity": "runner_ice and all3 pressure references equal directly viewed runner_hud reference SHA f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958.",
+    "nonengine_attempts": [
+      "System python3 lacked PIL during dimension inspection; used already-installed bundled Python and all16 dimensions validated. No installation, build or source edit."
+    ]
+  },
+  "defects": [],
+  "scope_limits": [
+    "Static Chrome offline visual-QA screenshots at1440x900 CSS/backing,1920x1200 logical, zero desktop safe insets; no physical-device, browser performance or interaction acceptance inferred.",
+    "Dummy audio; no audio acceptance.",
+    "References predate current fish, optional keyboard guidance, some progression/feedback text and New Personal Best treatment. Accepted r1 captures establish unchanged implemented composition; illustrative reference differences remain explicit.",
+    "Full motion/physics, purchase or account behavior not established by stills. Synthetic capture states retain original sidecar labels.",
+    "Mobile Results safe-bottom correction requires its own new phone visual review; desktop acceptance does not close it."
+  ],
+  "frames": [
+    {
+      "id": "runner_outfit_research",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_research.jpg",
+        "sha256": "76f30619754f4ea79d1376a13db1dc925b8853ab179cffa6c95c7cbb60795dd3",
+        "bytes": 271654
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_research.json",
+        "sha256": "ef3527cac29071b95e2f6e427f901eb9baa222bb28e93a5f4b82ec7e3391664c",
+        "bytes": 10879
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_research.jpg",
+        "sha256": "f277fe6352f03b363434be8fac2b3ea6d2baafd03dd679b760aa507fd80474f8",
+        "bytes": 271356
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_research.json",
+        "sha256": "8758b68bcf68c5e049df01e107f2d2b0a99f7ae8c4d2300eabb578295b49ec12",
+        "bytes": 10900
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_outfit_research.png",
+        "sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+        "bytes": 2024198,
+        "manifest_sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+        "manifest_hash_matches": true,
+        "kind": "outfit_trail_design_family",
+        "state_note": "Generated outfit/trail design-family target, not full-page UI. Cozy/research illustrations omit the bottom tracker; current gameplay must retain its functional HUD."
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:19:38.091Z",
+      "synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "finding": "Orange headset rim, blue strap and faint aurora trail sample visible. Challenges, counters, lane tutorial and full avalanche tracker are intact with no clipping.",
+      "prior_comparison": "HUD geometry and outfit agree with r1; scenery, aurora phase, 34 m/183 score/6 fish differ from prior 33 m/33 score/0 fish. No layout regression.",
+      "reference_comparison": "Headset/aurora design family retained. Current model and short faint particle sample differ from generated illustration; r1 already uses the same runtime treatment. Reference omits functional bottom tracker.",
+      "limits": "Single faint trail segment cannot establish full trail cycle, motion intensity or timing."
+    },
+    {
+      "id": "runner_outfit_royal",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_royal.jpg",
+        "sha256": "b2ee88381997539397094c35efe8e5bbef822c96b5fc08e05a53f9d6d357a409",
+        "bytes": 268479
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_royal.json",
+        "sha256": "94641e1316d65875d03f12bfe94de3602d9c0828946f08910e541cf9cecaead6",
+        "bytes": 10887
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_royal.jpg",
+        "sha256": "a77338b76a89cfa429d38f7074ad27d7918d5cf8aa47d23b4c229b39617e58ae",
+        "bytes": 265988
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_royal.json",
+        "sha256": "742ced4c5eaedc08855cf3bab402e2c1b65ec3d0970257a0ef13f9ea953b0f09",
+        "bytes": 10916
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_outfit_royal.png",
+        "sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+        "bytes": 2040168,
+        "manifest_sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+        "manifest_hash_matches": true,
+        "kind": "outfit_trail_design_family",
+        "state_note": "Generated outfit/trail design-family target, not full-page UI. Cozy/research illustrations omit the bottom tracker; current gameplay must retain its functional HUD."
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:19:41.519Z",
+      "synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "finding": "Crown, rainbow scarf and rainbow trail visible on centered runner. All counters, tutorial and full bottom tracker fit with clear margins.",
+      "prior_comparison": "Same 34 m/153 score/5 fish and HUD geometry as r1; background and trail phase vary. Existing fish collection sprite near fish counter remains readable and is also present in r1.",
+      "reference_comparison": "Crown/scarf/rainbow trail preserve reference family; generated sample artwork, trail size and HUD values are not exact runtime targets.",
+      "limits": "Still validates visible crown/scarf/trail identity and layout, not complete animation or front-facing eyewear detail."
+    },
+    {
+      "id": "runner_outfit_explorer",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_explorer.jpg",
+        "sha256": "efa7c741f91aaf9af206353182ada56dc6c0a51ad623a40e035ee3cd6297101b",
+        "bytes": 273644
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_explorer.json",
+        "sha256": "3326dcc03f9aa21879361583ac2e3a273a4a88e34574b3213267b67d92e9b74d",
+        "bytes": 10922
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_explorer.jpg",
+        "sha256": "f6649998292c1aa63608aea05abb7cfcbae751c3042885c6bb001a047666a9fa",
+        "bytes": 273132
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_explorer.json",
+        "sha256": "906f895797513f0e1260224c7aa2391da9d85da671f982cc90906fc1bbd34ee7",
+        "bytes": 10916
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_outfit_explorer.png",
+        "sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+        "bytes": 2008979,
+        "manifest_sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+        "manifest_hash_matches": true,
+        "kind": "outfit_trail_design_family",
+        "state_note": "Generated outfit/trail design-family target, not full-page UI. Cozy/research illustrations omit the bottom tracker; current gameplay must retain its functional HUD."
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:19:34.659Z",
+      "synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "finding": "Rainbow scarf, blue earwear edges and blue fish trail visible. Live collectible overlaps part of the head at this instant. All HUD and full avalanche tracker remain readable and inside frame.",
+      "prior_comparison": "Same outfit/HUD placement as r1. Current 33 m/250 score/9 fish versus prior 34 m/33 score/0 fish and a different collectible arrangement; these are captured run-state differences. No layout regression.",
+      "reference_comparison": "Rainbow scarf, blue earwear and fish trail follow reference family; in-game model/detail, fish artwork and HUD samples differ as already seen in r1.",
+      "limits": "Transient collectible prevents an unobstructed inspection of the entire head accessory in this still. Retained r1 shows unobstructed configuration; no motion, collision or equipment-function claim."
+    },
+    {
+      "id": "runner_ice",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_ice.jpg",
+        "sha256": "235531adb24b9ba893effc5efa9bd6ee17bba7bb6c1d7779566b14f187463672",
+        "bytes": 283865
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_ice.json",
+        "sha256": "a1a7502fca15c2ee3c995fadaad22e1423bd7998ae4630b8ec1b8cad82a2d352",
+        "bytes": 11430
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_ice.jpg",
+        "sha256": "60d41e7685655478070456230323bf3499c2e205698d9ee0d9e3c290cd0be1cc",
+        "bytes": 266977
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_ice.json",
+        "sha256": "5c09b9725f818726308bb718d93e7f5862fce64f5196c319e83bf3a67ace6bbc",
+        "bytes": 11451
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_ice.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "kind": "full_page",
+        "manifest_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Ice hazards and red warning arrows remain distinct from fish and player. Challenge/score HUD, pause/magnet, keyboard guide and gauge remain contained. Matches r1 geometry; scene phase varies.",
+      "capture_utc": "2026-10-21T07:18:46.356Z",
+      "synthetic_state": "Fixed production track seed20261008; actual movement past warmup with temporary invulnerability; original immunity restored and normal player tick settles blink; first generated ice BLOCK8\u201312m ahead; paused for artwork review",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "results_completed",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/results_completed.jpg",
+        "sha256": "4fcf1338220f4600b75dba7b5d689ce317671eb374700cb21482895f8c6de63d",
+        "bytes": 341551
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/results_completed.json",
+        "sha256": "86cb002e37e111dc7e2beaa71f898b944ebb1027283cceeaeab9e4c87fb342f2",
+        "bytes": 9727
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/results_completed.jpg",
+        "sha256": "ff7b652d8043fe3bdc089340db5099e7e5c5fd13dd070f7257f213701e30b2c6",
+        "bytes": 341354
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/results_completed.json",
+        "sha256": "9f92e2bcbd33808efc11a528fa0fc07d7db906bfa7d76954020c6f36643ce4e7",
+        "bytes": 9723
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-results.png",
+        "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "bytes": 2343535,
+        "kind": "state_family",
+        "manifest_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Score/new-best row, statistics, banked fish and both completed goal rows fit with full labels. Run Again and Base Camp remain visible with bottom margin. Matches r1 composition; best-score state now matches current159 score. Synthetic completion fixture, not earned-progress proof.",
+      "capture_utc": "2026-10-21T07:19:27.101Z",
+      "synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still; two synthetic completed-goal descriptions in real Results UI, no progression mutation",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "avalanche_pressure_expired",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_expired.jpg",
+        "sha256": "13eed12b6bb3bce2804addfdf0c080bc99c3d8f0983fe3ee4216c12537428557",
+        "bytes": 275481
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_expired.json",
+        "sha256": "05833ef5efa653ebeff153d8efc89e7794c2f3fbb7641d2eb0865384ea8b10f6",
+        "bytes": 10963
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_expired.jpg",
+        "sha256": "115444b42315a0f67f862b87e15da1ebaac9e4814e763c9660733b34bc0bed65",
+        "bytes": 267992
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_expired.json",
+        "sha256": "6a03e76aff4d5581e2522cda344b62ab45ba84803633b7df4cbc35287b330e22",
+        "bytes": 10952
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-avalanche_pressure_expired.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "kind": "base_composition_new_behavior",
+        "manifest_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Clearer track after pressure expiration, New distance best toast, guide and2m gap gauge remain contained. Magnet active in this capture is fully visible; difference from r1 is run state. Effect timing not established by a still.",
+      "capture_utc": "2026-10-21T07:19:19.768Z",
+      "synthetic_state": "2 real take_hit calls; 15.249 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "runner_hud",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_hud.jpg",
+        "sha256": "c44e1e3e9584f17114e2b6e03b3069d1f816ab636543f2db6560b5fddc4f7e1a",
+        "bytes": 284250
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_hud.json",
+        "sha256": "d2d13c704e68ccfd16a59daeca4ae69d71d320319f662e4306e30a4863c057c3",
+        "bytes": 8311
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_hud.jpg",
+        "sha256": "9bb645dee10e7fe23f034ad9b93a010c3590c38ffdcaba737017696bf1be4d32",
+        "bytes": 279818
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_hud.json",
+        "sha256": "70c61a0d55b41abf0917f16765cd98277f5594561496be379b0242b49df61926",
+        "bytes": 8311
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_hud.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "kind": "illustrated_design",
+        "manifest_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Challenge rows, central distance/score and hearts/fish/multiplier, pause and all three powerups are contained. Keyboard-specific Change lanes instructions, Skip and progress fit left card, separate from avalanche gap. Reference predates keyboard tutorial and current fish; r1 composition preserved.",
+      "capture_utc": "2026-10-21T07:18:10.299Z",
+      "synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "runner_jump",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_jump.jpg",
+        "sha256": "b5b20dd1479113de6fb6bb77d8f3471cea39ab4b542137ee7363c6273ca2cd46",
+        "bytes": 287908
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_jump.json",
+        "sha256": "b2d61cd8f324a104efe2bd2197788b4db47d48eda88ee0953f575fa049288923",
+        "bytes": 9895
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_jump.jpg",
+        "sha256": "e37113cf93d488f83878761f7e4fca0c94fd2405730a4c4dcdf3f97135303f96",
+        "bytes": 289207
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_jump.json",
+        "sha256": "6a9815bbc2306d9001240419486b63cd4a0191539dd47c72a1ecb7d04ba12c44",
+        "bytes": 9882
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_jump.png",
+        "sha256": "aeeadf234f068ee2d7437378cd6186839ecf67ecb58fa0e5b00e8b30a17f6787",
+        "bytes": 2023889,
+        "kind": "full_page",
+        "manifest_sha256": "aeeadf234f068ee2d7437378cd6186839ecf67ecb58fa0e5b00e8b30a17f6787",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Jump pose/shadow readable; New distance best and Mission feedback remain separated from HUD. Challenge rows, three powerups, keyboard guide and gap gauge stay contained. Scene/fish/score phase differs from r1, with same layout.",
+      "capture_utc": "2026-10-21T07:18:13.940Z",
+      "synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still; one real player action method invoked, accepted signal observed",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "loader",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/loader.jpg",
+        "sha256": "f076727c3199a7f985c74cd033b84904eb5cad37676cfb53f9734968d742f9b5",
+        "bytes": 279448
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/loader.json",
+        "sha256": "8f3ac69497c3c494119f5dcc74fdf4d5f0d5bd2563be98a3bf597de1a0c34c17",
+        "bytes": 2174
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/loader.jpg",
+        "sha256": "85f4826fa2c509b0d6b4b6361aa6cfbc663920da5238a458fb55182e1d124a1e",
+        "bytes": 279193
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/loader.json",
+        "sha256": "c2b05e2412f9855f66ee8eba01485817651b1eb0a7eadb74e4041a7034f2d9ad",
+        "bytes": 3458
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-loader.png",
+        "sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+        "bytes": 2159980,
+        "manifest_sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+        "manifest_hash_matches": true,
+        "kind": "full_page",
+        "state_note": null
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:17:55.031Z",
+      "synthetic_state": "Real SceneRouter loader held at resource-request boundary; no resource load/performance claim",
+      "finding": "Logo, complete penguin, progress bar and Packing extra fish... text are fully visible inside centered panel. No clipping or collision between text, art and bar.",
+      "prior_comparison": "Same panel, logo, progress level and text as r1; penguin pose/position varies slightly within its animation area. No layout regression.",
+      "reference_comparison": "Preserves full-page reference composition and art family. Reference progress is farther along; current held loading boundary uses a short red fill, as r1 did.",
+      "limits": "Real SceneRouter loader held at resource-request boundary; no claim about completed loading, progress accuracy, duration or performance."
+    },
+    {
+      "id": "results",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/results.jpg",
+        "sha256": "3ced11d978af9d330a8f7b85f087bc02f815cb0e1cf7b1186f9d82ecc9d39bda",
+        "bytes": 345550
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/results.json",
+        "sha256": "6df6ceaf42aa1ac24dbc06104d321658eea34d10b8df25be205307a1851bbda7",
+        "bytes": 9633
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/results.jpg",
+        "sha256": "66af6e05a7d5086a242d8fad896e463f18515027bf071ceb6e4af1e155af8e7b",
+        "bytes": 345312
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/results.json",
+        "sha256": "bafeda7d43ef53137261f326a7e3ca7430e8d904fd73326cabc1294debffda1f",
+        "bytes": 9641
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-results.png",
+        "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "bytes": 2343535,
+        "kind": "full_page",
+        "manifest_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Score/new-best row, statistics and run summary fit. Dense Next Goal ledger retains intentional clipped scroll viewport with visible scrollbar; Run Again and Base Camp stay outside ledger and wholly inside the image. R1 uses same geometry; score, fish and best-distance differences are capture state. Portrait-only correction causes no desktop shift.",
+      "capture_utc": "2026-10-21T07:18:34.004Z",
+      "synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "runner_slide",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_slide.jpg",
+        "sha256": "e32b71567b15424200bedc8b1545ce05995cd1e880e47fd2a66c6914ad9b0374",
+        "bytes": 290891
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_slide.json",
+        "sha256": "9a4ccb96e0deb0221063c0c9b4ff7f4842484eaa800668e553e408b3dc395327",
+        "bytes": 9896
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_slide.jpg",
+        "sha256": "7c7e2eb5674a542f15bf6f83ca8065be190e41da1fb9c76db038d3aa1c8ac099",
+        "bytes": 284062
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_slide.json",
+        "sha256": "a36ca7da45e98c79bf2f8dcd101331f27197ddd4e0903c8235f2aeb5c79836fb",
+        "bytes": 9896
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_slide.png",
+        "sha256": "5013bf3959ca90c469d7e5e51afcdb5109829a2b2677525288c7fdf16c9540bd",
+        "bytes": 2025436,
+        "kind": "full_page",
+        "manifest_sha256": "5013bf3959ca90c469d7e5e51afcdb5109829a2b2677525288c7fdf16c9540bd",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Exact new original shows all three powerups fully inside right edge; no clipping. Slide pose, distance-best toast, keyboard guide and gap gauge remain contained. Compared direct new original, direct r1 and saved slide design; no pair-based edge inference.",
+      "capture_utc": "2026-10-21T07:18:17.406Z",
+      "synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still; one real player action method invoked, accepted signal observed",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "runner_outfit_cozy",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_cozy.jpg",
+        "sha256": "bf7463948746db4be410a0be61f10705cda6d6159a38ff3af5212936273f6939",
+        "bytes": 269489
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/runner_outfit_cozy.json",
+        "sha256": "41021570b33ef8d547ab52c6b87b995fe4baf3c4735c039b6dbd6e0eea0d5d1f",
+        "bytes": 10900
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_cozy.jpg",
+        "sha256": "910d36ea26c628669369d0c01f25f32ce36ec8557738a69fc2fbd18a4f9e59de",
+        "bytes": 268399
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/runner_outfit_cozy.json",
+        "sha256": "9f5ee5f6370ecb8c268eb43268d97d66979b8632e119e19f2214ccb358dbe795",
+        "bytes": 10901
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-runner_outfit_cozy.png",
+        "sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+        "bytes": 2042602,
+        "manifest_sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+        "manifest_hash_matches": true,
+        "kind": "outfit_trail_design_family",
+        "state_note": "Generated outfit/trail design-family target, not full-page UI. Cozy/research illustrations omit the bottom tracker; current gameplay must retain its functional HUD."
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:19:31.183Z",
+      "synthetic_state": "Temporary owned/equipped outfit in isolated offline QA profile; real RunnerGame restart and2.25s movement, no synthetic powers/hits/immunity; live scene paused for still. Original equipment/ownership restored before next route, error, stop or exit",
+      "finding": "Red beanie/scarf and snowflake particles visible. Challenges, distance/score, health, fish, pause, lane tutorial and full avalanche tracker fit the original 1440x900 frame without clipping or overlap.",
+      "prior_comparison": "Same HUD placement and outfit as r1; distance 34 m versus 33 m, scenery and particle phases vary. No layout regression.",
+      "reference_comparison": "Cozy red outfit and snowflake trail preserve reference family. Generated reference omits bottom tracker and uses different gameplay/HUD sample state; functional tracker remains fully visible in current original.",
+      "limits": "Still establishes visible outfit and a snowflake trail sample, not full animation or input response."
+    },
+    {
+      "id": "pause",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "reviewed_at": "2026-10-21T07:25:09.493176+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/pause.jpg",
+        "sha256": "5c582735c8a1e9826a95c8db43cda9229d8abf76e9ed897bef124fe09b09fd95",
+        "bytes": 304005
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/pause.json",
+        "sha256": "1fde52348d2fec6591738b0d42faedb046516e52ece532ee3f7eb435c6835b84",
+        "bytes": 9743
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/pause.jpg",
+        "sha256": "81027132bb73f0a5278f9e9b146b77a3a15affbcb82a6e788f48d566522ac019",
+        "bytes": 303764
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/pause.json",
+        "sha256": "6db99370af43cbf3e8fae8ed6a8e3037bc2afa9026dc1d6e1c88eb58534c4dd6",
+        "bytes": 9752
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-pause.png",
+        "sha256": "61fa2e2240ede58d0db4c6ca7f12be2e527ca790e24374c69302102b02a271cf",
+        "bytes": 2132643,
+        "manifest_sha256": "61fa2e2240ede58d0db4c6ca7f12be2e527ca790e24374c69302102b02a271cf",
+        "manifest_hash_matches": true,
+        "kind": "full_page",
+        "state_note": null
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "capture_utc": "2026-10-21T07:18:21.169Z",
+      "synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "finding": "PAUSED title and Resume, Restart Run, Settings, Base Camp and Feedback controls fit completely inside panel. Left penguin and background render cleanly; no clipping.",
+      "prior_comparison": "Same visible composition, labels and geometry as r1. No regression in exact current original.",
+      "reference_comparison": "Matches full-page reference structure and art family with existing runtime font/icon treatment and responsive aspect-ratio differences already present in r1.",
+      "limits": "Paused QA scene follows three synthetic power grants; still does not verify button activation, pause/resume behavior or native-device behavior."
+    },
+    {
+      "id": "avalanche_pressure_two",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_two.jpg",
+        "sha256": "784665c9d2fdd4a7f5623cfc226b401da98c4a3cfa01f4b7e206e19e9aa08c60",
+        "bytes": 228486
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_two.json",
+        "sha256": "fba90fe8b036eb89bbe9320476148d93043433aff52b70120d8a4b7434f74d4f",
+        "bytes": 9939
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_two.jpg",
+        "sha256": "0ea254b326954fa8f88ce1a8bad3ecf9189140ebf6fd327841cc523f832e4e2e",
+        "bytes": 220942
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_two.json",
+        "sha256": "0619fb61f3ebad294d955d0ae109f9bc39a06a76d751684f4ad409488282e597",
+        "bytes": 9963
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-avalanche_pressure_two.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "kind": "base_composition_new_behavior",
+        "manifest_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. One-left feedback, one remaining heart and7m gap fit without overlapping HUD/guide. Stronger haze matches prior accepted pressure state; text stays readable. Underlying base reference is a behavior-family reference.",
+      "capture_utc": "2026-10-21T07:19:01.145Z",
+      "synthetic_state": "2 real take_hit calls; 1.033 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "avalanche_catch",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_catch.jpg",
+        "sha256": "f3be0270bacbab5568c78871981dfa68abc401ed791e60e959a0bd8a06795c32",
+        "bytes": 263679
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_catch.json",
+        "sha256": "6ae175d05d5ff7e7a1353f2c5b97e04b8417d5e92f0da04972136daadaff685c",
+        "bytes": 9641
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_catch.jpg",
+        "sha256": "9e7c8bd7c6bfdfad5e2032bb23c7a408fec69c90861bf09c1e66210b5bbe2cf5",
+        "bytes": 267655
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_catch.json",
+        "sha256": "9467e6594675be17f55be1159efb3b273cd7e8b4314a0877f98cd64504ab3cdc",
+        "bytes": 9638
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-avalanche_catch.png",
+        "sha256": "09c24e4c39d90fd5eed3dc0d8617e0e1c1ab04ef836adbb768d66152426e01b7",
+        "bytes": 1952721,
+        "kind": "illustrated_design",
+        "manifest_sha256": "09c24e4c39d90fd5eed3dc0d8617e0e1c1ab04ef836adbb768d66152426e01b7",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Avalanche wordmark and empty hearts are legible; foreground snow surrounds player while zero-gap card remains contained and readable. Current rear catch pose differs from illustrated front-facing design but agrees with prior accepted runtime. No motion-cycle approval inferred.",
+      "capture_utc": "2026-10-21T07:18:26.470Z",
+      "synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    },
+    {
+      "id": "avalanche_pressure_one",
+      "orientation": "desktop",
+      "status": "accepted",
+      "accepted": true,
+      "defects": [],
+      "reviewer": "/root/release_import",
+      "reviewed_at": "2026-10-21T07:26:33.327255+00:00",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_one.jpg",
+        "sha256": "47e992f55fd22f128f98ee164df0185f9c91356403bc9739a80ca27a988d14e6",
+        "bytes": 242623
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/desktop/avalanche_pressure_one.json",
+        "sha256": "e05cbaf0e79da84a9b5412315f098336ad213302f41454a7a0d846fb14acbc07",
+        "bytes": 9935
+      },
+      "prior": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_one.jpg",
+        "sha256": "8c90cc28e86286bf5dff9de0f835348ff5a49c91653223ebf64cbc5d82413e0d",
+        "bytes": 229022
+      },
+      "prior_sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/desktop/avalanche_pressure_one.json",
+        "sha256": "cd3a7ff61ec92c888661ee902d224756630101b1570dcf3b717e650e6c91d675",
+        "bytes": 9956
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/desktop-avalanche_pressure_one.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "kind": "base_composition_new_behavior",
+        "manifest_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "manifest_hash_matches": true
+      },
+      "current_original_inspected_separately_before_comparison": true,
+      "prior_original_inspected": true,
+      "saved_reference_inspected": true,
+      "inspection_method": "Exact new original viewed at original detail before direct r1-original/reference comparison. Pressure/ice reference files are SHA-identical to the directly viewed runner_hud reference. No contact-sheet/pair-based current-frame acceptance.",
+      "finding": "Accepted. Two-left feedback, two remaining hearts and18m gap are legible; haze leaves track visible and does not wash out cream guide/HUD text. Same layout as r1; fish/score and scenery differ.",
+      "capture_utc": "2026-10-21T07:18:56.635Z",
+      "synthetic_state": "1 real take_hit calls; 1.033 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+      "qa_pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "logical_viewport": [
+        1920,
+        1200
+      ],
+      "safe_insets": "Vector4(0, 0, 0, 0)"
+    }
+  ],
+  "cleanup": "Only assigned report and scratch notes/delegated report written. Original evidence and prior reviews preserved. No browser, engine, capture, source edits or cleanup."
+}

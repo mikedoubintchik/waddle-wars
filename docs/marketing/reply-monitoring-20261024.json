@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-25T01:46:05.872045+00:00",
+  "goal_count": 38,
+  "automation_id": "waddle-wars-marketing-pilot",
+  "active": "ACTIVE",
+  "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+  "schedule": "FREQ=DAILY;BYHOUR=12;BYMINUTE=0;BYSECOND=0",
+  "reply_monitoring_verified": true,
+  "storefront_parent": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlysfpcl085/",
+  "our_answer": {
+    "url": "https://old.reddit.com/r/gamedev/comments/1xeoclz/what_to_look_for_in_game_storefronts/19rlz4fbvp8wx/",
+    "copy": "For our browser game, Godot web exports with a small local preview script for testing. Production builds live in separate versioned folders; we keep the previous build intact and can switch the entry page back for rollback.",
+    "topic": "Storefront developer asks actual test-build and rollback tools",
+    "observation": "Read parent and developer question. Answer verified against tools/dev/README.md and deployed web receipt in ACTIVE_STATE.md; no invented Steam experience.",
+    "proof": "qa_shots/marketing-pilot/goal-comment-038-20261024.png",
+    "verified": true,
+    "promotional": false,
+    "verified_at": "2026-10-25T01:45:44.457Z",
+    "parent_reply": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlysfpcl085/",
+    "community": "gamedev",
+    "contains_game_links": false
+  }
+}

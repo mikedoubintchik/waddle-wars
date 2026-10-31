@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-25T01:20:12.556857+00:00",
+  "owner_request": "Reply naturally to204Snake, check other replies and make a few useful short gaming comments.",
+  "new_comments": [
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeo0s2/comment/19rlxrby9akkl/",
+      "community": "gamedevscreens",
+      "topic": "My Army Getting Stronger team readability",
+      "copy": "The armies blur together once they meet in the middle. A stronger team colour under each unit might make it easier to see who’s winning.",
+      "observed": "Watched embedded battle GIF; similarly grey units meet in centre.",
+      "proof": "qa_shots/marketing-pilot/army-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xems3e/comment/19rlxsttu6nz6/",
+      "community": "gamedevscreens",
+      "topic": "Teskyra colour-independent tutorial cue",
+      "copy": "Could matching shapes get a small tick as well as turning green? That would keep the tutorial cue readable for players who struggle with the colour change.",
+      "observed": "Read developer mode details and watched mode preview/game board.",
+      "proof": "qa_shots/marketing-pilot/teskyra-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xei7y4/comment/19rlxxnoo9yv5/",
+      "community": "gamedevscreens",
+      "topic": "Planet Shaper terrain counterplay against tsunami",
+      "copy": "Can a player-built ridge split the wave? I’d love to see the same impact with and without a sea wall.",
+      "observed": "Read terraforming city-builder description; watched and replayed20s meteor/wave clip, paused tsunami near city.",
+      "proof": "qa_shots/marketing-pilot/planet-shaper-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    }
+  ],
+  "followups": [
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox3o/comment/19rlxook5dz2d/",
+      "community": "IndieDev",
+      "parent_reply": "https://www.reddit.com/r/IndieDev/comments/1xeox3o/comment/19rlxigdbymyo/",
+      "topic": "204Snake undo restart",
+      "copy": "Undoing the restart too is a nice touch. That takes the sting out of hitting the wrong button halfway through a puzzle.",
+      "proof": "qa_shots/marketing-pilot/204snake-followup-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox9q/comment/19rlxpfzeiclh/",
+      "community": "IndieDev",
+      "parent_reply": "https://www.reddit.com/r/IndieDev/comments/1xeox9q/comment/19rlxlje9zozm/",
+      "topic": "Wisp probability clarified per ignited tile",
+      "copy": "Ah, a few hundred rolls makes that more useful than it first looks. “Per ignited tile” on the card would clear it up.",
+      "proof": "qa_shots/marketing-pilot/wisp-followup-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xems3e/comment/19rlxylzub3ky/",
+      "community": "gamedevscreens",
+      "parent_reply": "https://www.reddit.com/r/gamedevscreens/comments/1xems3e/comment/19rlxvkc6j0tg/",
+      "topic": "Teskyra developer added non-colour cue to list, suggested cross-hatching",
+      "copy": "Cross-hatch would work. A quick greyscale screenshot would be a good check that the match still reads.",
+      "proof": "qa_shots/marketing-pilot/teskyra-followup-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:20:12.556857+00:00",
+      "promotional": false,
+      "contains_game_links": false
+    }
+  ],
+  "checks": {
+    "notifications": "Loaded inbox at start and once after changed reply indicator. Saw204Snake and wisp developer replies; later Teskyra reply. All three acknowledged. No other human reply notifications displayed.",
+    "animation_comment": "Direct permalink checked, no author response.",
+    "skipped": "Destined Dungeon Quest trailer embed failed to play; no comment left on unseen gameplay.",
+    "votes": "First comment-upvote notification observed on wisp question. No identity inferred from votes.",
+    "karma": {
+      "post_before": 1,
+      "comment_before": 0,
+      "post_after": 1,
+      "comment_after": 4,
+      "total_after": 5,
+      "source": "Authenticated old Reddit profile sidebar at end of batch",
+      "observed_at": "2026-10-25T01:20:12.556857+00:00",
+      "attribution": "Account-level change; not attributed entirely to any one comment."
+    }
+  },
+  "outcome": "Three new comments and three genuine follow-ups verified. Teskyra creator will add non-colour cue to list. Comment karma now4, up from0; total5.",
+  "retention": "Unique public proof screenshots retained; no encode/build batch or regenerable intermediate created."
+}

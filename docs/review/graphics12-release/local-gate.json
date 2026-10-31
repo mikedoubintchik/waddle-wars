@@ -1,0 +1,32 @@
+{
+  "source_fingerprint": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+  "build_id": "web-20261030-296b4bf86b36",
+  "workflows": "No .github/workflows in implementation or primary; no push/remote CI",
+  "platform_checks": {
+    "passed": 328,
+    "failed": 0
+  },
+  "reused_graphics_checks": {
+    "pickup_ramp": 169,
+    "catch_weather": 62,
+    "receipt": "../ice-catch12/receipt.json",
+    "reason": "Relevant runtime unchanged; only analytics wrapper isolated to proven shipped bytes"
+  },
+  "visuals": {
+    "fresh": 32,
+    "retained": 102,
+    "pending": 0,
+    "phone": "Chrome touch emulation"
+  },
+  "package_gates": [
+    "Fresh import/export and parse",
+    "Asset scope pins + actual PCK",
+    "UI texture profile",
+    "Web analytics/cache/scheduler synchronization",
+    "Inline JavaScript syntax",
+    "Production leaderboard binding",
+    "Manifest + split pack reassembly"
+  ],
+  "native": "No changed native boundary; web-only release",
+  "analytics": "Parked edits preserved in active checkout, four wrapper files restored to source-bound preanalytics baseline in isolated release source"
+}

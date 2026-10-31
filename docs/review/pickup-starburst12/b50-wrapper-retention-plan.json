@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "batch_id": "pickup-starburst12-b50-wrapper-retirement",
+  "platform": "android",
+  "recipe": "Retain candidate project, receipt and wrapper pins. Normal Gradle invocation using GRADLE_USER_HOME=<candidate>/gradle-user and retained project/android/build/gradlew re-downloads pinned distribution; no signed release rebuild required for cleanup.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates"
+  ],
+  "current": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51"
+  ],
+  "fallback": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50"
+  ],
+  "warm_cache": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/gradle-user",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build",
+    "/Users/ninja/Fun/waddle-wars/build",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build"
+  ],
+  "live_reference_files": [],
+  "retire": [
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/gradle-user/wrapper/dists",
+      "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+      "proof": "gradle_cache"
+    }
+  ],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/b50-wrapper-cleanup.json"
+}

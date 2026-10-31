@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "package": "Q1",
+  "accepted_at": "2026-10-19T21:56:34.413471+00:00",
+  "status": "local implementation accepted; external study and broader release gates pending",
+  "local_verified_milestones_percent": 100,
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "branch": "codex/shop-local-purchases",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "runtime_fingerprint": "5c96ee9b90939fbb48f7f97b5899b9921a20de54f914052afb62a1bbdc116ba5",
+  "candidate_fingerprint": "5e3b0df3df37282048c4a2e6a887fdd3db9a2f55cf409ba262caa7fd4b78b820",
+  "scoped_files": {
+    "run_tests.sh": "aa21e977fdbe7ec0ddd16c9dd8d09330a926e47a77b2a88b29bddb0166f714df",
+    "scripts/runner/runner_game.gd": "ca90add7c5fc16450739f272e3cf36872d897e0d6bd404ea0503241f59d35971",
+    "scripts/runner/runner_guidance.gd": "67365eb64ba9116d1eff88a9440fe96b5f5a3cb4ff44e16a78c0d70f8dd550e0",
+    "scripts/runner/runner_player.gd": "272cd813e83510866204f48befd7c1f7b5f5c4fe48dcbf834af21e17f11da178",
+    "scripts/runner/runner_touch.gd": "3a5d6bf1da86d3a6e5c522e2d52975472048dda4ea6dd22dee6aa2b7f4b644c3",
+    "scripts/save/cloud_save_reconciler.gd": "7092bbff1f5e719322da405978ce5f5d10d3b31cad05a08e1eb5f696827a9c0f",
+    "scripts/save/save_manager.gd": "c48e6be1b0ccc37bb46a75b2d0766988c6d7eaa5aff966235666dc264990e7a1",
+    "scripts/ui/controls_menu.gd": "5b9ebd2638c8ec70a405c886cf16749bc2391c224c233a4adbf664c49df2840d",
+    "scripts/ui/runner_hud.gd": "69d93aeee472499383e6fb37834e76062b4976ea6c80edfcb1ebeb2756b29ea8",
+    "scripts/ui/settings_menu.gd": "2d29faf1a4e7ca89dc6a52f35a858a488636326bf5ed6968bd09999cb37beaf0",
+    "scripts/ui/settings_premium.gd": "681a6c2a718c4a592a3fa030e35511e0c0ca6b6f38d23526ac7830d2d1817be6",
+    "tests/chrome_reference_bridge_test.gd": "22153838d99e384be9bbaff03cdd95cef25522cf0cf9078ac78d9c7eb2245472",
+    "tests/cloud_save_reconcile_test.gd": "92962f28555b50111743516de74d2d6119b7e7a5c9fee7e23974e3c6cc657aa1",
+    "tests/controls_binding_icons_test.gd": "17d3b34f2d4ef7d319c3a7655eced4281f04d6c13e8f0eef25c79d7b046c4c14",
+    "tests/cosmetic_trail_test.gd": "6401898a6727f3a56840a7cfd3f2c5d19c515549b7171b1cd3ae9d19c83b566c",
+    "tests/frontend_presentation_test.gd": "db066e4901287fb064d169d8c500e976acd27d9f8f47295b1311bc58269e7eee",
+    "tests/menu_fidelity_test.gd": "982f61cad838693baf24736a84e5dae822c8662e514bb61bb3d7d11cb3fdf6c5",
+    "tests/page_fidelity_corrections_test.gd": "1c4ca91e462794edaa462b089974f7a2f708f1d3f0a89b6361779c26f2517ece",
+    "tests/reviewed_runner_penguin_test.gd": "d28f983c4b6bf0b4fdb41e9af205d75b24ba24b72976ffe7e717eb8697ee7529",
+    "tests/runner_camera_motion_test.gd": "609e393f145b4fd2a35edb5aca6f535b13954346782d2492df7d42604f884ce7",
+    "tests/runner_guidance_hud_test.gd": "0e07984c351dfb5b2df188a1437b85ce5b91ebcb8a306f370896d74427473a0c",
+    "tests/runner_guidance_hud_test.tscn": "6205a6bbf18339830e1d345fee7fd5371f6566d526702c1a691068c7e1106f9c",
+    "tests/runner_guidance_test.gd": "c874a76e341f06a12325a6e1e62f52b19bce5be6b6c0ae92bcc4e8b9a4083728",
+    "tests/runner_guidance_test.tscn": "03d310a2520f365af324119d6d00a187c786b16abbe266020fe5a826963dc315",
+    "tests/runner_platform_tests.gd": "475c7c1a14f3c7a71fd1340aa78e0aedc8455fbb74411e0368a09f876fba7f6a",
+    "tests/runner_reference_pose_test.gd": "7bb4db7d1d79de55ce6f7f2f4ec71c43346fc5f49616dc5c3afc5ed7d58e7f06",
+    "tests/runner_retry_hud_test.gd": "fedb4e3d548a3ee825d4408472b9ad223f70a15b975f797bf7630ad91f83f741",
+    "tests/settings_tabs_reference_test.gd": "6d0852959f11ac8058d41fa1908a44b7564028dd49c731d7bd8de710bcc043b4",
+    "tests/utility_frontend_test.gd": "5a2badef3a016262e900db5f05399e5d0956e24c82535a20fea300dc5d33b942",
+    "tools/qa/chrome_reference_bridge.gd": "0c14edc02ca8abf04dcd8716d6677311aa7d97debe2f8af69a70c84845dab78f"
+  },
+  "unexplained_runtime_drift": [],
+  "outcome": [
+    "Truthful runner keyboard/gamepad/touch help and mode-specific settings",
+    "Optional action-confirming lane/jump/slide guidance, Skip pointer ownership and monotonic save/cloud resume",
+    "Input disabled across pause/countdown/death; instant retry retained",
+    "First unfinished mission marked NEXT OBJECTIVE / Across runs after guidance clears",
+    "Economy, mission targets, course pacing and approved gait unchanged"
+  ],
+  "validation": {
+    "kind": "composite; original failed full run retained and affected corrections rerun",
+    "counts": {
+      "PASS": 175,
+      "FAIL": 0,
+      "SKIP": 4
+    },
+    "skipped": [
+      "hero_v12_atlas_shader",
+      "scene_router_initial_warmup",
+      "runner_dusk_warmup_raster",
+      "race_hud_touch_layout"
+    ],
+    "final_affected_assertions": {
+      "runner_platform_tests": 326,
+      "runner_guidance": 50,
+      "runner_guidance_hud": 59,
+      "runner_retry_hud": 71
+    },
+    "qa_bridge_real_renderer": {
+      "passed": 425,
+      "failed": 0,
+      "engine_errors": 0,
+      "exit_code": 0
+    },
+    "source_environment_reuse": "HUD-only successor since prior frozen candidate; four directly affected cases rerun. Unchanged independent source/environment passes reused; original failures and skips remain visible.",
+    "release_full_gate_pass": false
+  },
+  "visual": {
+    "gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/gallery/index.html",
+    "pages": 67,
+    "accepted_views": 134,
+    "current_corrected_export_views": 83,
+    "previous_candidate_unchanged_dependency_views": 51,
+    "pending_views": 0,
+    "supplemental_guidance_accepted_views": 10,
+    "plan_id": "5d09c529dfe19ecafca2415677bcba1d07d24f0d5cbdae711435c51ad6fba092",
+    "corrected_export_source": "dfd6fc3d69393d7338ffea88f3b920321140c8012fe8dac5052ebea0f24573a9",
+    "corrected_export_pck": "2d2e132374067de7e263cfc05be8ed0dbf98ec9147088b53fa0d13b4eab38cc9",
+    "mobile_evidence": "Chrome touch startup;430x932 backing,800x1733 logical,simulated iPhone15ProMax safe area;not physical device",
+    "archive_status": "Local accepted working evidence only; Drive CURRENT unchanged. Q4 archive/delivery pending.",
+    "incremental_delivery": {
+      "status": "ready_for_incremental_upload_no_remote_writes_performed",
+      "new_files": 545,
+      "reused_files": 77,
+      "new_bytes": 144703553
+    }
+  },
+  "cleanup": {
+    "removed_regenerable_import_files": 1474,
+    "removed_regenerable_import_bytes": 218890820,
+    "retained_unproven_import_files": 15,
+    "removed_native_QA_profile_files": 49,
+    "removed_native_QA_profile_bytes": 2775552,
+    "free_bytes_at_acceptance": 60926898176,
+    "owned_engines_watchers_servers_tabs": "stopped/closed; user tabs and saves preserved",
+    "retained": "Current warm cache; both exports and prepared source/import settings; all original accepted/rejected frames; historical source snapshots; logs and receipts; signed artifacts; shared QA restore",
+    "worktree_or_chat_archival": false
+  },
+  "attempts": [
+    "First guidance layout test found gauge overlap; focused correction passed",
+    "Full179-case run failed11 cases and skipped6; affected fixture/copy/save corrections and real-window layout checks yielded175PASS/4SKIP composite",
+    "Headless QA helper asserted425PASS but emitted one dummy-renderer material error; real-window rerun425PASS with zero engine errors",
+    "Actual first-show capture exposed stale wrapped-label minimum size; bounded HUD correction and59assertions passed;16run desktop+allmobile and guidance recaptured;51independentdesktop frames reused after dependency proof",
+    "Gallery acceptance assembly initially saw route/id naming difference in review JSON; local normalizer corrected; first build failed before acceptance, then final build/delta succeeded"
+  ],
+  "external_gates": [
+    "6\u20138 new-player formative first-session sessions, touch and keyboard; study protocol prepared, no participants or results",
+    "Physical-device performance/readability; browser simulation does not close it",
+    "Owner Founder-motion approval belongs toQ2; no Founder artwork added inQ1",
+    "Actual Apple/Google purchase testing, exact platform setup/privacy and live activation belong toQ3/release"
+  ],
+  "next_step": "ContinueQ2 Founder candidate and independentQ3 backend under fresh ownership and next visible-turn snapshot; do not repeat acceptedQ1. Retain human study and opening-route changes pending observed evidence.",
+  "authority": "Local only; no push/PR/remoteCI/deploy/paid activation/privacy change/store review mutation. Apple monitor unchanged. No Goal.",
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/candidate-corrected.json",
+      "sha256": "71cb97a12db39184d47a5a387e9ac7541304b738fb93f6791eaa33e7a4114ecc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/source-start.json",
+      "sha256": "a3d7972c655776f44dd7461bfb59aef1e5b6f5f4ac64f3a2539317ef57f296d4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/source-corrected.json",
+      "sha256": "59105b6553fd4f91a4a1238a1af8ca7596acb3367826686f05de30fb7dc094a7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/composite-validation.json",
+      "sha256": "eebce4db230293f84673bc51db1c0ad2f9a5e1388d4b42b69a22685737ae35dd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/accepted-captures.json",
+      "sha256": "338d4ecdea39d477218f92015813b41e4b3473d83969cdeaa6766311d2f5670c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/pre-correction-accepted.json",
+      "sha256": "b9a3e42d612ba8cfd3fcb6c32385d0e3d584e46bcef518fb9836e2d1ade39e86"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/pre-correction-reuse-proof.json",
+      "sha256": "8fdcc9917c4d5fca22857198b6df2dc90aa02048cf08de1506d59e3af0a7d675"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/guidance-accepted.json",
+      "sha256": "5e61e047a3294e052ddb5a6d369f944a94782a3644c828c27da3080aca1a789d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/gallery/manifest.json",
+      "sha256": "a2c545809180cff61aff820c84174f952e77149bee5ef4556a3ef3578cb10f90"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/delivery-delta.json",
+      "sha256": "7a8903d9024bb2bf3e1313a8e6ef05c08366008fe5c813f0ef9ca92286ab4228"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/browser-process-cleanup.json",
+      "sha256": "257849dce6f5b57eb7ca84a56a5a134a753e862ee0c959ed81b9569b4e9457fc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/superseded-import-cache-cleanup.json",
+      "sha256": "c23f49e68559c136679f7d5485a7854971efb27ab4dc4a284779bf844b24c9c3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_equipment_visual-desktop.json",
+      "sha256": "18b95a74ec88896a377ce6ff8f17fd6c73a68d3fe1bab0794323cd49afafe9b8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_equipment_visual-mobile.json",
+      "sha256": "e68bfc286a54733b8238efcc65e477ca30d98b31e36f1fad9b82a2f31ae3b89e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_menu_visual-desktop.json",
+      "sha256": "d9781e9b7a8679031bf24b1588fe092f90b534cfc41336181a7f8ab36f1ca0ca"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_menu_visual-mobile.json",
+      "sha256": "19c308ba164f7f57fc337b6a3840f4f4c3c38f27970b982cfc045db0f1459124"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_runner_mobile_visual.json",
+      "sha256": "ef03a78c7940a20e3d1b2e1935b677f49c46ffd65c0bb27f9aefca646e5e1e00"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-reviews/q1_runner_visual.json",
+      "sha256": "985446aef6c4b127de71b613151da826cbaba214af4760501fee534c292e5696"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/full-suite-attempt-1.log",
+      "sha256": "7232d8d40a03468853e8a593fc6ae153346c04e11b01c5f86598881cdd7c3581"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/affected-regressions-attempt-2.log",
+      "sha256": "d2b4cb7c794f76cea56f7c700431c01207452ff270a5636619431100ca475710"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/cloud-save-corrected-attempt-2.log",
+      "sha256": "dba8452d5bb6c708f3567a28858467fdb45a6d5aad3f83a57348b2d97ae08cfd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/window-layout-attempt-1.log",
+      "sha256": "832de48477fd220aefeadb71fe4f07b0088664618b4c98062bd821016408c386"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/visual-hud-correction-attempt-1.log",
+      "sha256": "b02abf5040cbedfcd8d659a0a6758df92f4239eed7f9616f33e00186e860ed56"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/qa-bridge-fixture-attempt-1.log",
+      "sha256": "d5fcddebc079c2645b6116e6a0636414b1a6578eb4a700440035ab6cd29e7ab4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/qa-bridge-window-attempt-2.log",
+      "sha256": "22d5bd34f2d6c5d758ffec98d7e16ce0367a65295d913852942b2fa8bf50f6e6"
+    }
+  ]
+}

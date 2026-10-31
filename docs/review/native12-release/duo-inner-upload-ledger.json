@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "assets": {
+    "2814bd84a600ba04f2bbca0c583ae4a21bb13ae501f6bde6df5dd2d257c8b4d4": {
+      "sha256": "e273f4bde8bd4c8f1b35702ab436bcb1c2f9ae48f276eed2e5412e7ef952e91b",
+      "md5": "e100238d526d9fd2961756eb2859b7f2",
+      "bytes": 4587063,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/native12-store-media/duo-inner-gameplay_0.png",
+      "kind": "screenshot",
+      "set_id": "d4cc9508-6ba8-43b4-bb6a-45f3a22a5199",
+      "remote_name": "duo-inner-gameplay_0-e273f4bde8bd4c8f1b35702ab436bcb1c2f9ae48f276eed2e5412e7ef952e91b.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "c117beff-3530-462d-be4a-24ef7cd41ef5",
+        "976b7dc8-19f3-4830-8576-b9f6bb64fee8",
+        "179465f5-4efd-4a64-989c-4d630398a6a9",
+        "fdeeebc7-7c21-44ba-b5d7-1b847bfa2e7a"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4587063,
+          "sha256": "e273f4bde8bd4c8f1b35702ab436bcb1c2f9ae48f276eed2e5412e7ef952e91b"
+        }
+      ],
+      "id": "e8400019-668c-85b0-8010-2f9528336770",
+      "observation": {
+        "id": "e8400019-668c-85b0-8010-2f9528336770",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1793405364
+      }
+    }
+  },
+  "orders": {}
+}

@@ -1,0 +1,43 @@
+{
+  "status": "local_scope_complete",
+  "front_view": "Explicitly deferred by owner; current approved rear-only model retained, no fallback",
+  "source_fingerprint": "f79f41cefc8d659efdb67558149c4a723098c3a188464c3090fcad5414dc813d",
+  "build": {
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "pack_sha256": "73889b2a0f0f986e93bfc6dedb5b1d4da1ac3f05c8048611ecc7df27384c5c50",
+    "production_head_sha256": "c966ddafe2b7c6bdb5ec73e7d20a36d5d6640bd8dba4acdf03af3acdca6c94ed",
+    "qa_auth_isolation": "offline_visual_qa",
+    "runtime_audio_driver": "Dummy",
+    "source_fingerprint": "c6b2625e7511663a85a3a6cf9df156bcf465beccde65d250ca205b893a51ffc3",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+  },
+  "files": {
+    "scripts/runner/runner_game.gd": "02651d0f7a71c166f38ade8772a2f2d63289bb7dba6d242587b8bfac0ee6539b",
+    "scripts/runner/runner_track.gd": "0a7c5e4abadbcc073ab539f02dca28c0175997aeea5dfc98b1820d4c4a1220b4",
+    "assets/art/runner/materials/runner_painted_surface_v1.gdshader": "9f14a48c615b688d6946d9f16bb461806f54eef1d177a22e0a88b82741c96761",
+    "tests/runner_catch_pose_test.gd": "5925aab56d976428e08e23f25541a5fc404700da2f48ee6a52c38040c35ea0fc",
+    "data/art/release_scope.json": "c0c45db04aea309b516d477929d664c6a6f5e251004fec9dbc5aaa9625ea6b8e",
+    "tools/qa/chrome_reference_bridge.gd": "cf406c3a964f517382893514a7d429d1b645ea58e86bac561e91066b826aa3aa"
+  },
+  "validation": {
+    "pickup_ramp_passed": 169,
+    "catch_weather_passed": 62,
+    "platform_passed": 323,
+    "platform_failed": 3,
+    "platform_baseline": "Identical3 failures with prior game source; see platform-baseline.json",
+    "release_approved": false
+  },
+  "visuals": {
+    "desktop_phone_views": 6,
+    "catch_frames": 30,
+    "weather_frames": 48,
+    "phone": "Chrome touch emulation",
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/ice-catch12/comparison/index.html"
+  },
+  "cleanup": "All own batches reconciled/completed, server/browser closed;20.82GB free; no broad cleanup",
+  "attempts": [
+    "Initial package verifier rejected stale runner_game asset exclusion hash; unchanged resource paths reviewed and fingerprint updated",
+    "Platform3 touch fixture failures reproduced unchanged against prior game; not hidden or waived"
+  ],
+  "deployed": false
+}

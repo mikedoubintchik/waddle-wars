@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-22T23:34:29.491844+00:00",
+  "status": "accepted_locally_owner_review_next",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "scope": "Daily Results icy heading matching existing approved Settings/Controls references; exact phone safe-area whitespace fit",
+  "candidate": {
+    "at": "2026-10-22T23:15:10.495661+00:00",
+    "files": {
+      "scripts/ui/runner_hud.gd": "746706a9dd114e58990c208486a9679790dffd3577c196f1f5bab1e941dddf64",
+      "tests/runner_feedback_hud_test.gd": "839104498adee8b970dc7044d5f3a13da83c20bd27e0b9992a90e3e4d2a2a98f",
+      "tests/runner_end_fidelity_test.gd": "77d10238fcba77352fb95d339ab62224dacf6b1b3369c67bed6981a63a508d56",
+      "assets/art/ui/runner/daily_trail_title_v2.png": "a333c0ff72047604408ce9cefa601b5dac405733920784fb8cc2ab080cc79a63"
+    },
+    "fingerprint": "ed3c7edfc8996c415bd37f6cbe8494710891644d6ce703b3b826ac0a9c3dd0d1",
+    "correction": "Budget actual outer margins and spacing; exact successful Daily safe-area regression coverage."
+  },
+  "export_source": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+  "tests": {
+    "runner_end_fidelity": {
+      "passed": 217,
+      "failed": 0,
+      "skipped": 0
+    },
+    "runner_feedback_hud": {
+      "passed": 265,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total_passed": 482,
+    "log": "qa_shots/daily-ice-heading-20261022/local-checks-r4.log",
+    "log_sha256": "d7f5eade43bcdb2d2b5778a33f6afd1953b8d26097d3a74abfeb31d791d071d6",
+    "warnings": "Existing fixture shutdown ObjectDB/resource-in-use diagnostic retained; no full pre-push/device/billing claim"
+  },
+  "attempts": [
+    {
+      "revision": 1,
+      "disposition": "owner rejected wrong legacy Controls style; interrupted native import no pass; preserved art outside runtime"
+    },
+    {
+      "revision": 3,
+      "disposition": "corrected style accepted independently; initial470checks passed but final success capture showed new page scrollbar; 20 captures preserved in rejected-r3-fit"
+    },
+    {
+      "revision": 4,
+      "disposition": "Measured outer spacing correction passed482assertions; all38finalcaptures accepted. Gallery134accepted/zero pending."
+    }
+  ],
+  "references": {
+    "style_sources": [
+      "assets/art/ui/menu/settings_title_v1.webp",
+      "qa_shots/typography-polish-20261022/gallery/references/mobile-controls.png",
+      "qa_shots/typography-polish-20261022/gallery/references/mobile-settings_audio.png"
+    ],
+    "corrected_title": "assets/art/ui/runner/daily_trail_title_v2.png",
+    "prompt": "qa_shots/daily-ice-heading-20261022/references-r2/imagegen-prompt.txt",
+    "style_board": "qa_shots/daily-ice-heading-20261022/references-r2/approved-settings-vs-daily-r2.png"
+  },
+  "authorization": {
+    "local_implementation": true,
+    "new_release": false,
+    "goal_created": false,
+    "heartbeat": "PAUSED",
+    "apple_monitor": "unchanged"
+  },
+  "archive": {
+    "originals_preserved_locally": true,
+    "drive_upload": "pending",
+    "canonical_current": "unchanged"
+  },
+  "observations": [
+    {
+      "finding": "Legacy isolated Controls asset differed from canonical full-page reference. Match saved approved full-page source before generation.",
+      "duration_seconds": null,
+      "tokens": null,
+      "cost": null
+    },
+    {
+      "finding": "Native fit fixture missed safe-area plus completed-goal/new-best combination; exact regression added after actual-image review.",
+      "duration_seconds": null,
+      "tokens": null,
+      "cost": null
+    },
+    {
+      "finding": "Warm export cache reuse rejected changed import settings; preserved honest fresh-import fallback receipt.",
+      "duration_seconds": null,
+      "tokens": null,
+      "cost": null
+    }
+  ],
+  "verified_progress": {
+    "percent": 100,
+    "milestones": [
+      "Approved full-page reference style matched independently",
+      "Corrected runtime with482passing native assertions",
+      "38finaloriginals visually accepted; no Daily clipping or scrollbar",
+      "Gallery/checkpoint/handoffs completed; owned runtime processes stopped"
+    ]
+  },
+  "pack_sha256": "251f902317f2936bb88b7b39c4d14a3143814919413e1f312e90011fd6d2fd8e",
+  "visual": {
+    "catalogue_fresh": 32,
+    "supplemental": 6,
+    "reused_gallery_views": 102,
+    "gallery_pages": 67,
+    "gallery_accepted_views": 134,
+    "pending_views": 0,
+    "gallery_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+    "manifest_sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b",
+    "comparison": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/comparison/index.html",
+    "comparison_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/comparison/receipt.json",
+    "independent_review": "design_critique r2 accepted6Daily states; ui_refs accepted style and comparison",
+    "scope": "Static Chrome simulations only; no physical-device/input/motion/performance/billing claim"
+  },
+  "import_observation": {
+    "elapsed_seconds": 130.898,
+    "reimport_asset_steps": 1480
+  },
+  "cleanup": {
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/daily-ice-heading-20261022/cleanup-r4.json",
+    "delegated": true,
+    "entries_removed": 2896,
+    "logical_bytes_removed": 386502138,
+    "threshold_restored": false,
+    "bounded_proven_targets_exhausted": true,
+    "unproven_entries_retained": 90,
+    "observed_final_free_bytes": 14332870656,
+    "owned_preview_server_guard": "stopped; tab closed and emulation reset",
+    "source_media_signed_artifacts_devices": "preserved"
+  },
+  "next_step": "Owner reviews corrected style/game comparison. No additional art/test/build/release queue; continuation remains paused."
+}

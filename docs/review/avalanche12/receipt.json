@@ -1,0 +1,92 @@
+{
+  "status": "accepted_locally",
+  "candidate": "71bc0aaedde42bcf79d0b80d5128dc08efd50550f0cf476312771131be93493b",
+  "checks": {
+    "runner_end_fidelity": {
+      "passed": 223,
+      "failed": 0
+    },
+    "runner_guidance_hud": {
+      "passed": 320,
+      "failed": 0
+    },
+    "runner_end_save": {
+      "passed": 50,
+      "failed": 0
+    },
+    "runner_repeat_play_ui": {
+      "passed": 49,
+      "failed": 0
+    },
+    "runner_death_boundary": {
+      "passed": 18,
+      "failed": 0
+    },
+    "runner_catch_pose": {
+      "passed": 56,
+      "failed": 0
+    },
+    "runner_inrun_art": {
+      "passed": 431,
+      "failed": 0
+    },
+    "runner_covered_world": {
+      "passed": 64,
+      "failed": 0
+    },
+    "runner_retry_hud": {
+      "passed": 79,
+      "failed": 0
+    }
+  },
+  "pending": [],
+  "attempts": [
+    {
+      "failure": "Old mock reset lacked guided_opening parameter; corrected two test fixtures",
+      "scope": "test-only; failed covered_world terminated promptly; pending rerun"
+    },
+    {
+      "failure": "Retry test expected raw jumps/slides to advance contextual tutorial",
+      "scope": "test-only; require actual obstacle-clear signals and verify raw action cannot advance"
+    },
+    {
+      "failure": "Export rejected changed runner_game source guard",
+      "scope": "Reviewed exact runtime diff; no resource path additions; refreshed one hash only; all127 exclusions preserved; rebuilt once"
+    },
+    {
+      "failure": "First-hit gap18.79m read SAFE during focused visual review",
+      "scope": "WARN_GAP changed to24m; targeted HUD fixtures passed; final export reused verified imports; no asset reimport"
+    },
+    {
+      "failure": "Gallery review invoked system Python without Pillow",
+      "scope": "Reconciled batch; reran metadata/comparison generation with bundled Pillow Python; no recapture"
+    }
+  ],
+  "native_checks": "None; shared Godot UI/motion only",
+  "deployment": "not authorized; not performed",
+  "total_passed": 1290,
+  "known_diagnostics": "Existing shutdown-only ObjectDB/resource leaks remain explicit; same exact harness exception, not a new pass waiver.",
+  "final_still_capture_span_seconds": 246.08,
+  "validation_time_note": "Final capture span measured below; build/import time separate. Do not equate this with total turn time.",
+  "captured_views": 32,
+  "motion": {
+    "desktop": {
+      "frames": 26,
+      "distance_frozen": true,
+      "final_covered": true,
+      "preview": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/avalanche12/motion/desktop-catch.gif"
+    },
+    "mobile": {
+      "frames": 29,
+      "distance_frozen": true,
+      "final_covered": true,
+      "preview": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/avalanche12/motion/mobile-catch.gif"
+    }
+  },
+  "import_reuse": {
+    "elapsed_seconds": 4.981,
+    "reimport_asset_steps": 0
+  },
+  "pack_sha256": "6e0ea10af62353ba3d3873f9d4aaf8534dd96ff69e679f782ee60e443259d33c",
+  "cleanup": "Temporary Chrome tab and server closed. Existing originals and unique export generations retained pending verified Drive preservation; no broad cleanup above15GB, no remote archive claim."
+}

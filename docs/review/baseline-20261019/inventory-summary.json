@@ -1,0 +1,45 @@
+{
+  "difference_by_top_level": {
+    "(root)": 10,
+    "addons": 1,
+    "art_src": 241,
+    "assets": 6,
+    "data": 6,
+    "docs": 21,
+    "native": 14,
+    "scripts": 30,
+    "tests": 79,
+    "tools": 132,
+    "web": 1,
+    "web-host": 9
+  },
+  "difference_counts": {
+    "different": 90,
+    "primary_only": 21,
+    "release_only": 439
+  },
+  "roots": {
+    "primary": {
+      "excluded_count": 27,
+      "head": "737a1c81b45308cd2a57e8063a059bb56ad36f31",
+      "missing_indexed_count": 0,
+      "runtime_files": 1249,
+      "runtime_fingerprint": "588fd7b3c245de1f5e591f5fbb67477491cdeffddf573445a15e418b673dca98",
+      "source_bytes": 2351616319,
+      "source_files": 4662,
+      "source_fingerprint": "d7fec165cf63f2a2468a3c03fea51d39baacc9e108e6250110a0a978409a904f"
+    },
+    "release_worktree": {
+      "excluded_count": 1,
+      "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+      "missing_indexed_count": 0,
+      "runtime_files": 1282,
+      "runtime_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+      "source_bytes": 2048839961,
+      "source_files": 5080,
+      "source_fingerprint": "8e8a47c650d916dabdbe1eb44ce45f986c2701ac09709ac964e3a4326c36211d"
+    }
+  },
+  "runtime_difference_count": 59,
+  "schema": 1
+}

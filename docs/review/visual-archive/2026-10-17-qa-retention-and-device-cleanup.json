@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "verified_utc": "2026-10-17T22:12:03.865714+00:00",
+  "scope": "Successor QA restore retention and unused emulator/simulator cleanup",
+  "retired_qa_roots": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-ios-phone-full-quality-20261015",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-ios-simulator-coldstart-20261015",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-final-20261014",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-final-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-ios-final-20261014",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-publication-plan-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-outfit-candidates-v1-v2-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-outfit-v3-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-penguin-gait-20261016",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-preservation-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-studio-delta-dry-run-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-studio-final-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-studio-publication-20261013",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-studio-restore-kit-source-20261013"
+  ],
+  "retired_qa_files": 8559,
+  "retired_qa_logical_bytes": 9838435596,
+  "removed_ios_profiles": 12,
+  "removed_ios_runtimes": [
+    "18.4",
+    "18.5"
+  ],
+  "removed_android_profiles": [
+    "chancey-test",
+    "chancey-prod-play",
+    "WaddleWarsQA_20261002 (empty stale definition)"
+  ],
+  "retained_ios_devices": [
+    {
+      "name": "WaddleWars iPhone 15 Pro Max QA41",
+      "udid": "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+      "state": "Shutdown",
+      "available": true
+    },
+    {
+      "name": "WaddleWars SE QA41",
+      "udid": "B4E8242D-83CD-4130-8906-66D40D00F6BD",
+      "state": "Shutdown",
+      "available": true
+    },
+    {
+      "name": "iPad Pro 13-inch (M5)",
+      "udid": "C6E8A3FB-95DA-40B2-AD2D-F2BFC2177C97",
+      "state": "Shutdown",
+      "available": true
+    }
+  ],
+  "retained_ios_runtime": "26.5",
+  "retained_android_devices": [
+    "WaddleWarsManualQA_20261005",
+    "WaddleWarsPlayBillingQA_20261011"
+  ],
+  "retained_android_system_images": [
+    "system-images/android-35/google_apis/arm64-v8a/",
+    "system-images/android-35/google_apis_playstore/arm64-v8a/"
+  ],
+  "device_recovery": {
+    "directory": "/Users/ninja/.codex/device-retirement-backups/20261017",
+    "recipes": "RESTORE.md",
+    "backups": [
+      {
+        "name": "chancey-test",
+        "archive": "/Users/ninja/.codex/device-retirement-backups/20261017/chancey-test.tar.zst",
+        "archive_sha256": "3e04da1d3968d5ea15bc7075cb6602ea5bc25ec82e0e14b06029bd2a090d4057",
+        "archive_bytes": 3251032659,
+        "readback_verified": true
+      },
+      {
+        "name": "chancey-prod-play",
+        "archive": "/Users/ninja/.codex/device-retirement-backups/20261017/chancey-prod-play.tar.zst",
+        "archive_sha256": "695b7304b7d2d62addb2f0f9a55541c7b658a3cafd7481f27b0bec607e3dccc7",
+        "archive_bytes": 2509956437,
+        "readback_verified": true
+      },
+      {
+        "name": "73851D87-19A0-4530-BC3E-2C16957D947C",
+        "archive": "/Users/ninja/.codex/device-retirement-backups/20261017/73851D87-19A0-4530-BC3E-2C16957D947C.tar.zst",
+        "archive_sha256": "a9b20955a4e3361e3eaf698cc1881ceed6b6749279ded0ea586699f9192e017f",
+        "archive_bytes": 576888610,
+        "readback_verified": true
+      },
+      {
+        "name": "9AFD0A62-5E1C-402C-BAA3-4C11DB29BCF7",
+        "archive": "/Users/ninja/.codex/device-retirement-backups/20261017/9AFD0A62-5E1C-402C-BAA3-4C11DB29BCF7.tar.zst",
+        "archive_sha256": "5f4d30ae4d51c96d35e72f6b305adef1267f0f371311195ad28c90f0ee5781f0",
+        "archive_bytes": 72011361,
+        "readback_verified": true
+      }
+    ],
+    "backup_bytes": 6409889067,
+    "private_local_not_gallery_media": true
+  },
+  "retained_full_local_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+  "retained_catalogue_validation": {
+    "local_links_checked": 1392,
+    "output_hashes_checked": 2304,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": []
+  },
+  "new_broken_symlinks": [],
+  "historical_broken_symlinks_unchanged": 11,
+  "archive_index": {
+    "drive_id": "1C-kOs-u9th5CFgWxud_gZYqMkQEgGI3L",
+    "sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "bytes": 13210772
+  },
+  "audit": {
+    "drive_id": "1A0gaSBtstr4JORFzAAs_xWG7IOazOXQR",
+    "sha256": "e8d909fce621a70394b80e2babed91010a43b5dbf167ee8c1e36d19ca0503673",
+    "bytes": 59216015,
+    "readback_verified": true,
+    "verified_utc": "2026-10-17T22:08:30.798Z"
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "sha256": "87048bbac6013175a440d24b5a3491afe9ac7a5a1a0b546d27632b4c21633e88",
+    "bytes": 29527,
+    "verified_utc": "2026-10-17T22:10:07.886Z"
+  },
+  "archive_folder": "https://drive.google.com/drive/folders/19stOMAET2xTRrQk4nXwBIOKycUNFQzYh",
+  "free_bytes_after": 32955424768,
+  "free_gib_after": 30.69,
+  "space_note": "Initial observed free space ~19 GiB; concurrent work and APFS sharing prevent attributing physical savings from logical deletion totals. Private device-state backups remain local (~6 GiB).",
+  "retention_rules_installed_in_both_checkouts": true,
+  "safe_retirement_tests_passed": 8,
+  "runtime_source_edits": false,
+  "signed_release_artifacts_removed": false,
+  "current_test_userdata_changed": false,
+  "new_game_captures_or_acceptance": false,
+  "remote_ci_or_pushes": false
+}

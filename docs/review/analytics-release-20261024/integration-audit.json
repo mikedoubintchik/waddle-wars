@@ -1,0 +1,1397 @@
+{
+  "assignment": "WW-ANALYTICS-INTEGRATION-AUDIT r1",
+  "status": "complete_read_only_recommendation",
+  "commits": {
+    "foundation_parent": "f06658a2ba673b2748c988ce1732958f3619823b",
+    "foundation": "295a1403d8fa55eb863cb7ed1a57e0a01d56976b",
+    "runtime_import": "0def141c2f23234b58413d9a7729a5396bb502d0",
+    "analytics": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+    "runtime_head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe"
+  },
+  "import_receipt_meta": {
+    "source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "captured_at": "2026-10-23T20:59:40.086859+00:00",
+    "base_main": "f06658a2ba673b2748c988ce1732958f3619823b",
+    "scope": [
+      "assets",
+      "scripts",
+      "scenes",
+      "data",
+      "addons",
+      "native",
+      "ios",
+      "web",
+      "web-host",
+      "leaderboard",
+      "apple-verifier",
+      "tests",
+      "docs",
+      "tools",
+      "art_src"
+    ],
+    "exclusions": [
+      ".git",
+      ".godot",
+      ".wrangler",
+      "__pycache__",
+      "build",
+      "drive_archive_20261007",
+      "node_modules",
+      "qa_shots"
+    ],
+    "art_and_tools": "source/code only; original art/evidence media retained in source checkout"
+  },
+  "import_files_checked": 4110,
+  "current_vs_import_receipt": [
+    {
+      "path": "data/art/release_scope.json",
+      "state": "changed",
+      "import_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "current_sha256": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+      "analytics_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "disposition": "three_way_combine_disjoint_base_hunks"
+    },
+    {
+      "path": "docs/design-system/system.json",
+      "state": "changed",
+      "import_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "current_sha256": "a0efbb9dba6d444d672223c50073e89a5d155841573a6aad4c79167178a32efa",
+      "analytics_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "docs/review/owner-playtest-fixes-20261023/hud.json",
+      "state": "changed",
+      "import_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "current_sha256": "af83f971c51a22c65578bf1b2c7789189413a5b7186725b88674a923fa683713",
+      "analytics_sha256": "27af03711663c1b839481a3b6cd3e71cb5364cb91f4e7b76f725b0f63f2b5921",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "run_tests.sh",
+      "state": "changed",
+      "import_sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8",
+      "current_sha256": "8da0ff801692fd95f0e6e93f2d100dbb88473b0cfcc56e77393363a3f6c5b257",
+      "analytics_sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f",
+      "disposition": "three_way_combine_disjoint_base_hunks"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "state": "changed",
+      "import_sha256": "4ff2997fbae7f9d5843be4cfdadd44c7a48864a3710911fed510bea93750709c",
+      "current_sha256": "960e1401c947a8749190dfffcddd73f71f716c3804d95e9f3d4b2e992f9bf26f",
+      "analytics_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "disposition": "three_way_combine_disjoint_base_hunks"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "state": "changed",
+      "import_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "current_sha256": "1d79c2927fd7f1ba7d2853bef0833e5e5d077b290ffb2edba54d1b27be1746e2",
+      "analytics_sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3",
+      "disposition": "three_way_combine_disjoint_base_hunks"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "state": "changed",
+      "import_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "current_sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "analytics_sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "state": "changed",
+      "import_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "current_sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+      "analytics_sha256": "dcc87e3fbedf614e89c9aa9078c90bc63ef15c74899506af61b7b02105bf8506",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "state": "changed",
+      "import_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "current_sha256": "dc990f503fc24ad586a5255c8b347cf532e7afdfb3a55083b6a74bcb3ddb8bce",
+      "analytics_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/reviewed_penguin_variants_test.gd",
+      "state": "changed",
+      "import_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "current_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f",
+      "analytics_sha256": "cb0ef2286bd81a80ae714e2e408037fc08578f3bfc45612544cc0934320348cd",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "state": "changed",
+      "import_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "current_sha256": "be80b257183559f8b6e2609f62567583232eaab7f702be1d694da90118345a11",
+      "analytics_sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "state": "changed",
+      "import_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "current_sha256": "712079423e9ac91184e05ad1f85156403908f2844ccd770aa7a6a0f9cb2c162b",
+      "analytics_sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/runner_repeat_play_ui_test.gd",
+      "state": "changed",
+      "import_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "current_sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
+      "analytics_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/test_chrome_reference_export.py",
+      "state": "changed",
+      "import_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "current_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "analytics_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tests/wardrobe_preview_flow_test.gd",
+      "state": "changed",
+      "import_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "current_sha256": "716d5e2e3c20b438be338ce81aec385a65a48104c98194386d6d2e05d9c14dba",
+      "analytics_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+      "disposition": "retain_current_runtime_file"
+    },
+    {
+      "path": "tools/qa/chrome_reference_export.py",
+      "state": "changed",
+      "import_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "current_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "analytics_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "disposition": "retain_current_runtime_file"
+    }
+  ],
+  "analytics_file_mapping": [
+    {
+      "path": ".gitattributes",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "runtime_sha256": "e6a4aab5a381efe08514de897a5fb86b98a9e4b9cb031334ef2d1def2d6c6412",
+      "relation": "same_final"
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "analytics_sha256": "76a342d0c63867cbcc51f9eda1affa4d7b719c968f8608129d6acd9c3bd7bc8a",
+      "runtime_sha256": "d4b08f48d5182f8422d92182ba4595b0cf2b1e5c63777c1c639f2b0b392714b2",
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "docs/analytics/GAME_CLIENT.md",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "b30758b8b217dd565f1e58849674e85fac91608cc114fc9f6113ca16a10cc993",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/REPORTING.md",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "ec40dc0d7352b88c038850d617f797f83584a346b77e35973e8a1bba61a6f633",
+      "analytics_sha256": "020fca9835f1ab5186a848c2027bb04cb55595f976c66f1e0fe4f2dfa994a751",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "docs/analytics/batch-storage.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "29d659ffd368af984d3cba3f178968fcd496bbb6ee47d37aba25291cb9e73c3b",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/cache-retirement-completed.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "6f38d0f2d81be5161316ff5b377f71bcfb594735db72ca9c110e7f3aa80ba9ce",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/cache-retirement-review.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "c561ca7f2916cd208e94e663e2f92fa7c46ebb7f3f41d6355474b2df19697473",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/integration/homepage-receipt.json",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "401257d7625398c98064155630be85b395d9e52cbf9f26a4be9c8f9990ec2c5e",
+      "analytics_sha256": null,
+      "runtime_sha256": null,
+      "relation": "same_final"
+    },
+    {
+      "path": "docs/analytics/integration/homepage.patch",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "4c3ff52ce87dcb0c795239888567341d0c17ee7b0d256af4d5fac19dc1da1ad0",
+      "analytics_sha256": null,
+      "runtime_sha256": null,
+      "relation": "same_final"
+    },
+    {
+      "path": "docs/analytics/local-validation.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "8f3348500579222531243a6308335b0f8391bf26e2a8f6aa2f0deb4ef649e5f9",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/release-scope-review.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "b7be4c59a413dd05a241f1b87142ea5e77bd35ad1a35060c1b8fd94d40767e1d",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/resource-release.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "23da659c8919b42255ac59324fa0b34f932d42141a57ddb1ff2ad2b2202c6961",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/runtime-import.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "3b8f0275f51c8a7fcbc3276c4ea80b5b2581523b5af94fd973698169c0b15093",
+      "analytics_sha256": "fff2b1b4cf94febc460cb6d12a908edf219a2448b61eb7d2d5755b6b8b1d3635",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "docs/analytics/settings-before.sha256",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": "042315507bf5f842720acdb2013b97a567b137f3b935ab4044c2c2333b143bac",
+      "analytics_sha256": "042315507bf5f842720acdb2013b97a567b137f3b935ab4044c2c2333b143bac",
+      "runtime_sha256": null,
+      "relation": "analytics_equals_import"
+    },
+    {
+      "path": "docs/analytics/supplemental-review.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "dde8434b5b8e2d1c2ba7e59c5dad04346650587cc9bada302fd9ba3107a40e99",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-gameplay.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "54242c2853a309c5b5a1c47d32830c21741895928a084e75f669294762bcf832",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-menus.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "195b397310f04f3b3d5f25f9748626be4d2152aa5c4e4e8255d86c857b96868c",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe1.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "9247e2712c2043391a9daa538418e4ecba0a1b7443d819653642e455d154e479",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-desktop-wardrobe2.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "eff7b5bc7f84cacf3f70f78c99816e727927b7380885dabf681ded00d0c59054",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-entry.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "00d0a9e8cbb057ba4e678431db1233eb29dcd4e9377e18a28d4615ea9a87962a",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment1.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "b78d8ae96b5db570c1c2a5088cf2bb67ad64cb0f6e70c58c680375021fe2572f",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-equipment2.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "b490cc0a6ce64d34912a15018895a342e24c3fa964c2a7f7d3feb17b1e9aa890",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-gameplay.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "de5a678f94b572053f2b7d3f56653e3a645a209dd1c81d6515493c625deae024",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-menus.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "174bf24273dfe07b4544466a77ece28f49088789afc498c67b42a6160812504b",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "docs/analytics/visual-review-mobile-wardrobe.json",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "35efcc85440ad6daed87705c2fff1fde1469d09f1e8f15cc68490a1527618726",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "export_presets.cfg",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "a401a3f64def6e60c3c8bf9d6f8dac0755100a95f7b295f68221410a375e6521",
+      "analytics_sha256": "ad1826817cd25961f0244fcaad76d6d0eae13a241433422e3feef10101ce1717",
+      "runtime_sha256": "a401a3f64def6e60c3c8bf9d6f8dac0755100a95f7b295f68221410a375e6521",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "leaderboard/src/commerce.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "d3cfbb2faf6222da47fd86b1559a18ac58ea3ce0a26dd9c05c26178851d97b36",
+      "analytics_sha256": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6",
+      "runtime_sha256": "d3cfbb2faf6222da47fd86b1559a18ac58ea3ce0a26dd9c05c26178851d97b36",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "leaderboard/src/commerce_analytics.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "leaderboard/src/commerce_notifications.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "370b257c6f10c4c97e21ea5636d23fa1d1209f61dd2770aa3ab2f4ad90e88d61",
+      "analytics_sha256": "6d1320db79e1037a23b3212799e4a4f81f171e37816088cc1d84017372591f63",
+      "runtime_sha256": "370b257c6f10c4c97e21ea5636d23fa1d1209f61dd2770aa3ab2f4ad90e88d61",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "leaderboard/src/commerce_revenuecat.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "6bb8ed336c1e9cff5430a23756180ace13c98e68f90a6980d332a04969afbb3a",
+      "analytics_sha256": "e6d1e820ff8554221e33d3c36b47beba7ad6adbea0ddbde55c2371d689b96173",
+      "runtime_sha256": "6bb8ed336c1e9cff5430a23756180ace13c98e68f90a6980d332a04969afbb3a",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "leaderboard/wrangler.toml",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "050541fec70b50a9936e9235434f87dc99247bdd77acc0e0dbe2871e1b3bf8ef",
+      "analytics_sha256": "af16eda9d049a50b308e7acdfbcb82d0dfad7e4b62bba8d2b3a6ef6396c38e49",
+      "runtime_sha256": "050541fec70b50a9936e9235434f87dc99247bdd77acc0e0dbe2871e1b3bf8ef",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "project.godot",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+      "analytics_sha256": "6b8cb7ba12ee7ebedfc3d0619167352275dd23d3a77cac3f61e8dec21d653ad4",
+      "runtime_sha256": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "run_tests.sh",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8",
+      "analytics_sha256": "d9c82e8f3a24f0245d08a6ab1729899bd4514c2798687c09855432a6b619ec1f",
+      "runtime_sha256": "8da0ff801692fd95f0e6e93f2d100dbb88473b0cfcc56e77393363a3f6c5b257",
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "scripts/commerce/commerce_client.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+      "analytics_sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "runtime_sha256": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/commerce/native_billing_adapter.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "2dcf1d6c9ed2c3dab2f87be7748ca86c555064404fbc181473f552102f2521e4",
+      "analytics_sha256": "de3351fa83dd82c1f9c5a5c90a599ae8b2fb78039cfe84ad4ef07503e723bb7b",
+      "runtime_sha256": "2dcf1d6c9ed2c3dab2f87be7748ca86c555064404fbc181473f552102f2521e4",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea",
+      "analytics_sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "runtime_sha256": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/gameplay/endless_manager.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "d3f088f8ab2cd9592f12afcca96321626a33d80a1ba612ccf977c2630e886747",
+      "analytics_sha256": "4393ebe21e154216184e31bcf1ee5ca013f8a3fba4d745d2b658bd34954fbfca",
+      "runtime_sha256": "d3f088f8ab2cd9592f12afcca96321626a33d80a1ba612ccf977c2630e886747",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/gameplay/game.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+      "analytics_sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930",
+      "runtime_sha256": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/gameplay/race_manager.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "c4b618132aa2d7e0cb168f3debc74bf5ecca0759bbbc6c561ceabdd7a55dc1c7",
+      "analytics_sha256": "be0dae63ded830933bd3e2c6e698f058e29f737cf6d02f948543c480a0a9b692",
+      "runtime_sha256": "c4b618132aa2d7e0cb168f3debc74bf5ecca0759bbbc6c561ceabdd7a55dc1c7",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/gameplay/tutorial_manager.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "94eb4e1f1c9c6284ecf63ae00aba9910c5503cafb241eaf62409aaea6692881c",
+      "analytics_sha256": "1b4c448f2bb91885b46e5e8d99822aa1b11a4e55bb83ce9c727d6bc17da94d8c",
+      "runtime_sha256": "94eb4e1f1c9c6284ecf63ae00aba9910c5503cafb241eaf62409aaea6692881c",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "analytics_sha256": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+      "runtime_sha256": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/save/settings_manager.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "f2ef5b0b1a42dd058d8ba16510b00f431b6cd80905b0128125dfadbe4909efcb",
+      "analytics_sha256": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e",
+      "runtime_sha256": "f2ef5b0b1a42dd058d8ba16510b00f431b6cd80905b0128125dfadbe4909efcb",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "4ff2997fbae7f9d5843be4cfdadd44c7a48864a3710911fed510bea93750709c",
+      "analytics_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "runtime_sha256": "960e1401c947a8749190dfffcddd73f71f716c3804d95e9f3d4b2e992f9bf26f",
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "scripts/ui/main_menu.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "f836a9137b65cc086bec3c9a6dbf398e68e21b216d5398178b5fd10bfd5014e5",
+      "analytics_sha256": "bdbf693b1ad45420256bf5b1b97ed124a5b98e82e023eecec2adcf9f15a31560",
+      "runtime_sha256": "f836a9137b65cc086bec3c9a6dbf398e68e21b216d5398178b5fd10bfd5014e5",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80",
+      "analytics_sha256": "ad5d03cb4cda310d9ab75028d137964c4e2c8cf6886ae3bbf727244ded2c73e3",
+      "runtime_sha256": "1d79c2927fd7f1ba7d2853bef0833e5e5d077b290ffb2edba54d1b27be1746e2",
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "scripts/ui/settings_menu.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "2d29faf1a4e7ca89dc6a52f35a858a488636326bf5ed6968bd09999cb37beaf0",
+      "analytics_sha256": "a912ad2c295c16e62ebe9c9c4860dff132b0f0004f28f4e33292591b57559b8d",
+      "runtime_sha256": "2d29faf1a4e7ca89dc6a52f35a858a488636326bf5ed6968bd09999cb37beaf0",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "06631af3b9fdba4406750a139408ecf1daca7a1cb8abad10ecdee97aea6d23ee",
+      "analytics_sha256": "c4dc495dc606868de74237f18e33d39dcab125f0e63f64ca82fe7da210a5f96e",
+      "runtime_sha256": "06631af3b9fdba4406750a139408ecf1daca7a1cb8abad10ecdee97aea6d23ee",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/utilities/scene_router.gd",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "analytics_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "runtime_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+      "relation": "same_final"
+    },
+    {
+      "path": "scripts/utilities/telemetry.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "3f23196d465984aa123b5ab7c347f240f44031c5bd2dc5ed77905ed2a9307226",
+      "analytics_sha256": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1",
+      "runtime_sha256": "3f23196d465984aa123b5ab7c347f240f44031c5bd2dc5ed77905ed2a9307226",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "scripts/utilities/telemetry.gd.uid",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": "3a956acae04ed11ff57587bac6584c0b527730985785208ba8f835ad2d619eb5",
+      "analytics_sha256": "3a956acae04ed11ff57587bac6584c0b527730985785208ba8f835ad2d619eb5",
+      "runtime_sha256": "3a956acae04ed11ff57587bac6584c0b527730985785208ba8f835ad2d619eb5",
+      "relation": "same_final"
+    },
+    {
+      "path": "tests/analytics/__pycache__/test_report.cpython-314.pyc",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": null,
+      "analytics_sha256": null,
+      "runtime_sha256": null,
+      "relation": "same_final"
+    },
+    {
+      "path": "tests/analytics/test_report.py",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "58e0f5d9074b4b11f37deeb8619e89540ee16075544a3395ced8636f4b6e7724",
+      "analytics_sha256": "d5d3f769e2c3198cb765a076b186012694196c9a2d3f4e38ba1d487d000e7e51",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "tests/commerce_analytics.test.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "fa2f179b1e2c209c4ed619b94887b59823c11224cf96d6c57eb6c0ecb9d9d5f8",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tests/commerce_notifications.test.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "6f522c9fb70af15df7db20d5808ed2854f8b590b20538ab4bb6a100dfc9a74d2",
+      "analytics_sha256": "01af42f9b13642a3ecbfaf9f2473f1b2b8271e622b238db609bde6a4eb4fe8e8",
+      "runtime_sha256": "6f522c9fb70af15df7db20d5808ed2854f8b590b20538ab4bb6a100dfc9a74d2",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tests/menu_load_test.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "3f539961b75efb99e2ce1fb157355eb4e93b1ddf41dd40ab8fd2c0201d19f50e",
+      "analytics_sha256": "570b7d2794e50bc3b13b403f9b7fd408c1f8645ce61a4c5c5bb72fbe8808aa10",
+      "runtime_sha256": "3f539961b75efb99e2ce1fb157355eb4e93b1ddf41dd40ab8fd2c0201d19f50e",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tests/settings_account_reference_test.gd",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "2b7a85c54ce30bc198864a26a0955d725ebfe90b96244f40f74e8f35487f1be2",
+      "analytics_sha256": "d0433ee8b9fc92c542f3579a9b98b408c7fd45ea659921813bd60b3f8212ef97",
+      "runtime_sha256": "2b7a85c54ce30bc198864a26a0955d725ebfe90b96244f40f74e8f35487f1be2",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tests/telemetry_test.gd",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "4807d2e8df90044aa41d33a9497971d03974538750122d3d0db79d95b754bfad",
+      "analytics_sha256": "ebc8daf7aa9fbd9f73042ef22eebbc7381d4639e959272953ed0dc009a8c5983",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "tests/telemetry_test.tscn",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": "b47b473faa44e8dc645714b0dc2a99feec19ee65c5499d38193c1458e8fa95d2",
+      "analytics_sha256": "b47b473faa44e8dc645714b0dc2a99feec19ee65c5499d38193c1458e8fa95d2",
+      "runtime_sha256": null,
+      "relation": "analytics_equals_import"
+    },
+    {
+      "path": "tools/analytics/__pycache__/report.cpython-314.pyc",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": null,
+      "analytics_sha256": null,
+      "runtime_sha256": null,
+      "relation": "same_final"
+    },
+    {
+      "path": "tools/analytics/report.py",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "4350dc2bef2bf680b15eebecc901d0ceb45b062eaee2695b00cf758f60c827ef",
+      "analytics_sha256": "da825b68764a7244ab45bd89d33dc61226017a8c95e258cbb41725b38d894794",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "tools/commerce/sandbox_preflight.py",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "a5f5784674a28e7d8d73309844bc44a771d62a50250771517c8219b68adfdab5",
+      "analytics_sha256": "048ed83da6f6ac79beb6edf7a0d5025584a292f6d8a444ae56d2c8823aa9fb71",
+      "runtime_sha256": "a5f5784674a28e7d8d73309844bc44a771d62a50250771517c8219b68adfdab5",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/commerce/test_sandbox_preflight.py",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "bf9cf435377359246a249df1f4d859f6e10fabdc19ad7a46c7763ffca3c5bb2a",
+      "analytics_sha256": "113b190e251f2fd0e56e697f76f53ccb7c519b402c1b7d85c1302e231c221397",
+      "runtime_sha256": "bf9cf435377359246a249df1f4d859f6e10fabdc19ad7a46c7763ffca3c5bb2a",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/deploy_cloudflare.sh",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "50c5669dd6d7849b2c8f38e9156c25df4c91da606d74ce708790a32408904541",
+      "analytics_sha256": "4abbc645d5a2e994cc050d5002dfe4c81308fe4eff92157f5332054761ea356e",
+      "runtime_sha256": "50c5669dd6d7849b2c8f38e9156c25df4c91da606d74ce708790a32408904541",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/stage_web_analytics.py",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/sync_web_analytics.py",
+      "initial_foundation": true,
+      "postimport_change": false,
+      "base_sha256": "ca67b4c60bbb14aa53f9b08bccd4567e46571ed6bd1b33ebc868c85c2c9c6f66",
+      "analytics_sha256": "ca67b4c60bbb14aa53f9b08bccd4567e46571ed6bd1b33ebc868c85c2c9c6f66",
+      "runtime_sha256": null,
+      "relation": "analytics_equals_import"
+    },
+    {
+      "path": "tools/test_web_shell_behaviour.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "eecc968de91ebf32a9249099f6680f74e1a029d590f08fb5c234401701f27abd",
+      "analytics_sha256": "3f8adaf834ce317aaa4f6ebc49504c9302c69d211b4929f54886aaee23ee5a25",
+      "runtime_sha256": "eecc968de91ebf32a9249099f6680f74e1a029d590f08fb5c234401701f27abd",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/tests/test_stage_web_analytics.py",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": null,
+      "analytics_sha256": "abd9f2651f56da4ca180827c35896767d386ec34c96a6c3cc45df6c16085ee56",
+      "runtime_sha256": null,
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "tools/tests/web_analytics.test.mjs",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "87e6f4e734cffb8d114c665d54dd09881fd8e16643e71b14b4c70a205e9d8c6e",
+      "analytics_sha256": "327e226594b724ad76665023098cc0eaa4df5bd130a597940711c6909d08b7ef",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web-host/ANALYTICS.md",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "7a77eee2b1a66c5a1a9bca6d6460bc57aa37f9232048f586b6a8a5cca5c012e9",
+      "analytics_sha256": "e256881ea419e09cea5d6334f048747eae4a009add820d65dc137444fd671dff",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web-host/migrations/0001_analytics.sql",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "df30e2ea3f672f6593f3a8d47c6b85ecad85e2d2f6f1f9499345838be9aa8e3f",
+      "analytics_sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web-host/src/analytics.js",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "747d92193fd5d689196a087932dcb7677261f9731ab9211e0359e39a21593a8f",
+      "analytics_sha256": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web-host/src/telemetry.js",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "analytics_sha256": "ab6cc2b5bfb2a668fd1b4ad31a628a8e5a7647bb511b4ecd6c3dcc3d34b8a825",
+      "runtime_sha256": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web-host/src/telemetry.test.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+      "analytics_sha256": "14ecea75b03d41ded19b50e3eecfced21b33b4a386b5231b64988dd2fecc07e4",
+      "runtime_sha256": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web-host/src/worker.js",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+      "analytics_sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+      "runtime_sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web-host/src/worker.test.mjs",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "c997b662c7043311e3eec1dcb955280ffb1fc73401a08e9d8c5be8c7276c2191",
+      "analytics_sha256": "e2be0c3138021ac10c34c69968441154c101e93160d71398fec93bf04e0e35ce",
+      "runtime_sha256": "c997b662c7043311e3eec1dcb955280ffb1fc73401a08e9d8c5be8c7276c2191",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web-host/tests/analytics.test.mjs",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "093bb96801627935f3c0a3c3e42aa3ee07a8bc8e58f88bba23e15e92206a5898",
+      "analytics_sha256": "fcaa1162f6b76b6ba37c9000456b362088598482c2aad02dcfdac68e9bd45fbe",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web-host/wrangler.toml",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+      "analytics_sha256": "fe40c287da4142d8e1f3ed27f36da75169a93ebb277534126f76f5ffd537d150",
+      "runtime_sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web/ANALYTICS.md",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "3b458235bc12124f244abeaa9e79cd79e20d5dfa3326198c6491f875f6e53fb0",
+      "analytics_sha256": "06ba925009e76251c83afd5b737b35144ca2b7ca8bd265e2c9c33f0de2c13850",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web/analytics.js",
+      "initial_foundation": true,
+      "postimport_change": true,
+      "base_sha256": "040907851d71d968ce5668d8ea5e067968ae271b2e946392f0c44507fb1a5ede",
+      "analytics_sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85",
+      "runtime_sha256": null,
+      "relation": "both_differ_from_import"
+    },
+    {
+      "path": "web/native/privacy.html",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "e82cc4a635fb66043584864a249a9dbc9bde75c58d50e6eb836ebb3ab3919cbb",
+      "analytics_sha256": "74fc27a2da447e828a0e757d8f5b715984e7f87bc8ea1c314c2dd094ccb83fb8",
+      "runtime_sha256": "e82cc4a635fb66043584864a249a9dbc9bde75c58d50e6eb836ebb3ab3919cbb",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web/oauth-home.html",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "4fc1475b1b3b87363edc251f2f98c6d754546a426f9eca8cd8c812f6d0fe050b",
+      "analytics_sha256": "af9b21a0f5cb092171ce0edf0d665a320293c87ebb3948818f3b5ee01b2d4309",
+      "runtime_sha256": "4fc1475b1b3b87363edc251f2f98c6d754546a426f9eca8cd8c812f6d0fe050b",
+      "relation": "runtime_equals_import"
+    },
+    {
+      "path": "web/oauth-privacy.html",
+      "initial_foundation": false,
+      "postimport_change": true,
+      "base_sha256": "cf204e06a873be2dd0bb1b79ee043378adea3c8493d2cd538c728c17cc176bc6",
+      "analytics_sha256": "2ea15b0f2e9455ccff96d9f2a9a01fb0a54bc2527bf9388b0cff30b26d31e6d0",
+      "runtime_sha256": "cf204e06a873be2dd0bb1b79ee043378adea3c8493d2cd538c728c17cc176bc6",
+      "relation": "runtime_equals_import"
+    }
+  ],
+  "initial_files": [
+    "docs/analytics/REPORTING.md",
+    "docs/analytics/integration/homepage-receipt.json",
+    "docs/analytics/integration/homepage.patch",
+    "docs/analytics/settings-before.sha256",
+    "export_presets.cfg",
+    "project.godot",
+    "scripts/gameplay/endless_manager.gd",
+    "scripts/gameplay/game.gd",
+    "scripts/gameplay/race_manager.gd",
+    "scripts/gameplay/tutorial_manager.gd",
+    "scripts/save/settings_manager.gd",
+    "scripts/ui/main_menu.gd",
+    "scripts/ui/settings_menu.gd",
+    "scripts/utilities/scene_router.gd",
+    "scripts/utilities/telemetry.gd",
+    "scripts/utilities/telemetry.gd.uid",
+    "tests/analytics/__pycache__/test_report.cpython-314.pyc",
+    "tests/analytics/test_report.py",
+    "tests/telemetry_test.gd",
+    "tests/telemetry_test.tscn",
+    "tools/analytics/__pycache__/report.cpython-314.pyc",
+    "tools/analytics/report.py",
+    "tools/deploy_cloudflare.sh",
+    "tools/sync_web_analytics.py",
+    "tools/tests/web_analytics.test.mjs",
+    "web-host/ANALYTICS.md",
+    "web-host/migrations/0001_analytics.sql",
+    "web-host/src/analytics.js",
+    "web-host/src/worker.js",
+    "web-host/tests/analytics.test.mjs",
+    "web/ANALYTICS.md",
+    "web/analytics.js"
+  ],
+  "postimport_files": [
+    ".gitattributes",
+    "data/art/release_scope.json",
+    "docs/analytics/GAME_CLIENT.md",
+    "docs/analytics/REPORTING.md",
+    "docs/analytics/batch-storage.json",
+    "docs/analytics/cache-retirement-completed.json",
+    "docs/analytics/cache-retirement-review.json",
+    "docs/analytics/integration/homepage-receipt.json",
+    "docs/analytics/integration/homepage.patch",
+    "docs/analytics/local-validation.json",
+    "docs/analytics/release-scope-review.json",
+    "docs/analytics/resource-release.json",
+    "docs/analytics/runtime-import.json",
+    "docs/analytics/supplemental-review.json",
+    "docs/analytics/visual-review-desktop-gameplay.json",
+    "docs/analytics/visual-review-desktop-menus.json",
+    "docs/analytics/visual-review-desktop-wardrobe1.json",
+    "docs/analytics/visual-review-desktop-wardrobe2.json",
+    "docs/analytics/visual-review-mobile-entry.json",
+    "docs/analytics/visual-review-mobile-equipment1.json",
+    "docs/analytics/visual-review-mobile-equipment2.json",
+    "docs/analytics/visual-review-mobile-gameplay.json",
+    "docs/analytics/visual-review-mobile-menus.json",
+    "docs/analytics/visual-review-mobile-wardrobe.json",
+    "export_presets.cfg",
+    "leaderboard/src/commerce.mjs",
+    "leaderboard/src/commerce_analytics.mjs",
+    "leaderboard/src/commerce_notifications.mjs",
+    "leaderboard/src/commerce_revenuecat.mjs",
+    "leaderboard/wrangler.toml",
+    "project.godot",
+    "run_tests.sh",
+    "scripts/commerce/commerce_client.gd",
+    "scripts/commerce/native_billing_adapter.gd",
+    "scripts/commerce/premium_cosmetic_shop.gd",
+    "scripts/gameplay/endless_manager.gd",
+    "scripts/gameplay/game.gd",
+    "scripts/gameplay/race_manager.gd",
+    "scripts/gameplay/tutorial_manager.gd",
+    "scripts/runner/runner_game.gd",
+    "scripts/save/settings_manager.gd",
+    "scripts/ui/customize_premium.gd",
+    "scripts/ui/main_menu.gd",
+    "scripts/ui/main_menu_premium.gd",
+    "scripts/ui/settings_menu.gd",
+    "scripts/ui/settings_premium.gd",
+    "scripts/utilities/telemetry.gd",
+    "tests/analytics/test_report.py",
+    "tests/commerce_analytics.test.mjs",
+    "tests/commerce_notifications.test.mjs",
+    "tests/menu_load_test.gd",
+    "tests/settings_account_reference_test.gd",
+    "tests/telemetry_test.gd",
+    "tools/analytics/report.py",
+    "tools/commerce/sandbox_preflight.py",
+    "tools/commerce/test_sandbox_preflight.py",
+    "tools/deploy_cloudflare.sh",
+    "tools/stage_web_analytics.py",
+    "tools/test_web_shell_behaviour.mjs",
+    "tools/tests/test_stage_web_analytics.py",
+    "tools/tests/web_analytics.test.mjs",
+    "web-host/ANALYTICS.md",
+    "web-host/migrations/0001_analytics.sql",
+    "web-host/src/analytics.js",
+    "web-host/src/telemetry.js",
+    "web-host/src/telemetry.test.mjs",
+    "web-host/src/worker.js",
+    "web-host/src/worker.test.mjs",
+    "web-host/tests/analytics.test.mjs",
+    "web-host/wrangler.toml",
+    "web/ANALYTICS.md",
+    "web/analytics.js",
+    "web/native/privacy.html",
+    "web/oauth-home.html",
+    "web/oauth-privacy.html"
+  ],
+  "current_unimported_source_candidates": [
+    {
+      "path": "tools/art/.gitignore",
+      "bytes": 33,
+      "analytics_exists": false,
+      "sha256": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/qa/runner_day_course_game.gd.in",
+      "bytes": 360,
+      "analytics_exists": false,
+      "sha256": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/qa/runner_day_course_game.tscn.in",
+      "bytes": 191,
+      "analytics_exists": false,
+      "sha256": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/qa/runner_day_course_bridge.gd.in",
+      "bytes": 11857,
+      "analytics_exists": false,
+      "sha256": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/qa/studio_viewer/.gdignore",
+      "bytes": 1,
+      "analytics_exists": false,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/verify_ios_profile_cms.c",
+      "bytes": 4769,
+      "analytics_exists": false,
+      "sha256": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/android_read_upload_password.swift",
+      "bytes": 1400,
+      "analytics_exists": false,
+      "sha256": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/.gitignore",
+      "bytes": 19,
+      "analytics_exists": false,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/android_upload_keychain.swift",
+      "bytes": 13071,
+      "analytics_exists": false,
+      "sha256": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/android_keychain_preflight.swift",
+      "bytes": 1449,
+      "analytics_exists": false,
+      "sha256": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/android_upload_access_diagnostic.swift",
+      "bytes": 2701,
+      "analytics_exists": false,
+      "sha256": "6b6db52f8337a20b23f0e1aece0e72989ab21fe85a466ec701f5fe9e42e63d43",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/engine_patches/emscripten-4.0.11-scissor-is-enabled.patch",
+      "bytes": 491,
+      "analytics_exists": false,
+      "sha256": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-ios-disable-disk-capacity.patch",
+      "bytes": 3449,
+      "analytics_exists": false,
+      "sha256": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-webgl-readback-current-context.patch",
+      "bytes": 700,
+      "analytics_exists": false,
+      "sha256": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/engine_patches/godot-4.7.1-eval-main-thread.patch",
+      "bytes": 645,
+      "analytics_exists": false,
+      "sha256": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/release/review_patches/android-upload-osstatus-diagnostics.patch",
+      "bytes": 4282,
+      "analytics_exists": false,
+      "sha256": "35d57f1b3906b8f0670255ac04f7ca9972eab0a6ed991818336193b2bfdf2206",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/test_ios_simulator_scene_router.tscn",
+      "bytes": 205,
+      "analytics_exists": false,
+      "sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/test_ios_simulator_raster_profile.tscn",
+      "bytes": 208,
+      "analytics_exists": false,
+      "sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/ios_webview_host/Host.swift",
+      "bytes": 4576,
+      "analytics_exists": false,
+      "sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/android_emulator_driver/metal_argument_buffers.c",
+      "bytes": 891,
+      "analytics_exists": false,
+      "sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/android_emulator_driver/setenv_fixture.c",
+      "bytes": 1682,
+      "analytics_exists": false,
+      "sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/tests/local_commerce_test.tscn",
+      "bytes": 193,
+      "analytics_exists": false,
+      "sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/ios_simulator_metal/probe_capabilities.m",
+      "bytes": 3755,
+      "analytics_exists": false,
+      "sha256": "b50594d6b6f96abc795e9272e7826b84f9bf807840cc4d03c80e3a31b335c85c",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    },
+    {
+      "path": "tools/dev/ios_simulator_metal/probe_render_features.m",
+      "bytes": 14781,
+      "analytics_exists": false,
+      "sha256": "6b99f5fd33f46168516d73d76ecb1d57d29244637d6fd223f75f702cfb55e27b",
+      "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration"
+    }
+  ],
+  "text_hunk_overlap_analysis": [
+    {
+      "path": "data/art/release_scope.json",
+      "analytics_hunks": 3,
+      "runtime_hunks": 1,
+      "overlaps": [],
+      "base_sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983"
+    },
+    {
+      "path": "run_tests.sh",
+      "analytics_hunks": 1,
+      "runtime_hunks": 1,
+      "overlaps": [],
+      "base_sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "analytics_hunks": 1,
+      "runtime_hunks": 61,
+      "overlaps": [],
+      "base_sha256": "4ff2997fbae7f9d5843be4cfdadd44c7a48864a3710911fed510bea93750709c"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "analytics_hunks": 2,
+      "runtime_hunks": 1,
+      "overlaps": [],
+      "base_sha256": "aba6a9eab42d1816e4eec3f4de83e9988670a864f35563fe3f28a961d3fd4e80"
+    }
+  ],
+  "analytics_checkout_clean": true,
+  "primary_head": "737a1c81b45308cd2a57e8063a059bb56ad36f31",
+  "initial_analytics_predecessor_visibility": {
+    "foundation_is_ancestor_of_tip": true,
+    "files": [
+      {
+        "path": "docs/analytics/REPORTING.md",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "docs/analytics/integration/homepage-receipt.json",
+        "final_state": "removed"
+      },
+      {
+        "path": "docs/analytics/integration/homepage.patch",
+        "final_state": "removed"
+      },
+      {
+        "path": "docs/analytics/settings-before.sha256",
+        "final_state": "retained_unchanged"
+      },
+      {
+        "path": "export_presets.cfg",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "project.godot",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/gameplay/endless_manager.gd",
+        "final_state": "retained_unchanged"
+      },
+      {
+        "path": "scripts/gameplay/game.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/gameplay/race_manager.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/gameplay/tutorial_manager.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/save/settings_manager.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/ui/main_menu.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/ui/settings_menu.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/utilities/scene_router.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/utilities/telemetry.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "scripts/utilities/telemetry.gd.uid",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "tests/analytics/__pycache__/test_report.cpython-314.pyc",
+        "final_state": "removed"
+      },
+      {
+        "path": "tests/analytics/test_report.py",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "tests/telemetry_test.gd",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "tests/telemetry_test.tscn",
+        "final_state": "retained_unchanged"
+      },
+      {
+        "path": "tools/analytics/__pycache__/report.cpython-314.pyc",
+        "final_state": "removed"
+      },
+      {
+        "path": "tools/analytics/report.py",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "tools/deploy_cloudflare.sh",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "tools/sync_web_analytics.py",
+        "final_state": "retained_unchanged"
+      },
+      {
+        "path": "tools/tests/web_analytics.test.mjs",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web-host/ANALYTICS.md",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web-host/migrations/0001_analytics.sql",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web-host/src/analytics.js",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web-host/src/worker.js",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web-host/tests/analytics.test.mjs",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web/ANALYTICS.md",
+        "final_state": "retained_revised"
+      },
+      {
+        "path": "web/analytics.js",
+        "final_state": "retained_revised"
+      }
+    ],
+    "warning": "Applying only 0def141..572d070 onto R omits analytics files inherited from 295a140, including tests/telemetry_test.tscn and tools/sync_web_analytics.py. Keep full tip ancestry or map union of initial/post-import work; do not treat import commit as analytics start."
+  },
+  "recommendation": {
+    "preferred": "Use clean analytics tip 572d0702cd7945b8c77d5b6b70cb42219d2cfa6d as controlled integration base, keeping R untouched as latest-runtime source. Port the 16 exact current-versus-import file deltas from R using import commit 0def141 as per-file base.",
+    "reason": "The import receipt gives direct raw-byte ancestry for 4,110 current-runtime files despite dirty Git HEAD and LFS status noise. 4,094 still match import; only 16 require current-R reconciliation. Four files are edited by both branches, with no overlapping edited base-line spans in read-only analysis.",
+    "steps": [
+      "Freeze R identities listed in this report before mutation; if any change, stop and refresh only affected mapping.",
+      "For 12 runtime-only changed paths, carry latest R bytes to integration. For four shared paths, combine disjoint R and analytics deltas relative to exact import base; do not choose whole-file ours/theirs.",
+      "Retain complete analytics foundation and later commits already present in A. Preserve tests/telemetry_test.tscn and tools/sync_web_analytics.py absent from R. Never apply R absence as deletion of analytics-only files.",
+      "Keep all 24 unimported R support-source candidates intact in R. Classify release/test dependencies before adding any to integration. Do not silently omit needed release recipes or copy unrelated media.",
+      "Keep primary coordination documents canonical. Carry latest design-system bindings and owner review evidence deliberately; merged source hashes need reviewed binding refresh and applicable checks.",
+      "After integration, produce a new exact source fingerprint and run required local checks/affected visual review. Existing A and R receipts separately do not certify combined source."
+    ]
+  },
+  "conflict_assessment": {
+    "actual_shared_files": [
+      "data/art/release_scope.json",
+      "run_tests.sh",
+      "scripts/ui/customize_premium.gd",
+      "scripts/ui/main_menu_premium.gd"
+    ],
+    "overlapping_base_line_ranges": 0,
+    "method": "Read-only difflib edit-span comparison against exact import blobs. This predicts straightforward three-way combination; it is not an executed merge or semantic test.",
+    "semantic_checks": [
+      "Keep R latest wardrobe containment, enlarged hanger, header, owned-state and category-divider code while retaining A analytics calls.",
+      "Keep R fixed-height phone Home navigation shift plus A native/browser menu-ready telemetry.",
+      "Keep both reviewed_penguin_variants and telemetry test registrations.",
+      "Reconcile release_scope manifest entries with final merged file hashes rather than choosing a stale side."
+    ]
+  },
+  "unresolved_facts": [
+    "No merged candidate has been created or tested; semantic compatibility remains unverified.",
+    "Twenty-four source/support paths outside import require dependency classification; original art/evidence media were intentionally excluded from import and stay in R.",
+    "Latest-runtime fingerprint is supplied by coordinator (2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6); this audit binds exact raw file deltas but does not recompute the gallery fingerprint.",
+    "Release/privacy/billing authorization is not expanded by this audit or cross-chat assignment."
+  ],
+  "audit_scope": "Local files and Git reads only. No runtime/index/branch mutations, network, engine, browser, captures or tests. Only this JSON report written."
+}

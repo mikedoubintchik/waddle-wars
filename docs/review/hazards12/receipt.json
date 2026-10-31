@@ -1,0 +1,101 @@
+{
+  "status": "locally_complete_not_deployed",
+  "completed_utc": "2026-10-26T21:21:13.864666+00:00",
+  "verified_progress_percent": 100,
+  "source_fingerprint": "bf8359cea6e2bbb16e940017533f08b760bb61d0bcbf202002e8cd73647acbd7",
+  "full_source_fingerprint": "229c57f1b8eee20ab45b948ec3356eb4847b29c691ae112216e1ddc80176f876",
+  "pack_sha256": "1b304eb07f5a2d0cc9cb5b32c7bf374085408c26e6afb0f9ccf43f15fac44ccb",
+  "changed_runtime": [
+    {
+      "path": "assets/art/runner/hazards/hazards_reference_atlas_v2.png",
+      "before": null,
+      "after": "357475949e8e2f8691d53ab50147a28b7e853d6db51c0cdd67b34f3cb9adf68e",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/runner/runner_reference_hazard_art.gd",
+      "before": null,
+      "after": "20cbf79bb955865aa9b10b6d8d7a374e749d225ac0edab2c26f7a381ef83da63",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/runner/runner_reference_ice.gd",
+      "before": "8467b0cbcf9701be78e6a8670d8989a7fabff55252628cd954d71c80a8dbc852",
+      "after": "a771e67fc7d42aeea98a07d998119acddc193ecf546d2aa47f903e9da16f4980",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/runner/runner_reference_seal.gd",
+      "before": null,
+      "after": "ec71af2c8c0c1629e4a5557061e4b6c7688693517ffa101a121dc34917d5d704",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "before": "159ef75e7892bd866017a996eeafa0847ff862632e5bae2daadb5d7ce509d7f6",
+      "after": "a6d7ad838395f8c7a0da9ae13d493bcd0ce633f4871cc0f7da634189949ba150",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "388f222873dd35f725744b4e935674767f8bb16bc2144af897a575192167d20e",
+      "after": "b8ae0c9657362b8b773f18c8da0758bf8e2fdbcd2076b508159f634a0e67d027",
+      "kind": "modified"
+    }
+  ],
+  "checks": {
+    "runner_inrun_art": {
+      "passed": 518,
+      "failed": 0,
+      "reuse": "HUD source unchanged since export-r2",
+      "log_sha256": "843174a5495d6a2fafb926dcf500fd99f44b7f488695094773039181995c3684"
+    },
+    "runner_retry_hud": {
+      "passed": 79,
+      "failed": 0,
+      "reuse": "HUD/retry relevant source unchanged since export-r2",
+      "known_shutdown_diagnostic": "4 ObjectDB instances and 2 resources remain at exit; prior baseline diagnostic",
+      "log_sha256": "e170f6cbcdf3e34d5c5aa403a99418a8bfc3414027c2d9cd114d371808e9e45e"
+    },
+    "runner_reference_ice": {
+      "passed": 226,
+      "failed": 0,
+      "export": "export-atlas",
+      "log_sha256": "7ca03abc3cdbf658b56f29dc555e7bbf546847bcd60b4cbd1ed105b4e6f8663e"
+    },
+    "runner_reference_seal": {
+      "passed": 16,
+      "failed": 0,
+      "export": "export-atlas",
+      "log_sha256": "3d3fd961014b6c346b0f0764121c400f5970d3ec5d4acdcb6b46a6c847763e87"
+    },
+    "total_applicable_assertions": 839
+  },
+  "visual": {
+    "accepted_catalogue_views": 10,
+    "unchanged_views_reused": 124,
+    "pending": 0,
+    "acceptance": "visual-acceptance.json",
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/hazards12/comparison/index.html",
+    "reference": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/art_src/runner/hazards/hazards_reference_v2.png",
+    "atlas": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/art/runner/hazards/hazards_reference_atlas_v2.png",
+    "supplemental": "Actual production-art desktop stage and full phone seal stage accepted. Supplemental gameplay seal positions synthetic; GO overlap/edge-of-screen motion not used as unobstructed beauty proof.",
+    "limits": "Chrome touch emulation, not native device evidence. Cards preserve reference artwork for fixed runner camera, not volumetric sculpts. Block visible height1.50m versus unchanged2m collider; large remains distinct from .685m ridge. LOW copies cover exact collider width."
+  },
+  "attempts": [
+    "Procedural r1 rejected: dark angular ice, assembled seal",
+    "Procedural r2 rejected: still materially inferior to generated reference",
+    "Reference-derived true-alpha atlas implemented and visually accepted",
+    "Initial typed-array parse fixed; failed prepare destination reconciled without deleting outputs",
+    "New ridge test initialized lane state; scalar float comparisons made approximate; runtime untouched by these fixture fixes"
+  ],
+  "cleanup": {
+    "status": "cleanup_complete",
+    "free_bytes": 37807677440,
+    "retired": [],
+    "browser_server": "temporary QA tab/server closed; viewport/touch overrides reset",
+    "evidence": "Unique originals and rejected candidates retained locally pending verified Drive preservation; no remote CURRENT claim"
+  },
+  "next": "Owner review or separately authorized deployment",
+  "asset_generation_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/art_src/runner/hazards/hazards_reference_v2.receipt.json"
+}

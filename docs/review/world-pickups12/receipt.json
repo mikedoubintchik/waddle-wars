@@ -1,0 +1,43 @@
+{
+  "status": "locally_complete",
+  "source_fingerprint": "f8d3f4d0775421b568a460c1596a7f60832d1783e16fec987c494f391e795ca8",
+  "qa_source": "028c785273be5cfbaed7382b6ccd6224187b854b3e91f7d94f9157d40190266d",
+  "build_sha256": "b6f708c28c66a03647d89110566cba8e4825310f96c77d4bea0890a44af90494",
+  "files": {
+    "scripts/runner/runner_track.gd": "f221ac3db0512d95711d2208d2df5c47943e44f51e301cd4c2cb735b0bf91e56",
+    "scripts/runner/runner_expedition_obstacles.gd": "e042e9234173590ce95d8712cf8641921d94ce10215c38c3619ff480bfb2c307",
+    "scripts/runner/runner_pickup_reference_art.gd": "5dc3ccbf1fd49082a041209cc0142864d043ead2930526f65f3ffb497f12a8d7",
+    "tools/qa/chrome_reference_bridge.gd": "3ed1e0e2dab17078ab0106b10356974d64bd51ba16993d8ce9391497d4cafa72",
+    "tests/runner_world_pickups_test.gd": "53c372190c46dd224cdb5b9dacf1f509a00b23669c241af8597f1b83063ec0cf",
+    "tests/runner_world_pickups_test.tscn": "f266c6c52fce995c9519f3b98b6cadb0295db411df57c66c24ba2b9585dfcefb",
+    "assets/art/runner/world_pickups/powerups_v1.png": "5612202e7c702a87189f334334cbe24c3dc24d0af6721374d402ce073d81778f",
+    "assets/art/runner/world_pickups/sea_ice_v1.png": "5ced59b10ce40c367f67b8c5890eea536e4563a7b517c52920eabb6c1c4cb837"
+  },
+  "checks": {
+    "world_pickups": 141,
+    "slide": 57,
+    "powerup_countdown": 18,
+    "stream_staging": 140,
+    "total": 356,
+    "failures": 0
+  },
+  "visuals": {
+    "catalogue": 32,
+    "supplemental": 12,
+    "phone": "Chrome touch emulation",
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/world-pickups12/comparison/index.html",
+    "limitation": "Ramp/barrier use dimensional vertex-painted meshes; less sculpted/painted detail than approved concept. Sea/pickups use reference-derived transparent artwork.",
+    "fresh_views": 32,
+    "retained_views": 102,
+    "pending_views": 0
+  },
+  "geometry": {
+    "lane_width_m": 3.1,
+    "ramp_width_m": 2.55,
+    "barrier_clearance_m": 0.95,
+    "standing_height_m": 1.35,
+    "slide_height_m": 0.55
+  },
+  "cleanup": "All own batches complete; Chrome/server closed; 21.45GB free; unique evidence retained; zero deletions. Other chat batch reconciled before final gallery assembly.",
+  "deployment": false
+}

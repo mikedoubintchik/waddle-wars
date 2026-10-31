@@ -1,0 +1,190 @@
+{
+  "verified_at": "2026-10-26T16:25:35.122169+00:00",
+  "status": "three_derivatives_accepted",
+  "clips": [
+    {
+      "name": "Two-hearts-tight",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Two-hearts-tight.mp4",
+      "sha256": "988fb8fdff73c385a4ac77e48bb6519b63725e136c6940749e718dd494d1a0b4",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        8.0,
+        18.4
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Shorter opening and 0.77s retained end card; both real heart losses preserved.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=8.0:end=18.4,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Two-hearts-tight.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "312"
+          }
+        ],
+        "format": {
+          "duration": "10.366667",
+          "size": "4342703"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced from305m/three hearts to393m/one heart and stopped cleanly on end card at10.367s. Contact sheet inspected every0.5s; jump, both damage events, readable HUD and ending visible.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication."
+    },
+    {
+      "name": "Harbour-lanes-clean",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Harbour-lanes-clean.mp4",
+      "sha256": "b2649c49f058bb989d4d9c3b7816e3fda8457f27bb1fb30c48134e58774b6914",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        3.0,
+        9.5
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Caption-free native MP4 companion to M22 scene; not new footage.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=3.0:end=9.5,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Harbour-lanes-clean.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "195"
+          }
+        ],
+        "format": {
+          "duration": "6.466667",
+          "size": "3665903"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced211m to318m, stopped at6.467s; all lanes retained, no caption/end card. Retains original capture-gap hard cut; edited excerpt, not continuous new take.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication."
+    },
+    {
+      "name": "Obstacle-cost-clean",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Obstacle-cost-clean.mp4",
+      "sha256": "f28ac799a55c72b3aed034599e693978a81f6561b27ae47c3f40a18a6437323e",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        10.0,
+        17.5
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Native MP4 companion to M18 scene; no end card; not new footage.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=10.0:end=17.5,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Obstacle-cost-clean.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "225"
+          }
+        ],
+        "format": {
+          "duration": "7.466667",
+          "size": "3100041"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced335m to413m, stopped at7.467s; contact sheet confirms both heart losses and subsequent jump/slide, no caption/end card.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication."
+    }
+  ],
+  "retention_receipt": "docs/marketing/library-cleanup-20261026.json",
+  "originals": "All original frames, timings, accepted originals and prior publication receipts retained. No superseded folder deletion eligible; no new duplicate staging set.",
+  "limitations": "Silent540x960 source. Derivatives reuse October24 footage; not three new captures. Drive preservation remains a pre-existing archive follow-up; no originals deleted.",
+  "goal_audit": {
+    "poudreuse": "Answered19rotwb0zwvpd, live reproduction and proof in gaming-comments-20261026.json",
+    "five_comments": "Five unique verified IDs in gaming-comments-20261026.json; daily ledger5/20",
+    "catalog": "Eight files, source hashes, dimensions, previous publication lineage and reviewed derivatives in MEDIA_LIBRARY.json",
+    "concrete_improvements": "M04 opening shortened8s and card reduced to~0.77s; two nativeMP4 gameplay-only versions rendered, fully decoded and played through in QuickTime",
+    "preserved": "Original100comment goal remains paused history; publication ledger, pilot caps and approvals unchanged"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-28",
+  "checked_at": "2026-10-28T15:30:51Z",
+  "status": "published_verified",
+  "publication": {
+    "id": "M25",
+    "community": "SoloDevelopment",
+    "url": "https://www.reddit.com/r/SoloDevelopment/comments/1xhfclr/the_seal_ended_my_penguins_run/",
+    "title": "The seal ended my penguin's run",
+    "asset_id": "current-20261027-seal-catch",
+    "sha256": "a498093d70c825687a3e40b9614b332dddb3b117c48004a6f7217f7c20ec33d6",
+    "status": "published_verified",
+    "do_not_duplicate": true,
+    "platform_id": "1xhfclr",
+    "date": "2026-10-28",
+    "brand_affiliate": true,
+    "flair": "Game",
+    "body": "I’m making Waddle Wars, a penguin runner. The avalanche finishes this run, but the mistake was hitting the crossing seal. The results screen names the obstacle and gives a lane-change tip, so there’s something concrete to try next time.\n\nWeb gameplay. Play in your browser: https://play.waddlewars.io/\niPhone/iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+    "media_id": "itv1z57065yh1",
+    "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/promotion-reload.png",
+    "playback_proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/promotion-playback.png",
+    "verification": "Public permalink and reload retained title, all three links, video and no removal notice. Modern player buffered; old Reddit player decoded and advanced 0.158614 to6.780228, ended=true,readyState4. No duplicate upload.",
+    "observed_views": 340,
+    "observed_score": 0,
+    "checked_at": "2026-10-28T15:30:51Z"
+  },
+  "candidates": [
+    {
+      "community": "SoloDevelopment",
+      "source_urls": [
+        "https://old.reddit.com/r/SoloDevelopment/",
+        "https://www.reddit.com/r/SoloDevelopment/about/rules/",
+        "https://old.reddit.com/r/SoloDevelopment/comments/1inwcfk/what_does_it_mean_to_be_a_solo_developer/",
+        "https://old.reddit.com/r/SoloDevelopment/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+        "https://www.reddit.com/r/SoloDevelopment/submit",
+        "https://old.reddit.com/r/SoloDevelopment/wiki/index/"
+      ],
+      "checked_at": "2026-10-28T15:30:51Z",
+      "eligibility_evidence": "Rules: solo-led game showcases allowed with context, maximum two posts/week. Owner-led project and outsourced tools/tasks fit pinned definition. Account3post+86comment karma, age3months; no numeric account/community karma threshold published. Author search empty; campaign ledger no prior post. Native video composer accepted file; Game flair and BrandAffiliate set. Wiki resource directory has no additional numeric gate; wiki reviewed after publication, a sequencing lapse recorded honestly. Hidden filters never guaranteed.",
+      "decision": "Published M25 with fresh seal-collision/result-screen explanation and approved current-relevant footage.",
+      "next_action": "Monitor moderation/replies; do not duplicate. Check wiki before submission on future candidates."
+    },
+    {
+      "community": "GamePromotionHub",
+      "source_urls": [
+        "https://old.reddit.com/r/GamePromotionHub/",
+        "https://old.reddit.com/r/GamePromotionHub/about/rules/",
+        "https://old.reddit.com/r/GamePromotionHub/comments/1tegkgd/welcome_to_rgamepromotionhub_introduce_yourself/"
+      ],
+      "checked_at": "2026-10-28T15:30:51Z",
+      "eligibility_evidence": "Sidebar explicitly includes browser/mobile games, trailers and demos. Formal rules: civil behavior and no excessive promotion/spam. No numeric karma/age gate displayed; account3post+86comment,3months. Native videos visible in feed; no prior campaign submission in ledger. Latest post13days old and visible posts have no comments; pinned welcome contains only short incomplete what-to-post text. No wiki linked in observed old sidebar. Hidden filters remain unknown.",
+      "decision": "Deprioritized for weak audience: near-empty promotion feed offers little useful discussion; no submission/composer attempt.",
+      "next_action": "Prefer active gaming audiences; revisit only if real conversation develops."
+    }
+  ],
+  "media_freshness": "Exact file hash reverified; local Chrome playback and contact sheet inspected. Later live distance-units12 fix affects threshold1000m; selected817–831m source scene unaffected. Original source build and added-music lineage retained."
+}

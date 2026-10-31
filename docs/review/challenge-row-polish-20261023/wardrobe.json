@@ -1,0 +1,150 @@
+{
+  "assignment": "WW-20261023-WARDROBE-FIDELITY",
+  "revision": "r4",
+  "status": "source_frozen_pending_coordinator_native_and_visual_checks",
+  "baseline": "cfd12c49ba9a4bd7380e2da3b1192949bcd28860bc5f52a34ec5b71aaacba529",
+  "before": {
+    "scripts/ui/customize_premium.gd": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+    "tests/wardrobe_preview_flow_test.gd": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1",
+    "tests/menu_composition_fidelity_test.gd": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc"
+  },
+  "updated_utc": "2026-10-23T22:15:47.403969+00:00",
+  "worker": "/root/playtest_wardrobe",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "after": {
+    "scripts/ui/customize_premium.gd": "b5190d3b77901898f33acd3be44f33da21d746afa3e17d5949d52129675da1de",
+    "tests/wardrobe_preview_flow_test.gd": "4116ae4c099fae1eade08d509388314d16d536d188a45a003252e3f223db2321",
+    "tests/menu_composition_fidelity_test.gd": "b49e5b25dfd6750a13c57037d8adfbc0ad5d760f802d98dd69591be2583f04be"
+  },
+  "changed_files": [
+    "scripts/ui/customize_premium.gd",
+    "tests/wardrobe_preview_flow_test.gd",
+    "tests/menu_composition_fidelity_test.gd"
+  ],
+  "untouched_owned_files": [
+    "scripts/ui/wardrobe_selection_surface.gd"
+  ],
+  "reference_decisions": [
+    "Use exact saved full-page wardrobe desktop/phone references; Penguins remains navy live title on ivory with portrait roundel, not invented ice title.",
+    "Use native ivory capsule for header, increase cap height and avatar/title spacing; enlarge selected-item name/action plaque on desktop. Preserve explicit EQUIP PENGUIN/HAT/etc. and purchase/ownership/save behavior.",
+    "Trying on footer now has prominent single-line state/count, compact trailing Reset, and separately aligned Equip each item to keep it instruction. Failed-purchase copy occupies the support line; primary state remains visible.",
+    "Owned, equipped, and previewed-owned badges retain truthful state labels, green raised pill and white check. Price pills stay blue with existing collectible icon. Darken green face to #187f40 for 5.06:1 white contrast; no reliance on large-text exception.",
+    "Keep phone portrait-only cards and deterministic first-entry measured sizing. Recover room from unused second name lines, desktop enclosure padding, and compact gallery reservation; modestly rebalance phone hero reserve for larger footer/header."
+  ],
+  "references": [
+    {
+      "path": "qa_shots/owner-playtest-fixes-20261023/references/wardrobe-desktop.png",
+      "sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae"
+    },
+    {
+      "path": "qa_shots/owner-playtest-fixes-20261023/references/wardrobe-phone.png",
+      "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248"
+    },
+    {
+      "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/customize.jpg",
+      "sha256": "ec3e110f6743b1f55014266d2c09da61f43f5fbfeac1b3961e6010de9fcf379d"
+    },
+    {
+      "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/customize.jpg",
+      "sha256": "7bfa2fe7742eff45ef3a5443da8bb5e464491c2a2deb5b56d9f5d25600d4e9ab"
+    }
+  ],
+  "prepared_regressions": [
+    "wardrobe_preview_flow: temporary three-slot count and separate Equip instruction, no save mutation; selected owned badge keeps green/check/dimension; insufficient fish support remains visible; equipping one slot preserves remaining draft count.",
+    "menu_composition_fidelity: fresh navigation then category switches preserve first-load card sizing; capsule header encloses title; footer title single line, Reset bounded, help enclosed; 360px phone/1280px desktop output type floors; full ownership/price caption fit and checked green badge containment."
+  ],
+  "actual_checks": [
+    "Viewed both exact full-page references and both actual original wardrobe captures.",
+    "git diff --check scoped to the three edited files completed with no whitespace errors.",
+    "Static Pillow font metrics at27px: OWNED92px, EQUIPPED122px, TRYING ON135px. These are source-font measurements, not Godot geometry passes.",
+    "Static sRGB contrast: white on#187f40=5.06:1. Initial fontTools glyph inspection unavailable (module absent); check uses cached inline UI SVG, avoiding font glyph dependency."
+  ],
+  "checks_not_run": [
+    "Godot parse/import",
+    "native/UI test suites",
+    "browser captures",
+    "visual side-by-side acceptance",
+    "export"
+  ],
+  "source_frozen": true,
+  "cleanup": {
+    "runtime_assets_generated": [],
+    "media_generated": [],
+    "deleted_paths": [],
+    "policy": "No cleanup performed under current explicit owner threshold instruction."
+  },
+  "diff_identity": "7c48876f6159508fdcc6427d3b30098cab50ff8592085e15b85004cf63928cde",
+  "corrections": [
+    {
+      "revision": "r2",
+      "cause": "Godot cannot infer header_face from a get_theme_stylebox call on the untyped find_child result.",
+      "change": "Explicit StyleBox declaration and Control receiver cast; assertion unchanged. Inspected other newly introduced variables: node/style values already cast, member values explicitly typed, output_scale uses typed built-in viewport geometry.",
+      "changed_files": [
+        "tests/menu_composition_fidelity_test.gd"
+      ],
+      "before_sha256": "13700ec673b879abb0b2523c007136835a5c336b7d1bbf418725faf22cd9497d",
+      "after_sha256": "3add56fe439a277359c7c7b3164e95c3bd56472f9511ea2389ff2c95341656f5",
+      "prior_diff_identity": "d4c3089dc5a8e8d8b98617fd6b49cbf20bec96686da5d49515082bb2802eeb87",
+      "actual_checks": [
+        "Scoped git diff --check passed. Static inspection of new variable declarations completed."
+      ],
+      "coordinator_evidence": "Parent reports wardrobe_preview_flow passed; composition parse failed at line 190 before suite execution.",
+      "not_run": "No engine, import, native suite, browser or export launched by worker. Coordinator owns focused retry."
+    },
+    {
+      "revision": "r3",
+      "cause": "Native composition 372/374: phone gallery bottom 1255 exceeds outer choices viewport bottom 1235 by 20 logical pixels; one desktop badge assertion needs isolated subcondition geometry.",
+      "change": "Reduce phone-only hero reserve from 35% to 33% safe height, releasing 28.44 logical pixels at 800x1422 while retaining card/type/footer minimums. Add failure-only badge geometry diagnostic; original four assertion conditions unchanged. No speculative badge correction.",
+      "changed_files": [
+        "scripts/ui/customize_premium.gd",
+        "tests/menu_composition_fidelity_test.gd"
+      ],
+      "before_sha256": {
+        "scripts/ui/customize_premium.gd": "10890e0caebf615cfd69695cd81b396cadc9a5d52d1c1b99f94b12c8439d01d7",
+        "tests/menu_composition_fidelity_test.gd": "3add56fe439a277359c7c7b3164e95c3bd56472f9511ea2389ff2c95341656f5"
+      },
+      "after_sha256": {
+        "scripts/ui/customize_premium.gd": "e520db782c3edee2bb902ea4d30cebf0b7196af182e97d5b8323c6a22532ef94",
+        "tests/menu_composition_fidelity_test.gd": "5c5aa5c13283d65a31d59a58837f37681fca706ce8c9ee2561fad032812ca929"
+      },
+      "actual_checks": [
+        "Scoped git diff --check passed."
+      ],
+      "coordinator_evidence": "qa_shots/challenge-row-polish-20261023/checks/native-r3-wardrobe/menu_composition_fidelity.stdout.txt; parent reports wardrobe preview-flow r2 passed before this runtime edit.",
+      "required_reruns": [
+        "menu_composition_fidelity (focused first, gather badge failure details if remaining)",
+        "wardrobe_preview_flow (runtime changed)",
+        "chrome_reference_bridge (coordinator pending suite)"
+      ],
+      "not_run": "No engine/import/export/browser/native suite launched by worker."
+    },
+    {
+      "revision": "r4",
+      "cause": "Native-r5 composition 373/374: phone passes; body_rockhopper badge extends 11.2px below card. Card height fitter used default word-boundary-only font measurement while actual name label uses WORD_SMART and breaks unspaced ROCKHOPPER into two lines.",
+      "change": "Wardrobe-local deterministic name measurement now uses BREAK_MANDATORY | BREAK_WORD_BOUND | BREAK_ADAPTIVE with floored content width and matching line spacing. Height reserves both wrapped lines and actual badge minimum without shrinking portrait, type or badge. Removed now-unused GuidanceArt preload. Selected-item heading now explicitly receives existing ExpeditionMenuStyle.label navy shadow (22% alpha, y2); page Penguins heading already receives that exact helper treatment.",
+      "changed_files": [
+        "scripts/ui/customize_premium.gd"
+      ],
+      "before_sha256": "e520db782c3edee2bb902ea4d30cebf0b7196af182e97d5b8323c6a22532ef94",
+      "after_sha256": "b5190d3b77901898f33acd3be44f33da21d746afa3e17d5949d52129675da1de",
+      "coordinator_owned_test_update": {
+        "path": "tests/menu_composition_fidelity_test.gd",
+        "sha256": "b49e5b25dfd6750a13c57037d8adfbc0ad5d760f802d98dd69591be2583f04be",
+        "note": "Parent fixed multiline bool diagnostic parentheses after r3; worker did not edit test in r4."
+      },
+      "actual_checks": [
+        "Scoped git diff --check passed. Reviewed exact approved full desktop reference again. Verified Font API and WORD_SMART / BREAK_ADAPTIVE semantics against official Godot documentation."
+      ],
+      "coordinator_evidence": "qa_shots/challenge-row-polish-20261023/checks/native-r5-wardrobe/menu_composition_fidelity.stdout.txt; bridge already606 passed before this change per parent.",
+      "required_reruns": [
+        "menu_composition_fidelity",
+        "wardrobe_preview_flow"
+      ],
+      "not_run": "No engine/import/export/browser/native suite launched by worker.",
+      "sources": [
+        "https://docs.godotengine.org/en/stable/classes/class_font.html#class-font-method-get-multiline-string-size",
+        "https://docs.godotengine.org/en/stable/classes/class_textserver.html#enum-textserver-linebreakflag"
+      ]
+    }
+  ]
+}

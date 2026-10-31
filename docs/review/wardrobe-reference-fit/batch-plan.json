@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-24T18:10:59.829437+00:00",
+  "free_before": 20249071616,
+  "current": "build/wardrobe-reference-fit/export",
+  "fallback_warm_seed": "build/wardrobe-footer-containment/export-silent",
+  "shared_native": "build/owner-playtest-fixes-20261023/native-retry-project",
+  "post_success_candidates": [
+    "build/wardrobe-footer-containment/export-combined",
+    "build/wardrobe-footer-containment/export-final"
+  ],
+  "preserve": "Sources/import settings/unique packs/releases/QA originals and logs retained. Only proven duplicate or regenerable inactive outputs may retire."
+}

@@ -1,0 +1,74 @@
+{
+  "assignment_id": "WW-REL-HUD-FIXTURE",
+  "revision": 1,
+  "status": "fixture_only_frozen_coordinator_engine_verification_pending",
+  "recorded_at_utc": "2026-10-21T05:43:27.166458+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "runtime_changes": false,
+  "changed_files": {
+    "tests/runner_inrun_art_test.gd": "af53c58227ee708e944cea23ecf45cbd7dda73352c63b798db78c371e748b1cb"
+  },
+  "before_sha256": {
+    "tests/runner_inrun_art_test.gd": "23b69d5fdb65001a752b51b02e905f94bc110430dfc63c00123ca23a996b79e4"
+  },
+  "unchanged_runtime_sha256": {
+    "scripts/ui/runner_hud.gd": "4c7aeb901c75cc847f89457f400f6b84419eb701f282fd9f5065d391028bbe11"
+  },
+  "results_72px_correction_preserved": true,
+  "scoped_tracked_diff_sha256": "f5da46da55093d81579498714c8ad59e7284d12eee34c5033eaf43981a957aeb",
+  "source_evidence": {
+    "full_suite_log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+    "original_result": {
+      "pass": 186,
+      "fail": 19
+    },
+    "accepted_visuals_and_current_contract_sha256": {
+      "qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg": "0a09fa395c479586cc6dd93c9f755c721d70bfa995caefd3741f4ad3ba047149",
+      "qa_shots/one-more-run-20261020/originals/desktop/runner_hud.jpg": "b07dfb80b13b2d1b73f46792763d555a2021e5ff12648d95bdfa05f143a67d95",
+      "art_src/ui/repeat_play/phone_missions_reference_v1.png": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb",
+      "tests/runner_repeat_play_ui_test.gd": "b41275a85b6bef9242b5dc5a2b1d412a5f16b618a552b4db8805ea033600cbfc"
+    },
+    "acceptance_receipts": [
+      "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/repeat-play-local-acceptance.json",
+      "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json"
+    ],
+    "viewed": "Existing accepted phone/desktop HUD originals show one Next goal on phone, full Challenges board on desktop, standalone new fish and ivory snow cards. No fresh captures."
+  },
+  "before_after_claims": [
+    {
+      "failures": 1,
+      "before": "Every HUD icon assumed AtlasTexture sourced from old HUD_ICONS atlas, including fish.",
+      "after": "Fish separately requires exact approved RunnerHUDArt.FISH resource path and nonempty decoded pixels; other icon atlas regions keep original bounds checks. Live HUD counter also requires same new fish texture."
+    },
+    {
+      "failures": 3,
+      "before": "Mission panel required old HUD card atlas despite accepted shared ivory-card redesign.",
+      "after": "Requires exact ivory_card_v4.webp plus nonzero padding/minimum size and retained pause icon identity. No blank surface or arbitrary replacement accepted."
+    },
+    {
+      "failures": 14,
+      "before": "Phone fixture measures hidden mission siblings1/2, whose parent intentionally receives no layout width under accepted one-active-goal policy.",
+      "after": "Fixture advances earlier missions to completed using real set_missions API, then measures each tested goal when visible. It asserts exactly one phone row or full desktop board, exact accessible source wording/count, unchanged readable font minimum, viewport enclosure. Existing one/two-line, no-collision, painted-interior and indivisible-unit assertions remain."
+    },
+    {
+      "failures": 1,
+      "before": "Gauge required90 raw logical pixels even when accepted1080-unit HUD is scaled to792 logical width.",
+      "after": "Requires same90-reference-unit clearance multiplied by approved792/1080 scale, plus unchanged complete-viewport enclosure. Desktop clearance stays36."
+    }
+  ],
+  "additional_coverage": "Untyped legacy/future row with large24,000m/1,000fish wording must preserve complete text/accessibility/exact counter, all wrapped lines, no ellipsis/clip, panel/viewport enclosure, readable font size, nonoverlap and indivisible distance unit. No existing typed-title line cap relaxed.",
+  "checks_executed": {
+    "diff_check_exit": 0,
+    "runtime_hash_unchanged": true,
+    "static_preservation_of_existing_line_overlap_and_word_assertions": true,
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "tests_executed": 0
+  },
+  "remaining": [
+    "Coordinator run runner_inrun_art (all three original shapes; each phone goal must become visible) and runner_repeat_play_ui, preserve logs.",
+    "If newly activated large/legacy goal exposes an actual defect, record concrete geometry before any runtime correction; no active-goal success claimed yet."
+  ],
+  "cleanup": "No engine/browser/export/process or source/cache/media cleanup. Existing evidence reused.",
+  "ownership": "Returned scripts/ui/runner_hud.gd, tests/runner_inrun_art_test.gd and report ownership."
+}

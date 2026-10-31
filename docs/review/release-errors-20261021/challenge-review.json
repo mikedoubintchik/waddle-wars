@@ -1,0 +1,138 @@
+{
+  "assignment_id": "WW-REL-CHALLENGE-REVIEW",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T15:14:32.558740+00:00",
+  "reviewer": "/root/release_import/mobile_equipment_review",
+  "status": "accepted_source_review_only",
+  "candidate_source_identity": "c85b30cef0f1e79faa7f477bb9c1d517201c2c3813d9c1bd9fedde29eab58aa5",
+  "candidate_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/challenge-balance.json",
+    "sha256": "38483a3b73bd38b974a20bce83bfdf9ccec4a473433a10f204fda34a7ec82d56"
+  },
+  "disposition": "No introduced save-loss, duplicated reward, broadened economic equivalence, or concrete difficulty/UI contradiction found in this seven-file candidate.",
+  "files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_mission_pacing.gd",
+      "sha256": "a2ebda35e86ff4f3a9125979d8a8c6b405aa265dfd7ac81b13cf328acc6f33e6",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/scripts/runner/runner_mission_pacing.gd",
+      "prior_r6_sha256": "8096826c1e9b8dfeff894852e6e62235214aa08c79c13889ec6fa6d71ac8114e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_missions.gd",
+      "sha256": "d6fe5929acc9eb5f745632585d8f3d228174926d0451564837dc1671c178e159",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/scripts/runner/runner_missions.gd",
+      "prior_r6_sha256": "19ebf763b7bae764aab29ed28feb0d362eb9d29643b282eb480f821cb2150e60"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/save/cloud_save_reconciler.gd",
+      "sha256": "9d1b688411e5089ed1e3f6f9a462afd646fff230e3026d8ec83fe0db486def4b",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/scripts/save/cloud_save_reconciler.gd",
+      "prior_r6_sha256": "fcea1a9738a809d2e780d34e976fbd1e07ae28d8213a2b0d0f483d37f9dd67df"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_repeat_play_test.gd",
+      "sha256": "9512536cdc3a162bb4b2180b301759437e28bcf27d5554828c1f8cabd53cb207",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/tests/runner_repeat_play_test.gd",
+      "prior_r6_sha256": "788ab0a01e27a84faf342bf58220a749db44d17e4718f33ff9c1da407a430ce5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_repeat_play_ui_test.gd",
+      "sha256": "83caf90c2fdb4bc2b336ba3d621c5822056b223781f866c28723a5ae0e254b20",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/tests/runner_repeat_play_ui_test.gd",
+      "prior_r6_sha256": "b41275a85b6bef9242b5dc5a2b1d412a5f16b618a552b4db8805ea033600cbfc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/cloud_save_reconcile_test.gd",
+      "sha256": "99d9a4b3f7a659f621bd7cee47ec20a17c3a6fd5ee49d6e81919c0c7b70d9a7a",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/tests/cloud_save_reconcile_test.gd",
+      "prior_r6_sha256": "c287eb99f9797b41092067f95d74662ef4cd26e60d81003319baacffcf8f69f4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_pacing_calibration_test.gd",
+      "sha256": "ff0e08d2a37fc1c2ef6e9a82463ad6efd422ad339dbf2a6f5eec53c0480f95ab",
+      "prior_r6_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/tests/runner_pacing_calibration_test.gd",
+      "prior_r6_sha256": "f6a38ba73152c79ff5e9ae4202d4d270a4ea9acb7434767955528dce40716885"
+    }
+  ],
+  "findings": [],
+  "reviewed_contracts": [
+    {
+      "contract": "Exact migration boundary",
+      "evidence": [
+        "scripts/runner/runner_mission_pacing.gd:46-100",
+        "scripts/runner/runner_missions.gd:302-320"
+      ],
+      "result": "Only ordered three-row/six-key recognized historical starter shapes migrate. Unfinished rows must match one version; custom target, mixed unfinished targets, extra row keys, unknown action and all-done boards reject normalization. Existing action/fallback choice survives. Unknown integer future pacing versions >=4 bypass normalization."
+    },
+    {
+      "contract": "Earned state and raw counts",
+      "evidence": [
+        "scripts/runner/runner_mission_pacing.gd:91-104",
+        "scripts/runner/runner_missions.gd:325-347",
+        "scripts/runner/runner_missions.gd:595-645",
+        "scripts/save/cloud_save_reconciler.gd:379-420"
+      ],
+      "result": "Normalization changes unfinished target fields only. Earned targets, done flags and progress stay intact; cloud merge preserves max raw count, including earned overflow, and retains an actually earned target. Menu reads and reconciliation grant nothing. Existing begin_run resolution, board-next-run boundary, reward IDs and 25/30/35 fish plus120XP remain unchanged. Complementary partial completions still return ambiguous_mission_board."
+    },
+    {
+      "contract": "Map migration",
+      "evidence": [
+        "scripts/runner/runner_missions.gd:524-537"
+      ],
+      "result": "Only versions below2 apply prior600m discoveries. Version2-to3 changes marker without inventing region unlocks; existing earned milestone takes max."
+    },
+    {
+      "contract": "Wallet ancestry before and after calibration",
+      "evidence": [
+        "scripts/save/cloud_save_reconciler.gd:68-143",
+        "scripts/save/cloud_save_reconciler.gd:228-243",
+        "scripts/save/cloud_save_reconciler.gd:425-465",
+        "tests/cloud_save_reconcile_test.gd:531-572"
+      ],
+      "result": "Raw _signature implementation unchanged from r6. New canonical view changes only recognized starter target fields and known pacing markers absent/0/1/2/3; fish, XP, progress, done flags, wallet counters, purchases, reward identities and other fields remain hashed. New wallet records raw plus canonical source; existing wallet is retained. Seed-before/after fixtures cover stars0/1/2, proven/fallback channels, historical versions and both merge directions. Negative fixtures reject fish/XP changes, marker4, custom target999 and extra row metadata. Source review does not claim these fixtures executed."
+    },
+    {
+      "contract": "Comparison view never overwrites earned targets",
+      "evidence": [
+        "scripts/runner/runner_mission_pacing.gd:107-109",
+        "scripts/save/cloud_save_reconciler.gd:90-109",
+        "scripts/save/cloud_save_reconciler.gd:326-335",
+        "scripts/save/cloud_save_reconciler.gd:379-412"
+      ],
+      "result": "Canonical target replacement is limited to signatures/dominance/identity comparison. Saved board starts from preserve_done normalization and restores earned input target during merge."
+    },
+    {
+      "contract": "Difficulty and UI semantics",
+      "evidence": [
+        "scripts/runner/runner_mission_pacing.gd:12-38",
+        "scripts/runner/runner_missions.gd:105-190",
+        "scripts/runner/runner_missions.gd:473-495",
+        "scripts/runner/runner_missions.gd:663-725",
+        "scripts/runner/runner_missions.gd:791-803",
+        "scripts/runner/runner_missions.gd:844-852",
+        "tests/runner_repeat_play_ui_test.gd:31-67"
+      ],
+      "result": "First three boards remain cumulative600/1200/1800m,80/150/250fish,15/20/30jump fallback or proven15slides/50lane changes. Normal19-template pool, proven-channel filtering, tiers and at-most-one single-run constraint unchanged. Player text and scope derive from adopted target/template. Updated UI fixture uses80fish/15jumps. Remaining40fish strings in RunnerHUD._demo_tick are explicitly synthetic QA feed, unchanged by candidate; no current-game contradiction inferred."
+    }
+  ],
+  "checks": {
+    "candidate_hash_matches": {
+      "passed": 7,
+      "failed": 0
+    },
+    "current_vs_retained_r6_source_and_fixture_diff_review": {
+      "reviewed_files": 7
+    },
+    "engine_or_parser_tests_run": 0,
+    "visual_frames_reviewed_for_this_assignment": 0,
+    "source_and_tests_modified": 0
+  },
+  "limits": [
+    "Source-level acceptance only. Coordinator owns GDScript parse, affected local engine suites and final source-bound menu/Results visual checks.",
+    "Calibration is a local design adjustment; neither this review nor fixture arithmetic establishes retention, action-rate distribution or first-board duration.",
+    "Unknown future integer marker >=4 is reviewed; malformed/nonintegral local pacing markers are outside the existing integer-version save contract. Cloud alias recognition explicitly rejects nonnumeric, nonfinite and unknown marker values.",
+    "Extra metadata is rejected by the new normalization helper. The pre-existing six-field RunnerMissions serializer is unchanged; this review does not claim it round-trips arbitrary row extensions.",
+    "No live save, backend, transport, native package, device, billing or physical performance validation performed."
+  ],
+  "cleanup": "Only this assigned JSON receipt written. No scratch files, engines, app/device/browser sessions, builds, network calls, cleanup scans or source/test edits."
+}

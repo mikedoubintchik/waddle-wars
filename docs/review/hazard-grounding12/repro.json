@@ -1,0 +1,6 @@
+{
+  "obstacle_contact_y": 0.02,
+  "visible_course_y": 0.022,
+  "clearance_m": -0.0019999999999999983,
+  "passed": false
+}

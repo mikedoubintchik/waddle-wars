@@ -1,0 +1,78 @@
+{
+  "appScreenshotSets": [
+    {
+      "type": "appScreenshotSets",
+      "id": "ef2bdb2d-0d3b-4132-8e30-822471cbc705",
+      "attributes": {
+        "screenshotDisplayType": "APP_IPHONE_61"
+      },
+      "relationships": {
+        "appScreenshots": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ef2bdb2d-0d3b-4132-8e30-822471cbc705/relationships/appScreenshots",
+            "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ef2bdb2d-0d3b-4132-8e30-822471cbc705/appScreenshots"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ef2bdb2d-0d3b-4132-8e30-822471cbc705"
+      }
+    },
+    {
+      "type": "appScreenshotSets",
+      "id": "d4cc9508-6ba8-43b4-bb6a-45f3a22a5199",
+      "attributes": {
+        "screenshotDisplayType": "APP_IPHONE_DUO"
+      },
+      "relationships": {
+        "appScreenshots": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/d4cc9508-6ba8-43b4-bb6a-45f3a22a5199/relationships/appScreenshots",
+            "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/d4cc9508-6ba8-43b4-bb6a-45f3a22a5199/appScreenshots"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/d4cc9508-6ba8-43b4-bb6a-45f3a22a5199"
+      }
+    },
+    {
+      "type": "appScreenshotSets",
+      "id": "6165f097-6a61-46ba-b0f4-380cdb0a42c1",
+      "attributes": {
+        "screenshotDisplayType": "APP_IPAD_PRO_3GEN_129"
+      },
+      "relationships": {
+        "appScreenshots": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/6165f097-6a61-46ba-b0f4-380cdb0a42c1/relationships/appScreenshots",
+            "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/6165f097-6a61-46ba-b0f4-380cdb0a42c1/appScreenshots"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/6165f097-6a61-46ba-b0f4-380cdb0a42c1"
+      }
+    }
+  ],
+  "appPreviewSets": [
+    {
+      "type": "appPreviewSets",
+      "id": "40a505d3-6c2f-4761-b2d3-6e123e9239c7",
+      "attributes": {
+        "previewType": "IPHONE_61"
+      },
+      "relationships": {
+        "appPreviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/40a505d3-6c2f-4761-b2d3-6e123e9239c7/relationships/appPreviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/40a505d3-6c2f-4761-b2d3-6e123e9239c7/appPreviews"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/40a505d3-6c2f-4761-b2d3-6e123e9239c7"
+      }
+    }
+  ]
+}

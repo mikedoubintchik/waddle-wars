@@ -1,0 +1,44 @@
+{
+  "status": "locally_complete",
+  "progress_percent": 100,
+  "source_fingerprint": "b78fd934fb2e075108c62d16da8dec9c395fc742123ae8f4054658e17482aee5",
+  "qa_source": "d03ac64547dec9dc6e46bc28f62e78f5b3a0e1f9c282ea0c9b8c79e903c1892b",
+  "pack_sha256": "bcbf058b40dfa7013c50691e4225be8c0875cd8b00932d4c9329823ec47a0768",
+  "checks": {
+    "world_pickups": 166,
+    "slide": 57,
+    "countdown": 18,
+    "streaming": 140,
+    "total_passed": 381
+  },
+  "catalogue_views": 32,
+  "supplemental_views": 6,
+  "motion": {
+    "magnet": {
+      "frames": 30,
+      "span_ms": 4671,
+      "unique_frames": 30
+    },
+    "shield": {
+      "frames": 30,
+      "span_ms": 4777,
+      "unique_frames": 30
+    },
+    "double": {
+      "frames": 30,
+      "span_ms": 4823,
+      "unique_frames": 30
+    }
+  },
+  "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/pickup-starburst12/comparison/index.html",
+  "limitations": [
+    "Phone browser touch emulation",
+    "Course/player fixed in QA; actual production pickup animation",
+    "102 inherited parked analytics views pending; not whole candidate release approval"
+  ],
+  "cleanup": "Build, visual, evidence and gallery batches complete; browser/server closed. Cache retirement seal blocked on protected gradle-signing-8.11.1.jar; nothing deleted.",
+  "attempts": [
+    "Evidence script initially used Python without Pillow; reconciled and succeeded using bundled runtime. No runtime changes or re-export."
+  ],
+  "deployed": false
+}

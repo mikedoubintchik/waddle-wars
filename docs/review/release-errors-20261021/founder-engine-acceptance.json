@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-10-21T16:10:02.229204+00:00",
+  "runtime": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/founder-focused-r2/receipt.json",
+  "receipt_sha256": "fff9554bae44ca97cc17836160c51ae684d68285ec76f2664a885564b25f9c0b",
+  "groups": [
+    {
+      "case": "founder_candidate",
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0,
+      "disposition": "accepted",
+      "exact_log_sha256": "7f93a01f40bec21d8604a210c81d9985b965e102b20222cbdf8d12b8830991a7",
+      "engine_exit": 0,
+      "wrapper_note": null
+    },
+    {
+      "case": "founder_candidate_browser",
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0,
+      "disposition": "accepted",
+      "exact_log_sha256": "9191dd8c0b9106b89c5239ac42817031973e20b87b6d3ab0258e147e985514f5",
+      "engine_exit": 0,
+      "wrapper_note": "The generic FAIL-word scan matched the successful 0 FAIL summary. Exact94PASS/0FAIL count, exit0, no other diagnostics accepted without another engine run."
+    }
+  ],
+  "total_assertions": 188,
+  "cleanup": "Owned isolated users removed, original project settings restored; no source change or save loss.",
+  "scope": "QA-only Founder previews; no owner motion approval or storefront/paid activation."
+}

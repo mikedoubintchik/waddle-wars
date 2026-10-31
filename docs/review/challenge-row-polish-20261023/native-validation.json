@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "hud": [
+      {
+        "case": "runner_repeat_play_ui",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[repeat-play-ui] 46 passed, 0 failed"
+        ],
+        "seconds": 2.41
+      },
+      {
+        "case": "runner_feedback_hud",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[runner_feedback_hud] DONE: 531 passed, 0 failed"
+        ],
+        "seconds": 4.04
+      },
+      {
+        "case": "runner_inrun_art",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[runner_inrun_art] DONE: 308 passed, 0 failed"
+        ],
+        "seconds": 3.69
+      },
+      {
+        "case": "runner_guidance_hud",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[runner_guidance_hud] DONE: 320 passed, 0 failed"
+        ],
+        "seconds": 2.91
+      },
+      {
+        "case": "runner_end_fidelity",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[runner_end_fidelity] DONE: 220 passed, 0 failed"
+        ],
+        "seconds": 3.6
+      },
+      {
+        "case": "runner_retry_hud",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[runner_retry_hud] DONE: 72 passed, 0 failed"
+        ],
+        "seconds": 1.81
+      }
+    ],
+    "wardrobe": [
+      {
+        "case": "menu_composition_fidelity",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [],
+        "seconds": 4.48
+      },
+      {
+        "case": "wardrobe_preview_flow",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [],
+        "seconds": 4.84
+      }
+    ],
+    "bridge": [
+      {
+        "case": "chrome_reference_bridge",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "[chrome_reference_bridge] DONE: 606 passed, 0 failed"
+        ],
+        "seconds": 21.21
+      }
+    ]
+  },
+  "suites_passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "assertions": 2645,
+  "source_files": {
+    "scripts/ui/runner_hud.gd": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+    "scripts/ui/customize_premium.gd": "17d9ddb8074613c85342a78f369e2379025dfceaf5fe60a8ecfe269f2a23b9f6",
+    "tests/menu_composition_fidelity_test.gd": "875b91e687e18751381ec2f7a4dcbffd0485477ca6b169a5d8fc4f07e4f2e755",
+    "tests/wardrobe_preview_flow_test.gd": "716d5e2e3c20b438be338ce81aec385a65a48104c98194386d6d2e05d9c14dba"
+  },
+  "attempts": [
+    "r1 wrong isolated-save prefix: no assertion run",
+    "r2 test type declaration",
+    "r3 actual carousel and badge bounds",
+    "r4 diagnostic boolean parentheses",
+    "r5 badge clipped by wrapped name",
+    "r6 wrapped-name height caused viewport overflow",
+    "r7 measured portrait space: all affected suites pass",
+    "r8 footer visual correction: affected suites pass",
+    "r9 independent reference corrections: painted bright ownership material, larger title/text; affected suites pass"
+  ],
+  "cleanup": "Isolated QA user data cleared by harness; retained warm native imports; no user save affected"
+}

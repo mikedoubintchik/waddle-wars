@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-25T15:16:20.724366+00:00",
+  "channel_id": "UCSmrOTyKRX38EjN_3hN3enQ",
+  "channel_name": "Waddle Wars: Penguin Panic",
+  "standard_features": "enabled",
+  "intermediate_features": "enabled; owner phone verification completed and live Studio eligibility confirmed",
+  "advanced_features": "enabled; confirmed live YouTube Studio Feature eligibility October25",
+  "advanced_options_observed": [
+    "Video verification",
+    "Valid ID",
+    "Channel history"
+  ],
+  "description_links": "External links in video descriptions listed under advanced features. Shorts description/comment URLs remain non-clickable per official YouTube Help.",
+  "official_source": "https://support.google.com/youtube/answer/13748639?hl=en",
+  "status": "complete",
+  "next_action": "None; advanced access enabled. Shorts description URLs remain non-clickable.",
+  "sensitive_data_handling": "No phone number entered or submitted by agent; no code requested or received; no ID or video submitted. No private phone values saved.",
+  "completed": true,
+  "phone_verification_verified": true,
+  "video_verification_submitted": false
+}

@@ -1,0 +1,54 @@
+{
+  "build_id": "web-20261026-ea95fe39d2c4",
+  "source_fingerprint": "c446645e082681ae5761cc2c58f2d68c42ad2235911a465c5a97d42b109cb0e6",
+  "manifest_sha256": "acd15c74b93ae58be157d246ada03a4e9849d63cb0725d8b1590cbd8958d7f9a",
+  "project_version": "1.2.0",
+  "checks": {
+    "cache_tests": 16,
+    "host_tests": 48,
+    "publication_preparation": 37,
+    "gallery_tool": 30,
+    "analytics_reused": 22,
+    "shell_reused": 110,
+    "telemetry_reused": 56,
+    "router_recovery_reused": 153,
+    "router_presentation_reused": 68
+  },
+  "failures": 0,
+  "skipped": 0,
+  "remote_ci_required": false,
+  "source_pin_corrections": "Reviewed router guard only; immutable publisher curl transport; early scope preflight;16MiB buffer acceptance pending",
+  "visuals": {
+    "retained_dated_views": 134,
+    "fresh_views": 0,
+    "pending_views": 0,
+    "audit": "web12-cache16-visual-impact.json"
+  },
+  "build_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 97.46,
+      "log_sha256": "8026ca73ba25ebfa334af6dc6b8c09e810230d805ed824ebe27863253ca74351",
+      "error": false
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 7.82,
+      "log_sha256": "2352ef49a174dfaad44830f189efca9bfdb3d333a695e2c1f56eb94d8f5666f2",
+      "error": false
+    }
+  ],
+  "host_bundle": "411597612b1160a51e99797b95c0c1622f843273c854a41269baa5036f83960e",
+  "native_scope": "No native binary or store action; Android analytics realdelivery remains unverified independently.",
+  "corrected_candidate_cold": {
+    "menu_draw_utc": "2026-10-26T16:17:11.597Z",
+    "time_origin_ms": 1793031412415.825,
+    "menu_ms": 19181.175,
+    "pack_ms": 14397.99,
+    "cache_writes": 1,
+    "cache_failures": 0,
+    "peak_cache_queue_bytes": 1448373
+  }
+}

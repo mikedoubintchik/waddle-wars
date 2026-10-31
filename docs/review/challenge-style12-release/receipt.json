@@ -1,0 +1,71 @@
+{
+  "status": "deployed",
+  "completion_percent": 100,
+  "build_id": "web-20261026-973f43e1569e",
+  "version": "1.2.0",
+  "source_fingerprint": "e525eed7bfc41248e36b10458d333bc2ad03f335eec25279b8e8cd13a968fdee",
+  "qa_export_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+  "url": "https://play.waddlewars.io/",
+  "local_gate": "local-gate.json",
+  "browser": "browser.json",
+  "build_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 113.62,
+      "log_sha256": "8026ca73ba25ebfa334af6dc6b8c09e810230d805ed824ebe27863253ca74351",
+      "error": false
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 9.02,
+      "log_sha256": "2352ef49a174dfaad44830f189efca9bfdb3d333a695e2c1f56eb94d8f5666f2",
+      "error": false
+    }
+  ],
+  "staged": {
+    "build_id": "web-20261026-973f43e1569e",
+    "manifest_sha256": "f54052b55fb7979c48fe640c2372ae8b47d90e6d04697f25bd6cafef79ee8687",
+    "pack_sha256": "0e56ea8e8de7da867e89efa30b00c329ddd57fc467a697174eb45d6c572f10d2",
+    "all_assets_verified": true,
+    "utc": "2026-10-26T20:10:07.172078+00:00"
+  },
+  "promotion": {
+    "build_id": "web-20261026-973f43e1569e",
+    "manifest_sha256": "f54052b55fb7979c48fe640c2372ae8b47d90e6d04697f25bd6cafef79ee8687",
+    "root_sha256": "0ba6c5b7dc06f5e53f41e790e83c8ab18c2051b2b8af3fff46d2be2c7acee5a8",
+    "rollback_sha256": "5b0581115a5d8355eb82186708f08af8da715809c24928a767ec465088a85ae7",
+    "utc": "2026-10-26T20:13:33.365584+00:00"
+  },
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "challenge-style12-promote",
+    "status": "cleanup_complete",
+    "plan_identity": "48cec6d1dcb6aae4e58a569c58c52096ccae992c86996a6a63345396ed863574",
+    "operations": [],
+    "available_bytes_before": 38240030720,
+    "utc": "2026-10-26T20:13:33.410738+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 38240026624,
+    "actual_available_change_bytes": -4096,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Approved challenge HUD and avalanche release, production-audio packaging, verified publication and browser boot; retained shared release batch.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "attempts": [
+    "Storage plan aligned with existing shared release batch before build.",
+    "Missing checkout-local Wrangler corrected by existing primary CLI path; no rebuild.",
+    "Gallery revalidation required declared release-local metadata output. Final acceptance metadata synchronized; existing image files reused through links, no new screenshots/retests."
+  ],
+  "native": "Unchanged1.1 build51. Web-only release.",
+  "preservation": "Current candidate/rollback and unique QA evidence retained; no unverified deletion or Drive CURRENT claim."
+}

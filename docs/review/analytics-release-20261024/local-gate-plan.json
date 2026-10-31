@@ -1,0 +1,1942 @@
+{
+  "assignment": "WW-ANALYTICS-RELEASE-GATES r1",
+  "recorded_utc": "2026-10-24T17:52:23.383524+00:00",
+  "status": "READ_ONLY_GATE_PLAN_COMPLETE_NOT_RELEASE_ACCEPTANCE",
+  "checks_executed": [],
+  "remote_calls": [],
+  "scope": "Authorized analytics integration, merge/deploy/disclosures. Read-only mapping; no engine, build, browser, tests, deployment or source mutation performed.",
+  "source_identity": {
+    "analytics": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "head": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+      "git_clean_observed": true,
+      "recorded_visual_runtime_fingerprint": "b392bc29a2ce719104aaeef8e6d5b46fa9e0fb6032aef1a9c7165648f0680423"
+    },
+    "accepted_implementation": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+      "dirty": true,
+      "accepted_gallery_runtime_fingerprint": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
+      "accepted_qa_export_source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "note": "Gallery/export scopes intentionally differ. Neither Git HEAD nor analytics imported runtime supersedes accepted dirty implementation."
+    },
+    "primary": {
+      "path": "/Users/ninja/Fun/waddle-wars",
+      "head": "737a1c81b45308cd2a57e8063a059bb56ad36f31",
+      "dirty": true
+    },
+    "integrated_candidate": "Not yet frozen; final combined source/diff identity must be recorded before gates. These prior identities do not certify merged source."
+  },
+  "actual_workflows": {
+    "active_workflows": [],
+    "active_path_filters": [],
+    "observations": "git ls-files found no .github files or YAML/YML files; actual .github absent in A, R and P. No alternate checked-in CI configuration found.",
+    "historical": [
+      {
+        "path": ".github/workflows/deploy-pages.yml",
+        "last_inspected_commit": "413e791",
+        "trigger": "workflow_dispatch only; no path filters",
+        "job": "ubuntu-latest, checkout gh-pages, configure-pages@v5, upload-pages-artifact@v3, deploy-pages@v4; publication only, no build/test job",
+        "deleted_by": "a1a5014da41b7e08c40be4143303d18f34ce7a10",
+        "applicability": "Deleted, not an active gate; do not restore/dispatch for this release."
+      }
+    ],
+    "remote_ci_required_by_checked_in_workflows": false,
+    "merge_policy_gap": "Fresh remote target/branch protection not queried in this read-only local audit. Before push/PR, inspect current target workflow files and branch rules; if a new required check exists enumerate local equivalent before remote action. No remote CI debugging.",
+    "local_equivalent": "There is no active workflow test matrix to emulate. Applicable project release/test contracts below still apply; focused suites must never be described as a full unfiltered pass."
+  },
+  "blocking_integration_findings": [
+    {
+      "id": "immutable-web-helper-analytics-gap",
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py",
+        "sha256": "6ed319435b0b745b53089863b431b592aa4cb92b304c5727a4b31710ee62f8f0"
+      },
+      "finding": "Current immutable helper does not call sync_web_analytics --check or stage_web_analytics; copies selected web assets only, then inventories build.iterdir files. Nested native/privacy.html and analytics/homepage notices would be omitted. Candidate source/tool identity also does not fully bind new web static notice inputs.",
+      "unblock": "Integrate analytics sync check and source-bound staging into immutable preparation before manifest/hash freeze; inventory nested relative paths and update publisher log/verification path handling for nested objects, or separately stage a source-bound static-page manifest. Add meaningful helper tests and verify extracted final shell build ID matches candidate. Do not post-edit a frozen manifest."
+    },
+    {
+      "id": "old-deployer-not-safe-substitute",
+      "finding": "A tools/deploy_cloudflare.sh stamps Git HEAD into dirty runtime, uploads unversioned objects, then automatically deploys Worker. Prior accepted release explicitly replaced it.",
+      "unblock": "Use corrected immutable prepare/publish protocol plus separately reviewed Worker/static-disclosure deployment; do not run old convenience script."
+    },
+    {
+      "id": "analytics-resources-unprovisioned",
+      "finding": "A web-host/wrangler.toml has ANALYTICS_ENABLED=false, no ANALYTICS_DB or ANALYTICS_LIMITER binding. Native analytics/native_enabled defaults false. Leaderboard commerce analytics has separate flag/binding/source selector.",
+      "unblock": "Provision dedicated analytics D1 and fresh rate-limit namespace under existing authorization; migrate locally first; configure registries and exactly one commerce source direct/revenuecat if commerce reporting is activated. Enable only after consent/disclosures accepted. Do not use gameplay production DB for tests."
+    },
+    {
+      "id": "backend-live-baseline",
+      "finding": "prepare_leaderboard_release.py is an old schema-neutral specific hotfix with fixed baseline/hash/functions; it intentionally excludes commerce. It is not an analytics Worker release helper.",
+      "unblock": "Bind new Worker candidate to fresh read-only live worker/version/binding inventory, preserve unrelated current behavior and secrets, and review actual backend delta/migrations. No blind use of old fixed-baseline helper."
+    },
+    {
+      "id": "merged-coverage",
+      "finding": "Analytics autoload, settings and gameplay/commerce hooks overlap accepted runtime. A historical 18-suite result and R recent 480 UI assertions do not certify combined source.",
+      "unblock": "Freeze merged source; reconcile full registered matrix against dependency hashes and known current receipts. Run every affected/unproven group once in one isolated import. If dependencies cannot be bounded, run no-filter game suite. For actual native release LAUNCH_RUNBOOK explicitly requires no-filter suite."
+    }
+  ],
+  "local_gates": [
+    {
+      "id": "source-freeze-and-coverage",
+      "applies": "all merge/deploy",
+      "commands": [
+        "git diff --check",
+        "git diff --binary BASE > approved-integration.patch",
+        "GODOT=/Applications/Godot.app/Contents/MacOS/Godot ./run_tests.sh telemetry unit_tests menu_load_test settings_account_reference settings_tabs_reference runner_daily_challenge runner_repeat_play runner_end_save runner_guidance runner_retry_hud wardrobe_preview_flow menu_composition_fidelity commerce_contract revenuecat_contract"
+      ],
+      "qualification": "Focused command is initial affected set only, NOT full gate. Extend using exact merged file/dependency matrix; root owns source. Preserve dirty/untracked source and exact canonical inventory, including final helper/static/config files."
+    },
+    {
+      "id": "analytics-and-host-backend",
+      "applies": "analytics Worker, host routing, commerce hooks",
+      "commands": [
+        "node --test web-host/src/*.test.mjs web-host/tests/*.test.mjs tests/commerce_analytics.test.mjs tests/commerce_backend.test.mjs tests/commerce_notifications.test.mjs tests/commerce_native_auth.test.mjs tests/commerce_revenuecat.test.mjs",
+        "python3 -m unittest discover -s tests/analytics -p test_*.py",
+        "python3 -m unittest discover -s tools/commerce -p test_*.py"
+      ],
+      "services_settings": "Node built-in test runner and Python3 SQLite. Analytics test applies fresh migration in actual in-memory SQLite, checks QA discard, anonymous/retention constraints, dedup, trusted commerce, expiry. HTTP/service bindings are mocks; not a real Cloudflare integration pass. Preserve no raw PII, null unknown revenue and currency separation."
+    },
+    {
+      "id": "web-shell-and-static-staging",
+      "applies": "web export/homepage/disclosures",
+      "commands": [
+        "python3 tools/sync_web_analytics.py --check",
+        "node --test tools/tests/web_analytics.test.mjs",
+        "python3 -m unittest discover -s tools/tests -p test_stage_web_analytics.py",
+        "python3 tools/check_web_shell.py",
+        "node tools/test_web_shell_behaviour.mjs",
+        "node --check web-host/src/worker.js"
+      ],
+      "services_settings": "Node; Python; exact export_presets embedded bridge. Verify staged homepage/privacy references and nested files, synchronized build ID, no session/install ID in URLs, consent off/anonymous/retention and QA markers. Final ordinary production smoke uses ?release_check=BUILD_ID to avoid real analytics rows."
+    },
+    {
+      "id": "local-real-worker-d1",
+      "applies": "new D1-backed deployment",
+      "commands": [
+        "leaderboard/node_modules/.bin/wrangler d1 execute ANALYTICS_TEST_DB --local --config LOCAL_TEST_CONFIG --file web-host/migrations/0001_analytics.sql",
+        "leaderboard/node_modules/.bin/wrangler dev --local --config LOCAL_TEST_CONFIG",
+        "leaderboard/node_modules/.bin/wrangler deploy --dry-run --config FINAL_HOST_CONFIG --outdir HOST_BUNDLE",
+        "leaderboard/node_modules/.bin/wrangler deploy --dry-run --config FINAL_COMMERCE_CONFIG --outdir COMMERCE_BUNDLE"
+      ],
+      "services_settings": "Create dedicated credential-free local config with ANALYTICS_DB, local test state directory, ANALYTICS_ENABLED=true and bounded registries; never point local test at production D1. Test POST ingestion, off/QA discard, dedup, purge and graceful unavailable binding. Platform rate-limiter fidelity is separate; validate actual binding configuration before activation. Commerce dry-run only if its Worker is in deployment scope. Fresh migration/schemas must pass, not only JS mocks."
+    },
+    {
+      "id": "production-package",
+      "applies": "web release",
+      "commands": [
+        "python3 -m unittest discover -s tools/release -p test_*.py -q",
+        "python3 tools/release/prepare_web_release.py CANDIDATE --godot /Applications/Godot.app/Contents/MacOS/Godot",
+        "python3 tools/art/validate_art.py --release-pack CANDIDATE/build/index.pck"
+      ],
+      "services_settings": "Serialized Godot4.7.1 import/export; >=6GiB free Web reserve. Final candidate normal audio/no QA bridge; strict art/PCK exclusion and import profile, JS parse, memory handoff and multipart reassembly checks must pass. Unchanged helper full-suite651 evidence can be reused only through exact helper/test/environment hashes; modified release helper invalidates relevant helper tests. Do not run same passing checks again after no relevant changes."
+    },
+    {
+      "id": "visual-and-browser",
+      "applies": "visible merged settings/UI plus new final artifact",
+      "commands": [
+        "python3 tools/qa/gallery_iteration.py plan --dir GALLERY",
+        "python3 tools/qa/gallery_iteration.py review --dir GALLERY",
+        "python3 tools/qa/gallery_iteration.py build --dir GALLERY",
+        "python3 tools/qa/gallery_iteration.py delivery-delta --dir GALLERY"
+      ],
+      "services_settings": "Coordinator owns start snapshot, final source freeze and single capture matrix. Use plan-specific documented args and exact accepted references. Reuse unchanged pixels with source-bound review. Ordinary staged browser confirms real menu/run/pause and consent control/build identity; silent gallery cannot establish normal audio, physical device or live billing."
+    },
+    {
+      "id": "native-full-gates-if-native-package-ships",
+      "applies": "only when Android/TestFlight upload or native collection activation included",
+      "commands": [
+        "GODOT=/Applications/Godot.app/Contents/MacOS/Godot ./run_tests.sh",
+        "python3 -m unittest discover -s tools/release -p test_*.py -q",
+        "python3 tools/release/native_release.py inspect",
+        "WW_TEST_WINDOW_ONLY=1 GODOT=/Applications/Godot.app/Contents/MacOS/Godot ./run_tests.sh hero_v12_atlas_shader orientation_recovery mobile_ui_audit race_hud_touch_layout",
+        "python3 tools/release/signing_preflight.py --identity-sha1 FDD4551BC510B9A31794CDA660864E324B883712",
+        "python3 tools/release/android_signing_preflight.py",
+        "python3 tools/release/release_audit.py --root INTEGRATED_ROOT --ios IOS_CANDIDATE --ios-run IOS_SIGNED_RUN --android ANDROID_CANDIDATE"
+      ],
+      "services_settings": "Native full suite per LAUNCH_RUNBOOK; skipped window/device groups remain open, not passes. Other explicit window gates scene_router_initial_warmup and run_dusk_warmup_raster.sh require source-bound prior proof or real isolated window run when affected. macOS/Xcode26 SDK, pinned Godot4.7.1/custom iOS template, existing signing identity/profile only. Android pinned SDK36/build-tools36.1.0/NDK29/JBR/bundletool, >=10GiB reserve; use android_upload_signing.py build (never setup), independent verified AAB. iOS native_release prepare + build_native + build_ios_distribution archive/ipa with exact existing certificate/profile/helper hashes; no Xcode UI needed. Read current parser/receipts for final public arguments; credentials never argv. Real device, store processing and disclosure acceptance separate."
+    }
+  ],
+  "publication_order": [
+    "Freeze integrated runtime, static pages, Worker config/migrations and tool identities; complete applicable local gates and emit receipt with actual pass/fail/skip counts.",
+    "Inspect fresh target branch workflow/protection policy before push/merge. No remote CI unless actual policy requires; at most one final confirmation for frozen revision.",
+    "Provision dedicated analytics resources, apply proven migration to dedicated production analytics DB under release authority; retain exact IDs/config and rollback plan. Deploy backend with collection disabled first where feasible; verify routing and bindings without writing synthetic events to player data.",
+    "Publish source-bound homepage/privacy notices and verify public HTTPS bodies/content types/phone layout; reconcile Apple App Privacy and Google Data Safety before native collection activation. Native activation/store release remains a separate exact candidate gate.",
+    "Stage immutable game via publish_web_candidate.py stage CANDIDATE; every immutable object and reassembled PCK byte verified.",
+    "Ordinary Chrome smoke exact staged build using release_check QA marker; accepted browser receipt plus final gallery identity.",
+    "Promote via publish_web_candidate.py promote CANDIDATE --browser-receipt BROWSER_JSON --gallery GALLERY --expected-root EXACT_PREVIOUS_ROOT_SHA; root compare-and-swap and public readback.",
+    "Enable approved analytics flags only after resources/disclosures/client behavior accepted. Verify configured purge and health schedule while leaving Apple launch monitor unchanged. Preserve disabled paid features.",
+    "Bounded batch cleanup retains current output, one useful fallback/platform, warm caches, signed releases and unpreserved evidence; no broad scan above15GB."
+  ],
+  "reuse_policy": {
+    "receipts": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/deployment.json",
+        "sha256": "a083d5ee61484567a5cd7e7393ec10aea4ae7303267cd9636807dc7831f8d419"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/local-validation.json",
+        "sha256": "c09ef7c297a61ab9b9c256b9c996eb5150681d36dbbac94cf1467b6ced13f88d"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/gate-audit.json",
+        "sha256": "dd213cf6b07b9cd8ec4ad1c711122d22bb26a1f4836ba9f2c231c7947632fad2"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/game-coverage.json",
+        "sha256": "f4bc58b6cb1923225074301224b7e350b31995de958e59b7a9325e21469bf719"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/analytics/local-validation.json",
+        "sha256": "8f3348500579222531243a6308335b0f8391bf26e2a8f6aa2f0deb4ef649e5f9"
+      }
+    ],
+    "historical_web": "Oct23 web receipt binds source9f6a81e1..., 651 helper tests,2 focused game groups,134 catalogue+18 supplemental images. It explicitly says full_unfiltered_new_run_claimed=false and excluded backend deployment. Analytics changes invalidate backend/shell/affected game assumptions.",
+    "historical_analytics": {
+      "backend": 144,
+      "reporting": 4,
+      "web_analytics": 21,
+      "web_staging": 3,
+      "shell_behavior_checks": 110,
+      "embedded_scripts_parse": 12,
+      "commerce_tool_tests": 42,
+      "godot_telemetry_assertions": 39,
+      "current_runtime_suites": 18,
+      "unit_assertions": 129,
+      "wardrobe_menu_assertions": 119,
+      "premium_settings_account_assertions": 585,
+      "visual_views": 134,
+      "visual_pages": 67
+    },
+    "rules": [
+      "Retain evidence only when all relevant source, fixture/tool, config and environment hashes match or a documented dependency bridge proves unaffected behavior.",
+      "Inspect failed logs once; rerun only affected checks after correction.",
+      "Do not rerun all visual screens to prove analytics semantics; pair unit/integration evidence with affected settings/homepage visual delta.",
+      "No skipped test or mock-only integration is a production-device/billing pass."
+    ]
+  },
+  "full_registered_local_matrix": {
+    "implementation": [
+      {
+        "line": 507,
+        "declaration": "run_host_case \"art_review_integrity\" python3 tools/art/validate_art.py --review-fragments"
+      },
+      {
+        "line": 508,
+        "declaration": "run_host_case \"art_tool_tests\" python3 -m unittest tests/test_art_tools.py"
+      },
+      {
+        "line": 509,
+        "declaration": "run_host_case \"hero_v12_candidate_tools\" python3 tests/test_hero_v12_candidate.py"
+      },
+      {
+        "line": 510,
+        "declaration": "run_host_case \"hero_v12_runner_review_tools\" python3 tests/test_hero_v12_runner_review.py"
+      },
+      {
+        "line": 511,
+        "declaration": "run_host_case \"hero_v12_atlas_runner_review_tools\" python3 tests/test_hero_v12_atlas_runner_review.py"
+      },
+      {
+        "line": 512,
+        "declaration": "run_host_case \"hero_v12_atlas_material_diagnostic\" python3 tests/test_hero_v12_atlas_material_diagnostic.py"
+      },
+      {
+        "line": 513,
+        "declaration": "run_host_case \"hero_v12_runner_rim_study\" python3 tests/test_hero_v12_runner_rim_study.py"
+      },
+      {
+        "line": 514,
+        "declaration": "run_host_case \"hero_v12_atlas_tools\" python3 tests/test_hero_v12_atlas.py"
+      },
+      {
+        "line": 515,
+        "declaration": "run_host_case \"hero_v12_mouth_projection\" python3 tests/test_hero_v12_mouth_projection.py"
+      },
+      {
+        "line": 516,
+        "declaration": "run_host_case \"hero_v12_atlas_export\" python3 tests/test_hero_v12_atlas_export.py"
+      },
+      {
+        "line": 517,
+        "declaration": "run_host_case \"hero_v12_shared_texture_package\" python3 tests/test_hero_v12_shared_texture_package.py"
+      },
+      {
+        "line": 518,
+        "declaration": "run_host_case \"hero_eye_pigment\" python3 tests/test_hero_penguin_eye_pigment.py"
+      },
+      {
+        "line": 519,
+        "declaration": "run_host_case \"hero_feather_detail_recipe\" python3 tests/test_hero_penguin_v12_feather_detail_recipe.py"
+      },
+      {
+        "line": 520,
+        "declaration": "run_host_case \"hero_source_study\" python3 tests/test_hero_penguin_v12_source_study.py"
+      },
+      {
+        "line": 521,
+        "declaration": "run_host_case \"hero_face_z07\" python3 -m unittest tests.test_hero_penguin_v12_face_z07"
+      },
+      {
+        "line": 522,
+        "declaration": "run_host_case \"hero_face_z08_scope\" python3 -m unittest tests.test_hero_penguin_v12_face_z08.FaceZ08ScopeTests"
+      },
+      {
+        "line": 524,
+        "declaration": "run_host_case \"hero_face_z08_field\" python3 -m unittest tests.test_hero_penguin_v12_face_z08.FaceZ08FieldTests"
+      },
+      {
+        "line": 526,
+        "declaration": "skip_case \"hero_face_z08_field\" \"NumPy required; use Blender standalone Python for these three field guards\""
+      },
+      {
+        "line": 528,
+        "declaration": "run_host_case \"hero_face_z09_scope\" python3 -m unittest tests.test_hero_penguin_v12_face_z09.FaceZ09ScopeTests"
+      },
+      {
+        "line": 530,
+        "declaration": "run_host_case \"hero_face_z09_field\" python3 -m unittest tests.test_hero_penguin_v12_face_z09.FaceZ09FieldTests"
+      },
+      {
+        "line": 532,
+        "declaration": "skip_case \"hero_face_z09_field\" \"NumPy required; use Blender standalone Python for these four field guards\""
+      },
+      {
+        "line": 534,
+        "declaration": "run_host_case \"hero_juvenile_sculpt\" python3 -m unittest tests.test_hero_penguin_v12_juvenile_sculpt.JuvenileSculptTests"
+      },
+      {
+        "line": 536,
+        "declaration": "run_host_case \"hero_juvenile_socket_geometry\" python3 -m unittest tests.test_hero_penguin_v12_juvenile_sculpt.JuvenileSocketFieldTests"
+      },
+      {
+        "line": 538,
+        "declaration": "skip_case \"hero_juvenile_socket_geometry\" \"NumPy required; use Blender standalone Python for these three shape guards\""
+      },
+      {
+        "line": 540,
+        "declaration": "run_host_case \"hero_orbital_saddle\" python3 tests/test_hero_penguin_v12_orbital_saddle.py"
+      },
+      {
+        "line": 541,
+        "declaration": "run_host_case \"hero_source_study_provenance\" python3 tests/test_hero_penguin_v12_study_provenance.py"
+      },
+      {
+        "line": 542,
+        "declaration": "run_host_case \"runner_day_geometry\" python3 tests/test_runner_day_duplicate_geometry.py"
+      },
+      {
+        "line": 543,
+        "declaration": "run_host_case \"runner_radar_lod1_candidate\" python3 tests/test_runner_radar_lod1_candidate.py"
+      },
+      {
+        "line": 548,
+        "declaration": "run_host_case \"web_shell\" python3 tools/check_web_shell.py"
+      },
+      {
+        "line": 553,
+        "declaration": "run_host_case \"web_shell_behaviour\" node tools/test_web_shell_behaviour.mjs"
+      },
+      {
+        "line": 554,
+        "declaration": "run_host_case \"web_auth_identity\" node --test tests/web_auth_identity.test.mjs"
+      },
+      {
+        "line": 555,
+        "declaration": "run_host_case \"account_deletion_web_transport\" node --test tests/account_deletion_web_transport.test.mjs"
+      },
+      {
+        "line": 556,
+        "declaration": "run_host_case \"web_api_lifetime\" node --test tests/web_api_lifetime.test.mjs"
+      },
+      {
+        "line": 557,
+        "declaration": "run_host_case \"web_audio_keepalive\" node --test tests/web_audio_keepalive.test.mjs"
+      },
+      {
+        "line": 558,
+        "declaration": "run_host_case \"web_audio_focus\" node --test tests/web_audio_focus.test.mjs"
+      },
+      {
+        "line": 559,
+        "declaration": "run_host_case \"account_deletion_page\" node --test tests/account_deletion_page.test.mjs"
+      },
+      {
+        "line": 560,
+        "declaration": "run_host_case \"commerce_backend\" node --test tests/commerce_backend.test.mjs tests/commerce_notifications.test.mjs tests/commerce_native_auth.test.mjs"
+      },
+      {
+        "line": 561,
+        "declaration": "run_host_case \"commerce_revenuecat_backend\" node --test tests/commerce_revenuecat.test.mjs"
+      },
+      {
+        "line": 562,
+        "declaration": "run_host_case \"commerce_sandbox_preflight\" python3 -m unittest discover -s tools/commerce -p 'test_*.py'"
+      },
+      {
+        "line": 563,
+        "declaration": "run_host_case \"android_integration_qa_helper\" python3 -m unittest discover -s tools/release -p test_android_integration_qa.py"
+      },
+      {
+        "line": 564,
+        "declaration": "run_host_case \"android_fullgame_debug_helper\" python3 -m unittest discover -s tools/release -p test_android_debug.py"
+      },
+      {
+        "line": 565,
+        "declaration": "run_host_case \"android_relro_structural\" python3 -m unittest discover -s tools/release -p test_android_relro.py"
+      },
+      {
+        "line": 566,
+        "declaration": "run_host_case \"android_release_signature\" python3 -m unittest discover -s tools/release -p test_android_release.py"
+      },
+      {
+        "line": 567,
+        "declaration": "run_host_case \"android_release_build_gate\" python3 -m unittest discover -s tools/release -p test_build_native.py"
+      },
+      {
+        "line": 568,
+        "declaration": "run_host_case \"leaderboard_name_privacy\" node --test tests/leaderboard_privacy.test.mjs"
+      },
+      {
+        "line": 569,
+        "declaration": "run_host_case \"cloud_save_privacy_backend\" node --test tests/cloud_save_privacy.test.mjs"
+      },
+      {
+        "line": 570,
+        "declaration": "run_host_case \"account_retirement_backend\" node --test tests/account_retirement.test.mjs"
+      },
+      {
+        "line": 571,
+        "declaration": "run_host_case \"runner_web_probe_shell\" node tests/test_runner_web_perf_shell.mjs"
+      },
+      {
+        "line": 572,
+        "declaration": "run_host_case \"runner_web_probe_collector\" python3 -m unittest tests.test_runner_web_perf_collector"
+      },
+      {
+        "line": 573,
+        "declaration": "run_host_case \"perf_browser_context\" node tests/test_perf_browser_context.mjs"
+      },
+      {
+        "line": 574,
+        "declaration": "run_host_case \"loader_presentation_source\" python3 -m unittest tests.test_loader_presentation_boundary"
+      },
+      {
+        "line": 575,
+        "declaration": "run_host_case \"scheduler_trace_parser\" python3 -m unittest tests.test_scheduler_trace"
+      },
+      {
+        "line": 579,
+        "declaration": "run_case \"achievement_detail_reference\" res://tests/achievement_detail_reference_test.tscn"
+      },
+      {
+        "line": 580,
+        "declaration": "run_case \"controls_binding_icons\" res://tests/controls_binding_icons_test.tscn"
+      },
+      {
+        "line": 581,
+        "declaration": "run_case \"cosmetic_trail\" res://tests/cosmetic_trail_test.tscn"
+      },
+      {
+        "line": 582,
+        "declaration": "run_case \"equipment_art\" res://tests/equipment_art_test.tscn"
+      },
+      {
+        "line": 583,
+        "declaration": "run_case \"feedback_form\" res://tests/feedback_form_test.tscn"
+      },
+      {
+        "line": 584,
+        "declaration": "run_case \"glacier_gauntlet_art\" res://tests/glacier_gauntlet_art_test.tscn"
+      },
+      {
+        "line": 585,
+        "declaration": "run_case \"home_missions_fidelity\" res://tests/home_missions_fidelity_test.tscn"
+      },
+      {
+        "line": 586,
+        "declaration": "run_case \"item_cache_art\" res://tests/item_cache_art_test.tscn"
+      },
+      {
+        "line": 587,
+        "declaration": "run_case \"leaderboard_post_action\" res://tests/leaderboard_post_action_test.tscn"
+      },
+      {
+        "line": 588,
+        "declaration": "run_case \"menu_composition_fidelity\" res://tests/menu_composition_fidelity_test.tscn"
+      },
+      {
+        "line": 589,
+        "declaration": "run_case \"menu_navigation_history\" res://tests/menu_navigation_history_test.tscn"
+      },
+      {
+        "line": 590,
+        "declaration": "run_case \"native_ios_auth_v2\" res://tests/native_ios_auth_v2_test.tscn"
+      },
+      {
+        "line": 591,
+        "declaration": "run_case \"page_fidelity_corrections\" res://tests/page_fidelity_corrections_test.tscn"
+      },
+      {
+        "line": 592,
+        "declaration": "run_case \"phone_safe_header\" res://tests/phone_safe_header_test.tscn"
+      },
+      {
+        "line": 593,
+        "declaration": "run_case \"runner_apparel\" res://tests/runner_apparel_test.tscn"
+      },
+      {
+        "line": 594,
+        "declaration": "run_case \"runner_camera_motion\" res://tests/runner_camera_motion_test.tscn"
+      },
+      {
+        "line": 595,
+        "declaration": "run_case \"runner_course_reference\" res://tests/runner_course_reference_test.tscn"
+      },
+      {
+        "line": 596,
+        "declaration": "run_case \"runner_covered_world\" res://tests/runner_covered_world_test.tscn"
+      },
+      {
+        "line": 597,
+        "declaration": "run_case \"runner_end_fidelity\" res://tests/runner_end_fidelity_test.tscn"
+      },
+      {
+        "line": 598,
+        "declaration": "run_case \"runner_pacing_calibration\" res://tests/runner_pacing_calibration_test.tscn"
+      },
+      {
+        "line": 599,
+        "declaration": "run_case \"runner_reference_ice\" res://tests/runner_reference_ice_test.tscn"
+      },
+      {
+        "line": 600,
+        "declaration": "run_case \"runner_reference_pose\" res://tests/runner_reference_pose_test.tscn"
+      },
+      {
+        "line": 601,
+        "declaration": "run_case \"runner_reference_walls\" res://tests/runner_reference_walls_test.tscn"
+      },
+      {
+        "line": 602,
+        "declaration": "run_case \"save_progress_prompt\" res://tests/save_progress_prompt_test.tscn"
+      },
+      {
+        "line": 603,
+        "declaration": "run_case \"settings_account_reference\" res://tests/settings_account_reference_test.tscn"
+      },
+      {
+        "line": 604,
+        "declaration": "run_case \"shop_functionality\" res://tests/shop_functionality_test.tscn"
+      },
+      {
+        "line": 605,
+        "declaration": "run_case \"shop_reference_bounds\" res://tests/shop_reference_bounds_test.tscn"
+      },
+      {
+        "line": 606,
+        "declaration": "run_case \"threaded_resource_lifetime\" res://tests/threaded_resource_lifetime_test.tscn"
+      },
+      {
+        "line": 607,
+        "declaration": "run_case \"wardrobe_outfit_catalog\" res://tests/wardrobe_outfit_catalog_test.tscn"
+      },
+      {
+        "line": 608,
+        "declaration": "run_case \"wardrobe_preview_flow\" res://tests/wardrobe_preview_flow_test.tscn"
+      },
+      {
+        "line": 609,
+        "declaration": "run_case \"reviewed_runner_penguin\" res://tests/reviewed_runner_penguin_test.tscn"
+      },
+      {
+        "line": 610,
+        "declaration": "run_case \"reviewed_penguin_variants\" res://tests/reviewed_penguin_variants_test.tscn"
+      },
+      {
+        "line": 611,
+        "declaration": "run_case \"revenuecat_contract\" res://tests/revenuecat_contract_test.tscn"
+      },
+      {
+        "line": 612,
+        "declaration": "run_case \"founder_candidate\" res://tests/founder_candidate_test.tscn"
+      },
+      {
+        "line": 613,
+        "declaration": "run_case \"founder_candidate_browser\" res://tests/founder_candidate_browser_test.tscn"
+      },
+      {
+        "line": 615,
+        "declaration": "run_case \"unit_tests\" res://tests/unit_tests.tscn"
+      },
+      {
+        "line": 616,
+        "declaration": "run_case \"blizzard_lifetime\" res://tests/blizzard_lifetime_test.tscn"
+      },
+      {
+        "line": 617,
+        "declaration": "run_case \"menu_load_test\" res://tests/menu_load_test.tscn"
+      },
+      {
+        "line": 618,
+        "declaration": "run_case \"native_offline_mvp\" res://tests/native_offline_mvp_test.tscn"
+      },
+      {
+        "line": 619,
+        "declaration": "run_case \"commerce_contract\" res://tests/commerce_contract_test.tscn"
+      },
+      {
+        "line": 620,
+        "declaration": "run_case \"online_auth_contract\" res://tests/online_auth_contract_test.tscn"
+      },
+      {
+        "line": 621,
+        "declaration": "run_case \"native_accounts_client\" res://tests/native_accounts_client_test.tscn"
+      },
+      {
+        "line": 622,
+        "declaration": "run_case \"account_auth_ui\" res://tests/account_auth_ui_test.tscn"
+      },
+      {
+        "line": 623,
+        "declaration": "run_case \"cloud_save_privacy\" res://tests/cloud_save_privacy_test.tscn"
+      },
+      {
+        "line": 624,
+        "declaration": "run_case \"cloud_save_reconcile\" res://tests/cloud_save_reconcile_test.tscn"
+      },
+      {
+        "line": 625,
+        "declaration": "run_case \"account_deletion_cache\" res://tests/account_deletion_cache_test.tscn"
+      },
+      {
+        "line": 626,
+        "declaration": "run_case \"account_deletion_client\" res://tests/account_deletion_client_test.tscn"
+      },
+      {
+        "line": 627,
+        "declaration": "run_case \"account_deletion_retry\" res://tests/account_deletion_retry_test.tscn"
+      },
+      {
+        "line": 628,
+        "declaration": "run_case \"web_bridge_lifetime\" res://tests/web_bridge_lifetime_test.tscn"
+      },
+      {
+        "line": 629,
+        "declaration": "run_case \"account_deletion_ui\" res://tests/account_deletion_ui_test.tscn"
+      },
+      {
+        "line": 630,
+        "declaration": "run_case \"frontend_presentation_test\" res://tests/frontend_presentation_test.tscn"
+      },
+      {
+        "line": 631,
+        "declaration": "run_case \"customize_orientation_reflow_test\" res://tests/customize_orientation_reflow_test.tscn"
+      },
+      {
+        "line": 632,
+        "declaration": "run_case \"touch_scroll_gesture\" res://tests/touch_scroll_gesture_test.tscn"
+      },
+      {
+        "line": 633,
+        "declaration": "run_case \"utility_frontend_test\" res://tests/utility_frontend_test.tscn"
+      },
+      {
+        "line": 634,
+        "declaration": "run_case \"settings_governor_state\" res://tests/settings_governor_state_test.tscn"
+      },
+      {
+        "line": 635,
+        "declaration": "run_case \"perf_ticker_clock\" res://tests/perf_ticker_clock_test.tscn"
+      },
+      {
+        "line": 636,
+        "declaration": "run_case \"visual_library_live_detail\" res://tests/visual_library_live_detail_test.tscn"
+      },
+      {
+        "line": 637,
+        "declaration": "run_case \"course_poster_wave1_test\" res://tests/course_poster_wave1_test.tscn"
+      },
+      {
+        "line": 638,
+        "declaration": "run_case \"course_poster_wave2_test\" res://tests/course_poster_wave2_test.tscn"
+      },
+      {
+        "line": 639,
+        "declaration": "run_case \"art_foundation_test\" res://tests/art_foundation_test.tscn"
+      },
+      {
+        "line": 640,
+        "declaration": "run_case \"penguin_visual_contract\" res://tests/penguin_visual_contract_test.tscn"
+      },
+      {
+        "line": 641,
+        "declaration": "run_case \"penguin_authored_only\" res://tests/penguin_authored_only_test.tscn"
+      },
+      {
+        "line": 642,
+        "declaration": "run_case \"hero_penguin_asset_test\" res://tests/hero_penguin_asset_test.tscn"
+      },
+      {
+        "line": 643,
+        "declaration": "run_case \"hero_penguin_motion_test\" res://tests/hero_penguin_motion_test.tscn"
+      },
+      {
+        "line": 644,
+        "declaration": "run_case \"hero_penguin_controller_test\" res://tests/hero_penguin_controller_test.tscn"
+      },
+      {
+        "line": 645,
+        "declaration": "run_case \"hero_release_scope_test\" res://tests/hero_release_scope_test.tscn"
+      },
+      {
+        "line": 646,
+        "declaration": "run_case \"deferred_race_release_scope_test\" res://tests/deferred_race_release_scope_test.tscn"
+      },
+      {
+        "line": 647,
+        "declaration": "run_case \"hero_penguin_transition_test\" res://tests/hero_penguin_transition_test.tscn"
+      },
+      {
+        "line": 650,
+        "declaration": "run_case \"hero_v12_atlas_shader\" res://tests/hero_v12_atlas_shader_test.tscn"
+      },
+      {
+        "line": 651,
+        "declaration": "run_case \"runner_platform_tests\" res://tests/runner_platform_tests.tscn"
+      },
+      {
+        "line": 652,
+        "declaration": "run_case \"runner_guidance\" res://tests/runner_guidance_test.tscn"
+      },
+      {
+        "line": 653,
+        "declaration": "run_case \"runner_guidance_hud\" res://tests/runner_guidance_hud_test.tscn"
+      },
+      {
+        "line": 654,
+        "declaration": "run_case \"runner_end_save\" res://tests/runner_end_save_test.tscn"
+      },
+      {
+        "line": 655,
+        "declaration": "run_case \"runner_feedback\" res://tests/runner_feedback_test.tscn"
+      },
+      {
+        "line": 656,
+        "declaration": "run_case \"runner_feedback_hud\" res://tests/runner_feedback_hud_test.tscn"
+      },
+      {
+        "line": 657,
+        "declaration": "run_case \"runner_daily_challenge\" res://tests/runner_daily_challenge_test.tscn"
+      },
+      {
+        "line": 658,
+        "declaration": "run_case \"runner_route_sequences\" res://tests/runner_route_sequences_test.tscn"
+      },
+      {
+        "line": 659,
+        "declaration": "run_case \"cosmetic_target\" res://tests/cosmetic_target_test.tscn"
+      },
+      {
+        "line": 660,
+        "declaration": "run_case \"cosmetic_target_ui\" res://tests/cosmetic_target_ui_test.tscn"
+      },
+      {
+        "line": 661,
+        "declaration": "run_case \"runner_one_more_run\" res://tests/runner_one_more_run_test.tscn"
+      },
+      {
+        "line": 662,
+        "declaration": "run_case \"one_more_run_bridge\" res://tests/one_more_run_bridge_test.tscn"
+      },
+      {
+        "line": 663,
+        "declaration": "run_case \"chrome_reference_bridge\" res://tests/chrome_reference_bridge_test.tscn"
+      },
+      {
+        "line": 664,
+        "declaration": "run_case \"runner_progression\" res://tests/runner_progression_test.tscn"
+      },
+      {
+        "line": 665,
+        "declaration": "run_case \"runner_repeat_play\" res://tests/runner_repeat_play_test.tscn"
+      },
+      {
+        "line": 666,
+        "declaration": "run_case \"runner_repeat_play_ui\" res://tests/runner_repeat_play_ui_test.tscn"
+      },
+      {
+        "line": 667,
+        "declaration": "run_case \"runner_repeat_menu\" res://tests/runner_repeat_menu_test.tscn"
+      },
+      {
+        "line": 668,
+        "declaration": "run_case \"mission_map_progression\" res://tests/mission_map_progression_test.tscn"
+      },
+      {
+        "line": 669,
+        "declaration": "run_case \"runner_death_boundary\" res://tests/runner_death_boundary_test.tscn"
+      },
+      {
+        "line": 670,
+        "declaration": "run_case \"runner_catch_pose\" res://tests/runner_catch_pose_test.tscn"
+      },
+      {
+        "line": 671,
+        "declaration": "run_case \"runner_retry_hud\" res://tests/runner_retry_hud_test.tscn"
+      },
+      {
+        "line": 672,
+        "declaration": "run_case \"runner_stream_staging\" res://tests/runner_stream_staging_test.tscn"
+      },
+      {
+        "line": 673,
+        "declaration": "run_case \"runner_live_quality\" res://tests/runner_live_quality_test.tscn"
+      },
+      {
+        "line": 674,
+        "declaration": "run_case \"runner_slide\" res://tests/runner_slide_test.tscn"
+      },
+      {
+        "line": 675,
+        "declaration": "run_case \"runner_sky_uniform\" res://tests/runner_sky_uniform_test.tscn"
+      },
+      {
+        "line": 676,
+        "declaration": "run_case \"runner_web_clock\" res://tests/runner_web_clock_test.tscn"
+      },
+      {
+        "line": 677,
+        "declaration": "run_case \"runner_audio_warmup\" res://tests/runner_audio_warmup_test.tscn"
+      },
+      {
+        "line": 678,
+        "declaration": "run_case \"audio_focus_runner\" res://tests/audio_focus_runner_test.tscn"
+      },
+      {
+        "line": 679,
+        "declaration": "run_case \"settings_tabs_reference\" res://tests/settings_tabs_reference_test.tscn"
+      },
+      {
+        "line": 680,
+        "declaration": "run_case \"runner_hud_shader_warmup\" res://tests/runner_hud_shader_warmup_test.tscn"
+      },
+      {
+        "line": 681,
+        "declaration": "run_case \"scene_router_presentation\" res://tests/scene_router_presentation_test.tscn"
+      },
+      {
+        "line": 682,
+        "declaration": "run_case \"scene_router_recovery\" res://tests/scene_router_recovery_test.tscn"
+      },
+      {
+        "line": 686,
+        "declaration": "skip_case \"scene_router_initial_warmup\" \"real window required; separate actual-draw gate\""
+      },
+      {
+        "line": 687,
+        "declaration": "run_case \"scene_router_recovery_capture_parse\" res://tests/scene_router_recovery_capture.tscn -- parse_only=1"
+      },
+      {
+        "line": 688,
+        "declaration": "run_case \"race_presentation_gate\" res://tests/race_presentation_gate_test.tscn"
+      },
+      {
+        "line": 689,
+        "declaration": "run_case \"tutorial_presentation_gate\" res://tests/tutorial_presentation_gate_test.tscn"
+      },
+      {
+        "line": 690,
+        "declaration": "run_case \"race_warmup_boundary\" res://tests/race_warmup_boundary_test.tscn"
+      },
+      {
+        "line": 691,
+        "declaration": "run_case \"runner_presentation_capture_parse\" res://tests/runner_presentation_capture.tscn -- parse_only=1"
+      },
+      {
+        "line": 692,
+        "declaration": "run_case \"runner_biome_readability\" res://tests/runner_biome_readability_test.tscn"
+      },
+      {
+        "line": 693,
+        "declaration": "run_case \"runner_camera_composition\" res://tests/runner_camera_composition_test.tscn"
+      },
+      {
+        "line": 694,
+        "declaration": "run_case \"runner_posed_mesh_bounds\" res://tests/posed_mesh_screen_bounds_test.tscn"
+      },
+      {
+        "line": 695,
+        "declaration": "run_case \"runner_perf_metadata\" res://tests/runner_perf_metadata_test.tscn"
+      },
+      {
+        "line": 696,
+        "declaration": "run_case \"runner_dusk_warmup\" res://tests/runner_dusk_warmup_test.tscn"
+      },
+      {
+        "line": 699,
+        "declaration": "run_case \"runner_dusk_warmup_raster\" res://tests/dusk_warmup_raster_test.tscn"
+      },
+      {
+        "line": 700,
+        "declaration": "run_case \"runner_peak_replay_contract\" res://tests/runner_peak_replay_test.tscn"
+      },
+      {
+        "line": 701,
+        "declaration": "run_case \"runner_shader_warmup_geometry\" res://tests/shader_warmup_geometry_test.tscn"
+      },
+      {
+        "line": 702,
+        "declaration": "run_case \"runner_shader_warmup_scope\" res://tests/shader_warmup_scope_test.tscn"
+      },
+      {
+        "line": 703,
+        "declaration": "run_case \"runner_initial_visual_warmup\" res://tests/initial_visual_warmup_tests.tscn"
+      },
+      {
+        "line": 704,
+        "declaration": "run_case \"runner_golden_slice\" res://tests/runner_golden_slice.tscn"
+      },
+      {
+        "line": 705,
+        "declaration": "run_case \"runner_day_kit_test\" res://tests/runner_day_kit_test.tscn"
+      },
+      {
+        "line": 706,
+        "declaration": "run_case \"runner_day_scoped_candidate_test\" res://tests/runner_day_scoped_candidate_test.tscn"
+      },
+      {
+        "line": 707,
+        "declaration": "run_case \"runner_start_apron_test\" res://tests/runner_start_apron_test.tscn"
+      },
+      {
+        "line": 708,
+        "declaration": "run_case \"runner_banner_timing\" res://tests/runner_banner_timing_test.tscn"
+      },
+      {
+        "line": 709,
+        "declaration": "run_case \"loader_style\" res://tests/loader_style_test.tscn"
+      },
+      {
+        "line": 710,
+        "declaration": "run_case \"menu_fidelity\" res://tests/menu_fidelity_test.tscn"
+      },
+      {
+        "line": 711,
+        "declaration": "run_case \"leaderboard_reference\" res://tests/leaderboard_reference_test.tscn"
+      },
+      {
+        "line": 712,
+        "declaration": "run_case \"utility_final_bounds\" res://tests/utility_final_bounds_test.tscn"
+      },
+      {
+        "line": 713,
+        "declaration": "run_case \"runner_powder_bounds\" res://tests/runner_powder_bounds_test.tscn"
+      },
+      {
+        "line": 714,
+        "declaration": "run_case \"runner_inrun_art\" res://tests/runner_inrun_art_test.tscn"
+      },
+      {
+        "line": 715,
+        "declaration": "run_case \"runner_readability\" res://tests/runner_readability_test.tscn"
+      },
+      {
+        "line": 716,
+        "declaration": "run_case \"runner_life_pressure\" res://tests/runner_life_pressure_test.tscn"
+      },
+      {
+        "line": 717,
+        "declaration": "run_case \"runner_rear_pressure\" res://tests/runner_rear_pressure_test.tscn"
+      },
+      {
+        "line": 718,
+        "declaration": "run_case \"runner_mobile_whiteout\" res://tests/runner_mobile_whiteout_test.tscn"
+      },
+      {
+        "line": 719,
+        "declaration": "run_case \"runner_results_rows\" res://tests/runner_results_rows_test.tscn"
+      },
+      {
+        "line": 720,
+        "declaration": "run_case \"runner_powerup_countdown\" res://tests/runner_powerup_countdown_test.tscn"
+      },
+      {
+        "line": 730,
+        "declaration": "run_case \"texture_format\" --script tests/texture_format_test.gd"
+      },
+      {
+        "line": 734,
+        "declaration": "run_case \"orientation_recovery\" res://tests/orientation_recovery_test.tscn"
+      },
+      {
+        "line": 736,
+        "declaration": "run_case \"mobile_ui_audit\" res://tests/mobile_ui_audit.tscn"
+      },
+      {
+        "line": 741,
+        "declaration": "run_case \"race_hud_touch_layout\" res://tests/race_hud_touch_layout.tscn"
+      },
+      {
+        "line": 742,
+        "declaration": "run_case \"runner_sim\" res://tests/runner_sim.tscn -- seconds=60"
+      },
+      {
+        "line": 743,
+        "declaration": "run_case \"runner_churn\" res://tests/runner_churn.tscn -- runs=8"
+      },
+      {
+        "line": 744,
+        "declaration": "run_case \"race_sim glacier\" res://tests/race_sim.tscn -- course=glacier"
+      },
+      {
+        "line": 747,
+        "declaration": "run_case \"race_sim aurora\" res://tests/race_sim.tscn -- course=aurora"
+      },
+      {
+        "line": 749,
+        "declaration": "skip_case \"race_sim aurora\" \"scripts/courses/course_aurora.gd not present yet\""
+      },
+      {
+        "line": 753,
+        "declaration": "run_case \"race_sim iceberg\" res://tests/race_sim.tscn -- course=iceberg"
+      },
+      {
+        "line": 755,
+        "declaration": "skip_case \"race_sim iceberg\" \"scripts/courses/course_iceberg.gd not present yet\""
+      },
+      {
+        "line": 759,
+        "declaration": "run_case \"race_sim cinder\" res://tests/race_sim.tscn -- course=cinder"
+      },
+      {
+        "line": 761,
+        "declaration": "skip_case \"race_sim cinder\" \"scripts/courses/course_cinder.gd not present yet\""
+      },
+      {
+        "line": 765,
+        "declaration": "run_case \"race_sim hollow\" res://tests/race_sim.tscn -- course=hollow"
+      },
+      {
+        "line": 767,
+        "declaration": "skip_case \"race_sim hollow\" \"scripts/courses/course_hollow.gd not present yet\""
+      },
+      {
+        "line": 770,
+        "declaration": "run_case \"time_trial ghost\" res://tests/race_sim.tscn -- course=glacier tt"
+      },
+      {
+        "line": 771,
+        "declaration": "run_case \"endless_sim\" res://tests/endless_sim.tscn"
+      },
+      {
+        "line": 772,
+        "declaration": "run_case \"tutorial_sim\" res://tests/tutorial_sim.tscn"
+      },
+      {
+        "line": 773,
+        "declaration": "run_case \"grand_prix_sim\" res://tests/gp_sim.tscn"
+      }
+    ],
+    "analytics": [
+      {
+        "line": 507,
+        "declaration": "run_host_case \"art_review_integrity\" python3 tools/art/validate_art.py --review-fragments"
+      },
+      {
+        "line": 508,
+        "declaration": "run_host_case \"art_tool_tests\" python3 -m unittest tests/test_art_tools.py"
+      },
+      {
+        "line": 509,
+        "declaration": "run_host_case \"hero_v12_candidate_tools\" python3 tests/test_hero_v12_candidate.py"
+      },
+      {
+        "line": 510,
+        "declaration": "run_host_case \"hero_v12_runner_review_tools\" python3 tests/test_hero_v12_runner_review.py"
+      },
+      {
+        "line": 511,
+        "declaration": "run_host_case \"hero_v12_atlas_runner_review_tools\" python3 tests/test_hero_v12_atlas_runner_review.py"
+      },
+      {
+        "line": 512,
+        "declaration": "run_host_case \"hero_v12_atlas_material_diagnostic\" python3 tests/test_hero_v12_atlas_material_diagnostic.py"
+      },
+      {
+        "line": 513,
+        "declaration": "run_host_case \"hero_v12_runner_rim_study\" python3 tests/test_hero_v12_runner_rim_study.py"
+      },
+      {
+        "line": 514,
+        "declaration": "run_host_case \"hero_v12_atlas_tools\" python3 tests/test_hero_v12_atlas.py"
+      },
+      {
+        "line": 515,
+        "declaration": "run_host_case \"hero_v12_mouth_projection\" python3 tests/test_hero_v12_mouth_projection.py"
+      },
+      {
+        "line": 516,
+        "declaration": "run_host_case \"hero_v12_atlas_export\" python3 tests/test_hero_v12_atlas_export.py"
+      },
+      {
+        "line": 517,
+        "declaration": "run_host_case \"hero_v12_shared_texture_package\" python3 tests/test_hero_v12_shared_texture_package.py"
+      },
+      {
+        "line": 518,
+        "declaration": "run_host_case \"hero_eye_pigment\" python3 tests/test_hero_penguin_eye_pigment.py"
+      },
+      {
+        "line": 519,
+        "declaration": "run_host_case \"hero_feather_detail_recipe\" python3 tests/test_hero_penguin_v12_feather_detail_recipe.py"
+      },
+      {
+        "line": 520,
+        "declaration": "run_host_case \"hero_source_study\" python3 tests/test_hero_penguin_v12_source_study.py"
+      },
+      {
+        "line": 521,
+        "declaration": "run_host_case \"hero_face_z07\" python3 -m unittest tests.test_hero_penguin_v12_face_z07"
+      },
+      {
+        "line": 522,
+        "declaration": "run_host_case \"hero_face_z08_scope\" python3 -m unittest tests.test_hero_penguin_v12_face_z08.FaceZ08ScopeTests"
+      },
+      {
+        "line": 524,
+        "declaration": "run_host_case \"hero_face_z08_field\" python3 -m unittest tests.test_hero_penguin_v12_face_z08.FaceZ08FieldTests"
+      },
+      {
+        "line": 526,
+        "declaration": "skip_case \"hero_face_z08_field\" \"NumPy required; use Blender standalone Python for these three field guards\""
+      },
+      {
+        "line": 528,
+        "declaration": "run_host_case \"hero_face_z09_scope\" python3 -m unittest tests.test_hero_penguin_v12_face_z09.FaceZ09ScopeTests"
+      },
+      {
+        "line": 530,
+        "declaration": "run_host_case \"hero_face_z09_field\" python3 -m unittest tests.test_hero_penguin_v12_face_z09.FaceZ09FieldTests"
+      },
+      {
+        "line": 532,
+        "declaration": "skip_case \"hero_face_z09_field\" \"NumPy required; use Blender standalone Python for these four field guards\""
+      },
+      {
+        "line": 534,
+        "declaration": "run_host_case \"hero_juvenile_sculpt\" python3 -m unittest tests.test_hero_penguin_v12_juvenile_sculpt.JuvenileSculptTests"
+      },
+      {
+        "line": 536,
+        "declaration": "run_host_case \"hero_juvenile_socket_geometry\" python3 -m unittest tests.test_hero_penguin_v12_juvenile_sculpt.JuvenileSocketFieldTests"
+      },
+      {
+        "line": 538,
+        "declaration": "skip_case \"hero_juvenile_socket_geometry\" \"NumPy required; use Blender standalone Python for these three shape guards\""
+      },
+      {
+        "line": 540,
+        "declaration": "run_host_case \"hero_orbital_saddle\" python3 tests/test_hero_penguin_v12_orbital_saddle.py"
+      },
+      {
+        "line": 541,
+        "declaration": "run_host_case \"hero_source_study_provenance\" python3 tests/test_hero_penguin_v12_study_provenance.py"
+      },
+      {
+        "line": 542,
+        "declaration": "run_host_case \"runner_day_geometry\" python3 tests/test_runner_day_duplicate_geometry.py"
+      },
+      {
+        "line": 543,
+        "declaration": "run_host_case \"runner_radar_lod1_candidate\" python3 tests/test_runner_radar_lod1_candidate.py"
+      },
+      {
+        "line": 548,
+        "declaration": "run_host_case \"web_shell\" python3 tools/check_web_shell.py"
+      },
+      {
+        "line": 553,
+        "declaration": "run_host_case \"web_shell_behaviour\" node tools/test_web_shell_behaviour.mjs"
+      },
+      {
+        "line": 554,
+        "declaration": "run_host_case \"web_auth_identity\" node --test tests/web_auth_identity.test.mjs"
+      },
+      {
+        "line": 555,
+        "declaration": "run_host_case \"account_deletion_web_transport\" node --test tests/account_deletion_web_transport.test.mjs"
+      },
+      {
+        "line": 556,
+        "declaration": "run_host_case \"web_api_lifetime\" node --test tests/web_api_lifetime.test.mjs"
+      },
+      {
+        "line": 557,
+        "declaration": "run_host_case \"web_audio_keepalive\" node --test tests/web_audio_keepalive.test.mjs"
+      },
+      {
+        "line": 558,
+        "declaration": "run_host_case \"web_audio_focus\" node --test tests/web_audio_focus.test.mjs"
+      },
+      {
+        "line": 559,
+        "declaration": "run_host_case \"account_deletion_page\" node --test tests/account_deletion_page.test.mjs"
+      },
+      {
+        "line": 560,
+        "declaration": "run_host_case \"commerce_backend\" node --test tests/commerce_backend.test.mjs tests/commerce_notifications.test.mjs tests/commerce_native_auth.test.mjs"
+      },
+      {
+        "line": 561,
+        "declaration": "run_host_case \"commerce_revenuecat_backend\" node --test tests/commerce_revenuecat.test.mjs"
+      },
+      {
+        "line": 562,
+        "declaration": "run_host_case \"commerce_sandbox_preflight\" python3 -m unittest discover -s tools/commerce -p 'test_*.py'"
+      },
+      {
+        "line": 563,
+        "declaration": "run_host_case \"android_integration_qa_helper\" python3 -m unittest discover -s tools/release -p test_android_integration_qa.py"
+      },
+      {
+        "line": 564,
+        "declaration": "run_host_case \"android_fullgame_debug_helper\" python3 -m unittest discover -s tools/release -p test_android_debug.py"
+      },
+      {
+        "line": 565,
+        "declaration": "run_host_case \"android_relro_structural\" python3 -m unittest discover -s tools/release -p test_android_relro.py"
+      },
+      {
+        "line": 566,
+        "declaration": "run_host_case \"android_release_signature\" python3 -m unittest discover -s tools/release -p test_android_release.py"
+      },
+      {
+        "line": 567,
+        "declaration": "run_host_case \"android_release_build_gate\" python3 -m unittest discover -s tools/release -p test_build_native.py"
+      },
+      {
+        "line": 568,
+        "declaration": "run_host_case \"leaderboard_name_privacy\" node --test tests/leaderboard_privacy.test.mjs"
+      },
+      {
+        "line": 569,
+        "declaration": "run_host_case \"cloud_save_privacy_backend\" node --test tests/cloud_save_privacy.test.mjs"
+      },
+      {
+        "line": 570,
+        "declaration": "run_host_case \"account_retirement_backend\" node --test tests/account_retirement.test.mjs"
+      },
+      {
+        "line": 571,
+        "declaration": "run_host_case \"runner_web_probe_shell\" node tests/test_runner_web_perf_shell.mjs"
+      },
+      {
+        "line": 572,
+        "declaration": "run_host_case \"runner_web_probe_collector\" python3 -m unittest tests.test_runner_web_perf_collector"
+      },
+      {
+        "line": 573,
+        "declaration": "run_host_case \"perf_browser_context\" node tests/test_perf_browser_context.mjs"
+      },
+      {
+        "line": 574,
+        "declaration": "run_host_case \"loader_presentation_source\" python3 -m unittest tests.test_loader_presentation_boundary"
+      },
+      {
+        "line": 575,
+        "declaration": "run_host_case \"scheduler_trace_parser\" python3 -m unittest tests.test_scheduler_trace"
+      },
+      {
+        "line": 579,
+        "declaration": "run_case \"achievement_detail_reference\" res://tests/achievement_detail_reference_test.tscn"
+      },
+      {
+        "line": 580,
+        "declaration": "run_case \"controls_binding_icons\" res://tests/controls_binding_icons_test.tscn"
+      },
+      {
+        "line": 581,
+        "declaration": "run_case \"cosmetic_trail\" res://tests/cosmetic_trail_test.tscn"
+      },
+      {
+        "line": 582,
+        "declaration": "run_case \"equipment_art\" res://tests/equipment_art_test.tscn"
+      },
+      {
+        "line": 583,
+        "declaration": "run_case \"feedback_form\" res://tests/feedback_form_test.tscn"
+      },
+      {
+        "line": 584,
+        "declaration": "run_case \"glacier_gauntlet_art\" res://tests/glacier_gauntlet_art_test.tscn"
+      },
+      {
+        "line": 585,
+        "declaration": "run_case \"home_missions_fidelity\" res://tests/home_missions_fidelity_test.tscn"
+      },
+      {
+        "line": 586,
+        "declaration": "run_case \"item_cache_art\" res://tests/item_cache_art_test.tscn"
+      },
+      {
+        "line": 587,
+        "declaration": "run_case \"leaderboard_post_action\" res://tests/leaderboard_post_action_test.tscn"
+      },
+      {
+        "line": 588,
+        "declaration": "run_case \"menu_composition_fidelity\" res://tests/menu_composition_fidelity_test.tscn"
+      },
+      {
+        "line": 589,
+        "declaration": "run_case \"menu_navigation_history\" res://tests/menu_navigation_history_test.tscn"
+      },
+      {
+        "line": 590,
+        "declaration": "run_case \"native_ios_auth_v2\" res://tests/native_ios_auth_v2_test.tscn"
+      },
+      {
+        "line": 591,
+        "declaration": "run_case \"page_fidelity_corrections\" res://tests/page_fidelity_corrections_test.tscn"
+      },
+      {
+        "line": 592,
+        "declaration": "run_case \"phone_safe_header\" res://tests/phone_safe_header_test.tscn"
+      },
+      {
+        "line": 593,
+        "declaration": "run_case \"runner_apparel\" res://tests/runner_apparel_test.tscn"
+      },
+      {
+        "line": 594,
+        "declaration": "run_case \"runner_camera_motion\" res://tests/runner_camera_motion_test.tscn"
+      },
+      {
+        "line": 595,
+        "declaration": "run_case \"runner_course_reference\" res://tests/runner_course_reference_test.tscn"
+      },
+      {
+        "line": 596,
+        "declaration": "run_case \"runner_covered_world\" res://tests/runner_covered_world_test.tscn"
+      },
+      {
+        "line": 597,
+        "declaration": "run_case \"runner_end_fidelity\" res://tests/runner_end_fidelity_test.tscn"
+      },
+      {
+        "line": 598,
+        "declaration": "run_case \"runner_pacing_calibration\" res://tests/runner_pacing_calibration_test.tscn"
+      },
+      {
+        "line": 599,
+        "declaration": "run_case \"runner_reference_ice\" res://tests/runner_reference_ice_test.tscn"
+      },
+      {
+        "line": 600,
+        "declaration": "run_case \"runner_reference_pose\" res://tests/runner_reference_pose_test.tscn"
+      },
+      {
+        "line": 601,
+        "declaration": "run_case \"runner_reference_walls\" res://tests/runner_reference_walls_test.tscn"
+      },
+      {
+        "line": 602,
+        "declaration": "run_case \"save_progress_prompt\" res://tests/save_progress_prompt_test.tscn"
+      },
+      {
+        "line": 603,
+        "declaration": "run_case \"settings_account_reference\" res://tests/settings_account_reference_test.tscn"
+      },
+      {
+        "line": 604,
+        "declaration": "run_case \"shop_functionality\" res://tests/shop_functionality_test.tscn"
+      },
+      {
+        "line": 605,
+        "declaration": "run_case \"shop_reference_bounds\" res://tests/shop_reference_bounds_test.tscn"
+      },
+      {
+        "line": 606,
+        "declaration": "run_case \"threaded_resource_lifetime\" res://tests/threaded_resource_lifetime_test.tscn"
+      },
+      {
+        "line": 607,
+        "declaration": "run_case \"wardrobe_outfit_catalog\" res://tests/wardrobe_outfit_catalog_test.tscn"
+      },
+      {
+        "line": 608,
+        "declaration": "run_case \"wardrobe_preview_flow\" res://tests/wardrobe_preview_flow_test.tscn"
+      },
+      {
+        "line": 609,
+        "declaration": "run_case \"reviewed_runner_penguin\" res://tests/reviewed_runner_penguin_test.tscn"
+      },
+      {
+        "line": 610,
+        "declaration": "run_case \"revenuecat_contract\" res://tests/revenuecat_contract_test.tscn"
+      },
+      {
+        "line": 611,
+        "declaration": "run_case \"founder_candidate\" res://tests/founder_candidate_test.tscn"
+      },
+      {
+        "line": 612,
+        "declaration": "run_case \"founder_candidate_browser\" res://tests/founder_candidate_browser_test.tscn"
+      },
+      {
+        "line": 614,
+        "declaration": "run_case \"telemetry\" res://tests/telemetry_test.tscn"
+      },
+      {
+        "line": 615,
+        "declaration": "run_case \"unit_tests\" res://tests/unit_tests.tscn"
+      },
+      {
+        "line": 616,
+        "declaration": "run_case \"blizzard_lifetime\" res://tests/blizzard_lifetime_test.tscn"
+      },
+      {
+        "line": 617,
+        "declaration": "run_case \"menu_load_test\" res://tests/menu_load_test.tscn"
+      },
+      {
+        "line": 618,
+        "declaration": "run_case \"native_offline_mvp\" res://tests/native_offline_mvp_test.tscn"
+      },
+      {
+        "line": 619,
+        "declaration": "run_case \"commerce_contract\" res://tests/commerce_contract_test.tscn"
+      },
+      {
+        "line": 620,
+        "declaration": "run_case \"online_auth_contract\" res://tests/online_auth_contract_test.tscn"
+      },
+      {
+        "line": 621,
+        "declaration": "run_case \"native_accounts_client\" res://tests/native_accounts_client_test.tscn"
+      },
+      {
+        "line": 622,
+        "declaration": "run_case \"account_auth_ui\" res://tests/account_auth_ui_test.tscn"
+      },
+      {
+        "line": 623,
+        "declaration": "run_case \"cloud_save_privacy\" res://tests/cloud_save_privacy_test.tscn"
+      },
+      {
+        "line": 624,
+        "declaration": "run_case \"cloud_save_reconcile\" res://tests/cloud_save_reconcile_test.tscn"
+      },
+      {
+        "line": 625,
+        "declaration": "run_case \"account_deletion_cache\" res://tests/account_deletion_cache_test.tscn"
+      },
+      {
+        "line": 626,
+        "declaration": "run_case \"account_deletion_client\" res://tests/account_deletion_client_test.tscn"
+      },
+      {
+        "line": 627,
+        "declaration": "run_case \"account_deletion_retry\" res://tests/account_deletion_retry_test.tscn"
+      },
+      {
+        "line": 628,
+        "declaration": "run_case \"web_bridge_lifetime\" res://tests/web_bridge_lifetime_test.tscn"
+      },
+      {
+        "line": 629,
+        "declaration": "run_case \"account_deletion_ui\" res://tests/account_deletion_ui_test.tscn"
+      },
+      {
+        "line": 630,
+        "declaration": "run_case \"frontend_presentation_test\" res://tests/frontend_presentation_test.tscn"
+      },
+      {
+        "line": 631,
+        "declaration": "run_case \"customize_orientation_reflow_test\" res://tests/customize_orientation_reflow_test.tscn"
+      },
+      {
+        "line": 632,
+        "declaration": "run_case \"touch_scroll_gesture\" res://tests/touch_scroll_gesture_test.tscn"
+      },
+      {
+        "line": 633,
+        "declaration": "run_case \"utility_frontend_test\" res://tests/utility_frontend_test.tscn"
+      },
+      {
+        "line": 634,
+        "declaration": "run_case \"settings_governor_state\" res://tests/settings_governor_state_test.tscn"
+      },
+      {
+        "line": 635,
+        "declaration": "run_case \"perf_ticker_clock\" res://tests/perf_ticker_clock_test.tscn"
+      },
+      {
+        "line": 636,
+        "declaration": "run_case \"visual_library_live_detail\" res://tests/visual_library_live_detail_test.tscn"
+      },
+      {
+        "line": 637,
+        "declaration": "run_case \"course_poster_wave1_test\" res://tests/course_poster_wave1_test.tscn"
+      },
+      {
+        "line": 638,
+        "declaration": "run_case \"course_poster_wave2_test\" res://tests/course_poster_wave2_test.tscn"
+      },
+      {
+        "line": 639,
+        "declaration": "run_case \"art_foundation_test\" res://tests/art_foundation_test.tscn"
+      },
+      {
+        "line": 640,
+        "declaration": "run_case \"penguin_visual_contract\" res://tests/penguin_visual_contract_test.tscn"
+      },
+      {
+        "line": 641,
+        "declaration": "run_case \"penguin_authored_only\" res://tests/penguin_authored_only_test.tscn"
+      },
+      {
+        "line": 642,
+        "declaration": "run_case \"hero_penguin_asset_test\" res://tests/hero_penguin_asset_test.tscn"
+      },
+      {
+        "line": 643,
+        "declaration": "run_case \"hero_penguin_motion_test\" res://tests/hero_penguin_motion_test.tscn"
+      },
+      {
+        "line": 644,
+        "declaration": "run_case \"hero_penguin_controller_test\" res://tests/hero_penguin_controller_test.tscn"
+      },
+      {
+        "line": 645,
+        "declaration": "run_case \"hero_release_scope_test\" res://tests/hero_release_scope_test.tscn"
+      },
+      {
+        "line": 646,
+        "declaration": "run_case \"deferred_race_release_scope_test\" res://tests/deferred_race_release_scope_test.tscn"
+      },
+      {
+        "line": 647,
+        "declaration": "run_case \"hero_penguin_transition_test\" res://tests/hero_penguin_transition_test.tscn"
+      },
+      {
+        "line": 650,
+        "declaration": "run_case \"hero_v12_atlas_shader\" res://tests/hero_v12_atlas_shader_test.tscn"
+      },
+      {
+        "line": 651,
+        "declaration": "run_case \"runner_platform_tests\" res://tests/runner_platform_tests.tscn"
+      },
+      {
+        "line": 652,
+        "declaration": "run_case \"runner_guidance\" res://tests/runner_guidance_test.tscn"
+      },
+      {
+        "line": 653,
+        "declaration": "run_case \"runner_guidance_hud\" res://tests/runner_guidance_hud_test.tscn"
+      },
+      {
+        "line": 654,
+        "declaration": "run_case \"runner_end_save\" res://tests/runner_end_save_test.tscn"
+      },
+      {
+        "line": 655,
+        "declaration": "run_case \"runner_feedback\" res://tests/runner_feedback_test.tscn"
+      },
+      {
+        "line": 656,
+        "declaration": "run_case \"runner_feedback_hud\" res://tests/runner_feedback_hud_test.tscn"
+      },
+      {
+        "line": 657,
+        "declaration": "run_case \"runner_daily_challenge\" res://tests/runner_daily_challenge_test.tscn"
+      },
+      {
+        "line": 658,
+        "declaration": "run_case \"runner_route_sequences\" res://tests/runner_route_sequences_test.tscn"
+      },
+      {
+        "line": 659,
+        "declaration": "run_case \"cosmetic_target\" res://tests/cosmetic_target_test.tscn"
+      },
+      {
+        "line": 660,
+        "declaration": "run_case \"cosmetic_target_ui\" res://tests/cosmetic_target_ui_test.tscn"
+      },
+      {
+        "line": 661,
+        "declaration": "run_case \"runner_one_more_run\" res://tests/runner_one_more_run_test.tscn"
+      },
+      {
+        "line": 662,
+        "declaration": "run_case \"one_more_run_bridge\" res://tests/one_more_run_bridge_test.tscn"
+      },
+      {
+        "line": 663,
+        "declaration": "run_case \"chrome_reference_bridge\" res://tests/chrome_reference_bridge_test.tscn"
+      },
+      {
+        "line": 664,
+        "declaration": "run_case \"runner_progression\" res://tests/runner_progression_test.tscn"
+      },
+      {
+        "line": 665,
+        "declaration": "run_case \"runner_repeat_play\" res://tests/runner_repeat_play_test.tscn"
+      },
+      {
+        "line": 666,
+        "declaration": "run_case \"runner_repeat_play_ui\" res://tests/runner_repeat_play_ui_test.tscn"
+      },
+      {
+        "line": 667,
+        "declaration": "run_case \"runner_repeat_menu\" res://tests/runner_repeat_menu_test.tscn"
+      },
+      {
+        "line": 668,
+        "declaration": "run_case \"mission_map_progression\" res://tests/mission_map_progression_test.tscn"
+      },
+      {
+        "line": 669,
+        "declaration": "run_case \"runner_death_boundary\" res://tests/runner_death_boundary_test.tscn"
+      },
+      {
+        "line": 670,
+        "declaration": "run_case \"runner_catch_pose\" res://tests/runner_catch_pose_test.tscn"
+      },
+      {
+        "line": 671,
+        "declaration": "run_case \"runner_retry_hud\" res://tests/runner_retry_hud_test.tscn"
+      },
+      {
+        "line": 672,
+        "declaration": "run_case \"runner_stream_staging\" res://tests/runner_stream_staging_test.tscn"
+      },
+      {
+        "line": 673,
+        "declaration": "run_case \"runner_live_quality\" res://tests/runner_live_quality_test.tscn"
+      },
+      {
+        "line": 674,
+        "declaration": "run_case \"runner_slide\" res://tests/runner_slide_test.tscn"
+      },
+      {
+        "line": 675,
+        "declaration": "run_case \"runner_sky_uniform\" res://tests/runner_sky_uniform_test.tscn"
+      },
+      {
+        "line": 676,
+        "declaration": "run_case \"runner_web_clock\" res://tests/runner_web_clock_test.tscn"
+      },
+      {
+        "line": 677,
+        "declaration": "run_case \"runner_audio_warmup\" res://tests/runner_audio_warmup_test.tscn"
+      },
+      {
+        "line": 678,
+        "declaration": "run_case \"audio_focus_runner\" res://tests/audio_focus_runner_test.tscn"
+      },
+      {
+        "line": 679,
+        "declaration": "run_case \"settings_tabs_reference\" res://tests/settings_tabs_reference_test.tscn"
+      },
+      {
+        "line": 680,
+        "declaration": "run_case \"runner_hud_shader_warmup\" res://tests/runner_hud_shader_warmup_test.tscn"
+      },
+      {
+        "line": 681,
+        "declaration": "run_case \"scene_router_presentation\" res://tests/scene_router_presentation_test.tscn"
+      },
+      {
+        "line": 682,
+        "declaration": "run_case \"scene_router_recovery\" res://tests/scene_router_recovery_test.tscn"
+      },
+      {
+        "line": 686,
+        "declaration": "skip_case \"scene_router_initial_warmup\" \"real window required; separate actual-draw gate\""
+      },
+      {
+        "line": 687,
+        "declaration": "run_case \"scene_router_recovery_capture_parse\" res://tests/scene_router_recovery_capture.tscn -- parse_only=1"
+      },
+      {
+        "line": 688,
+        "declaration": "run_case \"race_presentation_gate\" res://tests/race_presentation_gate_test.tscn"
+      },
+      {
+        "line": 689,
+        "declaration": "run_case \"tutorial_presentation_gate\" res://tests/tutorial_presentation_gate_test.tscn"
+      },
+      {
+        "line": 690,
+        "declaration": "run_case \"race_warmup_boundary\" res://tests/race_warmup_boundary_test.tscn"
+      },
+      {
+        "line": 691,
+        "declaration": "run_case \"runner_presentation_capture_parse\" res://tests/runner_presentation_capture.tscn -- parse_only=1"
+      },
+      {
+        "line": 692,
+        "declaration": "run_case \"runner_biome_readability\" res://tests/runner_biome_readability_test.tscn"
+      },
+      {
+        "line": 693,
+        "declaration": "run_case \"runner_camera_composition\" res://tests/runner_camera_composition_test.tscn"
+      },
+      {
+        "line": 694,
+        "declaration": "run_case \"runner_posed_mesh_bounds\" res://tests/posed_mesh_screen_bounds_test.tscn"
+      },
+      {
+        "line": 695,
+        "declaration": "run_case \"runner_perf_metadata\" res://tests/runner_perf_metadata_test.tscn"
+      },
+      {
+        "line": 696,
+        "declaration": "run_case \"runner_dusk_warmup\" res://tests/runner_dusk_warmup_test.tscn"
+      },
+      {
+        "line": 699,
+        "declaration": "run_case \"runner_dusk_warmup_raster\" res://tests/dusk_warmup_raster_test.tscn"
+      },
+      {
+        "line": 700,
+        "declaration": "run_case \"runner_peak_replay_contract\" res://tests/runner_peak_replay_test.tscn"
+      },
+      {
+        "line": 701,
+        "declaration": "run_case \"runner_shader_warmup_geometry\" res://tests/shader_warmup_geometry_test.tscn"
+      },
+      {
+        "line": 702,
+        "declaration": "run_case \"runner_shader_warmup_scope\" res://tests/shader_warmup_scope_test.tscn"
+      },
+      {
+        "line": 703,
+        "declaration": "run_case \"runner_initial_visual_warmup\" res://tests/initial_visual_warmup_tests.tscn"
+      },
+      {
+        "line": 704,
+        "declaration": "run_case \"runner_golden_slice\" res://tests/runner_golden_slice.tscn"
+      },
+      {
+        "line": 705,
+        "declaration": "run_case \"runner_day_kit_test\" res://tests/runner_day_kit_test.tscn"
+      },
+      {
+        "line": 706,
+        "declaration": "run_case \"runner_day_scoped_candidate_test\" res://tests/runner_day_scoped_candidate_test.tscn"
+      },
+      {
+        "line": 707,
+        "declaration": "run_case \"runner_start_apron_test\" res://tests/runner_start_apron_test.tscn"
+      },
+      {
+        "line": 708,
+        "declaration": "run_case \"runner_banner_timing\" res://tests/runner_banner_timing_test.tscn"
+      },
+      {
+        "line": 709,
+        "declaration": "run_case \"loader_style\" res://tests/loader_style_test.tscn"
+      },
+      {
+        "line": 710,
+        "declaration": "run_case \"menu_fidelity\" res://tests/menu_fidelity_test.tscn"
+      },
+      {
+        "line": 711,
+        "declaration": "run_case \"leaderboard_reference\" res://tests/leaderboard_reference_test.tscn"
+      },
+      {
+        "line": 712,
+        "declaration": "run_case \"utility_final_bounds\" res://tests/utility_final_bounds_test.tscn"
+      },
+      {
+        "line": 713,
+        "declaration": "run_case \"runner_powder_bounds\" res://tests/runner_powder_bounds_test.tscn"
+      },
+      {
+        "line": 714,
+        "declaration": "run_case \"runner_inrun_art\" res://tests/runner_inrun_art_test.tscn"
+      },
+      {
+        "line": 715,
+        "declaration": "run_case \"runner_readability\" res://tests/runner_readability_test.tscn"
+      },
+      {
+        "line": 716,
+        "declaration": "run_case \"runner_life_pressure\" res://tests/runner_life_pressure_test.tscn"
+      },
+      {
+        "line": 717,
+        "declaration": "run_case \"runner_rear_pressure\" res://tests/runner_rear_pressure_test.tscn"
+      },
+      {
+        "line": 718,
+        "declaration": "run_case \"runner_mobile_whiteout\" res://tests/runner_mobile_whiteout_test.tscn"
+      },
+      {
+        "line": 719,
+        "declaration": "run_case \"runner_results_rows\" res://tests/runner_results_rows_test.tscn"
+      },
+      {
+        "line": 720,
+        "declaration": "run_case \"runner_powerup_countdown\" res://tests/runner_powerup_countdown_test.tscn"
+      },
+      {
+        "line": 730,
+        "declaration": "run_case \"texture_format\" --script tests/texture_format_test.gd"
+      },
+      {
+        "line": 734,
+        "declaration": "run_case \"orientation_recovery\" res://tests/orientation_recovery_test.tscn"
+      },
+      {
+        "line": 736,
+        "declaration": "run_case \"mobile_ui_audit\" res://tests/mobile_ui_audit.tscn"
+      },
+      {
+        "line": 741,
+        "declaration": "run_case \"race_hud_touch_layout\" res://tests/race_hud_touch_layout.tscn"
+      },
+      {
+        "line": 742,
+        "declaration": "run_case \"runner_sim\" res://tests/runner_sim.tscn -- seconds=60"
+      },
+      {
+        "line": 743,
+        "declaration": "run_case \"runner_churn\" res://tests/runner_churn.tscn -- runs=8"
+      },
+      {
+        "line": 744,
+        "declaration": "run_case \"race_sim glacier\" res://tests/race_sim.tscn -- course=glacier"
+      },
+      {
+        "line": 747,
+        "declaration": "run_case \"race_sim aurora\" res://tests/race_sim.tscn -- course=aurora"
+      },
+      {
+        "line": 749,
+        "declaration": "skip_case \"race_sim aurora\" \"scripts/courses/course_aurora.gd not present yet\""
+      },
+      {
+        "line": 753,
+        "declaration": "run_case \"race_sim iceberg\" res://tests/race_sim.tscn -- course=iceberg"
+      },
+      {
+        "line": 755,
+        "declaration": "skip_case \"race_sim iceberg\" \"scripts/courses/course_iceberg.gd not present yet\""
+      },
+      {
+        "line": 759,
+        "declaration": "run_case \"race_sim cinder\" res://tests/race_sim.tscn -- course=cinder"
+      },
+      {
+        "line": 761,
+        "declaration": "skip_case \"race_sim cinder\" \"scripts/courses/course_cinder.gd not present yet\""
+      },
+      {
+        "line": 765,
+        "declaration": "run_case \"race_sim hollow\" res://tests/race_sim.tscn -- course=hollow"
+      },
+      {
+        "line": 767,
+        "declaration": "skip_case \"race_sim hollow\" \"scripts/courses/course_hollow.gd not present yet\""
+      },
+      {
+        "line": 770,
+        "declaration": "run_case \"time_trial ghost\" res://tests/race_sim.tscn -- course=glacier tt"
+      },
+      {
+        "line": 771,
+        "declaration": "run_case \"endless_sim\" res://tests/endless_sim.tscn"
+      },
+      {
+        "line": 772,
+        "declaration": "run_case \"tutorial_sim\" res://tests/tutorial_sim.tscn"
+      },
+      {
+        "line": 773,
+        "declaration": "run_case \"grand_prix_sim\" res://tests/gp_sim.tscn"
+      }
+    ],
+    "note": "Literal declarations include conditional/window skips and branch-specific additions. This inventory is not a pass count; run harness determines actual available cases. Full native gate is no-filter. Web/merge can use complete source-bound matrix reconciliation, not a mislabeled focused subset."
+  },
+  "inspected_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py",
+      "sha256": "6ed319435b0b745b53089863b431b592aa4cb92b304c5727a4b31710ee62f8f0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/publish_web_candidate.py",
+      "sha256": "850e295caf301cd841f43995b4f06ee9f724b00b50cb99eab25fcc2205a89363"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/LAUNCH_RUNBOOK.md",
+      "sha256": "501376a855bf938c056294863e17760c98049e9df9a1ede93a0f8527c75bfebc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py",
+      "sha256": "063dc0d42edbc1a371c1d7b85a330f5a07b6db848f654a121cdd780fc60ecf95"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/release_audit.py",
+      "sha256": "fc6346230e61038a64cc2c231471f254fb562982b9a45ab61efe3aaf9cb4b143"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/FASTLANE.md",
+      "sha256": "0d2ed7d92f632f3a697100836995a006cfbc022c1441f64d2b8b88f8c11beb77"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/fastlane/Fastfile",
+      "sha256": "f7978615c57575cb4059571831a520741de0b48850b7559e87459546f5eee3c7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_tests.sh",
+      "sha256": "8da0ff801692fd95f0e6e93f2d100dbb88473b0cfcc56e77393363a3f6c5b257"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/ANALYTICS.md",
+      "sha256": "e256881ea419e09cea5d6334f048747eae4a009add820d65dc137444fd671dff"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web/ANALYTICS.md",
+      "sha256": "06ba925009e76251c83afd5b737b35144ca2b7ca8bd265e2c9c33f0de2c13850"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/wrangler.toml",
+      "sha256": "fe40c287da4142d8e1f3ed27f36da75169a93ebb277534126f76f5ffd537d150"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/wrangler.toml",
+      "sha256": "af16eda9d049a50b308e7acdfbcb82d0dfad7e4b62bba8d2b3a6ef6396c38e49"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/stage_web_analytics.py",
+      "sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/deploy_cloudflare.sh",
+      "sha256": "4abbc645d5a2e994cc050d5002dfe4c81308fe4eff92157f5332054761ea356e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/migrations/0001_analytics.sql",
+      "sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7"
+    }
+  ],
+  "open_external_gates": [
+    "Fresh remote branch/repository merge requirements uninspected.",
+    "Live Worker/binding identities, D1/rate-limit provisioning and deployment unperformed.",
+    "Public notices and actual Apple/Google disclosure edits unperformed.",
+    "Native activation remains disabled; no new signed binary/device/store/billing acceptance claimed."
+  ],
+  "cleanup": {
+    "resources_started": [],
+    "source_edits": [],
+    "only_output": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/local-gate-plan.json",
+    "deletions": []
+  },
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

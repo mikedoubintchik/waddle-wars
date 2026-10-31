@@ -1,0 +1,271 @@
+{
+  "date": "2026-10-28",
+  "timezone": "America/New_York",
+  "checked_at": "2026-10-28T16:00:37Z",
+  "status": "complete",
+  "trigger": "Owner-requested missed-task execution; normal daily budget reconciled.",
+  "inbox": {
+    "status": "complete",
+    "evidence": [
+      {
+        "reply_id": "19rqq1i5retfp",
+        "parent_id": "19rotwb0zwvpd",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rqq1i5retfp/?context=3",
+        "context": "Poudreuse developer acknowledged Chrome/macOS embedded-card report; keeping bug open, no new question.",
+        "status": "no_reply_needed",
+        "reason": "Already supplied requested environment details; update needs no filler acknowledgment.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      },
+      {
+        "reply_id": "19rqph6whiktd",
+        "parent_id": "19rqm7ayb9sdc",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xguxqb/my_strongest_spell_is_cheap_to_cast_but_destroys/19rqph6whiktd/?context=3",
+        "context": "Developer accepted mass-destroyed wording and plans to guide players.",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment; no outstanding question.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      },
+      {
+        "reply_id": "19rrtinxklvdx",
+        "parent_id": "1xhfclr",
+        "url": "https://old.reddit.com/r/SoloDevelopment/comments/1xhfclr/the_seal_ended_my_penguins_run/19rrtinxklvdx/",
+        "context": "Image-only reaction from samohtvii on new promotion; no authored textual question.",
+        "status": "no_reply_needed",
+        "reason": "No substantive question/correction visible. Reaction image meaning not inferred.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      }
+    ],
+    "actions": "Authenticated NinjaConsultingLLC. New gaming replies checked with parent context, prior checkpoint reached; unrelated account inbox excluded. No filler answers. Rechecked inbox after posting.",
+    "next_action": "Monitor substantive replies to two new comments and M25."
+  },
+  "promotion": {
+    "status": "complete",
+    "evidence": "docs/marketing/promotion-20261028.json",
+    "candidates": [
+      {
+        "community": "SoloDevelopment",
+        "source_urls": [
+          "https://old.reddit.com/r/SoloDevelopment/",
+          "https://www.reddit.com/r/SoloDevelopment/about/rules/",
+          "https://old.reddit.com/r/SoloDevelopment/comments/1inwcfk/what_does_it_mean_to_be_a_solo_developer/",
+          "https://old.reddit.com/r/SoloDevelopment/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+          "https://www.reddit.com/r/SoloDevelopment/submit",
+          "https://old.reddit.com/r/SoloDevelopment/wiki/index/"
+        ],
+        "checked_at": "2026-10-28T15:30:51Z",
+        "eligibility_evidence": "Rules: solo-led game showcases allowed with context, maximum two posts/week. Owner-led project and outsourced tools/tasks fit pinned definition. Account3post+86comment karma, age3months; no numeric account/community karma threshold published. Author search empty; campaign ledger no prior post. Native video composer accepted file; Game flair and BrandAffiliate set. Wiki resource directory has no additional numeric gate; wiki reviewed after publication, a sequencing lapse recorded honestly. Hidden filters never guaranteed.",
+        "decision": "Published M25 with fresh seal-collision/result-screen explanation and approved current-relevant footage.",
+        "next_action": "Monitor moderation/replies; do not duplicate. Check wiki before submission on future candidates."
+      },
+      {
+        "community": "GamePromotionHub",
+        "source_urls": [
+          "https://old.reddit.com/r/GamePromotionHub/",
+          "https://old.reddit.com/r/GamePromotionHub/about/rules/",
+          "https://old.reddit.com/r/GamePromotionHub/comments/1tegkgd/welcome_to_rgamepromotionhub_introduce_yourself/"
+        ],
+        "checked_at": "2026-10-28T15:30:51Z",
+        "eligibility_evidence": "Sidebar explicitly includes browser/mobile games, trailers and demos. Formal rules: civil behavior and no excessive promotion/spam. No numeric karma/age gate displayed; account3post+86comment,3months. Native videos visible in feed; no prior campaign submission in ledger. Latest post13days old and visible posts have no comments; pinned welcome contains only short incomplete what-to-post text. No wiki linked in observed old sidebar. Hidden filters remain unknown.",
+        "decision": "Deprioritized for weak audience: near-empty promotion feed offers little useful discussion; no submission/composer attempt.",
+        "next_action": "Prefer active gaming audiences; revisit only if real conversation develops."
+      },
+      {
+        "community": "MobileGaming",
+        "source_urls": [
+          "https://old.reddit.com/r/MobileGaming/",
+          "https://old.reddit.com/r/MobileGaming/about/rules/"
+        ],
+        "checked_at": "2026-10-28T16:00:37Z",
+        "eligibility_evidence": "Live rule5 welcomes developer feedback but explicitly prohibits promotional posts and download links. Rule6 generally bars gameplay without review/critique, with developer exception governed byrule5. Sidebar noYouTube posts. No published numeric age/karma threshold; actual account2post/92comment,3months. Native videos visible. No prior campaign submission in ledger; decisive promotion prohibition means no composer/upload needed.",
+        "decision": "Ineligible for requested promotional footage/link post; did not disguise promotion as feedback.",
+        "next_action": "Exclude routine promotion unless rules change; no unsolicited modmail."
+      },
+      {
+        "community": "GameDevelopment",
+        "source_urls": [
+          "https://old.reddit.com/r/GameDevelopment/"
+        ],
+        "checked_at": "2026-10-28T16:00:37Z",
+        "eligibility_evidence": "Live sidebar rule6 prohibits AI-written posts/comments. Rule1 also prohibits self-promotion without developer value, allowing educational/postmortem content. Actual account2post/92comment,3months; no numeric eligibility gate displayed. No campaign duplicate. AI-authoring restriction decisively blocks our contributions regardless of media; no upload/composer attempted.",
+        "decision": "Ineligible for AI-authored promotion and comments.",
+        "next_action": "Exclude automated contributions while rule remains."
+      }
+    ],
+    "actions": "M25 native gameplay video published and public reload/playback verified. No duplicate. Second candidate deprioritized for lack of audience.",
+    "next_action": "Monitor1xhfclr; select fresh active candidates next run."
+  },
+  "youtube": {
+    "status": "complete",
+    "evidence": [
+      "STATE.json prepared_clips and due ledger: M03alreadypublicOctober25;M04dueOctober30;twoofeightpublicShortsused.",
+      "M04 exact sha256 a498093d70c825687a3e40b9614b332dddb3b117c48004a6f7217f7c20ec33d6 verified; inspected file plays and scene remains relevant.",
+      "Authenticated Chrome Studio tab356893375 repeatedly rendered blank after reload, Studio root and Shorts inventory navigation. Final observation timed out; fresh inventory could not be verified.",
+      {
+        "checked_at": "2026-10-28T15:35:57Z",
+        "source": "Authenticated Chrome YouTube Studio Shorts inventory, Waddle Wars: Penguin Panic; rows1–3of3",
+        "videos": [
+          {
+            "id": "qKXDosCgcqY",
+            "visibility": "Public",
+            "published": "2026-10-25",
+            "views": 40,
+            "comments": 0
+          },
+          {
+            "id": "fz0K3TSrS2A",
+            "visibility": "Unlisted",
+            "uploaded": "2026-10-24",
+            "views": 2,
+            "comments": 0
+          },
+          {
+            "id": "frAdb6St-4E",
+            "visibility": "Public",
+            "published": "2026-10-23",
+            "views": 528,
+            "comments": 0
+          }
+        ],
+        "note": "Observed counters only; prior differences are not attributed or explained."
+      }
+    ],
+    "actions": "Studio access recovered on continuation. Verified all3inventory rows, two public campaignShorts and one unlisted store preview; no comments pending. PreparedM04media hash/lineage rechecked; no upload due today.",
+    "next_action": "PublishM04October30 after fresh source/duplicate checks; preserve store preview visibility and eight-Short cap."
+  },
+  "participation": {
+    "status": "complete",
+    "evidence": [
+      "docs/marketing/gaming-comments-20261028.json",
+      "https://old.reddit.com/r/gamedesign/comments/1xgmd6c/my_sim_has_no_script_and_players_cant_tell_why_a/19rs6t1bkfx44/",
+      "https://old.reddit.com/r/gamedesign/comments/1xh1uif/how_to_know_youre_designing_in_the_right/19rscah19wjs3/"
+    ],
+    "actions": "Two short, specific gaming comments published and independently verified. Skipped heavily answered shield discussion.",
+    "next_action": "Monitor replies;2/20dailycomments, no catch-up quota."
+  },
+  "daily_comment_count": 2,
+  "new_nonpromotional_comments": 2,
+  "publications": [
+    {
+      "id": "M25",
+      "community": "SoloDevelopment",
+      "url": "https://www.reddit.com/r/SoloDevelopment/comments/1xhfclr/the_seal_ended_my_penguins_run/",
+      "title": "The seal ended my penguin's run",
+      "asset_id": "current-20261027-seal-catch",
+      "sha256": "a498093d70c825687a3e40b9614b332dddb3b117c48004a6f7217f7c20ec33d6",
+      "status": "published_verified",
+      "do_not_duplicate": true,
+      "platform_id": "1xhfclr",
+      "date": "2026-10-28",
+      "brand_affiliate": true,
+      "flair": "Game",
+      "body": "I’m making Waddle Wars, a penguin runner. The avalanche finishes this run, but the mistake was hitting the crossing seal. The results screen names the obstacle and gives a lane-change tip, so there’s something concrete to try next time.\n\nWeb gameplay. Play in your browser: https://play.waddlewars.io/\niPhone/iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+      "media_id": "itv1z57065yh1",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/promotion-reload.png",
+      "playback_proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/promotion-playback.png",
+      "verification": "Public permalink and reload retained title, all three links, video and no removal notice. Modern player buffered; old Reddit player decoded and advanced 0.158614 to6.780228, ended=true,readyState4. No duplicate upload.",
+      "observed_views": 340,
+      "observed_score": 0,
+      "checked_at": "2026-10-28T15:30:51Z"
+    }
+  ],
+  "goal": {
+    "objective": "Complete October28 missed marketing run across four workstreams and ready useful actions.",
+    "native_goal_status": "complete",
+    "progress_estimate_percent": 100,
+    "completed": [
+      "Inbox triage and recheck",
+      "Two fresh community decisions and verified native gameplay publication",
+      "Two useful gaming comments and public proof",
+      "LocalYouTube due/media preparation review",
+      "Fresh authenticated YouTube inventory verified",
+      "Publication/comment/media evidence audit passed"
+    ],
+    "remaining": [],
+    "blockers": []
+  },
+  "cleanup_receipt": "docs/marketing/daily-runs/2026-10-28-cleanup.json",
+  "storage": {
+    "status": "failed_batch_reconciled_outputs_preserved",
+    "reason": "Bounded1800s capture lease expired before completion marker. Inspected timeout and ran build_batch.py resume successfully; both generations retained; no deletion.",
+    "next_action": "Next capture plan must account for pending outputs. No further captures in this run."
+  },
+  "continuation_audit": {
+    "previous_turn": "progress",
+    "recovered": "YouTubeStudioinventory",
+    "checked_at": "2026-10-28T15:35:57Z",
+    "requirements": "All four workstreams verified; two candidate decisions, one video publication, two comments, inbox checkpoint, media hash and lineage, YouTube due ledger. Capture timeout retained in storage receipt; failed batch reconciled and evidence preserved."
+  },
+  "validation": "PASS: four workstreams have completion evidence; publication/comment/media reconciliation passed.",
+  "reruns": [
+    {
+      "trigger": "scheduled heartbeat waddle-wars-marketing-pilot",
+      "checked_at": "2026-10-28T16:00:37Z",
+      "status": "complete",
+      "inbox": {
+        "status": "complete",
+        "evidence": "Authenticated NinjaConsultingLLC at old.reddit.com/message/comments/; checkpoint19rqq1i5retfp reached; all newer replies outside gaming scope.",
+        "actions": "No new gaming reply needs an answer; checkpoint preserved.",
+        "next_action": "Monitor substantive new gaming replies."
+      },
+      "promotion": {
+        "status": "complete",
+        "evidence": "Live sidebar/formal rules sources in candidate decisions. Earlier M25 publication preserved.",
+        "candidates": [
+          {
+            "community": "MobileGaming",
+            "source_urls": [
+              "https://old.reddit.com/r/MobileGaming/",
+              "https://old.reddit.com/r/MobileGaming/about/rules/"
+            ],
+            "checked_at": "2026-10-28T16:00:37Z",
+            "eligibility_evidence": "Live rule5 welcomes developer feedback but explicitly prohibits promotional posts and download links. Rule6 generally bars gameplay without review/critique, with developer exception governed byrule5. Sidebar noYouTube posts. No published numeric age/karma threshold; actual account2post/92comment,3months. Native videos visible. No prior campaign submission in ledger; decisive promotion prohibition means no composer/upload needed.",
+            "decision": "Ineligible for requested promotional footage/link post; did not disguise promotion as feedback.",
+            "next_action": "Exclude routine promotion unless rules change; no unsolicited modmail."
+          },
+          {
+            "community": "GameDevelopment",
+            "source_urls": [
+              "https://old.reddit.com/r/GameDevelopment/"
+            ],
+            "checked_at": "2026-10-28T16:00:37Z",
+            "eligibility_evidence": "Live sidebar rule6 prohibits AI-written posts/comments. Rule1 also prohibits self-promotion without developer value, allowing educational/postmortem content. Actual account2post/92comment,3months; no numeric eligibility gate displayed. No campaign duplicate. AI-authoring restriction decisively blocks our contributions regardless of media; no upload/composer attempted.",
+            "decision": "Ineligible for AI-authored promotion and comments.",
+            "next_action": "Exclude automated contributions while rule remains."
+          }
+        ],
+        "actions": "Two fresh communities checked; both decisively ineligible. No additional submission.",
+        "next_action": "Find fresh eligible gaming audiences next run."
+      },
+      "youtube": {
+        "status": "complete",
+        "evidence": "Reloaded authenticated Studio inventory:3rows; qKXDosCgcqYpublic40views, frAdb6St-4Epublic528views, fz0K3TSrS2Aunlisted2views; all0comments. STATEprepared asset and MEDIA_LIBRARY usage reviewed.",
+        "actions": "No duplicate/upload due. M04sealclip remains preparedOctober30; olderhearts edit preserved as superseded.",
+        "next_action": "Fresh eligibility/source check beforeOctober30publication."
+      },
+      "participation": {
+        "status": "complete",
+        "evidence": "https://old.reddit.com/r/gamedesign/new/ and https://old.reddit.com/r/gamedesign/comments/1xhfydx/how_to_fit_dialogue_into_a_bullet_hell_game/",
+        "actions": "Read active32comment dialogue/bullet-hell discussion; timing, logs, objective separation, replay skipping and text placement already covered. No redundant answer. Earlier2verifiedcomments retained; budget2/20.",
+        "next_action": "Prioritize substantive follow-ups; no filler to reach ceiling."
+      },
+      "new_comments": 0,
+      "new_publications": 0,
+      "goal": {
+        "native_goal_status": "complete",
+        "progress_estimate_percent": 100,
+        "completed": [
+          "Inbox checkpoint reconciled",
+          "Two fresh candidate rule decisions",
+          "LiveYouTubeinventory and media readiness reviewed",
+          "Fresh active gaming discussion assessed and duplicate advice skipped",
+          "Dailyreceipt preserves IDs/counts and candidate evidence"
+        ],
+        "remaining": [],
+        "blockers": []
+      }
+    }
+  ]
+}

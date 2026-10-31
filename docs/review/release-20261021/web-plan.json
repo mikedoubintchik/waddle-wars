@@ -1,0 +1,163 @@
+{
+  "assignment": "WW-REL-WEB",
+  "revision": 1,
+  "status": "read_only_plan_complete_with_named_preexisting_gap",
+  "completed_at_utc": "2026-10-21T05:14:31.552233+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "accepted_runtime_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+  "relevant_file_sha256": {
+    "tools/release/prepare_web_release.py": "819f0e42b28f430685570e86968b1b244af0e1daa2484a4b5297791abc2751c8",
+    "tools/release/publish_web_candidate.py": "850e295caf301cd841f43995b4f06ee9f724b00b50cb99eab25fcc2205a89363",
+    "tools/release/web_import_profile.py": "887499b0978ae77fba1f30a4ca576fbcd1f04851604a175cc25aa9db6359378b",
+    "tools/release/web_pack_memory.py": "81709ae527a0cd36b3fb514a22b0492e929c0539d1e69d54feb318816d04a40c",
+    "tools/qa/runner_web_perf.py": "26c4795707669f8114c6b1d525275774a1783cab633ef16c89672c21a07a3392",
+    "web-host/wrangler.toml": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+    "web-host/src/worker.js": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+    "export_presets.cfg": "99f3dfdf398579be191b124c42b8ef7de8d410f779de2dc64ee98ac6731cf857",
+    "project.godot": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+    "scripts/network/leaderboard_client.gd": "278141b35824513000728dfbcbf975094427f91f9e60b7dfe0461d4e81917ad5",
+    "scripts/commerce/commerce_client.gd": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+    "scripts/save/cloud_save_reconciler.gd": "fcea1a9738a809d2e780d34e976fbd1e07ae28d8213a2b0d0f483d37f9dd67df",
+    "scripts/save/save_manager.gd": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+    "scripts/utilities/telemetry.gd": "3f23196d465984aa123b5ab7c347f240f44031c5bd2dc5ed77905ed2a9307226"
+  },
+  "changed_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/web-plan.json"
+  ],
+  "ownership_returned": true,
+  "runtime_edits": false,
+  "builds_exports_browser_remote_mutations_cleanup": false,
+  "production_contract": {
+    "url": "https://play.waddlewars.io/",
+    "bucket": "waddle-wars-web",
+    "worker": "waddle-wars-web",
+    "config": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web-host/wrangler.toml",
+    "wrangler": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+    "versioned_prefix": "releases/<build_id>/",
+    "only_live_switch": "R2 index.html uploaded last; preserve existing Worker and bindings",
+    "last_verified_release": "web-20261017-30e5770f23ec",
+    "last_root_sha256": "ce7be8ccde394178eb9840349f377bf81c52331385822f82057d2c2e76f3fb8c",
+    "last_root_evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/public-index.html",
+    "last_root_file_hash_verified": "ce7be8ccde394178eb9840349f377bf81c52331385822f82057d2c2e76f3fb8c",
+    "cache_control": "root index.html no-store; versioned entry noindex; remaining artifacts revalidate; preserve existing host behavior"
+  },
+  "ordinary_export": {
+    "entrypoint": "python3 tools/release/prepare_web_release.py <fresh_absolute_candidate>",
+    "godot": "/Applications/Godot.app/Contents/MacOS/Godot",
+    "derivation": "Isolated APFS cloned assets/data/scenes/scripts/addons, original project, Web preset4; only BUILD_ID stamped in clone; audited Web import profile applied to clone; normal production HTML/audio; no QA bridge",
+    "outputs": [
+      "candidate-source.json",
+      "candidate-artifacts.json",
+      "export-receipt.json",
+      "web-import-pack-receipt.json",
+      "pack-memory-receipt.json",
+      "build/index.html",
+      "build/index.pck",
+      "build/index.pck.partN",
+      "build/index.pck.parts.json"
+    ],
+    "checks_built_in": [
+      "600s bounded import/export with no SCRIPT ERROR or ERROR diagnostics",
+      "pack import-profile verification",
+      "reviewed pack-memory handoff patch",
+      "all inline JS syntax checked",
+      "PCK part reassembly hash",
+      "unchanged runtime/import/tool hashes at build end"
+    ],
+    "source_ownership": "Coordinator serialized engine/import/export only"
+  },
+  "publication_commands": [
+    "python3 tools/release/publish_web_candidate.py stage <candidate>",
+    "python3 tools/release/publish_web_candidate.py promote <candidate> --browser-receipt <accepted_actual_browser_receipt.json> --gallery qa_shots/release-20261021 --expected-root <fresh_remote_root_sha256>"
+  ],
+  "publication_guards": {
+    "before_any_stage": "Complete applicable full local validation, no partial/skip counted pass; coordinator shows receipt. User already authorized deployment. Stage is remote mutation.",
+    "stage": "Verifies every local manifest hash, uploads <=2 parallel assets, public HTTPS reads each exact artifact back and SHA checks; verifies concatenated served PCK. Does not switch root.",
+    "before_promote": "Actual ordinary staged build smoke accepted; gallery end source equals candidate, build+delivery-delta complete. Existing accepted no-change gallery can be retained through turn gallery build without recapture.",
+    "promote": "Revalidates artifact hashes + stage proof + browser accepted flag + gallery revalidation. Reads current R2 root and compares expected SHA; switches root only after equality; reads back exact new root.",
+    "after_promote": "Public root HTTP and browser build ID must equal candidate, no stale cached pack, inspect title/menu/ordinary run and return/retry; no synthetic scores or payments."
+  },
+  "rollback": {
+    "preserve": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/web-spacing-release/deployment/root-after-switch.html",
+    "previous_candidate": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/web-spacing-release",
+    "method": "After confirming current promoted root identity, upload preserved previous root HTML to waddle-wars-web/index.html via existing wrangler/config, then hash readback and public/browser verification. Old versioned assets retained.",
+    "automatic_performed": false,
+    "never_use": "tools/deploy_cloudflare.sh mutates source/stamps Git HEAD, replaces unversioned files, deploys hosting Worker. It is not the current safe release path."
+  },
+  "feature_boundaries": {
+    "current_version": "1.1.0; web receives unique content-bound BUILD_ID",
+    "race_visible": false,
+    "native_mvp_and_accounts": "Do not alter GameConfig native feature gates; web retains existing optional account/shop shell",
+    "web_clerk": "Preset and prior deployed public HTML both use stunning-hen-13.clerk.accounts.dev and pk_test publishable key. No runtime override in prepare_web_release. Preserve exact identity; not accidental candidate regression.",
+    "commerce": "project.godot has no commerce/provider override; _uses_revenuecat stays false. Oct19 RevenueCat changes are opt-in; no paid activation or new Founder offer. Existing public backend has no COMMERCE_ENABLED or provider sales vars in fresh version view. Do not deploy development leaderboard.",
+    "privacy": "Native telemetry stays disabled; existing web anonymous counters unchanged, no new IDs/SDK/disclosure changes."
+  },
+  "backend_readback": {
+    "read_only_commands": [
+      "leaderboard/node_modules/.bin/wrangler deployments list --config leaderboard/wrangler.toml --name waddle-wars-leaderboard",
+      "leaderboard/node_modules/.bin/wrangler versions view 245c2505-dd75-43a5-9568-7ae2303dc321 --config leaderboard/wrangler.toml --name waddle-wars-leaderboard --json"
+    ],
+    "current_version": "245c2505-dd75-43a5-9568-7ae2303dc321",
+    "deployed_at": "2026-10-09T17:21:54.820Z",
+    "traffic_percent": 100,
+    "script_etag": "893cb91a582962ff5a5954c899efb72f6c1f6d7cf053d43c73ce74863557ce2e",
+    "plain_flags": {
+      "CLERK_ISSUER": "https://stunning-hen-13.clerk.accounts.dev",
+      "NATIVE_CLERK_ISSUER": "https://clerk.waddlewars.io",
+      "NATIVE_ACCOUNTS_ENABLED": "true"
+    },
+    "source": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/native-auth-candidate-v10",
+    "source_sha256": "d2baaa31334f99a4f32217b2d798e7eeba23d8e45396601be9ec3b7da9bf548a",
+    "terminal_receipt": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/production-v2-terminal-receipt.json",
+    "source_modules_match_terminal_receipt": {
+      "worker": true,
+      "modules": {
+        "commerce_native_auth.mjs": true,
+        "account_lifecycle.mjs": true,
+        "commerce_providers.mjs": true,
+        "native_accounts_policy.mjs": true
+      }
+    },
+    "new_fields": "runner_daily_records and cosmetic_target are optional JSON members, no schema/column changes needed. Native cloudProgressJSON removes explicit private keys only; new fields survive. Legacy web server stores opaque JSON, but protocol mismatch below prevents current client using that route."
+  },
+  "known_gaps": [
+    {
+      "id": "preexisting_web_sync_protocol_mismatch",
+      "classification": "Confirmed unchanged code-contract mismatch, not new iteration regression",
+      "evidence": "Current+Oct17 identical LeaderboardClient requires GET /api/save?sync=2 -> sync_protocol2+revision; deployed245c routes dev Clerk web subjects to legacy handleSaveGet returning exists/data/updated_at only. Client fails closed unavailable; native clerk_live subjects route to CAS v2.",
+      "impact": "Do not claim working web cross-device cloud sync. Local progress remains independent. Fix would need deliberately scoped backend-compatible change and checks; not required merely to store new optional JSON keys. Do not switch Clerk identity or wholesale-deploy development backend.",
+      "old_current_hash_equality": {
+        "export_presets.cfg": true,
+        "scripts/network/leaderboard_client.gd": true,
+        "project.godot": true,
+        "scripts/utilities/telemetry.gd": true
+      }
+    },
+    {
+      "id": "public_read_403",
+      "classification": "Fresh public response not verified",
+      "request": "Python urllib.request.urlopen GET https://play.waddlewars.io/",
+      "result": "urllib.error.HTTPError: HTTP Error 403: Forbidden",
+      "tool_approval_rejection": false,
+      "body_headers_retained": false,
+      "no_retry_or_bypass": true,
+      "impact": "No current public-root identity or browser availability claim from this read. Staging helper requires successful authorized public HTTP readback before promotion; coordinator must resolve cause normally, not bypass restriction."
+    }
+  ],
+  "validation_performed": {
+    "code_and_receipt_inspection": true,
+    "source_hash_checks": true,
+    "live_backend_metadata_readback": true,
+    "game_tests_build_smoke": false,
+    "required_remaining": [
+      "full local applicable suite",
+      "ordinary export",
+      "current root precheck",
+      "actual staged Chrome smoke",
+      "gallery consistency revalidation",
+      "staged asset remote readback",
+      "root switch and final public/browser readback"
+    ]
+  },
+  "cleanup": "No engine, browser, owned background process, network mutation or temporary test data created. Only assigned report written."
+}

@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-20T01:18:08.337594+00:00",
+  "request": "Owner requested Founder motion, controls/guidance/objective/retry and monetization screenshots with saved references",
+  "runtime_candidate": "5536b109a16f9bd2bfca913ced9fdb7d7599eed92fc625747ed9516c06cf0ccc",
+  "evidence_reused": true,
+  "new_captures": 0,
+  "runtime_changes": false,
+  "archive_index_sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+  "archive_index_drive_id": "10Pccbeu8c40SkHYuXd1i1a2nfdClzto8",
+  "preservation_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-19-q4-preservation.json",
+  "verification": "Exact local bytes matched previously verified canonical archive object entries; no new remote readback claimed",
+  "entries": [
+    {
+      "title": "Controls",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/captures/desktop-controls.jpg",
+        "sha256": "c7b0766fd2482c6bfea058af5ac5c8ef89505a1658d864851a493402a2f99e96",
+        "bytes": 697385,
+        "archive_object": {
+          "bundle_drive_id": "1U32evvRfi7t9EvxeRO1m4_AXGQtlIdk7",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part005.zip",
+          "bytes": 697385,
+          "member": "objects/c7b0766fd2482c6bfea058af5ac5c8ef89505a1658d864851a493402a2f99e96",
+          "sha256": "c7b0766fd2482c6bfea058af5ac5c8ef89505a1658d864851a493402a2f99e96",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-controls.png",
+        "sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+        "bytes": 2139567,
+        "archive_object": {
+          "bytes": 2139567,
+          "drive_id": "1P0Z2fRyepWgxeYO-QBXtflBflarHt-6F",
+          "mime_type": "image/png",
+          "name": "reference-desktop-controls-7de9677b.png",
+          "readback_bytes": 2139567,
+          "readback_sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+          "sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:10:34.054Z",
+          "view_url": "https://drive.google.com/file/d/1P0Z2fRyepWgxeYO-QBXtflBflarHt-6F/view"
+        }
+      },
+      "caption": "Current keyboard/controller bindings. Reference is an older design and includes obsolete shove/item rows.",
+      "reference_kind": "Older design reference"
+    },
+    {
+      "title": "Optional guidance setting",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/captures/desktop-settings_gameplay.jpg",
+        "sha256": "e9bf5214a49d0ebffda0a6370684fc60036cf5e736718a71077f8206d684dfce",
+        "bytes": 624389,
+        "archive_object": {
+          "bundle_drive_id": "1zFROqFFHAxTsBH3XXldcNcHQgMSp-lyc",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part006.zip",
+          "bytes": 624389,
+          "member": "objects/e9bf5214a49d0ebffda0a6370684fc60036cf5e736718a71077f8206d684dfce",
+          "sha256": "e9bf5214a49d0ebffda0a6370684fc60036cf5e736718a71077f8206d684dfce",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-settings_gameplay.png",
+        "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+        "bytes": 2060421,
+        "archive_object": {
+          "bytes": 2060421,
+          "drive_id": "1qIGj3L52nspNmx-7Eb5RD9WI4wh77Tgb",
+          "mime_type": "image/png",
+          "name": "reference-desktop-settings_gameplay.png",
+          "readback_bytes": 2060421,
+          "readback_sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+          "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:16:31.100Z",
+          "view_url": "https://drive.google.com/file/d/1qIGj3L52nspNmx-7Eb5RD9WI4wh77Tgb/view"
+        }
+      },
+      "caption": "Opening Run Guidance can be toggled. Reference settings differ from current behavior.",
+      "reference_kind": "Older design reference"
+    },
+    {
+      "title": "Optional guidance during play",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/successor/originals/desktop/runner_guidance_lane.jpg",
+        "sha256": "a74c5b1442226e616fe61f62311605c95de47826ef952d8ee256b777098ae949",
+        "bytes": 618628,
+        "archive_object": {
+          "bundle_drive_id": "1_V6T8d1eVwlfUs1rv3fYneV_T2zPpi5s",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part004.zip",
+          "bytes": 618628,
+          "member": "objects/a74c5b1442226e616fe61f62311605c95de47826ef952d8ee256b777098ae949",
+          "sha256": "a74c5b1442226e616fe61f62311605c95de47826ef952d8ee256b777098ae949",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-runner_hud.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "archive_object": {
+          "bytes": 1996413,
+          "drive_id": "1Jdt4_n_c96DRXIGZup84ckoQBXhHggqi",
+          "mime_type": "image/png",
+          "name": "runner_hud_desktop_v5.png",
+          "readback_bytes": 1996413,
+          "readback_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+          "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:07:34.369Z",
+          "view_url": "https://drive.google.com/file/d/1Jdt4_n_c96DRXIGZup84ckoQBXhHggqi/view"
+        }
+      },
+      "caption": "Change lanes \u00b7 1/3 \u00b7 Skip. There is no exact before screenshot for this new guidance card.",
+      "reference_kind": "Broad runner/HUD design reference; not a before image"
+    },
+    {
+      "title": "Next objective",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/successor/originals/desktop/runner_guidance_next_objective.jpg",
+        "sha256": "87f51c7aa0468e1ef2e6bd4f100cbee0ae0212e046e3c236395fbe38ed42c20f",
+        "bytes": 607659,
+        "archive_object": {
+          "bundle_drive_id": "1w4V7LbNkkPuDE0-8bn3-gyh7quKe8UkU",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part003.zip",
+          "bytes": 607659,
+          "member": "objects/87f51c7aa0468e1ef2e6bd4f100cbee0ae0212e046e3c236395fbe38ed42c20f",
+          "sha256": "87f51c7aa0468e1ef2e6bd4f100cbee0ae0212e046e3c236395fbe38ed42c20f",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-runner_hud.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413,
+        "archive_object": {
+          "bytes": 1996413,
+          "drive_id": "1Jdt4_n_c96DRXIGZup84ckoQBXhHggqi",
+          "mime_type": "image/png",
+          "name": "runner_hud_desktop_v5.png",
+          "readback_bytes": 1996413,
+          "readback_sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+          "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:07:34.369Z",
+          "view_url": "https://drive.google.com/file/d/1Jdt4_n_c96DRXIGZup84ckoQBXhHggqi/view"
+        }
+      },
+      "caption": "After guidance: NEXT OBJECTIVE \u2013 Across runs. No exact pre-feature screenshot exists.",
+      "reference_kind": "Broad runner/HUD design reference; not a before image"
+    },
+    {
+      "title": "Retry flow",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/captures/desktop-results.jpg",
+        "sha256": "2b28063c8fe181118c685abf62efe2a541c6c7f3b6aee20901fb3bfc02e96daa",
+        "bytes": 729448,
+        "archive_object": {
+          "bundle_drive_id": "15UwoXAPsZoBaqhZjg9Sx0TUTud7LKQtz",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part001.zip",
+          "bytes": 729448,
+          "member": "objects/2b28063c8fe181118c685abf62efe2a541c6c7f3b6aee20901fb3bfc02e96daa",
+          "sha256": "2b28063c8fe181118c685abf62efe2a541c6c7f3b6aee20901fb3bfc02e96daa",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-results.png",
+        "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "bytes": 2343535,
+        "archive_object": {
+          "bytes": 2343535,
+          "drive_id": "1d_NjLX6d0hQdtRVgX3uYAep0ny97-AcC",
+          "mime_type": "image/png",
+          "name": "avalanche_results_desktop_v1.png",
+          "readback_bytes": 2343535,
+          "readback_sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+          "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:14:36.386Z",
+          "view_url": "https://drive.google.com/file/d/1d_NjLX6d0hQdtRVgX3uYAep0ny97-AcC/view"
+        }
+      },
+      "caption": "Run complete, retained challenge progress, RUN AGAIN and BASE CAMP. Still shows the retry entry point; it cannot prove retry timing.",
+      "reference_kind": "Design reference"
+    },
+    {
+      "title": "Mobile guidance",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/successor/originals/mobile/runner_guidance_jump.jpg",
+        "sha256": "e0d7237fabf40970d38c01761c1abc299a7aad246660131b67002f69482f326f",
+        "bytes": 138436,
+        "archive_object": {
+          "bundle_drive_id": "1zFROqFFHAxTsBH3XXldcNcHQgMSp-lyc",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part006.zip",
+          "bytes": 138436,
+          "member": "objects/e0d7237fabf40970d38c01761c1abc299a7aad246660131b67002f69482f326f",
+          "sha256": "e0d7237fabf40970d38c01761c1abc299a7aad246660131b67002f69482f326f",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/mobile-runner_hud.png",
+        "sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+        "bytes": 1977992,
+        "archive_object": {
+          "bytes": 1977992,
+          "drive_id": "1ZMVmogG0cJ2ShiN6BCuEj0Ys_MeAcmmf",
+          "mime_type": "image/png",
+          "name": "runner_hud_portrait_v5.png",
+          "readback_bytes": 1977992,
+          "readback_sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+          "sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:08:55.021Z",
+          "view_url": "https://drive.google.com/file/d/1ZMVmogG0cJ2ShiN6BCuEj0Ys_MeAcmmf/view"
+        }
+      },
+      "caption": "Jump \u00b7 2/3 \u00b7 Skip \u00b7 Lane change confirmed. Chrome touch simulation, not physical-device evidence.",
+      "reference_kind": "Broad runner/HUD design reference; not a before image"
+    },
+    {
+      "title": "Monetization \u00b7 desktop",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/originals/desktop/cosmetic_shop.jpg",
+        "sha256": "7324d5de50c8b65fafc573598ae98e4c604dab1bbe72d010ad218ce94a351098",
+        "bytes": 240984,
+        "archive_object": {
+          "bundle_drive_id": "1w4V7LbNkkPuDE0-8bn3-gyh7quKe8UkU",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part003.zip",
+          "bytes": 240984,
+          "member": "objects/7324d5de50c8b65fafc573598ae98e4c604dab1bbe72d010ad218ce94a351098",
+          "sha256": "7324d5de50c8b65fafc573598ae98e4c604dab1bbe72d010ad218ce94a351098",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/desktop-cosmetic_shop.png",
+        "sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+        "bytes": 2488967,
+        "archive_object": {
+          "bytes": 2488967,
+          "drive_id": "1OwRdPrHt3sxdwwy1Pz2zopPg-i1hYjYm",
+          "mime_type": "image/png",
+          "name": "shop_desktop_v3.png",
+          "readback_bytes": 2488967,
+          "readback_sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+          "sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:10:17.022Z",
+          "view_url": "https://drive.google.com/file/d/1OwRdPrHt3sxdwwy1Pz2zopPg-i1hYjYm/view"
+        }
+      },
+      "caption": "Signed-out local QA. Existing bundle fixtures, 2,000 fish, View Bundle, Restore Purchases and sign-in. Founder paid offer is not integrated; no actual Apple/Google billing proof.",
+      "reference_kind": "Illustrated shop design reference"
+    },
+    {
+      "title": "Monetization \u00b7 mobile",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/originals/mobile/cosmetic_shop.jpg",
+        "sha256": "374baba3c647fbd8896c36dacf8c20a10f7277bb302d94925d5892e283f2f069",
+        "bytes": 89704,
+        "archive_object": {
+          "bundle_drive_id": "1wjb4LBX5Rnt_rKJuuBclAgbzbhc487VV",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part002.zip",
+          "bytes": 89704,
+          "member": "objects/374baba3c647fbd8896c36dacf8c20a10f7277bb302d94925d5892e283f2f069",
+          "sha256": "374baba3c647fbd8896c36dacf8c20a10f7277bb302d94925d5892e283f2f069",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/references/mobile-cosmetic_shop.png",
+        "sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+        "bytes": 2404766,
+        "archive_object": {
+          "bytes": 2404766,
+          "drive_id": "1LlMzLfGplHwn9FuG2bNQuBar6A5GqIH1",
+          "mime_type": "image/png",
+          "name": "shop_portrait_v3.png",
+          "readback_bytes": 2404766,
+          "readback_sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+          "sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+          "storage": "existing_drive_file",
+          "verification": "fresh_raw_download_sha256_and_byte_count",
+          "verified_utc": "2026-10-13T16:18:19.531Z",
+          "view_url": "https://drive.google.com/file/d/1LlMzLfGplHwn9FuG2bNQuBar6A5GqIH1/view"
+        }
+      },
+      "caption": "Same existing test bundles and restore flow. Chrome mobile simulation; not a physical phone or real purchase.",
+      "reference_kind": "Illustrated shop design reference"
+    },
+    {
+      "title": "Founder appearance \u00b7 QA only",
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-originals/desktop/founder_wardrobe_quarter.jpg",
+        "sha256": "ce7d1c29189fad3b0e92acc650f14cbbccaa890d22da1cbe5eff421491ee1c93",
+        "bytes": 449680,
+        "archive_object": {
+          "bundle_drive_id": "1U32evvRfi7t9EvxeRO1m4_AXGQtlIdk7",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part005.zip",
+          "bytes": 449680,
+          "member": "objects/ce7d1c29189fad3b0e92acc650f14cbbccaa890d22da1cbe5eff421491ee1c93",
+          "sha256": "ce7d1c29189fad3b0e92acc650f14cbbccaa890d22da1cbe5eff421491ee1c93",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_penguin_portrait_source_v1.png",
+        "sha256": "3741b029871fd41170678bc5ca38d9fcc16915016c39e8b28cb72a853081d40e",
+        "bytes": 2004231,
+        "archive_object": {
+          "bundle_drive_id": "1wjb4LBX5Rnt_rKJuuBclAgbzbhc487VV",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part002.zip",
+          "bytes": 2004231,
+          "member": "objects/3741b029871fd41170678bc5ca38d9fcc16915016c39e8b28cb72a853081d40e",
+          "sha256": "3741b029871fd41170678bc5ca38d9fcc16915016c39e8b28cb72a853081d40e",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "caption": "Actual candidate on existing rig. Emperor labels remain and preview floats over the illustrated platform. Concept front/catch fidelity and owner motion approval remain open.",
+      "reference_kind": "Concept reference; not exact topology or approved front view"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Desktop Founder motion",
+      "media": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-originals/motion/desktop-sequence-v1.webm",
+        "sha256": "fab376cc5e697c4f1a7c4784c1e7b96733939746a1c8b0a1f0963949fe86a661",
+        "bytes": 5570834,
+        "archive_object": {
+          "bundle_drive_id": "1zFROqFFHAxTsBH3XXldcNcHQgMSp-lyc",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part006.zip",
+          "bytes": 5570834,
+          "member": "objects/fab376cc5e697c4f1a7c4784c1e7b96733939746a1c8b0a1f0963949fe86a661",
+          "sha256": "fab376cc5e697c4f1a7c4784c1e7b96733939746a1c8b0a1f0963949fe86a661",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "scope": "QA-only candidate; browser simulation, not physical-device evidence"
+    },
+    {
+      "title": "Mobile Founder motion",
+      "media": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-originals/motion/mobile-sequence-v1.webm",
+        "sha256": "6b11dc6066985c19427692aac6a4ec1bd5e4deb1497ae10b7244ee1cae164095",
+        "bytes": 4867897,
+        "archive_object": {
+          "bundle_drive_id": "1w4V7LbNkkPuDE0-8bn3-gyh7quKe8UkU",
+          "bundle_key": "waddle-q4-iteration-20261019-r1-part003.zip",
+          "bytes": 4867897,
+          "member": "objects/6b11dc6066985c19427692aac6a4ec1bd5e4deb1497ae10b7244ee1cae164095",
+          "sha256": "6b11dc6066985c19427692aac6a4ec1bd5e4deb1497ae10b7244ee1cae164095",
+          "storage": "bundle",
+          "verification": "member_hash_verified_in_locally_verified_identical_remote_bundle"
+        }
+      },
+      "scope": "QA-only candidate; browser simulation, not physical-device evidence"
+    }
+  ],
+  "acceptance_receipts": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/guidance-accepted.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/shop-visual-review.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-visual-review.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/manifest.json"
+  ],
+  "owner_decisions": {
+    "founder_motion": "pending explicit approval or concrete correction",
+    "human_usability": "pending real playtest",
+    "physical_device_and_billing": "pending external evidence"
+  },
+  "notification_preference": "Surface review-ready work promptly with media and exact decision/next step; paused continuation updated and read back"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "build_failed_outputs_preserved",
+  "batch_id": "analytics-reporting-stores",
+  "utc": "2026-10-29T00:55:54.758198+00:00",
+  "pending_retirement_roots": [],
+  "reason": "Replacement failed/interrupted; no successor-dependent deletion authorized",
+  "actual_available_change_bytes": 0,
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-reporting"
+  ]
+}

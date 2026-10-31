@@ -1,0 +1,37 @@
+{
+  "source_preview_fingerprint": "990cc7d8093a809fc47e99f312304c812457adf21897f7aa057512297a7004a6",
+  "status": "affected_behavior_passed_visual_pending",
+  "passing_receipts": {
+    "initial": "build/guest-leaderboard-release-r2/replay12/godot-tests.log",
+    "corrections": "build/guest-leaderboard-release-r2/replay12/godot-corrections.log",
+    "progression": "build/guest-leaderboard-release-r2/replay12/godot-progression-final.log"
+  },
+  "passes": {
+    "cloud_save_reconcile": 532,
+    "runner_guidance": 99,
+    "runner_guidance_hud": 320,
+    "runner_progression": 326,
+    "runner_repeat_play": 142,
+    "runner_repeat_play_ui": 49,
+    "runner_daily_challenge": 73,
+    "runner_route_sequences": 527,
+    "runner_repeat_menu": 251,
+    "runner_stream_staging": 138,
+    "runner_inrun_art": 341
+  },
+  "pacing_calibration": "PASS, see initial receipt",
+  "corrections": [
+    "Fixture teardown no longer checkpoints uninitialized probe",
+    "Saved board uses explicit Array type",
+    "Bridge-board expectation matches approved targets",
+    "Guest custom stored name distinguished from generated display",
+    "Parent visibility used for hidden competing goals"
+  ],
+  "invalid_selector": "runner_obstacle matched no cases; no such coverage claimed",
+  "remaining": [
+    "134-view conservative gallery requirement from unknown texture profile dependency",
+    "Final export/capture/visual acceptance",
+    "Human repeat-play observation"
+  ],
+  "deployment": "none"
+}

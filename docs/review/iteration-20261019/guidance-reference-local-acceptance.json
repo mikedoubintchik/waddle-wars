@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "accepted_at": "2026-10-20T03:35:29.553000+00:00",
+  "assignment_ids": [
+    "WW-GUIDANCE-REFERENCE",
+    "WW-GUIDANCE-REFERENCE-ART",
+    "WW-FOUNDER-EXTRACTED-SOURCE"
+  ],
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "runtime_start": "921a1f36356f95de5a7f4b03e20afc47abd31296076e3c67efa638c3a6a60036",
+  "runtime_final": "eb7ef4796481701712ccd97885fd009ca1f6cffdc907162134fc1a1e313e1f26",
+  "plan_id": "06b4f780fa8bf69b2095c43bfc045227ec151096d98d12d5f9b191b8d61dbcfc",
+  "changed_runtime_files": [
+    {
+      "path": "scripts/runner/runner_guidance.gd",
+      "before": "67365eb64ba9116d1eff88a9440fe96b5f5a3cb4ff44e16a78c0d70f8dd550e0",
+      "after": "de8001afb635300ab117bb8778e95e54d8beab2cff5f6617438546ff0c8c915f",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/controls_menu.gd",
+      "before": "5b9ebd2638c8ec70a405c886cf16749bc2391c224c233a4adbf664c49df2840d",
+      "after": "42e7186dadd4634a45ef79e4bed887ee569c4699f61cd0df058c239d8bc355ee",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "9b5c4f75d9f243bba9726af7e3465a723eecd3446c3873867c67b9abd4112ee6",
+      "after": "6a4eed4a2d44768504867313fce39a149a84578bcc59a30318b1276386c1a02b",
+      "kind": "modified"
+    }
+  ],
+  "source_freeze": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/source-freeze.json",
+  "source_freeze_sha256": "0d73890d7c187705901e343eef6365c6d07da14df7df65049328720897ec685d",
+  "checks": [
+    {
+      "suite": "guidance",
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/runner_guidance.log",
+      "sha256": "8032b862b3a43703db3b0e62a7acd1f2cab939b768bb18798389cd7d8780ba00",
+      "environment": "isolated native QA clone; Dummy audio; dedicated save identity"
+    },
+    {
+      "suite": "guidance HUD",
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/runner_guidance_hud-r2.log",
+      "sha256": "8afc2793bedf337f5ab4824eb17f2e30b0343c1d9f2829e470cfa8be29e134f0",
+      "environment": "isolated native QA clone; Dummy audio; dedicated save identity"
+    },
+    {
+      "suite": "controls",
+      "passed": 124,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/controls_binding_icons-r3.log",
+      "sha256": "f311319ea2f0eb09c71b9f9b74648e4d43e6d86a2f8c5ff150bdf82b709598e5",
+      "environment": "isolated native QA clone; Dummy audio; dedicated save identity"
+    },
+    {
+      "suite": "retry",
+      "passed": 71,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/runner_retry_hud-r2.log",
+      "sha256": "babe14c77b49c1b5d45ecca02ac2205672f16f704c80ad1a9856db6292febbd6",
+      "environment": "isolated native QA clone; Dummy audio; dedicated save identity"
+    }
+  ],
+  "focused_assertions": 308,
+  "builds": [
+    {
+      "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/export",
+      "pack_sha256": "7355cbb9d0bf307dba60d4b04de5da9297b765d49296f1b49927a5435351fb04",
+      "bytes": 218212048
+    },
+    {
+      "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/export-r2",
+      "pack_sha256": "17b0a0229f9be3bb05c16e28fe37ddd16578f265527101f4fdd7240280462685",
+      "bytes": 218213856
+    }
+  ],
+  "visuals": {
+    "affected_accepted": 34,
+    "supplemental_guidance_accepted": 8,
+    "gallery_pages": 67,
+    "gallery_views": 134,
+    "pending_views": 0,
+    "final_export_views": 13,
+    "unchanged_relevant_source_reused_from_initial_capture": 21,
+    "older_unaffected_views_retained": 100,
+    "gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/gallery/manifest.json",
+    "gallery_sha256": "7339f4f93b508a20b1e4c59b2526bc37f2fd23cdfe36b5e9e6d02d7fdf930923",
+    "acceptances": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/accepted-captures.json",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/prior-accepted.json",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/guidance-accepted.json"
+    ],
+    "rejected": "Initial phone Controls screenshot tiny text; retained under originals/mobile/controls.jpg. Corrected original in originals-r2/mobile/controls.jpg. Initial desktop Controls superseded for shared file identity."
+  },
+  "references": {
+    "navigation": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/guidance/navigation_reference_v1.png",
+    "founder_front": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_front_extracted_v2.png",
+    "founder_catch": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_catch_extracted_v2.png",
+    "founder_source_decision": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/guidance-reference-20261019/founder-source-decision.json",
+    "reference_kind": "One navigation concept board and two transparent ImageGen-derived static character references; no new animated Founder claim"
+  },
+  "attempts": [
+    "Delegated agents encountered capacity failures; coordinator assumed exclusive scopes without model changes.",
+    "Native HUD compactness check found 301px confirmed phone card; detail/confirmation share supporting row; affected 61 assertions passed afterward.",
+    "Visual review rejected initial tiny phone Controls text; larger stacked gesture cards and 44px-equivalent switch target passed 124 controls assertions and focused re-review.",
+    "60s capture batch timed out after five saved frames and detached debugger; native UI closed only the identified QA tab; fresh owned tab completed remaining captures. Saved unaffected frames reused."
+  ],
+  "limitations": [
+    "No physical-device, real billing, full pre-push or release validation.",
+    "Native retry fixture reports ObjectDB/resource shutdown warnings despite 71 passed and exit0; no new runtime exception observed.",
+    "Founder source audit and static references complete; animated rig fidelity and storefront integration remain pending.",
+    "Local gallery/media only; canonical Drive upload pending, CURRENT unchanged."
+  ],
+  "cleanup": {
+    "tabs_closed": [
+      "356889680",
+      "356889684"
+    ],
+    "servers_stopped": [
+      7721,
+      8461
+    ],
+    "watchers": "First manually stopped; later watches ended when owned renderers exited; logs preserved. No performance certification claimed.",
+    "free_bytes": 57442447360,
+    "storage_cleanup": false,
+    "reason": "Above owner 15 GB trigger; no cache scans or media/source/device retirement"
+  },
+  "review_page": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261019/index.html",
+  "review_page_sha256": "10dd6d193023c47f1c98b6e4be7c32aec16d2b1b2fd25c668541cea41e232b24",
+  "review_page_link_check": {
+    "checked": 110,
+    "missing": 0
+  },
+  "progress": {
+    "navigation_local": 100,
+    "reference_design": 100,
+    "founder_static_references": "2/2 delivered; runtime/commerce incomplete"
+  },
+  "next": "Review corrected navigation and Founder static art; next Founder implementation must use this source family in shop/wardrobe and resolve animated front/catch fidelity, preserving final owner/device/billing gates."
+}

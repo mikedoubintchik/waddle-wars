@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "reason": "Source history, signed packages and signing material protected: gradle-8.11.1/lib/plugins/gradle-signing-8.11.1.jar",
+  "deleted": false,
+  "unblock": "A separately reviewed eligible cache retirement plan that does not bypass signing-material protection."
+}

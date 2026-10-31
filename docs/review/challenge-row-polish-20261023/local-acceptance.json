@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "completed_at": "2026-10-23T22:42:26.786227+00:00",
+  "verified_percent": 100,
+  "milestones": "4/4 scoped implementation, local checks, final visual review, cleanup/checkpoint",
+  "scope": [
+    "Inline challenge counts and bars, clear margins",
+    "Wardrobe header scale/depth and ivory capsule",
+    "Trying on grouped heading/helper and compact Reset",
+    "Painted brightgreen checked ownership pills; legible live labels",
+    "Measured first-entry/wrapped-name fitting"
+  ],
+  "runtime_fingerprint": "0cf1a6628fb11b486857fb8e27f22999567d1c130a34e9e299a543734a2172cf",
+  "source_changes": [
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "before": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220",
+      "after": "17d9ddb8074613c85342a78f369e2379025dfceaf5fe60a8ecfe269f2a23b9f6",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "e09ce44957343a0311c1a9b934056af5d380963bc0a6dc0e23088d112986cb0d",
+      "after": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "kind": "modified"
+    }
+  ],
+  "plan_id": "plans/4af852291ed4b16621e990fd4186dbdd994ca8fe865d5cce58e625dffd0d946b/plan.json",
+  "export_source_fingerprint": "ef0211180b305bf582a0aa5cde41049c2c7bec88878d0b10ba93cf09c2b40b03",
+  "pack_sha256": "7331ff1f3c9beb01589cbecabcf5c385771649fc5f9eb20249cdfe5f9f9d0c30",
+  "native": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/challenge-row-polish-20261023/native-validation.json",
+    "sha256": "795694d1e141d700e1eadc2f35d7d255ae15df711fff4af374eb61845c0fdc46",
+    "bytes": 3273
+  },
+  "native_suites": 9,
+  "assertions": 2645,
+  "failures": 0,
+  "skips": 0,
+  "export_helper_tests_passed": 25,
+  "design_kit": "Final source, font, asset and role pins pass; unchanged behavior suite reused",
+  "visual_review": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/challenge-row-polish-20261023/visual-review.json",
+    "sha256": "049f50e0b113ede2937dd75e5caa7d2a336c83dddd42d7eea25e285374517213",
+    "bytes": 59897
+  },
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/gallery/manifest.json",
+    "sha256": "22e6aebcedd0d43a2537e51ac959b5cbcd41139304c16f18de0dbbfb3974a2d1",
+    "bytes": 492625
+  },
+  "gallery_pages": 67,
+  "gallery_views": 134,
+  "final_current_views": 97,
+  "current_pass_hud_reused": 1,
+  "prior_accepted_unaffected_views": 36,
+  "pending_views": 0,
+  "supplemental_daily_hud": [
+    {
+      "orientation": "desktop",
+      "image": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/supplemental/desktop/runner_daily_hud.jpg",
+        "sha256": "8424648b6978f42d7515cb058d4536de7b02c7ed003cb7b2265c8bb119be9e54",
+        "bytes": 234878
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/supplemental/desktop/runner_daily_hud.json",
+        "sha256": "ffd485aaa421570d32abd6f81851eab84ddb94a8931c84342aa6c857749b3cc3",
+        "bytes": 10522
+      },
+      "accepted": true,
+      "reviewer": "/root",
+      "note": "Daily and endless share single-line caption and centered score; actual Chrome QA fixture, no device proof."
+    },
+    {
+      "orientation": "mobile",
+      "image": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/supplemental/mobile/runner_daily_hud.jpg",
+        "sha256": "437ad774be540fd83d8b8b27895cb3b4a28becab4bacb76593e8dcd74185859f",
+        "bytes": 110796
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/supplemental/mobile/runner_daily_hud.json",
+        "sha256": "ef5fab9e024218ef105f1b41919003199f687c51a903928d59cf5198fc23ea75",
+        "bytes": 10505
+      },
+      "accepted": true,
+      "reviewer": "/root",
+      "note": "Daily and endless share single-line caption and centered score; actual Chrome QA fixture, no device proof."
+    }
+  ],
+  "comparisons": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/comparison/index.html",
+    "sha256": "e1e860a427df54edf5e5ee344ede946260440a19f7b8ae32a629ed42089c2362",
+    "bytes": 8372
+  },
+  "comparison_groups": 6,
+  "comparison_link_check": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/comparison/link-check.json",
+    "sha256": "ed6fafc790daa955611f2d3efd0afd65996a128ea010474a65d890624a86b990",
+    "bytes": 153
+  },
+  "accepted_current": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/accepted-captures.json",
+    "sha256": "f3d280001c2c37c72a5e603828c5cfb1a5dca80315e3164b5ee18630d0957c2f",
+    "bytes": 152786
+  },
+  "accepted_hud_reuse": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/challenge-row-polish-20261023/hud-reuse-accepted.json",
+    "sha256": "f6bc3117078a0d9b5dd1fe3ca99b8af4ac349479300e4ccb91ae85ca8015987c",
+    "bytes": 2278
+  },
+  "export_import_reuse": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/challenge-row-polish-20261023/export-final-r2/import-cache-reuse.json",
+    "sha256": "b8916e5d2785f6b046ce8b65ba17c4a1a7f576614966f604494b8d1b34a886c0",
+    "bytes": 235324
+  },
+  "export_import_observation": {
+    "elapsed_seconds": 4.828,
+    "reimport_asset_steps": 0
+  },
+  "attempts": [
+    "r1 wrong isolated-save prefix: no assertion run",
+    "r2 test type declaration",
+    "r3 actual carousel and badge bounds",
+    "r4 diagnostic boolean parentheses",
+    "r5 badge clipped by wrapped name",
+    "r6 wrapped-name height caused viewport overflow",
+    "r7 measured portrait space: all affected suites pass",
+    "r8 footer visual correction: affected suites pass",
+    "r9 independent reference corrections: painted bright ownership material, larger title/text; affected suites pass",
+    "First three key views captured; wardrobe footer/header/badge fidelity rejected before rest of batch. Corrected2wardrobe keys recaptured; HUD reused by source-relevance gate.",
+    "Final review draft identified expected old-PCK HUD; accepted only through explicit historical receipt, never removed validation failure."
+  ],
+  "cleanup": {
+    "owned_tab_closed": true,
+    "qa_fixture_restored": "main_menu ready, error empty",
+    "emulation_cleared": true,
+    "servers_stopped": true,
+    "watcher_end": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/challenge-row-polish-20261023/export-final-r2/guard-end.json",
+      "sha256": "dbab1f80d40142da118d38e8cc4e4309e6456399b77a2660440fa350bffd0bd6",
+      "bytes": 164
+    },
+    "native_test_user_data": "isolated data cleared by harness; current user saves preserved",
+    "free_bytes": 16215642112,
+    "storage_cleanup": "Skipped above15GB; no scans or retirement",
+    "visual_media": "Originals, rejected attempts, references and logs retained locally; Drive preservation required before deletion/archive; canonical CURRENT unchanged"
+  },
+  "limitations": [
+    "Local Chrome simulations, no physical-device/billing/release certification",
+    "Native live text/material follows reference design; not pixel-identical painted lettering",
+    "Pre-existing phone blue thumbnail padding and front/catch species renderer gap remain",
+    "25-entry console tail contains known silent Dummy sample warnings; no whole-console clean claim"
+  ],
+  "production": "web-20261023-91a893e46aea unchanged; no deployment",
+  "next": "Owner reviews saved comparisons; no automatic variants, reruns or new queue. Heartbeat remains paused; no Goal."
+}

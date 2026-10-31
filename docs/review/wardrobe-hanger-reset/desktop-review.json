@@ -1,0 +1,443 @@
+{
+  "assignment": "WW-HANGER-VISUAL-REVIEW r1 desktop extension",
+  "reviewed_at": "2026-10-24T06:00:20.204560+00:00",
+  "verdict": "accepted for affected desktop footer scope",
+  "counts": {
+    "desktop_files": 33,
+    "accepted": 33,
+    "unique_affected_footer_regions": 10,
+    "exact_footer_region_reuse": 23,
+    "blocking_findings": 0
+  },
+  "gallery_runtime_inventory_fingerprint": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+  "exporter_source_inventory_fingerprint": "b1780bfa9e04c13116b6b23cd31fa90a3a1c84e818e1d0c441c416b38dd936b6",
+  "scope": "All33 supplied desktop wardrobe routes; hanger, footer bounds, status/instruction and Reset only. No claim to re-review unrelated page content.",
+  "method": "Inspect ten unique affected-footer regions in readable complete before/current frames at equal640px width; original1280px equipped and trying-on frames inspected for detailed containment. Reuse only exact RGB hash equality of fixed global footer rectangle640,624..1256,696 for23 other routes. All33 full-image hashes and exporter metadata verified.",
+  "reference": {
+    "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+  },
+  "findings": [
+    "Every supplied desktop footer retains complete enlarged hanger, status and Reset within snowy capsule; no clipped controls or collision.",
+    "Equipped and temporary try-on copy both retain their original vertical layout and full helper line.",
+    "Footer location and height remain unchanged from accepted previous frames; larger hanger consumes existing interior space.",
+    "Current customize.jpg depicts an existing temporary hat preview whereas previous customize.jpg was fully equipped; this is a capture-state difference, with truthful TRYING ON1ITEM text and no implied pristine-load claim."
+  ],
+  "files": [
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/customize.jpg",
+      "sha256": "948ec1762617509fd44ff901543c601cba02f2093204fa66eed43556aa152477",
+      "previous_sha256": "d2a9b955d27eef656843940d3968c83e754adbdbde9f97e4fa0993a8456ceac3",
+      "footer_raw_rgb_sha256": "d44a557aec507c2ae7b615b15404ac5c9509f5f52eca1d55f939aada7075979a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "customize.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/customize_insufficient.jpg",
+      "sha256": "0e450d853502fd655c5935b80889e8d2da629b04e21cf7ee00817032c543336a",
+      "previous_sha256": "fcee127f875c819f905f64fc666dd7a9957608418d3fca5d332413678f7badac",
+      "footer_raw_rgb_sha256": "108e7dd791329a0cc95d93cef70b4c92924d4a77799d2f5d1fa8e6fc5a4b31d1",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "customize_insufficient.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/customize_trails.jpg",
+      "sha256": "096b0b24c7eaa7c1f512549ce7a6503d7610b7e53e8aae87bc398cbf8a60a822",
+      "previous_sha256": "39fce10de3beac7a947f8ecf0c04d35534c1de42e936a21117dfeb9446596186",
+      "footer_raw_rgb_sha256": "97b9c4d458d1c195dc0ac636eac699429b5af63996c25329f20d4c615eca2cf9",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "customize_trails.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "8bf250da75aa1024a6171944e1598d8f068ad92777d3fd823bb0d82b9362b6d1",
+      "previous_sha256": "cfd469d29149172116fd28d3477459b7fe83e03a0a5a8a4172a13ea8b40af6bb",
+      "footer_raw_rgb_sha256": "d44a557aec507c2ae7b615b15404ac5c9509f5f52eca1d55f939aada7075979a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "customize.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "0e450d853502fd655c5935b80889e8d2da629b04e21cf7ee00817032c543336a",
+      "previous_sha256": "fcee127f875c819f905f64fc666dd7a9957608418d3fca5d332413678f7badac",
+      "footer_raw_rgb_sha256": "108e7dd791329a0cc95d93cef70b4c92924d4a77799d2f5d1fa8e6fc5a4b31d1",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "customize_insufficient.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_classic.jpg",
+      "sha256": "4756dca22738093c0df9556f4e87f103aebd84c90fdafa24aa29e472cdb589ab",
+      "previous_sha256": "d2a9b955d27eef656843940d3968c83e754adbdbde9f97e4fa0993a8456ceac3",
+      "footer_raw_rgb_sha256": "291aa16b4429b7e4d62c0dce1917c0b4b37c6657f16193ff85395b230b38b9c2",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_body_classic.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "63ca564cc08760d0b9fba366497679419692bf90218c234c94bce20e57d9dfac",
+      "previous_sha256": "c966b55ea57d0385c21a431da16fdaeca479ca151c5b91f3c094c136fb56b352",
+      "footer_raw_rgb_sha256": "d44a557aec507c2ae7b615b15404ac5c9509f5f52eca1d55f939aada7075979a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "customize.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "0775664c151e37e11d58254bbdf0d7d581308d4caec8e0b6881e62d4a527bcb9",
+      "previous_sha256": "559e4fe86050609b3ae5780c6ee62496ca584af4bef4b1025da93c31568201e2",
+      "footer_raw_rgb_sha256": "f79d12abef3a646089118dd6a853208d6b45b8cb19c3f71a727b0a669f73d31d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_body_macaroni.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "08aae0b8f9fd0bb0930055d04f99f8ee431a48074de178b7b8d50d7525a0aff4",
+      "previous_sha256": "96fe7d6995edb879465c62f8a37180174f18e4a99be0ce8f7378a49f595ff491",
+      "footer_raw_rgb_sha256": "108e7dd791329a0cc95d93cef70b4c92924d4a77799d2f5d1fa8e6fc5a4b31d1",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "customize_insufficient.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "5f405cede47fc6d570c8901b5e3c85fd64346136b89ba9aa965125622b7f07fc",
+      "previous_sha256": "c2b2462fead61cdbef801715ed0e7290654ecaac0a3bbb334d753524c7371810",
+      "footer_raw_rgb_sha256": "f79d12abef3a646089118dd6a853208d6b45b8cb19c3f71a727b0a669f73d31d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_body_macaroni.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "e363b73e3e20bb42129a620909b76e5bf7e8762d194432a98287f4611c8ea3d4",
+      "previous_sha256": "f79f282041c7607822f12175731efbb60d1ddc3f352fdf34a8a4b389dbd56a29",
+      "footer_raw_rgb_sha256": "108e7dd791329a0cc95d93cef70b4c92924d4a77799d2f5d1fa8e6fc5a4b31d1",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "customize_insufficient.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_body.jpg",
+      "sha256": "4756dca22738093c0df9556f4e87f103aebd84c90fdafa24aa29e472cdb589ab",
+      "previous_sha256": "d2a9b955d27eef656843940d3968c83e754adbdbde9f97e4fa0993a8456ceac3",
+      "footer_raw_rgb_sha256": "291aa16b4429b7e4d62c0dce1917c0b4b37c6657f16193ff85395b230b38b9c2",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_body_classic.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "1b2be42baf377519c493c111528f679a3cd32d8157dc88cf7226fdd0c9610da2",
+      "previous_sha256": "cc59c89c1a3a3e525e87083af8bb21247bbf09a89d8cd57700011d99bb22de51",
+      "footer_raw_rgb_sha256": "44e8046a3dc8b041d357dee11eaf9c26ebf07491b2c185943dc03b6bd88bec56",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_category_goggles.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_hat.jpg",
+      "sha256": "4a6527f4aad5680700200998c2d4b02d609b9b10fd2c25732dabc2b2ec8c58b3",
+      "previous_sha256": "d20117fc79ba23437cb4a022753ef2f7a3f245619dda0e23f6d17205d475ef10",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "7c9e54fa2d657661a9f7780a1af8d2378226560b907662f2f42d50d6d51e42a8",
+      "previous_sha256": "aeeebb35b0c5e0f23be31942f67083813594ce6154a7a0463f1143f6ef03c4ed",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_category_trail.jpg",
+      "sha256": "4449143f1bd2e28d8e3181c9420376a7ef0a0344d225ee175f3fbdd6ba083b39",
+      "previous_sha256": "5f494cb5a51a804b25e1ed490edd79c5d8aeeca53e1d355a71515513c9f026c0",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "217222c9577426b65ec9c4afdfd6b23ce3e0647df1691baf536982f631635330",
+      "previous_sha256": "81cae57c715034f1f10be63a63ac8346d35178c0e275d5a75410e5b9a2f3b6ef",
+      "footer_raw_rgb_sha256": "5e6d9a992001b0febaae8aa288f84c5c29969dcf7c4e21c077f8a9d4f905bcbd",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_goggles_aviator.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "1b2be42baf377519c493c111528f679a3cd32d8157dc88cf7226fdd0c9610da2",
+      "previous_sha256": "cc59c89c1a3a3e525e87083af8bb21247bbf09a89d8cd57700011d99bb22de51",
+      "footer_raw_rgb_sha256": "44e8046a3dc8b041d357dee11eaf9c26ebf07491b2c185943dc03b6bd88bec56",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_goggles.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "0b52071d7e4a15a8c7943c83ddbf1530d1c9e396cef16e13859c3fc68c6dc40f",
+      "previous_sha256": "b249135ff2cbfe3dc7da21e52ee660f065f62ed43df0b7c97c3fe0ec8db661b2",
+      "footer_raw_rgb_sha256": "5e6d9a992001b0febaae8aa288f84c5c29969dcf7c4e21c077f8a9d4f905bcbd",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_goggles_aviator.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "8c57b80c2c164e8e14df843551d0edd62aa720a2274952c0cfc1cb81206d8737",
+      "previous_sha256": "6cdefdbb5b32edf3edcc9f40f44ec4195f76528fd0966d0c12b29cab06fd923b",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "3bc26090af14b76ef6f5a50a410a4d3bbf742ceb4fb8c1e64cd5e4119ac680f8",
+      "previous_sha256": "0b309425fce714e5701141321f6ef41221e5e4f26437c4e54ac72ace563ff170",
+      "footer_raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "full-frame paired representative",
+      "footer_representative": "equipment_hat_crown.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "32ad5ce763fb9fd2fe0f83c75baf55793e822bd8152b68a6549d42f70732e233",
+      "previous_sha256": "cd9ef7cfc7060551932ffc2c756c05fbe24786e92a2c4317e6e7ef8af3627f96",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "e61b40e69c3370113a7b65b2c4f2d14ead972338325899f5884cb0a78baf468f",
+      "previous_sha256": "97eabd1d2ee316f026cb65101a7260d793e774a454123ca8e74686b7ccac5e7a",
+      "footer_raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_crown.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_none.jpg",
+      "sha256": "4a6527f4aad5680700200998c2d4b02d609b9b10fd2c25732dabc2b2ec8c58b3",
+      "previous_sha256": "d20117fc79ba23437cb4a022753ef2f7a3f245619dda0e23f6d17205d475ef10",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "de1d2b7f437c86dd0d5876905fe3e0a36be144d58d6add40054c094793fc39cd",
+      "previous_sha256": "90c7d05e8d9b32978d66701aa05354630808e51986a0da8705cf6a4ad35f558a",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "7c9e54fa2d657661a9f7780a1af8d2378226560b907662f2f42d50d6d51e42a8",
+      "previous_sha256": "aeeebb35b0c5e0f23be31942f67083813594ce6154a7a0463f1143f6ef03c4ed",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "72680b8cd7ce00bd13594765e3d5776ea1217cc568753128f7d34e8881455105",
+      "previous_sha256": "0eb26f6d526b65896bd73eb4c6eb4ed0733a54f8c2324a42d6bd9e9f73020d78",
+      "footer_raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_crown.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "5fae9f441acd4bcb00ddab5b32f8c5657dc350794e7acc1d71ccd381bafbeb64",
+      "previous_sha256": "fe5979a081411eb05fe72f5bae67301924e4f7d25af6f85517332b68840fb01e",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "f4d367f22f941a33a6086296259d4353e81ada4be90ff5536ac17204b271e947",
+      "previous_sha256": "3bbbb0e17d35469e8c8fb2ce438fe25a247c76809fe16d4a1fedc3cd621cd71c",
+      "footer_raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_crown.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "21de451548afff9297153ba1f1c8a2fceb3d7a00ee859f03e052e14c488da746",
+      "previous_sha256": "751e7d6f0386d3a6eee82b96834223c640f97c501e65455bcf77c0fbaa5a1fc1",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_trail_none.jpg",
+      "sha256": "4449143f1bd2e28d8e3181c9420376a7ef0a0344d225ee175f3fbdd6ba083b39",
+      "previous_sha256": "5f494cb5a51a804b25e1ed490edd79c5d8aeeca53e1d355a71515513c9f026c0",
+      "footer_raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_category_hat.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "cf1f684764660e0677d42c4d25cad42535fdce1e3d3d95b86b192cba62da145f",
+      "previous_sha256": "8ede0290d327c49e5e84ecbfb4d3d833356f731d3c43d2c4ecb34cd252572551",
+      "footer_raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_crown.jpg"
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "ffc9d8713108af02861d403edaae319e87a65fcbaf8cb216fc7f685940e37f67",
+      "previous_sha256": "5ee1117944141714356389c4caddf996bde3b23e914af60fe30d46b8cf7ef4ea",
+      "footer_raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "verdict": "accepted: affected footer visible, contained and unchanged in height",
+      "review_basis": "byte-identical affected-footer region of full-frame reviewed representative",
+      "footer_representative": "equipment_hat_beanie.jpg"
+    }
+  ],
+  "footer_groups": [
+    {
+      "raw_rgb_sha256": "d44a557aec507c2ae7b615b15404ac5c9509f5f52eca1d55f939aada7075979a",
+      "files": [
+        "customize.jpg",
+        "equipment_body_adelie.jpg",
+        "equipment_body_gentoo.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "108e7dd791329a0cc95d93cef70b4c92924d4a77799d2f5d1fa8e6fc5a4b31d1",
+      "files": [
+        "customize_insufficient.jpg",
+        "equipment_body_chinstrap.jpg",
+        "equipment_body_midnight.jpg",
+        "equipment_body_snowy.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "97b9c4d458d1c195dc0ac636eac699429b5af63996c25329f20d4c615eca2cf9",
+      "files": [
+        "customize_trails.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "291aa16b4429b7e4d62c0dce1917c0b4b37c6657f16193ff85395b230b38b9c2",
+      "files": [
+        "equipment_body_classic.jpg",
+        "equipment_category_body.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "f79d12abef3a646089118dd6a853208d6b45b8cb19c3f71a727b0a669f73d31d",
+      "files": [
+        "equipment_body_macaroni.jpg",
+        "equipment_body_rockhopper.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "44e8046a3dc8b041d357dee11eaf9c26ebf07491b2c185943dc03b6bd88bec56",
+      "files": [
+        "equipment_category_goggles.jpg",
+        "equipment_goggles_none.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "191dd921d722218b91c1f75e6b5670566bccfe013132b314503e08f49ddcfe4e",
+      "files": [
+        "equipment_category_hat.jpg",
+        "equipment_category_scarf.jpg",
+        "equipment_category_trail.jpg",
+        "equipment_hat_none.jpg",
+        "equipment_scarf_none.jpg",
+        "equipment_trail_none.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "5e6d9a992001b0febaae8aa288f84c5c29969dcf7c4e21c077f8a9d4f905bcbd",
+      "files": [
+        "equipment_goggles_aviator.jpg",
+        "equipment_goggles_ski.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "e724fbcd4f2fd07e31485d119f9413d1a9487d982b6649cf49fd200221e9a05d",
+      "files": [
+        "equipment_hat_beanie.jpg",
+        "equipment_hat_earwarmers.jpg",
+        "equipment_scarf_bowtie.jpg",
+        "equipment_scarf_red.jpg",
+        "equipment_trail_fish.jpg",
+        "equipment_trail_snowflake.jpg"
+      ]
+    },
+    {
+      "raw_rgb_sha256": "30bff2d726008412e1669b367ba0cc41cf73aadb59a6b7f72c460ca5deff4e6a",
+      "files": [
+        "equipment_hat_crown.jpg",
+        "equipment_hat_headset.jpg",
+        "equipment_scarf_rainbow.jpg",
+        "equipment_trail_aurora.jpg",
+        "equipment_trail_rainbow.jpg"
+      ]
+    }
+  ],
+  "comparison_derivatives": [
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/checks/review-desktop/full-frame-1.jpg",
+      "sha256": "17ca749571bf07eb95d1a4512b125bc87ae12a266ea844c5a7f974cf4f50c244",
+      "bytes": 565265,
+      "disposable": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/checks/review-desktop/full-frame-2.jpg",
+      "sha256": "e431a2e31343818a96b9194b245af86216e543c07bc51bce12015d2261dd9235",
+      "bytes": 555180,
+      "disposable": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/checks/review-desktop/full-frame-3.jpg",
+      "sha256": "1900572b6ad1d179d08151b4b173d4bc8f8e269ebb0bd9b6eb50692fb1a43173",
+      "bytes": 572622,
+      "disposable": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/checks/review-desktop/full-frame-4.jpg",
+      "sha256": "5f6cc4323dddd86b932eb10c36a011a8d4f90607fb521b0922ec34749d8817e9",
+      "bytes": 568143,
+      "disposable": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/checks/review-desktop/full-frame-5.jpg",
+      "sha256": "0c97f67618fc5faee842b69bcd865d6bd6c047d15ac7d1b05c9cc4e59a55feac",
+      "bytes": 580952,
+      "disposable": true
+    }
+  ],
+  "cleanup": "Only this report and five disposable comparison sheets written. Each sheet derives solely from hash-listed retained originals. No runtime/test edits, engine, browser, capture or background process. Coordinator can retire sheets during batch closeout."
+}

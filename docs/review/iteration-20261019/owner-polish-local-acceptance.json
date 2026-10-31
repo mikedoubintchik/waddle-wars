@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "completed_at": "2026-10-20T02:34:53.111882+00:00",
+  "runtime_fingerprint": "921a1f36356f95de5a7f4b03e20afc47abd31296076e3c67efa638c3a6a60036",
+  "base_runtime_fingerprint": "5536b109a16f9bd2bfca913ced9fdb7d7599eed92fc625747ed9516c06cf0ccc",
+  "source_files": {
+    "scripts/runner/runner_chaser.gd": "06d1da0b19b599c330f98fdba6f2b0044292162b01be65a414db8c2b73326e7d",
+    "scripts/runner/runner_hit_distortion.gd": "724ddab53dcae0c80664d86d6dd17048242d1500957af00f9641c1f401433e74",
+    "scripts/ui/runner_hud.gd": "9b5c4f75d9f243bba9726af7e3465a723eecd3446c3873867c67b9abd4112ee6",
+    "tools/qa/founder_candidate.gd": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+    "tools/qa/founder_candidate_preview.gd": "2b3c261a5ba401bf63929cb6dca3e3db405986309d88cc93ea6584dc8d93896a",
+    "tools/qa/founder_candidate_browser.gd": "73d470821897a41d0f88358c0571fb0f931011f678d11eedce5b20aabec2988b",
+    "art_src/commerce/founder_candidate_v1.json": "5739592f0564a90d8b8cc5401167b54e7f074f5aa259a51f29e7cfffbe8c816b",
+    "tests/founder_candidate_test.gd": "824f46bb57aaeee5ad53bdee778ceb4e1acd6a81103e5b3d9345d4b55383931d",
+    "tests/founder_candidate_browser_test.gd": "2b1e11951494cff93177c3ef6cea951a5050b2b4b21e4b5d93e94913e6beb959"
+  },
+  "local_status": {
+    "avalanche_badge_corrections_percent": 100,
+    "basis": "Implementation, 631 assertions and all32 required views accepted; 67page134view gallery zero pending",
+    "founder_preview_views_percent": 100,
+    "founder_final_art": "NOT complete: front fallback rejected for final art; authored face still needed",
+    "founder_shop": "NOT integrated; historical90% does not describe storefront completion"
+  },
+  "checks": {
+    "runtime_assertions": 631,
+    "founder_material_assertions": 94,
+    "founder_host_assertions": 94,
+    "export_helper_tests": 13,
+    "fail": 0,
+    "skip": 0,
+    "scope": "Focused affected checks only; no full pre-push gate claimed"
+  },
+  "attempts": [
+    {
+      "kind": "compile",
+      "result": "Explicit bool correction required; fixed r3",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-checks.log"
+    },
+    {
+      "kind": "whole_repository_import",
+      "result": "Unrelated font import native crash; fixture not run",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-preview-corrected.log"
+    },
+    {
+      "kind": "scoped_native_fixture",
+      "result": "Initial cloned scope missing native art binding/trail; stopped; copied exact two required input files",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-preview-scoped.log"
+    },
+    {
+      "kind": "scoped_complete_fixture",
+      "result": "94 PASS 0 FAIL exit0",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-preview-scoped-complete-inputs.log"
+    }
+  ],
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/gallery/index.html",
+    "manifest_sha256": "752dd1c33b1981d08977da6c9d4ccde4adcf51039162fa192d36cb04204495e6",
+    "accepted_views": 134,
+    "fresh_views": 32,
+    "pending_views": 0,
+    "originals_and_references_preserved": true,
+    "accepted_captures": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/accepted-captures.json"
+  },
+  "founder_media": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/desktop/founder_catch.jpg",
+      "sha256": "60108b0077efab69969eaec58888d7b6cecb47cb96df31ae252526db5c2e34b1",
+      "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/desktop/founder_catch.json",
+      "sidecar_sha256": "45fa3de1d5b44fa3248109a340ab83155ed1bf50ae0059bebbd51af7e3aaf4dd",
+      "route": "founder_catch",
+      "orientation": "desktop",
+      "technical_preview_accepted": true,
+      "production_art_accepted": false,
+      "note": "Front exposes crude existing procedural face, not approved authored portrait; catch uses actual rear-facing reviewed rig. No clipping in either desktop/mobile."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/desktop/founder_front.jpg",
+      "sha256": "91d9953ef6a8d093bcabb51e1129f376bba7c4e4e55c285590e463a9006bc5d2",
+      "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/desktop/founder_front.json",
+      "sidecar_sha256": "7c7e4f76ba85dae7f98ec3d57da1da68aa167a0623ef739e33bf32e73a19a9f9",
+      "route": "founder_front",
+      "orientation": "desktop",
+      "technical_preview_accepted": true,
+      "production_art_accepted": false,
+      "note": "Front exposes crude existing procedural face, not approved authored portrait; catch uses actual rear-facing reviewed rig. No clipping in either desktop/mobile."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/mobile/founder_catch.jpg",
+      "sha256": "bb39753e43d4439df9d78bf1d1d7e8d27610a66b9b253ab4b27988ac2f0d0f42",
+      "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/mobile/founder_catch.json",
+      "sidecar_sha256": "23eabb08fbd292ee2ee3931436d091022deb5ff1d5c5bd8e852e8273b26c2dac",
+      "route": "founder_catch",
+      "orientation": "mobile",
+      "technical_preview_accepted": true,
+      "production_art_accepted": false,
+      "note": "Front exposes crude existing procedural face, not approved authored portrait; catch uses actual rear-facing reviewed rig. No clipping in either desktop/mobile."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/mobile/founder_front.jpg",
+      "sha256": "fdba93537965842c72cd57512f40db44fd63daa4bc3065846319bd4f9b35e7bb",
+      "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-originals/mobile/founder_front.json",
+      "sidecar_sha256": "965365cf8a4b45e2ecf7cdf13c6a6a37eab0395f6243f73760f4e34d2935fd26",
+      "route": "founder_front",
+      "orientation": "mobile",
+      "technical_preview_accepted": true,
+      "production_art_accepted": false,
+      "note": "Front exposes crude existing procedural face, not approved authored portrait; catch uses actual rear-facing reviewed rig. No clipping in either desktop/mobile."
+    }
+  ],
+  "limitations": [
+    "QA-only Founder preview; no production ownership/catalog changes",
+    "Desktop resolution differs from prior; no sharpness parity claim",
+    "Browser touch/safe-area simulation is not physical-phone proof",
+    "OS watcher did not remain bound after renderer reload; no memory/CPU/performance claim",
+    "New evidence local; incremental archive delivery prepared, no new Drive upload or CURRENT mutation"
+  ],
+  "cleanup": {
+    "stopped_owned_processes": [
+      {
+        "pid": 40814,
+        "command": "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python tools/qa/chrome_reference_export.py serve qa_shots/owner-polish-20261019/export --port 54619"
+      },
+      {
+        "pid": 43064,
+        "command": "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python tools/qa/chrome_reference_export.py serve qa_shots/owner-polish-20261019/founder-export --port 54620"
+      }
+    ],
+    "qa_tab_closed": "356889361",
+    "storage_cleanup": false,
+    "free_bytes": 48077520896,
+    "threshold_bytes": 15000000000,
+    "reason": "Task-owned runtime shutdown only; storage above owner cleanup threshold"
+  },
+  "owner_input": "Creative direction confirmed. Final art/motion review after authored front is ready. Existing $1.99 permanent cosmetics direction and historical store IDs retained; later restore/privacy policy and actual provider/device/billing access remain."
+}

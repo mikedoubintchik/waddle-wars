@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-10-19T18:47:20.610780+00:00",
+  "state": "Apple Developer Support escalation submitted and confirmation verified",
+  "case_id": "103001910214",
+  "app_id": "6818416048",
+  "version": "1.0",
+  "build": 44,
+  "channel": "Apple Developer Support / App Review / App Review Status / Email",
+  "referenced_expedited_request_date": "2026-10-09",
+  "support_url": "https://developer.apple.com/contact/recent-cases",
+  "submission_id": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+  "review_state_after_send": "WAITING_FOR_REVIEW",
+  "selected_build_after_send": "e357d7fe-03b6-4d01-905b-9f64e5977ffd",
+  "review_queue_preserved": true,
+  "withdrawal_replacement_resubmission_performed": false,
+  "monitor_updated_with_case_id": true,
+  "evidence": {
+    "message.txt": "77c4767f7a352200015a173ab9f61625f6a75067bbf24833d48a707ca38e4d2d",
+    "prepared-form.png": "b74a26cd6f82c44edabf689e138ccb7e3f9c3a572b52fbe7cd19f9e84b2af4a8",
+    "submission-confirmation.png": "78663fcba2c4c4abe88350a6339ca1154668442aeaec44ec55f90a460ba1a181",
+    "submission-confirmation.txt": "3bdf18a822daa7cf5431e4f97f0fc326612bfc1e6dd4888ec298e76075837392",
+    "review-queue-after-send.json": "3a693a991e65ff3ec9eec0b196ae26c67cd2c781e670b1a7b4f7e15fd248b7e8"
+  }
+}

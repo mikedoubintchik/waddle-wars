@@ -1,0 +1,112 @@
+{
+  "assignment_id": "WW-REL-CHALLENGE-BALANCE",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T15:08:09.471767+00:00",
+  "status": "source_and_fixtures_frozen_pending_coordinator_engine_checks_and_visual_review",
+  "runtime_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_hashes": {
+    "scripts/runner/runner_mission_pacing.gd": "a2ebda35e86ff4f3a9125979d8a8c6b405aa265dfd7ac81b13cf328acc6f33e6",
+    "scripts/runner/runner_missions.gd": "d6fe5929acc9eb5f745632585d8f3d228174926d0451564837dc1671c178e159",
+    "scripts/save/cloud_save_reconciler.gd": "9d1b688411e5089ed1e3f6f9a462afd646fff230e3026d8ec83fe0db486def4b",
+    "tests/runner_repeat_play_test.gd": "9512536cdc3a162bb4b2180b301759437e28bcf27d5554828c1f8cabd53cb207",
+    "tests/runner_repeat_play_ui_test.gd": "83caf90c2fdb4bc2b336ba3d621c5822056b223781f866c28723a5ae0e254b20",
+    "tests/cloud_save_reconcile_test.gd": "99d9a4b3f7a659f621bd7cee47ec20a17c3a6fd5ee49d6e81919c0c7b70d9a7a",
+    "tests/runner_pacing_calibration_test.gd": "ff0e08d2a37fc1c2ef6e9a82463ad6efd422ad339dbf2a6f5eec53c0480f95ab"
+  },
+  "source_identity": "c85b30cef0f1e79faa7f477bb9c1d517201c2c3813d9c1bd9fedde29eab58aa5",
+  "changed_files": [
+    "scripts/runner/runner_mission_pacing.gd",
+    "scripts/runner/runner_missions.gd",
+    "scripts/save/cloud_save_reconciler.gd",
+    "tests/runner_repeat_play_test.gd",
+    "tests/runner_repeat_play_ui_test.gd",
+    "tests/cloud_save_reconcile_test.gd",
+    "tests/runner_pacing_calibration_test.gd"
+  ],
+  "claimed_but_unchanged": [
+    "tests/runner_repeat_menu_test.gd",
+    "tests/runner_progression_pacing.gd"
+  ],
+  "calibration": {
+    "version": 3,
+    "boards": [
+      {
+        "earned_stars": 0,
+        "distance_metres": 600,
+        "fish": 80,
+        "action": "15 jumps"
+      },
+      {
+        "earned_stars": 1,
+        "distance_metres": 1200,
+        "fish": 150,
+        "action": "15 slides if proven, otherwise20 jumps"
+      },
+      {
+        "earned_stars": 2,
+        "distance_metres": 1800,
+        "fish": 250,
+        "action": "50 lane changes if proven, otherwise30 jumps"
+      }
+    ],
+    "scope": "Across runs; board replacement still next run, never mid-run. Existing normal19-template pool, tiers, channel proof, reward25/30/35 fish+120XP per board remain unchanged.",
+    "source_evidence": "Coordinator observed one ordinary664m run collecting75fish; old20fish threshold is below that observed run. Proposed80/150/250 fish is a local calibration, not statistically measured skill, first-board duration, retention or monetization demand. Action rates remain unmeasured.",
+    "normal_pool_review": "After three starter boards existing tier0 fish_total300, jump_total40, slide_total30, lane_total80 remain above relevant cumulative starter targets. Single-run fish80/jump10/slide8/lane25 are stricter reset-per-run contracts, not equivalent totals. At most one single-run mission; optional channels remain proven before assignment."
+  },
+  "migration": {
+    "recognized": "Only exact ordered six-key rows matching historical heavyv1(stars0), easyv2(stars0\u20132) or balancedv3(stars0\u20132); action remains existingjump/slide/lane variant. Unfinished rows must match one version; earned rows may retain a known historic target.",
+    "preserved": [
+      "every raw progress count",
+      "done flags and original earned-row targets",
+      "completed boards",
+      "stars/reward identities/wallet amounts/XP",
+      "custom/mixed unfinished/extra-metadata boards",
+      "current action channel and fallback board choice",
+      "unknown future pacing version",
+      "existing map discoveries"
+    ],
+    "changed": "Only recognized unfinished target fields. Reads grant no reward; sufficient saved real counts settle through existing begin_run completion path once.",
+    "biomes": "Pacing2\u21923 only stamps challenge version. Original600m discovery migration runs only for versions<2; no v2 region regrant."
+  },
+  "cloud": {
+    "raw_signature_unchanged": true,
+    "comparison_only": "Canonical starter target/marker view never persisted over earned targets. Persisted merge chooses existing earned target, takes recorded progress max, ORs done flags, and preserves complementary-partial ambiguity guard.",
+    "known_aliases": "Only3known target versions with existing completed-row target preservation, plus known marker absent/0/1/2/3. Unknown marker/custom board refuses alias. Every other field remains hashed, including economic fields.",
+    "wallet_sources": "New ledger retains exact raw ancestry plus one canonical source; existing ledger, counters, purchases and rewards untouched. No backend,transport,schema or production data changes.",
+    "negative_cases": [
+      "fish amount changed",
+      "XP changed",
+      "unknown pacing marker4",
+      "custom target999",
+      "unknown row metadata"
+    ],
+    "ancestry_cases": "Both merge directions, seed before/after migration, three stars stages, proven action/fallback variants, all3target versions; earned row target/raw count retention."
+  },
+  "verification": {
+    "git_diff_check": {
+      "pass": true,
+      "files": 7
+    },
+    "engine_tests_run_by_worker": 0,
+    "GDScript_parser": "gdlint/gdformat unavailable; Godot explicitly owned by coordinator, no parse or fixture passes claimed.",
+    "required_groups": [
+      "runner_repeat_play",
+      "runner_repeat_play_ui",
+      "runner_repeat_menu",
+      "pacing_calibration",
+      "cloud_save_reconcile",
+      "cloud_save_privacy",
+      "runner_one_more_run",
+      "runner_missions",
+      "runner_progression_pacing diagnostic if requested by coordinator"
+    ],
+    "required_visuals": "Final current-source challenge board menu, optional guidance/objective and Results relevant views; root owns capture after all work/checks."
+  },
+  "limits": [
+    "No measured retention or first-star timing claim",
+    "Engine parse/runtime and updated fixtures pending",
+    "Actual native/web release and billing/device gates remain coordinator-owned"
+  ],
+  "cleanup": "No cleanup, temporary device, engine, browser or remote activity. Existing dirty/untracked source preserved.",
+  "ownership": "Returned all scoped runtime/tests; no edits planned unless bounded correction requested."
+}

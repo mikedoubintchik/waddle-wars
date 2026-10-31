@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "founder_candidate_v1",
+  "candidate_only": true,
+  "production_ready": false,
+  "appearance_id": "founder_v1",
+  "semantic_ids": {
+    "body": "body_founder",
+    "scarf": "scarf_founder",
+    "trail": "trail_founder"
+  },
+  "recipe_ids": {
+    "species": "emperor",
+    "scarf": "scarf_red",
+    "trail": "trail_aurora"
+  },
+  "source_sha256": {
+    "assets/art/characters/runner_penguin_v1.glb": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "assets/art/characters/runner_penguin_v1.json": "e4bc51071f6725b2e89e7c6c9354cf090a76133c54e033375394a5ce8cd36dd1",
+    "scripts/characters/reviewed_runner_penguin.gd": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+    "scripts/characters/reviewed_penguin_gait.gd": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c",
+    "scripts/characters/reviewed_penguin_variants.gd": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+    "scripts/characters/penguin_apparel.gd": "ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3",
+    "scripts/characters/penguin_visual.gd": "b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e",
+    "scripts/characters/trail_effect.gd": "89d004bff2d6af871e8c19cccf245d9b12d9215c806bfe74719cc2666846e232",
+    "scripts/art/character_look.gd": "cd73df13e4811fba6fa5a88e887524363046d0b55e4af9056cc1cdf1304a5d33",
+    "scripts/runner/runner_player.gd": "272cd813e83510866204f48befd7c1f7b5f5c4fe48dcbf834af21e17f11da178",
+    "scripts/runner/runner_game.gd": "ca90add7c5fc16450739f272e3cf36872d897e0d6bd404ea0503241f59d35971",
+    "scripts/runner/runner_camera_composition.gd": "a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd",
+    "scripts/characters/runner_penguin_post_import.gd": "8f8a12647d1d71ddfedf211859cc108b2a87b6296fee6e708ff5e8e67c6918e9",
+    "tools/qa/founder_candidate.gd": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+    "art_src/commerce/trail_founder_particle_game_v1.webp": "f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173",
+    "data/art/runner_penguin_waddle_v6.tres": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34",
+    "scripts/characters/runner_surface_post_import.gd": "f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c",
+    "tools/qa/founder_candidate_preview.gd": "2b3c261a5ba401bf63929cb6dca3e3db405986309d88cc93ea6584dc8d93896a",
+    "tools/qa/founder_candidate_browser.gd": "73d470821897a41d0f88358c0571fb0f931011f678d11eedce5b20aabec2988b",
+    "assets/shaders/penguin.gdshader": "c26644e55286d1d31a77120d03d051a106de5dfcaecb68c54c3701735b3da7c0"
+  },
+  "trail": {
+    "source": "art_src/commerce/trail_founder_particle_game_v1.webp",
+    "sha256": "f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173",
+    "size": [
+      256,
+      256
+    ],
+    "import": "lossless, transparent, mipmaps; same neutral modulation/emitter as Aurora"
+  },
+  "body_palette": {
+    "blue": "174f89",
+    "teal": "29818b",
+    "silver": "dce5e9",
+    "linear_luminance_multiplier": 1.5,
+    "teal_highlight_blend_max": 0.28,
+    "mask": "Existing reviewed charcoal discriminator within plumage charts only; gold/ivory/orange/feet protected"
+  },
+  "scarf": {
+    "ice": "b8e3ef",
+    "gold": "e7bd59",
+    "band_texture_rows": [
+      420,
+      458
+    ],
+    "texture_size": 512,
+    "geometry": "Exact fitted scarf_red collar and two tails; existing motion and cloth roughness"
+  },
+  "crescent": {
+    "status": "scalp_albedo_only_pending_visual_review",
+    "mapping": "Source uv_layout body front at wrapped u0/1 seam, v grows toward crown. Actual mesh POSITION/UV samples verified by helper. No geometry edits.",
+    "chart_bottom_left": [
+      8,
+      8,
+      632,
+      1016
+    ],
+    "u_half_width": 0.1,
+    "v_curve": "0.928 + 0.043 * (wrapped_u / 0.10)^2",
+    "half_thickness": "lerp(0.006, 0.002, wrapped_u / 0.10)",
+    "source_inspection": {
+      "matching_vertices": 60,
+      "position_bounds_min": [
+        -0.1645258814,
+        1.5156188011,
+        -0.5205640793
+      ],
+      "position_bounds_max": [
+        0.1645258814,
+        1.6295591593,
+        -0.4239263535
+      ],
+      "method": "Read GLB POSITION/TEXCOORD_0; normalized chart u, v; sampled v.915..98 and wrapped u<.12. Read-only static source inspection, not engine acceptance."
+    },
+    "front_portrait_fidelity_proven": false
+  },
+  "reference_sha256": {
+    "art_src/commerce/founder_penguin_portrait_source_v1.png": "3741b029871fd41170678bc5ca38d9fcc16915016c39e8b28cb72a853081d40e",
+    "art_src/commerce/founder_trail_particle_source_v1.png": "3fbd1a4a37afe90892b155f1f97d026c06e1a6968bcfe76c08c4652da153a56f",
+    "art_src/commerce/founder_pack_asset_brief.md": "3001ea2fa9597b2aefc02d85e4decea6aaa0026a74f638beddc7fc27eccf38ef",
+    "tools/art/build_penguin_rear_surface_v3.py": "8d22cceb91c3d5dd3196581464f61c73258e05bcd83c9a22e56589ec04afd26d",
+    "tools/art/build_penguin_rear_blockout.py": "b88422d896d3a57efe062e003035c4480bd3f7bc1cdbb16481470ca98cbc8a5d"
+  },
+  "camera_provenance": "Rear/quarter use frozen actual runner camera/environment. Explicit front uses fixed inspection camera and existing procedural body without rescaling. Catch uses actual rear-facing game camera/clock.",
+  "limits": [
+    "Unreleased isolated appearance candidate. No ownership/catalog/price/restore/refund integration.",
+    "Reviewed rig remains rear-oriented without authored face. Explicit front preview uses existing procedural Emperor geometry; not portrait fidelity or full-angle authored completion.",
+    "Silver scalp marking visually unaccepted; cannot establish front-face fidelity.",
+    "Owner motion approval and physical-phone/performance evidence remain pending.",
+    "Ordinary gameplay, save, economy, rig, approved cadence and shared source resources must remain unchanged."
+  ],
+  "import_policy": {
+    "path": "assets/art/characters/runner_penguin_v1.glb.import",
+    "normalized": {
+      "remap": {
+        "importer": "scene",
+        "importer_version": 1,
+        "type": "PackedScene"
+      },
+      "deps": {
+        "source_file": "res://assets/art/characters/runner_penguin_v1.glb"
+      },
+      "params": {
+        "nodes/root_type": "",
+        "nodes/root_name": "",
+        "nodes/root_script": null,
+        "mesh_library/use_node_names_as_mesh_names": false,
+        "array_mesh/deduplicate_surfaces": true,
+        "nodes/apply_root_scale": true,
+        "nodes/root_scale": 1.0,
+        "nodes/import_as_skeleton_bones": false,
+        "nodes/use_name_suffixes": false,
+        "nodes/use_node_type_suffixes": false,
+        "meshes/ensure_tangents": true,
+        "meshes/generate_lods": false,
+        "meshes/create_shadow_meshes": false,
+        "meshes/light_baking": 1,
+        "meshes/lightmap_texel_size": 0.2,
+        "meshes/force_disable_compression": false,
+        "skins/use_named_skins": true,
+        "animation/import": true,
+        "animation/fps": 30,
+        "animation/trimming": false,
+        "animation/remove_immutable_tracks": false,
+        "animation/import_rest_as_RESET": false,
+        "import_script/path": "res://scripts/characters/runner_penguin_post_import.gd",
+        "materials/extract": 0,
+        "materials/extract_format": 0,
+        "materials/extract_path": "",
+        "_subresources": {
+          "nodes": {
+            "PATH:AnimationPlayer": {
+              "compression/enabled": false,
+              "optimizer/enabled": false
+            }
+          }
+        },
+        "gltf/naming_version": 2,
+        "gltf/embedded_image_handling": 3,
+        "gltf/texture_map_mode": 0
+      }
+    },
+    "sha256": "efad742863aff068b10325e199d87731fc7934d637684fcfeb6529814735f454"
+  },
+  "front_preview": {
+    "representation": "Existing procedural Emperor face; Founder palette only, not authored portrait fidelity",
+    "route": "founder_front:front",
+    "source_geometry_unchanged": true,
+    "shader": "Instance-only copy of source-bound penguin.gdshader, albedo input only",
+    "protected": [
+      "eyes",
+      "brows",
+      "bill",
+      "feet",
+      "ivory",
+      "gold ear patches"
+    ],
+    "scarf": "Existing procedural scarf_red fit/motion with identical Founder ice/gold texture recipe",
+    "forehead": "Body material only; narrow silver scalp crescent in original object coordinates; no geometry modification",
+    "authored_portrait_fidelity": false,
+    "owner_visual_approval": "pending"
+  },
+  "catch_preview": {
+    "route": "founder_catch:game",
+    "method": "Real RunnerPlayer.kill, natural RunnerGame catch clock at 1.8s, actual catch camera",
+    "representation": "Actual reviewed rear-facing runner; no procedural substitution",
+    "ordinary_orientation_changed": false
+  }
+}

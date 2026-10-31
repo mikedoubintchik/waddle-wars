@@ -1,0 +1,130 @@
+{
+  "assignment_id": "WW-REL-ART-TWO-STATES-REVIEW",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T16:32:09.008729+00:00",
+  "decision": "accepted_all_four_component_stills",
+  "accepted": 4,
+  "failed": 0,
+  "runtime": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "export_source_fingerprint": "a7d1504e4fa3de2702274a9c299491db4ebe09de9fb1523a80655fbb6b1de1de",
+  "pack_sha256": "ca25fc178b64f4a7f060a6fc458cdc44392ac018af1f522bb41b3bb645cae967",
+  "references": [
+    {
+      "asset": "assets/art/ui/menu/base_guest_icon_exact_v1.webp",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/references/base_guest_icon_exact_v1.webp",
+      "sha256": "1e1a8002552a15b074be842dccae34ad42f37f4962362a13eb2900151cbd18bb",
+      "current_source_bytes_match": true,
+      "label": "Exact shipping texture source; component reference, not a new design"
+    },
+    {
+      "asset": "assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/references/runner_surfaces_v4.webp",
+      "sha256": "11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd",
+      "current_source_bytes_match": true,
+      "label": "Exact shipping texture source; component reference, not a new design"
+    }
+  ],
+  "frames": [
+    {
+      "platform": "desktop",
+      "route": "leaderboard_populated",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/leaderboard_populated.jpg",
+      "sha256": "40178c2b17be4ff539dfc7ce63951c4ac34a150573b45f7a62b8f6f8340deb0e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "state_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/leaderboard_populated.json",
+      "state_sha256": "ad27cb2954a9f59494d48ccecad8a1390cc77ce59a7f5e2600588e34cdcbeed2",
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "decision": "accepted_component_still",
+      "observations": [
+        "Guest portraits preserve reference penguin face, blue circular surround, white rim and transparent outer silhouette; no opaque rectangular backing or severed portrait edge.",
+        "Row text and scores remain in their containers; phone uses intentional ellipsis for long names and a scroll viewport for ranking rows."
+      ]
+    },
+    {
+      "platform": "desktop",
+      "route": "achievement_toast",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/achievement_toast.jpg",
+      "sha256": "36d8313545bc44018962d09289aa31e23c34a1a5c6502be77152c7e685cf758f",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "state_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/achievement_toast.json",
+      "state_sha256": "00d75675d6fcad532cbe810c52a46f865b6bd0162837306c102bf46634e0194a",
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "decision": "accepted_component_still",
+      "observations": [
+        "Toast uses reference snowy cream horizontal surface with blue shadow and rounded ends; no obvious stretching seam, clipped cap or rectangular alpha backing.",
+        "Trophy, achievement heading and Power Player \u00b7 Bronze text are contained; toast remains below score/lives and within horizontal safe bounds.",
+        "Visible challenge rows show RUN 600 m, COLLECT 80 FISH and JUMP 15 TIMES; labels and counters contained."
+      ]
+    },
+    {
+      "platform": "mobile",
+      "route": "leaderboard_populated",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/leaderboard_populated.jpg",
+      "sha256": "5a77cf4e56e8bd447a11904b0e9ffa35344c7dccfe75df7e9b791be6e2f717aa",
+      "dimensions": [
+        430,
+        932
+      ],
+      "state_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/leaderboard_populated.json",
+      "state_sha256": "c725c2ab04e10c32a970f5040b8c2741388b81bedd83048934c9b8b1ec5a1ca6",
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "decision": "accepted_component_still",
+      "observations": [
+        "Guest portraits preserve reference penguin face, blue circular surround, white rim and transparent outer silhouette; no opaque rectangular backing or severed portrait edge.",
+        "Row text and scores remain in their containers; phone uses intentional ellipsis for long names and a scroll viewport for ranking rows."
+      ]
+    },
+    {
+      "platform": "mobile",
+      "route": "achievement_toast",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/achievement_toast.jpg",
+      "sha256": "8cedbc4dcd230a5340574950a4f636d89aac1b97cc1c788b540d6ade0015dc3b",
+      "dimensions": [
+        430,
+        932
+      ],
+      "state_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/achievement_toast.json",
+      "state_sha256": "14673af915f562f1856cb4bdb7fb252f130cd4d2c3437b182a2e0fef39664184",
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "decision": "accepted_component_still",
+      "observations": [
+        "Toast uses reference snowy cream horizontal surface with blue shadow and rounded ends; no obvious stretching seam, clipped cap or rectangular alpha backing.",
+        "Trophy, achievement heading and Power Player \u00b7 Bronze text are contained; toast remains below score/lives and within horizontal safe bounds."
+      ]
+    }
+  ],
+  "limits": [
+    "Supplemental synthetic offline browser stills with Dummy audio; no physical-device, live leaderboard, billing, achievement grant, transition, fade or performance acceptance.",
+    "Only named final 1280x720 desktop and 430x932 phone originals accepted. Rejected shortened 430x274 capture is excluded.",
+    "Ranking name ellipses and partial scroll-list row visibility are intentional bounded controls; no all-names-fully-visible claim.",
+    "Offline sign-in-unavailable status is visible; this component review does not approve authentication flow or full-screen redesign.",
+    "Two unchanged texture components only; not final gallery or release approval."
+  ],
+  "execution": {
+    "image_originals_inspected": 4,
+    "references_inspected": 2,
+    "ui_calls": 0,
+    "engine_runs": 0,
+    "source_edits": 0
+  },
+  "cleanup": "None. Originals, references and rejected evidence preserved.",
+  "ownership": "Returned to coordinator."
+}

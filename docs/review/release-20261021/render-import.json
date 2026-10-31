@@ -1,0 +1,99 @@
+{
+  "assignment_id": "WW-REL-RENDER-IMPORT",
+  "revision": 1,
+  "status": "frozen_nonengine_checks_passed_actual_render_pending",
+  "recorded_at_utc": "2026-10-21T05:27:03.723430+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "file_sha256": {
+    "run_frontend_qa.sh": "4264711487ce11b4d8966942c36e765ca93e58b3a242b63a501d6c9fb8b3a2f7",
+    "run_dusk_warmup_raster.sh": "b39b020504cb2cb826af736e46013bfc3b0fcf24192ba5a3a101659511f81cb4"
+  },
+  "scope_identity_sha256": "606c38f2eade032b005582361eccaf6afe469fcdd4837ecb596cfeebe31f67f8",
+  "serial_import_helper_sha256": "511076088015a18be0ed6e2246e54222686cfc7065aed1efb8439a07eff8ce27",
+  "changes": [
+    "Route fresh frontend and dusk imports through frozen serial_import.py; receipts outside isolated project.",
+    "Frontend preserves same120s import deadline through adapter child timeout, ensuring stop/reap and exact restoration instead of fallback alarm killing adapter.",
+    "Frontend all modes retain import receipt/logs; existing failure preservation reuses owned evidence directory.",
+    "Dusk source snapshot/identity/render path/error/report gates unchanged; adapter adds default600s import bound."
+  ],
+  "checks": {
+    "bash_syntax": "passed: bash -n run_frontend_qa.sh run_dusk_warmup_raster.sh",
+    "git_diff_check": "passed: git diff --check -- run_frontend_qa.sh run_dusk_warmup_raster.sh",
+    "synthetic_integration_cases": [
+      {
+        "mode": "test",
+        "import_failure": false,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 2,
+        "actual_exit": 0,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      },
+      {
+        "mode": "test",
+        "import_failure": true,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 1,
+        "actual_exit": 2,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      },
+      {
+        "mode": "menu_audit",
+        "import_failure": false,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 2,
+        "actual_exit": 0,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      },
+      {
+        "mode": "menu_audit",
+        "import_failure": true,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 1,
+        "actual_exit": 2,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      },
+      {
+        "mode": "synthetic_raster",
+        "import_failure": false,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 2,
+        "actual_exit": 0,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      },
+      {
+        "mode": "synthetic_raster",
+        "import_failure": true,
+        "passed": true,
+        "child_engine_executions": 0,
+        "synthetic_child_calls": 1,
+        "actual_exit": 2,
+        "exact_restore_verified": true,
+        "source_unchanged": true,
+        "receipt_retained_outside_isolated_project": true
+      }
+    ],
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "engine_executions": 0,
+    "renderer_executions": 0
+  },
+  "preservation": "Frozen previous9 files untouched. No selectors, error patterns, post-import fixture commands/timeouts or report acceptance weakened. Source copies preserve existing isolated identity; exact restoration checked before synthetic runtime invocation.",
+  "remaining": "Coordinator executes required actual-render fixtures after serialized engine slot is free. Synthetic checks are adapter integration only, not game/render evidence.",
+  "cleanup": "Only test-created synthetic temporary folders removed. No game/import caches, device data, evidence or retained build artifacts cleaned. No engine/browser process started. Assigned source ownership returned."
+}

@@ -1,0 +1,270 @@
+{
+  "status": "locally_complete_owner_review_next",
+  "completed_at": "2026-10-22T22:12:02.939917+00:00",
+  "local_package_progress": {
+    "verified_milestones": 4,
+    "total": 4,
+    "percent": 100
+  },
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "candidate": {
+    "at": "2026-10-22T21:54:49.956792+00:00",
+    "files": {
+      "scripts/ui/main_menu_premium.gd": "562599f43e4f79ee5e10575cfacfef25c49de6c5d72c36111535abab894af7bc",
+      "scripts/ui/runner_hud.gd": "f28aa60792c8671e72762c7b02624d6b2fac912d856a26149012c76549724d7b",
+      "tests/cosmetic_target_ui_test.gd": "8482526d3005dc86db328b03cf85c7b7c5c5d14e9fd46ff9c3010066197ab354",
+      "tests/runner_end_fidelity_test.gd": "77d10238fcba77352fb95d339ab62224dacf6b1b3369c67bed6981a63a508d56",
+      "tests/runner_feedback_hud_test.gd": "61b533c423ea13a3304f0845b32dfa7d2210b48def4b144ae82fd68b50100b4a",
+      "tests/runner_inrun_art_test.gd": "aeb54a1cb6c0c79bd8b4986fae192b2523194ea19d6d7539498a3783ccc5e84e",
+      "tests/runner_repeat_play_ui_test.gd": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18"
+    },
+    "fingerprint": "054fd65ee6f85ab53ed82d39c191bea957fb2c43fe79abe13ffbb118d6ee8728"
+  },
+  "runtime_source": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+  "pack_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+  "plan_id": "ac6497784f9f32974a7726f03467a8c60ffe28efc414bacef8b9284c7f4fbb95",
+  "gallery": {
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/gallery/manifest.json",
+    "sha256": "dc599cb1b953116a9ab6ff728e6b8c9838b465bdc1b846f349f8c5bfea412b2f",
+    "pages": 67,
+    "accepted_views": 134,
+    "pending": 0,
+    "fresh_views": 44,
+    "reused_views": 90,
+    "supplementals": 14
+  },
+  "checks": {
+    "attempts": [
+      {
+        "revision": 1,
+        "evidence": "local-checks-r1.log",
+        "outcome": "fit/rim failures and display-case expectations identified",
+        "checks": {
+          "runner_end_fidelity": [
+            194,
+            5
+          ],
+          "runner_feedback_hud": [
+            145,
+            1
+          ],
+          "runner_guidance_hud": [
+            320,
+            0
+          ],
+          "runner_repeat_play_ui": [
+            40,
+            0
+          ],
+          "runner_inrun_art": [
+            280,
+            12
+          ],
+          "cosmetic_target_ui": [
+            352,
+            2
+          ]
+        }
+      },
+      {
+        "revision": 2,
+        "evidence": "local-checks-r2.log",
+        "outcome": "HUD fully passes; larger target card exposes Home total-height budget",
+        "checks": {
+          "runner_end_fidelity": [
+            208,
+            0
+          ],
+          "runner_feedback_hud": [
+            146,
+            0
+          ],
+          "runner_inrun_art": [
+            292,
+            0
+          ],
+          "cosmetic_target_ui": [
+            351,
+            6
+          ]
+        }
+      },
+      {
+        "revision": 3,
+        "evidence": "local-checks-r3.log",
+        "outcome": "Phone Home fits; desktop destination dock still extends111px below viewport. Specific child-minimum/layout correction pending.",
+        "checks": {
+          "cosmetic_target_ui": [
+            356,
+            1
+          ]
+        }
+      },
+      {
+        "revision": 4,
+        "evidence": "local-checks-r4.log",
+        "outcome": "Measured root cause: saved target minimum635px before wrapped label has width; optional logo already zero. Correct card measurement with explicit content width.",
+        "checks": {
+          "cosmetic_target_ui": [
+            356,
+            1
+          ]
+        }
+      },
+      {
+        "revision": 5,
+        "evidence": "local-checks-r5.log",
+        "outcome": "All affected assertions pass. Existing fixture shutdown resource warnings retained.",
+        "checks": {
+          "cosmetic_target_ui": [
+            366,
+            0
+          ]
+        }
+      },
+      {
+        "revision": 6,
+        "evidence": "local-checks-r6.log",
+        "outcome": "All affected assertions pass after focused visual corrections",
+        "checks": {
+          "runner_end_fidelity": [
+            214,
+            0
+          ],
+          "runner_feedback_hud": [
+            146,
+            0
+          ],
+          "runner_inrun_art": [
+            292,
+            0
+          ],
+          "runner_guidance_hud": [
+            320,
+            0
+          ]
+        }
+      },
+      {
+        "revision": 7,
+        "evidence": "local-checks-r7.log",
+        "outcome": "New1280x720physicaldesktopchecks pass; oldoffscreenSubViewportfixtures inheritedunrelatedsmallphysicalwindow andtriggeredinvalidscale. Explicitfixturewindow-size correction pending, preserving allfitchecks.",
+        "checks": {
+          "runner_end_fidelity": [
+            198,
+            16
+          ],
+          "runner_feedback_hud": [
+            221,
+            2
+          ]
+        }
+      },
+      {
+        "revision": 8,
+        "evidence": "local-checks-r8.log",
+        "outcome": "Focused affected checks pass with explicit physical/logical test window sizes; all existing geometry assertions retained. Runtime unchanged from r7.",
+        "checks": {
+          "runner_end_fidelity": [
+            217,
+            0
+          ],
+          "runner_feedback_hud": [
+            228,
+            0
+          ]
+        }
+      }
+    ],
+    "reused_passing_checks": {
+      "runner_repeat_play_ui": {
+        "passed": 40,
+        "source": "r1",
+        "reason": "repeat-play behavior untouched by completion receipt layout correction"
+      },
+      "cosmetic_target_ui": {
+        "passed": 366,
+        "source": "r5",
+        "reason": "Menu source/tests unchanged after HUD-only correction"
+      },
+      "runner_inrun_art": {
+        "passed": 292,
+        "source": "r6",
+        "reason": "r7 changes desktop Results detail sizing only, no in-run behavior/layout change"
+      },
+      "runner_guidance_hud": {
+        "passed": 320,
+        "source": "r6",
+        "reason": "r7 changes desktop Results detail sizing only, guidance behavior/layout unchanged"
+      }
+    },
+    "remote_checks": false,
+    "skipped_tests": 0,
+    "final_applicable_assertions": 1463,
+    "final_failures": 0,
+    "final_skips": 0,
+    "final_checks": {
+      "runner_end_fidelity": 217,
+      "runner_feedback_hud": 228,
+      "runner_inrun_art": 292,
+      "runner_guidance_hud": 320,
+      "cosmetic_target_ui": 366,
+      "runner_repeat_play_ui": 40
+    }
+  },
+  "visual_review": {
+    "candidate": "candidate-r8.json",
+    "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+    "reviewer": "/root/design_critique",
+    "accepted": 58,
+    "scope": "44 catalogue views and 14 supplemental desktop/430px/360px views. Contact sheets and changed/uncertain native originals inspected.",
+    "findings": "No remaining scoped clipping, panel-rim collisions, typography, reward alignment, or whole-page-fit defects.",
+    "limitations": [
+      "Static browser simulation",
+      "Physical device, animation, and actual input behavior not accepted by this review"
+    ]
+  },
+  "comparison": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/comparison/index.html",
+    "sha256": "6988b32c59daa20650305902a9cfe6230ca19b27d485cc05127633ed4411113d",
+    "reference_current_comparisons": 8,
+    "full_originals": 20,
+    "boards": [
+      "phone-home-reference-vs-current.png",
+      "phone-daily-results-reference-vs-current.png"
+    ]
+  },
+  "import_reuse": {
+    "verified_assets": 739,
+    "asset_reimports": 0,
+    "elapsed_seconds": 5.038
+  },
+  "cleanup": {
+    "at": "2026-10-22T22:11:11.900654+00:00",
+    "preview_engine": "Stopped by CUA navigation to inert page, then tab closed; touch/device overrides cleared.",
+    "guard_stop_state": {
+      "stop": false
+    },
+    "storage_free_bytes": 17739472896,
+    "storage_cleanup": "Skipped, at least15GB available.",
+    "retained": "All original captures, references, source, failed attempts, logs, recipes, exports and warm imports; no deletion.",
+    "visual_archive": "New media Drive upload pending; canonical CURRENT unchanged.",
+    "server_pid": 91663,
+    "server_state": "SIGTERM after engine stop",
+    "guard_pid": 91816,
+    "guard_state": "Exited automatically after observed renderer exited; TERM found no process",
+    "guard_end": {
+      "reason": "Observed QA renderer exited; stop watcher",
+      "utc": "2026-10-22T22:11:05.303201+00:00",
+      "renderer_pid": 91682,
+      "engine_stop_requested": false
+    }
+  },
+  "attempt_note": "Inert QA control page overwritten after build; review caught mismatch. Preserved override and restored exact unchanged tool recipe bytes; source/PCK/production HTML/captures unchanged. Receipt retained in export.",
+  "limitations": [
+    "Static Chrome desktop and touch simulations, not physical-device or motion/input acceptance",
+    "No deployment or full pre-push/device/billing gate claimed",
+    "New visual media Drive archive pending; all local originals retained"
+  ],
+  "next_step": "Owner reviews final saved comparisons; no new automated work or release."
+}

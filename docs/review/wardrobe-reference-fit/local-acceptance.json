@@ -1,0 +1,116 @@
+{
+  "status": "locally_complete_ready_for_owner_review",
+  "completed_at": "2026-10-24T18:54:38.910370+00:00",
+  "verified_milestones": 4,
+  "total_milestones": 4,
+  "local_completion_percent": 100,
+  "source": {
+    "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+    "runtime": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+    "export_source": "6a5e9491f499dc218449914868db040d73f7815cc1b770cd286a0ffdb17ee050",
+    "scope_hashes": {
+      "scripts/ui/customize_premium.gd": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+      "scripts/ui/wardrobe_category_surface.gd": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+      "scripts/shaders/wardrobe_card_portrait.gdshader": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+      "tests/menu_composition_fidelity_test.gd": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+      "tests/wardrobe_preview_flow_test.gd": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6"
+    },
+    "git_diff_sha256": "5b8e77a6e812e9b5dd979e1cfcff26ee0938d7c9a009d638e96d34bb51258e84",
+    "note": "Diff vs historicalHEAD includes existing edits. source-before contains exact3runtime files at turnstart; capture-request binds this turn3runtime deltas. Dirty/untracked preserved.",
+    "turn_runtime_diff_sha256": "7623223a1cdff5a1bc85b7135de431be00513bc5b6635183fd0858b8fbe67a74"
+  },
+  "pack_sha256": "2372b7cec360f8390583a294ac1e484adadc1742b7630d95369724ca9740affa",
+  "implementation": [
+    "Shared snowy ivory enclosure on phone and desktop",
+    "Inset selected tabs, separate lower divider, compact carousel/footer spacing",
+    "Portrait-cover art, larger readable phone cards, whole-word labels and preserved full detail names",
+    "Single-line Trying on + Reset; per-item Equip action retained",
+    "Native arrow artwork with44px phone hit targets; selected coral inset independently"
+  ],
+  "evidence": {
+    "checks.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/checks.json",
+      "sha256": "c8cd88b208fb28e728aa3d2e58e2b8e6d43d0af0509b88104bf5085d825abd34"
+    },
+    "source-identity.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/source-identity.json",
+      "sha256": "b4de3180f34a41d9a995716b35fe6c79c6e05d4dbad45f2652e459f73d6fd10b"
+    },
+    "phone-review.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/phone-review.json",
+      "sha256": "9be888ab99acec779b7fe34e206b88c07482cbd3f19706d2295c52e75435762e"
+    },
+    "desktop-review.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/desktop-review.json",
+      "sha256": "4298b400baec565a42082051053e738fb15323b3a86c0db615666e3b7c03c6b1"
+    },
+    "other-review.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/other-review.json",
+      "sha256": "095af8a6b375ae15c34a015ff575735104e36d4a40738f25a4efccbe109be576"
+    },
+    "comparison-review.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/comparison-review.json",
+      "sha256": "68c2210814b87be9cf23159bbc1cc5527fbd5d77f7f7ac86a0fff33e165baa4b"
+    },
+    "cleanup.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/cleanup.json",
+      "sha256": "434bd6796d1d935868dd7ac37f0e230ec4335f671c615ed50f0be48c86964839"
+    },
+    "final-cleanup.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/final-cleanup.json",
+      "sha256": "2adead0164f0c397e8d6bf9870b15c0e84d2fa775ca6d8d06fbddc66b8aa65a1"
+    }
+  },
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/manifest.json",
+    "pages": 67,
+    "fresh_views": 134,
+    "pending_views": 0,
+    "sha256": "b6601481113b1c6d66106abdd9558b0dc48f3a483c0349eed2df250bb105ad6a"
+  },
+  "comparison": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/index.html",
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+    "changed": false
+  },
+  "actual_checks": {
+    "headless_composition": 1012,
+    "preview_flow": 170,
+    "windowed_touch_composition": 711,
+    "assertions_passed": 1893,
+    "failed": 0,
+    "skipped": 0,
+    "design_kit": "pins/contrast passed",
+    "whitespace": "passed",
+    "silent_export": "passed",
+    "full_pre_push": false
+  },
+  "attempts": [
+    "Native layout corrections recorded under checks; earlier assertions failed honestly and were fixed",
+    "r1 browser touch spacing rejected; two frames preserved",
+    "r2 word-wrap rejected;33phone+4desktop frames preserved",
+    "r3 phone arrow clip rejected;fiveframes preserved",
+    "Capture helper60sec timeout;42completedphone frames retained; resumed missing views only",
+    "Two commands used systemPython withoutPillow; rerun usingbundledruntime;no captures repeated for dependencyerror"
+  ],
+  "limitations": [
+    "Browserphone430x932 touch simulation with24logical inset on eachside; not physicaliPhone safe-area proof",
+    "Approvedreference samples/outfits/prices differ; compactfooterownerrequested; carouselarrowsresponsiveaddition; overlaysaspectnormalizedexplicitly",
+    "Two-pixel neighboring-card hint retained on one scrolled phone page",
+    "No release, billing, physicaldevice or fullprepush certification; productionunchanged",
+    "QAoriginals/rejectedframes/comparisons retained locally pendingDrivepreservation; archiveCURRENTunchanged"
+  ],
+  "cleanup": {
+    "bounded_batches_complete": true,
+    "available_bytes_final": 19758317568,
+    "current": "build/wardrobe-reference-fit/export-r4",
+    "fallback": "build/wardrobe-reference-fit/export-r3",
+    "native_restore": "build/owner-playtest-fixes-20261023/native-retry-project",
+    "unproven_files": "retained;see cleanupreceipts",
+    "active_owned_processes": "none",
+    "browser": "ownedChromeclosed;emulationcleared;server/watchersended",
+    "new_unique_evidence": "retainedpendingDrivepreservation"
+  },
+  "next": "Owner visual review of local correction; separate authorized analytics release remains queued; no autonomous new variants or recaptures."
+}

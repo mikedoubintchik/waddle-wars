@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "cwd": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "environment": {
+    "python": "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "godot": "/Applications/Godot.app/Contents/MacOS/Godot",
+    "expected_godot_version": "4.7.1.stable.official.a13da4feb",
+    "node_path_prefix": "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin",
+    "preserve_HOME_TMPDIR": true,
+    "secret_values_included": false,
+    "invocation_note": "Each stages[].argv is an executable argument list for subprocess.run(...,cwd=cwd,check=True), with output redirected to its new log path using exclusive creation. ios-archive/ios-ipa argv launch exact helper after resolving new receipt hashes in Python; never shell-interpolate secrets or unresolved placeholders."
+  },
+  "stages": [
+    {
+      "id": "gallery-prepare",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_export.py",
+        "prepare",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-export"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-prepare.log",
+      "requires": [
+        "final runtime freeze; affected checks passed",
+        "fresh gallery-export absent"
+      ],
+      "outputs": [
+        "manifest.json",
+        "project/",
+        "web/"
+      ]
+    },
+    {
+      "id": "gallery-build",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_export.py",
+        "build",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-export",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--silent"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-build.log",
+      "requires": [
+        "gallery-prepare exit0"
+      ],
+      "outputs": [
+        "build.json",
+        "serial-import.json",
+        "web/index.pck",
+        "web-import-profile-pack.json",
+        "web-pack-memory.json"
+      ],
+      "gate": "Import exit0, no error diagnostics, exact project restoration, profile pack verification and helper pin. Silent offline visual QA only; root performs required final focused capture/review before proceeding."
+    },
+    {
+      "id": "ordinary-web",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-candidate",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ordinary-web.log",
+      "requires": [
+        "Final source frozen; affected local checks passed",
+        "Fresh web-candidate absent",
+        "Node available in PATH"
+      ],
+      "outputs": [
+        "candidate-source.json",
+        "candidate-artifacts.json",
+        "export-receipt.json",
+        "serial-import.json",
+        "web-import-pack-receipt.json",
+        "pack-memory-receipt.json",
+        "build/index.html",
+        "build/index.pck",
+        "build/index.pck.partN",
+        "build/index.pck.parts.json"
+      ],
+      "gate": "Ordinary production HTML/audio, no QA bridge, import/export diagnostics clean, exact part reassembly and source/tool/import-sidecar continuity. Actual browser smoke remains separate. Local final gallery acceptance is required before remote publication, not before creating this ordinary local candidate."
+    },
+    {
+      "id": "android-signed-build",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py",
+        "build",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r3",
+        "--jdk",
+        "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+        "--bundletool",
+        "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--android-sdk",
+        "/Users/ninja/Library/Android/sdk",
+        "--python",
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "--version",
+        "1.1.0",
+        "--build-number",
+        "47"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/android-signed-build.log",
+      "requires": [
+        "fresh Android destination absent",
+        "at least10GiB free before Android build",
+        "same registered upload identity available",
+        "Sibling android-accepted-20261021-b47-r3-signing-launch.json absent"
+      ],
+      "outputs": [
+        "receipt.json",
+        "project/build/waddle-wars.aab",
+        "project/build/waddle-wars-unsigned.aab",
+        "../android-accepted-20261021-b47-r3-signing-launch.json"
+      ],
+      "gate": "Existing keychain signing wrapper and complete built-in artifact verification; details attached in Android contract."
+    },
+    {
+      "id": "ios-prepare",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py",
+        "prepare",
+        "ios",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5",
+        "--source",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+        "--version",
+        "1.1.0",
+        "--build-number",
+        "47",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--ios-template",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261009-b44/inputs/ios-template.zip",
+        "--ios-template-sha256",
+        "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-prepare.log",
+      "requires": [
+        "fresh iOS destination absent",
+        "same final source freeze as Android/Web"
+      ],
+      "outputs": [
+        "receipt.json",
+        "inputs/ios-template.zip",
+        "project/"
+      ],
+      "gate": "Source copy hash verified; production release config unchanged; iOS accounts enabled, free_offline_mvp, payments disabled."
+    },
+    {
+      "id": "ios-export",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-export.log",
+      "requires": [
+        "candidate state prepared_unbuilt"
+      ],
+      "outputs": [
+        "receipt.json",
+        "logs/import.log",
+        "logs/export.log",
+        "logs/serial-import.json",
+        "project/build/ios/"
+      ],
+      "gate": "Fresh serial import with exact settings restoration; native template/plugin/input verification, generatedUID metadata frozen, export state exported_unverified."
+    },
+    {
+      "id": "ios-create-archive-run",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-c",
+        "import pathlib,stat; p=pathlib.Path('/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3'); p.mkdir(mode=0o700,exist_ok=False); assert stat.S_IMODE(p.stat().st_mode)==0o700"
+      ],
+      "requires": [
+        "archive-r3 absent"
+      ],
+      "gate": "Create only new owned outside-checkout directory mode0700. Do not precreate candidate destinations.",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-create-archive-run.log",
+      "outputs": []
+    },
+    {
+      "id": "ios-archive",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-c",
+        "import os,json,hashlib,pathlib\ndef sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nargv=['/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14', '/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py', 'archive', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3', '--receipt-sha256', 'RESOLVE_FROM_NEW_RECEIPT', '--source-sha256', 'RESOLVE_FROM_NEW_RECEIPT', '--team-id', 'V8MBW2V2C2', '--certificate-sha1', 'FDD4551BC510B9A31794CDA660864E324B883712', '--certificate-sha256', '7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc', '--installed-profile', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision', '--profile-sha256', '61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2', '--cms-helper', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms', '--cms-helper-sha256', 'c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f', '--xcodebuild', '/usr/bin/xcodebuild']\nargv[argv.index('--receipt-sha256')+1]=sha('/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/receipt.json')\nargv[argv.index('--source-sha256')+1]=json.loads(pathlib.Path('/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/receipt.json').read_text())[\"source_sha256\"]\nos.execv(argv[0],argv)"
+      ],
+      "resolved_helper_argv_template": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+        "archive",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3",
+        "--receipt-sha256",
+        "<sha256 of NEW candidate/receipt.json after export>",
+        "--source-sha256",
+        "<NEW candidate receipt source_sha256>",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--certificate-sha1",
+        "FDD4551BC510B9A31794CDA660864E324B883712",
+        "--certificate-sha256",
+        "7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc",
+        "--installed-profile",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+        "--profile-sha256",
+        "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-archive.log",
+      "requires": [
+        "iOS export receipt frozen; source matches accepted final freeze",
+        "archive run exists mode0700"
+      ],
+      "outputs": [
+        "archive-invocation.json",
+        "archive-verification-receipt.json",
+        "WaddleWars-build47.xcarchive"
+      ],
+      "gate": "Strict existing signer/profile/template/plugin/capability checks and full signed-archive verification. Manual signing; no automatic provisioning;2 Xcode jobs."
+    },
+    {
+      "id": "ios-ipa",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-c",
+        "import os,json,hashlib,pathlib\ndef sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nargv=['/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14', '/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py', 'ipa', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3', '--archive-receipt-sha256', 'RESOLVE_FROM_NEW_RECEIPT', '--cms-helper', '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms', '--cms-helper-sha256', 'c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f', '--xcodebuild', '/usr/bin/xcodebuild']\nargv[argv.index('--archive-receipt-sha256')+1]=sha('/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/archive-verification-receipt.json')\nos.execv(argv[0],argv)"
+      ],
+      "resolved_helper_argv_template": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+        "ipa",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3",
+        "--archive-receipt-sha256",
+        "<sha256 of NEW archive-verification-receipt.json>",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ],
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-ipa.log",
+      "requires": [
+        "archive state ios_archive_verified_offline and matching verification receipt"
+      ],
+      "outputs": [
+        "ipa-invocation.json",
+        "ipa-verification-receipt.json",
+        "ipa-export/waddlewars.ipa"
+      ],
+      "gate": "Strict IPA/PCK/signer/profile verification; export only, never upload. manageAppVersionAndBuildNumber=false; uploadSymbols=false."
+    }
+  ],
+  "ios_signing": {
+    "team_id": "V8MBW2V2C2",
+    "certificate_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+    "certificate_sha256": "7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc",
+    "installed_profile": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+    "profile_sha256": "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+    "profile_uuid": "c3bb1e5e-1a26-4c73-adca-9a7640144116",
+    "cms_helper": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+    "cms_helper_sha256": "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+    "ios_template": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261009-b44/inputs/ios-template.zip",
+    "ios_template_sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5",
+    "xcodebuild": "/usr/bin/xcodebuild",
+    "automatic_provisioning": false,
+    "new_key_profile": false,
+    "xcode_archive_flags": [
+      "-configuration",
+      "Release",
+      "-destination",
+      "generic/platform=iOS",
+      "-jobs",
+      "2",
+      "CODE_SIGN_STYLE=Manual",
+      "DEVELOPMENT_TEAM=V8MBW2V2C2",
+      "CODE_SIGN_IDENTITY=FDD4551BC510B9A31794CDA660864E324B883712",
+      "PROVISIONING_PROFILE_SPECIFIER=c3bb1e5e-1a26-4c73-adca-9a7640144116"
+    ]
+  },
+  "android_signing": {
+    "signing_transport": "jarsigner_child_environment_only",
+    "caller_password_required": false,
+    "direct_p12_vault": false,
+    "existing_signing_receipt": "/Users/ninja/Library/Application Support/WaddleWarsSigning/com.blubberandbyte.waddlewars/android-upload-v1/receipt.json",
+    "keychain_helper": "/Users/ninja/Library/Application Support/WaddleWarsSigning/com.blubberandbyte.waddlewars/android-upload-v1/keychain-helper",
+    "secret_transport": "Existing Swift helper obtains password and passes WADDLE_WARS_UPLOAD_PASSWORD only to signing child; jarsigner consumes -storepass:env / -keypass:env. Never print password or pass in argv.",
+    "upload_certificate_sha256": "da9bed80c6e6c1b4e9067a709560b25afc1c60152500d09827cc94d6dea07400",
+    "certificate_flag": "Wrapper verifies registered signing receipt and passes --upload-certificate-sha256 to exporter/verifier automatically.",
+    "bundletool_sha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+    "cache_policy": "New candidate creates its own gradle-user directory. No previous candidate Gradle/import cache reuse, resume or space override supported.",
+    "success_receipts": [
+      "android-accepted-20261021-b47-r3/receipt.json",
+      "android-accepted-20261021-b47-r3-signing-launch.json"
+    ],
+    "success_state": "android_upload_artifact_verified_offline",
+    "store_ready": false,
+    "prior_artifact_sha256": "6a7f403da19e026b7e94f4ef54a69cd08299dbf1bca6643a6bf1808fbaf87ef2",
+    "prior_artifact_is_new_proof": false,
+    "recipe_basis": "Prior native plan plus completed b47 receipt/signing launcher and current helper contract; android-build.log records success but not literal original argv.",
+    "reviewer": "/root/release_import/mobile_equipment_review"
+  },
+  "cache_reuse": {
+    "supported": [
+      "Production web and gallery prepare use cp -cR for source directories on macOS; no manual duplicate is needed.",
+      "Existing exact Godot binary, reviewed iOS template ZIP, installed signing identities/profile, Android SDK/JDK/bundletool remain reused. The new Android candidate gets its own gradle-user directory.",
+      "Existing unchanged passing tooling/policy evidence need not be rerun merely for rebuild; affected runtime checks and final artifact/browser verification remain required."
+    ],
+    "unsupported": [
+      "No existing helper exposes prior .godot import-cache transplant or bypass-import flag. Native preparation copies source and built-in import must run.",
+      "Xcode distribution helper requires fresh DerivedData, archive, result bundle and verification paths; do not copy old DerivedData into the new run.",
+      "Do not overwrite/rebind old candidate receipts, splice old PCKs, bypass serial import, modify template/plugin bytes, or adopt earlier failed exports as new evidence.",
+      "Android signed helper rejects existing candidate or sibling signing-launch receipt, and does not expose cache-reuse/resume. Do not precreate candidate or transplant prior gradle-user."
+    ],
+    "proof": "Helper code contracts and successful invocation receipts listed in evidence; serial-import settings restored exactly before each export."
+  },
+  "dynamic_receipt_bindings": [
+    {
+      "consumer": "ios-archive --receipt-sha256",
+      "value": "SHA256 of new ios-release-20261021-b47-r5/receipt.json after successful export"
+    },
+    {
+      "consumer": "ios-archive --source-sha256",
+      "value": "source_sha256 from that same new export receipt; coordinator verifies against new accepted native source freeze"
+    },
+    {
+      "consumer": "ios-ipa --archive-receipt-sha256",
+      "value": "SHA256 of new ios-archive-20261021-b47-r3/archive-verification-receipt.json after archive acceptance"
+    },
+    {
+      "consumer": "iOS account/release acceptance and release-candidate report",
+      "value": "Rebind new candidate receipt/source, IPA file, IPA invocation and IPA verification path/hash. Carry unaffected evidence only with explicit source continuity; do not relabel blocked simulator gameplay or waived physical tests passed."
+    },
+    {
+      "consumer": "Android release acceptance",
+      "value": "Use new candidate receipt, sibling signing-launch receipt, verifier results and AAB hashes emitted by build wrapper, never previous AAB hash."
+    },
+    {
+      "consumer": "ordinary Web smoke/promotion acceptance",
+      "value": "Use new candidate-source runtime fingerprint/release_identity/build_id, candidate-artifacts file hashes and new browser receipt."
+    },
+    {
+      "consumer": "gallery review",
+      "value": "Use final new plan ID and new manifest/build/PCK/source hashes. Preserve accepted unchanged views only under gallery source-dependency rules; changed Results require focused capture and review."
+    }
+  ],
+  "outputs": {
+    "ios_candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5",
+    "ios_archive": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3",
+    "android_candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r3",
+    "ordinary_web": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-candidate",
+    "gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-export"
+  },
+  "assignment": "WW-REL-ERROR-FIX-FINAL-REBUILD",
+  "status": "draft_awaiting_final_source_and_local_checks",
+  "created_utc": "2026-10-21T14:40:43.592850+00:00",
+  "execution_performed": false,
+  "predecessor": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/rebuild-recipe.json",
+  "source": {
+    "prior_runtime_fingerprint": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+    "new_runtime_fingerprint": null,
+    "new_native_source_sha256": null
+  },
+  "storage": {
+    "cleanup_trigger_bytes": 15000000000,
+    "android_minimum_reserve_bytes": 10737418240,
+    "web_minimum_reserve_bytes": 6442450944,
+    "policy": "Cheap free-space before/after stages. Below15GB permits bounded proven-cache cleanup, not repeated blind scans. Retain one warm cache/platform; preserve source/artifacts/media/saves. Reserve constraints remain hard. Root owns storage decisions."
+  },
+  "required_after_build": [
+    "Exact PCK/AAB release_scope membership including convertedscene/material copies",
+    "Final native full-quality guest/run/retry/save/no-payments observations",
+    "Fresh finaliOSaccountaudit with truthfulscope",
+    "Frozen-source finalgallery review",
+    "Ordinaryweb test and stagedremotetest beforepromotion"
+  ],
+  "ordering": [
+    "android-signed-build",
+    "ios-prepare",
+    "ios-export",
+    "ios-create-archive-run",
+    "ios-archive",
+    "ios-ipa",
+    "ordinary-web",
+    "gallery-prepare",
+    "gallery-build"
+  ],
+  "log_directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021",
+  "recommended_serial_order": [
+    "android-signed-build",
+    "ios-prepare",
+    "ios-export",
+    "ios-create-archive-run",
+    "ios-archive",
+    "ios-ipa",
+    "ordinary-web",
+    "gallery-prepare",
+    "gallery-build"
+  ]
+}

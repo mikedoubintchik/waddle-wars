@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-10-25T02:26:32.544518+00:00",
+  "count": 65,
+  "target": 100,
+  "unique_comment_ids": 65,
+  "baseline": 12,
+  "new_comments": 53,
+  "all_new_proofs_present": true,
+  "latest_batch": [
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0pojsuabo/",
+      "copy": "Got it. Since repeated raids only apply the relationship penalty once per turn, what stops me raiding the same kingdom as many times as possible before ending the turn? Does the loot run out, or is there another cost that makes the second raid less attractive?",
+      "topic": "Diplomacy repeated raid incentive follow-up",
+      "observation": "Developer clarified peace permits financial raids. Full rules read: repeated raid relationship penalty does not accumulate within turn. Asked depletion/action-cost constraint; parent19rm0nvosra2q.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-062-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:21:09.071Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/19rm0r9n1szyd/",
+      "copy": "The landscape print tossed on the floor to make room for the first framed paperclip got me. Such a small change to the workshop, but it already makes Astra\u2019s priorities feel a bit wrong. More little changes like that as production grows would be fun.",
+      "topic": "Astra environmental storytelling",
+      "observation": "Played opening, made20 clips, saw first-customer milestone and robot framingpaperclip with displaced landscape print on floor. Screenshot astra-first-paperclip-playtest-20261024.png. Observation about actual scene, no later-game claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-063-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:22:04.083Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/19rm0tbep3nkw/",
+      "copy": "Got 99 on a 4-hour trip from Utsunomiya toward Nagoya: 3h 59m. The target and actual time side by side are clear. \u201c1 min too near\u201d reads a little oddly, though; \u201c1 min under target\u201d would fit the time-based guessing better.",
+      "topic": "TabiPin result wording",
+      "observation": "Played Utsunomiya area4h target, pinned nearNagoya, watched train journey, result3h59min99/100A1mintoo near. Screenshot tabipin-route-result-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-064-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:23:21.034Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekz7a/rooftop_balancing_game/19rm0xmsmgblw/",
+      "copy": "The red X when a seat overlaps another guest is helpful. The animal icon beside the seated count took longer to figure out: I wasn\u2019t sure whether it meant the guest I was placing or the one after. A small \u201cNext\u201d label would help me plan around the bears.",
+      "topic": "One More Chair guest preview clarity",
+      "observation": "Played five guest placements, saw red X on overlapping ghost at660 and roof tilt afterbear. HUD animal icon beside count lacked label and didnot match guestinflight on screenshots. No completed12-guest claim. Evidence one-more-chair-playtest-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-065-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:26:02.015Z"
+    }
+  ],
+  "inbox_reply_handled": {
+    "reply_id": "19rm0nvosra2q",
+    "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0nvosra2q/",
+    "parent_id": "19rlycwclv6io",
+    "copy": "A peace treaty only stops invasions not raids. Raids are designed for financial gains are are a separate action from actual invasions",
+    "status": "answered",
+    "checked_at": "2026-10-25T02:26:32.544518+00:00",
+    "authored_reply_url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0pojsuabo/",
+    "authored_text": "Got it. Since repeated raids only apply the relationship penalty once per turn, what stops me raiding the same kingdom as many times as possible before ending the turn? Does the loot run out, or is there another cost that makes the second raid less attractive?",
+    "next_action": "Monitor for explanation of raid repetition costs."
+  },
+  "karma": {
+    "post": 1,
+    "comment": 9,
+    "total": 10,
+    "previous_comment": 5,
+    "attribution": "Unknown; other account activity present."
+  },
+  "goal_status": "active",
+  "remaining": 35
+}

@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-PLAYTEST-WARDROBE",
+  "revision": "visual-menu-review-r1",
+  "reviewer": "/root/playtest_wardrobe",
+  "updated_utc": "2026-10-23T21:35:38.622172+00:00",
+  "status": "complete",
+  "overall_disposition": "accept_14_menu_views_with_non_blocking_observation",
+  "scope": {
+    "routes": [
+      "main_menu",
+      "base_camp",
+      "missions",
+      "account",
+      "signin",
+      "account_name",
+      "loader"
+    ],
+    "orientations": [
+      "desktop",
+      "mobile"
+    ],
+    "expected_views": 14,
+    "reviewed_views": 14,
+    "review_progress_percent": 100
+  },
+  "candidate": {
+    "gallery_runtime_fingerprint": "cfd12c49ba9a4bd7380e2da3b1192949bcd28860bc5f52a34ec5b71aaacba529",
+    "export_source_fingerprint": "afe5d434b579f3ae25a22ad536b3a378c44c63a4a6eb8eff2f455134ed4e4ded",
+    "pack_sha256": "b17269a835177d6c4704d88413f6e46e9ec03982244e0e2962699695b2b6adc4",
+    "identity_note": "Different source fingerprint scopes intentional, confirmed by coordinator; PCK matches all reviewed sidecars."
+  },
+  "method": "Read-only inspection of final full original screenshots against hash-verified exact saved references as shown in accepted prior full-page side-by-side pairs, plus accepted prior game captures. No new captures, engine, browser or runtime/test changes. Supplemental same-state Home capture distinguishes seeded reward state from default Home.",
+  "prior_manifest": {
+    "path": "qa_shots/design-system-rollout-20261023/gallery/manifest.json",
+    "sha256": "523a16b79afc26c19f307807823d9a604ff7e6bdf13a55f00a95be51208b34a6",
+    "bytes": 498817
+  },
+  "supplemental_comparison": {
+    "desktop_home_target": {
+      "path": "qa_shots/typography-polish-20261022/supplemental/desktop/home_target.jpg",
+      "sha256": "111f2cbd10d6cb4e204afd3e94162f04e9bff672ca15c5bd552b7e3b30429c42",
+      "bytes": 273574
+    },
+    "daily_entry_reference": {
+      "path": "qa_shots/owner-playtest-fixes-20261023/references/daily-entry-desktop.png",
+      "sha256": "d9ab9399850bc10f649beae3835d73607ab8f6ca336d368d9d04120cc6cca25c",
+      "bytes": 152285
+    },
+    "note": "Both target-state images show 270 fish/Cozy Beanie/80 fish to go. Current third explanation row uses extra height; optional Home wordmark becomes ~88x50px versus ~146x80px prior. Functional text/buttons remain readable; no new scope proposed.",
+    "daily_entry_phone_reference": {
+      "path": "qa_shots/owner-playtest-fixes-20261023/references/daily-entry-phone.png",
+      "sha256": "bac94f877b32c351d2593153ea247b54619beafd8a630958faf8baf96ccaf224",
+      "bytes": 127204
+    }
+  },
+  "entries": [
+    {
+      "route": "main_menu",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/main_menu.jpg",
+        "sha256": "8c2b933aaacd08b42442f8285ede67a5ac3d49e5bfb8fcb2f18bc7b071933532",
+        "bytes": 323402
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/main_menu.json",
+        "sha256": "665821851d306850710a24b886f0c9bd9b9f4e16e13ca9ac0ccb993e9492f6db",
+        "bytes": 3321
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-main_menu.png",
+        "sha256": "e3b416110fa6717274ea3e7a879d53c11b7d99b7288182f4b39c5e9fe27e01bf",
+        "bytes": 2585050
+      },
+      "reference_source": "art_src/ui/menu/waddle_wars_menu_rethink_landscape_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-main_menu.jpg",
+        "sha256": "22a5037181fb0d95f58b1e789b9d3ff832db047b05299afca7bfc8849b9605b6",
+        "bytes": 194801
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-main_menu.jpg",
+        "sha256": "bd010a439a37fb5ff2aaf4c1655ef8832d728f4b56225326ca526e8e7c56c1a5",
+        "bytes": 358971
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:00.537Z",
+      "note": "Daily title, 1,200 m finish, Daily: fixed course \u00b7 Run: endless, and Play are readable within opaque ivory. Next Objective and navigation remain enclosed. Seeded Cozy Beanie reward state compresses optional logo; same-state prior comparison records smaller current logo as non-blocking hierarchy tradeoff."
+    },
+    {
+      "route": "base_camp",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/base_camp.jpg",
+        "sha256": "3aecccc0b6cf1eed130eb2c0fdc4aa05f9f895992283705617ed66371bbdc992",
+        "bytes": 332231
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/base_camp.json",
+        "sha256": "acc537f5f7e2f86a555b6d8d5cfcf3662b87586e1f62aaa959ff247d04f457e9",
+        "bytes": 3320
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-base_camp.png",
+        "sha256": "cfe7b376384799eb12f2c7538d7411c303a2d3806457862981fc5aa49bd6d9e9",
+        "bytes": 2398265
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/base_camp_desktop_v3.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-base_camp.jpg",
+        "sha256": "14f1eddedf2ce033eb3a7505a3eb717e89308113984cf4046851a4017a232e24",
+        "bytes": 196011
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-base_camp.jpg",
+        "sha256": "c980cd2205c8bd421bea2eded96b5dc42eb6dcb16ccc1ddad6284ce33aba026d",
+        "bytes": 360257
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:02.298Z",
+      "note": "Wooden ice title, guest/sign-in row, six destination actions and currency match accepted hierarchy; labels/icons enclosed and no clipped bottom action."
+    },
+    {
+      "route": "missions",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/missions.jpg",
+        "sha256": "0f193b3d48bf25025cc0860ca531665f67df226b4d261576d6e8edbc8a2dee0a",
+        "bytes": 327888
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/missions.json",
+        "sha256": "ba8f5845ea3d6ae09e236115531030adf4a7c8490bd5c12eab219f8013c9e51c",
+        "bytes": 3319
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-missions.png",
+        "sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+        "bytes": 2431896
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/missions_desktop_v4.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-missions.jpg",
+        "sha256": "a18cbc43264c567954b697ef7f32d1f3c31c1ee9a135e17ba0982f8503b57d3c",
+        "bytes": 192398
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-missions.jpg",
+        "sha256": "22b7556a806c9e361e0f25b67a5bac6197f5c2b24f44fc66420d51fb8c3d92eb",
+        "bytes": 357118
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:04.758Z",
+      "note": "Navy title variant, illustrated map and three goal cards match accepted composition. Actual goals use 600 m, 80 fish, obstacle jumps; zero progress is fixture data. Wrapped jump goal, board reward and Run Now remain contained."
+    },
+    {
+      "route": "account",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/account.jpg",
+        "sha256": "20577f53033bce8d30ea63cfd33270e8984c1777d83027c1ae155b05aa1822fa",
+        "bytes": 279457
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/account.json",
+        "sha256": "e11331c0149e13fede645332386045354c800886616f7021b408e513a8ee3cd9",
+        "bytes": 3324
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-account.png",
+        "sha256": "8d9d19942715447d696b280815983dc8815b9265115b1ce0da62702c52c3bf7a",
+        "bytes": 2323133
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/account_desktop_v4.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-account.jpg",
+        "sha256": "68b0b950e2c3e7a4ee7fceed6b9f371bc34303fec46994d402fa8ae6b48d012d",
+        "bytes": 162966
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-account.jpg",
+        "sha256": "655921f30cdcb8002e416aa0f42cd85092008d70a8ac5f9c50aa309806de3ceb",
+        "bytes": 312977
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:06.264Z",
+      "note": "Ice/navy Account title, notebook statistics and privacy actions preserve accepted layout. Sign-in could not open / Retry Sign In is the captured offline QA state, not live authentication proof. Updated fixture statistics fit."
+    },
+    {
+      "route": "signin",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/signin.jpg",
+        "sha256": "ae1a37f8273f5e8e7f34ccf738ae2da8d8debb240bad51235140baab8200880e",
+        "bytes": 203244
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/signin.json",
+        "sha256": "a1fdc781b01a3ce78a6d45a008d02153ee541b356272e2b0c0929b081271c2a1",
+        "bytes": 3409
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-signin.png",
+        "sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+        "bytes": 1895799
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v4/signin_desktop_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-signin.jpg",
+        "sha256": "71cab42ea9538c32311630b95f0870dba9acff2555d5df2a69974c82b5840c4b",
+        "bytes": 120191
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-signin.jpg",
+        "sha256": "ad6ac1b6060b5660f32f8eb280c635dcbfc21760772fd63c7ea29c3dce0b2c67",
+        "bytes": 228883
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:07.523Z",
+      "note": "Keep Your Progress prompt preserves readable navy heading/body, blue storage note, coral Sign In to Save and ivory Not Now. Floating avatar and snow remain intact; no clipped content."
+    },
+    {
+      "route": "account_name",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/account_name.jpg",
+        "sha256": "8681d56ffabe542bce85f250b49320481f0eb27e9bfa347f2f195d10735dac50",
+        "bytes": 178416
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/account_name.json",
+        "sha256": "bfc99238c557dbfddb83f9b96e18fd72df26223ce4bb46ee45ed79b3a2b69641",
+        "bytes": 3418
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-account_name.png",
+        "sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+        "bytes": 1797907
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/account_name_desktop_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-account_name.jpg",
+        "sha256": "630217eb4457e8d7cce70b528042b47ae67fa88be3cbca535544249acd3966ad",
+        "bytes": 100952
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-account_name.jpg",
+        "sha256": "cbf3b78cbfde9c63a9ccd2d3ea1c9c4ba704f03a063450c7b068e31b3d0599f6",
+        "bytes": 196268
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:27:08.743Z",
+      "note": "Name prompt preserves readable heading, body, focused name input, character guidance and two actions. All enclosed; no name submitted."
+    },
+    {
+      "route": "loader",
+      "orientation": "desktop",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/loader.jpg",
+        "sha256": "ffc95b274b6155cdecb99bfadb903a262518def6587973030313ee58a1b973e5",
+        "bytes": 237846
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/desktop/loader.json",
+        "sha256": "d5725fea48316a8488d8b2e0c0999c7fb3a727e532b4df296cc342f3c6db542c",
+        "bytes": 3450
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/desktop-loader.png",
+        "sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+        "bytes": 2159980
+      },
+      "reference_source": "art_src/ui/menu/loader_theme_v2.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/desktop-loader.jpg",
+        "sha256": "fdcf4f8efaf81e9a5d4c32ed002d4e65b00c29c44efbe9e57e6f2489e9ceabe8",
+        "bytes": 144200
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/desktop-loader.jpg",
+        "sha256": "1e871d77ea601e3387fa6af3f3927ae0d3292f20cd50fdf0f63cb56e366789bd",
+        "bytes": 265799
+      },
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "capture_utc": "2026-10-23T21:28:25.804Z",
+      "note": "Existing wooden wordmark, snow panel, runner art, loading bar and Packing extra fish copy match accepted geometry. Held loader fixture is visual evidence only, not performance proof."
+    },
+    {
+      "route": "main_menu",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/main_menu.jpg",
+        "sha256": "9d299ae55097be14c7acd28c9e4d781dfe0014221a1deffaf6565083fb702a64",
+        "bytes": 159993
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/main_menu.json",
+        "sha256": "b3bcab1336e61c6b0f67326a876f69dcb83931b6521002e87e437df303dd807c",
+        "bytes": 2088
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-main_menu.png",
+        "sha256": "4301c52784462d2af0dcf883ad5a2886ddb8f1ac55dc512abae3c02d2cd4f3de",
+        "bytes": 2425386
+      },
+      "reference_source": "art_src/ui/menu/waddle_wars_menu_rethink_portrait_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-main_menu.jpg",
+        "sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+        "bytes": 85412
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-main_menu.jpg",
+        "sha256": "17edcc65f2058990038389d006162a42639de35320990b5399cddb940fa409cb",
+        "bytes": 286877
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:23:50.383Z",
+      "note": "Default phone Home (no chosen reward target) preserves large ice wordmark, illustrated hero and coral Run action. Daily title, 1,200 m finish, Daily: fixed course \u00b7 Run: endless, and Play remain readable and enclosed. All three navigation destinations visible; no clipping or scrollbar."
+    },
+    {
+      "route": "base_camp",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/base_camp.jpg",
+        "sha256": "26c5c2217f2456d3b9ffea85462ce2c5e5ce20087743b12eb2befaa49f974394",
+        "bytes": 158713
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/base_camp.json",
+        "sha256": "c404e43fadc6c7992512a47d99f59864505ee75e1c8dfdb2fd401198a132f869",
+        "bytes": 2090
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-base_camp.png",
+        "sha256": "c7803f43dd97afa12db39f87ddc4d0ef1921310b33e6fca4f814286c19f50d67",
+        "bytes": 2146198
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/base_camp_portrait_v3.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-base_camp.jpg",
+        "sha256": "4071fd1eec9a2ebd59037343adf2789a19f1261df374d95c524ba0ee4f2af3eb",
+        "bytes": 90081
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-base_camp.jpg",
+        "sha256": "0e021e05492f24618abe9b1602e874f6edbaf852c64d8c68d4d7731b47456cfa",
+        "bytes": 291033
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:32:38.514Z",
+      "note": "Wooden title, guest/sign-in row, six destination actions and currency preserve accepted responsive composition. Labels/icons enclosed; final Feedback action visible."
+    },
+    {
+      "route": "missions",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/missions.jpg",
+        "sha256": "223f3f84ad942b0e68b301dc648494f72f8c28a3bac4d807c9e50be55862225f",
+        "bytes": 156333
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/missions.json",
+        "sha256": "7994f47be676069d011b12a51beba3547b06b385ba77f5c4bcd3a629a8346b33",
+        "bytes": 2089
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-missions.png",
+        "sha256": "93a20efb8ef2fc94801f0b9374214ac132f09f93c0780b95504be6a832477b32",
+        "bytes": 2214539
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/missions_portrait_v3.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-missions.jpg",
+        "sha256": "a8119112df785ebba37b4eff5d5f830b12cc5f88a1f8b54efcba8eda55cf09fb",
+        "bytes": 88624
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-missions.jpg",
+        "sha256": "57e85f5bad8c3f80f4b7313196f75b012b28913fa54241482ef8e2314f1de2d0",
+        "bytes": 285399
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:32:40.365Z",
+      "note": "Navy Missions title, illustrated route map, completed distance/fish goals, obstacle-jump goal and board reward fit. Two completed goals are current QA fixture progress, not an assertion about collection correctness. Run Now remains visible; text stays within ivory."
+    },
+    {
+      "route": "account",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/account.jpg",
+        "sha256": "5ecaaa2ed101dee3992b205cd1b0cf8c143bc8ac13796c67bf89752a3ea53c38",
+        "bytes": 142621
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/account.json",
+        "sha256": "b0bd2741631264e22cd7647ee984f5b9a7681b3f7398596c60aba78132d03fb8",
+        "bytes": 2087
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-account.png",
+        "sha256": "5c41fe4f42a5a582c70644562d94ce006eeff6f4722b490a7fc932d4fa90d41d",
+        "bytes": 2175494
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/account_portrait_v3.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-account.jpg",
+        "sha256": "445370d7b701b726f70525c52c47a2f3741c3477790d24e6166f3a48a9e1d4ff",
+        "bytes": 78900
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-account.jpg",
+        "sha256": "40c2284d3382e4718a7dc53f05583571b7e68c9c4c0974ec18a3645d1ea31d14",
+        "bytes": 267151
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:32:41.539Z",
+      "note": "Account heading, player card, notebook statistics and privacy actions preserve approved phone hierarchy; all content fits. Recorded offline sign-in failure matches prior accepted state and is not a live authentication claim."
+    },
+    {
+      "route": "signin",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/signin.jpg",
+        "sha256": "93fdd4e3f14d32fba24cfcf161568c252a5a0d1918c2744b0b10e03c28df26a4",
+        "bytes": 97493
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/signin.json",
+        "sha256": "aab1e821541bd41661f87cfed1a9312928f2a231122f0114650a9b79c5c2c4bc",
+        "bytes": 2272
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-signin.png",
+        "sha256": "88b19d315c42c9e6dfbda2dcbe1334bca9049140c05597218511eacfd39d1258",
+        "bytes": 1853160
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v4/signin_portrait_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-signin.jpg",
+        "sha256": "d5b4b51db50b32be96179e78c438d7a404436a9def684f00b5b2a2a64e3d8ac6",
+        "bytes": 53185
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-signin.jpg",
+        "sha256": "168bbd804ed5cef30d19710813e4414754511956500b55f122657bb32661266a",
+        "bytes": 195921
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:32:42.625Z",
+      "note": "Two-line heading, wrapped body, blue save warning and both actions are readable and fully enclosed. Current backdrop includes the seeded Cozy Beanie objective; overlay itself matches accepted geometry."
+    },
+    {
+      "route": "account_name",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/account_name.jpg",
+        "sha256": "748101dcf171ff855b377534c2173789aa4ab2545fa269be617da64ed9c2c3db",
+        "bytes": 94835
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/account_name.json",
+        "sha256": "ece6d957094cc80eb2b4eed229f6ff875718e058781786caf7082868417cba1c",
+        "bytes": 2387
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-account_name.png",
+        "sha256": "ab2e2977b4f4c1aca6e90eae79f3d75083250a9337f9393f13c71d07f8a3370f",
+        "bytes": 1722356
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/account_name_portrait_v1.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-account_name.jpg",
+        "sha256": "d575ac69832d21b7d99482eeda5a8b35b62bb39c092e0ea2a1d308bf2365d2da",
+        "bytes": 52608
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-account_name.jpg",
+        "sha256": "0fcc03e4f7cb6c4257352dc7a0a9009eaf3d5637594ebb20ddc012502fcfcc17",
+        "bytes": 177364
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:32:43.863Z",
+      "note": "Wrapped explanation, Guest Explorer input, single-line character guidance and both actions fit the phone prompt. No clipped label; no live account mutation."
+    },
+    {
+      "route": "loader",
+      "orientation": "mobile",
+      "visual_status": "reviewed_no_blocking_issue",
+      "current": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/loader.jpg",
+        "sha256": "a1f92a4a708928db7e1a641b969233db1a228e35f5c5e93203a3cdda4e3b7408",
+        "bytes": 141219
+      },
+      "sidecar": {
+        "path": "qa_shots/owner-playtest-fixes-20261023/originals/mobile/loader.json",
+        "sha256": "33743804c9a458c089fdefa6e022847c4983ead8c4a8f2799d54a25bb830c79f",
+        "bytes": 2528
+      },
+      "reference": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/references/mobile-loader.png",
+        "sha256": "47805c2552816dda352a7e213282d947b4c3df794487022b7db23ae47c2f39f0",
+        "bytes": 2343225
+      },
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/loader_portrait_v3.png",
+      "reference_matches_prior_manifest": true,
+      "accepted_prior": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/captures/mobile-loader.jpg",
+        "sha256": "b9d0360de9c7cf2d11a46f1e04f6803bfdefd1f691b3bad8db5d3f8e7f853dd1",
+        "bytes": 84449
+      },
+      "accepted_prior_matches_manifest": true,
+      "inspected_prior_side_by_side": {
+        "path": "qa_shots/design-system-rollout-20261023/gallery/pairs/mobile-loader.jpg",
+        "sha256": "50eb0723043d6e424b1101601dd2e1b1ff87394be7aaa569da9d9e37acadda10",
+        "bytes": 280700
+      },
+      "canvas_css": [
+        430,
+        932
+      ],
+      "capture_utc": "2026-10-23T21:34:00.865Z",
+      "note": "Floating wooden wordmark and snow-faced loader retain accepted phone composition. Progress/copy stay within panel. Held loader state is visual only."
+    }
+  ],
+  "non_blocking_observations": [
+    {
+      "route": "main_menu",
+      "orientation": "desktop",
+      "issue": "Optional Home wordmark smaller with reward objective visible and expanded Daily explanation.",
+      "disposition": "Accept functional layout; retain honest seeded-state note and smaller-logo observation."
+    },
+    {
+      "route": "customize_first_open",
+      "orientation": "mobile",
+      "issue": "Pre-existing portrait crop leaves sky fill below heads; name/status intentionally hidden in approved portrait layout.",
+      "disposition": "Outside this seven-route review; coordinator explicitly deferred redesign; no runtime edits."
+    }
+  ],
+  "limits": [
+    "Chrome simulations, not physical-device certification.",
+    "Account and sign-in evidence does not establish live authentication.",
+    "Loader held fixture does not establish loading performance.",
+    "Visual comparison does not close gameplay, physical-device, billing, authentication or release gates. No blanket accessibility certification."
+  ],
+  "actual_checks": [
+    "Prior references and accepted capture SHA-256 match manifest for all seven routes in both orientations (14 pairs).",
+    "All 14 final sidecars: ready, empty error, exact expected PCK/export fingerprint; desktop 1280x720 / phone 430x932.",
+    "All 14 final originals visually inspected against exact-reference/prior full-page comparisons.",
+    "Daily rule text readable and enclosed on both orientations; deliberate added copy recorded.",
+    "Current desktop target-state Home compared to preserved same-target prior capture, avoiding false default-state regression."
+  ],
+  "cleanup": {
+    "created_media": [],
+    "deleted_paths": [],
+    "runtime_changes": [],
+    "owned_output": "docs/review/owner-playtest-fixes-20261023/visual-menu-review.json"
+  }
+}

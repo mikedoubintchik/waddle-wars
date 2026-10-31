@@ -1,0 +1,229 @@
+{
+  "assignment": "WW12-NATIVE-RECIPE",
+  "revision": 1,
+  "status": "recipe_complete_execution_not_performed",
+  "progress_percent": 100,
+  "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+  "source_identity_supplied_by_coordinator": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+  "version": "1.2.0",
+  "build_number": 52,
+  "number_condition": "52 is proposed only: confirm fresh store highest build/versionCode before use; use a larger unused number if needed in every path/argument.",
+  "promotion_policy": {
+    "environment": "production",
+    "public_role": "public_release",
+    "internal_opt_in": "verify_leaderboard_distribution(receipt, \"internal_testing\", test_production_candidate=True)",
+    "promotion": "Same production artifact bytes may be promoted after internal testing; staging cannot promote. Legacy policy string separate-release-artifacts-v1 does not negate explicit exception.",
+    "ios_release_type": "AFTER_APPROVAL"
+  },
+  "commands": [
+    {
+      "stage": "android complete unsigned export/sign/verify",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-I",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/android_upload_signing.py",
+        "build",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52",
+        "--jdk",
+        "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+        "--bundletool",
+        "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--android-sdk",
+        "/Users/ninja/Library/Android/sdk",
+        "--python",
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "--version",
+        "1.2.0",
+        "--build-number",
+        "52",
+        "--leaderboard-environment",
+        "production"
+      ]
+    },
+    {
+      "stage": "ios prepare",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/native_release.py",
+        "prepare",
+        "ios",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-production-b52",
+        "--source",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source",
+        "--version",
+        "1.2.0",
+        "--build-number",
+        "52",
+        "--leaderboard-environment",
+        "production",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--ios-template",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-current-b51/inputs/ios-template.zip",
+        "--ios-template-sha256",
+        "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+      ]
+    },
+    {
+      "stage": "ios export",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/build_native.py",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-production-b52",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--leaderboard-environment",
+        "production"
+      ]
+    },
+    {
+      "stage": "ios archive",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/build_ios_distribution.py",
+        "archive",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-production-b52",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-archive-b52",
+        "--receipt-sha256",
+        "SHA256_OF_NEW_IOS_RECEIPT_AFTER_EXPORT",
+        "--source-sha256",
+        "SOURCE_SHA256_FROM_NEW_IOS_RECEIPT",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--certificate-sha1",
+        "FDD4551BC510B9A31794CDA660864E324B883712",
+        "--certificate-sha256",
+        "7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc",
+        "--profile-sha256",
+        "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+        "--installed-profile",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ]
+    },
+    {
+      "stage": "ios ipa",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/tools/release/build_ios_distribution.py",
+        "ipa",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-archive-b52",
+        "--archive-receipt-sha256",
+        "SHA256_OF_NEW_ARCHIVE_VERIFICATION_RECEIPT",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ]
+    }
+  ],
+  "execution_contract": [
+    "Every command above runs inside coordinator-owned build_batch.py run --plan SEALED_PLAN -- SCRIPT; native prepare/export/sign/verify is one batch with no cleanup between phases. Serialize platforms.",
+    "Invoke helpers from frozen source S, never A: Android exporter binds native.ROOT and has no --source option. All helper files exist in S, including ignored files.",
+    "Compute uppercase placeholder hashes from newly generated files inside batch; never substitute old51 hashes. Native source hash scope may differ from web source identity.",
+    "Fresh absent candidate and sibling Android signing-launch receipt required. Preserve failed attempts; no auto retry.",
+    "Verify template, Godot, JDK, bundletool, Python, profile and helper availability/pins before production. Existing Keychain signing setup only; no setup/key/profile creation or direct-p12-vault fallback.",
+    "Run final affected local tests before upload; no remote CI requested by this recipe. Inspect actual workflows before any push/remote action."
+  ],
+  "storage": {
+    "observed_retention_state": "complete; graphics12-promote",
+    "reserves": "Android >=10GiB; web >=6GiB; below15GB triggers bounded broad recovery separately.",
+    "new_outputs": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-production-b52",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-archive-b52"
+    ],
+    "android_sibling_receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52-signing-launch.json",
+    "fallback_candidates": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51"
+    ],
+    "rules": [
+      "Read latest retention state at execution; include exact owned output destinations and retained current/fallback/warm/shared-restore paths.",
+      "Existing b50 fallback and older signed roots cannot silently disappear from tracked plan. Prior51 becomes useful fallback; retire obsolete non-signed material only with explicit preservation proof, dependency checks and completed CURRENT.",
+      "Keep signed AAB/IPA and compact records with retained_releases; this does not exempt their entire source/cache tree. No deletion performed by this assignment.",
+      "Failed/pending cleanup blocks next batch; inspect and resume exact plan. Keep one warm cache/platform, shared full QA restore, active source/device data and unique evidence."
+    ]
+  },
+  "boundary_delta": {
+    "ios": {
+      "prior_native_accounts_enabled": true,
+      "prior_native_analytics_enabled": true,
+      "changed_existing_source_files": [
+        "project.godot",
+        "assets/art/runner/materials/runner_painted_surface_v1.gdshader",
+        "data/art/release_scope.json",
+        "data/web/ui_import_profile.json",
+        "scripts/runner/runner_chaser.gd",
+        "scripts/runner/runner_daily_challenge.gd",
+        "scripts/runner/runner_game.gd",
+        "scripts/runner/runner_guidance.gd",
+        "scripts/runner/runner_mission_pacing.gd",
+        "scripts/runner/runner_missions.gd",
+        "scripts/runner/runner_player.gd",
+        "scripts/runner/runner_reference_ice.gd",
+        "scripts/runner/runner_route_sequences.gd",
+        "scripts/runner/runner_track.gd",
+        "scripts/ui/main_menu_premium.gd",
+        "scripts/ui/runner_hud.gd",
+        "scripts/ui/settings_premium.gd",
+        "scripts/utilities/initial_visual_warmup.gd",
+        "scripts/utilities/scene_router.gd",
+        "scripts/utilities/shader_warmup.gd",
+        "scripts/utilities/telemetry.gd"
+      ]
+    },
+    "android": {
+      "prior_native_accounts_enabled": false,
+      "prior_native_analytics_enabled": true,
+      "changed_existing_source_files": [
+        "project.godot",
+        "assets/art/runner/materials/runner_painted_surface_v1.gdshader",
+        "data/art/release_scope.json",
+        "data/web/ui_import_profile.json",
+        "scripts/runner/runner_chaser.gd",
+        "scripts/runner/runner_daily_challenge.gd",
+        "scripts/runner/runner_game.gd",
+        "scripts/runner/runner_guidance.gd",
+        "scripts/runner/runner_mission_pacing.gd",
+        "scripts/runner/runner_missions.gd",
+        "scripts/runner/runner_player.gd",
+        "scripts/runner/runner_reference_ice.gd",
+        "scripts/runner/runner_route_sequences.gd",
+        "scripts/runner/runner_track.gd",
+        "scripts/ui/main_menu_premium.gd",
+        "scripts/ui/runner_hud.gd",
+        "scripts/ui/settings_premium.gd",
+        "scripts/utilities/initial_visual_warmup.gd",
+        "scripts/utilities/scene_router.gd",
+        "scripts/utilities/shader_warmup.gd",
+        "scripts/utilities/telemetry.gd"
+      ]
+    }
+  },
+  "required_checks": [
+    "Compare new prepared runtime and native config/bridge/privacy manifests against51; existing analytics true is baseline, not authority for parked collection changes.",
+    "Android release signature, bundle/version/target identity, unchanged unsigned payload, 16KB ELF/packaging mandatory built-in verification; run representative Android emulator graphical/touch/lifecycle smoke for changed materials/particles/runner, Reduced Motion, landscape/portrait safe areas.",
+    "iOS retain pinned disk-capacity-disabled template, existing account/Sign in with Apple/bridge/entitlements/profile/privacy manifests; archive/IPA verify embedded pack, identity, signatures and symbols; fresh personal iPhone replay not routine.",
+    "Production channel, tester-mode separation, off/anonymous/retention behavior must remain intact; inspect native project stamping versus frozen web source.",
+    "Browser/Godot existing frozen graphics evidence reusable when relevant bytes unchanged; new failures or native boundary differences require focused checks, not blanket historical retest."
+  ],
+  "validation": "Read-only helper/receipt/source inspection only. No builds/import/sign/browser/store writes; no test pass claim.",
+  "evidence": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/promotable-build51-20261025/completion.json",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/storage/README.md",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/archive-invocation.json"
+  ]
+}

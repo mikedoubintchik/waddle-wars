@@ -1,0 +1,162 @@
+{
+  "assignment": "WW-REL-SUCCESSOR-DRIVER-r1",
+  "status": "frozen_host_verified_not_executed",
+  "reviewer": "/root/release_import",
+  "completed_utc": "2026-10-21T16:36:28.383997+00:00",
+  "driver": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+  "driver_sha256": "da98dbd54c212616dd6174e2306839915c9e1f9f20f2eb6a9d40d0b49be64b9e",
+  "recipe": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/rebuild-recipe-draft.json",
+  "recipe_sha256": "c1383e5d558fd244d8f88bfd057e36bf2f34aa4479f375c4c5a061345450fd2b",
+  "final_source_verification": {
+    "runtime_sha256": "7b9d3068ced8ce85ef4dec3af09a0ccfe45be4e3cd1ef48304809379a37efbc2",
+    "runtime_files": 1296,
+    "native_source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+    "native_files": 1984,
+    "tooling_files_pinned_at_seal": 50,
+    "matches_coordinator_final_freeze": true,
+    "verification": "Called exact driver identities() read-only; both final hashes match. No seal or real candidate created."
+  },
+  "root_invocations": {
+    "preview_only": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--stage",
+      "android-signed-build"
+    ],
+    "seal_after_accepted_final_checks": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--run",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1",
+      "--seal",
+      "--runtime-sha256",
+      "7b9d3068ced8ce85ef4dec3af09a0ccfe45be4e3cd1ef48304809379a37efbc2",
+      "--native-source-sha256",
+      "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c"
+    ],
+    "first_execution": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--run",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1",
+      "--stage",
+      "android-signed-build",
+      "--execute"
+    ],
+    "later_selected_ios_stages": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--run",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1",
+      "--stage",
+      "ios-prepare",
+      "--stage",
+      "ios-export",
+      "--stage",
+      "ios-create-archive-run",
+      "--stage",
+      "ios-archive",
+      "--stage",
+      "ios-ipa",
+      "--execute"
+    ],
+    "later_selected_web": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--run",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1",
+      "--stage",
+      "ordinary-web",
+      "--execute"
+    ],
+    "later_selected_gallery": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "--run",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1",
+      "--stage",
+      "gallery-prepare",
+      "--stage",
+      "gallery-build",
+      "--execute"
+    ]
+  },
+  "execution_contract": [
+    "Default named-stage preview is read-only; empty/duplicate stage selections rejected; no run-all default.",
+    "Separate exclusive seal requires coordinator-supplied final runtime/native hashes; current source, import sidecars, helper/profile inventory and Godot binary pinned. Recipe and driver also pinned.",
+    "Before and after every executed stage, rehash current source/tool/profile identities. Different fingerprints stop the run.",
+    "Authoritative exact recipe argv retained. iOS archive/IPA resolved_helper_argv_template binds SHA256 of NEW matching receipt and frozen native source directly; no unresolved string, stale source or shell interpolation.",
+    "One file lock serializes this driver. Other Godot/Xcode presence blocks a new stage. Named dependencies require succeeded result under same seal and unchanged output hashes.",
+    "Exclusive started/result receipts and exact recipe log paths; existing attempted stage, log, candidate, archive output or signing launch refused. Never skip/retry/resume/adopt a completed/failed/partial stage automatically.",
+    "Child environment copied unchanged except documented Node PATH prefix. Environment values never serialized; existing signing helper owns keychain-to-child-secret transport.",
+    "Actual child exit, timeout/interruption, owned process cleanup, free space, elapsed time, log hash and verified output hashes recorded. Failure stops later selected stages. No production/remote action provided.",
+    "Driver snapshots only its process subtree including detached Xcode sessions; PID birth stamps protect reused PIDs, unrelated groups/driver group excluded. TERM then KILL bounded; remaining descendants prevent success.",
+    "Native receipt gate preserves exact native hash, platform, free_offline_mvp, native accounts enabled only iOS, store_ready=false. iOS archive/IPA additionally require verified-offline state and uploaded=false. Web ordinary/QA import restore and actual scope proof required.",
+    "Post-build native membership/full-quality gameplay/account evidence, final gallery acceptance, browser smoke and release publication remain independent coordinator gates. No local build is labeled live deployment."
+  ],
+  "storage": {
+    "cleanup_trigger_bytes": 15000000000,
+    "android_hard_reserve_bytes": 10737418240,
+    "web_hard_reserve_bytes": 6442450944,
+    "ios_new_hard_reserve_bytes": null,
+    "policy": "Cheap free check before/after actual stages. Below15GB emits cleanup_eligible=true but does not hard-abort if platform reserve is met. Root owns bounded cleanup. No scans, cache deletion, device retirement or old-artifact cleanup performed."
+  },
+  "checks": {
+    "syntax_compile": "passed",
+    "dry_argv_stage_count": 9,
+    "empty_and_duplicate_selection_rejected": true,
+    "focused_mocked_host_checks_passed": 20,
+    "focused_mocked_host_checks": [
+      "Android10GiB boundary",
+      "ordinaryWeb6GiB boundary",
+      "gallerybuild6GiB boundary",
+      "galleryprepare6GiB boundary",
+      "15GB threshold eligibility only",
+      "environment preserved except PATH",
+      "archive exact dynamic receipt/native pin",
+      "wrong native source rejected",
+      "IPA exact dynamic receipt",
+      "child success actual exit",
+      "child nonzero actual exit",
+      "child timeout actual exit",
+      "child interrupt actual exit",
+      "spawn failure not success",
+      "detached Xcode tracked/unrelated excluded",
+      "tracked orphan retained/reused wrapper PID excluded",
+      "exact detached group terminated",
+      "failed stage receipt and stop-next at14GB",
+      "attempted-stage retry refused",
+      "changed dependency output refused"
+    ],
+    "actual_final_identities_match": true,
+    "engine_runs": 0,
+    "build_runs": 0,
+    "real_seals_created": 0,
+    "native_signing_or_remote_actions": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "Initial mocked run-path assertion exposed macOS /var to /private/var normalization in test fixture only; test base.resolve() corrected. No production condition relaxed."
+    },
+    {
+      "attempt": 2,
+      "outcome": "Peer found detached Xcode process group outside wrapper kill scope. Driver now tracks and terminates exact descendants; focused lifecycle tests passed."
+    }
+  ],
+  "peer_review": {
+    "reviewer": "/root/release_import/mobile_equipment_review",
+    "disposition": "accepted focused correction",
+    "note": "Reviewed descendant reparenting/birth stamps/group protection and remaining-child gate; no execution or additional edits."
+  },
+  "preservation": {
+    "only_persistent_writes": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-successor-builds.py",
+      "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/successor-driver.json"
+    ],
+    "runtime_source_or_helper_or_recipe_edits": false,
+    "existing_artifacts_logs_media_saves_modified": false,
+    "cleanup": "Only automatically removed temporary mocked host-test fixtures. No storage cleanup."
+  },
+  "next_step": "Coordinator run seal invocation after confirming final checks, then explicitly run Android stage. Review each result before choosing further stages; no cleanup is performed by driver."
+}

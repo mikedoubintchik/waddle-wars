@@ -1,0 +1,153 @@
+{
+  "assignment_id": "WW-REL-IOS-PROFILE-DIAGNOSIS",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T17:11:11.343440+00:00",
+  "decision": "blocked_no_installed_compatible_explicit_development_profile",
+  "native_source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+  "failed_attempt": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-link-execution-r1.log",
+    "sha256": "04ca1cd3c241b8bcedc6ab7683df55cb73bf74714651ab61636c5ce4f599ce2b",
+    "exit_code": 65,
+    "exact_errors": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars.xcodeproj: error: Provisioning profile \"iOS Team Provisioning Profile: *\" doesn't include the In-App Purchase capability. (in target 'waddlewars' from project 'waddlewars')",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars.xcodeproj: error: Provisioning profile \"iOS Team Provisioning Profile: *\" is Xcode managed, but signing settings require a manually managed profile. (in target 'waddlewars' from project 'waddlewars')"
+    ],
+    "successful_linked_product_verified": false,
+    "outputs_preserved": true
+  },
+  "project": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars.xcodeproj/project.pbxproj",
+    "sha256": "323d1fb8ba6c3b89b22644c41e806f8ff12e1767e57d5951cf5b3b689a48c13b",
+    "unchanged_against_frozen_candidate_export": true,
+    "entitlements_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars/waddlewars.entitlements",
+    "entitlements_sha256": "cdfbe71d09e8cf3817487ea7c4403b82ce24d646ded36924f794e3cd3ff78894",
+    "app_entitlements": {},
+    "system_capabilities_block": "empty in generated project; no capability-removal edit performed",
+    "capability_requirement": "Actual unchanged Xcode build requires In-App Purchase support despite empty app entitlements. This does not imply paid acquisition is enabled in game configuration."
+  },
+  "installed_profile_inventory": {
+    "directory": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles",
+    "profile_count": 6,
+    "legacy_mobiledevice_directory_exists": false,
+    "profiles": [
+      {
+        "uuid": "625c8e45-2073-49db-b69a-9e0aafe019c3",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/625c8e45-2073-49db-b69a-9e0aafe019c3.mobileprovision",
+        "sha256": "7e521398394a36ac2b6be495e2c5784f46301bb341272bcbceea79b6570d7698",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.app.chancey.io",
+        "development_get_task_allow": false,
+        "xcode_managed": false,
+        "host_provisioning_udid_included": false,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+        "disposition": "distribution_wrong_bundle"
+      },
+      {
+        "uuid": "871d2179-f886-4f79-9056-ab6db2c3b7ec",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/871d2179-f886-4f79-9056-ab6db2c3b7ec.mobileprovision",
+        "sha256": "f9b10eae0ff53e8308d8ab0700933ff26dbd39836822a98d663b6e2032c07119",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.*",
+        "development_get_task_allow": true,
+        "xcode_managed": true,
+        "host_provisioning_udid_included": true,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+        "disposition": "wildcard_managed_rejected_by_actual_build"
+      },
+      {
+        "uuid": "9340c9b8-6ec2-4e68-9eda-868bf4691538",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/9340c9b8-6ec2-4e68-9eda-868bf4691538.mobileprovision",
+        "sha256": "2d76f8a26425a6689ca819915b744125fe8f7a601babdc267a2f0cd87e4c2056",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.app.chancey.io",
+        "development_get_task_allow": true,
+        "xcode_managed": true,
+        "host_provisioning_udid_included": false,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+        "disposition": "development_wrong_bundle_no_host"
+      },
+      {
+        "uuid": "c3bb1e5e-1a26-4c73-adca-9a7640144116",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/c3bb1e5e-1a26-4c73-adca-9a7640144116.mobileprovision",
+        "sha256": "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.com.blubberandbyte.waddlewars",
+        "development_get_task_allow": false,
+        "xcode_managed": false,
+        "host_provisioning_udid_included": false,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+        "disposition": "production_app_store_distribution_not_direct_development"
+      },
+      {
+        "uuid": "e0ae2f89-c1dd-4035-9095-ed98e784660d",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/e0ae2f89-c1dd-4035-9095-ed98e784660d.mobileprovision",
+        "sha256": "8f923059de492f3b4eff3371ef255fb460af8c696bbb48f03b4a9dc31043bba5",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.com.blubberandbyte.waddlewars.revenuecatdev.macosios20261014",
+        "development_get_task_allow": true,
+        "xcode_managed": true,
+        "host_provisioning_udid_included": true,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+        "disposition": "development_wrong_bundle_managed"
+      },
+      {
+        "uuid": "f4d77af5-95b7-445d-b64d-9b981b15bc5c",
+        "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/f4d77af5-95b7-445d-b64d-9b981b15bc5c.mobileprovision",
+        "sha256": "7ee37a7ba966e3ef2d40cbe93d23a0d77bc023e28127bf3ee93612b9d7f84cee",
+        "team": "V8MBW2V2C2",
+        "application_identifier": "V8MBW2V2C2.com.blubberandbyte.waddlewars",
+        "development_get_task_allow": false,
+        "xcode_managed": false,
+        "host_provisioning_udid_included": false,
+        "profile_unexpired_at_inspection": true,
+        "matching_local_certificate_available": true,
+        "certificate_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+        "disposition": "production_app_store_distribution_not_direct_development"
+      }
+    ],
+    "host_identifier_recorded": false,
+    "matching_explicit_production_development_profiles": 0
+  },
+  "public_identity_readback": {
+    "local_development_certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+    "local_distribution_certificate_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+    "private_key_read_or_exported": false,
+    "identity_mutated": false
+  },
+  "planner_gap": {
+    "planner": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/plan_native_ios_on_mac.py",
+    "sha256": "5fc9d4569ce5379053935bc16bb77f8fce7b8698825c835394b97df567b5ba1e",
+    "issue": "Read-only planner accepted wildcard application-identifier match, host inclusion and development certificate, but omitted IsXcodeManaged/manual-signing compatibility and actual Xcode In-App Purchase requirement. Its earlier ready recipe was incomplete; successful security/profile decoding was not proof that Xcode would sign this unchanged target.",
+    "prior_plan_preserved": true
+  },
+  "bounded_cli_correction": null,
+  "why_no_existing_substitution": [
+    "Switching only CODE_SIGN_STYLE cannot cure the observed wildcard capability rejection; no compatible explicit development profile is installed.",
+    "Existing host-enabled explicit development profile targets a different revenuecatdev bundle. Renaming production bundle is outside this task and breaks same-identity evidence.",
+    "Two exact production App Store profiles support distribution archival, not the requested direct development/My Mac QA path. Existing successful archive remains separate."
+  ],
+  "exact_unblock_event": "An authorized, already-installed or newly-authorized explicit development profile for V8MBW2V2C2.com.blubberandbyte.waddlewars, including this Mac provisioning UDID and the available CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803 development certificate, must satisfy unchanged target capabilities and chosen signing style. Revalidate its public bytes/type/expiry/certificate/host/capability compatibility before one bounded successor CLI link. Do not retry unchanged inputs.",
+  "constraints_preserved": [
+    "No new profile/key, auto-provisioning, bundle-ID or capability stripping, project/entitlement edit, UI, network, engine, build or signing execution.",
+    "Do not mislabel App Store archive as locally runnable QA or failed native link as tested gameplay.",
+    "Root owns any later provisioning authorization, build or UI sequence."
+  ],
+  "read_only_actions": [
+    "Decoded six existing profiles through security cms; summarized public metadata only.",
+    "Listed existing codesigning public certificate identities.",
+    "Read host provisioning UDID only in memory to compute profile membership; no host identifier retained.",
+    "Verified copied generated project hash exactly matches final candidate export and empty entitlement file."
+  ],
+  "cleanup": "None; failed outputs and original planner/plan retained.",
+  "ownership": "Returned to coordinator."
+}

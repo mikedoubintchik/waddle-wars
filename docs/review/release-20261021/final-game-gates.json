@@ -1,0 +1,1484 @@
+{
+  "assignment_id": "WW-REL-COVERAGE-r1",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T06:04:57.434265+00:00",
+  "status": "all_enumerated_execution_gates_have_evidence_with_explicit_dusk_diagnostic_limit",
+  "release_authorization_or_overall_release_pass": false,
+  "source": {
+    "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "runtime_fingerprint": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+    "freeze": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/runtime-freeze-r5.json",
+      "sha256": "777c25c7bb2913322d366a02993e1047016ef74149f2063ab11bb0a4fb7103af"
+    },
+    "runtime_files_verified_against_live_checkout": 1295,
+    "runtime_drift": [],
+    "renderer_projection": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project",
+      "all_present_runtime_files_exact_except_isolated_user_identity": true,
+      "omitted_native_and_web_source_files": 54,
+      "only_project_setting_differences": [
+        "application/config/use_custom_user_dir=true",
+        "application/config/custom_user_dir_name=waddle-wars-tests-23150-4031"
+      ],
+      "all_present_gdscript_and_scene_test_files_match_final_checkout": true
+    },
+    "runtime_changes_since_original_full_run": [
+      {
+        "path": "scripts/ui/customize_premium.gd",
+        "original_sha256": "2f8672445bb8a86140471b8ffd16c4fc9e3c7eef552c6ac7a505c85a7fe2ca49",
+        "final_sha256": "fe5a9faf759097abc9a3bd3323e302b7a5e7b18dcc149e2e1e6c522891fe0472"
+      },
+      {
+        "path": "scripts/ui/main_menu_premium.gd",
+        "original_sha256": "1f6e70e75079fdc20d5f74dea2052814edebf3f430fb37b9b15a2474914da0bd",
+        "final_sha256": "d6313130fcd30f83360cf235a5384e0fa4a98a7df41cb9d356f01e2c4b43c5a6"
+      },
+      {
+        "path": "scripts/ui/runner_hud.gd",
+        "original_sha256": "473176d4a367267c24b6801e67d8d549dc1b3d9ded9ab5ae6e51cfea0922a68b",
+        "final_sha256": "4c7aeb901c75cc847f89457f400f6b84419eb701f282fd9f5065d391028bbe11"
+      }
+    ],
+    "runtime_changes_since_corrections_r3": [
+      "scripts/ui/main_menu_premium.gd"
+    ],
+    "fixture_changes_since_corrections_r3": [
+      {
+        "path": "tests/phone_safe_header_test.gd",
+        "r3_sha256": "5a8b78d78bfec513d938c415e9ea209ae1e9b9e6a52288501e7c6b8e247ada1e",
+        "final_sha256": "743ac32e251a5305564d13348736b9a153945f2121f98148a062857a282687a2"
+      }
+    ]
+  },
+  "counting": {
+    "original_unfiltered_run": {
+      "pass": 175,
+      "fail": 14,
+      "skip": 6,
+      "exit_code": 1,
+      "remains_failed_historical_execution": true
+    },
+    "corrections_r3": {
+      "pass": 18,
+      "fail": 1,
+      "skip": 0
+    },
+    "daily_touch_r5": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "assertion_counts": {
+        "phone_safe_header": 484,
+        "cosmetic_target_ui": 294,
+        "runner_daily_challenge": 52,
+        "runner_repeat_menu": 148,
+        "menu_fidelity": 136,
+        "menu_navigation_history": 124
+      }
+    },
+    "actual_renderer_final_executions": {
+      "functional_passes": 7,
+      "valid_coverage_diagnostics": 1,
+      "invalid_or_failed_final_executions": 0,
+      "note": "Eight executions cover six original renderer skips plus Chrome replacement; atlas is executed under both Compatibility and Mobile."
+    },
+    "distinct_original_groups": 195,
+    "final_dispositions": {
+      "PASS_RETAINED_WITH_TARGETED_REGRESSIONS": 165,
+      "PASS_FOCUSED_CORRECTIONS": 17,
+      "PASS_FOCUSED_FINAL": 6,
+      "PASS_ACTUAL_RENDERER": 6,
+      "VALID_DIAGNOSTIC_COVERAGE_FALSE": 1
+    },
+    "assertion_totals_not_summed_across_overlapping_runs": true,
+    "claim_of_single_unfiltered_all_green_final_run": false
+  },
+  "affected_validation": [
+    {
+      "change": "Desktop wardrobe ExpeditionPage spacing38->8; portrait and minima unchanged.",
+      "evidence": [
+        "corrections-r3:menu_composition_fidelity",
+        "corrections-r3:customize_orientation_reflow_test",
+        "actual renderer:mobile_ui_audit"
+      ],
+      "scope_note": "Final source equals corrections-r3 for customize_premium.gd."
+    },
+    {
+      "change": "Direct Results actions have72logical-pixel minimum after authored scaling; descendants and active in-run HUD unchanged.",
+      "evidence": [
+        "corrections-r3:runner_end_fidelity",
+        "corrections-r3:runner_repeat_play_ui",
+        "corrections-r3:runner_retry_hud",
+        "corrections-r3:runner_inrun_art",
+        "corrections-r3:runner_guidance_hud",
+        "actual renderer:chrome_reference_bridge"
+      ],
+      "scope_note": "Final source equals corrections-r3 for runner_hud.gd. Original unrelated gameplay/data assertions retain unchanged relevant behavior."
+    },
+    {
+      "change": "Daily Trail reserves44physical pixels in touch landscape using GameConfig.has_touchscreen().",
+      "evidence": [
+        "daily-touch-r5:phone_safe_header_test",
+        "daily-touch-r5:cosmetic_target_ui_test",
+        "daily-touch-r5:runner_daily_challenge_test",
+        "daily-touch-r5:runner_repeat_menu_test",
+        "daily-touch-r5:menu_fidelity_test",
+        "daily-touch-r5:menu_navigation_history_test",
+        "actual renderer:mobile_ui_audit"
+      ],
+      "scope_note": "Only runtime change after corrections-r3. Six focused Home checks execute final source; physical/logical window fixture aligned and all484 phone assertions pass."
+    }
+  ],
+  "chrome_replacement": {
+    "original_status": "FAIL unexpected Dummy renderer engine diagnostic; remains historical failure",
+    "final_status": "PASS on real Compatibility renderer",
+    "assertions_passed": 425,
+    "assertions_failed": 0,
+    "unexpected_diagnostics": [],
+    "evidence": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-closure-r1/chrome_reference_bridge.stdout",
+      "sha256": "cede11743536e5a37c6b2baec754c19dba217e298a928f8cd33285906c08db77"
+    },
+    "no_new_error_allowlist_or_suppression": true,
+    "audio_driver_Dummy_is_not_rendering_driver": true
+  },
+  "dusk": {
+    "execution_gate": "PASS_VALID_COMPLETE_DIAGNOSTIC",
+    "fixture_valid": true,
+    "complete": true,
+    "errors": [],
+    "production_surface_coverage_pass": false,
+    "performance_claim": false,
+    "production_resolved_pixels": {
+      "deck": 2,
+      "seams": 1,
+      "verge_body": 1,
+      "verge_crown": 0,
+      "verge_drop": 0,
+      "verge_snow": 2
+    },
+    "all_six_enlarged_controls_rendered": true,
+    "effective_msaa_samples": 2,
+    "missing_production_coverage_surfaces": [
+      "verge_crown",
+      "verge_drop"
+    ],
+    "disposition": "Existing fixture and wrapper require valid complete evidence, not coverage=true. This execution closes the renderer-required diagnostic execution gap only. Complete surface warmup coverage and hitch elimination remain unproven/failed, not waived or marked passed.",
+    "contract_evidence": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/dusk_warmup_raster_test.gd",
+        "lines": "1-4,126-154,424-441",
+        "sha256": "fac13877750030477c1ba108d9ff2f942d6a1b1e7a505391c3909f94ff383da5"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh",
+        "lines": "68-75",
+        "sha256": "b39b020504cb2cb826af736e46013bfc3b0fcf24192ba5a3a101659511f81cb4"
+      }
+    ],
+    "prior_limit_evidence": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/combined-integration-validation.md",
+      "lines": "30-45",
+      "sha256": "73c72ce9f72a3ce046fb0198ea7451c67ced74caee15d05c92661716b47744a3",
+      "same_production_pixel_counts": true
+    },
+    "failed_first_attempt": {
+      "evidence": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-closure-r1/runner_dusk_warmup_raster.json",
+        "sha256": "876f4f4e96554673ccf6f46a69c278203d822ce5e72d857ab190e2815c4dcc2c"
+      },
+      "exit_code": 1,
+      "reason": "out must be an existing isolated output directory",
+      "retained": true
+    },
+    "materially_different_retry": "Coordinator created an existing empty isolated output directory; no runtime/fixture/timeout changes. Retry exit0, complete valid report.",
+    "report": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/report.json",
+      "sha256": "2264ecc15296fbbbd18287a123f20cfea442a8e9687266532b3c8749ee2e663c"
+    }
+  },
+  "renderer_limits": [
+    "Atlas23/23 Compatibility and23/23 Mobile are synthetic original-lit shader fixture checks; logs explicitly retain real_lit_character_capture_still_required=true.",
+    "Actual renderer evidence uses desktop Apple M2 and does not substitute for physical Android/iOS device evidence, live billing, or browser deployment validation."
+  ],
+  "separate_release_gates": [
+    {
+      "gate": "strict_art_catalog_release_readiness",
+      "status": "UNRESOLVED",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/strict-art-gap.json",
+          "sha256": "654ea393fccc36be49d97963babc69750cc2fc392dea8a49c07b88eb5c44057b"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/art-registration.json",
+          "sha256": "9dcf5b2d2605308bcc41b229593dd10afdd08dd033bb27a3da905864577a9ade"
+        }
+      ],
+      "note": "Review integrity passes after truthful registration of20new paths;219 assets remain release_ready=false. This matrix neither promotes historical assets nor grants a strict-gate exception. Original run_tests art_review_integrity PASS is not strict release readiness."
+    },
+    {
+      "gate": "release_helper_unit_suite",
+      "status": "SEPARATELY_VERIFIED_637_PASS_0_FAIL_0_SKIP",
+      "evidence": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/policy-pin.json",
+        "sha256": "4b2400a808072a9eefb0c924f02d3592810d724b878ccbf4393d56ead5af6b92"
+      },
+      "note": "Includes serial-import helpers and policy insertion pins; does not verify signed/exported artifacts."
+    },
+    {
+      "gate": "platform_artifacts_and_live_release",
+      "status": "COORDINATOR_OWNED_SEPARATE",
+      "note": "Web package budgets/integrity/boot and final browser/gallery acceptance; Android/iOS signed artifact/source binding, native account policy audits, upload receipts, store processing and distribution are not closed by game test coverage."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2-summary.json",
+      "sha256": "b8553546b60089d1fa9d5c0df242883a1bbba6d8a08de443b5c71bac8d328854"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2-inputs.json",
+      "sha256": "1a86d5923adcc1f9ff189055e8f982a496f8679eedb8f6e796d47466e61e14b9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+      "sha256": "c85f8b6d6765b6429bfa7b2dd193ae9fe3582679a7293944776269c76cf6fb18"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/corrections-r3-summary.json",
+      "sha256": "b455e77e1e1d2878f18c9080a2446f2c1435313bcb73f7ebaab5a661e44cdfbf"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/corrections-r3-inputs.json",
+      "sha256": "e3d916ce0ed21742d781d192c77687e2bd8f9e535f6580661efc957d7045f671"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/corrections-r3.log",
+      "sha256": "4eeefb9353dd7e42d0cc65306811ffb7da47907d7a0f1f38708a0841917da326"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/daily-touch-r5/receipt.json",
+      "sha256": "9437dd1c585181c5031973a741a92131dabd7f51c471fb08402a1e3fc437c352"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-closure-r1/receipt.json",
+      "sha256": "e7aaae1fc79d40e7dba38439db203a06e08c344220c821572500ea79ccce0764"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/receipt.json",
+      "sha256": "e46e3550c6789b1d7fa755f639a3672095c8e5ded75cc23713a1329f82932b3b"
+    }
+  ],
+  "log_hash_verification": {
+    "original_and_focused_logs_match_receipts": true,
+    "all_daily_stdout_hashes_match": true,
+    "all_renderer_stdout_stderr_log_hashes_match": true
+  },
+  "matrix": [
+    {
+      "group": "art_review_integrity",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "art_tool_tests",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_candidate_tools",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_runner_review_tools",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_atlas_runner_review_tools",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_atlas_material_diagnostic",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_runner_rim_study",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_atlas_tools",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_mouth_projection",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_atlas_export",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_shared_texture_package",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_eye_pigment",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_feather_detail_recipe",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_source_study",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_face_z07",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_face_z08_scope",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_face_z08_field",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_face_z09_scope",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_face_z09_field",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_juvenile_sculpt",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_juvenile_socket_geometry",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_orbital_saddle",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_source_study_provenance",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_day_geometry",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_radar_lod1_candidate",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_shell",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_shell_behaviour",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_auth_identity",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_web_transport",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_api_lifetime",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_audio_keepalive",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_audio_focus",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_page",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "commerce_backend",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "commerce_revenuecat_backend",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "commerce_sandbox_preflight",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "android_integration_qa_helper",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "android_fullgame_debug_helper",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "android_relro_structural",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "android_release_signature",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "android_release_build_gate",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "leaderboard_name_privacy",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cloud_save_privacy_backend",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_retirement_backend",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_web_probe_shell",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_web_probe_collector",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "perf_browser_context",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "loader_presentation_source",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "scheduler_trace_parser",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "achievement_detail_reference",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "controls_binding_icons",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cosmetic_trail",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "equipment_art",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "feedback_form",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "glacier_gauntlet_art",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "home_missions_fidelity",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "item_cache_art",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "leaderboard_post_action",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "menu_composition_fidelity",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "menu_navigation_history",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "menu_navigation_history_test"
+    },
+    {
+      "group": "native_ios_auth_v2",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "page_fidelity_corrections",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "phone_safe_header",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "phone_safe_header_test"
+    },
+    {
+      "group": "runner_apparel",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_camera_motion",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_course_reference",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_covered_world",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_end_fidelity",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_pacing_calibration",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_reference_ice",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_reference_pose",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_reference_walls",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "save_progress_prompt",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "settings_account_reference",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "shop_functionality",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "shop_reference_bounds",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "threaded_resource_lifetime",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "wardrobe_outfit_catalog",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "wardrobe_preview_flow",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "reviewed_runner_penguin",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "revenuecat_contract",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "founder_candidate",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "founder_candidate_browser",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "unit_tests",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "blizzard_lifetime",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "menu_load_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "native_offline_mvp",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "commerce_contract",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "online_auth_contract",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "native_accounts_client",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_auth_ui",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cloud_save_privacy",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cloud_save_reconcile",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_cache",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_client",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_retry",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "web_bridge_lifetime",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "account_deletion_ui",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "frontend_presentation_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "customize_orientation_reflow_test",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "touch_scroll_gesture",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "utility_frontend_test",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "settings_governor_state",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "perf_ticker_clock",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "visual_library_live_detail",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "course_poster_wave1_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "course_poster_wave2_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "art_foundation_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "penguin_visual_contract",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "penguin_authored_only",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_penguin_asset_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_penguin_motion_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_penguin_controller_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_penguin_transition_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "hero_v12_atlas_shader",
+      "original_state": "SKIP",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "atlas_compatibility",
+        "atlas_mobile"
+      ]
+    },
+    {
+      "group": "runner_platform_tests",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_guidance",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_guidance_hud",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_end_save",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_feedback",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_feedback_hud",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_daily_challenge",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "runner_daily_challenge_test"
+    },
+    {
+      "group": "runner_route_sequences",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cosmetic_target",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "cosmetic_target_ui",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "cosmetic_target_ui_test"
+    },
+    {
+      "group": "runner_one_more_run",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "one_more_run_bridge",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "chrome_reference_bridge",
+      "original_state": "FAIL",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "chrome_reference_bridge"
+      ]
+    },
+    {
+      "group": "runner_progression",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_repeat_play",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_repeat_play_ui",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_repeat_menu",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "runner_repeat_menu_test"
+    },
+    {
+      "group": "mission_map_progression",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_death_boundary",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_catch_pose",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_retry_hud",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_stream_staging",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_live_quality",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_slide",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_sky_uniform",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_web_clock",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_audio_warmup",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "audio_focus_runner",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "settings_tabs_reference",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_hud_shader_warmup",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "scene_router_presentation",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "scene_router_recovery",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "scene_router_initial_warmup",
+      "original_state": "SKIP",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "scene_router_initial_warmup"
+      ]
+    },
+    {
+      "group": "scene_router_recovery_capture_parse",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_presentation_gate",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "tutorial_presentation_gate",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_warmup_boundary",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_presentation_capture_parse",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_biome_readability",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_camera_composition",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_posed_mesh_bounds",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_perf_metadata",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_dusk_warmup",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_dusk_warmup_raster",
+      "original_state": "SKIP",
+      "disposition": "VALID_DIAGNOSTIC_COVERAGE_FALSE",
+      "evidence": "renderer-dusk-r2/receipt.json",
+      "cases": [
+        "runner_dusk_warmup_raster"
+      ]
+    },
+    {
+      "group": "runner_peak_replay_contract",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_shader_warmup_geometry",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_shader_warmup_scope",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_initial_visual_warmup",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_golden_slice",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_day_kit_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_day_scoped_candidate_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_start_apron_test",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_banner_timing",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "loader_style",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "menu_fidelity",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_FINAL",
+      "evidence": "daily-touch-r5/receipt.json",
+      "case": "menu_fidelity_test"
+    },
+    {
+      "group": "leaderboard_reference",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "utility_final_bounds",
+      "original_state": "PASS",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_powder_bounds",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_inrun_art",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_readability",
+      "original_state": "FAIL",
+      "disposition": "PASS_FOCUSED_CORRECTIONS",
+      "evidence": "corrections-r3-summary.json"
+    },
+    {
+      "group": "runner_life_pressure",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_rear_pressure",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_mobile_whiteout",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_results_rows",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_powerup_countdown",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "texture_format",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "orientation_recovery",
+      "original_state": "SKIP",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "orientation_recovery"
+      ]
+    },
+    {
+      "group": "mobile_ui_audit",
+      "original_state": "SKIP",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "mobile_ui_audit"
+      ]
+    },
+    {
+      "group": "race_hud_touch_layout",
+      "original_state": "SKIP",
+      "disposition": "PASS_ACTUAL_RENDERER",
+      "evidence": "renderer-closure-r1/receipt.json",
+      "cases": [
+        "race_hud_touch_layout"
+      ]
+    },
+    {
+      "group": "runner_sim",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "runner_churn",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_sim glacier",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_sim aurora",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_sim iceberg",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_sim cinder",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "race_sim hollow",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "time_trial ghost",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "endless_sim",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "tutorial_sim",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    },
+    {
+      "group": "grand_prix_sim",
+      "original_state": "PASS",
+      "disposition": "PASS_RETAINED_WITH_TARGETED_REGRESSIONS",
+      "evidence": "full-suite-r2-summary.json"
+    }
+  ],
+  "cleanup_and_ownership": {
+    "engine_browser_source_or_remote_actions_this_assignment": false,
+    "only_written_file": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/final-game-gates.json",
+    "ownership_returned_to_coordinator": true
+  }
+}

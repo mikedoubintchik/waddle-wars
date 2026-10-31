@@ -1,0 +1,12 @@
+{
+  "finding": "Daily and endless already use RunnerHUD, the same headline and challenge builders. No parallel HUD implementation was found.",
+  "shared_source": "scripts/ui/runner_hud.gd",
+  "shared_builders": [
+    "_build_headline",
+    "_stat_pair",
+    "_build_missions"
+  ],
+  "mode_hook": "set_personal_target",
+  "previous_failure": "Daily caption had an extra line, changing capsule minimum height while Score remained top-aligned; prior fix made Daily a single caption and centered stat groups.",
+  "current_scope": "Challenge row grouping and wardrobe reference fidelity; retain shared mode rendering rather than duplicate or gratuitously refactor."
+}

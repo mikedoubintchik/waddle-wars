@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "batch_id": "run-loading-20261026",
+  "platform": "web",
+  "recipe": "Run loading optimization: turn-start source snapshot, adaptive web warmup, loading-only hidden timer scheduler, focused automated checks and local browser transition acceptance. No publication.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/run-loading",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/run-loading/gallery",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/run-loading/candidate"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/web-errors-20261026/run-loading-cleanup.json",
+  "sealed_utc": "2026-10-26T17:16:08.311165+00:00"
+}

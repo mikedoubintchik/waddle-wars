@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "obstacle-textures12-visual-r4",
+  "status": "cleanup_complete",
+  "plan_identity": "20716aad147afbc3be2c0fea904ca418398d27f51f751d8dc332b6fa45b6d395",
+  "operations": [],
+  "available_bytes_before": 19738423296,
+  "utc": "2026-10-29T01:49:18.150557+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 19738415104,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Reuse registered current QA batch and one existing fallback; frozen replay12 preview export. Preserve prior evidence.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

@@ -1,0 +1,353 @@
+{
+  "ef2bdb2d-0d3b-4132-8e30-822471cbc705": [
+    {
+      "type": "appScreenshots",
+      "id": "bebab2c4-15cd-45c5-887b-228291c69eaa",
+      "attributes": {
+        "fileSize": 3485931,
+        "fileName": "phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "sourceFileChecksum": "0244a200f432d8ecb1909332182ebf92",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/R4jwIjBOKSyAb3YkDzPf8A/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/67/a4/a7/67a4a7bd-5403-dac1-e739-0c7b4426df33/phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/bebab2c4-15cd-45c5-887b-228291c69eaa"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "0addbf72-29c2-49d0-9ac1-07ac0035b469",
+      "attributes": {
+        "fileSize": 2868436,
+        "fileName": "phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "sourceFileChecksum": "80d342e8eeb180fea918df4b04d29884",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Lr8HJphMW8lImYY6OeeU_g/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/32/0f/fe/320ffe38-03d9-840b-e6a5-cda95d07cc53/phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/0addbf72-29c2-49d0-9ac1-07ac0035b469"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "5cc3bad8-c00f-4a34-bbc6-b65e71e05ea6",
+      "attributes": {
+        "fileSize": 3048463,
+        "fileName": "phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "sourceFileChecksum": "d4d851dc5097a6e7e3b39534f9cbddea",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/L-361oloyzYxJKKA77FuIg/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/6a/53/aa/6a53aa82-a992-5e36-c89e-771618cd2453/phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/5cc3bad8-c00f-4a34-bbc6-b65e71e05ea6"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "13601aeb-d71f-4beb-af34-97af80fc3803",
+      "attributes": {
+        "fileSize": 3478335,
+        "fileName": "phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "sourceFileChecksum": "0c36ea1607c83679c4497a5a06e401ee",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/QhZKZtwP7Frj5IZuTRk5NA/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/ce/1a/1c/ce1a1c72-52ba-acf2-c85f-4a6e6253a667/phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/13601aeb-d71f-4beb-af34-97af80fc3803"
+      }
+    }
+  ],
+  "d4cc9508-6ba8-43b4-bb6a-45f3a22a5199": [
+    {
+      "type": "appScreenshots",
+      "id": "c117beff-3530-462d-be4a-24ef7cd41ef5",
+      "attributes": {
+        "fileSize": 5284324,
+        "fileName": "duo-inner-menu-5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d.png",
+        "sourceFileChecksum": "d786ddb3adcc32e8300898a96fe3d1d8",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/POpnWl615yL6nJxLsdvMfw/{w}x{h}bb.{f}",
+          "width": 2007,
+          "height": 2853
+        },
+        "assetToken": "PurpleSource211/v4/a5/fe/f5/a5fef54c-66d9-5fea-1564-5957be7d5fbf/duo-inner-menu-5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d.png",
+        "assetType": "Cassatt",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/c117beff-3530-462d-be4a-24ef7cd41ef5"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "976b7dc8-19f3-4830-8576-b9f6bb64fee8",
+      "attributes": {
+        "fileSize": 4785097,
+        "fileName": "duo-inner-gameplay-c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7.png",
+        "sourceFileChecksum": "c7398fecc8fa4ac7456e76a75deca2dd",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/nzG_X4izdDE702LNBZpFxQ/{w}x{h}bb.{f}",
+          "width": 2007,
+          "height": 2853
+        },
+        "assetToken": "PurpleSource211/v4/eb/74/18/eb741895-a3ba-058c-ce1f-3c3cc5c3f22d/duo-inner-gameplay-c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7.png",
+        "assetType": "Cassatt",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/976b7dc8-19f3-4830-8576-b9f6bb64fee8"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "179465f5-4efd-4a64-989c-4d630398a6a9",
+      "attributes": {
+        "fileSize": 4356539,
+        "fileName": "duo-inner-customize-186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627.png",
+        "sourceFileChecksum": "792b6a523b52571011316d4ef9ae3396",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/IaUZuxVc4h16LUJhqbjqyg/{w}x{h}bb.{f}",
+          "width": 2007,
+          "height": 2853
+        },
+        "assetToken": "PurpleSource211/v4/73/7d/c2/737dc2c2-f8f7-8ccd-7be0-57f3b05f675b/duo-inner-customize-186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627.png",
+        "assetType": "Cassatt",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/179465f5-4efd-4a64-989c-4d630398a6a9"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "fdeeebc7-7c21-44ba-b5d7-1b847bfa2e7a",
+      "attributes": {
+        "fileSize": 5169720,
+        "fileName": "duo-inner-missions-9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94.png",
+        "sourceFileChecksum": "074a17d639738b1c7591c0227ea960de",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/4vLAHw-BRI_TlRVJln6e2g/{w}x{h}bb.{f}",
+          "width": 2007,
+          "height": 2853
+        },
+        "assetToken": "PurpleSource221/v4/d4/d6/c8/d4d6c807-fead-9a8d-4950-c945068d0446/duo-inner-missions-9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94.png",
+        "assetType": "Cassatt",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/fdeeebc7-7c21-44ba-b5d7-1b847bfa2e7a"
+      }
+    }
+  ],
+  "6165f097-6a61-46ba-b0f4-380cdb0a42c1": [
+    {
+      "type": "appScreenshots",
+      "id": "cae9d7cb-fa91-45af-aa1c-9cbd1f22e575",
+      "attributes": {
+        "fileSize": 5140163,
+        "fileName": "ipad-menu-4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8.png",
+        "sourceFileChecksum": "8e5ad85277732a18afb1320cea4f478e",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/EwMfkbH5E92_v8Vz9-eCeQ/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/57/b3/6d/57b36d11-6b4f-3d17-311e-cc0e0d67356f/ipad-menu-4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/cae9d7cb-fa91-45af-aa1c-9cbd1f22e575"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "b9903f2c-85da-4713-ab55-b5b29e43322f",
+      "attributes": {
+        "fileSize": 4672973,
+        "fileName": "ipad-gameplay-a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1.png",
+        "sourceFileChecksum": "9adabcbf84d04dc34048e722369d3d6d",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/2iWz7wYAS69p3j6Bp7j5Qw/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/6f/b4/50/6fb45001-c8b8-dcdf-06cf-1ecb095638eb/ipad-gameplay-a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/b9903f2c-85da-4713-ab55-b5b29e43322f"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "42afea37-1529-4bbd-9a9f-5e3757d6cf91",
+      "attributes": {
+        "fileSize": 4218881,
+        "fileName": "ipad-customize-d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90.png",
+        "sourceFileChecksum": "d94ed6be686f34a80d42e9fe965a19a9",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/LYO07Hh7W2pCBM6bdEeG9g/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/d3/ba/dc/d3badc00-7acd-e56d-10d9-d9540a086667/ipad-customize-d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/42afea37-1529-4bbd-9a9f-5e3757d6cf91"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "bfac1b2e-39b2-470c-ad5a-d637c6a7915b",
+      "attributes": {
+        "fileSize": 4975140,
+        "fileName": "ipad-missions-0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc.png",
+        "sourceFileChecksum": "587bfb6a4a25ea2cef010bb780cb780f",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/vo96Z-atNLJnngR4iRIaVQ/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource211/v4/ce/cb/9c/cecb9c72-7245-8d97-8ed8-1dba4cff6938/ipad-missions-0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/bfac1b2e-39b2-470c-ad5a-d637c6a7915b"
+      }
+    }
+  ],
+  "40a505d3-6c2f-4761-b2d3-6e123e9239c7": [
+    {
+      "type": "appPreviews",
+      "id": "5eaec773-828e-4b2d-a267-1e9de50d6b62",
+      "attributes": {
+        "fileSize": 36231728,
+        "fileName": "waddle-wars-app-preview49-572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2.mp4",
+        "sourceFileChecksum": "de2ae980bc2a656e28ae600db3d81362",
+        "previewFrameTimeCode": "00:00:05:01",
+        "mimeType": "video/mp4",
+        "videoUrl": "https://apptrailers.itunes.apple.com/itunes-assets/PurpleVideo211/v4/0e/59/90/0e599066-854b-0357-b7e1-f1af7034256d/P1531926341_default.m3u8",
+        "previewFrameImage": {
+          "image": {
+            "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/17/90/84/1790840b-7cb0-b7c2-e64c-7cd9d7795f40/rvop_7ff4ec9c_93423a20a7684fd8bfb9392beee965d3_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+            "width": 886,
+            "height": 1920
+          },
+          "state": {
+            "errors": null,
+            "warnings": null,
+            "state": "COMPLETE"
+          }
+        },
+        "previewImage": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/17/90/84/1790840b-7cb0-b7c2-e64c-7cd9d7795f40/rvop_7ff4ec9c_93423a20a7684fd8bfb9392beee965d3_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+          "width": 886,
+          "height": 1920
+        },
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        },
+        "videoDeliveryState": {
+          "errors": null,
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/5eaec773-828e-4b2d-a267-1e9de50d6b62"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1047 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-27T16:58:14.683786+00:00",
+  "coordinator_thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772",
+  "ledger_writer": "coordinator only",
+  "selected_checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "assignments": [
+    {
+      "id": "WW12-PACING",
+      "revision": 1,
+      "worker": "/root/review_progression12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "replay12/gallery/source-start.json; changed_files=0 versus accepted live source",
+      "writable_paths": [
+        "scripts/runner/runner_mission_pacing.gd",
+        "scripts/runner/runner_missions.gd",
+        "tests/runner_pacing_calibration_test.gd",
+        "tests/runner_progression_test.gd",
+        "tests/runner_progression_pacing.gd"
+      ],
+      "acceptance": [
+        "Bounded implementation and focused regression coverage",
+        "No live actions or unwrapped build/import/capture",
+        "Return changed hashes, actual checks and remaining integration"
+      ],
+      "expected_result": "Compact source handoff; coordinator owns Godot execution and final visual acceptance",
+      "result_received": true,
+      "disposition": "Focused corrected Godot checks passed; receipt review/replay12/behavior-receipt.json",
+      "actual_checks": {
+        "scoped_diff_check": "pass",
+        "godot": "not run"
+      }
+    },
+    {
+      "id": "WW12-DAILY",
+      "revision": 1,
+      "worker": "/root/daily12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "replay12/gallery/source-start.json; changed_files=0 versus accepted live source",
+      "writable_paths": [
+        "scripts/runner/runner_daily_challenge.gd",
+        "scripts/runner/runner_route_sequences.gd",
+        "scripts/runner/runner_track.gd",
+        "tests/runner_daily_challenge_test.gd",
+        "tests/runner_route_sequences_test.gd"
+      ],
+      "acceptance": [
+        "Bounded implementation and focused regression coverage",
+        "No live actions or unwrapped build/import/capture",
+        "Return changed hashes, actual checks and remaining integration"
+      ],
+      "expected_result": "Compact source handoff; coordinator owns Godot execution and final visual acceptance",
+      "result_received": true,
+      "disposition": "Local implementation, relevant automated checks and focused visual acceptance complete; see review/replay12/visual-acceptance.json",
+      "actual_checks": {
+        "scoped_diff_check": "pass",
+        "godot": "not run"
+      },
+      "learning": {
+        "observation": "Exact texture-entry delta and consumer trace avoided full-gallery recapture; deferred minimum-size settling fixed visible HUD whitespace.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-PAYLOAD",
+      "revision": 2,
+      "worker": "/root/payload12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "replay12/gallery/source-start.json; changed_files=0 versus accepted live source",
+      "writable_paths": [
+        "tools/release/web_import_profile.py",
+        "tools/art/ui_texture_imports.py",
+        "tools/release/test_web_import_profile.py"
+      ],
+      "acceptance": [
+        "Bounded implementation and focused regression coverage",
+        "No live actions or unwrapped build/import/capture",
+        "Return changed hashes, actual checks and remaining integration"
+      ],
+      "expected_result": "Compact source handoff; coordinator owns Godot execution and final visual acceptance",
+      "result_received": true,
+      "disposition": "Local implementation, relevant automated checks and focused visual acceptance complete; see review/replay12/visual-acceptance.json",
+      "actual_checks": {
+        "unit_tests": 28,
+        "failed": 0,
+        "skipped": 0,
+        "texture_admissions": 2
+      },
+      "gap": "Final exported PCK and visual acceptance pending; 3,374,144 bytes saved in admitted textures. Posters rejected and retained unchanged.",
+      "learning": {
+        "observation": "Exact texture-entry delta and consumer trace avoided full-gallery recapture; deferred minimum-size settling fixed visible HUD whitespace.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-TUTORIAL-INTEGRATION",
+      "revision": 1,
+      "worker": "/root/tutorial12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "scripts/runner/runner_game.gd",
+        "scripts/runner/runner_track.gd",
+        "scripts/runner/runner_guidance.gd",
+        "scripts/ui/settings_premium.gd",
+        "tests/runner_guidance_test.gd",
+        "tests/runner_guided_opening_test.gd"
+      ],
+      "source_baseline": "Existing replay12 worker changes preserved; new turn snapshot pending before runtime edits",
+      "acceptance": [
+        "Contextual safe guide; obstacle-clear advancement; optional replay; daily starting-biome integration; saves preserved",
+        "No live operations; no unwrapped builds/captures"
+      ],
+      "expected_result": "Exact source hashes, checks, gaps and cleanup",
+      "result_received": true,
+      "disposition": "Local implementation, relevant automated checks and focused visual acceptance complete; see review/replay12/visual-acceptance.json",
+      "learning": {
+        "observation": "Exact texture-entry delta and consumer trace avoided full-gallery recapture; deferred minimum-size settling fixed visible HUD whitespace.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-SKILLS-UPSTREAM",
+      "revision": 1,
+      "worker": "/root/upstream_skills",
+      "status": "accepted",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        ".agents/skills",
+        "AGENTS.md",
+        "docs/review/harness-simplification"
+      ],
+      "source_baseline": "Existing replay12 worker changes preserved; new turn snapshot pending before runtime edits",
+      "acceptance": [
+        "Unmodified pinned upstream skills with explicit update mechanism, local exceptions in AGENTS, no global settings",
+        "No live operations; no unwrapped builds/captures"
+      ],
+      "expected_result": "Exact source hashes, checks, gaps and cleanup",
+      "result_received": true,
+      "actual_checks": {
+        "upstream_files_verified": 17,
+        "mirrored_hashes": 34,
+        "dry_run": "same-revision zerochanges"
+      },
+      "disposition": "Unmodified pinned upstream + explicit updater; no automatic update claim"
+    },
+    {
+      "id": "WW12-TUTORIAL-QA",
+      "revision": 1,
+      "worker": "/root/tutorial12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "tools/qa/chrome_reference_bridge.gd"
+      ],
+      "source_baseline": "Integrated tutorial actual obstacle-clear semantics; current bridge raw jump/slide stale",
+      "acceptance": [
+        "Actual movement/clears, no synthetic completion",
+        "Preserve deadline; no builds/captures"
+      ],
+      "expected_result": "Changed source hash, actual checks, limitations",
+      "result_received": true,
+      "source_sha256": "2ebd46ddc1dfef3afe835b01bc641d9e52c03f101974fedac4004dbf58cb4707",
+      "disposition": "Browser fixture traversed real jump and slide clears, phone completed step3; no fake clears."
+    },
+    {
+      "id": "WW12-TUTORIAL-CHECK",
+      "revision": 1,
+      "worker": "/root/tutorial12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "scripts/runner/runner_game.gd",
+        "tests/runner_guidance_test.gd"
+      ],
+      "acceptance": [
+        "Diagnose failing daily replay isolation assertion; preserve real invariants"
+      ],
+      "expected_result": "Root cause, changed hashes; no builds",
+      "result_received": true,
+      "disposition": "Focused corrected Godot checks passed; receipt review/replay12/behavior-receipt.json"
+    },
+    {
+      "id": "WW12-CLOUD-CHECK",
+      "revision": 1,
+      "worker": "/root/client_access_agent",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [],
+      "acceptance": [
+        "Read-only diagnosis of two guest-name assertion failures"
+      ],
+      "expected_result": "Exact cause and suggested fix; no edits/build/network",
+      "result_received": true,
+      "disposition": "Focused corrected Godot checks passed; receipt review/replay12/behavior-receipt.json"
+    },
+    {
+      "id": "WW12-VISUAL-SCOPE",
+      "revision": 1,
+      "worker": "/root/asset_cache_review",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [],
+      "acceptance": [
+        "Prove exact profile delta and runtime consumers; no edits/builds"
+      ],
+      "result_received": true,
+      "disposition": "599 prior rows exactly equal;2 additions map only caught/results. Candidate zero drift. Proof review/replay12/visual-scope.json"
+    },
+    {
+      "id": "WW12-CATCH",
+      "revision": 1,
+      "worker": "/root/catch12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "7ba14dad17a027811edffef4eb865e8e674d304c5d4f181ac4aaae2fc89ee852; avalanche12 turn-start snapshot",
+      "writable_paths": [
+        "scripts/runner/runner_game.gd",
+        "scripts/runner/runner_chaser.gd",
+        "tests/runner_catch_pose_test.gd",
+        "tests/runner_end_fidelity_test.gd"
+      ],
+      "acceptance": [
+        "Reviewed penguin visibly carried away then full-screen avalanche before results",
+        "Reduced motion and Daily success remain correct; player authoritative root frozen",
+        "Focused regression coverage; coordinator executes wrapped checks/build/capture"
+      ],
+      "expected_result": "Exact source hashes, changed files, actual checks/gaps, compact diagnosis",
+      "result_received": true,
+      "disposition": "1290 focused assertions pass;32 desktop/phone views accepted; actual catch sequences reviewed. docs/review/avalanche12/receipt.json",
+      "learning": {
+        "observation": "First-hit state must match actual post-collision gap; source-hash guard refresh belongs before export. Warm import reuse avoided repeat asset import for HUD correction.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-DANGER-HUD",
+      "revision": 1,
+      "worker": "/root/danger_hud12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "7ba14dad17a027811edffef4eb865e8e674d304c5d4f181ac4aaae2fc89ee852; avalanche12 snapshot",
+      "writable_paths": [
+        "scripts/ui/runner_hud.gd",
+        "tests/runner_inrun_art_test.gd",
+        "tests/runner_repeat_play_ui_test.gd",
+        "tests/runner_guidance_hud_test.gd",
+        "tests/runner_retry_hud_test.gd"
+      ],
+      "acceptance": [
+        "Replace redundant hearts/numeric gap with single semantic avalanche danger indicator",
+        "Restore three challenge rows on desktop/phone; retain tutorial priority",
+        "Focused regression coverage and design system; no builds/captures"
+      ],
+      "expected_result": "Exact changed hashes and checks/gaps",
+      "result_received": true,
+      "disposition": "1290 focused assertions pass;32 desktop/phone views accepted; actual catch sequences reviewed. docs/review/avalanche12/receipt.json",
+      "learning": {
+        "observation": "First-hit state must match actual post-collision gap; source-hash guard refresh belongs before export. Warm import reuse avoided repeat asset import for HUD correction.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-CHALLENGE-REFERENCE",
+      "revision": 1,
+      "worker": "/root/challenge_reference12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "tools/design_system/build_challenge_hud_reference.py",
+        "docs/design-system/challenge-hud.json"
+      ],
+      "source_baseline": "71bc0aaedde42bcf79d0b80d5128dc08efd50550f0cf476312771131be93493b",
+      "acceptance": [
+        "Code-native reference recipe using existing exact fonts/native painted assets; no invented style",
+        "Full desktop and phone HUD references: navy Lilita CHALLENGES heading with tighter top inset;3rows no Across runs; no hearts; single Avalanche SAFE danger indicator",
+        "No build/capture/output generation; coordinator runs recipe inside batch"
+      ],
+      "expected_result": "Runnable reference generation script and source bindings, exact CLI; no runtime edits",
+      "result_received": true,
+      "disposition": "Accepted component-style recipe after coordinator phone dimension/corner corrections. Full schematic positions illustrative only. Receipt docs/review/challenge-style12/receipt.json",
+      "learning": {
+        "observation": "Bind phone reference width and text wrapping to target viewport before comparing; full schematic geometry must not be presented as actual-game parity.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-DANGER-CLARITY",
+      "revision": 1,
+      "worker": "/root/danger_clarity",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "e525eed7bfc41248e36b10458d333bc2ad03f335eec25279b8e8cd13a968fdee; hazards12 turn-start snapshot",
+      "writable_paths": [
+        "scripts/ui/runner_hud.gd",
+        "tests/runner_inrun_art_test.gd",
+        "tests/runner_retry_hud_test.gd"
+      ],
+      "acceptance": [
+        "Make avalanche bar clearly danger increasing toward capture; explicit danger label, real red fill at high danger (blue modulate cannot create red). Preserve gap/collision mechanics and three-challenge layout.",
+        "Add focused assertions for actual fill/state color and monotonic danger; no builds/exports/captures."
+      ],
+      "expected_result": "Changed file hashes, exact tests to run, compact handoff.",
+      "result_received": true,
+      "disposition": "Accepted local implementation and applicable checks; see review/hazards12/receipt.json. No release authority.",
+      "learning": {
+        "observation": "Use actual reference-derived assets when painted fidelity is required; procedural approximation failed direct comparison. QA-only stage framing must account for portrait width. New fixtures must initialize production placement state and compare float32 dimensions approximately.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-HAZARD-ART",
+      "revision": 1,
+      "worker": "/root/hazard_art",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "hazards12 turn-start snapshot; full e525eed7bfc41248e36b10458d333bc2ad03f335eec25279b8e8cd13a968fdee",
+      "writable_paths": [
+        "scripts/runner/runner_reference_ice.gd",
+        "scripts/runner/runner_reference_seal.gd",
+        "scripts/runner/runner_track.gd",
+        "tests/runner_reference_ice_test.gd",
+        "tests/runner_reference_seal_test.gd",
+        "tests/runner_reference_seal_test.tscn",
+        "scripts/runner/runner_reference_hazard_art.gd"
+      ],
+      "acceptance": [
+        "Inspect now, wait for generated reference before implementing. Preserve colliders and RNG. Improved distinct large/small iceberg silhouettes and appealing readable seal.",
+        "Cached opaque geometry, reasonable vertex/draw budget. No export/build/capture; coordinator owns."
+      ],
+      "expected_result": "Exact hashes, fixture commands, reference adherence notes and limits.",
+      "result_received": true,
+      "disposition": "Accepted local implementation and applicable checks; see review/hazards12/receipt.json. No release authority.",
+      "learning": {
+        "observation": "Use actual reference-derived assets when painted fidelity is required; procedural approximation failed direct comparison. QA-only stage framing must account for portrait width. New fixtures must initialize production placement state and compare float32 dimensions approximately.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-HAZARD-QA",
+      "revision": 1,
+      "worker": "/root/hazard_qa",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "hazards12 snapshot",
+      "writable_paths": [
+        "tools/qa/chrome_reference_bridge.gd",
+        "tools/qa/hazard_reference_stage.gd"
+      ],
+      "acceptance": [
+        "QA-only supplemental orthographic actual hazard mesh stage at reference angle plus live seal gameplay route; no production changes.",
+        "Bounded explicit SAFE/CLOSING/CRITICAL meter routes with real hud update; no fabricated screen images.",
+        "Identify exact relevant existing gallery routes and source dependency mapping. No engine/build/capture."
+      ],
+      "expected_result": "Fixture commands/routes and scoped dependency recommendation.",
+      "result_received": true,
+      "disposition": "Accepted local implementation and applicable checks; see review/hazards12/receipt.json. No release authority.",
+      "learning": {
+        "observation": "Use actual reference-derived assets when painted fidelity is required; procedural approximation failed direct comparison. QA-only stage framing must account for portrait width. New fixtures must initialize production placement state and compare float32 dimensions approximately.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-HAZARD-GROUNDING",
+      "revision": 1,
+      "worker": "/root/hazard_art",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "status": "accepted_closed",
+      "source_baseline": "229c57f1b8eee20ab45b948ec3356eb4847b29c691ae112216e1ddc80176f876; hazard-grounding12 start snapshot zero drift",
+      "writable_paths": [
+        "scripts/runner/runner_track.gd",
+        "tests/runner_reference_ice_test.gd"
+      ],
+      "acceptance": [
+        "Fix contact shadows below .022 glacial skin; preserve art/colliders; regression asserting real patch heights above skin",
+        "No build/capture; coordinator runs focused checks"
+      ],
+      "expected_result": "Exact diagnosis, source hashes, changed files and tests; no unrelated edits",
+      "disposition": "Contact-height change accepted. Coordinator corrected remaining alpha-foot pivot and supplied direction evidence; all focused checks pass.",
+      "receipt": "docs/review/hazard-grounding12/receipt.json",
+      "learning": {
+        "observation": "Contact plane can sit below authored opaque course even when gameplay floor is zero; inspect close render after numeric check. Screenshot seal phases must prove signed movement.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-FOOTPRINT",
+      "revision": 1,
+      "status": "accepted_closed",
+      "worker": "root; seal_safety read-only",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "9fe452020bda956f471ccb661b556d532ed25d21b3da148ef2aec904f5e8dee6",
+      "writable_paths": [
+        "scripts/runner/runner_track.gd",
+        "scripts/runner/runner_reference_hazard_art.gd",
+        "tests/runner_reference_ice_test.gd",
+        "tests/runner_reference_seal_test.gd",
+        "tools/qa/chrome_reference_bridge.gd",
+        "data/art/release_scope.json",
+        "scripts/runner/runner_player.gd",
+        "tests/runner_stream_staging_test.gd"
+      ],
+      "acceptance": [
+        "No detached iceberg oval; visible base contact at desktop/phone",
+        "Seal ~2 lanes width with matching collider and at least one safe lane at every phase",
+        "Actual both-direction and width comparisons; focused checks; no deploy"
+      ],
+      "review_findings": "safety-review.json; detached shadow also emitted by default sun-shadow caster; source regression added",
+      "disposition": "Implemented and verified;433 focused checks incl reused140 stream checks; actual shadow removal and larger left/right seals inspected desktop/phone.",
+      "receipt": "docs/review/hazard-footprint12/receipt.json",
+      "learning": {
+        "observation": "Grounding review must distinguish contact blob from directional shadow cast by flat artwork. Numeric floor height alone failed visual acceptance. Wide mover also needs temporal encounter clearance, not only per-frame open lane.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-SEAL-JUMP",
+      "revision": 1,
+      "status": "accepted_closed",
+      "worker": "/root runtime/build/browser; /root/seal_safety tests/runner_seal_jump_test.gd and .tscn",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "072532a7553a1749cbc3439852d6cf88441d55fbc57077f80fb8bde8380abe47",
+      "writable_paths": [
+        "scripts/runner/runner_track.gd",
+        "scripts/runner/runner_reference_hazard_art.gd",
+        "tests/runner_reference_seal_test.gd",
+        "tools/qa/chrome_reference_bridge.gd",
+        "data/art/release_scope.json",
+        "docs/design-system/hazards.json",
+        "tests/runner_seal_jump_test.gd",
+        "tests/runner_seal_jump_test.tscn"
+      ],
+      "acceptance": [
+        "Seal visually leaves usable escape lane",
+        "Normal jump clears actual collider with real motion",
+        "Focused desktop/phone comparison, no deployment"
+      ],
+      "expected_result": "Source identity, real jump regression, actual screenshots and bounded cleanup",
+      "result_received": true,
+      "disposition": "49 checks pass; actual desktop/phone jump and directional views reviewed; owner review pending.",
+      "receipt": "review/seal-jump12/receipt.json",
+      "learning": {
+        "observation": "Two-lane width scaling exceeded real jump height; size art and collider against real jump trajectory, then compare at identical camera distance. Numeric escape clearance alone is insufficient.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-SEAL-WEB-RELEASE",
+      "revision": 1,
+      "status": "accepted_closed",
+      "worker": "/root",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "988592957ec1022d0c6af80e2c81ca0fa4998a3b1bceaf75db08c10d517e2e55",
+      "writable_paths": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/seal-jump12"
+      ],
+      "acceptance": [
+        "User-authorized web deployment",
+        "All production package gates and staged boot",
+        "Production readback matches new entrypoint"
+      ],
+      "expected_result": "Release identity and verified live URL",
+      "result_received": true,
+      "disposition": "Published source-bound1.2 web candidate; production boot and public entrypoint hash verified.",
+      "receipt": "review/seal-jump12-release/receipt.json",
+      "learning": {
+        "observation": "Reused approved gameplay/gallery evidence; production-only package/boot/readback gates completed without a new visual cycle.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-DISTANCE-UNITS",
+      "revision": 1,
+      "status": "accepted_closed",
+      "worker": "/root",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "988592957ec1022d0c6af80e2c81ca0fa4998a3b1bceaf75db08c10d517e2e55",
+      "writable_paths": [
+        "scripts/ui/runner_hud.gd",
+        "tests/runner_distance_units_test.gd",
+        "tests/runner_distance_units_test.tscn",
+        "tools/qa/chrome_reference_bridge.gd",
+        "data/art/release_scope.json"
+      ],
+      "acceptance": [
+        "Deterministic unit threshold independent of digit width",
+        "Exact accessible value preserved; text fits",
+        "Focused desktop/phone comparison"
+      ],
+      "expected_result": "Local fix and regression; no new deployment authorization",
+      "result_received": true,
+      "disposition": "Distance regression and focused visuals passed;3 baseline Daily Trail geometry failures tracked as separate open release gap.",
+      "receipt": "review/distance-units12/receipt.json",
+      "learning": {
+        "observation": "Numeric unit choice must depend on magnitude rather than proportional glyph width. Baseline comparison isolated unrelated HUD failures.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-DISTANCE-RELEASE",
+      "revision": 1,
+      "status": "accepted_closed",
+      "worker": "/root",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "tests/runner_feedback_hud_test.gd",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/distance-units12"
+      ],
+      "source_baseline": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a",
+      "acceptance": [
+        "Resolve known HUD fixture failures without weakening assertions",
+        "Production gates, staged boot and public byte readback"
+      ],
+      "expected_result": "Verified web release",
+      "result_received": true,
+      "disposition": "541 checks pass; test fixture corrected without weakening overlap check; authorized web release verified.",
+      "receipt": "review/distance-units12-release/receipt.json",
+      "learning": {
+        "observation": "Hidden empty containers have unsorted rectangles; layout assertions must populate and require visible production state.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-WORLD-OBSTACLES",
+      "revision": 1,
+      "worker": "/root/world_obstacles",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a; world-pickups12 zero-drift snapshot",
+      "writable_paths": [
+        "scripts/runner/runner_expedition_obstacles.gd"
+      ],
+      "acceptance": [
+        "Reference-matched ramp/barrier meshes; ramp full visual width <=2.55m within3.1m lane; barrier opening matches BAR_CLEARANCE, unchanged collision. No build/capture."
+      ],
+      "expected_result": "One compact changed-files/hash, checks, limitations handoff.",
+      "result_received": true,
+      "receipt": "review/world-pickups12/receipt.json",
+      "disposition": "Integrated and checked:356 assertions pass;32 fresh catalogue views,102 retained,0 pending;12 supplemental object views. Reference fidelity limitation recorded.",
+      "learning": {
+        "observation": "Actual collision fixtures prove gameplay scale; visual review separately catches material contrast. Dummy renderer readback cannot validate MultiMesh transforms.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-WORLD-CONTRACT",
+      "revision": 1,
+      "worker": "/root/world_contract",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a; world-pickups12 zero-drift snapshot",
+      "writable_paths": [
+        "tests/runner_world_pickups_test.gd",
+        "tests/runner_world_pickups_test.tscn"
+      ],
+      "acceptance": [
+        "Actual ramp lane/launch and standing-hit versus sliding-clear behavior coverage. No build/capture; root executes."
+      ],
+      "expected_result": "One compact changed-files/hash, checks, limitations handoff.",
+      "result_received": true,
+      "receipt": "review/world-pickups12/receipt.json",
+      "disposition": "Integrated and checked:356 assertions pass;32 fresh catalogue views,102 retained,0 pending;12 supplemental object views. Reference fidelity limitation recorded.",
+      "learning": {
+        "observation": "Actual collision fixtures prove gameplay scale; visual review separately catches material contrast. Dummy renderer readback cannot validate MultiMesh transforms.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-WORLD-INTEGRATION",
+      "revision": 1,
+      "worker": "/root",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "scripts/runner/runner_track.gd",
+        "scripts/runner/runner_pickup_reference_art.gd",
+        "assets/art/runner/world_pickups/*",
+        "tools/qa/chrome_reference_bridge.gd",
+        "data/art/release_scope.json",
+        "docs/design-system/world-pickups.json"
+      ],
+      "acceptance": [
+        "Approved reference integration, focused local checks and side-by-side desktop/phone comparisons. No release."
+      ],
+      "result_received": true,
+      "receipt": "review/world-pickups12/receipt.json",
+      "disposition": "Integrated and checked:356 assertions pass;32 fresh catalogue views,102 retained,0 pending;12 supplemental object views. Reference fidelity limitation recorded.",
+      "learning": {
+        "observation": "Actual collision fixtures prove gameplay scale; visual review separately catches material contrast. Dummy renderer readback cannot validate MultiMesh transforms.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-ANALYTICS-RUNTIME-20261028",
+      "revision": 1,
+      "worker": "/root",
+      "status": "assigned",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "integration/checkpoint"
+      ],
+      "acceptance": [
+        "Preserve consent, test website/game surfaces, current native evidence or exact gap; no release inferred"
+      ],
+      "expected_result": "Exact files/hash, checks, blockers, cleanup",
+      "source_baseline": "obstacle-textures12 frozen candidate; preserve dirty source; reporting files owned WW Performance"
+    },
+    {
+      "id": "WW-ANALYTICS-SURFACE",
+      "revision": 1,
+      "worker": "/root/analytics_surface",
+      "status": "assigned",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "web-host/src/analytics.js",
+        "web-host/tests/analytics.test.mjs",
+        "web-host/migrations/0002_analytics_surface.sql"
+      ],
+      "acceptance": [
+        "Optional surface enum website/web_app/ios/android; legacy web unknown, native infer; surface-scoped cohorts; backward compatibility; local tests"
+      ],
+      "expected_result": "Exact files/hash, checks, blockers, cleanup",
+      "source_baseline": "obstacle-textures12 frozen candidate; preserve dirty source; reporting files owned WW Performance"
+    },
+    {
+      "id": "WW-ANALYTICS-WEB",
+      "revision": 1,
+      "worker": "/root/analytics_web",
+      "status": "assigned",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "web/analytics.js",
+        "tools/tests/web_analytics.test.mjs"
+      ],
+      "acceptance": [
+        "website_visit with website surface; web_app surface; preserve consent defaults/IDs/QA suppression; meaningful regression tests"
+      ],
+      "expected_result": "Exact files/hash, checks, blockers, cleanup",
+      "source_baseline": "obstacle-textures12 frozen candidate; preserve dirty source; reporting files owned WW Performance"
+    },
+    {
+      "id": "WW-ANALYTICS-NATIVE",
+      "revision": 1,
+      "worker": "/root/analytics_native",
+      "status": "assigned",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [],
+      "acceptance": [
+        "Read-only trace current51 package/source/consent delivery; exact blockers; no build/device edits"
+      ],
+      "expected_result": "Exact files/hash, checks, blockers, cleanup",
+      "source_baseline": "obstacle-textures12 frozen candidate; preserve dirty source; reporting files owned WW Performance"
+    },
+    {
+      "id": "WW12-PICKUP-CLEANUP",
+      "revision": 1,
+      "worker": "/root/pickup_cleanup",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "pickup-motion12 final candidate; no runtime edits permitted",
+      "writable_paths": [
+        "/Users/ninja/Fun/waddle-wars/docs/review/pickup-motion12/cleanup-proposal.json"
+      ],
+      "acceptance": [
+        "Bounded eligible regenerable cache inventory to restore free space above15GB",
+        "No source, screenshots, unpreserved evidence, active device data or signed package deletion",
+        "No build/browser/archive operations; return exact eligible paths and preservation proof for coordinator serialized cleanup"
+      ],
+      "expected_result": "Compact cleanup proposal only; coordinator executes",
+      "result_received": true,
+      "disposition": "Bounded cache proposal accepted; deferred deletion because free space recovered above15GB. No runtime edits or files deleted.",
+      "observation": {
+        "finding": "Recheck threshold immediately before cleanup; concurrent storage changes can remove need to delete.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-STAR-CLEANUP",
+      "revision": 1,
+      "worker": "/root/pickup_cleanup",
+      "status": "closed_blocked",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "pickup-starburst12 before edits",
+      "writable_paths": [
+        "/Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/cleanup-plan.json",
+        "/Users/ninja/Fun/waddle-wars/docs/review/pickup-starburst12/cleanup-proposal.json"
+      ],
+      "acceptance": [
+        "Revalidate exact prior eligible fallback Gradle cache",
+        "No deletion, shared state changes or runtime edits",
+        "Return executable bounded plan preserving all unique QA/source/device data"
+      ],
+      "expected_result": "Plan only; coordinator serializes execution",
+      "result_received": true,
+      "disposition": "Proposal received; coordinator seal blocked protected Gradle signing plugin. No deletion or bypass; no active worker.",
+      "observation": {
+        "finding": "Cache directory can contain signing-named plugins rejected by preservation guard; proposal alone is not executable cleanup proof.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-RAMP-MOTION",
+      "revision": 1,
+      "worker": "/root/ramp_arrows",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "pickup-gold12 203dd62c52de4f8ec138deb85d9d0e02107e960d6b06bdfc7cac871c38b4bdee",
+      "writable_paths": [
+        "scripts/runner/runner_expedition_obstacles.gd",
+        "assets/art/runner/materials/runner_ramp_arrows_v1.gdshader",
+        "scripts/runner/runner_track.gd (ramp material only)",
+        "tests/runner_world_pickups_test.gd"
+      ],
+      "acceptance": [
+        "Sequential upward painted-arrow motion",
+        "Reduced Motion static; unchanged collision and reference dimensions",
+        "No build/browser operations"
+      ],
+      "expected_result": "Exact hashes and validation gaps",
+      "result_received": true,
+      "disposition": "169 checks pass; desktop/phone reference comparison and36-frame real animation reviewed.",
+      "observation": {
+        "finding": "Animating masked existing artwork preserves reference appearance with no extra draw calls.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-ICE-SNOW-REVIEW",
+      "revision": 1,
+      "worker": "/root/ice_snow_review",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [],
+      "acceptance": [
+        "Read-only current materials/effects evidence",
+        "Bounded cheap improvements; no implementation"
+      ],
+      "expected_result": "Concise recommendation and exact source locations",
+      "result_received": true,
+      "disposition": "Current effects verified by source; recommendations saved, implementation deferred as user asked to consider.",
+      "observation": {
+        "finding": "Existing snow systems make targeted tuning preferable to another effect system.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-CATCH-SNOW",
+      "revision": 1,
+      "worker": "/root/catch_snow12",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "ramp-motion12 cfccd6a77be848f24c42600b49740baecd88fcf5e89d08e56c50aa2cbf162953",
+      "writable_paths": [
+        "scripts/runner/runner_game.gd",
+        "scripts/characters/penguin_visual.gd",
+        "focused catch/weather tests"
+      ],
+      "acceptance": [
+        "Reviewed penguin faces camera and rises before avalanche cover",
+        "Frozen gameplay/result invariants; Reduced Motion",
+        "Shoulder gusts; consistent near-snow Reduced Motion"
+      ],
+      "expected_result": "Files/hashes, checks/gaps; no build/browser",
+      "result_received": true,
+      "disposition": "Integrated; focused231checks pass and desktop/phone motion inspected. Front explicitly deferred. Broad platform3 prior-source failures recorded separately.",
+      "observation": {
+        "finding": "Rear-only asset required explicit front-view deferral; shared material changes need asset-scope fingerprint review before export.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-ICE-SHEEN",
+      "revision": 1,
+      "worker": "/root/ice_snow_review",
+      "status": "accepted",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "ramp-motion12 cfccd6a77be848f24c42600b49740baecd88fcf5e89d08e56c50aa2cbf162953",
+      "writable_paths": [
+        "assets/art/runner/materials/runner_painted_surface_v1.gdshader",
+        "scripts/runner/runner_track.gd (ground material only)",
+        "focused terrain tests"
+      ],
+      "acceptance": [
+        "Patchy ice sheen from existing sample",
+        "Matte snow, far calming preserved; no extra render pass"
+      ],
+      "expected_result": "Files/hashes, checks/gaps; no build/browser",
+      "result_received": true,
+      "disposition": "Integrated; focused231checks pass and desktop/phone motion inspected. Front explicitly deferred. Broad platform3 prior-source failures recorded separately.",
+      "observation": {
+        "finding": "Rear-only asset required explicit front-view deferral; shared material changes need asset-scope fingerprint review before export.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-WEB-TOUCH-GATE",
+      "revision": 1,
+      "worker": "/root/touch_gate",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "tests/runner_platform_tests.gd"
+      ],
+      "acceptance": [
+        "Diagnose three existing dispatch touch failures; preserve meaningful assertions; no runtime edits/build/browser without coordinator"
+      ],
+      "expected_result": "Exact cause, patch/hash, needed validation; coordinator runs serialized tests",
+      "source_baseline": "ice-catch12 f79f41cefc8d659efdb67558149c4a723098c3a188464c3090fcad5414dc813d",
+      "result_received": true,
+      "disposition": "Stale tutorial fixture corrected to obstacle-clear contract.328/328 actual Godot platform assertions pass.",
+      "learning": {
+        "observation": "Input initiation and obstacle-clear tutorial completion require distinct assertions.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-GRAPHICS-WEB-RELEASE",
+      "revision": 1,
+      "worker": "/root",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "build/guest-leaderboard-release-r2/graphics12",
+        "qa_shots/guest-leaderboard-20261024/graphics-release12",
+        "canonical coordination/release receipts"
+      ],
+      "acceptance": [
+        "Graphics-only web production release with existing gates"
+      ],
+      "result_received": true,
+      "receipt": "review/graphics12-release/receipt.json",
+      "disposition": "Released and public root verified; analytics isolated; all required gates green.",
+      "learning": {
+        "observation": "Start release gallery from last fully accepted preanalytics baseline; inherited pending drafts otherwise force unrelated refreshes.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-NATIVE-RECIPE",
+      "revision": 1,
+      "worker": "/root/native12_recipe",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "web-20261030-296b4bf86b36 isolated graphics source",
+      "writable_paths": [
+        "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/native-recipe.json"
+      ],
+      "acceptance": [
+        "Read-only scoped release preparation; no builds/store writes; compact evidence and exact remaining commands"
+      ],
+      "expected_result": "native-recipe.json",
+      "disposition": "Recipe/source/channel boundaries reviewed; coordinator executes.",
+      "result_received": true
+    },
+    {
+      "id": "WW12-STORE-PREFLIGHT",
+      "revision": 2,
+      "worker": "/root/store12_preflight",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "web-20261030-296b4bf86b36 isolated graphics source",
+      "writable_paths": [
+        "docs/review/native12-release/apple12-draft.json",
+        "Apple IOS1.2.0 draft releaseType/localization only"
+      ],
+      "acceptance": [
+        "Create authorized1.2.0 draft AFTER_APPROVAL; set/readback release notes and promo; no submission/build/media changes"
+      ],
+      "expected_result": "store-preflight.json",
+      "disposition": "Draft metadata verified; historical retention deferred by explicit owner exception."
+    },
+    {
+      "id": "WW12-NATIVE-RETENTION",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "docs/review/native12-release/retention-proposal.json"
+      ],
+      "acceptance": [
+        "Prepare bounded prerequisite preservation/retirement plan for tracked b50 roots as b51 becomes fallback; no deletion or archive changes without coordinator serialization"
+      ],
+      "expected_result": "Existing proof paths or exact missing preservation and minimal executable plan",
+      "disposition": "Draft metadata verified; historical retention deferred by explicit owner exception."
+    },
+    {
+      "id": "WW12-RETENTION-EXCEPTION",
+      "revision": 1,
+      "worker": "/root/retention52",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "tools/storage/build_batch.py",
+        "tests/storage batch tests"
+      ],
+      "acceptance": [
+        "Explicit bounded owner-authorized retention; all other gates intact; focused tests"
+      ],
+      "expected_result": "patch and test receipt",
+      "result": "41/41 focused tests pass; helper reviewed and copied to frozen tooling; plans sealed; old files preserved"
+    },
+    {
+      "id": "WW12-BUILD52-RESERVE",
+      "revision": 2,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "writable_paths": [
+        "Independent regenerable obsolete storage only; exclude active builds/old50/51/source/evidence/emulator"
+      ],
+      "acceptance": [
+        "Trigger below15GB; no shared build state mutation; report actual reclaimed/free"
+      ],
+      "expected_result": "compact cleanup receipt",
+      "result": "Two bounded passes recovered~1.45GB; further3\u20135GB target unavailable in safe scope. Old50/51, active52, devices/evidence preserved. reserve-cleanup.json and reserve-cleanup-r2.json."
+    },
+    {
+      "id": "WW12-MEDIA",
+      "revision": 2,
+      "worker": "/root/media12",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "writable_paths": [
+        "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/media-preview.py"
+      ],
+      "acceptance": [
+        "Bounded frozen-source preview recipe without new import/runtime edits"
+      ],
+      "expected_result": "preview script; coordinator execution only",
+      "result": "4exact-size gameplay captures verified;16second preview corrected toTVrange and decoded; Apple media uploaded; no shipping runtime edits",
+      "observation": {
+        "lesson": "Source recipe must preflight compiled iOS plugin, generated import inputs, archive0700 directory, and video color range before expensive phases. Saved receipts identify exact corrections; no gameplay regressions found.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW12-FULL-CLEANUP",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "assigned",
+      "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "source_baseline": "Native1.2 build52 signed/uploaded; Apple preview processing; see canonical ACTIVE_STATE",
+      "writable_paths": [
+        "docs/review/full-cleanup-20261030/",
+        "Eligible obsolete build/cache/QA outputs after required preservation",
+        "Cleanup-specific archive/CURRENT records; exclusive archive ownership until handoff"
+      ],
+      "exclusions": [
+        "Runtime/source edits",
+        "Active52 artifacts and submission dependencies",
+        "Whole50/51 retention exception while release pending",
+        "Unique unpreserved evidence",
+        "Active device data",
+        "Shared ACTIVE_STATE/HANDOFFS writes",
+        "Release/automation changes"
+      ],
+      "acceptance": [
+        "Full eligible cleanup pass rather than cache-only",
+        "Verified preservation before evidence/batch retirement",
+        "Keep current/fallback/warm/shared restore",
+        "Measured reclaimed/free space and exact blockers"
+      ],
+      "expected_result": "docs/review/full-cleanup-20261030/receipt.json and compact completion",
+      "wait_cursor": "87ebf657-ad18-495a-a12d-180c3f3a53ec:3"
+    }
+  ],
+  "history": {
+    "path": "coordination-history/handoffs-through-20261026.json",
+    "sha256": "5fd726a8b81943b7d18cca9918c6fbd5f97890829467b5deb82755b2e0789de6",
+    "note": "Complete prior ledger including older unresolved statuses. Historical status alone is not a live assignment; consult named receipt before resuming."
+  },
+  "coordinator_reserved_files": [
+    "tools/qa/chrome_reference_bridge.gd",
+    "docs/ACTIVE_STATE.md",
+    "docs/HANDOFFS.json",
+    "data/art/release_scope.json"
+  ],
+  "execution_ownership": "Coordinator serialized build/browser; grounding worker only track/ice fixture",
+  "grounding_coordinator_scope": {
+    "assignment": "WW12-HAZARD-GROUNDING r2",
+    "owner": "root",
+    "files": [
+      "scripts/runner/runner_reference_hazard_art.gd",
+      "tests/runner_reference_ice_test.gd",
+      "tools/qa/chrome_reference_bridge.gd"
+    ],
+    "reason": "Close render shows remaining transparent-foot padding. Preserve r1 rejected images; exclude padding from ice ground pivot and fix seal telemetry mesh selection.",
+    "status": "accepted_closed"
+  }
+}

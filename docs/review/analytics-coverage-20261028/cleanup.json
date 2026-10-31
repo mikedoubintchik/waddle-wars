@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "batch_id": "analytics-reporting-coverage",
+  "status": "cleanup_complete",
+  "plan_identity": "ae27485f40912126409d953d450933c9c84672c1a193ab264bc52535bbe91231",
+  "operations": [],
+  "available_bytes_before": 20788097024,
+  "utc": "2026-10-29T00:53:30.083253+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 20788084736,
+  "actual_available_change_bytes": -12288,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Run reporting collector regression checks and read-only provider collection; no builds, runtime changes or retirement.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-reporting"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

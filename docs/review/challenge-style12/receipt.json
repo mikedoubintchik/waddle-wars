@@ -1,0 +1,58 @@
+{
+  "status": "locally_complete",
+  "progress_percent": 100,
+  "source_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+  "checks": {
+    "runner_inrun_art_test": {
+      "passed": 437,
+      "failed": 0
+    },
+    "runner_repeat_play_ui_test": {
+      "passed": 49,
+      "failed": 0
+    }
+  },
+  "files": {
+    "scripts/ui/runner_hud.gd": "388f222873dd35f725744b4e935674767f8bb16bc2144af897a575192167d20e",
+    "tests/runner_inrun_art_test.gd": "53dbc7bf3a9c3f2ec023a7696873828d097d7347b0887ea65b943fe831ec89f9",
+    "tests/runner_repeat_play_ui_test.gd": "a017961e2332864177aee9df00631208a3a39d5b4a8a86fd4a68d561ce5bbaad",
+    "tools/design_system/build_challenge_hud_reference.py": "1009e19383bc27eb249d29cced9820803038c343e98be222ee77afb609f0ed00",
+    "docs/design-system/challenge-hud.json": "8ba1baf5db35e4c4494ca70bf2dddcaab80058198ef87e9fca1b442a037fdf49"
+  },
+  "visual": {
+    "fresh_views": 2,
+    "reused_views": 132,
+    "pending": 0,
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/comparison/index.html",
+    "scope": "Desktop and touch-emulated phone HUD only; component reference styling accepted, full schematics illustrative, not whole-screen geometry targets. Reference counters are examples."
+  },
+  "attempts": [
+    "Test-only indentation error corrected before passing checks; prior failed batch reconciled.",
+    "Reference count fitting and phone width/corners corrected against existing captures; no runtime recapture or repeated passing gameplay tests."
+  ],
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "challenge-style12-reference-corners",
+    "status": "cleanup_complete",
+    "plan_identity": "198166704989e152da6c832a61f5c04747f797e8aa382da2a41a8f3002a58997",
+    "operations": [],
+    "available_bytes_before": 38443614208,
+    "utc": "2026-10-26T19:57:14.069742+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 38443610112,
+    "actual_available_change_bytes": -4096,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Reuse registered current QA batch and one existing fallback; frozen replay12 preview export. Preserve prior evidence.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "archive": "Unique originals/export preserved locally pending verified Drive publication; no remote CURRENT claim.",
+  "deployment": "Not deployed; no push/native release."
+}

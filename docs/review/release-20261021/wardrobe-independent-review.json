@@ -1,0 +1,65 @@
+{
+  "assignment_id": "WW-REL-WARDROBE-REVIEW",
+  "revision": 1,
+  "status": "independent_review_complete",
+  "recorded_at_utc": "2026-10-21T05:49:51.839519+00:00",
+  "recommendation": "retain_desktop_spacing_correction_pending_coordinator_runtime_and_visual_confirmation",
+  "conclusion": "Evidence distinguishes genuine short-desktop gallery clipping from unrelated phone_safe_header root-window mismatch. No basis to revert this narrow desktop spacing correction solely from the587.5px plaque diagnostic.",
+  "compared_sources": {
+    "initial_candidate": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47/project/scripts/ui/customize_premium.gd",
+      "sha256": "2f8672445bb8a86140471b8ffd16c4fc9e3c7eef552c6ac7a505c85a7fe2ca49"
+    },
+    "current": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/customize_premium.gd",
+      "sha256": "fe5a9faf759097abc9a3bd3323e302b7a5e7b18dcc149e2e1e6c522891fe0472"
+    },
+    "delta": "--- initial-b47/scripts/ui/customize_premium.gd\n+++ current/scripts/ui/customize_premium.gd\n@@ -116,6 +116,11 @@\n \telse:\n \t\t_premium_page.add_theme_constant_override(\"margin_top\", 12)\n \t\tcontent.add_theme_constant_override(\"separation\", 0)\n+\t\t# Pagination and Reset are fixed siblings below the choices scroller.\n+\t\t# The shell's width-based desktop gutters would consume their height\n+\t\t# twice, clipping full-size cards on short landscape windows.\n+\t\tvar wardrobe_page := scroll.get_parent() as VBoxContainer\n+\t\twardrobe_page.add_theme_constant_override(\"separation\", _gap(8))\n \t# Preserve scroll reachability at larger accessibility text sizes while\n \t# keeping the reference's clean edge instead of a permanent gray rail.\n \tscroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER\n",
+    "delta_sha256": "b84b787fc8e1bdb7e54b19d44b1aefde0d3ba5833baeccfce0a294eabb1b37ce"
+  },
+  "evidence": [
+    {
+      "file": "tests/menu_composition_fidelity_test.gd",
+      "lines": "23-35",
+      "sha256": "4f1f1d53dad62e65121479780c3ca131496e3fff2f8adeead8eb6715d2e869c0",
+      "finding": "Headless fixture explicitly sets Window.size to540x960 then960x540; content_scale_size800x1422 then1920x1080. It settles eight frames before instantiating menu. This fixture is not a SubViewport resized under an untouched64x64 root."
+    },
+    {
+      "file": "build/release-20261021/full-suite-r2.log",
+      "lines": "2125-2133",
+      "finding": "menu_composition_fidelity sole failure is gallery rect[1068.28,576;695,332] clipped by scroll[950,175;932,706]. Gallerybottom908 exceeds scrollbottom881 by27logicalpixels.226/227checks passed."
+    },
+    {
+      "file": "build/release-20261021/full-suite-r2.log",
+      "lines": "2472-2475",
+      "finding": "587.5px plaque reports are explicitly prefixed[phone-safe-header] at1734x800, not menu-composition. They concern a different fixture/window sizing context."
+    },
+    {
+      "file": "scripts/ui/customize_premium.gd",
+      "lines": "247-250;584-585",
+      "finding": "With960x540 physical/1920x1080logical viewport, desktop equip-panel floor200 and arrow minimum96logicalpixels. With64x64 physical size, minima would be1687.5 and1440 respectively; those minima cannot produce gallery y576 and width695 inside932-wide scroll. Observed menu-composition geometry independently rules out64x64 explanation."
+    },
+    {
+      "file": "scripts/ui/expedition_submenu_shell.gd",
+      "lines": "23;44-46",
+      "sha256": "c7cde941670934830f1af614911bd0d9e12dca56d43724291999a195816f76b3",
+      "finding": "Shared shell page separation derives from width: round1920*0.02=38. Wardrobe reparented pagination/footer as fixed siblings, so two gaps consume76logicalpixels. Narrow change makes these wardrobe-only gaps8each, preserving contents and gaining60logicalpixels."
+    },
+    {
+      "file": "qa_shots/one-more-run-20261020/originals/desktop/customize.json",
+      "sha256": "c5ec0fb6c357af43429ebf3439be824557d888d6b7e9d5cd820aa38185845aeb",
+      "finding": "Accepted desktop capture was1440x900physical/1920x1200logical. Its action-derived floor133.33 is smaller than200in960x540 fixture; accepted taller capture cannot establish shorter-window fit."
+    }
+  ],
+  "scope_assessment": "Exactly five inserted lines in current customize_premium.gd relative to initialb47source. Desktop-only page separation; no font, card/art, mission/selection data, touch minimum, footer placement or portrait spacing changes.",
+  "validation_limits": "Read-only source/log arithmetic review. No engine/browser/test execution and no rendered correctness claim. Coordinator should require menu_composition_fidelity227/227 and focused desktop visual comparison at960x540 and accepted1440x900 before release.",
+  "checks_executed": {
+    "exact_source_comparison": true,
+    "runtime_edits": 0,
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "tests_run": 0
+  },
+  "cleanup": "No temporary processes, caches or source copies created. Only assigned report written.",
+  "ownership": "Returned report ownership."
+}

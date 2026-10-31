@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "batch_id": "replay12-payload-admission-r2",
+  "platform": "web",
+  "recipe": "Measured q0.99 failed four SSIM thresholds (0.9936\u20130.9949); q1.0 correction, thresholds unchanged; first audit preserved.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/replay12"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/replay12/payload-r2-cleanup.json",
+  "sealed_utc": "2026-10-26T18:09:46.335850+00:00"
+}

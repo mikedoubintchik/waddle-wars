@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "marketing-studio-20261026",
+  "status": "cleanup_complete",
+  "plan_identity": "5f21b2700723fef8e124933bfa7069988b1321947e27d977f93d846a89bef405",
+  "operations": [],
+  "available_bytes_before": 47296770048,
+  "utc": "2026-10-26T17:31:54.585114+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 47296761856,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Integrate existing fourteen approved marketing MP4s as a local Studio collection; hardlink identical retained MP4s, update collection metadata and inspect browser. No runtime/game changes or media recapture.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

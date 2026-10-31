@@ -1,0 +1,45 @@
+{
+  "status": "graphics_complete_locally_not_deployed",
+  "graphics_progress_percent": 100,
+  "full_source_fingerprint": "8cc32eaad85806c6397be60466e7a62d08d9855a8962bfaa2a2f2f7910102947",
+  "qa_source_fingerprint": "83ffe6dab3e18180d72564199a3964faeaf4905aba476a0646103cdeead3c404",
+  "pack_sha256": "0e062e910d0b87fe119e06f42e135a81d4311ee7ecefd1b55c55976b2c52fa58",
+  "files": {
+    "assets/art/runner/world_pickups/obstacle_objects_v3.png": "4e13b3c9bb32ff768c13e5553d9565ec3f1fb2aea2a6672fecae8f67e8a91f79",
+    "scripts/runner/runner_expedition_obstacles.gd": "fded69d5ba9c5a02078d26977cf0676fc0b2832d0454b9157fe66bea09e43644",
+    "scripts/runner/runner_track.gd": "4a268a330b0273d2bab1b9637e139769ab514e1444baa1e3755f974a1d9ae149"
+  },
+  "checks": {
+    "world_pickups": 141,
+    "slide": 57,
+    "countdown": 18,
+    "streaming": 140,
+    "passed": 356,
+    "failed": 0
+  },
+  "visuals": {
+    "graphics_catalogue_views_accepted": 32,
+    "supplemental_object_views": 4,
+    "supplemental_sha256": {
+      "desktop_ramp": "f15aeb6360b60a2c2157645a20fc5a93379aba439214e8e3c2b66bdc937de7b0",
+      "desktop_barrier": "b369c1f30ff8035bae4fe1c001616b91a09bfe169e03f41bc727116a39f093a2",
+      "mobile_ramp": "e4745d4b97a466c1ae7a7aadd923f2327e0fc8263172e9ee5e2fee6c38496a2e",
+      "mobile_barrier": "65acc4f55f9227808a48a227c58d95cf8822ea8404c27826b33d496f986cd921"
+    },
+    "phone": "Chrome touch emulation,430x932 output,800x1733 logical; not physical device",
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/obstacle-art12/comparison/index.html",
+    "full_gallery_pending": 102,
+    "reason": "Unrelated pre-existing parked analytics.js and OAuth page edits trigger conservative full-gallery fallback. No missing graphics views; full gallery/release not accepted. Publication guard correctly blocks delivery-delta."
+  },
+  "tradeoffs": [
+    "Fixed-camera reference-derived object art, not volumetric sculpture.",
+    "Ramp remains2.55m wide in3.1m lane; barrier remains0.95m clearance. Wider/shorter barrier proportions intentionally follow gameplay rather than illustrative concept."
+  ],
+  "attempts": [
+    "First object-art review found hidden post caps; corrected post-art height only, preserved rejected originals.",
+    "Portrait initially initialized desktop input; rejected capture retained. Correct touch initialization before navigation yielded800x1733.",
+    "Partial gallery built; publication stopped on102 parked analytics fallback views. Failure reconciled; no repeat or extra captures."
+  ],
+  "cleanup": "Browser/server closed, emulation reset, unique evidence retained. Bounded batches complete except intentional publication guard failure reconciled via resume;16.74GB free, no broad cleanup.",
+  "deployment": false
+}

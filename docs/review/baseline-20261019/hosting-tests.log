@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: valid feedback sends SES mail with reply address
+ok 1 - valid feedback sends SES mail with reply address
+  ---
+  duration_ms: 21.009833
+  type: 'test'
+  ...
+# Subtest: game origins support preflight and readable validation errors
+ok 2 - game origins support preflight and readable validation errors
+  ---
+  duration_ms: 1.142708
+  type: 'test'
+  ...
+# Subtest: optional build context and recipient default reach SES without requiring email
+ok 3 - optional build context and recipient default reach SES without requiring email
+  ---
+  duration_ms: 2.589125
+  type: 'test'
+  ...
+# Subtest: invalid categories, emails, context and oversized requests never send
+ok 4 - invalid categories, emails, context and oversized requests never send
+  ---
+  duration_ms: 2.612583
+  type: 'test'
+  ...
+# Subtest: rejects invalid, cross-origin, and excessive submissions before SES
+ok 5 - rejects invalid, cross-origin, and excessive submissions before SES
+  ---
+  duration_ms: 0.912875
+  type: 'test'
+  ...
+# Subtest: SES failure stays visible to visitor
+ok 6 - SES failure stays visible to visitor
+  ---
+  duration_ms: 127.480833
+  type: 'test'
+  ...
+# Subtest: deployed configuration binds the production leaderboard service
+ok 7 - deployed configuration binds the production leaderboard service
+  ---
+  duration_ms: 0.794875
+  type: 'test'
+  ...
+# Subtest: scheduled probe checks both entry documents and the D1-backed leaderboard through its binding
+ok 8 - scheduled probe checks both entry documents and the D1-backed leaderboard through its binding
+  ---
+  duration_ms: 17.033917
+  type: 'test'
+  ...
+# Subtest: missing service binding alerts instead of silently skipping the database check
+ok 9 - missing service binding alerts instead of silently skipping the database check
+  ---
+  duration_ms: 0.614917
+  type: 'test'
+  ...
+# Subtest: edge errors retain the alert code and HTTP status without logging response contents
+ok 10 - edge errors retain the alert code and HTTP status without logging response contents
+  ---
+  duration_ms: 0.928208
+  type: 'test'
+  ...
+# Subtest: invalid JSON remains an alert with a distinct safe reason
+ok 11 - invalid JSON remains an alert with a distinct safe reason
+  ---
+  duration_ms: 1.378459
+  type: 'test'
+  ...
+# Subtest: HTTP success without leaderboard entries remains an alert
+ok 12 - HTTP success without leaderboard entries remains an alert
+  ---
+  duration_ms: 0.797792
+  type: 'test'
+  ...
+# Subtest: network exceptions and timeouts do not leak error details into logs
+ok 13 - network exceptions and timeouts do not leak error details into logs
+  ---
+  duration_ms: 0.290625
+  type: 'test'
+  ...
+# Subtest: missing R2 entries still alert and do not skip the leaderboard check
+ok 14 - missing R2 entries still alert and do not skip the leaderboard check
+  ---
+  duration_ms: 0.36675
+  type: 'test'
+  ...
+# Subtest: R2 exceptions and leaderboard failures produce independent alerts
+ok 15 - R2 exceptions and leaderboard failures produce independent alerts
+  ---
+  duration_ms: 0.759917
+  type: 'test'
+  ...
+# Subtest: anonymous gameplay events write only bounded allowlisted fields
+ok 16 - anonymous gameplay events write only bounded allowlisted fields
+  ---
+  duration_ms: 144.147417
+  type: 'test'
+  ...
+# Subtest: event endpoint rejects identity, free text, invalid totals, and foreign browser origins
+ok 17 - event endpoint rejects identity, free text, invalid totals, and foreign browser origins
+  ---
+  duration_ms: 5.036416
+  type: 'test'
+  ...
+# Subtest: endpoint accepts native requests without Origin, honors rate limit, and checks bindings
+ok 18 - endpoint accepts native requests without Origin, honors rate limit, and checks bindings
+  ---
+  duration_ms: 0.988584
+  type: 'test'
+  ...
+# Subtest: health requires both public entry documents in R2
+ok 19 - health requires both public entry documents in R2
+  ---
+  duration_ms: 0.339792
+  type: 'test'
+  ...
+# Subtest: scheduled monitor checks web entries and bound leaderboard query
+ok 20 - scheduled monitor checks web entries and bound leaderboard query
+  ---
+  duration_ms: 0.6135
+  type: 'test'
+  ...
+# Subtest: large release packs stream ordered bytes without client-side assembly
+ok 21 - large release packs stream ordered bytes without client-side assembly
+  ---
+  duration_ms: 114.065542
+  type: 'test'
+  ...
+# Subtest: large pack HEAD and revalidation do not fetch any parts
+ok 22 - large pack HEAD and revalidation do not fetch any parts
+  ---
+  duration_ms: 5.1035
+  type: 'test'
+  ...
+# Subtest: pack manifests cannot cross release paths or declare invalid byte counts
+ok 23 - pack manifests cannot cross release paths or declare invalid byte counts
+  ---
+  duration_ms: 4.733458
+  type: 'test'
+  ...
+# Subtest: missing or truncated pack parts fail the stream instead of returning corrupt success
+ok 24 - missing or truncated pack parts fail the stream instead of returning corrupt success
+  ---
+  duration_ms: 2.830708
+  type: 'test'
+  ...
+# Subtest: closing a download while R2 lookup is pending cancels the arriving part
+ok 25 - closing a download while R2 lookup is pending cancels the arriving part
+  ---
+  duration_ms: 0.761583
+  type: 'test'
+  ...
+# Subtest: public home, game aliases, and canonical redirect keep their routes
+ok 26 - public home, game aliases, and canonical redirect keep their routes
+  ---
+  duration_ms: 1.498167
+  type: 'test'
+  ...
+# Subtest: static host keeps MIME, cache, isolation and conditional responses
+ok 27 - static host keeps MIME, cache, isolation and conditional responses
+  ---
+  duration_ms: 2.276667
+  type: 'test'
+  ...
+# Subtest: CTA analytics records allowlisted clicks without visitor data
+ok 28 - CTA analytics records allowlisted clicks without visitor data
+  ---
+  duration_ms: 8.431292
+  type: 'test'
+  ...
+# Subtest: feedback is routed only on apex and accepts game preflight without touching R2
+ok 29 - feedback is routed only on apex and accepts game preflight without touching R2
+  ---
+  duration_ms: 2.188334
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.988125

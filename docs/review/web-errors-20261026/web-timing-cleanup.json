@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "web-loading-measurement",
+  "status": "cleanup_complete",
+  "plan_identity": "5db9828f804827275cb058ccb3d8a203ab2ec4a16b614e92b0148f79d2db5148",
+  "operations": [],
+  "available_bytes_before": 51878363136,
+  "utc": "2026-10-26T15:26:54.594570+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 51878346752,
+  "actual_available_change_bytes": -16384,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Read-only live Chrome cold-cache-disabled and normal repeat navigation; capture timing/header evidence only. No runtime edit/build/deploy, no save deletion. Restore tab cache setting and close diagnostic tab.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

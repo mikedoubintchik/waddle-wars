@@ -1,0 +1,217 @@
+{
+  "assignment_id": "WW-REL-DUSK-GAP-REVIEW",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T15:59:43.231765+00:00",
+  "status": "read_only_diagnosis_complete_no_runtime_correction_justified",
+  "coordinator_runtime_identity": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "identity_scope": "Coordinator supplied whole-runtime identity; independently verified every one of9 source hashes embedded in the retained raster report. No whole-runtime audit repeated.",
+  "source_binding": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/characters/runner_penguin_v1.glb",
+      "recorded_sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "current_sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/shaders/ice.gdshader",
+      "recorded_sha256": "c75ba8e1408c24eb639c7228897e95c7fa16d6b32a385b40d9b1a5d5fa55eeba",
+      "current_sha256": "c75ba8e1408c24eb639c7228897e95c7fa16d6b32a385b40d9b1a5d5fa55eeba",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/shaders/snow.gdshader",
+      "recorded_sha256": "015507fbc6751a535bd1d59fa7d62b3efb719df7608df416bcf588075719d13e",
+      "current_sha256": "015507fbc6751a535bd1d59fa7d62b3efb719df7608df416bcf588075719d13e",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_camera_composition.gd",
+      "recorded_sha256": "a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd",
+      "current_sha256": "a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd",
+      "recorded_sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+      "current_sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_track.gd",
+      "recorded_sha256": "51eb639ebfc312044a0c12334f9a59a60eadc43175d2a31df1f9b784746dbd75",
+      "current_sha256": "51eb639ebfc312044a0c12334f9a59a60eadc43175d2a31df1f9b784746dbd75",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/save/settings_manager.gd",
+      "recorded_sha256": "b86432363b14e2a9aea61b225c78b226ad4f72e6d2617ec492f8b5afd3f9ada2",
+      "current_sha256": "b86432363b14e2a9aea61b225c78b226ad4f72e6d2617ec492f8b5afd3f9ada2",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/shader_warmup.gd",
+      "recorded_sha256": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811",
+      "current_sha256": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811",
+      "matches": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/dusk_warmup_raster_test.gd",
+      "recorded_sha256": "fac13877750030477c1ba108d9ff2f942d6a1b1e7a505391c3909f94ff383da5",
+      "current_sha256": "fac13877750030477c1ba108d9ff2f942d6a1b1e7a505391c3909f94ff383da5",
+      "matches": true
+    }
+  ],
+  "report": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/report.json",
+    "sha256": "2264ecc15296fbbbd18287a123f20cfea442a8e9687266532b3c8749ee2e663c"
+  },
+  "classification": {
+    "fixture_invalid": false,
+    "new_production_regression_established": false,
+    "valid_complete_diagnostic": true,
+    "exhaustive_resolved_surface_coverage_pass": false,
+    "performance_or_pipeline_link_claim": false,
+    "required_existing_execution_gate": "Valid complete evidence with all6 positive controls and unchanged original material identities; satisfied by retained real Compatibility run. Coverage=true is explicitly a separate diagnostic outcome, never included in the existing exit-code condition.",
+    "no_waiver": "No failed required functional assertion is waived. Keep coverage=false and no performance claim visible; do not count this diagnostic as a functional surface-coverage pass."
+  },
+  "observed": {
+    "renderer": "gl_compatibility",
+    "viewport": [
+      1920.0,
+      1080.0
+    ],
+    "effective_msaa": {
+      "actual_mode": 1,
+      "actual_samples": 2,
+      "effective_mode": 1,
+      "effective_samples": 2,
+      "requested": "4x"
+    },
+    "fixture_valid": true,
+    "complete": true,
+    "errors": [],
+    "production_pixels": {
+      "deck": 2,
+      "seams": 1,
+      "verge_body": 1,
+      "verge_crown": 0,
+      "verge_drop": 0,
+      "verge_snow": 2
+    },
+    "positive_control_pixels": {
+      "deck": 46256,
+      "seams": 1144,
+      "verge_body": 1488,
+      "verge_crown": 2157,
+      "verge_drop": 5704,
+      "verge_snow": 61304
+    },
+    "actual_material_pass": {
+      "changed_resolved_pixels_in_probe_bounds": 5,
+      "counted_bounds": "[P: (754, 631), S: (63, 6)]",
+      "scope": "All three production probe instances together, original surface materials. Pixel difference alone does not identify which of the four verge shaders ran.",
+      "unchanged_material_identities": true
+    },
+    "all_positive_controls_rendered": true,
+    "visual_review": "Viewed exact retained crown production and control originals. Production frame has no visible cyan; enlarged control visibly contains two cyan crown strips. No new capture or image editing."
+  },
+  "concrete_cause_and_limits": [
+    "Fixture calls the real _spawn_external with original mesh and exact surface materials, using the startup camera placement and production scale/cell. It does not test full-size gameplay verge rendering.",
+    "One52x4.35x36m multi-surface verge is uniformly shrunk into a0.0015m warmup footprint0.2m in front of camera. Whole-verge counted bounds11x6pixels include4pixels of padding, leaving only about7x2pixels for all four surfaces.",
+    "Source crown cap is0.55m wide with0.16m vertical lips; source drop faces point sideways. They become subpixel features in this warmup instance. Crown and drop resolve zero pixels at the observed production transform/MSAA; all six original buffers render with the fixture's64x enlarged, camera-facing controls.",
+    "Controls change scale, orientation and centering together. Thus retained evidence does not isolate sampling, backface orientation and self-occlusion as separate causal contributions; it does rule out missing/corrupt source geometry and a globally nonrendering fixture.",
+    "Camera/FOV/MSAA contract checks pass, reported bounds are inside1920x1080, and the anchor sits beyond the0.05m near plane. No camera/probe-fixture invalidity established.",
+    "Diagnostic replaces materials with unshaded IDs for per-surface counts. Original-material difference of5pixels covers all three probes jointly and cannot prove each shader pipeline linked or a hitch was removed.",
+    "Same coverage limitation is documented before this release. Historical full-size DUSK counterfactual still reported a93.401ms first-DUSK hitch; historical notes explicitly reject using it to justify a runtime hook. This is supporting context, not a current performance measurement."
+  ],
+  "geometric_inference_not_raster_measurement": {
+    "calculated_uniform_scale": 2.293754320218514e-05,
+    "approx_crown_width_pixels_at62deg_1080p": 0.05668910655248414,
+    "caveat": "Nominal perspective span only; actual orientation, sample positions and depth visibility still matter."
+  },
+  "contracts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/dusk_warmup_raster_test.gd",
+      "lines": "1-4,126-154,424-441",
+      "exact": "_finish(valid and _materials_exact())",
+      "meaning": "valid depends on each enlarged control, not production_count; coverage reported separately."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh",
+      "lines": "61-75",
+      "exact": "Capture complete. Read fixture_valid and production_surface_coverage_pass separately in report.json.",
+      "meaning": "Wrapper rejects engine errors/incomplete invalid report; does not require coverage=true."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/shader_warmup.gd",
+      "lines": "3-11",
+      "exact": "a preparation aid, not proof of complete pipeline coverage",
+      "meaning": "Current production helper explicitly disclaims complete coverage."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/shader_warmup.gd",
+      "lines": "805-827,900-914",
+      "meaning": "Uniform whole-mesh scale and exact source transforms establish why tiny-probe raster result is distinct from normal scene geometry."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_dusk_warmup_test.gd",
+      "lines": "1-3,93-165",
+      "meaning": "Separate queue/resource contract retains exact mesh and four materials; explicitly not GPU raster or hitch proof."
+    }
+  ],
+  "inspected_supporting_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh",
+      "sha256": "b39b020504cb2cb826af736e46013bfc3b0fcf24192ba5a3a101659511f81cb4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_dusk_warmup_test.gd",
+      "sha256": "691a415c9561908faf0822abbb84a031ecdd36fdedee914a12ea36d54d2b4a6f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_config.gd",
+      "sha256": "4791109889b69460014c015217c028ea3efae59c5ab510484b4b7888653c2a0e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/TESTING.md",
+      "sha256": "7e6631f241cd08ad801506bc428ccf9af9acf35068d849e2f7db58e5dde3686e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/combined-integration-validation.md",
+      "sha256": "73c72ce9f72a3ce046fb0198ea7451c67ced74caee15d05c92661716b47744a3"
+    }
+  ],
+  "images": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/id_production_verge_crown.png",
+      "sha256": "1086f14c0fcf6f21842870559d50329715092da10f25cd28b18c4e33ea8e9f8c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/id_control_verge_crown.png",
+      "sha256": "ad115031a4a0fd00fa6e69231bf85b1219736aff496e3448ed3faff48b3ee0e1"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/id_production_verge_drop.png",
+      "sha256": "1086f14c0fcf6f21842870559d50329715092da10f25cd28b18c4e33ea8e9f8c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-dusk-r2/dusk/id_control_verge_drop.png",
+      "sha256": "b09565d24eee6367127a0a4b7e96c074edea7052e4bf38e2e92d9a1dfdae1991"
+    }
+  ],
+  "next_step": {
+    "required": "Coordinator retains valid diagnostic execution disposition separately from failed exhaustive-coverage outcome, finishes already-running functional/visual/native/performance gates, and makes no exhaustive warmup/hitch-elimination claim.",
+    "runtime_fix": "None justified by this evidence alone. Do not enlarge/rotate probes or change report thresholds solely to turn this flag green.",
+    "rerun": "No diagnostic rerun justified while all9 relevant embedded source hashes and renderer environment remain unchanged. Actual production performance checks remain independent.",
+    "if_future_measured_defect": "If a reproducible first-DUSK stall is attributed to a missing exact pipeline, scope a controlled before/after change to scripts/utilities/shader_warmup.gd with tests/shader_warmup_geometry_test.gd, tests/runner_dusk_warmup_test.gd and the unchanged-strength real-renderer diagnostic. Prove runtime impact, exact resources/restoration and pixel evidence independently; no such attribution currently established."
+  },
+  "execution": {
+    "new_engine_runs": 0,
+    "new_tests": 0,
+    "new_captures": 0,
+    "source_changes": 0,
+    "report_only": true
+  },
+  "cleanup": "No cleanup, builds, engine, browser, device or remote processes started.",
+  "ownership": "Report frozen; assignment ownership returned."
+}

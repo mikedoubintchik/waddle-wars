@@ -1,0 +1,69 @@
+{
+  "status": "deployed_verified",
+  "completed_utc": "2026-10-26T17:37:51.304962+00:00",
+  "promotion": {
+    "build_id": "web-20261026-f9a2ea7f15b9",
+    "manifest_sha256": "6cf1c130405c094bd16e4731b8b06a14a58071e57fff98e21221f9f8d2392f69",
+    "root_sha256": "5b0581115a5d8355eb82186708f08af8da715809c24928a767ec465088a85ae7",
+    "rollback_sha256": "e4e3fd0906f74cbdf672a1de4dc90abec12527691b91b3b8e15ddf868a3c6876",
+    "utc": "2026-10-26T17:36:35.046557+00:00"
+  },
+  "stage": {
+    "build_id": "web-20261026-f9a2ea7f15b9",
+    "manifest_sha256": "6cf1c130405c094bd16e4731b8b06a14a58071e57fff98e21221f9f8d2392f69",
+    "pack_sha256": "ee7f132782d94979f32d2f776a769636dbe546916b1f1bad4270d6007badf839",
+    "all_assets_verified": true,
+    "utc": "2026-10-26T17:34:50.580794+00:00"
+  },
+  "browser": {
+    "build": "web-20261026-f9a2ea7f15b9",
+    "cover": false,
+    "scheduler": {
+      "loading": false,
+      "hidden": false,
+      "pageHidden": false,
+      "contextLost": false,
+      "pending": 1,
+      "backgroundCallbacks": 0,
+      "nativeCallbacks": 1028,
+      "intervalMs": 100
+    },
+    "cache": {
+      "pending": 0,
+      "hits": 1,
+      "misses": 0,
+      "writes": 0,
+      "failures": 0,
+      "maxCacheQueuedBytes": 0
+    },
+    "packRequests": 0
+  },
+  "gate": "run-loading-release-gate.json",
+  "gallery": "134datedviews reused,0fresh,0pending; exact reviewed scheduling-only source mapping",
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "run-loading-publish-20261026",
+    "status": "cleanup_complete",
+    "plan_identity": "0f809cc5ad0decaaaa009ecaaad34ca7973bf3d07fb1d9b00f4b0ab004853151",
+    "operations": [],
+    "available_bytes_before": 46796787712,
+    "utc": "2026-10-26T17:37:51.202178+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 46796767232,
+    "actual_available_change_bytes": -20480,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Reuse frozen tested candidate; reviewed nonvisual gallery reuse, immutable staging/readback, staged Chrome acceptance, root promotion/readback, cleanup.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "native": "unchanged1.1 build51",
+  "new_builds": 0,
+  "remote_ci_runs": 0
+}

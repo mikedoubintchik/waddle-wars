@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "accepted_locally",
+  "updated_utc": "2026-10-20T15:29:25.796807+00:00",
+  "package": "Repeat-play, readable navigation/results, GO and avalanche accessibility correction",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "runtime_fingerprint": "3cb84882c4fedfae0301ea6c40bc524dbb163aa9904d1c7b412555da2b89e2b8",
+  "source_diff_fingerprint": "f16081d46b259533211064ca0d7101b64da9e2dda9d11aa90117b34094c700f4",
+  "source_files": {
+    "run_tests.sh": "0e56798e83309af24d46ff1125256bad01a9f469e23096921cfc8995882320ec",
+    "scripts/commerce/premium_cosmetic_shop.gd": "2bd2cd4be1d00498b22be591feb1b047d31266f5ae66c67bce813cc4c99a3f57",
+    "scripts/runner/runner_game.gd": "0a5ef40b656b5277ed608e4ffefdd3bd95c9278f83ba6d337132e8ef9a7cb09f",
+    "scripts/runner/runner_mission_pacing.gd": "8096826c1e9b8dfeff894852e6e62235214aa08c79c13889ec6fa6d71ac8114e",
+    "scripts/runner/runner_missions.gd": "19ebf763b7bae764aab29ed28feb0d362eb9d29643b282eb480f821cb2150e60",
+    "scripts/save/cloud_save_reconciler.gd": "3bacf40946aacbc218a5667859ecce1697b06dc515fd3e3103c67e99a5d19c32",
+    "scripts/ui/controls_menu.gd": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499",
+    "scripts/ui/customize_premium.gd": "27d28afe29dfba7815378c1978490d8ff4b893ce1f9a442f2641cbcf887d0ce2",
+    "scripts/ui/guidance_art.gd": "0fa45da51ca386c36741dc676b91cac5fbd1830fcde374e605f1c7fbc3504304",
+    "scripts/ui/main_menu_premium.gd": "862cffe391eb64074b215d0829d99cf1eb058b35269f8fed04661fce0b84f3e1",
+    "scripts/ui/runner_hud.gd": "7313874d408df5926be487b3f80c03400d53d8c4c780926fe2eee5edfb40592b",
+    "tests/cloud_save_reconcile_test.gd": "c287eb99f9797b41092067f95d74662ef4cd26e60d81003319baacffcf8f69f4",
+    "tests/controls_binding_icons_test.gd": "c9460bdc275c8f57378e3cae1450e8097245833ffc9ae3f8c08bc997b0d1e88a",
+    "tests/customize_orientation_reflow_test.gd": "27aaaee8dac387126dd179962c24ce060ca540e67d200f271a662c1cc09e854c",
+    "tests/runner_guidance_hud_test.gd": "f298d707354664fa5667c3023949ea955c04e1edf4a6a9982218a48268aecbcd",
+    "tests/runner_repeat_menu_test.gd": "b474e14ce8eafb8e4bd6b68b187f4af64907e8a15597bce5a669f15c5e9a4ba0",
+    "tests/runner_repeat_menu_test.tscn": "aaa74991a411f26bd983b81574252f6c2553ad6a068de8b48d0ce17ab4a2424e",
+    "tests/runner_repeat_play_test.gd": "788ab0a01e27a84faf342bf58220a749db44d17e4718f33ff9c1da407a430ce5",
+    "tests/runner_repeat_play_test.tscn": "b919b65a5c61258b0dafd90a10774b5fc64d753707688c50249cca95716d9bac",
+    "tests/runner_repeat_play_ui_test.gd": "b41275a85b6bef9242b5dc5a2b1d412a5f16b618a552b4db8805ea033600cbfc",
+    "tests/runner_repeat_play_ui_test.tscn": "51e4aaae1330b5a47f205a1a1a5a960aa7418580762f977fbce002014b5b25d3",
+    "tests/runner_retry_hud_test.gd": "4e05b6d72aa746990aeca13eaa2beaebd70978c8185f5b64e84bcc28c964193b",
+    "tests/shop_reference_bounds_test.gd": "5bcf7f9c2de73b7b3b8cebec11be7a83361fe7353bc7c0eed89cf986b6817a7a",
+    "tools/qa/chrome_reference_bridge.gd": "ee27d8cdc6bf84b744cd29d98a5907b20b58e22a76668508e5ec6e93a363596b",
+    "tests/runner_results_rows_test.gd": "1dae030a62f6b58692e3675b3aa592d6cebb05ef9eb2beb628fa854cde26d0b4"
+  },
+  "plan_id": "fe4f489d16285f7e0d479cc52417bdbe2b11e6cdb1b61930caff9419b6c3eb95",
+  "local_assertions": 4008,
+  "suite_count": 16,
+  "failed": 0,
+  "skipped": 0,
+  "full_prepush_gate": false,
+  "visual": {
+    "gallery_pages": 67,
+    "accepted_views": 134,
+    "pending": 0,
+    "fresh_catalogue": 43,
+    "retained_catalogue": 91,
+    "supplemental_views": 12,
+    "review_page": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261020/index.html",
+    "references": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+        "sha256": "bfe25b26e1e0b92121b6149a4e2893bb53d8bce8d6db4e5a92368cb4c4f147bb"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_controls_reference_v3.png",
+        "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_missions_reference_v1.png",
+        "sha256": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+        "sha256": "dc20a0d97134e5aa66de02b2683e8fec13fb220c42ed64ccf6b9707637b172bd"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_phone_reference_v1.png",
+        "sha256": "5bb69b725afe5ccd7eab028138504fa4ff5f198b6cfa046b0c55bff3008856f8"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055"
+      }
+    ],
+    "evidence": {
+      "source-freeze-r2.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/source-freeze-r2.json",
+        "sha256": "05f90abea03e5883c4781fd4b9ebc6bee4ff106358838eff4baafdde8c6c3e39"
+      },
+      "capture-request.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/capture-request.json",
+        "sha256": "5256886ad602b4f1e5c2047b24ceafce366ca904a927b5735f12d69f9d13c117"
+      },
+      "accepted-captures.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-captures.json",
+        "sha256": "7a27ec314322a2b854ce79709ad9c6b888b027ada7579daaea0a4caba669df5f"
+      },
+      "accepted-r1-unaffected.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-r1-unaffected.json",
+        "sha256": "16e59bdd497e47957f6e13dd31a9178065dc1f91f1a54fa098b0513adf4d6b0c"
+      },
+      "accepted-supplementals.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json",
+        "sha256": "261b24301dff01dd289d9c69fd239475ba9faa92e26c254a111700fd60c99a75"
+      },
+      "desktop-visual-review-r2.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/desktop-visual-review-r2.json",
+        "sha256": "1a9e892fc815b1d390993245638c5637f6fd57206f39bcbd4dabdae6ab26d750"
+      },
+      "mobile-visual-review-r2.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/mobile-visual-review-r2.json",
+        "sha256": "af7267c1dc3e72f02a293dc96d1d883a429d7c2d20b1e49581235be923318bcc"
+      },
+      "checks/final-local-receipt.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/checks/final-local-receipt.json",
+        "sha256": "b017666461e8c5a1685bdae229147843f0099bce47050b1a2544fb03d668f1f9"
+      },
+      "gallery/manifest.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json",
+        "sha256": "2861c55ac2c539652c8ff704a40ccad97656468e5172c428528479b834d5d514"
+      },
+      "build-receipt.json": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/build-receipt.json",
+        "sha256": "d2f535874e28c83c8386bbf7f0f10c22bbb1d8c2bb0958be127cb098677572b2"
+      }
+    },
+    "owner_review_page_sha256": "de1e2ae1f37fe29886e180dcab05857586e01d7e5227d5d6b476fad031923361",
+    "owner_review_receipt": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/owner-review-page.json",
+      "sha256": "2fe30a5a26ef1af467f7316c45f3c2fab8273dc25065d8891890ead76b702c24"
+    }
+  },
+  "implemented": [
+    "Three cumulative starter boards; narrow legacy/cloud migration and exactly-once existing rewards",
+    "Consistent next goal before/during/after run; actual fish banked and board reward receipt",
+    "Readable phone gestures and desktop key instructions; measured painted-card insets",
+    "Opaque painted GO plaque, dark text,18px objective floor at360px default phone width,3s initial countdown and reduced-motion intro-camera removal",
+    "Larger personal-best badge; readable completed/next goals and both results actions in first view",
+    "Readable mission/wardrobe/shop labels; current commerce behavior preserved",
+    "Reward notices defer while tutorial or pause active; avalanche label and distance dark/steady"
+  ],
+  "attempts": [
+    "Initial visual review reopened prior acceptance and identified7 baseline layout findings",
+    "r1 original review found GO style, smallPB/shop detail, Controls padding, dense results overflow, toast/tutorial overlap, pale warning; one focused correction batch applied",
+    "Capture orientation closure overwrote15 initial phone images; exact desktop bytes moved tocorrectpaths and15phoneviews recaptured with explicit orientation+dimension guard. No missing phone originals claimed preserved.",
+    "Native firstview/balance failures corrected with assertions retained; fixture identity errors corrected locally",
+    "Source reviewer found pause/resume and paused-disable queued-notice bugs; both fixed and covered before finalfreeze",
+    "Final views reviewed once; unchanged91 preserved after dependency/source/hash verification"
+  ],
+  "limits": [
+    "Browser simulations and forced QA fixtures, not physical-device/timing/performance/billing evidence",
+    "results_completed deliberately forcesPB appearance even when fixture score is belowbest; layout proof only",
+    "No measured repeat-play or demand uplift; human first-session study remains next evidence gate",
+    "Character-pack monetization deferred; Founder authored motion and actual storefront integration still incomplete",
+    "No release, push, paid activation, review-queue, privacy or analytics changes; Apple monitor and paused continuation unchanged",
+    "New reference/gallery media saved locally; Drive upload pending, canonical CURRENT unchanged",
+    "Chrome policy blocked file://review-page navigation; no workaround attempted, direct local link supplied"
+  ],
+  "cleanup": {
+    "owned_qa_servers_stopped": [
+      32184,
+      35021
+    ],
+    "watchers_stopped": [
+      32249,
+      35082
+    ],
+    "qa_tab_closed": "356889767",
+    "profile_emulation_restored": true,
+    "free_bytes_after_build": 54295998464,
+    "storage_cleanup": false,
+    "reason": "Free space above15GB ownerthreshold; no source/media/device/worktree/chat deletion"
+  },
+  "next_step": "Owner reviews saved reference/before/current comparisons; then run6\u20138 new-player sessions on realtouch/keyboard devices before expanding content or monetization.",
+  "verified_percent": 100,
+  "verified_milestones": 5
+}

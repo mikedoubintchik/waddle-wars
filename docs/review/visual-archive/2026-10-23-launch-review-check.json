@@ -1,0 +1,153 @@
+{
+  "checked_at_utc": "2026-10-23T16:00:08.166288+00:00",
+  "completed_at_utc": "2026-10-23T16:01:22.476684+00:00",
+  "review_submission_id": "338bc539-49b2-4aab-a087-87f8cffc6746",
+  "review_submission_state": "COMPLETE",
+  "custom_pages": {
+    "run": {
+      "version_id": "5da65cb2-d22c-4bba-86ea-025bbec94e07",
+      "state": "APPROVED",
+      "visible": true,
+      "public_url": "https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048?ppid=e20a9113-f4f2-4796-b693-304179bf2508",
+      "http_status": 200,
+      "public_product_page_id_verified": true,
+      "media": {
+        "phone": {
+          "count": 5,
+          "file_names_in_order": [
+            "apple-iphone-runner_1.png",
+            "apple-iphone-menu-1206x2622.png",
+            "apple-iphone-customize-1206x2622.png",
+            "apple-iphone-results-v2-1206x2622.png",
+            "apple-iphone-achievements-1206x2622.png"
+          ],
+          "matches_submitted_order": true,
+          "first_image_cdn": {
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7f/3f/e6/7f3fe686-1230-04dc-9a29-e3dbae5d3164/apple-iphone-runner_1.png/300x650bb.jpg",
+            "http_status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 65388,
+            "sha256": "796ded49e6bb34f1d6b4612271dbb4a22bc56e9eecae997a0db35e8401196f57"
+          }
+        },
+        "pad": {
+          "count": 5,
+          "file_names_in_order": [
+            "apple-ipad-runner_0.png",
+            "apple-ipad-store_menu-2048x2732.png",
+            "apple-ipad-customize-2048x2732.png",
+            "apple-ipad-results-2048x2732.png",
+            "apple-ipad-achievements-2048x2732.png"
+          ],
+          "matches_submitted_order": true,
+          "first_image_cdn": {
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/65/66/5f/65665fe0-ba9c-7c1f-d51f-98833b2b01be/apple-ipad-runner_0.png/300x650bb.jpg",
+            "http_status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 43248,
+            "sha256": "5e8f9fa222e8b6fca106f513fd0d30a2e928952bee1445dabcc882bebc3218ee"
+          }
+        }
+      }
+    },
+    "wardrobe": {
+      "version_id": "802d278d-7cf1-431f-9ebd-7dba56f2d65f",
+      "state": "APPROVED",
+      "visible": true,
+      "public_url": "https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048?ppid=4400a897-814e-4551-b6b3-dea7eec0f69d",
+      "http_status": 200,
+      "public_product_page_id_verified": true,
+      "media": {
+        "phone": {
+          "count": 5,
+          "file_names_in_order": [
+            "apple-iphone-customize-1206x2622.png",
+            "apple-iphone-menu-1206x2622.png",
+            "apple-iphone-runner_1.png",
+            "apple-iphone-results-v2-1206x2622.png",
+            "apple-iphone-achievements-1206x2622.png"
+          ],
+          "matches_submitted_order": true,
+          "first_image_cdn": {
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/da/5a/46/da5a4607-5978-e140-4632-f73541834ed2/apple-iphone-customize-1206x2622.png/300x650bb.jpg",
+            "http_status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 95876,
+            "sha256": "e06f8a658a4d009870e3531e1dda4fce9dca5f3f44d5c38fefb270d0052b4b77"
+          }
+        },
+        "pad": {
+          "count": 5,
+          "file_names_in_order": [
+            "apple-ipad-customize-2048x2732.png",
+            "apple-ipad-store_menu-2048x2732.png",
+            "apple-ipad-runner_0.png",
+            "apple-ipad-results-2048x2732.png",
+            "apple-ipad-achievements-2048x2732.png"
+          ],
+          "matches_submitted_order": true,
+          "first_image_cdn": {
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/43/42/41/43424154-533b-2485-dc15-ad0388e73f61/apple-ipad-customize-2048x2732.png/300x650bb.jpg",
+            "http_status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 69088,
+            "sha256": "eca0883c1a7cba48b329a1ceb3ca0d1e0bf8c9d75b05bd5f2094e5212ca364a4"
+          }
+        }
+      }
+    }
+  },
+  "founder_page_visible": false,
+  "apple_public_release_previously_verified": "2026-10-22; iOS 1.0 build44; no release changes this run",
+  "support_case": {
+    "id": "103001910214",
+    "message_id": "1a1692abcbd8dacc",
+    "message_date_utc": "2026-10-23T14:29:25+00:00",
+    "sender": "Apple Support appreview@apple.com",
+    "response_summary": "App Ready for Distribution. Respond only if further assistance needed or not visible within 24 hours. App and both pages publicly available; no owner action required.",
+    "message_sent_by_agent": false
+  },
+  "obligations_complete": [
+    "Apple public U.S. app availability",
+    "Both custom product pages submitted and approved",
+    "Both public custom-page IDs and iPhone/iPad screenshot order verified",
+    "Previously resolved Play rating, Android46 production and TestFlight46"
+  ],
+  "automation": {
+    "id": "check-waddle-wars-launch-reviews",
+    "mode": "delete",
+    "verified_tool_result": "deleted",
+    "reason": "All monitored launch obligations complete"
+  },
+  "source_build_game_changes": false,
+  "evidence": {
+    "apple-status.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/apple-status.json",
+      "sha256": "44d782795348ef6f2fe3046fd0d77b29f120e7b7f3eca99562e605bed6c32275"
+    },
+    "custom-page-public-check.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/custom-page-public-check.json",
+      "sha256": "2770142361176f03c7e0ec0c5fe0498b8d8a31e1e1492d6c682435c2233b21bc"
+    },
+    "public-media-verification.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/public-media-verification.json",
+      "sha256": "6231b7060d38cae18ef3338a1b9f5e4676b5a7a2f8a9d88f2435074721adc5e7"
+    },
+    "run-public-data.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/run-public-data.json",
+      "sha256": "e864244dffc83d30cac720fd54bec7ee12334c87aee20ec71149498ac46b1528"
+    },
+    "run-public.html": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/run-public.html",
+      "sha256": "607720e712d4ccd77aaa78978ae5d80518a162a6c33088cc5ad02f1bbeecbaec"
+    },
+    "wardrobe-public-data.json": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/wardrobe-public-data.json",
+      "sha256": "23e4e5f1811bfbf2a9a5ac9aa1c437571ed28c256c215b862cd78a5562453fbf"
+    },
+    "wardrobe-public.html": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/launch-monitor-20261023/wardrobe-public.html",
+      "sha256": "807d6e021d142c66df403229f60e32d4f18662a4469bdbddc8db07349e70d118"
+    }
+  }
+}

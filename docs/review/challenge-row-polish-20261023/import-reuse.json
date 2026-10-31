@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-20261023-CHALLENGE-EXPORT-REUSE",
+  "revision": "r1",
+  "worker": "/root/playtest_challenges",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "status": "complete_local",
+  "baseline": "cfd12c49 runtime baseline; helper/test identities captured independently before this assignment",
+  "provenance": {
+    "current_git_diff_inspected": true,
+    "prior_changes_preserved": true,
+    "unexplained_concurrent_drift": false,
+    "test_baseline": "30f823f6e42bd8789024a10f55d7ca5ad0f9e21be8e0f38fbc3ab72984a17164 matches the earlier accepted export-host fixture repair.",
+    "helper_baseline": "Existing import_seed_plan/reuse_import_cache implementation and narrow main_menu_premium/runner_hud allowlist matched the dispatch brief. Historical serial-import, Founder-candidate and cache-proof changes preserved."
+  },
+  "change": {
+    "runtime_logic": "Explicitly allow scripts/ui/customize_premium.gd and scripts/ui/wardrobe_selection_surface.gd in import_seed_plan in addition to its existing two UI paths.",
+    "scope": "No wildcard allowance, asset, scene, import-setting or unrelated-script eligibility.",
+    "preserved_guards": [
+      "Exact source-manifest fingerprints and retained seed source bytes",
+      "Seed PCK hash and completed/restored serial import",
+      "Engine identity or exact legacy official engine logs",
+      "Import profile and export preset identity",
+      "Asset source MD5, payload MD5 and SHA-256 inventory",
+      "Import settings equality, import destination bounds and symlink rejection",
+      "Unknown cache payload rejection and destination-cache collision rejection",
+      "Fresh script caches; normal serial import/export and final PCK/profile verification"
+    ],
+    "test_coverage": "Four new test methods reuse the existing temporary proven-import fixture: reviewed wardrobe+HUD edits pass; importable assets/scenes/resources, unreviewed scripts and import-setting changes remain rejected. Existing 18 cache-safety cases and three host export cases also pass."
+  },
+  "files": [
+    {
+      "path": "tools/qa/chrome_reference_export.py",
+      "before_sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+      "after_sha256": "1697ae3395f4b778e871c3eae00a2418adfac00e6c27bbfafbb224267c35b99f",
+      "diff": "--- before/tools/qa/chrome_reference_export.py\n+++ after/tools/qa/chrome_reference_export.py\n@@ -57,7 +57,7 @@\n def import_seed_plan(out, seed, engine):\n     \"\"\"Read-only proof for the deliberately narrow UI-only warm-cache case.\n \n-    Everything except the two reviewed UI scripts must have identical source\n+    Everything except the explicitly reviewed UI scripts must have identical source\n     bytes. This includes custom import scripts and their dependencies. Unknown\n     engine/importer/settings/source changes take the normal fresh-import path.\n     \"\"\"\n@@ -88,7 +88,8 @@\n         check('.official.' in engine['version'], 'Legacy seed requires exact official engine build')\n     check(manifest['web_import_profile'] == previous['web_import_profile'], 'Web import profile changed')\n     check(manifest['source_preset_sha256'] == previous['source_preset_sha256'], 'Export preset changed')\n-    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd'}\n+    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd',\n+               'scripts/ui/customize_premium.gd', 'scripts/ui/wardrobe_selection_surface.gd'}\n     current_inputs, old_inputs = manifest['source_sha256'], previous['source_sha256']\n     changes = sorted(p for p in current_inputs.keys() | old_inputs.keys() if current_inputs.get(p) != old_inputs.get(p))\n     check(set(changes) <= allowed, 'Changed input outside reviewed UI-only cache scope: '+', '.join(set(changes)-allowed))\n"
+    },
+    {
+      "path": "tests/test_chrome_reference_export.py",
+      "before_sha256": "30f823f6e42bd8789024a10f55d7ca5ad0f9e21be8e0f38fbc3ab72984a17164",
+      "after_sha256": "a310e7c567b5ee96d6ff28426b375a50f53802d73ced7372af2688b8a96bd0af",
+      "diff": "--- before/tests/test_chrome_reference_export.py\n+++ after/tests/test_chrome_reference_export.py\n@@ -177,4 +177,58 @@\n                 engine.assert_not_called()\n                 identify_engine.assert_not_called()\n \n+class WardrobeImportReuseTest(unittest.TestCase):\n+    def setUp(self):\n+        # Reuse the existing proven-import fixture; all files stay temporary.\n+        spec=importlib.util.spec_from_file_location('qa_import_reuse_fixture',ROOT/'tools/qa/test_chrome_reference_export.py')\n+        fixture=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixture)\n+        self.case=fixture.ImportReuseTests()\n+        self.case.setUp();self.addCleanup(self.case.doCleanups)\n+\n+    def update_source(self,path,content):\n+        self.case.put(self.case.out/'project'/path,content)\n+        self.case.refresh_manifest()\n+\n+    def test_reviewed_wardrobe_scripts_remain_eligible_with_hud_changes(self):\n+        files=('scripts/ui/customize_premium.gd','scripts/ui/wardrobe_selection_surface.gd')\n+        self.update_source('scripts/ui/runner_hud.gd',b'changed HUD')\n+        for path in files:\n+            with self.subTest(path=path):\n+                self.update_source(path,b'changed wardrobe UI')\n+                plan=qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)\n+                self.assertIn(path,plan['changed_ui_sources'])\n+                self.assertIn('scripts/ui/runner_hud.gd',plan['changed_ui_sources'])\n+                self.assertEqual(plan['asset_count'],1)\n+                self.assertEqual(set(plan['files']),{Path(self.case.payload).name,Path(self.case.md5).name})\n+                self.assertFalse((self.case.out/'project/.godot').exists())\n+\n+    def test_wardrobe_edits_do_not_allow_changed_importable_resources(self):\n+        self.update_source('scripts/ui/customize_premium.gd',b'changed wardrobe UI')\n+        for path in (self.case.asset,'scenes/menus/customize.tscn','assets/wardrobe.tres'):\n+            with self.subTest(path=path):\n+                target=self.case.out/'project'/path\n+                before=target.read_bytes() if target.exists() else None\n+                self.update_source(path,b'changed resource')\n+                with self.assertRaisesRegex(ValueError,'outside reviewed UI-only'):\n+                    qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)\n+                if before is None:target.unlink()\n+                else:target.write_bytes(before)\n+                self.case.refresh_manifest()\n+\n+    def test_wardrobe_edits_do_not_allow_unreviewed_scripts(self):\n+        self.update_source('scripts/ui/wardrobe_selection_surface.gd',b'changed wardrobe UI')\n+        for path in ('scripts/characters/post_import.gd','scripts/ui/settings_premium.gd'):\n+            with self.subTest(path=path):\n+                self.update_source(path,b'changed unreviewed script')\n+                with self.assertRaisesRegex(ValueError,'outside reviewed UI-only'):\n+                    qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)\n+                (self.case.out/'project'/path).unlink();self.case.refresh_manifest()\n+\n+    def test_wardrobe_edits_do_not_allow_import_settings_changes(self):\n+        self.update_source('scripts/ui/customize_premium.gd',b'changed wardrobe UI')\n+        sidecar=self.case.out/'project'/(self.case.asset+'.import')\n+        sidecar.write_text(sidecar.read_text()+'mipmaps/generate=true\\n')\n+        with self.assertRaisesRegex(ValueError,'Asset import settings changed'):\n+            qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)\n+\n if __name__=='__main__':unittest.main()\n"
+    }
+  ],
+  "diff_sha256": "6ff20e5955d0cb2f9b0c0caf30d27310f763381921575e2851e78d29aa7ceafc",
+  "unchanged_guard_suite_sha256": "33541de43bbf9162cf18290afc8b5f3d15dc6f8ed341ac12aebbf70195acb097",
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_chrome_reference_export tools.qa.test_chrome_reference_export -v",
+    "exit_code": 0,
+    "tests_passed": 25,
+    "tests_failed": 0,
+    "tests_errored": 0,
+    "tests_skipped": 0,
+    "elapsed_seconds": 0.202,
+    "diff_check": {
+      "command": "git diff --check -- tools/qa/chrome_reference_export.py tests/test_chrome_reference_export.py",
+      "exit_code": 0
+    },
+    "no_real_engine_or_browser": true,
+    "note": "Cache safety tests operate only in TemporaryDirectory fixtures; host export test mocks engine subprocesses. No actual import/export or runtime validation claimed."
+  },
+  "blockers": [],
+  "cleanup": {
+    "temporary_fixtures": "Automatically removed by TemporaryDirectory cleanup.",
+    "real_source_or_build_cache_mutation": false,
+    "new_persistent_files": [
+      "docs/review/challenge-row-polish-20261023/import-reuse.json"
+    ],
+    "no_new_build_outputs": true,
+    "shared_batch_cleanup": "Coordinator-owned; no broad inventory or archive operation performed."
+  },
+  "next_step": "Coordinator may use the retained verified import seed for the current exact UI-only candidate; compatibility failures retain the existing fresh-import fallback."
+}

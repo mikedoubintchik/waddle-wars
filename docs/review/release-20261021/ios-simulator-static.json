@@ -1,0 +1,478 @@
+{
+  "assignment_id": "WW-REL-IOS-SIM-STATIC-r1",
+  "status": "accepted_for_simulator_install",
+  "checked_at_utc": "2026-10-21T06:21:34.297835+00:00",
+  "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+  "runtime_sha256": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+  "release_candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3",
+  "derivative": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3",
+  "app": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app",
+  "candidate_receipt_sha256": "34205c827f416df7aa9723709e6676475001dd9ca7dce6d9dec0b4df5a6beaf4",
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "original_release_candidate_frozen_inventory",
+      "passed": true,
+      "details": {
+        "prepared_files": 1975,
+        "export_files": 42,
+        "generated_uid_files": 5,
+        "total_project_files": 2022
+      }
+    },
+    {
+      "name": "current_source_equals_frozen_source",
+      "passed": true,
+      "details": {
+        "files": 1983,
+        "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48"
+      }
+    },
+    {
+      "name": "exact_final_game_pack_in_export_derivative_app",
+      "passed": true,
+      "details": {
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/project/build/ios/waddlewars.pck": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars.pck": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars.pck": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15"
+      }
+    },
+    {
+      "name": "copied_project_resources_unchanged",
+      "passed": true,
+      "details": {
+        "unchanged_files": 37,
+        "changed": [],
+        "missing": [],
+        "unexpected_added": [],
+        "allowed_changes": [
+          "waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a",
+          "waddlewars.xcframework/",
+          "MoltenVK.xcframework/"
+        ],
+        "allowed_generated_roots": [
+          "DerivedData",
+          "Build-simulator.xcresult"
+        ]
+      }
+    },
+    {
+      "name": "retained_original_waddlewars_framework",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "retained_original_MoltenVK_framework",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "current_v120_auth_plugin_sources",
+      "passed": true,
+      "details": {
+        "WWStoreKitBridge.swift": "bcfc0e40a1a1792099c243935cea992d083ef52c9b5c0a91a709e476e3a196f6",
+        "WWAuthenticationBridge.swift": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86",
+        "WWAuthenticationPolicy.swift": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0",
+        "waddle_storekit.mm": "bbd5f3089b38777bd9929db139fa924a3bc4bec1dcb23b0a4a71ea88a368cc47",
+        "waddle_storekit.h": "99ed46cf9bb17b697584f6a42ff17df849b753487c46093b793ba7afb672d3cd",
+        "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534"
+      }
+    },
+    {
+      "name": "actual_debug_simulator_plugin_in_exported_slot",
+      "passed": true,
+      "details": {
+        "sha256": "6871dea9b622388db245041ccc6e203d6fad668ee272f313c2ef245477690b6a",
+        "receipt_sha256": "d9d281fd6f9e95ec4d49b6ebd28c017943041aeeb31de9a9bf295f1390ca8103",
+        "target_triple": "arm64-apple-ios15.0-simulator",
+        "defines": [
+          "IOS_ENABLED",
+          "APPLE_EMBEDDED_ENABLED",
+          "UNIX_ENABLED",
+          "COREAUDIO_ENABLED",
+          "THREADS_ENABLED",
+          "NDEBUG",
+          "IOS_SIMULATOR",
+          "DEBUG_ENABLED"
+        ]
+      }
+    },
+    {
+      "name": "actual_debug_simulator_engine_hash",
+      "passed": true,
+      "details": {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars.xcframework/ios-arm64-simulator/libgodot.ios.template_debug.arm64.simulator.a",
+        "sha256": "2545f0e4f262d148c3a933f3c2586d90b89a0da3cd395b95810fcc4f63db8264",
+        "debug_engine": true
+      }
+    },
+    {
+      "name": "actual_simulator_moltenvk_hash",
+      "passed": true,
+      "details": {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a",
+        "sha256": "aa0582836a65e041d3506bea67e7872683b99062bb31f36423ddc72ec29ae572"
+      }
+    },
+    {
+      "name": "app_info_identity",
+      "passed": true,
+      "details": {
+        "CFBundleIdentifier": "com.blubberandbyte.waddlewars",
+        "CFBundleShortVersionString": "1.1.0",
+        "CFBundleVersion": "47",
+        "DTPlatformName": "iphonesimulator",
+        "CFBundleExecutable": "waddlewars",
+        "DTPlatformVersion": "26.5",
+        "DTSDKName": "iphonesimulator26.5",
+        "DTSDKBuild": "23F81a",
+        "DTXcode": "2660",
+        "DTXcodeBuild": "17F113",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ]
+      }
+    },
+    {
+      "name": "executable_arm64_only",
+      "passed": true,
+      "details": "arm64"
+    },
+    {
+      "name": "executable_iphonesimulator_platform",
+      "passed": true,
+      "details": [
+        "7"
+      ]
+    },
+    {
+      "name": "AuthenticationServices_linkage",
+      "passed": true,
+      "details": [
+        "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices (compatibility version 1.0.0, current version 624.2.5)"
+      ]
+    },
+    {
+      "name": "native_auth_entrypoints_and_bridge_linked",
+      "passed": true,
+      "details": {
+        "global_objc_swift_bridge_symbols": [
+          "00000001029e2304 T _$s14WaddleStoreKit22WWAuthenticationBridgeC10generation33_247CA28C2E8922DA687BDA33B7012AF9LLs6UInt64Vvpfi",
+          "00000001029e1f74 T _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvM",
+          "00000001029e1cec T _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvg",
+          "0000000103260320 S _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvpMV",
+          "00000001036e1820 D _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvpWvd",
+          "00000001029e1bf8 T _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvpfi",
+          "00000001029e1e98 T _$s14WaddleStoreKit22WWAuthenticationBridgeC12eventHandlerySS_SStcSgvs",
+          "00000001029e4cec T _$s14WaddleStoreKit22WWAuthenticationBridgeC17endAuthenticationyySSF",
+          "00000001029e23d4 T _$s14WaddleStoreKit22WWAuthenticationBridgeC19beginAuthentication_9requestID6anchorySS_SSSo8UIWindowCSgtF",
+          "00000001029e4fcc T _$s14WaddleStoreKit22WWAuthenticationBridgeC4stopyyF",
+          "00000001029e1b34 T _$s14WaddleStoreKit22WWAuthenticationBridgeC6sharedACvau",
+          "00000001029e1b84 T _$s14WaddleStoreKit22WWAuthenticationBridgeC6sharedACvgZ",
+          "0000000103846098 S _$s14WaddleStoreKit22WWAuthenticationBridgeC6sharedACvpZ",
+          "0000000103260320 S _$s14WaddleStoreKit22WWAuthenticationBridgeC6sharedACvpZMV",
+          "00000001029e1fe0 T _$s14WaddleStoreKit22WWAuthenticationBridgeC7session33_247CA28C2E8922DA687BDA33B7012AF9LLSo26ASWebAuthenticationSessionCSgvpfi",
+          "00000001029e20e8 T _$s14WaddleStoreKit22WWAuthenticationBridgeC8provider33_247CA28C2E8922DA687BDA33B7012AF9LLAA0D6AnchorAELLCSgvpfi",
+          "00000001029e21f0 T _$s14WaddleStoreKit22WWAuthenticationBridgeC9requestID33_247CA28C2E8922DA687BDA33B7012AF9LLSSSgvpfi",
+          "00000001029e1b0c T _$s14WaddleStoreKit22WWAuthenticationBridgeCACycfC",
+          "00000001029e5944 T _$s14WaddleStoreKit22WWAuthenticationBridgeCACycfc",
+          "00000001029e1ae8 T _$s14WaddleStoreKit22WWAuthenticationBridgeCMa",
+          "0000000103260b48 S _$s14WaddleStoreKit22WWAuthenticationBridgeCMn",
+          "00000001036190f0 S _$s14WaddleStoreKit22WWAuthenticationBridgeCN",
+          "00000001029e5a3c T _$s14WaddleStoreKit22WWAuthenticationBridgeCfD",
+          "00000001036190f0 S _OBJC_CLASS_$_WWAuthenticationBridge",
+          "00000001036e18f0 D _OBJC_METACLASS_$_WWAuthenticationBridge"
+        ],
+        "local_cpp_symbols": [
+          "00000001029eee98 t __Z20init_waddle_storekitv",
+          "00000001029efc58 t __Z22deinit_waddle_storekitv",
+          "00000001029ebe60 t __ZN14WaddleStoreKit18begin_auth_sessionERK6StringS2_"
+        ],
+        "strings": [
+          "begin_auth_session"
+        ],
+        "inspection_correction": "Initial nm -g omits local hidden C++ functions; unfiltered nm confirms all three executable text symbols. Required bridge functions are linked, not absent. No build/source correction."
+      }
+    },
+    {
+      "name": "engine_actual_simulator_object_platform",
+      "passed": true,
+      "details": {
+        "architectures": [
+          "arm64"
+        ],
+        "platform_counts": {
+          "7": 2292
+        }
+      }
+    },
+    {
+      "name": "plugin_actual_simulator_object_platform",
+      "passed": true,
+      "details": {
+        "architectures": [
+          "arm64"
+        ],
+        "platform_counts": {
+          "7": 2
+        }
+      }
+    },
+    {
+      "name": "moltenvk_actual_simulator_object_platform",
+      "passed": true,
+      "details": {
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "platform_counts": {
+          "7": 2
+        }
+      }
+    },
+    {
+      "name": "build_log_success_and_actual_debug_link",
+      "passed": true,
+      "details": {
+        "build_succeeded": true,
+        "debug_engine_link": true,
+        "exported_plugin_path_link": true
+      }
+    },
+    {
+      "name": "exact_native_accounts_only_export_features",
+      "passed": true,
+      "details": [
+        "native_accounts"
+      ]
+    },
+    {
+      "name": "no_qa_project_or_save_override",
+      "passed": true,
+      "details": "No custom user directory declarations in original frozen project; PCK exact identity retained."
+    },
+    {
+      "name": "app_privacy_matches_frozen_export",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "original_release_export_unchanged_after_static_checks",
+      "passed": true,
+      "details": {
+        "export_files": 42,
+        "receipt_sha256": "34205c827f416df7aa9723709e6676475001dd9ca7dce6d9dec0b4df5a6beaf4"
+      }
+    }
+  ],
+  "static_tool_commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "otool",
+        "-l",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d8fcaddc77dadc48c8f5d17375db60da333ad49ecf24fbfbd35f1f48fbb19ccd",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "otool",
+        "-L",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5e53b76fe43e22d20b9c12458d9b6e97aa12b4ceb1a6fde0c33a726c721d81f2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "-g",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0963b98376c02e27ec02beaee51655e25c8877faedb4a3e4d94ef79654f72907",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars.xcframework/ios-arm64-simulator/libgodot.ios.template_debug.arm64.simulator.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "otool",
+        "-l",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars.xcframework/ios-arm64-simulator/libgodot.ios.template_debug.arm64.simulator.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b502cda497db70bbbca3862925d076102a88f94e2f3a1041003399b1d97e786c",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "otool",
+        "-l",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "28672106943fbe535d86b9f2f6064514079734c125ed882d4a10497ceb3855b2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "otool",
+        "-l",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d1218141be0ed89f4739fc60ed81030e6f849fe4cd085c5f7688556480fdf27d",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "evidence": "Unfiltered symbol table confirms local C++ init/deinit/begin_auth_session addresses retained above."
+    },
+    {
+      "argv": [
+        "/usr/bin/strings",
+        "-a",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app/waddlewars"
+      ],
+      "exit_code": 0,
+      "evidence": "begin_auth_session exact string retained."
+    }
+  ],
+  "app_files": {
+    "AppIcon60x60@2x.png": "ef62c09a8b173a0cc5d1a8aa2ce8b94aefcd7d65dc7faa5674c35b0447d54e20",
+    "AppIcon76x76@2x~ipad.png": "1ec3e20cba9154b0d62dfd8b378afd15da8a47b47e5935c6a5d3db729ecd5a71",
+    "Assets.car": "26539543a49877775cc01d7388196495bf196d2b018659b1a6fd7bc363c11305",
+    "Info.plist": "9e9d7f9991d539b1690ea7f63cb28a268fd3bc4d1e5c6689dbf9fe1535939eff",
+    "Launch Screen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib": "0135ff615a5f2a681b5269c617dcaa7315616a733509005a25f54abad4f8bba3",
+    "Launch Screen.storyboardc/Info.plist": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8",
+    "Launch Screen.storyboardc/UIViewController-01J-lp-oVM.nib": "54f3637f671feba5f19e82ec4f4a7fb448bb3cfc0fb180f089aa571fc8f053e2",
+    "PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+    "PrivacyInfo.xcprivacy": "7b856fa8cdbb2d03e861eac7e1ca7531559651ee092b736e49e360345fc08e7f",
+    "en.lproj/InfoPlist.strings": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+    "waddlewars": "a35fafc13c5bdf88034d4e265f73749f19fd1e4aa35ab971887105e1ec95d1c1",
+    "waddlewars.pck": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15"
+  },
+  "app_tree_sha256": "bcfe5a9e37f502959748963c33d2b55988f11fdeaec10cb305b3c807b4715df1",
+  "executable_sha256": "a35fafc13c5bdf88034d4e265f73749f19fd1e4aa35ab971887105e1ec95d1c1",
+  "pck_sha256": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15",
+  "build_logs": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-1.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-2.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-3.log": {
+      "sha256": "466c99fd31aa5281484c56bb655f73689d39eab24f7ebf525f7bfc97e1bfb0c1",
+      "bytes": 162
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-4.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-5.log": {
+      "sha256": "2232f817c9dd4dd7155f0d1bad8677e3be12281e14f6f66f4a146bfdbfdf1a72",
+      "bytes": 160
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-6.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-simulator-stage-7.log": {
+      "sha256": "0387213a35148e79b7e6e01754f7b7f40bad062377a05f186ca63f9da9d45066",
+      "bytes": 102295
+    }
+  },
+  "build_warnings": [
+    {
+      "stage": 7,
+      "text": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars/dummy.h:31:9: warning: #pragma once in main file"
+    },
+    {
+      "stage": 7,
+      "text": "   |         `- warning: #pragma once in main file"
+    },
+    {
+      "stage": 7,
+      "text": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r3/waddlewars.xcodeproj: waddlewars: ld: warning: ignoring duplicate libraries: '-lc++'"
+    },
+    {
+      "stage": 7,
+      "text": "2026-10-21 02:17:41.055 appintentsmetadataprocessor[28028:1718216] warning: Metadata extraction skipped. No AppIntents.framework dependency found."
+    }
+  ],
+  "device_state": {
+    "udid": null,
+    "runtime": null,
+    "installed_app_pck_sha256": null,
+    "reason": "No device/UI/API actions in this static assignment. Coordinator must verify installed bytes and current reused device state after installation."
+  },
+  "limitations": [
+    "QA derivative uses actual Debug simulator engine and matching current1.2.0 Debug auth plugin; shipped IPA uses Release device engine. No production startup-speed, physical-device, real billing, TestFlight installation or authentication success claim.",
+    "No simulator runtime behavior tested; installation acceptance is conditional on exact app/executable/PCK identities above.",
+    "Auth bridge linkage permits functional observation; does not prove live account session or payment acceptance.",
+    "Build warnings retained: duplicate -lc++ and absent AppIntents metadata dependency are not game/runtime failures."
+  ],
+  "actions": "Read/hash files; read-only lipo/otool/nm. No compile/build/engine/device/UI/API, no source/config edit, no cleanup. Only this report written."
+}

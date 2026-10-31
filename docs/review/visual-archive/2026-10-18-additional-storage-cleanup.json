@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "recorded_utc": "2026-10-18T18:45:51.626444+00:00",
+  "removed": {
+    "redundant_ipa_extracts_and_superseded_gradle_caches_files": 7987,
+    "redundant_ipa_extracts_and_superseded_gradle_caches_logical_bytes": 3131851381,
+    "homebrew_cleanup_report": "455.6 MB freed by package-manager cleanup"
+  },
+  "protected_release_artifacts_verified": 9,
+  "retained": {
+    "latest_android_build46_warm_cache": true,
+    "latest_ios_warm_cache": true,
+    "signed_release_artifacts_and_source_snapshots": true,
+    "qa_gallery_originals_and_evidence": true,
+    "active_emulators_and_userdata": true,
+    "pending_app_update_cache": "Newer update staged with updater active; retained",
+    "active_browser_caches": "Retained during active browser work"
+  },
+  "free_bytes_now": 41390882816,
+  "free_gib_now": 38.55,
+  "free_bytes_before_generated_cleanup": 41486766080,
+  "net_available_space_change_bytes": -95883264,
+  "space_accounting_note": "APFS shared extents make logical deletion sizes exceed physical savings. Other active chats are creating files concurrently; available-space change is not solely this cleanup.",
+  "detailed_receipts_directory": "/Users/ninja/.codex/archive-receipts/waddle-wars/storage-sweep-20261018",
+  "no_source_edits": true,
+  "no_remote_ci_or_pushes": true
+}

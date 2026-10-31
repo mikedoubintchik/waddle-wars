@@ -1,0 +1,284 @@
+{
+  "assignment_id": "WW-REL-IOS-PROFILE-REQUEST-PREP",
+  "revision": 1,
+  "status": "exact_create_request_prepared_not_executed_no_existing_compatible_server_profile",
+  "recorded_at_utc": "2026-10-21T17:19:59.788720+00:00",
+  "read_only_api_results": {
+    "bundle": {
+      "status": 200,
+      "response_sha256": "06518b26227944af7b9bd5377570d57975da86c4c52c8bd5f283106259f0a95d",
+      "observed_at_utc": "2026-10-21T17:19:59.785674+00:00",
+      "count": 3,
+      "next_url": null,
+      "rows": [
+        {
+          "id": "LR2WPK3B8Q",
+          "identifier": "com.blubberandbyte.waddlewars.revenuecatdev.macosios20261014",
+          "name": "XC com blubberandbyte waddlewars revenuecatdev macosios20261014",
+          "platform": "UNIVERSAL"
+        },
+        {
+          "id": "N3X29NMM6Q",
+          "identifier": "com.blubberandbyte.waddlewars.signin",
+          "name": "Waddle Wars Sign in with Apple",
+          "platform": "SERVICES"
+        },
+        {
+          "id": "VCZ65TCR49",
+          "identifier": "com.blubberandbyte.waddlewars",
+          "name": "Waddle Wars",
+          "platform": "UNIVERSAL"
+        }
+      ]
+    },
+    "certificates": {
+      "status": 200,
+      "response_sha256": "85f89826d83ec1e84ba712feb5172b9d88104b2ecf25e33d96768e72d98045c7",
+      "observed_at_utc": "2026-10-21T17:19:59.787435+00:00",
+      "count": 2,
+      "next_url": null,
+      "matching_existing_development_certificate": [
+        {
+          "id": "9XY38F9S39",
+          "type": "DEVELOPMENT",
+          "expirationDate": "2027-05-07T15:07:21.000+00:00",
+          "certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+          "certificate_sha256": "845adaba7f44e2e466b4fa55fbae96e856d3938ef2e32bfb5771f5d026e08420"
+        }
+      ]
+    },
+    "device": {
+      "status": 200,
+      "response_sha256": "19f2436eb1d64bf1f5723ae29ea4712145fd04ced8a858d66cfff6fbf2096442",
+      "observed_at_utc": "2026-10-21T17:19:59.787084+00:00",
+      "count": 1,
+      "next_url": null,
+      "rows": [
+        {
+          "id": "7GCUW7XS69",
+          "name": "Mike\u2019s MacBook Air",
+          "platform": "MAC_OS",
+          "deviceClass": "MAC",
+          "status": "ENABLED",
+          "matches_requested_host": true
+        }
+      ]
+    },
+    "profiles": {
+      "status": 200,
+      "response_sha256": "84c007d1233d9a79ad88041dd58d3d639b2a059b54767df77244fb06cc4a40d6",
+      "observed_at_utc": "2026-10-21T17:19:59.783098+00:00",
+      "count": 0,
+      "next_url": null,
+      "rows": []
+    },
+    "exact_bundle_profiles": {
+      "status": 200,
+      "path": "/v1/bundleIds/VCZ65TCR49/profiles?limit=200",
+      "response_sha256": "4d7b49b412647c91666998f74a0887d615c2a89e8cdaeb5c1237f6e509024de4",
+      "observed_at_utc": "2026-10-21T17:20:53.552989+00:00",
+      "count": 1,
+      "next_url": null,
+      "rows": [
+        {
+          "id": "DBYJX2DCPC",
+          "type": "profiles",
+          "attributes": {
+            "profileState": "ACTIVE",
+            "createdDate": null,
+            "profileType": "IOS_APP_STORE",
+            "profileVersion": "1",
+            "name": "Waddle Wars App Store",
+            "uuid": "c3bb1e5e-1a26-4c73-adca-9a7640144116",
+            "platform": "IOS",
+            "expirationDate": "2027-04-30T00:59:30.000+00:00"
+          }
+        }
+      ]
+    },
+    "exact_bundle_capabilities": {
+      "status": 200,
+      "path": "/v1/bundleIds/VCZ65TCR49/bundleIdCapabilities",
+      "response_sha256": "d766a64393007d26984378fd860e1adc9b3df9a44318aa2dacbf2a2063b033ba",
+      "observed_at_utc": "2026-10-21T17:21:15.016787+00:00",
+      "count": 2,
+      "next_url": null,
+      "rows": [
+        {
+          "type": "bundleIdCapabilities",
+          "id": "VCZ65TCR49_IN_APP_PURCHASE",
+          "attributes": {
+            "settings": null,
+            "capabilityType": "IN_APP_PURCHASE"
+          },
+          "relationships": {
+            "bundleId": {
+              "links": {
+                "self": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_IN_APP_PURCHASE/relationships/bundleId",
+                "related": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_IN_APP_PURCHASE/bundleId"
+              }
+            }
+          },
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_IN_APP_PURCHASE"
+          }
+        },
+        {
+          "type": "bundleIdCapabilities",
+          "id": "VCZ65TCR49_APPLE_ID_AUTH",
+          "attributes": {
+            "settings": [
+              {
+                "key": "APPLE_ID_AUTH_APP_CONSENT",
+                "options": [
+                  {
+                    "key": "PRIMARY_APP_CONSENT"
+                  }
+                ]
+              }
+            ],
+            "capabilityType": "APPLE_ID_AUTH"
+          },
+          "relationships": {
+            "bundleId": {
+              "links": {
+                "self": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_APPLE_ID_AUTH/relationships/bundleId",
+                "related": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_APPLE_ID_AUTH/bundleId"
+              }
+            }
+          },
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/bundleIdCapabilities/VCZ65TCR49_APPLE_ID_AUTH"
+          }
+        }
+      ]
+    }
+  },
+  "mutations": 0,
+  "secrets_or_tokens_output": false,
+  "read_only_api_attempts": [
+    {
+      "request": "GET /v1/bundleIds/VCZ65TCR49/bundleIdCapabilities?limit=200",
+      "status": 400,
+      "errors": [
+        {
+          "status": "400",
+          "code": "PARAMETER_ERROR.ILLEGAL",
+          "title": "A given parameter is not allowed for this request",
+          "detail": "The parameter 'limit' can not be used with this request : This relationship does not support this parameter."
+        }
+      ],
+      "correction": "Apple response explicitly disallows limit for this relationship; removed only that parameter."
+    }
+  ],
+  "completed_at_utc": "2026-10-21T17:22:08.973394+00:00",
+  "source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+  "prior_local_diagnosis": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-native-profile-diagnosis.json",
+    "sha256": "c8232466d4d48aa5989dca47c3cdcec29086a2e05ab6ba90cd8ebf676ac5b3b4"
+  },
+  "server_existing_profile_disposition": {
+    "compatible_development_profiles_found": 0,
+    "api_visible_ios_development_profile_count": 0,
+    "exact_production_bundle_profile_count": 1,
+    "exact_production_bundle_profile_types": [
+      "IOS_APP_STORE"
+    ],
+    "collection_pagination_exhausted": true,
+    "limits": "API-visible server records inspected. Local Xcode-managed wildcard/different-bundle profiles remain as previously diagnosed; none provides exact compatible production development profile."
+  },
+  "exact_existing_resources": {
+    "team_id": "V8MBW2V2C2",
+    "app_store_app_id": "6818416048",
+    "bundle_identifier": "com.blubberandbyte.waddlewars",
+    "bundle_id_resource": "VCZ65TCR49",
+    "development_certificate": {
+      "id": "9XY38F9S39",
+      "type": "DEVELOPMENT",
+      "expirationDate": "2027-05-07T15:07:21.000+00:00",
+      "certificate_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+      "certificate_sha256": "845adaba7f44e2e466b4fa55fbae96e856d3938ef2e32bfb5771f5d026e08420"
+    },
+    "registered_mac": {
+      "device_id": "7GCUW7XS69",
+      "udid": "00008112-000D69263E08201E",
+      "platform": "MAC_OS",
+      "deviceClass": "MAC",
+      "status": "ENABLED"
+    },
+    "existing_capabilities": [
+      "IN_APP_PURCHASE",
+      "APPLE_ID_AUTH"
+    ]
+  },
+  "prepared_request": {
+    "method": "POST",
+    "url": "https://api.appstoreconnect.apple.com/v1/profiles",
+    "content_type": "application/json",
+    "body": {
+      "data": {
+        "type": "profiles",
+        "attributes": {
+          "name": "Waddle Wars Native QA Development 20261021",
+          "profileType": "IOS_APP_DEVELOPMENT"
+        },
+        "relationships": {
+          "bundleId": {
+            "data": {
+              "type": "bundleIds",
+              "id": "VCZ65TCR49"
+            }
+          },
+          "certificates": {
+            "data": [
+              {
+                "type": "certificates",
+                "id": "9XY38F9S39"
+              }
+            ]
+          },
+          "devices": {
+            "data": [
+              {
+                "type": "devices",
+                "id": "7GCUW7XS69"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "executed": false,
+    "mutations_if_authorized": "Create one manually managed development provisioning profile only, using existing production App ID, existing development certificate and already-registered Mac. No capability/device/certificate/App Store/account changes.",
+    "authorization": "Prepared for coordinator decision/action only. Read-only API success does not prove write role or confer creation authority."
+  },
+  "auth_recipe": {
+    "mechanism": "Existing ASC ES256 key signs short-lived appstoreconnect-v1 JWT in memory; authenticated GET requests only were sent.",
+    "key_id": "4PNUZWB4J7",
+    "issuer_id": "0b0d4bf6-56ef-424e-83f1-a2679e6410ce",
+    "existing_key_path": "/Users/ninja/Work/chancey/AuthKey_4PNUZWB4J7.p8",
+    "private_key_or_token_logged": false,
+    "new_key_created": false
+  },
+  "coordinator_sequence": [
+    "Decide profile-creation authority separately; do not perform POST merely because this preparation exists.",
+    "At execution, first check whether a matching development profile has appeared. Reuse compatible existing profile; avoid duplicate creation.",
+    "If still absent and authorized, send exact one POST above; retain safe request/response identity and public profile bytes. Do not enable or change capabilities, register devices, generate/revoke certificates, or alter account roles.",
+    "Require returned profileType IOS_APP_DEVELOPMENT, ACTIVE state, unexpired signed CMS, exact team/app identifier, get-task-allow=true, required current capabilities, matching existing certificate fingerprint, exact registered host membership, and IsXcodeManaged=false for the intended manual-signing recipe. Reject wrong identities or expanded unexpected entitlements.",
+    "Bind returned profile SHA256/UUID and install exact validated bytes in existing local Xcode Provisioning Profiles folder with restrictive permissions. Preserve existing profiles; no overwrite of different bytes. Installation is coordinator-owned and not performed here.",
+    "Prepare successor CLI invocation with Manual signing, existing development certificate CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803, teamV8MBW2V2C2, PROVISIONING_PROFILE=<verified returned UUID>, empty PROVISIONING_PROFILE_SPECIFIER, unchanged production bundle/project/PCK/capabilities. Use fresh result path, preserve failed attempt.",
+    "After serialized build ownership available, run one bounded successor. If rejected, retain exact error; do not silently enable auto-provisioning, strip capabilities, change bundle, or repeat unchanged attempt."
+  ],
+  "not_a_prevalidated_build": "No new profile exists yet; new-profile CMS compatibility and actual Xcode success remain pending. No bounded CLI correction can be executed until those gates pass.",
+  "checks_performed": {
+    "successful_authenticated_gets": 6,
+    "rejected_readonly_request": 1,
+    "rejected_request_correction": "Removed unsupported limit parameter only from capabilities relationship after explicit Apple400 response; original response preserved.",
+    "create_update_delete_requests": 0,
+    "network_profile_or_key_mutations": 0,
+    "local_profile_installations": 0,
+    "builds_tests_ui_engine_calls": 0
+  },
+  "cleanup": "None; no credential copies, files outside sole report, or device/account mutations.",
+  "ownership": "Returned to coordinator."
+}

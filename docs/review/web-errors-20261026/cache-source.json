@@ -1,0 +1,33 @@
+{
+  "source_files_sha256": {
+    "web/asset_cache.js": "19fcecfd0b9c40abb1a115193738d96bd9675f9848a61472f95b6d4858707a1f",
+    "tools/sync_web_asset_cache.py": "832591d9f30f4bc51d097414746402313c7d689d65e2fa1cf4a5a9d850b057ed",
+    "tools/sync_web_analytics.py": "6e7e61a113f070c1b8a6c5102151acd5b819a9a320feb37f2aee15c5b9500d5b",
+    "export_presets.cfg": "90bf7157b2a7efe6c074416c601802a9ff595d28594feb8575c886de23bc7762",
+    "tools/release/prepare_web_release.py": "214469c5fd4be434e27bf946a38eafcba8137c79a2bb5ec48e1feeabe61f2702",
+    "tools/tests/web_asset_cache.test.mjs": "17afe34801fadac875572033d2ed765599be1995246888448b9b41d87a7c37ad",
+    "web-host/src/worker.js": "8171ec72b4363f02bf442c019d4c9c040b14bb7af489ec276bbcd5ab4d4660ff",
+    "web-host/src/worker.test.mjs": "a813ddeb14f1fd3e523f86ef2457c26f84c92948b9a340d8d4e54484fd463f3c",
+    "tools/release/publish_web_candidate.py": "a75e7a84b483226a3817b92deca1e0e6ef3c4347b14828a4ea74ca100ec11b08",
+    "tools/release/test_web_publication.py": "c5873745c7a99f6a5b3c9c956245ff1b5a45dfc94690f95c634acb7189ce060c",
+    "docs/analytics/REPORTING.md": "5982b6580e0f0787a7e31ab403911e4a1e87c2d342d94d1d0097d199de29aa21"
+  },
+  "source_version": "1.2.0",
+  "checks": {
+    "cache_tests": 16,
+    "worker_tests": 11,
+    "publication_tests": 34,
+    "analytics_tests": 22,
+    "shell_assertions": 110
+  },
+  "failures": 0,
+  "skipped": 0,
+  "scope": "Local cache implementation and exact bridge browser acceptance; no new game export or deploy.",
+  "attempts": [
+    "Initial fixture caught null Headers input; corrected before acceptance.",
+    "Independent review caught unbounded clone stream and abort semantics; corrected with bounded2MiB fanout and16 passing tests.",
+    "CDP init-script injection unsupported; exact bridge installed only in diagnostic document instead.",
+    "Local unthrottled187MB game pack transfer668ms exceeded optional cache queue; cache correctly abandoned and game reached menu. Production-like throttled local full-loader check follows."
+  ],
+  "remaining_first_download": "187MB pack unchanged; payload optimization remains separate work, no unmeasured compression savings claimed."
+}

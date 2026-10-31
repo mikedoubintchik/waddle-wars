@@ -1,0 +1,20 @@
+{
+  "assignment": "WW-20261022-REFERENCE-POLISH",
+  "candidate": "r3",
+  "status": "accepted_reference_only",
+  "completed_at": "2026-10-22T20:43:26.710401+00:00",
+  "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/results-detail-reference-20261022/r3/reference-results-charm-phone.png",
+  "reference_sha256": "52e502b4abd37c754afea0a3f0afc4b7cdb8c1e3bb0740826b0792ab6252a478",
+  "local_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/results-detail-reference-20261022/r3/receipt.json",
+  "receipt_sha256": "2fc93c01d6b6b08a3e57ce49c37b913b4a2db4f717e2da413d4f7b272d6737f7",
+  "comparison": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/results-detail-reference-20261022/r3/comparison.html",
+  "checks": [
+    "10 visible text/icon/track bounds with 6px warm cream padding",
+    "Fish/count visible center delta0.25px; BANKED/group delta1px",
+    "430px and360px actual-image independent design and QA review accepted",
+    "Upper528reference pixels unchanged; saved runtime reused"
+  ],
+  "runtime_changed": false,
+  "archive": "Local originals retained; Drive pending",
+  "next": "Owner review corrected reference; runtime unchanged."
+}

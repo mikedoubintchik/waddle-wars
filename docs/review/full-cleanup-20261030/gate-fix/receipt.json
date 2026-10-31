@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-10-31T02:29:51.926278+00:00",
+  "change": "Exact generation retention and stable output ownership enforced in all three live checkouts",
+  "regressions": [
+    "current cannot be an umbrella over one or multiple child generations",
+    "current/fallback ancestors cannot swallow registered historical children",
+    "existing generation cannot expand destination ownership",
+    "legacy parent cannot be relabelled to bypass guard",
+    "phase subsets preserve original ownership",
+    "successor requires disposal of superseded fallback"
+  ],
+  "validation": {
+    "primary": {
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "log": "/Users/ninja/Fun/waddle-wars/docs/review/full-cleanup-20261030/gate-fix/primary-tests.log"
+    },
+    "analytics-funnel": {
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "log": "/Users/ninja/Fun/waddle-wars/docs/review/full-cleanup-20261030/gate-fix/analytics-funnel-tests.log"
+    },
+    "shop-local-purchases": {
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "log": "/Users/ninja/Fun/waddle-wars/docs/review/full-cleanup-20261030/gate-fix/shop-local-purchases-tests.log"
+    }
+  },
+  "historical_repro": "All four original pickup-gold12 build/evidence/visual and native12 preview umbrella plans rejected read-only by new shape guard",
+  "fast_path": "Existing sealed byte/readback proof reused; file identity/membership/dependency checks; no repeated payload rehash or download",
+  "preserved": "Owner-authorized native50/51 deferrals and all signing/device/current protections retained; shared state unchanged",
+  "legacy_plan_handling": "Historical broad plans must not be reused; next producer must use exact leaf scopes and reconcile legacy registry entries from verified cleanup receipts. No state reset or guessed migration performed.",
+  "no_live_build_or_release_run": true,
+  "no_push_or_remote_ci": true
+}

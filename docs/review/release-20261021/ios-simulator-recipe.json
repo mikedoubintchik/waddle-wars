@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-IOS-SIM-RECIPE-r1",
+  "revision": 1,
+  "status": "concrete_qa_recipe_requires_current_plugin_compile_and_completed_export",
+  "checked_at_utc": "2026-10-21T05:38:01.256894+00:00",
+  "write_scope": [
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-simulator-recipe.json"
+  ],
+  "release_candidate": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r2",
+    "receipt_at_inspection": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r2/receipt.json",
+      "sha256": "e9df9f091d2761154a77102e64a3a14850fbef01be0d54d0c717914d767bf6f2",
+      "bytes": 567737
+    },
+    "state_at_inspection": "prepared_unbuilt",
+    "source_sha256": "18044ba91ba3dd89d0f071ec8d76b37174976d8fe7a6be529218dc503af35f83",
+    "version": "1.1.0",
+    "build_number": 47,
+    "export_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r2/project/build/ios",
+    "export_exists_now": false,
+    "note": "Root is preparing/exporting this candidate; receipt will legitimately change after export. Bind final exported receipt before clone; do not mutate release candidate."
+  },
+  "planned_new_outputs": {
+    "simulator_derivative": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2",
+    "current_simulator_auth_plugin": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-auth-plugin-20261021-v120-simulator-arm64",
+    "app": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app",
+    "all_new_paths_absent_when_planned": true
+  },
+  "historical_recipe": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/native/ios-build41-v3-plan-20261009.json",
+    "sha256": "5a5c2087b6c734ae27307c0db8cddc48739ab1261a241272ab84034102e79406",
+    "bytes": 16086
+  },
+  "historical_replay_blockers": {
+    "old_derivative_missing": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261009-b41-v3",
+    "old_release_engine_missing": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-arm64-template-20261003.PzOY5V/godot-source/bin/libgodot.ios.template_release.arm64.simulator.a",
+    "old_simulator_plugin_source_mismatch": {
+      "WWAuthenticationBridge.swift": {
+        "old": "ecf84f6038d4a88c4add956091ea00c7d7a898ed5f2563094be0d417bd0a964b",
+        "current": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86"
+      },
+      "WWAuthenticationPolicy.swift": {
+        "old": "b6f0dae1466c3f6016c828422dd499122da1dded72453924501c34f90a661f05",
+        "current": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0"
+      },
+      "waddle_storekit.mm": {
+        "old": "232a0beaa9bb15a21fc3046da8f154fafa4e3545dc01a6a18e38b08ad00b4fdf",
+        "current": "bbd5f3089b38777bd9929db139fa924a3bc4bec1dcb23b0a4a71ea88a368cc47"
+      }
+    },
+    "resolution": "Use retained genuine Debug simulator engine plus newly compiled current-source Debug simulator auth library in a fresh explicitly Debug QA derivative. No stale plugin or relabeled Release engine."
+  },
+  "verified_existing_inputs": {
+    "engine": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/bin/libgodot.ios.template_debug.arm64.simulator.a",
+      "sha256": "2545f0e4f262d148c3a933f3c2586d90b89a0da3cd395b95810fcc4f63db8264",
+      "bytes": 190860864,
+      "architectures": [
+        "arm64"
+      ],
+      "platform_counts": {
+        "7": 2292
+      }
+    },
+    "moltenvk": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-waddle-disk-capacity-20261003.rKmMdI/godot-source/vendor-sdk/MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a",
+      "sha256": "aa0582836a65e041d3506bea67e7872683b99062bb31f36423ddc72ec29ae572",
+      "bytes": 13712744,
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "platform_counts": {
+        "7": 2
+      }
+    },
+    "camera_archive_available_but_not_needed_by_current_export": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/bin/libgodot_camera.ios.template_debug.arm64.simulator.a",
+      "sha256": "4cf052868522d1da30a377d3a8cbae1ba16af0919f8ce43857be2fd136539eca",
+      "bytes": 81688
+    },
+    "engine_template_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-simulator-debug-template.receipt.json",
+      "sha256": "401c2e042eaadf0b37eb1e6b4f80b6e2f6c35ad67c37f3fc4fd47bdb574fb137",
+      "bytes": 1354
+    },
+    "engine_hash_matches_template_receipt": true,
+    "engine_source": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source",
+      "commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+      "tracked_change": "Deleted platform/android/java/app/src/instrumented/assets/.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex only; unrelated Android asset, no new engine compilation proposed.",
+      "generated_headers": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/core/extension/gdextension_interface.gen.h",
+          "sha256": "64fce5a6c612a478f9e264101852e95bb058c2898f791500206ca65ecee4050c",
+          "bytes": 142291
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/core/version_generated.gen.h",
+          "sha256": "dce4060cf6f35b3dd0582e68f2fb6824bf478ad0a4b61b9c2c23eb8bbf2f744c",
+          "bytes": 2780
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/core/disabled_classes.gen.h",
+          "sha256": "44f90178f1c5dd4d2df6c3f2ca7986eea06e3de11dde1f7b61a38af968dde785",
+          "bytes": 2316
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/core/object/gdvirtual.gen.h",
+          "sha256": "340ed97b3e8c7b15162829f2cf51241948731135ef1fe13a782de0649f0ab1f2",
+          "bytes": 515287
+        }
+      ]
+    },
+    "plugin_builder": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_billing.py",
+      "sha256": "6e93aaa30843cf6bd7fa9afb4dcfa156c57e2f95326b36117c3963a25d314965",
+      "bytes": 7162
+    },
+    "plugin_lock": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/billing_plugins.lock.json",
+      "sha256": "d5e4143236b2c8f85cc767d995c884de4afc2b334700dd37ab3a04fba76431af",
+      "bytes": 1228
+    },
+    "current_device_plugin_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/ios/plugins/WaddleStoreKit/waddle_build_receipt.json",
+      "sha256": "292849b443a289d2248dd0537ccee323f18ed79f301c1adee9e947c25a6f8943",
+      "bytes": 1764
+    },
+    "current_source_matches_device_receipt": {
+      "WWStoreKitBridge.swift": true,
+      "WWAuthenticationBridge.swift": true,
+      "WWAuthenticationPolicy.swift": true,
+      "waddle_storekit.mm": true,
+      "waddle_storekit.h": true,
+      "WaddleStoreKit.gdip": true
+    },
+    "current_source_hashes": {
+      "WWStoreKitBridge.swift": "bcfc0e40a1a1792099c243935cea992d083ef52c9b5c0a91a709e476e3a196f6",
+      "WWAuthenticationBridge.swift": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86",
+      "WWAuthenticationPolicy.swift": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0",
+      "waddle_storekit.mm": "bbd5f3089b38777bd9929db139fa924a3bc4bec1dcb23b0a4a71ea88a368cc47",
+      "waddle_storekit.h": "99ed46cf9bb17b697584f6a42ff17df849b753487c46093b793ba7afb672d3cd",
+      "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534"
+    },
+    "export_structure_evidence": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261017-b46/project/build/ios",
+      "xcode_project": {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261017-b46/project/build/ios/waddlewars.xcodeproj/project.pbxproj",
+        "sha256": "17da7b924c010d5ea9494516eb85f947ac082577f97a8518730d9313aef4db4b",
+        "bytes": 17719
+      },
+      "confirmed_frameworks": [
+        "waddlewars.xcframework",
+        "MoltenVK.xcframework"
+      ],
+      "confirmed_plugin_slot": "waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a",
+      "confirmed_pck": "waddlewars.pck",
+      "camera_framework_referenced": false,
+      "fresh47_structure_must_match_before_adaptation": true
+    }
+  },
+  "commands": [
+    {
+      "stage": "Compile current source auth plugin for ARM64 simulator using retained generated headers",
+      "argv": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_billing.py",
+        "--godot-source",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source",
+        "--variant",
+        "simulator",
+        "--architecture",
+        "arm64",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-auth-plugin-20261021-v120-simulator-arm64"
+      ],
+      "required_before_or_after": "N must not exist. Source hashes must match current v1.2.0 production plugin receipt before and after compile. Both variants build; select actual Debug for Debug engine. No plugin installation into release checkout.",
+      "executed": false
+    },
+    {
+      "stage": "Clone completed frozen47 Xcode export into new QA-only directory",
+      "argv": [
+        "/bin/cp",
+        "-cR",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r2/project/build/ios",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2"
+      ],
+      "required_before_or_after": "Wait for root build_native completion and candidate state exported_unverified; require final receipt/PCK hashes and E expected files verified. D must not exist. Preserve full notices, resources, project and PCK; APFS clone okay.",
+      "executed": false
+    },
+    {
+      "stage": "Retain device engine framework inside derivative only",
+      "argv": [
+        "/bin/mv",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/waddlewars.xcframework",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/waddlewars.device-xcframework"
+      ],
+      "required_before_or_after": "Source E unchanged; destination retained within derivative, no deletion.",
+      "executed": false
+    },
+    {
+      "stage": "Wrap genuine retained Debug simulator engine",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-create-xcframework",
+        "-library",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/bin/libgodot.ios.template_debug.arm64.simulator.a",
+        "-output",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/waddlewars.xcframework"
+      ],
+      "required_before_or_after": "Require engine hash2545f0e4f262d148c3a933f3c2586d90b89a0da3cd395b95810fcc4f63db8264, arm64, every2292 object platform7. Name is export-framework name, receipt explicitly identifies Debug library; never relabel as Release engine.",
+      "executed": false
+    },
+    {
+      "stage": "Retain device MoltenVK inside derivative only",
+      "argv": [
+        "/bin/mv",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/MoltenVK.xcframework",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/MoltenVK.device-xcframework"
+      ],
+      "required_before_or_after": "Source E unchanged.",
+      "executed": false
+    },
+    {
+      "stage": "Wrap actual simulator MoltenVK",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-create-xcframework",
+        "-library",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-waddle-disk-capacity-20261003.rKmMdI/godot-source/vendor-sdk/MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a",
+        "-output",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/MoltenVK.xcframework"
+      ],
+      "required_before_or_after": "Verify input exact aa0582\u2026 hash and x86_64/arm64 simulator slices. Build selects arm64.",
+      "executed": false
+    },
+    {
+      "stage": "Install current Debug simulator auth library into derivative exported plugin slot",
+      "argv": [
+        "/bin/cp",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-auth-plugin-20261021-v120-simulator-arm64/WaddleStoreKit.debug.a",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a"
+      ],
+      "required_before_or_after": "Fresh47 exported plugin slot must exist and match candidate device plugin pre-replacement; preserve pre-replacement hash/source entry. New plugin receipt source_hashes exactly production v1.2.0; library arm64 platform7, DEBUG_ENABLED and THREADS_ENABLED. No stale1.1.1 input.",
+      "executed": false
+    },
+    {
+      "stage": "Link QA app with Debug configuration and simulator SDK",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/waddlewars.xcodeproj",
+        "-scheme",
+        "waddlewars",
+        "-configuration",
+        "Debug",
+        "-sdk",
+        "iphonesimulator",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-jobs",
+        "2",
+        "-derivedDataPath",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/DerivedData",
+        "-resultBundlePath",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/Build-simulator.xcresult",
+        "build",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "CODE_SIGNING_REQUIRED=NO"
+      ],
+      "required_before_or_after": "No Godot export or recompile needed; exact release47 PCK retained. Debug configuration matches Debug engine+plugin. Require success and final static/resource gates below.",
+      "executed": false
+    },
+    {
+      "stage": "Read current devices",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "available",
+        "--json"
+      ],
+      "required_before_or_after": "Recheck serialized device/UI ownership and current state; reuse QA41 device, no create/erase/uninstall.",
+      "executed": false
+    },
+    {
+      "stage": "Boot existing QA41 iPhone only if still shutdown",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "D31BEB5F-DB36-4AA4-9609-A7365C078E57"
+      ],
+      "required_before_or_after": "Skip if already booted by owner; never interrupt another assignment.",
+      "executed": false
+    },
+    {
+      "stage": "Wait for boot",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+        "-b"
+      ],
+      "required_before_or_after": "Root orchestrates wait; communicate/back off appropriately.",
+      "executed": false
+    },
+    {
+      "stage": "Install verified47 derivative preserving app data",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "install",
+        "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-simulator-20261021-b47-r2/DerivedData/Build/Products/Debug-iphonesimulator/waddlewars.app"
+      ],
+      "required_before_or_after": "Static gates must pass before install; preserve existing userdata and any existing authorized identity.",
+      "executed": false
+    },
+    {
+      "stage": "Launch silently",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "launch",
+        "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+        "com.blubberandbyte.waddlewars",
+        "--audio-driver",
+        "Dummy"
+      ],
+      "required_before_or_after": "No credentials printed; raw logs remain private. Existing simulator user data retained. Root owns UI and eventual screenshot capture.",
+      "executed": false
+    },
+    {
+      "stage": "Read installed app location",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "get_app_container",
+        "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+        "com.blubberandbyte.waddlewars",
+        "app"
+      ],
+      "required_before_or_after": "Hash installed PCK/executable against local derivative; path is tool-returned, not assumed.",
+      "executed": false
+    }
+  ],
+  "static_gates_after_link": [
+    "Require candidate exported source identity unchanged; source candidate entire runtime inventory and PCK match its final receipt.",
+    "Derivative waddlewars.pck hash must equal exported47 PCK, app bundled waddlewars.pck, and installed app PCK. Never copy individual GDScript/resources into compiled PCK or rebuild game source under different QA flags.",
+    "Compare copied Xcode tree to frozen export, allowing only framework replacements and exported auth-library replacement plus generated build output; project.pbxproj, Info.plist, entitlements, privacy, notices, assets and PCK unchanged.",
+    "App Info.plist: com.blubberandbyte.waddlewars,1.1.0,47,DTPlatformName=iphonesimulator. xcrun lipo -archs executable must arm64; xcrun otool -l executable must IOSSIMULATOR.",
+    "xcrun otool -L executable must include AuthenticationServices; nm/strings must confirm init_waddle_storekit/deinit_waddle_storekit and WWAuthenticationBridge/begin_auth_session bridge linkage. Verify build log plugin uses newly compiled Debug library, not device/stale plugin.",
+    "Record current plugin artifact/source hashes, actual engine/library hashes, Xcode/SDK, final app/executable/PCK hashes, UDID/runtime and exact Debug-engine difference.",
+    "No native_commerce or qa_commerce features, no RevenueCat Test Store/plugin/account/API setup, no custom save path or simulator software-GL loader/render accommodation. Current source payment gate depends on native_commerce+native_accounts; Debug by itself does not activate payments.",
+    "After linking rehash original release export candidate to prove untouched. Reuse current profile/ABI gates for actual release archive separately."
+  ],
+  "observation_recipe": [
+    "Using actual native UI: Account > Sign In, observe secure waddlewars.io production Clerk sheet; cancel; verify guest/idle retry state and local progress unchanged. Do not enter new credentials or create test production accounts.",
+    "Guest play/retry/local-save/relaunch using normal game UI; observe no native purchase/restore entry points. Preserve data.",
+    "Capture originals only after all turn work/checks complete under root visual ownership. Label simulator Debug-engine screenshots. No physical-device/performance/store billing conclusion.",
+    "Return device to prior shutdown state only if root no longer needs it; do not erase, uninstall or retire."
+  ],
+  "limitations": [
+    "This route is not executed. Plugin compile/app link can still fail; retain failed receipts and diagnose exact errors without weakening gates.",
+    "Only missing compatible artifact is current1.2.0 simulator plugin; existing builder and headers allow bounded compile, not a new engine build.",
+    "Debug engine differs from shipped Release and uses simulator GLES; known very slow software rendering. UI/account/guest functional proof only, no production startup-speed or physical IPA parity.",
+    "No current47 PCK available at inspection; source/export checks remain mandatory before clone. If47 layout differs from46, pause adaptation at that exact mismatch."
+  ],
+  "actions_performed": [
+    "Read bounded prior recipe/tool/source evidence",
+    "Read-only lipo/otool/hash checks of retained binaries and generated headers",
+    "Wrote this recipe only"
+  ],
+  "cleanup": {
+    "builds_started": false,
+    "devices_started": false,
+    "browser_used": false,
+    "remote_changes": false,
+    "source_changes": false,
+    "new_artifacts_besides_recipe": false,
+    "ownership_returned": true
+  }
+}

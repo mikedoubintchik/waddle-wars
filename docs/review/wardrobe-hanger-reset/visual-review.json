@@ -1,0 +1,151 @@
+{
+  "assignment": "WW-HANGER-VISUAL-REVIEW r1",
+  "reviewed_at": "2026-10-24T05:57:49.398497+00:00",
+  "verdict": "accepted for focused hanger-size and footer-containment scope",
+  "gallery_runtime_inventory_fingerprint": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+  "exporter_source_inventory_fingerprint": "b1780bfa9e04c13116b6b23cd31fa90a3a1c84e818e1d0c441c416b38dd936b6",
+  "export_pack_sha256": "5e632c319f6272db5ee775e760087d15820c863decf6327e47b5782d35771141",
+  "customize_premium_sha256": "3d85816129d579248c321344f68471888c78ec88d9670372d03433fa23b1a527",
+  "identity_note": "Gallery and exporter fingerprints cover different inventories; coordinator confirmed this is intentional, not source drift. Screenshot identities below bind the inspected evidence.",
+  "images": {
+    "reference": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+    },
+    "desktop_final": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "8c57b80c2c164e8e14df843551d0edd62aa720a2274952c0cfc1cb81206d8737"
+    },
+    "phone_final": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "7e00dfe4164e234e783e84fa951fd6408f98e0daa0dd59878cb4e671e9d391bd"
+    },
+    "desktop_previous": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "6cdefdbb5b32edf3edcc9f40f44ec4195f76528fd0966d0c12b29cab06fd923b"
+    },
+    "phone_previous": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "ed93c3655bcd3182de4bba5596016f9e87cd480d234e0fff622299ae72afee92"
+    }
+  },
+  "method": [
+    "Inspected complete revised desktop reference, final desktop frame, and final phone frame at original resolution.",
+    "Also inspected complete desktop reference/current beside one another at equal page width; preserved both complete pages and aspect ratios.",
+    "Measured navy hanger ink in originals using RGB thresholds, checked threshold stability and compared accepted prior captures.",
+    "Compared footer boundary strips before/after. Left/right strips are pixel-identical in both desktop and phone; top/bottom differences are subpixel JPEG noise, not displaced edges."
+  ],
+  "measurements": {
+    "ink_bounds_xyxy_pixels": {
+      "reference": [
+        977,
+        800,
+        1035,
+        843
+      ],
+      "desktop_previous": [
+        830,
+        642,
+        859,
+        666
+      ],
+      "desktop_final": [
+        824,
+        636,
+        865,
+        671
+      ],
+      "phone_previous": [
+        61,
+        869,
+        84,
+        889
+      ],
+      "phone_final": [
+        56,
+        865,
+        89,
+        893
+      ]
+    },
+    "ink_width_height_pixels": {
+      "reference": [
+        58,
+        43
+      ],
+      "desktop_previous": [
+        29,
+        24
+      ],
+      "desktop_final": [
+        41,
+        35
+      ],
+      "phone_previous": [
+        23,
+        20
+      ],
+      "phone_final": [
+        33,
+        28
+      ]
+    },
+    "desktop_reference_ink_at_equal_page_width_1280": [
+      44.4,
+      32.9
+    ],
+    "desktop_current_relative_to_equal_page_reference": {
+      "width_ratio": 0.924,
+      "height_ratio": 1.064
+    },
+    "footer_painted_bounds_xyxy_approx_pixels": {
+      "reference": [
+        829,
+        781,
+        1559,
+        866
+      ],
+      "desktop_before_and_after": [
+        651,
+        624,
+        1236,
+        688
+      ],
+      "phone_before_and_after": [
+        31,
+        846,
+        399,
+        913
+      ]
+    },
+    "footer_bounds_tolerance_pixels": 2,
+    "footer_height_change_observed_pixels": {
+      "desktop": 0,
+      "phone": 0
+    },
+    "footer_boundary_mean_absolute_rgb_change": {
+      "desktop_left": 0.0,
+      "desktop_right": 0.0,
+      "desktop_top": 0.609,
+      "desktop_bottom": 0.365,
+      "phone_left": 0.0,
+      "phone_right": 0.0,
+      "phone_top": 0.256,
+      "phone_bottom": 0.529
+    },
+    "stroke_note": "Final desktop and phone hanger base has three dark core pixel rows, plus antialiasing. Reference base is about six pixels at1672px page width (~4.6 at1280px). Final stroke has substantially closer visual weight than previous two-pixel runtime core; vector silhouette remains narrower than reference."
+  },
+  "acceptance": [
+    "Desktop hanger is close to the reference size at equal full-page width; remaining narrowness is the existing SVG silhouette, not a smaller control.",
+    "Phone hanger is about43% wider and40% taller in visible ink; retains safe space above/below inside the same footer.",
+    "Neither footer grew. Snowy edges and capsule bounds stay in their prior positions.",
+    "TRYING ON, full per-item Equip instruction and RESET remain legible, separate and inside both footer faces. No clipping or collision found.",
+    "Full phone frame retains header balance, selected-item action, all five tabs, visible cards, page dots and complete footer."
+  ],
+  "limits": [
+    "Focused equipment_hat_beanie frames only; other gallery routes remain coordinator-owned.",
+    "Phone is430x932 Chrome touch simulation with800x1733 logical viewport, not physical-device evidence.",
+    "Reference uses a wider hanger silhouette and somewhat larger Reset typography; acceptance is for the requested hanger enlargement, unchanged footer height and containment, not pixel-identical recreation of every reference element."
+  ],
+  "cleanup": "Read-only inspection; only this report written. In-memory equal-width comparison produced no file. No runtime/test edits, browser control, engine runs or new captures."
+}

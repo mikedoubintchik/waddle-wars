@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-10-22T16:21:11.862576+00:00",
+  "app_id": "6818416048",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "version": "1.1.0",
+  "build_number": 47,
+  "build_id": "da14d34a-196e-4ffe-ab08-fc04a4cbdda7",
+  "ipa_sha256": "85736cd3e787683b22e5acddec8e960516245e4a2032f702a3b141b16451c373",
+  "source_sha256": "bb2243160947f404674051e26a84877b598cd8d36c9e6e596472c7766f2d3577",
+  "processing_state": "VALID",
+  "uses_non_exempt_encryption": false,
+  "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+  "group_name": "Waddle Wars Internal",
+  "has_access_to_all_builds": false,
+  "group_membership_readback": true,
+  "beta_build_detail": {
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+  },
+  "localization_id": "3c486060-7f77-46b4-93f6-8d78f54222f7",
+  "locale": "en-US",
+  "whats_new_readback": "New run challenges, controls and tutorial improvements, visual polish, fish and goal updates. Free offline gameplay; purchases disabled. Please test guest runs, retry, local save and report issues.",
+  "evidence": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-device-observation-20261022.json",
+      "sha256": "da7bbff460c50a2539ee4660eed140180bee2d6e76b72905950b268706ac9362"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-account-acceptance-20261022.json",
+      "sha256": "cfe5d0b9e9ab5f1ce549e7954fa631ed347f97c23368897bdfd71c973a1b8304"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-final-account-audit-20261022.json",
+      "sha256": "c64648383924f5dfe4609ce8b851d6ee378fc2e1683a20545712bfeb110e8951"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-altool-validate-20261022.json",
+      "sha256": "c0db3683e5bad4152613d8d034d8755e8bf268ba07a8f57885e840e64faaa68e"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-altool-upload-20261022.json",
+      "sha256": "8f09e3addcb7b22b651339664a0c29afa8980094b2bebc0d2f22806600dbc124"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-altool-build-status-20261022.json",
+      "sha256": "996aa58d1a6b9113bdd7ffd98ad522f3b560e0a8b159f00e88335101552d12b6"
+    }
+  ],
+  "attempt_note": "First assignment API script interpreted successful 204 No Content response as JSON and exited before writing receipt; read-only follow-up confirmed build membership, notes and IN_BETA_TESTING. No second assignment POST.",
+  "limits": [
+    "TestFlight installation on phone not yet observed; physical QA was a source-equivalent development-signed build.",
+    "No successful native sign-in, real billing, public release or App Store review queue action."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-10-21T16:05:08.687081+00:00",
+  "before_helper_sha256": "7f0f893fdc782ce6fc16fcb8d9b4eb7264761e73fbcc9b94b485aa6761fe23f5",
+  "after_helper_sha256": "4567c03a196f39133eccd35345b2b52a2bf6e88433a375ba90f7e2af582347a8",
+  "contract": "Exact unchanged run_tests.sh line420 shutdown resource count exception. New helper alignment, not relaxation of repository gate.",
+  "tests": "Exact known shutdown allowed; material/SCRIPT ERROR/FAIL/SKIP still rejected. Syntax passed.",
+  "reclassified_case": "mobile_ui_audit",
+  "prior_evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r2/mobile_ui_audit.json",
+  "prior_sha256": "fb073ae931b0968abc68de8612f018a42a99f32fc9962fb06019b00d652c1bfa",
+  "actual_exit": 0,
+  "actual_layouts": 45,
+  "regression_layouts": 24,
+  "validation": {
+    "summary_found": true,
+    "assertion_counts": [],
+    "diagnostics": [],
+    "known_shutdown_diagnostics": [
+      "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+    ],
+    "renderer": "gl_compatibility",
+    "renderer_banners": [
+      "OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M2"
+    ],
+    "renderer_verified": true,
+    "evidence_sha256": {
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r2/mobile_ui_audit.stdout": "198f324ed9523d1bdcb7927f634aa257bcd3f6804dd83f9fac0d0e6c00b1b46c",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r2/mobile_ui_audit.stderr": "e19b5e2296ad15588a75cdbaf88bf6967200cadcf181d5c7c4843f5653ccc4f6",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r2/mobile_ui_audit.log": "198f324ed9523d1bdcb7927f634aa257bcd3f6804dd83f9fac0d0e6c00b1b46c"
+    },
+    "fixture_checks_ok": true
+  },
+  "disposition": "passed_with_retained_known_shutdown_diagnostic",
+  "new_engine_runs": 0
+}

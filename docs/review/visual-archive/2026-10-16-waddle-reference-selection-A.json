@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-17T00:48:46.923221+00:00",
+  "status": "reference_A_draft3_selected_B_draft5_rejected",
+  "user_quote": "no, B is stuttery. let's just go with A",
+  "context": "Response to the Draft 5 comparison: A is Draft 3; B is Draft 5 connected steps.",
+  "selected": {
+    "label": "A",
+    "version": "Draft 3",
+    "reference_motion_approved": true,
+    "files": [
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v3/render_reference.py",
+        "bytes": 11602,
+        "sha256": "1989c9d7b27ead1c1e96106de2cd49ffefd7d868f8d5712c6baa27b4eeac2083",
+        "role": "selected_motion_recipe"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v3/encode_reference.py",
+        "bytes": 2181,
+        "sha256": "7facb7e667e91786ac2256d84e669436eb39adb803d6d83ae7b11355227e13dd",
+        "role": "selected_encode_recipe"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v3/reference-receipt.json",
+        "bytes": 24447,
+        "sha256": "1f1408389e494c1a087b4e8369fbbff3cd7576e23e10203e0e503505cd951a79",
+        "role": "immutable_render_receipt_pending_at_capture"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v3/waddle-reference.mp4",
+        "bytes": 129114,
+        "sha256": "c06c1576c35199fc005db96ff3fad96092b2433bb83450c645f18da471087f92",
+        "role": "selected_original_reference_video"
+      }
+    ]
+  },
+  "rejected": {
+    "label": "B",
+    "version": "Draft 5",
+    "reason": "User found B stuttery.",
+    "files": [
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/render_reference.py",
+        "bytes": 9284,
+        "sha256": "dfee2ddcb7f227280a0bcb2b2a51efad7ce44638e2e0f2e753286197992a4777",
+        "role": "rejected_render_recipe"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/connected_gait.py",
+        "bytes": 6918,
+        "sha256": "d653794df96d96276161ea29c8f55672750c8c823ae974a3f1c41b167cf3cdd8",
+        "role": "rejected_motion_recipe"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/encode_reference.py",
+        "bytes": 2670,
+        "sha256": "10d854058d0253b9fb4b2c902b6b27d778fe7ec5140087969c5495d0e0c7edf6",
+        "role": "rejected_encode_recipe"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/reference-receipt.json",
+        "bytes": 62490,
+        "sha256": "11cfd1a762778634eb72b62f82faf60797c0e2c3f0ca7f3bfa88dd4748cc474d",
+        "role": "immutable_render_receipt_pending_at_capture"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/waddle-reference.mp4",
+        "bytes": 109607,
+        "sha256": "ecce9c2f27761205cae1d98185e1d92bc791369c6b0876dcdf3fe19109abc55b",
+        "role": "rejected_original_reference_video"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/comparison.mp4",
+        "bytes": 240897,
+        "sha256": "98e793e43a75ae2d8ae1f43740683d4c93fc93a4a66283fef27a5128aed3e82c",
+        "role": "reviewed_A_B_original_comparison"
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v5/comparison-receipt.json",
+        "bytes": 2178,
+        "sha256": "2ab0b15bcaaa15c81eb6be332ba91abecdd3dd37976966ed1cf5c43ebf972673",
+        "role": "immutable_comparison_recipe"
+      }
+    ]
+  },
+  "approval_scope": {
+    "reference_direction_selected": true,
+    "game_integration_preparation_authorized": true,
+    "game_integration_visually_approved": false,
+    "deployment_visually_approved": false,
+    "deployment_performed_by_this_update": false
+  },
+  "preservation": {
+    "earlier_receipts_and_media_unchanged": true,
+    "all_reference_versions_retained": true,
+    "current_pointer_changed": false,
+    "remote_actions": false,
+    "archive_verification_for_this_decision": "Not performed; local decision and presentation metadata only."
+  }
+}

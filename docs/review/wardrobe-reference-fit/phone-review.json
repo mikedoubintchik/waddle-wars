@@ -1,0 +1,855 @@
+{
+  "assignment": "WW-WARDROBE-FIT-PHONE-REVIEW r4",
+  "reviewed_utc": "2026-10-24T18:42:23.927850+00:00",
+  "reviewer": "/root/wardrobe_insets",
+  "disposition": "accepted_with_minor_observation",
+  "source_fingerprints": [
+    "6a5e9491f499dc218449914868db040d73f7815cc1b770cd286a0ffdb17ee050"
+  ],
+  "pack_sha256": [
+    "2372b7cec360f8390583a294ac1e484adadc1742b7630d95369724ca9740affa"
+  ],
+  "evidence_kind": "Chrome browser phone simulation, 430x932 CSS, touch input, 800x1733 logical canvas; not physical-device evidence",
+  "scope": "Focused successor review:13 previously failing routes plus4 representative body/hat/trail routes; inspect text/card width/arrow inset side effects. Retain prior full33-frame painted containment/composition review as authorized. No interaction or motion acceptance.",
+  "counts": {
+    "frames_bound_to_final_source": 33,
+    "unique_final_image_hashes": 28,
+    "focused_full_frames_reviewed": 17,
+    "prior_full_frame_reviews_reused": 16,
+    "blocking_defects_remaining": 0,
+    "nonblocking_observations": 1
+  },
+  "prior_review": {
+    "path": "qa_shots/wardrobe-reference-fit/review-phone/prior-r2-phone-review.json",
+    "sha256": "c0d631aedb15329907f1341bcbebf0946b4ef630a6c80e0fedbae5d47d549e5b",
+    "assignment": "WW-WARDROBE-FIT-PHONE-REVIEW r2",
+    "disposition": "correction_required"
+  },
+  "approved_reference": {
+    "path": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+    "scope": "Approved full desktop reference; phone adapts shared enclosure under explicit owner instruction. No separate invented phone reference."
+  },
+  "owner_override": "One shared ivory enclosure, filled card portraits, simple YOUR OUTFIT/TRYING ON footer with Reset. Sample balances, species, live actions and hero artwork intentionally differ from approved mockup.",
+  "resolved_defects": [
+    {
+      "id": "broken_chinstrap_word",
+      "status": "closed",
+      "evidence": "Whole words remain intact within cards; affected routes reviewed at native430x932 output. Selected full item heading preserves complete name where compact card name is used.",
+      "affected_routes": [
+        "customize_insufficient",
+        "equipment_body_chinstrap",
+        "equipment_body_midnight",
+        "equipment_body_snowy"
+      ]
+    },
+    {
+      "id": "broken_rockhopper_macaroni_words",
+      "status": "closed",
+      "evidence": "Whole words remain intact within cards; affected routes reviewed at native430x932 output. Selected full item heading preserves complete name where compact card name is used.",
+      "affected_routes": [
+        "equipment_body_macaroni",
+        "equipment_body_rockhopper"
+      ]
+    },
+    {
+      "id": "broken_emperors_word",
+      "status": "closed",
+      "evidence": "Whole words remain intact within cards; affected routes reviewed at native430x932 output. Selected full item heading preserves complete name where compact card name is used.",
+      "affected_routes": [
+        "equipment_hat_crown",
+        "equipment_hat_headset"
+      ]
+    },
+    {
+      "id": "broken_snowflake_word",
+      "status": "closed",
+      "evidence": "Whole words remain intact within cards; affected routes reviewed at native430x932 output. Selected full item heading preserves complete name where compact card name is used.",
+      "affected_routes": [
+        "customize_trails",
+        "equipment_category_trail",
+        "equipment_trail_none",
+        "equipment_trail_fish",
+        "equipment_trail_snowflake"
+      ]
+    }
+  ],
+  "focused_findings": [
+    "CHINSTRAP, ROCKHOPPER and MACARONI are complete single-line names; none split into fragments.",
+    "CROWN, HEADSET and SNOWFLAKE compact card labels avoid broken multiword wrapping; complete Emperor's Crown, Research Headset and Snowflake Trail remain in selected-item heading.",
+    "Both arrow roundels are fully visible inside ivory enclosure; no circular edge cut by choices scroll. Smaller painted arrows are an explicit phone-responsive extension; approved desktop reference has no carousel arrows.",
+    "Wider cards retain portrait/aspect framing, contained green/blue badges, complete price labels, three full choices and selected coral outline.",
+    "Header, category coral, divider, compact dots, footer hanger/status/Reset and lower ivory gutter retain prior accepted containment in17 focused full frames.",
+    "Full current33 image/sidecar hashes bind acceptance to final source; browser simulation does not establish physical-device touch behavior.44px hit targets rely on coordinator test evidence, not pixel review."
+  ],
+  "nonblocking_observation": {
+    "id": "body_page2_next_card_sliver",
+    "finding": "Approximately2\u20134px of next card remains visible at right clip edge on Chinstrap/King/Little Blue body page.",
+    "affected_routes": [
+      "customize_insufficient",
+      "equipment_body_chinstrap",
+      "equipment_body_midnight",
+      "equipment_body_snowy"
+    ],
+    "disposition": "Recorded minor carousel presentation issue; complete3 choices, arrows, text and footer remain contained. No further build requested for this observation."
+  },
+  "images": [
+    {
+      "route": "customize",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/customize.jpg",
+      "sha256": "a0ca1fdc5e0e760fa53ee02f34e2e677536b62a2277b72c35d72f3565eace9eb",
+      "sidecar_sha256": "b3c81f624c80448d6612bae615854ca523fb08d10e54a1b04fe50a4d816d6bd9",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "729a3cd4a2b95a8405e65db1de844fc25bbf7667b5cccb58f0f352d55a7db212",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "customize_insufficient",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/customize_insufficient.jpg",
+      "sha256": "41b36026d6f96a112fc0889d71378122fded6eefa3287bd071b710a8e9dfc1d1",
+      "sidecar_sha256": "42ef332ea14311dcc88ddf8d75adb31b1f2d0dc1e6ac62b18741ade46e32ea31",
+      "disposition": "accepted_with_minor_observation",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "75c742929ae3d5eb99864595397e99df87da7edeecbc480db960252e12dbd8e7",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_chinstrap_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "customize_trails",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/customize_trails.jpg",
+      "sha256": "5257fc02fb2dfa91d5ab101f02a459d8d482fa070ade177ec20e1ca6296f5563",
+      "sidecar_sha256": "6d54e5a0d5802dd998b9f1167d3a0bb860e7ae9b3ded0fc7cd11b03e3c5e3cd8",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "9fafd7d891fb0dcd7437a7095bcd5374a6b8512020f4c4662aef4aed312c9f9c",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_snowflake_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_adelie",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "80ff42c5396372f453543c0d77e91bfa20e04f16f814d536cd158676a110d493",
+      "sidecar_sha256": "ea83a88c35b258aacac47769ca5ec7338c6cd34228d5a4085d7d1901cb040cb5",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "1d745bbb79a13c2e776c2de12df747cb190cc794645a3681a40df938c64ecfb9",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_chinstrap",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "abc12143aed9e40687520a3e8039e74679468afcc8b6b358a2feb69b461c03d8",
+      "sidecar_sha256": "2eaf71248c6f80a1e753e9267393c93f660c6fabac46fa03bf5ce172772a19e5",
+      "disposition": "accepted_with_minor_observation",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "75c742929ae3d5eb99864595397e99df87da7edeecbc480db960252e12dbd8e7",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_chinstrap_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_classic",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "0f2e71846e2dc5b1fc5b829aabdfdeceeaba7ec702a828d5ec74a7d74d50f29c",
+      "sidecar_sha256": "cffd729dab870b5b09944fa5d345d4c65981771b5b85d35c801d6d99b95fcf75",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "729a3cd4a2b95a8405e65db1de844fc25bbf7667b5cccb58f0f352d55a7db212",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_gentoo",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "062303c94790c77a716a46c21426235dc96ae8ce1557d32f24a054676d2e606d",
+      "sidecar_sha256": "d1e9e362ec3e2082503a94e3bdc807d46bad679d1327ab547cc2fcc0d9221d0e",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "dcd156ee10e0b735662dbd0d7d62c09aa99042e692eff7e338d40df2278762fc",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_macaroni",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "c4f5da5480626ed5daeb1d5031d4e2ac76ed951f7c15d4f22b323d0e38f4cfa6",
+      "sidecar_sha256": "2d2b6f5dafa64a59acdc1b57b6fc6b2e91bd0a3c6863716c3c2c329f09e3d042",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "15ebd6c98e9851a4dc0c5fa3d5dd64a2454a0545dea923f94043e29a74f9f7b9",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_rockhopper_macaroni_words"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_midnight",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "72cfd6e3ea042d6b5cc90e865abed456d507801f63f2266764154e22c7b97d55",
+      "sidecar_sha256": "50aa26568e90b91c7ad7fb1f0aff070b4ed3b5da37206b4dba8e99cc06612ac1",
+      "disposition": "accepted_with_minor_observation",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "fda2c3693c91ea452fbf39271f89b4e5f49eedf2c615e4034bff358a5a18b34e",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_chinstrap_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_rockhopper",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "634655b7f0cc1e20c053528cdb57031ecceea25325ccbd8d2ef7587dca1889df",
+      "sidecar_sha256": "3a2572a1cf523f6b4c9e9a5f7d683c2cda65a50fcd3d3d6c9dec0b2a16c6ea13",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "d157584a607830d70584ade6a09e16be34691de1812991af251767427d36d208",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_rockhopper_macaroni_words"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_body_snowy",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "4c087c1ea81665546d32fdd2e6b159aa5ff37782e9c12edd8537fd93b2d340f5",
+      "sidecar_sha256": "1185c91f69ddf47d5dc9e9c66bcc4dfe681dbc44e393bda740441b4cb993c622",
+      "disposition": "accepted_with_minor_observation",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "b25f073ce7bab942e2eeed3e65d52762bf51473fcd2c3b24a3bab927c610ddb0",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_chinstrap_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_category_body",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_category_body.jpg",
+      "sha256": "0f2e71846e2dc5b1fc5b829aabdfdeceeaba7ec702a828d5ec74a7d74d50f29c",
+      "sidecar_sha256": "b9daab19d78d5133286b7c82f26db59f8f345bc6180c0353521d5596552fab3e",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "729a3cd4a2b95a8405e65db1de844fc25bbf7667b5cccb58f0f352d55a7db212",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_category_goggles",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "d2cfe051ba05ca4607c073fde2d78aefa8bc5202dd7d63f658606852150281f5",
+      "sidecar_sha256": "45e87174625ca7c37949f55dfdcd6ca69ac58513869df68529bbaf35e957cc2c",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "ecfe282365953495e8b1dff0f994f4598894913df97e2175e7df2dcc8d653ce9",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_category_hat",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "ad304cd3397a0c0804b506de9e4ffa58043c3707eea26dc9c84d398b6bf519c7",
+      "sidecar_sha256": "131e8ee8eee00e1feeabba994b1f3faad7d5fbb914180aea988ad659904f7b30",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "d19e54045065525215f4abf9676fc69378cafcb11d0a2b908db3abae776cb60a",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_category_scarf",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "8bea778da2823be01aa1009fb9c720906e18f1b94ab72f83d8b87f72a6c7fed1",
+      "sidecar_sha256": "77df7d11f066b0245069c0a8fc134a04bae0cfe62f2b981adc60cc6f9b94e127",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "15ef0d576703ab3f97859b92b7f9db8515e18f3f8d7b43220e7a176de5644aaf",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_category_trail",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "453c7af2b7660c3094948cc88bf3042be404fa4ad68263b691add56dd8992858",
+      "sidecar_sha256": "0b7fd95b3409a1c502971d157d776bb52d9bb5b25ef75686c480b1903e0c5392",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "4c91c8777b0bc4e2dbae2b2a5adad3db1c8a17e37e3ad3821890d060ee80f80b",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_snowflake_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_goggles_aviator",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "497be20cb285629f86c9b5a48400c8bd2a0f835701dfe7b2ab799aceb9fa170d",
+      "sidecar_sha256": "e826b15f2951c87af7ce5647bf0a456a39e7e13f46aa3dd8abec5f790474c6ec",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "e01f8af4f7e76ccca00b5ae1584772cf1ea81615e1674f8f8dd12ffccf73ab60",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_goggles_none",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "d2cfe051ba05ca4607c073fde2d78aefa8bc5202dd7d63f658606852150281f5",
+      "sidecar_sha256": "e96dea5afebd0d0494720da9c650e0185e8a5d1769079d2ed4f9748c3277c8e1",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "ecfe282365953495e8b1dff0f994f4598894913df97e2175e7df2dcc8d653ce9",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_goggles_ski",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "f69147fcabeb8e90e2ab267cd2e1fd7e8c1a47611cd5418ff4b57abbf9e7a4fd",
+      "sidecar_sha256": "a4faeff13d6b27e21895c7bd86c569ca695c7e4b919c56b3070de90bc8205332",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "9bc7e1750ea6db1f6b81bb93839814bd421ec91f83d3ea95e294be3e02c0369a",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_hat_beanie",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "59b23424e847ffe3ceee4e0044ad576f3df561caed506e947018bd7e8eefea68",
+      "sidecar_sha256": "403585cda0aca1833a444204d671d1847f0f95af09daa642291e0bd9d9baf824",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "ad7f4e4f290c14c113212f0c33a3ad0aa59be271d853fdef2387113e8b115a17",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_hat_crown",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "f37c1b4bc043f9d937dd0ab38ec936b8e4b2aca52f8f74304c67e02cace43642",
+      "sidecar_sha256": "4790154ada5f003d66aac8dda266c9c600019499c2f55cbe5cedc775d0e2df7c",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "dbd21f5c215ba2af3986cf87a44c342f479e398d2fada363c27d6546dc91387f",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_emperors_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_hat_earwarmers",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "a514e44fe84ffd4ff77ba6b060e847f0d41e7d3c4aa396bfd22f00fa9434fc96",
+      "sidecar_sha256": "a6cdb7ae6b4a452eadd7cc5291a5e590e9c6967531f6569c0c93de7785381797",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "fba3c765d025cbb738a913ffb16ce295d7b512b8bcf81ced4b08d4b33dd64ebd",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_hat_headset",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "2e10964631606766ddeef742caf34803a8b8b88ccea7db7f593082e044bd738b",
+      "sidecar_sha256": "f3a6f19b91c850ed70028c14fea130c73de11c0d4f77e2441fe4842336e14f5c",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "bfb1ca1ce54babc558a598e0463644466adfa063b8a446f615b609b960624d25",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_emperors_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_hat_none",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "ad304cd3397a0c0804b506de9e4ffa58043c3707eea26dc9c84d398b6bf519c7",
+      "sidecar_sha256": "668ed8bffb6405f3f94d183011acad2c3b6a93f7bb4fc5f3739b967f6a773a0d",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "d19e54045065525215f4abf9676fc69378cafcb11d0a2b908db3abae776cb60a",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_scarf_bowtie",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "f3c7f2367759daa9c19c5a7c2edf56cf1e8757f6f81815b9cf84c40b9ff12c45",
+      "sidecar_sha256": "ccd1988334462ef6b5e3d7f3e24096d2c6313b762eb3aaaa439525b6bfea9735",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "06f387c4ba6a6ec46bf8cea1a0c80d74e7a71bccdc8891ccc0a6485afe9c86eb",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_scarf_none",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "8bea778da2823be01aa1009fb9c720906e18f1b94ab72f83d8b87f72a6c7fed1",
+      "sidecar_sha256": "9b4fc63d8e4c35821d1c63bb682ea536e2ee1ca39196b6a1d8cebd8a91d38516",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "15ef0d576703ab3f97859b92b7f9db8515e18f3f8d7b43220e7a176de5644aaf",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_scarf_rainbow",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "642e9c64ad8afc0c409cb104bf39f5e118c1b50641b9699663cd9824095e9b07",
+      "sidecar_sha256": "2b0b600ce534080038b8309ae98a8de79152210caaeb7eb8a3fabfb1ee2cd9a9",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "6c09af1bd7f6a56c1e7172f0f1fae6cd056fe656d97af354e7117d6b1cfa97cc",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_scarf_red",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "2967d3c86747d324578489b6ba18b19bdf06b6d2126a4b56bc6e383f86d6116b",
+      "sidecar_sha256": "05943a79c609c2370910ac133e15abea7cff0c84bf55281dc9b8821d28b42d72",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "04f0b5b8465f1c0b147ff0bf127895a98fbcb908d7d1bb6284ef213cc66c2418",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_trail_aurora",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "3fba45b06b3ce0c63dbbd96febad1c5495d2dabfe39f6a700e2e5227516b3bff",
+      "sidecar_sha256": "4af3a2d98c460791558951f1f9441227315dbc1bf1b2aaa2bff50c763b9c6e22",
+      "disposition": "accepted",
+      "review_method": "prior r2 full-frame review retained; r4 shared text/card/arrow changes covered by17 representative and previously failed routes",
+      "prior_sha256": "70ff2a05245a9b8218c30fbc8cce4cdb765ef84a8897ca4d2af88eb05dd08fa6",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_trail_fish",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "dfb3967dd0ab442c880d7654793b6442a165347b794bf6cdbdbe1aecba9a37b1",
+      "sidecar_sha256": "c4e8d77e526c802580d6631630fda554a16533f946ec114d04c18cad5fa11e66",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "7461832861cfeec9c023365af123240c5246fadb198a124cd295bf579ccd4a55",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_snowflake_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_trail_none",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "453c7af2b7660c3094948cc88bf3042be404fa4ad68263b691add56dd8992858",
+      "sidecar_sha256": "a0db1a23aa0a3bf1febced94270f6aad0cd9f7c31a868b11fe0354c7eecf170f",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "4c91c8777b0bc4e2dbae2b2a5adad3db1c8a17e37e3ad3821890d060ee80f80b",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_snowflake_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_trail_rainbow",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "ef9dd9b18cf0603408ec835da369bcf10b119474d309b2ac11013762acba44e5",
+      "sidecar_sha256": "b77c6c720b5da30fd099c5c012b289f5a8cd59ccf307d616878a51e9509231dc",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "71e5b9498618e1802a0e4d540a50ef1f625d369d1fff0c7fa82b1ab4b72212fe",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    },
+    {
+      "route": "equipment_trail_snowflake",
+      "path": "qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "41cd8e9bce71bff98e69afefead1e2e344e5ce9fcf28d889f4372584f19871c2",
+      "sidecar_sha256": "109c5d0c8031cd910836d334b08f845b9c5622718a40da0b19437b06a001f6fc",
+      "disposition": "accepted",
+      "review_method": "r4 focused full-frame review of corrected names, card width, badges and arrow insets",
+      "prior_sha256": "4be323ce75d0384d4118dae6e2baca3402086d3574ec0afb32cc1c2152ec65d8",
+      "byte_identical_to_r2": false,
+      "prior_issues_closed": [
+        "broken_snowflake_word"
+      ],
+      "capture_status": "ready",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "touch_points": 1,
+      "audio_driver": "Dummy"
+    }
+  ],
+  "derivatives": "qa_shots/wardrobe-reference-fit/review-phone/r4-sheet-01.jpg through r4-sheet-06.jpg;17 full frames at native pixel scale.",
+  "cleanup": "Prior r2 receipt preserved in review-phone; no originals deleted. Only authorized report/contact-sheet derivatives written. No engine/browser/capture/source/test changes.",
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

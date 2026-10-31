@@ -1,0 +1,12 @@
+{
+  "build_id": "web-20261026-32d43051b90f",
+  "accepted": false,
+  "menu_draw": true,
+  "pack_ms": 9309.395,
+  "cache_write": 0,
+  "cache_failures": 1,
+  "peak_cache_queue_bytes": 2097152,
+  "cause": "Optional cache sink exceeded2MiB bounded queue during real engine loader; network/game fallback worked but warm reuse acceptance failed.",
+  "disposition": "Do not promote. Increase bounded lag budget to16MiB and rerun same meaningful stalled-sink regression; repeat candidate cold/warm only.",
+  "prod_root_unchanged": true
+}

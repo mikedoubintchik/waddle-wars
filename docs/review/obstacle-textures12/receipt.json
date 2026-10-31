@@ -1,0 +1,35 @@
+{
+  "status": "implemented_compared_locally_not_deployed",
+  "source_fingerprint": "14c60438f819cce001a0e0a28bff275946026f6dadb77c457760af5fac390497",
+  "qa_source_fingerprint": "51e2562aa5c61c5b24203d4fa93bc661c780283b5573e4afca0015b680917d92",
+  "pack_sha256": "134d226d6acdfeace8e663340cfe2a1792edb2a9ff22dcf8ebdf1d18d48615dc",
+  "files": {
+    "scripts/runner/runner_expedition_obstacles.gd": "95bddb36f2330d8622839be9b3810ee597da4a27db0bd2ae6cd5cfa739af835d",
+    "assets/art/runner/world_pickups/obstacle_surfaces_v2.png": "795829ce576edcfed880506398a8fdc614da9b6e9df95320cefbcc34807d9787"
+  },
+  "checks": {
+    "world_pickups": 141,
+    "slide": 57,
+    "countdown": 18,
+    "streaming": 140,
+    "total": 356,
+    "failed": 0
+  },
+  "visuals": {
+    "fresh": 32,
+    "retained": 102,
+    "pending": 0,
+    "supplemental": 4,
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/obstacle-textures12/comparison/index.html",
+    "phone": "Chrome touch emulation800x1733 logical;430x932 output",
+    "notes": "Actual exported reference-derived surface atlas on existing dimensional meshes. Perspective and gameplay proportions differ intentionally from concept; not an identical cutout of whole obstacle."
+  },
+  "attempts": [
+    "Initial preload failed before fresh texture import; corrected runtime resource load, batch reconciled.",
+    "First texture review found snow gaps and red rope mapping; corrected.",
+    "Second beam mapping review found oversized ivory bands; segmented UV mapping corrected.",
+    "One QA startup timed out after viewport reset; preserved diagnostic, explicit viewport/touch setup and runner_hud entry succeeded."
+  ],
+  "cleanup": "All batches complete, temporary Chrome/server closed, unique evidence retained,19.34GB free.",
+  "deployment": false
+}

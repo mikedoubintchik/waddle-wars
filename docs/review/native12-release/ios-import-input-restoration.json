@@ -1,0 +1,19 @@
+{
+  "reason": "Frozen snapshot omitted generated texture import settings and script UIDs; exact files from successful Godot import promoted to explicit source inputs",
+  "files": {
+    "assets/art/runner/hazards/hazards_reference_atlas_v2.png.import": "e06d516a7d2b026998fffdfc475b4a7de1fce3c4ac3d6c894ca87efb3acfbb05",
+    "assets/art/runner/materials/runner_ramp_arrows_v1.gdshader.uid": "1dbddf5283176b0954c34746d25c781f34ae3a4397f3dd48005b42a81e6e0363",
+    "assets/art/runner/world_pickups/obstacle_objects_v3.png.import": "e3bb68ec3c3af9f02a83f3838d478f3329a960b0f5e591c6e3a0642810cf262d",
+    "assets/art/runner/world_pickups/obstacle_surfaces_v2.png.import": "bcf5e31458979e194183b816f416477ef70ded864261500c47d86287d420fd7e",
+    "assets/art/runner/world_pickups/powerups_v1.png.import": "6a9fe5963336fcf8a0aa782e7fbfec05629ad551a532bc9dc35621a10666c886",
+    "assets/art/runner/world_pickups/sea_ice_v1.png.import": "8364e872e07654d5281ee369f72d0ebf24aab990da682fc2935344c487ad31fc",
+    "scripts/network/guest_leaderboard.gd.uid": "b8eb995e7da96054c3b4ccc5c91b0db0f6b291aba0ccb2230277ac84e2bbc2c8",
+    "scripts/network/leaderboard_environment.gd.uid": "76c498658128114fda6e882406fafe5c4fea911824b1dc5fe8195a828afc86bf",
+    "scripts/runner/runner_expedition_obstacles.gd.uid": "057b03af7d60211e4582e983061a5a5513042e4cb28cad53b7be04f58cce52aa",
+    "scripts/runner/runner_pickup_reference_art.gd.uid": "88841a4042a5cb32a688a18fc5a8bc0674de8a5a329278b1cf152e7318407a83",
+    "scripts/runner/runner_reference_hazard_art.gd.uid": "99ed0dcf7e0d1ea4f9160b3c3427bea5ce558b64e055fc37e2ac27fd792324a7",
+    "scripts/runner/runner_reference_seal.gd.uid": "cd2762aa7a904ba5defc50129f16e6df62631ea3fcce0936d04879f80d29c0c9"
+  },
+  "source_assets_unchanged": true,
+  "failed_candidate_preserved": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate"
+}

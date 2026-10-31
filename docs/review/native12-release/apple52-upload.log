@@ -1,0 +1,9 @@
+Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-10-30 20:08:48.717  INFO: [ContentDelivery.Uploader.8D7020300] 
+==========================================
+UPLOAD SUCCEEDED with no errors
+Delivery UUID: a4a322f8-b8c7-42b0-afc4-1f5c76910c9c
+Transferred 439189120 bytes in 18.645 seconds (23.6MB/s, 188.441Mbps)
+==========================================
+No errors uploading archive at '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive/ipa-export/waddlewars.ipa'.

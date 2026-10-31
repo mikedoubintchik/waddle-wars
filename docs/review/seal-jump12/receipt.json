@@ -1,0 +1,63 @@
+{
+  "assignment": "WW12-SEAL-JUMP",
+  "revision": 1,
+  "completed_at": "2026-10-27T04:05:40.076205+00:00",
+  "status": "locally_complete_owner_review_pending",
+  "full_source": "988592957ec1022d0c6af80e2c81ca0fa4998a3b1bceaf75db08c10d517e2e55",
+  "qa_source": "d3415e11c4c56316c25128e5ba34767f088797db148106fc9a6d6175e6cfcbab",
+  "pck": "ac2002177d868933df310089e40fd602dc64efd01ebdf79a19b5020a45a55aa7",
+  "changed_files": {
+    "scripts/runner/runner_track.gd": "23eb97048d68d1b611f5b6eaa26ec5c5c1be885c97227d6474b35a325ec8c6b7",
+    "scripts/runner/runner_reference_hazard_art.gd": "20f4f2fd1a7944ec12b30516f3e6251d4d878b6d661a95b25211e5114dc467c2",
+    "tests/runner_reference_seal_test.gd": "31f7f6889482cbd3bca11d7f3a05d1d0db054cc617dc8ff6fb88c6c8dee49ece",
+    "tests/runner_seal_jump_test.gd": "92044a90af4c66794a37cd39d8558f231eb88ad99ac6c5a04479b725440807de",
+    "tests/runner_seal_jump_test.tscn": "202b44b93915f819886b75479049b6e6716f3b9357590b391333731051a0d6a6",
+    "tools/qa/chrome_reference_bridge.gd": "88421ebd044368c29840a985dbb05d905b2bf08094b51acc247e355a0d6b060d",
+    "docs/design-system/hazards.json": "3cc1a5f0e23745a85eace06a001026fd95d473c7ceeabbf9a306e5409e8fc4ec"
+  },
+  "geometry": {
+    "card_width_m": 3,
+    "card_height_m": 1.38986,
+    "collider_width_m": 2.6,
+    "collider_height_m": 1.25,
+    "sweep_m": 1.55,
+    "encounter_clearance_m": 12
+  },
+  "checks": {
+    "reference_seal": {
+      "passed": 25,
+      "failed": 0
+    },
+    "real_jump": {
+      "passed": 24,
+      "failed": 0,
+      "cases": "15/27mps,30/60fps; real capsule/box damage path, grounded positive control, full painted-height clearance"
+    },
+    "red_baseline": {
+      "passed": 16,
+      "failed": 8,
+      "expected_failure": true
+    },
+    "diff_check": "pass"
+  },
+  "visual": {
+    "fresh_catalogue_views": 10,
+    "retained": 124,
+    "supplemental": 6,
+    "pending": 0,
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/seal-jump12/comparison/index.html",
+    "scope": "Chrome desktop and touch-emulated phone; synthetic seal placement, actual movement/jump/collider; not physical-device or performance evidence"
+  },
+  "attempts": [
+    "Initial main checkout headless test lacked generated global class cache; stopped owned process and reconciled failed batch. Reused previous imported source for regression red, then one fresh export for green and captures."
+  ],
+  "cleanup": {
+    "all_batches_complete": true,
+    "free_gb": 30.76,
+    "retired": 0,
+    "browser_and_server_stopped": true,
+    "unique_evidence": "retained pending verified Drive preservation"
+  },
+  "release": "not deployed; live release unchanged",
+  "next": "Owner review or separately authorized deployment"
+}

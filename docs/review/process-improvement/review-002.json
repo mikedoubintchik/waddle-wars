@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "review-002",
+  "assignment": "WW-PROCESS-REVIEW-002-r1",
+  "trigger": "Ten accepted delivery handoffs; five since review-001. Meta-reviews excluded.",
+  "delivery_count": 10,
+  "decision": "No process rule change or experiment",
+  "decision_timer_started_at": "2026-10-19T22:38:34+00:00",
+  "completed_at": "2026-10-19T22:39:16.175079+00:00",
+  "measured_decision_interval_seconds": 42.175079,
+  "total_maintenance_elapsed_seconds": null,
+  "timing_limit": "Policy and ledger reading preceded timer; full elapsed time unknown. Charge full five-minute allowance conservatively.",
+  "budget_charged_minutes": 5,
+  "rolling_week_charged_minutes_after_acceptance": 10,
+  "tokens": null,
+  "cost": null,
+  "evidence": [
+    {
+      "path": "docs/review/iteration-20261019/q3-backend-local-acceptance.json",
+      "sha256": "819ff5473d431c8eeb1def3aef1b7a473f8a6441e02bad8bc27f0cbddabdf366"
+    },
+    {
+      "path": "docs/review/iteration-20261019/q3-client-local-acceptance.json",
+      "sha256": "3f35b0bc54e815c965716388efdd283e68e804b81bbb0f76861d091ca2f339a9"
+    },
+    {
+      "path": "docs/review/iteration-20261019/q4-archive-plan.json",
+      "sha256": "08ee442b6a4f9e04e6a3c00b9a3704590f6d5faf41f2b5e3cbb4e855d5abe593"
+    },
+    {
+      "path": "docs/review/iteration-20261019/q2-appearance-local-acceptance.json",
+      "sha256": "9ac387f951f89aa543c3fc1cc2734f5fe54f86d410b4f1c87686cd7f6aca1c33"
+    },
+    {
+      "path": "docs/review/iteration-20261019/q2-host-local-acceptance.json",
+      "sha256": "bc45f9f4eb6ea74be3d3be7e461db3621f675417ad2105082e1af2dd5f02bfb1"
+    }
+  ],
+  "findings": [
+    {
+      "issue": "Cross-component sandbox contract mismatch survived isolated initial client checks.",
+      "assignment": "WW-Q3-CLIENT-r1",
+      "disposition": "Existing integration review and actual corrected contracts resolved it; no measured evidence justifies another coordination rule."
+    },
+    {
+      "issue": "Founder implementation required concrete native corrections for types, serialization, metadata and generated node identity.",
+      "assignments": [
+        "WW-Q2-FOUNDER-APPEARANCE-r1",
+        "WW-Q2-FOUNDER-QA-r1"
+      ],
+      "disposition": "Keep actual engine evidence authoritative. Final receipts distinguish clean focused cases from failed combined runs and retain pending visual/device/owner gates. Do not infer improvement from correction counts across different task classes."
+    },
+    {
+      "issue": "send_message to a completed worker did not start correction work.",
+      "assignment": "WW-Q2-FOUNDER-QA-r1",
+      "disposition": "Follow existing tool contract: followup_task wakes a completed sub-agent. This is correction of tool use, not a new policy or proven latency improvement; duration unknown."
+    },
+    {
+      "issue": "Archive presentation delta omitted preservation originals and inherited object recovery.",
+      "assignment": "WW-Q4-ARCHIVE-PLAN-r1",
+      "disposition": "Accepted planning receipt keeps archive execution pending. Existing preservation gate already covers the failure mode."
+    }
+  ],
+  "experiment_eligibility": "No supported reversible rule change with comparable upcoming real handoffs identified. Next visual/archive execution differs from completed implementation classes; do not manufacture a trial.",
+  "fixed_cases": {
+    "path": "eval-cases.json",
+    "sha256": "743752c56366b00c92a5fcfcbfd878bcab04a73b217f3297c1cce78dc3a1fd94",
+    "records_checked": 6,
+    "evidence_paths_resolved": 6,
+    "replays_executed": 0,
+    "reason": "No candidate process change; no before/after or improvement claim."
+  },
+  "actual_review_checks": {
+    "json_evidence_receipts_parsed": 5,
+    "fixed_case_ids_unique": true,
+    "fixed_case_hash_matches_review_001": true,
+    "policy_sha256": "7bec4493ed0a5ca3ec712da6553272dce3e2373fc103bce9ed7da1ba08b36a2a",
+    "policy_matches_input_hash": true,
+    "game_tests_executed": 0,
+    "network_calls": 0
+  },
+  "unchanged_gates": [
+    "Selected dirty source identity and exclusive file ownership",
+    "Serialized engine/export/browser/archive ownership",
+    "Actual local checks and full pre-push gate",
+    "Visual freeze, originals, Drive readback and CURRENT-last preservation",
+    "Human playtest, owner Founder-motion approval and physical-device evidence",
+    "Actual Apple/Google billing, privacy, live activation and release authorization"
+  ],
+  "capability_check": {
+    "performed": false,
+    "reason": "Not eligible; next routine check no earlier than 2026-10-26T20:43:40.096111+00:00"
+  },
+  "active_experiment": null,
+  "authority_gates_changed": false,
+  "next_routine_review_at_delivery_count": 15,
+  "cleanup": "Only assigned review-002.json written; no engine, browser, archive or network work; no spawned review agents.",
+  "coordinator_action": "Accept receipt, update PROCESS_STATE count/next trigger/budget, close meta handoff without counting it as a delivery. Continue product work."
+}

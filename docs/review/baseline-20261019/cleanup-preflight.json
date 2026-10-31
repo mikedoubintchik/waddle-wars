@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "status": "read_only_preflight_complete",
+  "progress_percent": 100,
+  "observed_utc": "2026-10-19T20:00:20.476442+00:00",
+  "free_space": {
+    "available_bytes": 65096155136,
+    "available_gib": 60.625518798828125,
+    "android_10_gib_reserve_satisfied": true,
+    "web_6_gib_reserve_satisfied": true,
+    "measurement": "statvfs available bytes; inventory du sizes are not physical savings"
+  },
+  "checkouts": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars",
+      "head": "737a1c81b45308cd2a57e8063a059bb56ad36f31",
+      "tracked_status_entries": 148,
+      "untracked_status_entries": 3908,
+      "runtime_source_fingerprint": "not computed; coordinator source inventory is concurrent"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+      "tracked_status_entries": 913,
+      "untracked_status_entries": 174,
+      "runtime_source_fingerprint": "not computed; coordinator source inventory is concurrent"
+    }
+  ],
+  "liveness": {
+    "lsof_returncode": 0,
+    "engine_import_export_build_processes": [],
+    "scoped_tcp_listeners": [],
+    "scoped_agent_or_other_processes": [
+      {
+        "pid": 44498,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 44501,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 44544,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 58685,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 58686,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 58687,
+        "command": "codex",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 69755,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 69757,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 69758,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 69771,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 83311,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 83312,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 83313,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 83396,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86069,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86070,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86071,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86119,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86463,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86464,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86465,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86519,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86796,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86798,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86803,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 86866,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 89888,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 89889,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 89890,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 89963,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 90300,
+        "command": "node",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 90301,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      },
+      {
+        "pid": 90385,
+        "command": "node_repl",
+        "cwd": "/Users/ninja/Fun/waddle-wars",
+        "listeners": [],
+        "non_cwd_project_handles": []
+      }
+    ],
+    "limits": "snapshot only; no Chrome UI or remote server check; do not stop coordinator/agent processes"
+  },
+  "shared_restore": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+    "present": true,
+    "catalogue_entry": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored/studio-native-android-delivery-20261014/index.html",
+    "catalogue_entry_present": true,
+    "incoming_shared_restore_links_by_root": {
+      "/Users/ninja/Fun/waddle-wars/qa_shots": 2995,
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots": 16614,
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build": 0
+    },
+    "incoming_shared_restore_links_total": 19609,
+    "symlinks_by_root": {
+      "/Users/ninja/Fun/waddle-wars/qa_shots": 3025,
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots": 16630,
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build": 228
+    },
+    "broken_symlinks_observed": 17,
+    "broken_symlink_examples": [
+      "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/qa-final-v8",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/qa-final-v6",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/qa-final-v7",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/tests/web-memory-20261007-v6/production-wrapper/web/qa-final-v9"
+    ],
+    "broken_link_scope_note": "Scoped historical wrapper/Swift package links; not compared to prior full LaunchCandidates inventory, so no new-breakage claim.",
+    "do_not_move_or_retire": true
+  },
+  "current_gallery": {
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/browser-input-avalanche-leaderboard-20261017/gallery/manifest.json",
+    "manifest_sha256": "0630b38da91792fca8714114311b2b14fc628e5ff46073b7d61bb1ab5464f69a",
+    "status": "accepted",
+    "page_count": 67,
+    "accepted_views": 134,
+    "pending_current_views": 0,
+    "recorded_source_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+    "local_file_dependency_checks": 536,
+    "missing_local_file_dependencies": [],
+    "scope": "accessibility and manifest metadata only; no fresh capture, acceptance or source parity certification"
+  },
+  "archive": {
+    "latest_storage_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-18-thorough-storage-cleanup.json",
+    "retention_gate_receipt": "/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/retirement-gate.json",
+    "local_current_readback": "/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/CURRENT-final-readback.md",
+    "local_current_sha256": "87048bbac6013175a440d24b5a3491afe9ac7a5a1a0b546d27632b4c21633e88",
+    "current_drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "local_archive_index": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/archive-index.json",
+    "index_sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "index_drive_id": "1C-kOs-u9th5CFgWxud_gZYqMkQEgGI3L",
+    "canonical_folder_id": "19stOMAET2xTRrQk4nXwBIOKycUNFQzYh",
+    "last_dated_remote_access_check": "2026-10-18; 249 payloads recorded accessible",
+    "remote_reverified_this_pass": false,
+    "legacy_gate_restore_output": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/restored",
+    "legacy_gate_restore_output_present": false,
+    "legacy_output_note": "Historical completed gate points to a retired staging output; use retained shared restore above, not old output path."
+  },
+  "warm_caches": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/web-spacing-release/project/.godot",
+      "platform": "Web",
+      "allocated_tree_bytes": 224411648,
+      "recommended_action": "retain current warm imports"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-waddle-faster-20261017/candidate/.godot",
+      "platform": "iOS QA candidate",
+      "allocated_tree_bytes": 468758528,
+      "recommended_action": "retain current native warm imports"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-b-fast-20261017/web-export/project/.godot",
+      "platform": "Penguin evidence source",
+      "allocated_tree_bytes": 224411648,
+      "recommended_action": "retain source-bound warm imports"
+    }
+  ],
+  "android_warm_cache": {
+    "retention_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-18-additional-storage-cleanup.json",
+    "dated_record": "latest Android build46 warm cache retained",
+    "scope_limit": "canonical LaunchCandidates cache outside bounded checkout scan; not freshly traversed"
+  },
+  "regenerable_candidates": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/.godot/editor",
+      "allocated_tree_bytes": 1486848,
+      "classification": "small regenerable editor/test cache candidate; not deletion-cleared",
+      "required_before_retirement": "after source freeze, verify retained source/import settings, incoming links, fresh liveness and ownership; preserve any orphan/unproven entry"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/.godot/editor",
+      "allocated_tree_bytes": 1421312,
+      "classification": "small regenerable editor/test cache candidate; not deletion-cleared",
+      "required_before_retirement": "after source freeze, verify retained source/import settings, incoming links, fresh liveness and ownership; preserve any orphan/unproven entry"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-contract/project/.godot",
+      "allocated_tree_bytes": 20480,
+      "classification": "small regenerable editor/test cache candidate; not deletion-cleared",
+      "required_before_retirement": "after source freeze, verify retained source/import settings, incoming links, fresh liveness and ownership; preserve any orphan/unproven entry"
+    }
+  ],
+  "protected_pending_evidence": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/browser-input-avalanche-leaderboard-20261017",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/android-web-hotfix-parity-20261017",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/revenuecat-native-ingame-20261013",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/ios-simulator-coldstart-20261015",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-b-fast-20261017",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017"
+  ],
+  "readiness_gaps_before_future_cleanup": [
+    "No cleanup/move/build/upload/pointer/browser/device action authorized in this preflight; concurrent source freeze must finish before any mutation.",
+    "Both runtime checkouts dirty and divergent. Coordinator must select baseline using full frozen runtime identity; HEAD alone is insufficient.",
+    "No fresh Google Drive/CURRENT remote readback or full restore byte audit in this pass; local dated receipt identities only.",
+    "Larger copied projects, signed packages, unique/unproven imports and pending evidence are protected until source/retained-copy proof and mandatory archive gate complete.",
+    "Historical unknown upload attempts part087/part092 remain audit-sensitive; current upload-state summaries do not authorize orphan or staging deletion."
+  ],
+  "mutations": {
+    "only_created_handoff_files": [
+      "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/cleanup-preflight.json",
+      "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/cleanup-preflight.txt"
+    ],
+    "deleted_moved_uploaded_built_launched_retired": false,
+    "CURRENT_changed": false,
+    "runtime_source_changes": false,
+    "worktree_changes": false
+  }
+}

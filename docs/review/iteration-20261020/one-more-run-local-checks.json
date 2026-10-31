@@ -1,0 +1,247 @@
+{
+  "suites": [
+    {
+      "suite": "chrome_reference_bridge",
+      "passed": 425,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/chrome_reference_bridge-r2.log",
+      "sha256": "ef585b06fba3450e1075d42fc3c5450d7e39addcfa28ff6d5c29c27fd32858d5",
+      "warnings": [
+        "ERROR: Parameter \"material\" is null."
+      ]
+    },
+    {
+      "suite": "cloud_save_privacy",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/cloud_save_privacy-r1.log",
+      "sha256": "ecaa948e1caa88cc715e469afd72d4426303b4fa6b21d6ee8b66972a6bbbd0a6",
+      "warnings": []
+    },
+    {
+      "suite": "cloud_save_reconcile",
+      "passed": 262,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/cloud_save_reconcile-r1.log",
+      "sha256": "8ae885a04f317cb0ea2721c50703c391fdf2157b51e73f05a517db27d0e173c0",
+      "warnings": []
+    },
+    {
+      "suite": "controls_binding_icons",
+      "passed": 430,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/controls_binding_icons-r1.log",
+      "sha256": "8ea86750e86f9e595cbfd01454f2fe7fdb43161b14f3788de93545ced56e5585",
+      "warnings": []
+    },
+    {
+      "suite": "cosmetic_target",
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/cosmetic_target-r1.log",
+      "sha256": "1a921de7f3d42c6f0faa46d9f48bff93d6904a8d87aefbb2effa35808d0e29f9",
+      "warnings": []
+    },
+    {
+      "suite": "cosmetic_target_ui",
+      "passed": 294,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/cosmetic_target_ui-r3.log",
+      "sha256": "382c7266cd6a826059848229cf58d39c46508f4d0dd0c1945fa09807608721e2",
+      "warnings": [
+        "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    {
+      "suite": "customize_orientation_reflow",
+      "passed": 295,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/customize_orientation_reflow-r2.log",
+      "sha256": "e333b4bc28700fc2defe2d0614d7b1248f5fba67960b2cf363c7ea4b4fee6dad",
+      "warnings": []
+    },
+    {
+      "suite": "home_missions_fidelity",
+      "passed": 390,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/home_missions_fidelity-r2.log",
+      "sha256": "c9d71240b9e9addbc2aa28ce265245dec9160bcbb80325ab27542c714eece4cb",
+      "warnings": []
+    },
+    {
+      "suite": "mission_map_progression",
+      "passed": 692,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/mission_map_progression-r1.log",
+      "sha256": "1b38ca7e6abeb2f9c64df2ded962d31d816e2f1d2aea046afa4d7f55bdb57c32",
+      "warnings": []
+    },
+    {
+      "suite": "one_more_run_bridge",
+      "passed": 167,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/one_more_run_bridge-r4.log",
+      "sha256": "44d524af317920671d629199dadc17da3c8d5f60cef205861727bbcc83a035bc",
+      "warnings": []
+    },
+    {
+      "suite": "runner_covered_world",
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_covered_world-r1.log",
+      "sha256": "25c05cb2ae9f699cf6293de1a6f225e003008abba9440c0da316b5cf3ff54766",
+      "warnings": []
+    },
+    {
+      "suite": "runner_daily_challenge",
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_daily_challenge-r1.log",
+      "sha256": "48097c027c84a7aaca95ef15f34378bf5852cd57c0d91b933187426457a1815b",
+      "warnings": []
+    },
+    {
+      "suite": "runner_end_save",
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_end_save-r1.log",
+      "sha256": "de183bc1fad2f76a7ee2372007636cbe958142b878c874bf14d7d54b58db1f2b",
+      "warnings": []
+    },
+    {
+      "suite": "runner_feedback",
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_feedback-r2.log",
+      "sha256": "70a42bde2c5e3f56ed1564940da4f24006ab600fa93036cd3a7f4041eeb652d7",
+      "warnings": []
+    },
+    {
+      "suite": "runner_feedback_hud",
+      "passed": 114,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_feedback_hud-r2.log",
+      "sha256": "f2bd269f5d87ea88660269d67b6d9f5cfb31093de44e690ca53386e8558773a9",
+      "warnings": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    {
+      "suite": "runner_guidance_hud",
+      "passed": 314,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_guidance_hud-r1.log",
+      "sha256": "2e5fee56b116c98719392195cf729c7e8342a5a5feb3bcbc8adb83f04ebe3436",
+      "warnings": []
+    },
+    {
+      "suite": "runner_one_more_run",
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_one_more_run-r2.log",
+      "sha256": "210bbf4bce9ff9ed8cdbb34b681518f6558247732f39cb22b771ccc81be25548",
+      "warnings": []
+    },
+    {
+      "suite": "runner_progression",
+      "passed": 144,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_progression-r1.log",
+      "sha256": "b288356c8a7cdce0bbbb849399dcc55046cb9c191e248cd9c161ad710a55ac7e",
+      "warnings": []
+    },
+    {
+      "suite": "runner_repeat_menu",
+      "passed": 148,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_repeat_menu-r1.log",
+      "sha256": "f8c5b08e944d59761113b14c9900a619ffd2a9a3d263fdfd5041fbd6e331d7a2",
+      "warnings": [
+        "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    {
+      "suite": "runner_repeat_play",
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_repeat_play-r1.log",
+      "sha256": "a538fc24e12a645d7308331a1ab8d4212b702d2ef6ad23daca90e1ef32ff31e9",
+      "warnings": []
+    },
+    {
+      "suite": "runner_repeat_play_ui",
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_repeat_play_ui-r1.log",
+      "sha256": "d7bea51c591680560c2313b847fb8ac9b012969381771165faa4c284fdaa33e7",
+      "warnings": []
+    },
+    {
+      "suite": "runner_results_rows",
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_results_rows-r1.log",
+      "sha256": "318eaaf5a992ba49b9346a412e86872c2ef8b8766ec6df97938df55d015fadeb",
+      "warnings": []
+    },
+    {
+      "suite": "runner_retry_hud",
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_retry_hud-r2.log",
+      "sha256": "10d2458d95fd100a7fd017405178c561012bb194ddb8b0dd1a39681613a63b6a",
+      "warnings": [
+        "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    {
+      "suite": "runner_route_sequences",
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_route_sequences-r2.log",
+      "sha256": "3020d1c0dcd51ab001ca48b7acb08afe6ea6768d6e9de35c811e2c7b432abe5d",
+      "warnings": []
+    },
+    {
+      "suite": "runner_stream_staging",
+      "passed": 138,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/runner_stream_staging-r1.log",
+      "sha256": "7afd4e4ff83df177396dd3c39c0c71d26bb3996cf86611321b9485a43af21823",
+      "warnings": []
+    }
+  ],
+  "passed": 4565,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Relevant isolated native checks on the final candidate, including wardrobe layout and QA wallet-restoration corrections; warm imported project. No full pre-push, physical-device, audio, billing or human-demand claim.",
+  "recorded_at": "2026-10-20T21:04:16.654068+00:00",
+  "runtime_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+  "source_freeze": "source-freeze-r3.json",
+  "full_pre_push_gate": false
+}

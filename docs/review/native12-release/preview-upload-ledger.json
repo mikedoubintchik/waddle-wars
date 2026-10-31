@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "assets": {
+    "bcbbdd38d904c3ba8f1e672f0318322936d31f266a9745295778a409ebc679df": {
+      "sha256": "726e13bc8a1bfdb9e22b0c1e1bd7df613ace391f9c44d3270b98ea066fc3f92d",
+      "md5": "2794cd3098a2af50ad17f56c3fd579d5",
+      "bytes": 31763913,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/native12-store-media/preview52/waddle-wars-app-preview52-tv.mp4",
+      "kind": "preview",
+      "set_id": "40a505d3-6c2f-4761-b2d3-6e123e9239c7",
+      "remote_name": "waddle-wars-app-preview52-tv-726e13bc8a1bfdb9e22b0c1e1bd7df613ace391f9c44d3270b98ea066fc3f92d.mp4",
+      "mime_type": "video/mp4",
+      "preview_frame_time_code": null,
+      "resource": "appPreviews",
+      "phase": "committed",
+      "before_ids": [
+        "5eaec773-828e-4b2d-a267-1e9de50d6b62"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 5242880,
+          "sha256": "9575c7fa7f7de24643de51f3e59b8b08b0e275a6c983486d61587478bd52b969"
+        },
+        {
+          "offset": 5242880,
+          "length": 5242880,
+          "sha256": "832077e372bfe1c9d391abdadffa4880b76953ba35870550c1181201bd89b7b0"
+        },
+        {
+          "offset": 10485760,
+          "length": 5242880,
+          "sha256": "5199a3c3fa92b7a206c4f66be931c4d83fc44d21e9c86b68ea417b0810ec1fb6"
+        },
+        {
+          "offset": 15728640,
+          "length": 5242880,
+          "sha256": "5f28b5caa30b49f08098894ed266eaa78a9cf50d6b2d2822683aaffbac7a17c7"
+        },
+        {
+          "offset": 20971520,
+          "length": 5242880,
+          "sha256": "241d5986d40054945f8ec459a00045e7b1bdcbf2ad24992f69bd0862519927b0"
+        },
+        {
+          "offset": 26214400,
+          "length": 5242880,
+          "sha256": "a58bf46ade4e431cfe8209404ed6493ff5609ab8bae5acbbcc99d3bb10f62188"
+        },
+        {
+          "offset": 31457280,
+          "length": 306633,
+          "sha256": "1cb1b3255a68a4b398c51c3f0407df51df65a3494e283da393e724551052887b"
+        }
+      ],
+      "id": "aa000019-668c-85b0-8136-b4f7177ee5b3",
+      "observation": {
+        "id": "aa000019-668c-85b0-8136-b4f7177ee5b3",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": "UPLOAD_COMPLETE",
+        "error_codes": [],
+        "observed_at": 1793405598
+      }
+    }
+  },
+  "orders": {}
+}

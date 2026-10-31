@@ -1,0 +1,94 @@
+{
+  "assignment": "WW-NAV-FISH-OWNER-PAGE",
+  "revision": "r2",
+  "status": "locally_accepted_visual_package_owner_review_ready",
+  "created_at": "2026-10-20T04:24:03.057862+00:00",
+  "page": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261019/index.html",
+  "before_sha256": "10dd6d193023c47f1c98b6e4be7c32aec16d2b1b2fd25c668541cea41e232b24",
+  "after_sha256": "b3d5980e25daf356c6864f6b208f7e94964ed37be400f237d2d9b3ef1f10680e",
+  "source_reports": [
+    "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/monetization-strategy.json",
+    "/Users/ninja/.cursor/projects/Users-ninja-Fun-waddle-wars/canvases/monetization-strategy.canvas.tsx"
+  ],
+  "claims": {
+    "local_assertions_passed": 440,
+    "assertion_source": "Coordinator handoff; not rerun by page worker",
+    "final_gallery_134_and_tutorial_8_acceptance": "locally accepted; both independent platform reviews, no blocking findings",
+    "phone_evidence": "browser simulation",
+    "founder_shop_integration": "pending",
+    "price_changes": "none; proposals only",
+    "new_media_archive": "local originals retained; Drive upload pending",
+    "catalogue_revision_coverage": {
+      "current_r4": 133,
+      "retained_mobile_controls_r3_after_hud_only_correction": 1
+    },
+    "visual_acceptance_source": "Coordinator completion handoff; page worker did not rerun visual reviews"
+  },
+  "linked_new_media": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/runner/fish/collectible_fish_reference_v1.png",
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/guidance/navigation_reference_v1.png",
+      "sha256": "1021361beffb97768898bd1aff08aefed1f37ae3f460ee72576871aa83737da4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/guidance/tutorial_reference_v2.png",
+      "sha256": "47c4cd5ca30b163bf96828842400b2f4ec545b0f2bd7c128e9e1185604a4c7ce"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_complete.jpg",
+      "sha256": "c384a659df7333425f92d031d4ccc603dcd8806857947bee9047f095dcc8cf73"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_jump.jpg",
+      "sha256": "407f9a2a71564ee2e9842aa757ed8bbcf4e4fbe7d36e21e9b8df765e2f553440"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_lane.jpg",
+      "sha256": "391d6999e753af8cf14888444cdd818e74da27a38f26df371489c69a8108cf3d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_slide.jpg",
+      "sha256": "f54976e154da0bae79fb0259ab1a6bf8059ab363d8ca73d68cda9031330fbd94"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_complete.jpg",
+      "sha256": "526794b9e72853970a32aceb8afd843b3a417876a274b2dca1d9b9c40928dcad"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_jump.jpg",
+      "sha256": "b283c24108989e10814e3d5a9f6c963c396cdfff09c4e5f98cab01df0e45da2b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_lane.jpg",
+      "sha256": "9305b3c5b093b6d09d35d3e4f9f9107002f1ef6fa3556fccb1bb6a9ad50782fe"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_slide.jpg",
+      "sha256": "8115ca52216c02901b547a92acd11f68a1250ccef1e49032e90a32c36eb40805"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/controls.jpg",
+      "sha256": "2aeac8f584dea337bd854e8dc36d9e74e26295c0846bf6c4ecc8ab48d25f9635"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/controls.jpg",
+      "sha256": "ed17fab50c0925b65c1e04a4437e0f71ec38b353cf02974a802b1a338e11ec82"
+    }
+  ],
+  "pending_future_media": [],
+  "validation": {
+    "unique_local_links": 55,
+    "missing_local_links": [],
+    "lost_prior_media_references": [],
+    "duplicate_html_ids": [],
+    "broken_fragment_links": [],
+    "browser_visual_review": "not run; coordinator owns browser",
+    "pending_placeholders": 0
+  },
+  "cleanup": "No processes, browser tabs, captures, media deletion or cleanup started.",
+  "updated_at": "2026-10-20T04:28:38.339483+00:00",
+  "previous_revision_page_sha256": "0a45c11f1a8f0e6b1abe97e048f55451ec341c7e6d9d554db8c36d80f7f98e0c"
+}

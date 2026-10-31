@@ -1,0 +1,71 @@
+{
+  "status": "graphics_complete_locally_not_deployed",
+  "progress_percent": 100,
+  "source_fingerprint": "7b4d27fa87c8304589f065f95e08e9bf0f7c261881bc5321626dacc7bd4f0f6c",
+  "qa_source_fingerprint": "918a9e6d29b5e47e3c7e562efb195f0d0723d1a47834a96ae754accee7d24bff",
+  "pack_sha256": "7f8edb16098f8cf8f5c401330f80f3ac7833d2cfd1240fb6efa0589664ded0a9",
+  "files": {
+    "scripts/runner/runner_expedition_obstacles.gd": "667dd221c8cb42b8c63cbd98f11268773c207fb5ca42c8ecbf657742e4a8e7f5",
+    "scripts/runner/runner_pickup_reference_art.gd": "acee04b0030aa27e9406350b0456ea88c79523c8384eeb0838e3f9b6b8d7ca16",
+    "scripts/runner/runner_track.gd": "6ccc417a062f3128afd809e170dbc1852ffa8226a963ac48391d96cb1cf1c14f"
+  },
+  "checks": {
+    "world_pickups": 154,
+    "slide": 57,
+    "countdown": 18,
+    "streaming": 140,
+    "total_passed": 369,
+    "failed": 0
+  },
+  "visuals": {
+    "accepted_graphics_catalogue": 32,
+    "supplemental": 8,
+    "motion": {
+      "magnet": {
+        "frames": 18,
+        "unique_frames": 18,
+        "sample_span_ms": 4462,
+        "gif_sha256": "a593d63c3b54d07ca1cb332c572495b6a351be6a1289877e5630bd428307e799",
+        "method": "Timestamped real Chrome frames; production pickup process runs while QA player/course paused. Cropped/encoded only; no interpolated or generated animation."
+      },
+      "shield": {
+        "frames": 18,
+        "unique_frames": 18,
+        "sample_span_ms": 4290,
+        "gif_sha256": "12fdc987d11f853559e6ea9ea4475ad759b6407cab3c90b1229ca80d9abe8764",
+        "method": "Timestamped real Chrome frames; production pickup process runs while QA player/course paused. Cropped/encoded only; no interpolated or generated animation."
+      },
+      "double": {
+        "frames": 18,
+        "unique_frames": 18,
+        "sample_span_ms": 4410,
+        "gif_sha256": "c2f68f3fd5538d7dc1e4064eb0a473c097fe5bfd567d64703a9d6380bec38c47",
+        "method": "Timestamped real Chrome frames; production pickup process runs while QA player/course paused. Cropped/encoded only; no interpolated or generated animation."
+      }
+    },
+    "comparison": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/pickup-motion12/comparison/index.html",
+    "phone": "Chrome touch emulation",
+    "whole_gallery_pending": 102,
+    "pending_reason": "Inherited parked analytics scope; not refreshed or accepted. No publication attempted."
+  },
+  "ramp": {
+    "painted_width": 2.9325,
+    "lane_width": 3.1,
+    "painted_height": 2.215,
+    "trigger_width": 2.55,
+    "trigger_depth": 4.0,
+    "launch_behavior": "unchanged; actual production tests passed"
+  },
+  "pickup": "Shared additive radial aura behind opaque artwork; three orbiting glints,0.22m bob. Reduced Motion freezes presentation. No postprocessing bloom dependency.",
+  "attempts": [
+    "First aura too faint on bright ice; strengthened gradient and repeated focused checks before final capture. Rejected originals preserved."
+  ],
+  "cleanup": {
+    "batches": "complete",
+    "browser_server": "closed; emulation reset",
+    "delegation": "WW12-PICKUP-CLEANUP r1 inspected one eligible288MB Gradle cache; free space recovered above15GB before deletion, so no deletion performed",
+    "free_bytes_final": 15929679872,
+    "deleted_paths": []
+  },
+  "deployment": false
+}

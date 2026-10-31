@@ -1,0 +1,86 @@
+{
+  "assignment_id": "WW-REL-POLICY-PIN",
+  "revision": 1,
+  "status": "completed_verified",
+  "recorded_at_utc": "2026-10-21T05:30:50.464124+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "change": "Accept one exact additional Cloudflare edge insertion observed in all three retained HTTPS200 policy bodies. Historical constant and pin retained. Full-byte source-plus-one-insertion equality remains mandatory; no generic stripping or policy/remote/config mutation.",
+  "changed_files": {
+    "tools/release/ios_account_release_audit.py": "0761db7886bedfc99854b3c7001806b01974a0c559a54d42dfe4883c0ce39c2e",
+    "tools/release/test_ios_account_release_audit.py": "d22fac28b587ab702e7a2066420c1704fe4caa6125ebbb6d01e5d24379acf694"
+  },
+  "scoped_diff_sha256": "79091cf073acc10b70ad6fcdeb8373ec156262b973a6f136b98face92ccefb44",
+  "pins": {
+    "historical": "6038e14ab937a6870fd9fb62160854c1c8b5046318627dede731e2d52a7bb3e1",
+    "observed_20261021": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+  },
+  "readback_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/policies-browser/readback.json",
+    "sha256": "083c8d356aa85ea9030fbef1e4637225ecf92cc18e9b9deddf68eed8563b1f8e",
+    "result": "All three retained exact HTTPS200 body hashes match readback pins and current source plus current pinned insertion. Response bodies remain unchanged.",
+    "pages": {
+      "support.html": {
+        "matches": true,
+        "method": "exact_source_with_pinned_cloudflare_beacon",
+        "source_sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef",
+        "raw_https_sha256": "39b31b0c96996ccdf0dd02f40b458bcdf8a3964dcea378b4487fa29de70be5b1",
+        "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+      },
+      "delete-data.html": {
+        "matches": true,
+        "method": "exact_source_with_pinned_cloudflare_beacon",
+        "source_sha256": "ba7b2c248bb5b95aa75f37e39e45e957ad01a0d6c354b30ce3b31236eb268adf",
+        "raw_https_sha256": "a277ea97e1d9a202d684f85c17de4133ea5b58ba33a5e1bca6d022998e3a15ee",
+        "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+      },
+      "privacy.html": {
+        "matches": true,
+        "method": "exact_source_with_pinned_cloudflare_beacon",
+        "source_sha256": "e82cc4a635fb66043584864a249a9dbc9bde75c58d50e6eb836ebb3ab3919cbb",
+        "raw_https_sha256": "8be48d946a73ffdbea695eb6fe05aa513d7bf512873b2ade13618309b6d0ac20",
+        "permitted_edge_script_sha256": "3694560f74ab7d1da02a5c15b6d953b193b13fb9af95a3dbb5f1812c6c2979cd"
+      }
+    }
+  },
+  "checks": [
+    {
+      "command": "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m unittest discover -s tools/release -p test_ios_account_release_audit.py -v",
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/policy-pin-focused.log"
+    },
+    {
+      "command": "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m unittest discover -s tools/release -p 'test_*.py' -v",
+      "pass": 637,
+      "fail": 0,
+      "skip": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/policy-pin-full-release-helpers.log",
+      "includes_new_serial_import_tests": true
+    },
+    {
+      "command": "policy_body_comparison for privacy.html, support.html, delete-data.html after validating readback status/url/body hashes",
+      "pass": 3,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "command": "git diff --check -- tools/release/ios_account_release_audit.py tools/release/test_ios_account_release_audit.py",
+      "exit_code": 0
+    }
+  ],
+  "negative_cases": "Both historical/current insertions reject foreign host, token, SRI, vendor version, data version, changed policy text, extra/duplicate script, moved insertion and trailing whitespace (20 mutation subcases). Historical acceptance constant/hash fixture preserved; current receipt returns current matched hash.",
+  "full_release_helper_inventory": {
+    "file_count": 54,
+    "sha256": "455cb1119905bb3c381c6c8a11d3e42036696933951f6ad329b6fd656b9ec196",
+    "recipe": "Sorted tools/release/*.py relative-path -> SHA256 map, JSON sort_keys=True,separators=(comma,colon), then SHA256."
+  },
+  "logs_sha256": {
+    "policy-pin-focused.log": "f3fb34418dc1ea42661b917cb24905bd537e31298f739b0d7a76d2a8ea93bc25",
+    "policy-pin-full-release-helpers.log": "abcfa72798c831fe09c45774616e2d7fa6c24a5b4d6bafbf7b71b56326173a20",
+    "policy-pin-live-body-comparison.json": "edf7fad7f20ec873d4c5577cefb18902be0c212ae93ed54034680d231d97d405"
+  },
+  "limitations": "No engine, browser or remote actions performed. This verifies policy continuity only and does not approve App Privacy changes, App Review, physical-device or actual billing behavior. Coordinator owns full engine suite and release disposition.",
+  "cleanup": "Unit fixture temporary directories cleaned by test teardown. Full-suite process exited0; no owned process remains. No source, cache, media or device cleanup.",
+  "ownership": "Returned all assigned source/test/report ownership."
+}

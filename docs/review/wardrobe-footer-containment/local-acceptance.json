@@ -1,0 +1,103 @@
+{
+  "assignment": "WW-FOOTER-CONTAINMENT",
+  "revision": "r3",
+  "completed_at": "2026-10-24T17:18:36.339301+00:00",
+  "status": "complete_local_owner_review_pending",
+  "verified_progress_percent": 100,
+  "milestones": {
+    "diagnosis": true,
+    "implementation": true,
+    "local_checks_and_visual_review": true,
+    "cleanup_and_checkpoint": true
+  },
+  "scope": [
+    "Top category icon and selected face containment on phone and desktop",
+    "Desktop Trying on footer above outer painted rim",
+    "Thin warm divider below category row matching saved reference"
+  ],
+  "changed_runtime_files": [
+    "scripts/ui/customize_premium.gd"
+  ],
+  "test_file": "tests/menu_composition_fidelity_test.gd",
+  "source": {
+    "runtime_inventory": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
+    "export_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+    "pck": {
+      "bytes": 186912056,
+      "sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0"
+    },
+    "scoped_diff": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/scoped.diff",
+    "scoped_diff_sha256": "264b18888a7c3d0bb0b0bab67be244ba6f4089aa7ebd0e5ff19a5dca896d9004",
+    "runtime_file_sha256": "960e1401c947a8749190dfffcddd73f71f716c3804d95e9f3d4b2e992f9bf26f",
+    "dirty_and_untracked_preserved": true
+  },
+  "checks": {
+    "native": {
+      "passed": 480,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/checks/divider-final/results.json"
+    },
+    "whitespace": "passed",
+    "design_kit": {
+      "status": "pass",
+      "evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/checks/design-system-delivery.json"
+    },
+    "export": "passed;741 verified warm imports reused",
+    "visual": {
+      "fresh_accepted": 66,
+      "reused": 68,
+      "pages": 67,
+      "pending": 0,
+      "reviews": {
+        "desktop-review.json": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/desktop-review.json",
+          "sha256": "bb637edeb6e6f032970b29ae71c5c3c316dcabce44f4fd5e4040e3c930a9ab17"
+        },
+        "phone-review.json": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/phone-review.json",
+          "sha256": "7cc717edaed448d02b3f202cfe670708da075450936cf867fd59acd39a01dfa3"
+        },
+        "divider-design-review.json": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/divider-design-review.json",
+          "sha256": "64fc6cacf9b6abbca9280961c3461b0a5fa795a04c42b25b08bedae17b688d77"
+        }
+      }
+    }
+  },
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/gallery/manifest.json",
+    "sha256": "09fa0fe6564b68d4829d8379701d2a6d73c44a6141e579cb0415eb128b17c2e5"
+  },
+  "comparison": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/comparison/index.html",
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+    "unchanged": true
+  },
+  "attempts": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/attempts.json",
+  "qa_correction": "Root omitted --silent on first combined build. All66 captures rejected by metadata gate; corrected silent export and all66 final captures verified. Reused58 byte-identical visual reviews and focused re-reviewed8 animated trail frames. No gate bypass.",
+  "cleanup_receipts": [
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/containment-batch-cleanup/receipt-r1.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/final-cleanup.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-footer-containment/duplicate-capture-retirement.json"
+  ],
+  "resource_cleanup": {
+    "owned_browser_tabs": "closed",
+    "emulation": "cleared",
+    "qa_engines": "stopped",
+    "servers": "ended",
+    "watchers": "renderer exit observed; ended",
+    "free_bytes": 13625483264
+  },
+  "preservation": "Current originals/references, unique rejected frames, all source/settings/recipes/logs and unique export bytes retained. New unique visual media pending Drive preservation; CURRENT unchanged.58 byte-identical rejected JPGs retired with exact retained-original mappings.",
+  "limits": [
+    "Phone Chrome touch simulation, not physical device evidence",
+    "Scoped UI checks, not full pre-push certification",
+    "No release, paid activation, billing or privacy change",
+    "Reference shows different sample cosmetics/currency and decorative hero; full comparison labels differences"
+  ],
+  "production_unchanged": "web-20261023-91a893e46aea",
+  "continuation": "PAUSED; no Goal",
+  "next_step": "Owner reviews saved full reference/current and parent before/current comparisons; no new automatic work queued."
+}

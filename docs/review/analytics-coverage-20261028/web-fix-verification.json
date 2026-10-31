@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-10-29T00:28:01.111098+00:00",
+  "live_build": "web-20261027-b3b378171249",
+  "release_receipt": "../distance-units12-release/receipt.json",
+  "source_files": {
+    "web/analytics.js": {
+      "manifest_sha256": "4d571584efb972f1aa287e5e37788612d42651594feab276da038b22e79d22e6",
+      "frozen_file_sha256": null
+    },
+    "scripts/utilities/telemetry.gd": {
+      "manifest_sha256": "48c1a985becf9d2acb18dde3e28b1159834b369c92e30ee05d556ee471b50595",
+      "frozen_file_sha256": "48c1a985becf9d2acb18dde3e28b1159834b369c92e30ee05d556ee471b50595"
+    },
+    "scripts/utilities/scene_router.gd": {
+      "manifest_sha256": "ee448ef5f0275091e5c9d7958018c769794d22283d21375495c5ed7a1b74891e",
+      "frozen_file_sha256": "ee448ef5f0275091e5c9d7958018c769794d22283d21375495c5ed7a1b74891e"
+    }
+  },
+  "active_time_watchdog_present": true,
+  "classification_and_telemetry_manifest_hashes_match_r2": true,
+  "r2_receipt": "../web-errors-20261026/r2-completion.json",
+  "conclusion": "Reproduced timeout and error classification fixes included in released source. Historical production root causes unproven. Oct28 query observed4 runtime events across3 sessions on current live build, no reason. Cannot claim all web errors resolved.",
+  "native": "Android consented runtime ingestion remains unverified; previous emulator ANR stopped smoke. Default consent Off is not a transport defect."
+}

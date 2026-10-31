@@ -1,0 +1,124 @@
+{
+  "assignment": "WW-20261022-DAILY-CHARM-r2",
+  "accepted_at": "2026-10-22T19:26:16.757016+00:00",
+  "status": "locally_accepted_owner_review_next",
+  "local_milestones": {
+    "complete": 4,
+    "total": 4,
+    "percentage": 100
+  },
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_fingerprint": "505adc4b3545e3b751b9204bcafc8a05452ec0ca73b4c751d89904b4c781cd41",
+  "gallery_runtime_fingerprint": "801b3c86372a4c14428fc351d3acc173e017543be7261d0d618b239dc054be10",
+  "plan_id": "5d6cf271324894b3c931bd747a2e78d05cd3a37dd7602fd5032ea08e4d60f1d5",
+  "pck_sha256": "818fb09c54927da050bced3e0011352491d23986e045c6c6f119629ce0c3d4cf",
+  "files": {
+    "scripts/ui/main_menu_premium.gd": "d1d6f03c2a91ffda731f945b8014455f0ad52902999d02df48ba8281a07cfaae",
+    "scripts/ui/runner_hud.gd": "944e89db4328622649a1311d337ab2503f2cc0fc12e5151ed47bfcfe370230cc",
+    "tests/runner_end_fidelity_test.gd": "6dec744d0e1c04b05b42310d36130579702c8fefb85ab839b9994e8ac1499dea",
+    "tests/cosmetic_target_ui_test.gd": "56bb1a5138b63bebb85033fbdaba1062c9d491e3415e13a51ebdd9d3e1e2c86a"
+  },
+  "checks": {
+    "runner_end_fidelity": {
+      "passed": 181,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/end-fidelity-r2.log"
+    },
+    "runner_feedback_hud": {
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/local-checks.log"
+    },
+    "cosmetic_target_ui": {
+      "passed": 315,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/local-checks.log"
+    },
+    "total_passed": 604,
+    "unchanged_tool_tests": "Prior48passes retained; tools unchanged this turn",
+    "diagnostics": "Existing fixture shutdown ObjectDB/resource warning retained. No physical-device/billing/full-prepush claim."
+  },
+  "attempts": [
+    {
+      "id": "runtime-r1",
+      "outcome": "end-fidelity180pass1fail; feedback108/menu315pass. Fixed test used unscaled20px threshold on rotated landscape; runtime was correct."
+    },
+    {
+      "id": "test-r2",
+      "outcome": "Scale-aware authored-inset assertion181pass; runtime unchanged; other passes retained."
+    },
+    {
+      "id": "references-r1",
+      "outcome": "Rejected old QA-only action materials and invented153px spacer. Exact generated r1images overwritten before preservation instruction; source art/recipe evolution retained, not falsely archived."
+    },
+    {
+      "id": "references-r2",
+      "outcome": "Rejected incorrect cyan PLAY strip; r2images preserved."
+    },
+    {
+      "id": "references-r3",
+      "outcome": "Accepted current action/snow assets, blue PLAY, beige score inset, no invented zero-goals line. Runtime score wider and cause single-line versus schematic explicitly labeled."
+    }
+  ],
+  "gallery": {
+    "pages": 67,
+    "accepted_views": 134,
+    "fresh_views": 44,
+    "reused_views": 90,
+    "pending": 0,
+    "supplemental_views": 7,
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/gallery/manifest.json",
+    "manifest_sha256": "0c5e2f22326febd6200476abf52559a7240d988a9331b54d500e2299ea02dacc"
+  },
+  "comparison": {
+    "html": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/references/comparison.html",
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/references/comparison-receipt.json",
+    "results": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/references/results-side-by-side.png",
+    "daily": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-charm-20261022/references/daily-side-by-side.png",
+    "label": "Actual Chrome browser simulations versus code-native design references using shipped art; no physical-device claim"
+  },
+  "qa_efficiency": {
+    "existing_chat": "Wadde Wars Work",
+    "chat_id": "01a135c6-bb55-70c2-b6eb-68b19bab6966",
+    "report": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/daily-charm-20261022/qa-handoff-review.md",
+    "disposition": "Accepted; filtered native test-import seed remains proposed/unimplemented. Current batch filters and exact art reuse used. Full release gates intact.",
+    "import_observation": {
+      "elapsed_seconds": 4.677,
+      "reimport_asset_steps": 0
+    },
+    "reused_asset_count": 739,
+    "test_result_reuse": "After test-only correction reran only end-fidelity, retained108+315 valid passes."
+  },
+  "cleanup": {
+    "assignment": "WW-20261022-CHARM-CLEANUP-r1",
+    "free_after_bytes": 8702799872,
+    "free_before_bytes": 8554201088,
+    "free_delta_bytes": 148598784,
+    "preservation_checks": {
+      "daily_charm_qa_originals_dir_retained": true,
+      "export_final_manifest_sha256_before_after": "e445177a21eb663ac97797267e293e5d8616b3aacf404df02b4ed0f76fa37b21",
+      "export_final_retained": true,
+      "profile_absent": true,
+      "profile_processes": [],
+      "qa_port_18771_listening": false
+    },
+    "removed": [
+      {
+        "allocated_file_bytes": 147902464,
+        "files": 568,
+        "logical_file_bytes": 155637588,
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-charm-20261022/chrome-profile",
+        "regenerable_reason": "Isolated daily-charm QA Chrome profile. Capture/gallery finished; no process referenced exact profile; QA server port 18771 was stopped."
+      }
+    ],
+    "safe_boundary": "No other scan or deletion. Preserve export/imports/source, QA media/references/logs, user Chrome and device state; stop even though free space remains below 15GB.",
+    "timestamp_local": "2026-10-22T15:25:17-0400",
+    "trigger_threshold_bytes": 15000000000
+  },
+  "archive": "New media retained locally; Drive upload pending; canonical CURRENT unchanged.",
+  "release": "No deployment/push/paid activation/monitor change; heartbeat remains paused; no Goal.",
+  "next": "Owner review of saved side-by-side; no further automatic design variants or tests."
+}

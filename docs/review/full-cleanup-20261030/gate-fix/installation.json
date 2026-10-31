@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "file": "build_batch.py",
+      "sha256": "cbf44b1ecae36ddc5e4c4a77e594600809e6a9f6608d9c21916c52729d9dc474",
+      "checkouts": [
+        "/Users/ninja/Fun/waddle-wars",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+      ]
+    },
+    {
+      "file": "test_build_batch.py",
+      "sha256": "6d274fda1c8904a72e8a179f99f7a302868c93f27274d959639dbd0d79836797",
+      "checkouts": [
+        "/Users/ninja/Fun/waddle-wars",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+      ]
+    },
+    {
+      "file": "README.md",
+      "sha256": "30bcc4f95b480465315d8158d808efd95736dbc4dcef0416da92b8dd7b0e8941",
+      "checkouts": [
+        "/Users/ninja/Fun/waddle-wars",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+      ]
+    }
+  ],
+  "state_unchanged_sha256": "6aa21f15486d53239368030c034f1c3502eb3b6b5901b9436599d997f546d650",
+  "state_status": "complete"
+}

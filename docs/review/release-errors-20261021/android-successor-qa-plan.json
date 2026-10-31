@@ -1,0 +1,91 @@
+{
+  "assignment_id": "WW-REL-ANDROID-SUCCESSOR-QA",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T16:41:50.486771+00:00",
+  "status": "recipe_ready_not_executed",
+  "source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+  "version": "1.1.0",
+  "build_number": 47,
+  "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r3",
+  "observed_candidate_state": "android_upload_artifact_verified_offline",
+  "script": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/prepare-android-qa.py",
+    "sha256": "39aa7c4e004da6c73a6d64107e3dd031e944f2a7ec9c23ea1330a5d979ce15e9"
+  },
+  "output_directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/android-smoke-r2",
+  "original_recipe": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/prepare-android-qa47.py",
+    "sha256": "c5104b9787bf844c4f6642e6836d8ea11e41eae4d860f04ca20b29309216a35f"
+  },
+  "matching_signer_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/android-smoke-r1/matching-signer.log",
+    "sha256": "ab5adb678a6d82b5173722425520c6b7085e5d11388da360c0eb7de0010575ac",
+    "certificate_sha256": "062127f11821b972e4ecc181a427c31ec4745b48a3734ec09b15cc9476c6dee2"
+  },
+  "invocation": {
+    "argv": [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/prepare-android-qa.py",
+      "--source-aab-sha256",
+      "<EXACT_FINAL_VERIFIED_AAB_SHA256>"
+    ],
+    "source_aab_hash": null,
+    "ready_condition": "Coordinator supplies exact final AAB hash only after candidate receipt state android_upload_artifact_verified_offline. Script independently enforces that state, native source, version/build, bundle ID, signed flag and free-offline configuration, and hashes artifact before/after."
+  },
+  "changes_from_historical_recipe": [
+    "Use fresh Android47 r3 candidate and current native source; output fresh android-smoke-r2.",
+    "Remove all Godot custom-keystore loading, custom re-signing, staging APK and password environment code. Existing standard ~/.android/debug.keystore must already exist, its public certificate must match retained installed QA signer, and its bytes must remain unchanged.",
+    "Use verified official bundletool JAR and JDK hashes from release receipt, universal mode with default signer. No new key, Godot build, install, downgrade or save mutation.",
+    "Compare exact APK assets/lib inventory against every AAB module assets entry and base libraries. Include exact bundletool baseline.prof/profm relocations from BUNDLE-METADATA, with byte equality; permit no unexplained added assets. Reject duplicate archive file entries or module target collisions.",
+    "Pass full non-directory AAB and APK file inventories to release_scope.verify_release_package_entries, bound to source receipt scope hash. No filtered art-only membership proof.",
+    "Verify final APK single signer certificate, package/version/build and 16KiB ZIP alignment; retain all build/signature/alignment/identity logs. Preserve source AAB and receipt unchanged."
+  ],
+  "checks_performed": [
+    {
+      "check": "AST syntax parse of written script without importing/executing it",
+      "result": "passed"
+    },
+    {
+      "check": "All five planned subprocess calls explicitly bounded (30s verification,180s bundletool)",
+      "result": "passed"
+    },
+    {
+      "check": "Current candidate receipt source matches specified successor",
+      "result": "passed"
+    },
+    {
+      "check": "Retained installed QA certificate matches pinned default certificate",
+      "result": "passed"
+    },
+    {
+      "check": "Historical parity diagnostic: only two extra asset paths were baseline.prof/profm; both equal corresponding AAB BUNDLE-METADATA bytes",
+      "result": "passed",
+      "applies_to": "historical payload map design only, not current candidate acceptance"
+    }
+  ],
+  "actual_builds": 0,
+  "actual_device_calls": 0,
+  "actual_engine_runs": 0,
+  "actual_script_executions": 0,
+  "pending": [
+    "Verified final AAB receipt and caller-supplied final hash.",
+    "Coordinator execution and actual payload/scope/signature/alignment results.",
+    "Current installed signer confirmation then update-only install preserving data.",
+    "CUA-only gameplay/UI smoke and saved-state observations; no ADB input, screenshot or UI-control workaround."
+  ],
+  "device_handoff": [
+    "Retain existing QA AVD and its current data. Root owns serialized launch/install/UI.",
+    "Before install, recheck installed certificate matches pinned QA derivative; if mismatch stop, never uninstall, clear or replace userdata.",
+    "Use update-only install after all derivative gates; preserve prior receipt/device recipe.",
+    "Only CUA drives and observes UI. Historical recipe ADB tap/swipe/screencap instructions are superseded.",
+    "Deferred Race is excluded in current release scope; do not require or force a hidden Race path as smoke evidence.",
+    "One ordinary run, controls, pause/resume, natural Results/Retry, Base Camp and persisted progress; account/payment boundaries remain disabled on Android."
+  ],
+  "limits": [
+    "Debug-signed local QA derivative is not Play-delivered or upload-key-signed APK.",
+    "16KiB ZIP alignment is not an Android16KiB-device runtime test.",
+    "No physical device, billing, Founder-motion or final release acceptance."
+  ],
+  "cleanup": "None. Fresh-output assertion prevents overwrite; preserves signed AAB, previous evidence, installed state and all failed successor outputs.",
+  "ownership": "Script and report frozen; returned to coordinator."
+}

@@ -1,0 +1,207 @@
+{
+  "assignment_id": "WW-REL-IMPORT",
+  "revision": 2,
+  "status": "implementation_frozen_nonengine_checks_passed_fresh_engine_validation_pending",
+  "recorded_at_utc": "2026-10-21T05:22:05.577099+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "candidate_runtime_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+  "observed": {
+    "old_failure": "Full test snapshot exited SIGSEGV after importing tools/qa/studio_viewer/node_modules/three/examples/fonts/ttf/kenpixel.ttf; no test executed.",
+    "new_failure": "Ordinary web release runtime-only snapshot exited -11 after LilitaOne-Regular.ttf, import4.87s. tools/node_modules excluded; therefore removing kenpixel alone cannot fix the blocker.",
+    "crashes": [
+      {
+        "path": "/Users/ninja/Library/Logs/DiagnosticReports/Retired/Godot-2026-10-19-221935.ips",
+        "sha256": "083557291eafdc24e6698b561f51a83d44f5461ba65543f96853ff0ca3955d45",
+        "cpu": "ARM-64",
+        "exception": {
+          "codes": "0x0000000000000001, 0x0000000000000010",
+          "rawCodes": [
+            1,
+            16
+          ],
+          "type": "EXC_BAD_ACCESS",
+          "signal": "SIGSEGV",
+          "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000010"
+        },
+        "thread": "WorkerThread 0",
+        "godot_frame_image_offsets": [
+          81299596,
+          81161744,
+          81161744,
+          47887312,
+          77265580,
+          77275692,
+          77408172,
+          39498112,
+          37667140,
+          37684696,
+          81546656,
+          106908292,
+          27600312
+        ]
+      },
+      {
+        "path": "/Users/ninja/Library/Logs/DiagnosticReports/Godot-2026-10-21-011142.ips",
+        "sha256": "c1f3eb6f5e66c74fad518da7ba0abd61a9840575a9f9de9e265851fbe04f671b",
+        "cpu": "ARM-64",
+        "exception": {
+          "codes": "0x0000000000000001, 0x0000000000000010",
+          "rawCodes": [
+            1,
+            16
+          ],
+          "type": "EXC_BAD_ACCESS",
+          "signal": "SIGSEGV",
+          "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000010"
+        },
+        "thread": "WorkerThread 5",
+        "godot_frame_image_offsets": [
+          81299596,
+          81161744,
+          81161744,
+          47887312,
+          77265580,
+          77275692,
+          77408172,
+          39498112,
+          37667140,
+          37684696,
+          81546656,
+          106908292,
+          27600312
+        ]
+      }
+    ],
+    "same_godot_stack": true,
+    "binary_alias": "/opt/homebrew/bin/godot -> /Applications/Godot.app/Contents/MacOS/Godot; both crashes are ARM-64. Path switching is not an alternate engine.",
+    "font_sidecars_match_accepted_qa": true,
+    "qa_import_command": "Godot --headless --audio-driver Dummy --path PROJECT --import; same relevant flags as failed ordinary release.",
+    "causal_limit": "Identical unsymbolicated native worker-thread stacks support testing serialized import. Exact native function/race not proven; no font corruption or runtime defect established."
+  },
+  "recommended_next_attempt": {
+    "change": "Set editor/import/use_multiple_threads=false only during an isolated fresh import. This is a materially different scheduling path supported by observed worker-thread crashes and the documented engine setting.",
+    "setting_file": "[editor]\nimport/use_multiple_threads=false\n",
+    "safe_application": "Implemented tools/release/serial_import.py: only isolated regular project copies outside the source checkout, reject preexisting override.cfg and source hardlinks/symlinks, save exact original project.godot bytes, temporarily set editor/import/use_multiple_threads=false, restore/readback exact bytes before export on success, failure, SIGINT, SIGTERM or SIGHUP. Existing custom import user-directory isolation is preserved for native paths. Receipt records original/temporary/restored config hashes and helper hash without claiming temporary config is original. SIGKILL/power-loss cannot restore and never counts as accepted. Source fonts/import sidecars untouched. Use a fresh candidate; do not reuse partial failed imports.",
+    "command": "/Applications/Godot.app/Contents/MacOS/Godot --headless --audio-driver Dummy --path ABSOLUTE_FRESH_ISOLATED_PROJECT --import",
+    "acceptance": [
+      "exit0",
+      "No SCRIPT ERROR, Parse Error, resource-load or unexpected engine errors",
+      "Complete fresh class cache with expected production RunnerGame/RunnerTrack bindings",
+      "Both game fonts and full required resources imported",
+      "Font bytes/import parameters unchanged",
+      "Restore exact pre-import project configuration and no override.cfg included in final pack",
+      "Freeze exact importer derivation/tool hashes in candidate receipt"
+    ],
+    "retry_limit": "One evidenced serial-import attempt. If it fails, retain new crash and logs; do not repeat unchanged attempts.",
+    "coordinator_entrypoints": [
+      "bash run_tests.sh (full no-filter suite; GODOT_BIN unchanged, bundled Python with NumPy on PATH)",
+      "python3 tools/release/prepare_web_release.py ABSOLUTE_FRESH_OUTPUT (serial import automatic)",
+      "python3 tools/release/build_native.py ABSOLUTE_NATIVE_CANDIDATE (serial import automatic)",
+      "Android upload launcher delegates build_android_upload.py with serial import automatic; helper is pinned in exporter and signing-launcher provenance"
+    ]
+  },
+  "test_snapshot_boundary": {
+    "problem": "run_tests.sh copies the whole tools directory, including third-party studio_viewer/node_modules that Git ignores. Godot imports its example font because no .gdignore exists.",
+    "safe_correction": "Add tools/qa/studio_viewer/.gdignore or exclude only this non-Godot subtree when preparing isolated tests; keep tests and all runtime resources. Existing tools/qa/build_waddle_studio.py reads viewer JS as normal files; no inspected runtime/test Godot resource references point into studio_viewer.",
+    "not_sufficient_alone": true,
+    "production_mismatch": "Native helper runtime_files uses assets,data,scenes,scripts,addons,ios/plugins,android/plugins plus project.godot and excludes tools/art_src/tests. Web copies assets,data,scenes,scripts,addons. Do not label test-only third-party imports as a production runtime dependency."
+  },
+  "complete_suite_followthrough": {
+    "headless": "Run entire run_tests.sh with no filters once import is fixed; bundled Python on PATH supplies NumPy and avoids three otherwise-optional field-suite skips. Do not accept RESULT: ALL EXECUTED CHECKS PASSED as zero skips.",
+    "windowed": "WW_TEST_WINDOW_ONLY=1 runs hero_v12_atlas_shader,orientation_recovery,mobile_ui_audit,race_hud_touch_layout in an isolated fresh test project. It does not include scene_router_initial_warmup or runner_dusk_warmup_raster.",
+    "separate_actual_draw": "Execute res://tests/scene_router_initial_warmup_test.tscn in an isolated-user-data actual-window project, preserve logs; it deliberately rejects headless.",
+    "separate_raster": "run_dusk_warmup_raster.sh FRESH_LABEL uses Compatibility renderer, own waddle-dusk-raster-* identity, full source snapshot and output report. Treat fixture_valid and production_surface_coverage_pass separately; requires capture scheduling at end of source work.",
+    "limits": "Runtime/rendering or mobile feel is not physical-phone acceptance. No gate executed by this assignment."
+  },
+  "evidence": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/founder-preview-corrected.log": "9ed6d7ca5410e52fe75f2ea52f658f7b0ba9b8fc79c46481a87e27bffb87059c",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/waddle-wars-tests-41678-5232/import.log": "c962d07e74620020822626c963abf27d0db1bf5aab0498cbab7a28a7431c884a",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate/import.log": "36de1306a85c400c7601c83da22fc75feb75c086d18140113b064a452cce2781",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/export-r3/import.log": "fc9ffc9093b88902fb279ae397c22dc9e563bd9eaeeda31b67d5443280fc5f7d"
+  },
+  "primary_sources": [
+    {
+      "url": "https://docs.godotengine.org/en/stable/classes/class_projectsettings.html#class-projectsettings-property-editor-import-use-multiple-threads",
+      "supports": "Documented boolean controls multithreaded resource importing; default true."
+    },
+    {
+      "url": "https://github.com/godotengine/godot/blob/master/editor/file_system/editor_file_system.cpp",
+      "supports": "Engine source dispatches imports through WorkerThreadPool only when this setting is true; master source illustrates scheduling mechanism, not exact installed binary symbols."
+    }
+  ],
+  "changes": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/serial_import.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_serial_import.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/studio_viewer/.gdignore",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_tests.sh",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_upload.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_android_upload_signing.py",
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/import-plan.json"
+  ],
+  "checks_executed": {
+    "engine": 0,
+    "build": 0,
+    "unit_tests_passed": 166,
+    "unit_tests_failed": 0,
+    "unit_tests_skipped": 0,
+    "suites": [
+      {
+        "command": "python3 -m unittest discover -s tools/release -p 'test_serial_import.py' -v",
+        "passed": 17,
+        "note": "Actual Python child SIGINT/SIGTERM/SIGHUP restoration; all child fixtures stopped and reaped; no Godot."
+      },
+      {
+        "command": "python3 -m unittest discover -s tools/release -p 'test_build_native.py' -v",
+        "passed": 26
+      },
+      {
+        "command": "python3 -m unittest discover -s tools/release -p 'test_import_metadata.py' -v",
+        "passed": 12
+      },
+      {
+        "command": "python3 -m unittest discover -s tools/release -p 'test_android_upload*.py' -v",
+        "passed": 111
+      }
+    ],
+    "syntax": "bash -n run_tests.sh; py_compile all seven changed Python files passed",
+    "diff_check": "git diff --check for six changed tracked entrypoint/fixture files passed",
+    "read_only_comparisons": "Compared two native crash stacks, Godot path alias, successful/failed import flags, font sidecars and source references.",
+    "limitations": "Unit outputs in agent tool transcript; no full fresh Godot import or game/window suite executed by this assignment."
+  },
+  "cleanup": "Synthetic unit temporary directories removed by test teardown; Python child fixtures stopped/reaped. No engine, browser, build, store, cache cleanup, source deletion, or retained-media mutation. Ready to release assigned file ownership.",
+  "diagnosis_scope_sha256": {
+    "run_tests.sh": "da07ed43eac8b1b2493e27a9a5487f7fca8c78f47e10b9283b4b26a23c848ef3",
+    "project.godot": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+    "tools/release/native_release.py": "825acfcc113365c10c05a63b37593dd0467c2514b17af1140b149b93ec00217f",
+    "tools/release/prepare_web_release.py": "819f0e42b28f430685570e86968b1b244af0e1daa2484a4b5297791abc2751c8",
+    "tools/qa/chrome_reference_export.py": "e594bf8ab7c7a797987441e2ffab7da2a0aa30f8816c4224192bc113aa8e8049",
+    "assets/fonts/LilitaOne-Regular.ttf": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+    "assets/fonts/LilitaOne-Regular.ttf.import": "8d1072a99b40f4ddc133065d1689fc1d9f3432598b895c0693ed7b54f3c3ff47"
+  },
+  "scope_sha256": {
+    "tools/release/serial_import.py": "511076088015a18be0ed6e2246e54222686cfc7065aed1efb8439a07eff8ce27",
+    "tools/release/test_serial_import.py": "1eedf253db8c9bbdbcaafe0dd8b13fd46997e25aaf48ac5aa349c7b4793aebef",
+    "tools/qa/studio_viewer/.gdignore": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tools/release/prepare_web_release.py": "3ac3cecc961902cf28fa26053533d4b04644bcb9fc1bb9fd39584eb1406fb97d",
+    "tools/release/build_native.py": "c7fe79b141c52f621bda247e74e17adbdfbd2792b6a789fe3d7d76350158eeaa",
+    "run_tests.sh": "bcbbdc8f48556ea5f4897d6808fbf939f478d3ec977d601f58d80deb35125db0",
+    "tools/release/build_android_upload.py": "b22f9a394220e6cb58ab106917b433d8f04c1d9c94c5e134787800fe00684cb3",
+    "tools/release/android_upload_signing.py": "a759ce701d291ed83757c170a27f41f269bfd434a2366507716050b0ce02286a",
+    "tools/release/test_android_upload_signing.py": "1f3403bc0c5c3e3444bd67c4f8ea6537ec9ada195bf7e7a5535ee44898a48f96"
+  },
+  "scope_identity_sha256": "95b8fadeab3cfb949a228ba2fe2d36f51124a47f4a403ad69fc2dbe411cc2d77",
+  "working_diff_sha256": "e1835b8b0685a754e9984d9142aed08d57b7215eb162c55990f1078e5642f2cc",
+  "working_diff_note": "Scoped tracked diff includes preserved preexisting changes; exact file inventory also binds new untracked helper/test/.gdignore. Assignment edits are serial-import integration, helper, tests, and studio_viewer boundary only.",
+  "implementation": {
+    "policy": "isolated-serial-import-v1",
+    "temporary_configuration": "project.godot only inside disposable prepared project; no override.cfg created",
+    "production_configuration": "exact-byte restoration before export; source and font sidecars unchanged",
+    "provenance": "serial-import.json records original, temporary and restored hashes, tool hash, exit/failure/signal state; Web candidate derivations mention temporary scheduling; Android exporter and launcher include helper in immutable tool pins",
+    "studio_viewer_boundary": "tools/qa/studio_viewer/.gdignore excludes third-party UI dependency/example assets from Godot scanning; no runtime/test resource exclusions",
+    "gate_preservation": "No test selectors, test list, skip rules, error rules, workflow, engine, import-sidecar or runtime changes."
+  },
+  "remaining": "Coordinator performs one evidenced fresh serial import and entire mandatory suite; no engine success claimed yet. run_dusk_warmup_raster.sh remains unadapted and needs coordinator-owned serial wrapper if that fresh renderer fixture is required."
+}

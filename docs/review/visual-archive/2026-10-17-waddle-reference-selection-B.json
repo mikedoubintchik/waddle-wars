@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "date": "2026-10-17",
+  "status": "reference_approved_game_visual_review_pending",
+  "user_quote": "B looks right",
+  "quote_context": "Draft 3 A versus Draft 6 B synchronized standalone reference comparison",
+  "selected": {
+    "label": "B",
+    "version": "Draft 6",
+    "reference_motion_approved": true,
+    "files": [
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v6/render_reference.py",
+        "role": "selected_reference_recipe",
+        "sha256": "0631036064378b8bca939f30f82bfeb83393a6e6f950bf856fbbce2a97933a9d",
+        "bytes": 11263
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v6/waddle-reference.mp4",
+        "role": "selected_original_reference_video",
+        "sha256": "ca807b0878c6a8d6cd1724f63e979fa17a04a23ab224b7266df672e4950c6d0c",
+        "bytes": 130844
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v6/reference-receipt.json",
+        "role": "historical_pending_render_receipt",
+        "sha256": "2972fff76441cd2d93e800de3e9c7a65a7db318a94e95e357f77cc784dd26f7a",
+        "bytes": 23208
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v6/comparison.mp4",
+        "role": "reviewed_synchronized_comparison",
+        "sha256": "48376fb8cfd7f3f3a583deae62a11c8fa096b681738a07988f50defb6d1755eb",
+        "bytes": 258910
+      },
+      {
+        "path": "qa_shots/penguin-waddle-reference-20261016/v6/comparison-receipt.json",
+        "role": "comparison_recipe_and_bindings",
+        "sha256": "3d90f621bc6cfb849c5968bb6946955e3340fdc54f033a7c4c0fd9d217c6048b",
+        "bytes": 13746
+      }
+    ]
+  },
+  "game_integration_visually_approved": false,
+  "deployment_visually_approved": false,
+  "no_new_game_capture_acceptance": true,
+  "prior_receipts_and_media_unchanged": true,
+  "decision_supersedes_pending_reference_status_only": true,
+  "drive_publication_performed": false
+}

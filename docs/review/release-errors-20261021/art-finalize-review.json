@@ -1,0 +1,194 @@
+{
+  "assignment_id": "WW-REL-ART-FINALIZE-REVIEW",
+  "revision": 2,
+  "recorded_at_utc": "2026-10-21T16:28:11.390330+00:00",
+  "decision": "accepted_for_bounded_supplemental_materialization",
+  "reviewed_script": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/complete-art-review-export.py",
+    "sha256": "9d19bddba515c68e4c113ff41c88267e88e719fb7f93dbbbc0dc8858b668095a"
+  },
+  "scope": "Read-only review of one recovery helper for two preserved e1 component states; no engine/export/helper execution or source/test edits.",
+  "findings": [],
+  "actual_read_only_verification": {
+    "syntax": "Updated helper and verifier AST parse passed without importing/executing either",
+    "output_directory_absent": true,
+    "original_manifest": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/manifest.json",
+      "sha256": "fdee4e44b55821745e4def03671ebad52e42cda4aeebc9284f710b282dece969"
+    },
+    "prepared_listed_files": 1235,
+    "prepared_listed_hashes_all_match": true,
+    "actual_prepared_files": 1241,
+    "only_extra_files": {
+      "_qa_local/chrome_reference_bridge.gd.uid": "27f5cab7743e858efbc9420d405a7062ab7ac108e12f8f64d3b460bf432bcac5",
+      "scripts/runner/runner_feedback.gd.uid": "3ba2314f220a40b949c792e2dadd78bd6ee3e65e0b1c0a382264fcd55b3bbfe9",
+      "scripts/runner/runner_guidance.gd.uid": "290a170b8f5d6b7760e450481700d3b9d28a78480372775c0e53dc38f2220027",
+      "scripts/runner/runner_mission_pacing.gd.uid": "c0757e17418107401b4d3edb10678e981712b8437229370895bf71c119fbb544",
+      "scripts/shaders/runner_powder_flow.gdshader.uid": "403a4c44fbe5393aa833b0a33e6e2ac8926ec1c3763b36adc0758d42346a1633",
+      "scripts/ui/guidance_art.gd.uid": "c3ffe3ea697083f95a7065d524f88a24a5fdc1e85e9f7a6cae61a278b60ab0f4"
+    },
+    "source_fingerprint_recomputed": "a7d1504e4fa3de2702274a9c299491db4ebe09de9fb1523a80655fbb6b1de1de",
+    "source_entries": 1232,
+    "source_entries_all_match_named_freeze": true,
+    "freeze": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/runtime-checkpoint-r2.json",
+      "sha256": "49085891da413a679d89b3bcc5d22dc6fb65ccc32bc47538011a967d539bfde3"
+    },
+    "freeze_fingerprint": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+    "production_head_actual_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+    "production_head_manifest_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+    "serial_import": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/serial-import.json",
+      "sha256": "593179a881c6eaed06e26b540e6aeab3228b95b9fef1041ec2d5d21844b12cd0"
+    },
+    "serial_state": "completed",
+    "serial_exit": 0,
+    "serial_restored": true,
+    "original_failure": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-build.log",
+      "sha256": "b3549ba7c7fb75811b5700e86cff72d70e2743e65d64ec3fc07411ae76bc0cc8"
+    },
+    "failure_location": "verify_pack after exporter subprocess exit/error checks; exact missing already-excluded achievement_fish_badge_exact_v1.webp",
+    "old_export_log": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/export.log",
+      "sha256": "6afcff81d8d1ee449985fb8c2205c2a992570ecd0d475b34810d8a0102df9a51"
+    },
+    "complete_prepared_inventory_matches_exact_manifest_plus_six_uid_hashes": true,
+    "freeze_fingerprint_recomputed": true,
+    "source_preset_matches_freeze": true,
+    "verifier_explicit_release_scope_keyword_compatible": true,
+    "old_new_profile_equal_except_helper_sha256": true,
+    "new_profile_helper_sha256_matches_verifier": true,
+    "new_profile_sha256": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874"
+  },
+  "accepted_design": [
+    "OLD export and failure log never rewritten; new OUT directory required; APFS COW copy only.",
+    "Repaired verify_pack called with explicit release_scope_root; actual unfiltered PCK membership checked before exact excluded profile rows can be omitted. No blanket missing-texture exemption.",
+    "Old/new profile semantic equality excludes only helper_sha256; audited texture rows, qualities, samplers and memory budget remain equal.",
+    "New offline.install removes production auth/API scripts and inserts same-origin connection fence before runtime. Stubs are read-only unavailable responses; no restored Clerk/session/network authority.",
+    "Dummy audio override and standard memory/watchdog helpers retained. Output explicitly preapproval/supplemental, not release/final gallery acceptance.",
+    "Original trace reaching verify_pack follows export exit-code and error checks in exporter source; helper does not rerun engine or fabricate an engine exit receipt."
+  ],
+  "helper_inputs": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/web_import_profile.py",
+      "sha256": "2d65b2d49d835a19c728e51f0c8f95c21066f9d7a947e006eccaf250b3ecd678"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/art/release_scope.py",
+      "sha256": "7fcabd3d2bd2b470f6b9a0aba6a74c7f028fa0dcb7bffbab26a4ca4704d94a26"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/web_pack_memory.py",
+      "sha256": "81709ae527a0cd36b3fb514a22b0492e929c0539d1e69d54feb318816d04a40c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_offline.py",
+      "sha256": "7b64af544b66164a8db883593f589ea79cd0fcfc8e4ef774ddd1afb7871d85df"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_export.py",
+      "sha256": "7fc0cd380b592f918ee4a9636cfcef8c5ed5c8e908d5f4ffd280522c6b4702cb"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/memory_scalar_helper.js",
+      "sha256": "d4b5d3fe0981e1655d3a20e038a5ca64f1051bdd8d2f61952d50e11fd79fe0c6"
+    }
+  ],
+  "limits": [
+    "Verifier repair acceptance remains its owning reviewer/coordinator responsibility. This review does not execute package verification.",
+    "After component acceptance, final release still needs fresh current-source build and independent existing release gates.",
+    "No dynamic offline-browser acceptance claimed by this static review."
+  ],
+  "next_step": "Root may execute only the reviewed script bytes to materialize a new offline supplemental copy for the two missing component states. Actual verifier success, browser observations, art acceptance, and fresh final-source release export remain separate gates.",
+  "execution": {
+    "helper_executions": 0,
+    "engine_runs": 0,
+    "builds": 0,
+    "browser_calls": 0,
+    "source_edits": 0,
+    "report_writes": 2
+  },
+  "cleanup": "None; original exports/logs/source preserved.",
+  "prior_reviews": [
+    {
+      "revision": 1,
+      "recorded_at_utc": "2026-10-21T16:22:24.372571+00:00",
+      "decision": "narrow_provenance_guards_requested_before_materialization",
+      "reviewed_script": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/complete-art-review-export.py",
+        "sha256": "9d19bddba515c68e4c113ff41c88267e88e719fb7f93dbbbc0dc8858b668095a"
+      },
+      "findings": [
+        {
+          "priority": "P2",
+          "location": "complete-art-review-export.py:40-41",
+          "issue": "Listed prepared files are hash-checked but extra prepared files are not bounded. The actual post-import inventory has six generated UID sidecars beyond the1235 prepared inputs. Current bytes are explainable, but the helper would also silently admit an unrelated extra source file.",
+          "correction": "Compare exact inventory keys and hashes against original prepared map plus the six observed generated UID paths/hashes below; allow no generic suffix exemption or other extras. Keep original manifest immutable."
+        },
+        {
+          "priority": "P2",
+          "location": "complete-art-review-export.py:71-75,109",
+          "issue": "QA metadata repeats production_head_sha256 and hardcodes e1 without checking those identity links at execution. Actual retained files are consistent, but the helper does not enforce them.",
+          "correction": "Assert actual production-head.html SHA equals manifest.production_head_sha256. Recompute manifest source_fingerprint; verify all1232 source_sha256 entries against the named recorded e1 freeze and require its fingerprint. Retain distinct native/export inventory fingerprint a7d150... rather than treating it as the gallery runtime fingerprint."
+        }
+      ],
+      "actual_read_only_verification": {
+        "syntax": "Updated helper and verifier AST parse passed without importing/executing either",
+        "output_directory_absent": true,
+        "original_manifest": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/manifest.json",
+          "sha256": "fdee4e44b55821745e4def03671ebad52e42cda4aeebc9284f710b282dece969"
+        },
+        "prepared_listed_files": 1235,
+        "prepared_listed_hashes_all_match": true,
+        "actual_prepared_files": 1241,
+        "only_extra_files": {
+          "_qa_local/chrome_reference_bridge.gd.uid": "27f5cab7743e858efbc9420d405a7062ab7ac108e12f8f64d3b460bf432bcac5",
+          "scripts/runner/runner_feedback.gd.uid": "3ba2314f220a40b949c792e2dadd78bd6ee3e65e0b1c0a382264fcd55b3bbfe9",
+          "scripts/runner/runner_guidance.gd.uid": "290a170b8f5d6b7760e450481700d3b9d28a78480372775c0e53dc38f2220027",
+          "scripts/runner/runner_mission_pacing.gd.uid": "c0757e17418107401b4d3edb10678e981712b8437229370895bf71c119fbb544",
+          "scripts/shaders/runner_powder_flow.gdshader.uid": "403a4c44fbe5393aa833b0a33e6e2ac8926ec1c3763b36adc0758d42346a1633",
+          "scripts/ui/guidance_art.gd.uid": "c3ffe3ea697083f95a7065d524f88a24a5fdc1e85e9f7a6cae61a278b60ab0f4"
+        },
+        "source_fingerprint_recomputed": "a7d1504e4fa3de2702274a9c299491db4ebe09de9fb1523a80655fbb6b1de1de",
+        "source_entries": 1232,
+        "source_entries_all_match_named_freeze": true,
+        "freeze": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/runtime-checkpoint-r2.json",
+          "sha256": "49085891da413a679d89b3bcc5d22dc6fb65ccc32bc47538011a967d539bfde3"
+        },
+        "freeze_fingerprint": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+        "production_head_actual_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "production_head_manifest_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "serial_import": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/serial-import.json",
+          "sha256": "593179a881c6eaed06e26b540e6aeab3228b95b9fef1041ec2d5d21844b12cd0"
+        },
+        "serial_state": "completed",
+        "serial_exit": 0,
+        "serial_restored": true,
+        "original_failure": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-build.log",
+          "sha256": "b3549ba7c7fb75811b5700e86cff72d70e2743e65d64ec3fc07411ae76bc0cc8"
+        },
+        "failure_location": "verify_pack after exporter subprocess exit/error checks; exact missing already-excluded achievement_fish_badge_exact_v1.webp",
+        "old_export_log": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/export.log",
+          "sha256": "6afcff81d8d1ee449985fb8c2205c2a992570ecd0d475b34810d8a0102df9a51"
+        },
+        "complete_prepared_inventory_matches_exact_manifest_plus_six_uid_hashes": true,
+        "freeze_fingerprint_recomputed": true,
+        "source_preset_matches_freeze": true,
+        "verifier_explicit_release_scope_keyword_compatible": true,
+        "old_new_profile_equal_except_helper_sha256": true,
+        "new_profile_helper_sha256_matches_verifier": true,
+        "new_profile_sha256": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874"
+      }
+    }
+  ],
+  "resolved_findings": [
+    "Exact complete inventory equality now enforces 1235 prepared entries plus only six named byte-pinned generated UID files (1241 total).",
+    "Named e1 freeze is recomputed; all 1232 original source entries and preset match, source fingerprint independently recomputes, and production head hash is asserted before copying."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-26",
+  "timezone": "America/New_York",
+  "verified_at": "2026-10-26T16:11:30.089Z",
+  "comments": [
+    {
+      "id": "19rotwb0zwvpd",
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rotwb0zwvpd/",
+      "copy": "Just checked again in Chrome on macOS, signed in. The dark-blue panel is in the post itself, before any larger game window opens. The rest of the Reddit page loads, but there’s no start button inside the panel.",
+      "parent_id": "19rn80aw6ec90",
+      "rationale": "Direct developer reproduction question; repeated signed-in Chrome check confirms blank panel in post.",
+      "verified": true,
+      "proof": "docs/marketing/daily-runs/2026-10-26-comment-01.png",
+      "observed_score": 1,
+      "score_note": "Immediate visible score only; not evidence of earned karma."
+    },
+    {
+      "id": "19rotx2vaxiox",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xg0vk9/genuine_question_do_people_dislike_huds_in_games/19rotx2vaxiox/",
+      "copy": "A minimap can change how you navigate: follow a dot, or learn landmarks. Removing it can be worth praising if the world gives you enough clues to find your way. Removing it from a maze of identical corridors would just make the same game more frustrating.",
+      "rationale": "Fresh 8-comment multi-participant HUD discussion; navigation decision example beyond existing immersion answers.",
+      "verified": true,
+      "proof": "docs/marketing/daily-runs/2026-10-26-comment-02.png",
+      "observed_score": 1,
+      "score_note": "Immediate visible score only; not evidence of earned karma."
+    },
+    {
+      "id": "19rotxmntyyx1",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xfkaes/how_do_you_stop_an_rpgs_early_game_from_becoming/19rotxmntyyx1/",
+      "copy": "I’d track how often a new player wins using only the basic attack. A low death rate is fine early on; never needing to notice a telegraph or use the defensive skill tells you more about what the encounters are teaching. Pair that with how much health they have left, so a win at 5% HP doesn’t look the same as a win without getting hit.",
+      "rationale": "8-comment active RPG question requests metrics; existing answers largely difficulty opinions, specific basic-attack metric missing.",
+      "verified": true,
+      "proof": "docs/marketing/daily-runs/2026-10-26-comment-03.png",
+      "observed_score": 1,
+      "score_note": "Immediate visible score only; not evidence of earned karma."
+    },
+    {
+      "id": "19roty654gfb5",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xg0uey/fake_branching_vs_no_branching/19roty654gfb5/",
+      "copy": "I’d keep choices that let me be curious, blunt or joking if the other character actually reacts differently. “Agree/refuse” is harder to forgive when both make me do the same thing anyway. For a puzzle game, an optional “ask about the clue” branch could also let stuck players get help without making everyone sit through it.",
+      "rationale": "Fresh three-comment branching discussion with multiple participants; offered roleplay reactions and optional clue branch.",
+      "verified": true,
+      "proof": "docs/marketing/daily-runs/2026-10-26-comment-04.png",
+      "observed_score": 1,
+      "score_note": "Immediate visible score only; not evidence of earned karma."
+    },
+    {
+      "id": "19rotyqyl8uw2",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xfqxis/card_description_must_it_be_detailed/19rotyqyl8uw2/",
+      "copy": "The second example leaves me wondering whether any enemy death grows the card, or only a kill made with that card. I’d spell that out before shortening it to “Grow.” Those two versions would make me build very different decks.",
+      "rationale": "23-comment active discussion; probability and keyword advice already covered, kill-trigger ambiguity still unanswered.",
+      "verified": true,
+      "proof": "docs/marketing/daily-runs/2026-10-26-comment-05.png",
+      "observed_score": 1,
+      "score_note": "Immediate visible score only; not evidence of earned karma."
+    }
+  ],
+  "count": 5,
+  "daily_ceiling": 20
+}

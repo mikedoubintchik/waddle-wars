@@ -1,0 +1,151 @@
+{
+  "assignment": "WW-ANALYTICS-GOOGLE-CSV r1",
+  "status": "merged draft ready; final Android artifact/provider checks remain before submission/activation",
+  "input_sha256": "8384708216e27ff6560063218c2e45fe599a7930ac9b346cd0ecb3e851931740",
+  "output_sha256": "2fd5e07e3dde2cc2f9edfdf1d92e41bc622e509464bfed0816b9cee9c98b520a",
+  "changes": [
+    {
+      "csv_line": 53,
+      "question_id": "PSL_DATA_TYPES_APP_PERFORMANCE",
+      "response_id": "PSL_PERFORMANCE_DIAGNOSTICS",
+      "before": "",
+      "after": "true",
+      "basis": "Loading timings and fixed error categories"
+    },
+    {
+      "csv_line": 613,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_PERFORMANCE_DIAGNOSTICS:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+      "response_id": "PSL_DATA_USAGE_ONLY_COLLECTED",
+      "before": "",
+      "after": "true",
+      "basis": "First-party HTTPS endpoint and publisher-controlled D1; service-provider processing only, subject to deployment verification"
+    },
+    {
+      "csv_line": 615,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_PERFORMANCE_DIAGNOSTICS:PSL_DATA_USAGE_EPHEMERAL",
+      "response_id": "",
+      "before": "",
+      "after": "false",
+      "basis": "Stored beyond request: events35 days; installation summaries90 days of inactivity"
+    },
+    {
+      "csv_line": 616,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_PERFORMANCE_DIAGNOSTICS:DATA_USAGE_USER_CONTROL",
+      "response_id": "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL",
+      "before": "",
+      "after": "true",
+      "basis": "Native defaults Off; Basic/return visits explicitly chosen; core gameplay works offline"
+    },
+    {
+      "csv_line": 619,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_PERFORMANCE_DIAGNOSTICS:DATA_USAGE_COLLECTION_PURPOSE",
+      "response_id": "PSL_ANALYTICS",
+      "before": "",
+      "after": "true",
+      "basis": "Product reliability/retention measurement"
+    },
+    {
+      "csv_line": 61,
+      "question_id": "PSL_DATA_TYPES_IDENTIFIERS",
+      "response_id": "PSL_DEVICE_ID",
+      "before": "",
+      "after": "true",
+      "basis": "Random persistent installation identifier only in explicit return-visit mode"
+    },
+    {
+      "csv_line": 765,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_DEVICE_ID:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+      "response_id": "PSL_DATA_USAGE_ONLY_COLLECTED",
+      "before": "",
+      "after": "true",
+      "basis": "First-party HTTPS endpoint and publisher-controlled D1; service-provider processing only, subject to deployment verification"
+    },
+    {
+      "csv_line": 767,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_DEVICE_ID:PSL_DATA_USAGE_EPHEMERAL",
+      "response_id": "",
+      "before": "",
+      "after": "false",
+      "basis": "Stored beyond request: events35 days; installation summaries90 days of inactivity"
+    },
+    {
+      "csv_line": 768,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_DEVICE_ID:DATA_USAGE_USER_CONTROL",
+      "response_id": "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL",
+      "before": "",
+      "after": "true",
+      "basis": "Native defaults Off; Basic/return visits explicitly chosen; core gameplay works offline"
+    },
+    {
+      "csv_line": 771,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_DEVICE_ID:DATA_USAGE_COLLECTION_PURPOSE",
+      "response_id": "PSL_ANALYTICS",
+      "before": "",
+      "after": "true",
+      "basis": "Product reliability/retention measurement"
+    },
+    {
+      "csv_line": 676,
+      "question_id": "PSL_DATA_USAGE_RESPONSES:PSL_USER_INTERACTION:DATA_USAGE_COLLECTION_PURPOSE",
+      "response_id": "PSL_ANALYTICS",
+      "before": "",
+      "after": "true",
+      "basis": "Adds gameplay/session/tutorial/replay measurement; existing functionality/security purposes retained"
+    }
+  ],
+  "checks": {
+    "rows_preserved": 782,
+    "existing_nonempty_answers_preserved": 28,
+    "response_values_added": 11,
+    "removed_answers": 0,
+    "other_columns_changed": 0,
+    "duplicate_question_response_keys": 0,
+    "csv_roundtrip": "pass",
+    "original_hash": "matches coordinator export"
+  },
+  "source_hashes": {
+    "scripts/utilities/game_config.gd": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+    "scripts/utilities/telemetry.gd": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1",
+    "scripts/save/settings_manager.gd": "1e6b209e141edc6135a42e5510cc434226d06d1b0c696063c47ecdb867a0da4e",
+    "tools/release/native_release.py": "063dc0d42edbc1a371c1d7b85a330f5a07b6db848f654a121cdd780fc60ecf95",
+    "tools/release/native_release.json": "aa44d1f7570471aa89a5303edadd2aa7b49c9af2a0766da126c87863e0250467",
+    "web/native/delete-data.html": "ba7b2c248bb5b95aa75f37e39e45e957ad01a0d6c354b30ce3b31236eb268adf",
+    "web-host/src/analytics.js": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+    "scripts/network/feedback_client.gd": "f6b98188f90f6614f7bbf76130d0af0fef70b7d112b07e5c77aa0395528353ec"
+  },
+  "android_audit": {
+    "accounts": "No accounts remains correct for inspected Android source: GameConfig.native_accounts_enabled requires ios; native_release.py rejects accounts_enabled on non-ios; config free_offline_mvp, no Android accounts flag. Preserve outside-app accounts false. Verify final Android package follows this recipe.",
+    "commerce": "No purchase-history addition: free_offline_mvp disables native commerce; dormant product list/backend hooks do not mean Android collects purchases. Revisit if release edition changes.",
+    "sdk": "Release prepare omits deferred SDK prefixes and disables GooglePlayBilling editor plugin for free_offline_mvp. This is source/recipe evidence, not final AAB inventory or runtime proof. Inspect merged manifest/DEX/dependency inventory and traffic of final signed package before activation.",
+    "native_analytics": "Telemetry requires analytics/native_enabled, defaults false if absent. Native consent initially Off, install ID only retention. This CSV describes intended activated build; source default alone is not activation proof.",
+    "deletion": "Preserve DATA_DELETION_YES and existing URL. Google asks whether a deletion REQUEST mechanism exists; dedicated email is acceptable. Current page supplies support@waddlewars.io and review process for support/leaderboard/account requests. No Android account-creation assertion needed. Off only removes local ID/stops future sends. Existing server events expire35days, cohort90days after last activity; not all data automatically removed90days after collection. Do not select DATA_DELETION_NO_AUTO_DELETED. Analytics-specific identification/handling instructions are missing from deletion page; coordinator should update notice/support procedure without promising impossible lookup after ID is discarded.",
+    "sharing": "No new Shared selections. Inspected telemetry sends only to first-party waddlewars.io and publisher D1; Google cloud-hosting service-provider exception fits this design, supported by Cloudflare DPA for Customer Content. No general anonymization claim. Final deployed bindings/logging/destinations and applicable account terms must confirm provider-only use; unknown downstream SDK transfers cannot be covered by this source inference.",
+    "encryption": "Existing true retained; telemetry and feedback constants use HTTPS. Final artifact/SDK and endpoint transport verification remain necessary; no broad new certification."
+  },
+  "preserved_categories": [
+    "Email address",
+    "Approximate location",
+    "App interactions",
+    "Other user-generated content"
+  ],
+  "not_added": [
+    "Purchase history",
+    "User IDs",
+    "Crash logs",
+    "Advertising purposes",
+    "Account management",
+    "Families badge",
+    "Independent security review"
+  ],
+  "required_release_checks": [
+    "Verify final Android SDK/permissions/network inventory matches free edition and contains no unreviewed data recipient",
+    "Confirm actual provider processing and deployed telemetry destinations support no-sharing treatment",
+    "Publish analytics-specific privacy/deletion instructions and establish support handling for identifiers that can and cannot be located",
+    "Coordinator previews imported full CSV and verifies persisted answers before native analytics activation; preserve all currently distributed Play versions in scope"
+  ],
+  "sources": [
+    "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "https://www.cloudflare.com/cloudflare-customer-dpa/"
+  ],
+  "cleanup": "Only assigned google-merged.csv and google-merge-review.json written; no browser, engine, cloud, store, source or credential mutations."
+}

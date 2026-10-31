@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-25T00:18:38.085144+00:00",
+  "status": "both_clips_verified",
+  "clips": [
+    {
+      "name": "One-more-fish",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+      "sha256": "8710fce58f4c2144a25fd4f58181ffa241b80f5d89935fe99debed5db453fd39",
+      "bytes": 6199656,
+      "duration": 12.1,
+      "width": 540,
+      "height": 960,
+      "fps": "30/1",
+      "codec": "h264",
+      "decode": "pass",
+      "audio": "silent",
+      "task": "M03",
+      "scheduled_date": "2026-10-27",
+      "status": "prepared_verified_not_published",
+      "title": "One more fish is a terrible idea 🐧 | Waddle Wars: Penguin Panic #Shorts",
+      "source_build": "web-20261024-55941c393525",
+      "visual_review": "Decoded sequence sampled every second plus original contact sheets and full-size opening/end card inspected. Latest gold-blue fish, left/center/right lanes, readable HUD, no loading screen or bad crop. Natural movement, silent.",
+      "editing": "One visible hard cut across capture gap; no gameplay speed changes. Two-second end card.",
+      "description": "A whole lane of fish. A penguin with absolutely no self-control. 🐧\n\nWaddle Wars: Penguin Panic\nGet the game:\niPhone & iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars\nPlay free in your browser: https://play.waddlewars.io/\n\nFootage: current web version. Mobile versions may differ. Edited gameplay highlights.\n#WaddleWars #PenguinPanic #MobileGaming #IndieGame"
+    },
+    {
+      "name": "This-route-cost-two-hearts",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "bytes": 9372430,
+      "duration": 19.633333,
+      "width": 540,
+      "height": 960,
+      "fps": "30/1",
+      "codec": "h264",
+      "decode": "pass",
+      "audio": "silent",
+      "task": "M04",
+      "scheduled_date": "2026-10-30",
+      "status": "prepared_verified_not_published",
+      "title": "This route cost two hearts 🐧 | Waddle Wars: Penguin Panic #Shorts",
+      "source_build": "web-20261024-55941c393525",
+      "visual_review": "Decoded sequence sampled every second plus original contact sheets and full-size opening/end card inspected. Latest gold-blue fish, left/center/right lanes, readable HUD, no loading screen or bad crop. Natural movement, silent.",
+      "editing": "One visible hard cut across capture gap; no gameplay speed changes. Two-second end card.",
+      "description": "Three hearts, a tempting route, and two very expensive mistakes. 🐧\n\nWaddle Wars: Penguin Panic\nGet the game:\niPhone & iPad: https://apps.apple.com/app/id6818416048\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars\nPlay free in your browser: https://play.waddlewars.io/\n\nFootage: current web version. Mobile versions may differ. Edited gameplay highlights.\n#WaddleWars #PenguinPanic #MobileGaming #IndieGame"
+    }
+  ],
+  "capture_fix": {
+    "timeout": "Replaced long blocking event wait/large batch with nonblocking readEvents(timeoutMs=0), batches of three, four-second processing chunks, 60-second execution envelope. Append timing.ndjson per original frame. Successful recording call completed in 18.4 seconds.",
+    "state_binding": "REPL helper closure retained prior path/array across reassignment. All second-run originals safely appended to first source directory. Use one mutable recorder state object or pass state explicitly, never reassign free variables captured by persistent helper.",
+    "source": "qa_shots/marketing-pilot/next-clips/take-fish-r2/timing.ndjson",
+    "first_run_frames": "0..540; final first clip trimmed to 10.067 seconds of corrected source",
+    "second_run_frames": "544..1422",
+    "excluded": "541..543 residual frames between takes; source retained",
+    "gap_policy": "Final first clip excludes all late poor-cadence material; one3.390s missing interval cut. Second clip one0.682s missing interval cut. Other original frame durations retained."
+  },
+  "M04_adjustment": "Planned last-second escape replaced with truthful two-hearts-lost hook; no escape/success fabricated.",
+  "reddit_candidates": "docs/marketing/reddit-candidates-20261024.json",
+  "browser": "Screencast stopped successfully after both runs. Chrome extension disconnected afterward; native control reported user changed app. Own capture tab cleanup pending until control available; no owner tabs intentionally closed.",
+  "archive": "Unique source originals and final evidence retained locally; verified Drive preservation pending.",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/take-fish-r2/review.mp4",
+        "bytes": 8987577,
+        "sha256": "49e4cff52bbeeee51d922b08bc431189fc08bfe8309a1db44c3fe517e6612bc0"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/take-fish-r2/contact.jpg",
+        "bytes": 100410,
+        "sha256": "f2c7f319849b7d1c80a5bb92c6e9d6e2297657bd44d94ef91702c99f898f8836"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/fish.mp4",
+        "bytes": 8291550,
+        "sha256": "1ea00d40eb61c0b58fdb3ca25f8002335ea0b40e99ac2e511d0840f3b0bb67ff"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/survival.mp4",
+        "bytes": 10235514,
+        "sha256": "a3a160cdcad0174d0046914845242a0ef053910b64a1915f52b8a1ba0a8e1e63"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/fish-contact.jpg",
+        "bytes": 89225,
+        "sha256": "9aebb62ae2172603d2f5639798d2569bc3dfd328fdbef6639d26c54a1c8e3235"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/survival-contact.jpg",
+        "bytes": 109871,
+        "sha256": "6395c9d160565a274c2321cfea9ba9b62b193f3a5ff42e62f3a5890e13e8ecc8"
+      }
+    ],
+    "free_before_bytes": 28212269056,
+    "free_after_bytes": 28241035264,
+    "actual_available_space_delta_bytes": 28766208,
+    "retained": "1423 source frames and incremental timing; final clips/QA images; concat/filter/encoding recipes; historical sources. No unique originals deleted. No new full restore, backup or build.",
+    "whole_batches_pending": "Older current-frames, take2, next-clips rejected/partial originals pending verified Drive preservation; not eligible for deletion."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "assignment": "WW-REL-FOUNDER-BINDING",
+  "revision": "r1",
+  "created_utc": "2026-10-21T16:02:17.851543+00:00",
+  "status": "frozen_host_checks_passed_engine_checks_pending",
+  "retained_baseline": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project",
+  "before_binding_maps": [
+    {
+      "map": "binding.source_sha256",
+      "entries": 20,
+      "mismatches": [
+        "scripts/characters/penguin_visual.gd"
+      ]
+    },
+    {
+      "map": "binding.reference_sha256",
+      "entries": 5,
+      "mismatches": []
+    },
+    {
+      "map": "Candidate.SOURCE_SHA256",
+      "entries": 11,
+      "mismatches": [
+        "scripts/characters/penguin_visual.gd"
+      ]
+    }
+  ],
+  "reviewed_source_delta": {
+    "path": "scripts/characters/penguin_visual.gd",
+    "before_sha256": "b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e",
+    "after_sha256": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+    "exact_diff": "--- r6/scripts/characters/penguin_visual.gd\n+++ accepted/scripts/characters/penguin_visual.gd\n@@ -1534,7 +1534,8 @@\n \t# Legacy direct setup and CROWD stay on cached low-cost procedural geometry.\n \t# Authored contract-budget LOD0 is reserved for HERO/RACER/GHOST looks;\n \t# distant racers additionally use render-role visibility ranges below.\n-\tif not use_authored_backend_for_qa or disable_authored_backend_for_tests \\\n+\tif not HeroPenguinRig.authored_qa_resources_allowed() \\\n+\t\t\tor not use_authored_backend_for_qa or disable_authored_backend_for_tests \\\n \t\t\tor (not _setup_look_in_progress or _look == null\n \t\t\tor _look.render_role == CharacterLook.RenderRole.CROWD):\n \t\treturn\n@@ -1575,6 +1576,8 @@\n ## Small injection seam for missing/invalid asset lifetime tests. Ordinary\n ## callers retain the same registered wrapper path and ResourceLoader cache.\n func _instantiate_authored_backend() -> Node3D:\n+\tif not HeroPenguinRig.authored_qa_resources_allowed():\n+\t\treturn null\n \tif not ResourceLoader.exists(AUTHORED_HERO_SCENE_PATH):\n \t\treturn null\n \tvar packed := load(AUTHORED_HERO_SCENE_PATH) as PackedScene\n",
+    "review": "Exactly two entry guards protect the deferred legacy AuthoredHeroPenguin QA backend. Reviewed runner backend, geometry, material, cadence, apparel and trail code unchanged. Hero guard allows debug/editor only without release_runner_art_only; no guard bypass added.",
+    "guard_definition": {
+      "path": "scripts/characters/hero_penguin_rig.gd",
+      "sha256": "022de8868a38945f0560f90516df8febb8b7a9901dc683996fee9fada88b6a17"
+    }
+  },
+  "binding_changes": [
+    "Candidate.SOURCE_SHA256 penguin_visual.gd pin",
+    "JSON source_sha256 penguin_visual.gd pin",
+    "JSON exact tools/qa/founder_candidate.gd digest after that sole literal change"
+  ],
+  "before_preservation": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/art_src/commerce/founder_candidate_v1.json",
+      "sha256": "b45d46fe3871201eeb2969af89e9191f376403bd244289d98a67bc729c9fc3ed",
+      "verified_byte_identical_to_before_edit": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-project/tools/qa/founder_candidate.gd",
+      "sha256": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+      "verified_byte_identical_to_before_edit": true
+    }
+  ],
+  "source_sha256_after": {
+    "assets/art/characters/runner_penguin_v1.glb": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "assets/art/characters/runner_penguin_v1.json": "e4bc51071f6725b2e89e7c6c9354cf090a76133c54e033375394a5ce8cd36dd1",
+    "scripts/characters/reviewed_runner_penguin.gd": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6",
+    "scripts/characters/reviewed_penguin_gait.gd": "8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c",
+    "scripts/characters/reviewed_penguin_variants.gd": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+    "scripts/characters/penguin_apparel.gd": "ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3",
+    "scripts/characters/penguin_visual.gd": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+    "scripts/characters/trail_effect.gd": "89d004bff2d6af871e8c19cccf245d9b12d9215c806bfe74719cc2666846e232",
+    "scripts/art/character_look.gd": "cd73df13e4811fba6fa5a88e887524363046d0b55e4af9056cc1cdf1304a5d33",
+    "scripts/runner/runner_player.gd": "d069433988aacea3af242c94ab40db8b1d4e402995cbdfa975104d12dcd52336",
+    "scripts/runner/runner_game.gd": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+    "scripts/runner/runner_camera_composition.gd": "a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd",
+    "scripts/characters/runner_penguin_post_import.gd": "8f8a12647d1d71ddfedf211859cc108b2a87b6296fee6e708ff5e8e67c6918e9",
+    "tools/qa/founder_candidate.gd": "a395364ca697238bc554925e97a30b833299475ff740de39b0677405e85c7276",
+    "art_src/commerce/trail_founder_particle_game_v1.webp": "f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173",
+    "data/art/runner_penguin_waddle_v6.tres": "43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34",
+    "scripts/characters/runner_surface_post_import.gd": "f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c",
+    "tools/qa/founder_candidate_preview.gd": "2b3c261a5ba401bf63929cb6dca3e3db405986309d88cc93ea6584dc8d93896a",
+    "tools/qa/founder_candidate_browser.gd": "73d470821897a41d0f88358c0571fb0f931011f678d11eedce5b20aabec2988b",
+    "assets/shaders/penguin.gdshader": "c26644e55286d1d31a77120d03d051a106de5dfcaecb68c54c3701735b3da7c0"
+  },
+  "reference_sha256_unchanged": {
+    "art_src/commerce/founder_penguin_portrait_source_v1.png": "3741b029871fd41170678bc5ca38d9fcc16915016c39e8b28cb72a853081d40e",
+    "art_src/commerce/founder_trail_particle_source_v1.png": "3fbd1a4a37afe90892b155f1f97d026c06e1a6968bcfe76c08c4652da153a56f",
+    "art_src/commerce/founder_pack_asset_brief.md": "3001ea2fa9597b2aefc02d85e4decea6aaa0026a74f638beddc7fc27eccf38ef",
+    "tools/art/build_penguin_rear_surface_v3.py": "8d22cceb91c3d5dd3196581464f61c73258e05bcd83c9a22e56589ec04afd26d",
+    "tools/art/build_penguin_rear_blockout.py": "b88422d896d3a57efe062e003035c4480bd3f7bc1cdbb16481470ca98cbc8a5d"
+  },
+  "gates_unchanged": {
+    "candidate_only": true,
+    "production_ready": false,
+    "owner_motion_approval": false,
+    "owner_visual_approval": "pending",
+    "front_portrait_fidelity_proven": false,
+    "billing_activation": "not authorized by this binding repair",
+    "hash_validation_and_import_policy": "unchanged strict guards"
+  },
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/founder_candidate_v1.json",
+      "before_sha256": "b45d46fe3871201eeb2969af89e9191f376403bd244289d98a67bc729c9fc3ed",
+      "after_sha256": "e78734e835a44ce4dfc292caaa8d8d968da949c9d9831b687c274c693a2053ba"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/founder_candidate.gd",
+      "before_sha256": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+      "after_sha256": "a395364ca697238bc554925e97a30b833299475ff740de39b0677405e85c7276"
+    }
+  ],
+  "exact_assignment_diff": "--- a/art_src/commerce/founder_candidate_v1.json\n+++ b/art_src/commerce/founder_candidate_v1.json\n@@ -21,14 +21,14 @@\n     \"scripts/characters/reviewed_penguin_gait.gd\": \"8b23fdff943797d6bf36561fb8d0513c3a68ac0ccfeab82ca89231f02562653c\",\n     \"scripts/characters/reviewed_penguin_variants.gd\": \"65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd\",\n     \"scripts/characters/penguin_apparel.gd\": \"ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3\",\n-    \"scripts/characters/penguin_visual.gd\": \"b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e\",\n+    \"scripts/characters/penguin_visual.gd\": \"f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e\",\n     \"scripts/characters/trail_effect.gd\": \"89d004bff2d6af871e8c19cccf245d9b12d9215c806bfe74719cc2666846e232\",\n     \"scripts/art/character_look.gd\": \"cd73df13e4811fba6fa5a88e887524363046d0b55e4af9056cc1cdf1304a5d33\",\n     \"scripts/runner/runner_player.gd\": \"d069433988aacea3af242c94ab40db8b1d4e402995cbdfa975104d12dcd52336\",\n     \"scripts/runner/runner_game.gd\": \"24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada\",\n     \"scripts/runner/runner_camera_composition.gd\": \"a535b61f6840bc6abeb183b21888943cd98923ad2702a0febb45c028b8c350dd\",\n     \"scripts/characters/runner_penguin_post_import.gd\": \"8f8a12647d1d71ddfedf211859cc108b2a87b6296fee6e708ff5e8e67c6918e9\",\n-    \"tools/qa/founder_candidate.gd\": \"1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354\",\n+    \"tools/qa/founder_candidate.gd\": \"a395364ca697238bc554925e97a30b833299475ff740de39b0677405e85c7276\",\n     \"art_src/commerce/trail_founder_particle_game_v1.webp\": \"f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173\",\n     \"data/art/runner_penguin_waddle_v6.tres\": \"43c4de6c6695668b88abfe8360e2486035b8ba8b36aad9ce4625b9c8c4031a34\",\n     \"scripts/characters/runner_surface_post_import.gd\": \"f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c\",\n--- a/tools/qa/founder_candidate.gd\n+++ b/tools/qa/founder_candidate.gd\n@@ -23,7 +23,7 @@\n \t\"scripts/characters/runner_surface_post_import.gd\": \"f291629ebc59dab033697a54e16be4a38f3585e7bb37be7e4e806cd60730518c\",\n \t\"scripts/characters/reviewed_penguin_variants.gd\": \"65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd\",\n \t\"scripts/characters/penguin_apparel.gd\": \"ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3\",\n-\t\"scripts/characters/penguin_visual.gd\": \"b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e\",\n+\t\"scripts/characters/penguin_visual.gd\": \"f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e\",\n \t\"scripts/characters/trail_effect.gd\": \"89d004bff2d6af871e8c19cccf245d9b12d9215c806bfe74719cc2666846e232\",\n \t\"scripts/art/character_look.gd\": \"cd73df13e4811fba6fa5a88e887524363046d0b55e4af9056cc1cdf1304a5d33\",\n }\n",
+  "diff_sha256": "365d5d6b7145acb222edb61386fcd67c1c8bbe1229d247ce6e19a1d6674bc193",
+  "checks": [
+    {
+      "name": "founder_candidate_export host contracts",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/qa -p test_founder_candidate_export.py",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "observed_duration_seconds": 0.165
+    },
+    {
+      "name": "Actual checkout validate_source plus strict Candidate.SOURCE_SHA256 and reference checks",
+      "source_entries_passed": 20,
+      "candidate_literal_entries_passed": 11,
+      "reference_entries_passed": 5,
+      "normalized_import_policy": "passed",
+      "candidate_only": true,
+      "production_ready": false,
+      "exit_code": 0
+    },
+    {
+      "name": "git diff --check for exact two owned files",
+      "exit_code": 0
+    }
+  ],
+  "engine_cases_run": 0,
+  "cleanup": "None; no engine, browser, build, runtime, tests, warm project or saves changed.",
+  "updated_utc": "2026-10-21T16:02:52.490266+00:00",
+  "remaining": "Coordinator runs founder_candidate and founder_candidate_browser against updated QA source; no engine results claimed by worker."
+}

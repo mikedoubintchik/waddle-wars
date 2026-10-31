@@ -1,0 +1,93 @@
+{
+  "status": "both_stores_submitted_review_pending",
+  "version": "1.2.0",
+  "build": 52,
+  "source_sha256": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+  "validation": {
+    "release_tool_tests": {
+      "pass": 720,
+      "skip": 0,
+      "log": "release-tests-r2.log"
+    },
+    "retention_tests": {
+      "pass": 41,
+      "skip": 0
+    },
+    "reused_game_checks": {
+      "platform": 328,
+      "graphics": 231,
+      "changed_views": 32,
+      "retained_views": 102,
+      "pending_views": 0
+    },
+    "native_scope": {
+      "signed_package_checks": "Required for both platforms; Android and iOS passed",
+      "runtime_replay": "Not required: native SDK/plugin/auth/billing boundaries unchanged; owner browser/Godot-first policy applies. Shared graphics already reviewed at representative sizes. No physical-device claim."
+    }
+  },
+  "apple": {
+    "version_id": "df4d48d6-e9af-43e5-993a-4dd1f9aa6054",
+    "releaseType": "AFTER_APPROVAL",
+    "metadata_verified": true,
+    "uploaded": true,
+    "build_id": "a4a322f8-b8c7-42b0-afc4-1f5c76910c9c",
+    "build_state": "VALID",
+    "attached": true,
+    "screenshots": "all3sets COMPLETE; refreshed gameplay, unique Duo scenes retained",
+    "preview": "COMPLETE; obsolete49 preview removed",
+    "submitted": true,
+    "review_id": "0681436a-bf36-4829-b7b6-e305346e0e0f",
+    "review_state": "WAITING_FOR_REVIEW",
+    "version_state": "WAITING_FOR_REVIEW",
+    "submission_readback": "apple52-submission-readback.json"
+  },
+  "google": {
+    "production_version_code": 52,
+    "track_status": "completed",
+    "commit": "google52-committed.json",
+    "readback": "google52-production-readback.json",
+    "review_visibility": "API commit requested review; completed track does not by itself prove public rollout"
+  },
+  "retention_exception": "retention-exception.json",
+  "remaining": [
+    "External store review and rollout"
+  ],
+  "android": {
+    "state": "production_committed_and_read_back",
+    "artifact_sha256": "f8ec3f703bdd57035b2470e4a492a500b46096749900b33456931bd94b504841",
+    "source_sha256": "aed209147041806ee5cf038a0fc9e83fde307347018ba780521efa0758524352",
+    "upload_receipt": "android52-upload.json",
+    "submitted": true
+  },
+  "ios_attempts": [
+    {
+      "attempt": 1,
+      "result": "prepare passed; export blocked before import: compiled WaddleStoreKit missing from web-focused snapshot",
+      "correction": "Restored exact compiled51 plugin after verifying all binaries and native source hashes against frozen source and engine lock",
+      "preserved": "ios-graphics12-b52/candidate-missing-plugin-r1",
+      "reconciled": true
+    },
+    {
+      "attempt": 2,
+      "result": "Godot import/export succeeded; metadata guard rejected5new texture .import files",
+      "correction": "Added12generated import/UID inputs explicitly; reused imported cache; original assets unchanged"
+    },
+    {
+      "attempt": 3,
+      "result": "export integrity passed; archive output directory prerequisite missing",
+      "correction": "Created owned0700 archive directory; continuedarchive only, no repeated export"
+    }
+  ],
+  "ios_artifact": {
+    "sha256": "9f5483a9c0ce9c78c3aee2a67c22725f2658bdbbda04e774eda167e6c25ea2be",
+    "source_sha256": "471e4e7af884c9a369ceb78bb6d390e01085c694bd266041062bc01b736bad28",
+    "state": "ios_ipa_verified_offline"
+  },
+  "continuation": {
+    "automation_id": "continue-waddle-wars-iteration",
+    "status": "DELETED_AFTER_VERIFIED_SUBMISSION",
+    "bounded_activations": 12,
+    "cadence_minutes": 5,
+    "stop_after_verified_apple_submission": true
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "status": "initialized",
+  "initialized_utc": "2026-10-25T15:34:50.807480+00:00",
+  "tracked_outputs": [
+    {
+      "platform": "android",
+      "role": "current",
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51",
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/receipt.json",
+      "receipt_sha256": "fba5a3cf35c10ac6e5f939ebd15861da44c7043a271b00550bc1dcba048af087",
+      "observed_state": "android_upload_artifact_verified_offline",
+      "root_identity": [
+        16777234,
+        258779804,
+        16832,
+        1792909483153422850,
+        1792909483153422850
+      ]
+    },
+    {
+      "platform": "android",
+      "role": "fallback",
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/receipt.json",
+      "receipt_sha256": "1d06a16f0c680d86ebb1a072ff5ddb1efeb1b1ce8de2be169deaf081958231bb",
+      "observed_state": "android_upload_artifact_verified_offline",
+      "root_identity": [
+        16777234,
+        258586819,
+        16832,
+        1792904341697630742,
+        1792904341697630742
+      ]
+    },
+    {
+      "platform": "ios",
+      "role": "current",
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51",
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/ipa-invocation.json",
+      "receipt_sha256": "362737f2054310ba8ed1f88ee605b8409f9be87a1c0c4f06a7d57d441822573d",
+      "observed_state": "ios_ipa_verified_offline",
+      "root_identity": [
+        16777234,
+        258815703,
+        16832,
+        1792910150863220347,
+        1792910150863220347
+      ]
+    },
+    {
+      "platform": "ios",
+      "role": "fallback",
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+      "receipt_sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66",
+      "observed_state": "ios_ipa_verified_offline",
+      "root_identity": [
+        16777234,
+        258629194,
+        16832,
+        1792905490330472262,
+        1792905490330472262
+      ]
+    },
+    {
+      "platform": "web",
+      "role": "current",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2",
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/candidate-artifacts.json",
+      "receipt_sha256": "44aa90632d45a97d0731018af1b816e42d70d1a3d0f406e301f3b071cba92622",
+      "observed_state": "web-20261025-94074ceb2eba",
+      "root_identity": [
+        16777234,
+        258566502,
+        16877,
+        1792903185025551011,
+        1792903185025551011
+      ]
+    },
+    {
+      "platform": "web",
+      "role": "fallback",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate",
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/candidate-artifacts.json",
+      "receipt_sha256": "4a789e18ce7e7a6c5d24bb1167ba6f50803fa27cac8b255f5d22a6c8814d3636",
+      "observed_state": "web-20261024-55941c393525",
+      "root_identity": [
+        16777234,
+        257601402,
+        16877,
+        1792885207060607460,
+        1792885207060607460
+      ]
+    },
+    {
+      "platform": "qa",
+      "role": "current",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024",
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/manifest.json",
+      "receipt_sha256": "918f839eb40c15c816b07674bb16ee6668c7e36f2c7661590f3dad94ec464187",
+      "observed_state": "retained_accepted_gallery_from_prior_verified_cleanup",
+      "root_identity": [
+        16777234,
+        258466111,
+        16877,
+        1792903554408197408,
+        1792903554408197408
+      ]
+    },
+    {
+      "platform": "qa",
+      "role": "fallback",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit",
+      "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery/manifest.json",
+      "receipt_sha256": "b6601481113b1c6d66106abdd9558b0dc48f3a483c0349eed2df250bb105ad6a",
+      "observed_state": "retained_accepted_gallery_from_prior_verified_cleanup",
+      "root_identity": [
+        16777234,
+        257323637,
+        16877,
+        1792868036105065958,
+        1792868036105065958
+      ]
+    }
+  ],
+  "note": "Initial registration only; no batch executed, artifacts deleted, or cleanup falsely claimed. Existing immutable release receipts remain historical."
+}

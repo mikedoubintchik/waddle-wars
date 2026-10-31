@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "assignment": "WW-HANGER-PHONE-REVIEW",
+  "revision": "r1",
+  "reviewer": "/root/home_nav_review",
+  "reviewed_at": "2026-10-24T05:59:38.570946+00:00",
+  "accepted": true,
+  "views_reviewed": 33,
+  "unique_images": 28,
+  "runtime_inventory_fingerprint": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+  "export_source_fingerprint": "b1780bfa9e04c13116b6b23cd31fa90a3a1c84e818e1d0c441c416b38dd936b6",
+  "source_file": {
+    "path": "scripts/ui/customize_premium.gd",
+    "sha256": "3d85816129d579248c321344f68471888c78ec88d9670372d03433fa23b1a527"
+  },
+  "build_pack_sha256": "5e632c319f6272db5ee775e760087d15820c863decf6327e47b5782d35771141",
+  "reference": {
+    "path": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+  },
+  "method": "Inspected2 key originals and same-route prior originals directly. Inspected all28 unique full430x932 originals on7 native-resolution review sheets (430px per view, no downscaling) and all28 same-route prior/current footer pairs at native430px width.5 byte-identical duplicate routes inherit exact inspected image. Compared icon weight/proportions and Reset with previously inspected full desktop Reset reference.",
+  "findings": [
+    "Hanger now has materially clearer weight and larger size matching reference direction; navy outline remains crisp.",
+    "Capsule retains original top/bottom and height. No new upward or downward panel expansion observed.",
+    "One-item, two-item and Equipped Outfit states retain readable heading/helper, no clipping or icon/text overlap.",
+    "Reset remains clearly visible at trailing edge with opaque ivory inset; screenshot validates layout only, not a new input test.",
+    "Header and other page regions retain existing layout; no material hanger-induced regression observed."
+  ],
+  "known_limits": [
+    "Actual evidence is Chrome touch emulation at430x932/800x1733 logical, not physical-phone evidence.",
+    "Desktop reference adapts responsively: phone retains existing thumbnail-only carousel and centered two-line footer.",
+    "Initial customize/insufficient/trails captures retain a temporary beanie preview absent in previous batch; resulting hero/count differences labeled. Later category/body cases include idle Equipped Outfit coverage.",
+    "No runtime, tests, engine, browser, billing or release actions performed by reviewer."
+  ],
+  "validation_errors": [],
+  "captures": [
+    {
+      "route": "customize",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/customize.jpg",
+      "sha256": "2ed209a7fae5ef9504b4bb723c186b97e6790052b0c24803915b727220458859",
+      "sidecar_sha256": "b11e72a0fae1d6497c55609282581a2ffcd0b0b849bebc9cb52278f7a8134ac4",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/customize.jpg",
+      "prior_sha256": "f2a5890804f252e16f38dbf511f02fb3e1236883fd8273e1c9a9c730dadc4c83",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge. Preview fixture differs from prior: beanie persists, so selected preview count/hero differs; not a hanger-induced layout regression."
+    },
+    {
+      "route": "customize_insufficient",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/customize_insufficient.jpg",
+      "sha256": "66297dd30922bac1146c135acce412a16ac8bee7cf84d77634ce04a79882b1a8",
+      "sidecar_sha256": "1333843b70f07cd5ad509f934254f7a6f457e2d285c1607666faa31f793bcea3",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/customize_insufficient.jpg",
+      "prior_sha256": "93eb68a16776826df793c29fc41abb5eb237472f2f93116f305dedd60afa9378",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge. Preview fixture differs from prior: beanie persists, so selected preview count/hero differs; not a hanger-induced layout regression."
+    },
+    {
+      "route": "customize_trails",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/customize_trails.jpg",
+      "sha256": "202f7de5e991cf34f2525115598402ea0613a427c1fe9afb75415690e28dbc12",
+      "sidecar_sha256": "e297b0f9f8addd26383de517915d40703101d3fd11664488fae91e22ecb3eb21",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/customize_trails.jpg",
+      "prior_sha256": "4b0d5bd866d7fc88fbe1d8d0fc05e74ea2b4a43160c02b4edd07b4b8447a5151",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge. Preview fixture differs from prior: beanie persists, so selected preview count/hero differs; not a hanger-induced layout regression."
+    },
+    {
+      "route": "equipment_body_adelie",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "3e62d8643ac07aa7f6ca7d7ac9f11e5233317779dbe293011b63657e5fbd9fad",
+      "sidecar_sha256": "4c255e4cbf8586d3b3bc2b3b34eafb6f829ed6bea92ddceb08433e4c09ca76e4",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_adelie.jpg",
+      "prior_sha256": "c6e8df17c65de4e35b50a2e3eb0c3ef6c3bd217afad82f87e7ad0a64f2843ba0",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_chinstrap",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "44cfe50a692752fa82c2c81b05417bef8588673042eb3f448c03cac22d9bf1ce",
+      "sidecar_sha256": "966b1d3ccb61f906068074ce155faf4b226217872a85846bbf92f23503212770",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_chinstrap.jpg",
+      "prior_sha256": "93eb68a16776826df793c29fc41abb5eb237472f2f93116f305dedd60afa9378",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_classic",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "72a239763706aff7762e3f2b119bb0905d9a47c294faa07a2729cae7227c7c27",
+      "sidecar_sha256": "0fcc1b9a7025d5a3f924738e82e6beaec1903abb5b99e6e511ddd92b0358a460",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_classic.jpg",
+      "prior_sha256": "f2a5890804f252e16f38dbf511f02fb3e1236883fd8273e1c9a9c730dadc4c83",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_gentoo",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "01ffa81fea3e26e25575dc2cecefd5eeaedd1854a6ac2cade8aeaa0673acccb7",
+      "sidecar_sha256": "cd4418ea085077e27619671d8842365b91631fa441d20baab230c4b4e9312ab5",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_gentoo.jpg",
+      "prior_sha256": "4bf70bdcc624d0a002b18b2b69f2000e74b6d58204d57d127e2f2a30bbbbdf61",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_macaroni",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "2d5cea4c476d668120c0e13c11129b6a4f6380dd2e5f04210e8328af338f6ea6",
+      "sidecar_sha256": "bc2229d01a756be0685c08051de09da8326ea7fe3a61a34da43283b930ca629a",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_macaroni.jpg",
+      "prior_sha256": "137f8ea1441b5f64e15b20214d370c7158415eb38ee741d96b926af635e728ba",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_midnight",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "8a5f87f27e839d8c30aaa4b464723ce9d6027154da6f3ea794023abd6684f683",
+      "sidecar_sha256": "389cc89bb83c512313d221e93346c8c3008640f9b97d2a8e2a127d85256c1a3e",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_midnight.jpg",
+      "prior_sha256": "8319ef220f90cfe4e173bddf3f0ad087874bb056b10b065edde756c7f14ecf70",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_rockhopper",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "3c55432522931fc4bcc0cfbbed93ac4b69c730071aa4ff8a0b798ef6d5c591a9",
+      "sidecar_sha256": "47adec84e50c67d082f8201be419f49ae3dee854b31e41189d6e82fe6871f318",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_rockhopper.jpg",
+      "prior_sha256": "c0468e83c4f76a4022b197fa072ff47a9b8e9b14af5e54cd57788b87304e4aa5",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_body_snowy",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "d3b5d5306a16b6aa9f085ae95e848a8c073647d84366cbf26a6e4e1bd9b6ccde",
+      "sidecar_sha256": "42a1ed773cb056c15eb33ceecbba7d6ec7cf317adadd40ec7eecea23b6861932",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_body_snowy.jpg",
+      "prior_sha256": "665d17a147c11c28c3b8decf330d2b1604f76dcd362c62f808d3cb91fb5e8166",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_category_body",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_body.jpg",
+      "sha256": "72a239763706aff7762e3f2b119bb0905d9a47c294faa07a2729cae7227c7c27",
+      "sidecar_sha256": "bcecab8bf6b973adb78eb1582bbd8a969788d039c3054027374a3df1464ada09",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_category_body.jpg",
+      "prior_sha256": "f2a5890804f252e16f38dbf511f02fb3e1236883fd8273e1c9a9c730dadc4c83",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_category_goggles",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "745c6d74e209ad1edffd21c131f6fe910081e10cce3e6ee2be855df84c8b8f15",
+      "sidecar_sha256": "e69d39dc0ec1515522df3a22f8c21101d927e95a1cd09d57703e3cbfc295ea6d",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_category_goggles.jpg",
+      "prior_sha256": "cafb616f0f624d9d05c3796f7c847e9ecbae93a09eedac84790662973fd1117c",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_category_hat",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "d3b15469574d8bc9b20794e6a88b951ba359054fa95d54f4354bef44d4c43bc6",
+      "sidecar_sha256": "d90410790ec62b0ac3f75fece1e3e9366c2faa237771d0d055bda841fe433e84",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_category_hat.jpg",
+      "prior_sha256": "caf65cb5813c8f86715b794475b7325763d95658f352c9342f533a3c3663467b",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_category_scarf",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "4ece271d89a79177c14888222ea5e7df27e26220cbf6e272023ab1a5c906acd8",
+      "sidecar_sha256": "0e0baf271091ba6fa7e4de8370d9f2b7992a846c6730276b3aa653ee42d645b4",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_category_scarf.jpg",
+      "prior_sha256": "2344d87a4c13750c75d0284d3eaafb3a7f8ef2709b2f0180edad441c1cf5d687",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_category_trail",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "9d234be7e5bf959b69e1c22f4346e371b299a29187041b6787e3bde937fa3a99",
+      "sidecar_sha256": "f251f5a29373774c07f918a5f0b35d44d9c44c868957d71fa91054b8f3effcf9",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_category_trail.jpg",
+      "prior_sha256": "19360c62333d1d23d237a1517535bde3d922ebba61a3051b3e3fc34b80e0b37e",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_goggles_aviator",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "347f0848c5440dc3a5541575603a4fafdc552423a6cc41e00fc116ee312cb3d7",
+      "sidecar_sha256": "a4b8ea24126b634da714c4c03c3a68f0014533ee3686abd1676653ded8a7727f",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_goggles_aviator.jpg",
+      "prior_sha256": "cc2b633ba46593de502ee7774ddb939b64e06e9dff9124ebb8c6c0de9d17ccd4",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_goggles_none",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "745c6d74e209ad1edffd21c131f6fe910081e10cce3e6ee2be855df84c8b8f15",
+      "sidecar_sha256": "b2291be67f19ca1b80e51f4a4d0dcefb23c4b2f351b593b0a0ad14f86d9a9587",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_goggles_none.jpg",
+      "prior_sha256": "cafb616f0f624d9d05c3796f7c847e9ecbae93a09eedac84790662973fd1117c",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_goggles_ski",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "a95508887622659e84c209df8844033d397f5672c5b15c887b5b0c736229c214",
+      "sidecar_sha256": "19313cc2cf129205026a3620f6e7c837f93d251b41b773374fa5413cfbb35fe5",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_goggles_ski.jpg",
+      "prior_sha256": "e957e5093c6d1558225585d91f6499cd78b81971d8eb6d9ff4628af738d5ea61",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_hat_beanie",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "7e00dfe4164e234e783e84fa951fd6408f98e0daa0dd59878cb4e671e9d391bd",
+      "sidecar_sha256": "77374a8f6493a51ba835ce6db241e9a5588f31a307d45194ddcf8c6306d311d3",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_beanie.jpg",
+      "prior_sha256": "ed93c3655bcd3182de4bba5596016f9e87cd480d234e0fff622299ae72afee92",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_hat_crown",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "6912c361dab7fe84def23a3ef7ed1c8d00c92102ae17f1e15810e8b6863de0ba",
+      "sidecar_sha256": "8695186d6770b333465146c98477b1e472cdb676024a2d2a18e1c7c544fde13c",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_crown.jpg",
+      "prior_sha256": "57b2a5a8a073788772e7a0ea022a5a351f1a0cb9267428c4f8c69f50e5a245bb",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_hat_earwarmers",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "dd1fdf86d86d1f10f8bc97b16783a71b30b133f7bf038bfb5b693c318ef5c83a",
+      "sidecar_sha256": "ef8173de9d3c47383ea05c7742a71d7ae8f299bdd04a2188a22f69c464e4dc59",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_earwarmers.jpg",
+      "prior_sha256": "8c4d411d4a24c66e4d21f7dd3a383e23a2a8e787410a8ba356554757de2fb47a",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_hat_headset",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "6bb1fe3d25ec878012cf5e1ead15ad7084147067fda05d329ced4a654db0a9ff",
+      "sidecar_sha256": "97eaac0dae460a1798799ff9f2915493c52192dea04f706978a2059e0c771acd",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_headset.jpg",
+      "prior_sha256": "62d5ac67823149931a6fbda5149364e675f2d9cc9bced39198caa29b575f8449",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_hat_none",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "d3b15469574d8bc9b20794e6a88b951ba359054fa95d54f4354bef44d4c43bc6",
+      "sidecar_sha256": "c6501e5fd6b1931e89aa351650f3ac3336759b0ffe3679b291acc871ee6f939e",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_hat_none.jpg",
+      "prior_sha256": "caf65cb5813c8f86715b794475b7325763d95658f352c9342f533a3c3663467b",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_scarf_bowtie",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "e089f4f14ebbf6d041d6141da1fc2b9f10e5975e2d23ebf406b324bf50660647",
+      "sidecar_sha256": "1bd39b7f54b10ab34d25320be0ba609445ccfa2b409ff6bd5626d28094105242",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_scarf_bowtie.jpg",
+      "prior_sha256": "39bc71aa648f0b679be8d34cc1867d364d568f0c57b8baef574be2f598ee90c5",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_scarf_none",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "4ece271d89a79177c14888222ea5e7df27e26220cbf6e272023ab1a5c906acd8",
+      "sidecar_sha256": "f9ac2fd2d2c0ea7287d298ce88d8f5cd8452e3d792f903f6ac13869023dba8f9",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_scarf_none.jpg",
+      "prior_sha256": "2344d87a4c13750c75d0284d3eaafb3a7f8ef2709b2f0180edad441c1cf5d687",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_scarf_rainbow",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "b2a2a57d81defe191720683d9518a3d7c3827634400b3261b5cd7c697008a8a1",
+      "sidecar_sha256": "9d7ac838987f7fcfed7b2c95470598c155fe3331f361417b9c2d695279e07701",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_scarf_rainbow.jpg",
+      "prior_sha256": "412808aa83c99e207b48c8aca9e4d1483c49991cd060818c57938a1bef382f70",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_scarf_red",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "f1975e76b645cced1f47a119a7711aca015e9100748039f1c57cbbafa6c4fedf",
+      "sidecar_sha256": "7b6977537cf297359251e2d7b635ea6e269b5ae33f3858c39f3a568ebce1605d",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_scarf_red.jpg",
+      "prior_sha256": "21947b8b8feef65272b7577d3feb4163441351aaabe014be1eb206f4239951af",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_trail_aurora",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "c27ca99f7d00483173c171e9ca3623c517a00e8727ed971af0923309cd35915a",
+      "sidecar_sha256": "12039594c849bc846dc8c39df2bb276eeea5bb8ceb0d69a08ccdc2b6bc0e5410",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_trail_aurora.jpg",
+      "prior_sha256": "4a79bc49809598c7fd44de386501286ae8b433686e57c29cbc4e406331fde13b",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_trail_fish",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "7b8d3736268f2e3ebb227b10666768aeb34b1ac5a84651cb45b6bb91abfef215",
+      "sidecar_sha256": "b0bcb4234dc13502f374d4b89f635ae18826cc03a10f9f616d8f6dbf41b4b804",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_trail_fish.jpg",
+      "prior_sha256": "af1b5c35c71f2a4d5b5fc5c836ad7c3fd4e9897e152faecfd31b18e43083a82c",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_trail_none",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "9d234be7e5bf959b69e1c22f4346e371b299a29187041b6787e3bde937fa3a99",
+      "sidecar_sha256": "9d845c8e4aa58a8d427197c7510de9d286866b4ccb368b9ea47fc42553bcc08c",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_trail_none.jpg",
+      "prior_sha256": "19360c62333d1d23d237a1517535bde3d922ebba61a3051b3e3fc34b80e0b37e",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_trail_rainbow",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "2b8bd5f72e4f57db74b8c73cebc09714349b5e0edd8ebcd6808f9422e1ab7f47",
+      "sidecar_sha256": "2d9944adfdca0373ad5585db952f655211d7881ac6f66886f565cf61f4c15868",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_trail_rainbow.jpg",
+      "prior_sha256": "18b79c058af716b7891452b44827fe7b982205063e2a6cc85e748305ebbb9ef8",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    },
+    {
+      "route": "equipment_trail_snowflake",
+      "accepted": true,
+      "path": "qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "881e0b06cd06ad66f10703166f63a0ee9f5bbf38a09d018f03e2d4823def11bb",
+      "sidecar_sha256": "bea66bbadf7b6990a8c0584a958dfb9434b1798fc2f7ae3bb2e03ed28f1128e5",
+      "prior_path": "qa_shots/nav-wardrobe-insets-20261023/originals/mobile/equipment_trail_snowflake.jpg",
+      "prior_sha256": "71b3fb5382ff0198ce17956c9595c064d5e8a218dfcb8b62a2a6a3cfe6145853",
+      "note": "Larger navy hanger clear and centered; footer keeps prior height/position, all text contained, Reset clear of edge."
+    }
+  ],
+  "byte_identical_groups": [
+    [
+      "equipment_body_classic.jpg",
+      "equipment_category_body.jpg"
+    ],
+    [
+      "equipment_category_goggles.jpg",
+      "equipment_goggles_none.jpg"
+    ],
+    [
+      "equipment_category_hat.jpg",
+      "equipment_hat_none.jpg"
+    ],
+    [
+      "equipment_category_scarf.jpg",
+      "equipment_scarf_none.jpg"
+    ],
+    [
+      "equipment_category_trail.jpg",
+      "equipment_trail_none.jpg"
+    ]
+  ],
+  "cleanup": {
+    "disposable_derivatives": [
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/footer-pairs-1.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/footer-pairs-2.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/footer-pairs-3.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/footer-pairs-4.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-1.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-2.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-3.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-4.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-5.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-6.jpg",
+      "qa_shots/wardrobe-hanger-reset/checks/review-mobile/full-7.jpg"
+    ],
+    "inventory": "qa_shots/wardrobe-hanger-reset/checks/review-mobile/inventory.json",
+    "originals_unchanged": true,
+    "active_processes": []
+  }
+}

@@ -1,0 +1,15 @@
+Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-10-22 12:14:31.441  INFO: [ContentDelivery.Uploader.928C2C300] 
+==========================================
+VERIFY SUCCEEDED with no errors
+==========================================
+{
+  "details" : {
+
+  },
+  "os-version" : "Version 26.5.2 (Build 25F84)",
+  "success-message" : "No errors validating archive at '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-export/waddlewars.ipa'.",
+  "tool-path" : "/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "26.40.1 (174001)"
+}

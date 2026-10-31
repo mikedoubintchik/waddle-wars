@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-PERF-CORRECTION",
+  "revision": "r2",
+  "created_utc": "2026-10-21T15:02:34.165786+00:00",
+  "status": "r2_frozen_awaiting_coordinator_engine_validation",
+  "scope": "Parent authorized two runtime/test files. No engines, UI or builds run by this worker.",
+  "production_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner-perf-production-art.json",
+    "sha256": "1bf6ae3aa3c1ee49fa510c22f04a68a6a1df5400eeb6a54b77c933bde3733b2a",
+    "profile_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/production-art-profile.json",
+      "sha256": "f7e26bd0d6738416a19ac93301f5a4562a2140e01e73a319905c3e74c3e19610"
+    },
+    "meets_gate": false,
+    "average_fps": 59.13,
+    "p95_frame_ms": 19.69,
+    "max_frame_ms": 303.6,
+    "draw_calls_average": 172.93,
+    "draw_calls_peak": 186,
+    "aggregate_primitives_peak": 116192,
+    "aggregate_limit": 100000,
+    "peak_visible_3d": 81829,
+    "peak_shadow": 30721,
+    "aggregate_minus_root_visible_and_shadow": 3642,
+    "sample_distance": 265.131174356424,
+    "source_caveat": "Production-equivalent release_runner_art_only=true removes deferred DAY preview paths, preserving approved DAY geometry and quality. First debug report remains diagnostic only."
+  },
+  "findings": [
+    {
+      "kind": "proved",
+      "finding": "Six target sourceGLBs contain zero exact duplicate triangles, including oppositewinding duplicate positions. No exactdedupe correction supported."
+    },
+    {
+      "kind": "proved",
+      "finding": "RunnerTrack._add_multimesh already disables shadowcasting for DAY deck/pylon/lab. Blanket shadow removal is neither justified nor useful for those draws."
+    },
+    {
+      "kind": "inference_not_fix",
+      "finding": "Reviewed hero14720triangles and shadow30721 are consistent with repeated cascade submission (2*14720+1281); exact perobject attribution absent. Default sun uses4shadow splits. Do not change splitcount/distance/resolution, disable shadows or simplify hero to pass."
+    },
+    {
+      "kind": "proved_source_redundancy",
+      "finding": "Every authored DAY deck receives an opaque GlacialIceSkin covering full10.8m width and36m chunk atworldy0.022. Underlying cassette is translatedy=-0.245. Current ReferenceWalls derivative preserves interior triangles wholly belowlocaly0.267 despite being hidden by that opaque cover. Those interior faces are never shadowcasters. Removing strictly interior, belowcover faces from derivative removes invisible submissions while keeping same sourceGLB, exterior walls/caps,colliders,placement,shader,quality anddrawfamilies."
+    }
+  ],
+  "geometry_checks": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/day/runner_day_signal_pylon_v1.glb",
+      "sha256": "a428779a854b68f52c6208cae4dbd56bf9f209047bb3fcb0de15ca02ce1cc1ae",
+      "triangles": 1492,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/day/runner_day_research_lab_v1.glb",
+      "sha256": "c39c6c653f09771fedd34148ae08a2088c921e06747cc3ca99c4e70e9ce7b78a",
+      "triangles": 1416,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/day/runner_day_deck_kerb_v1.glb",
+      "sha256": "505efa1f3e21a59559d8caea6be8ed7f4d799de67811066293b62e6fcd92209f",
+      "triangles": 1104,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0,
+      "fully_covered_interior_triangles": 364
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/day/runner_day_deck_kerb_b_v1.glb",
+      "sha256": "85597cfa45a790eabc8afcc579f7d43a7e7155d0b44a9588a8fc4f10d35468a5",
+      "triangles": 1344,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0,
+      "fully_covered_interior_triangles": 508
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/day/runner_day_deck_kerb_c_v1.glb",
+      "sha256": "476329a841dec82df31f8a795b59c4f7847eb28b81fd4f9b482622a196e7f1e6",
+      "triangles": 1133,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0,
+      "fully_covered_interior_triangles": 393
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/characters/runner_penguin_v1.glb",
+      "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+      "triangles": 14720,
+      "same_winding_duplicate_triangles": 0,
+      "opposite_winding_duplicate_triangles": 0,
+      "all_attributes_duplicate_triangles": 0
+    }
+  ],
+  "proposed_correction": {
+    "file_claim_requested": [
+      "scripts/runner/runner_reference_walls.gd",
+      "tests/runner_reference_walls_test.gd"
+    ],
+    "claim_status": "Approved by root; implementation completed in the exact two-file scope.",
+    "change": "Filter fully-covered interior triangles only when constructing authored DAY cassette derivative: eachvertexabs(x)<5.4, y<0.267, andabs(z)<=3.000001. Preserve boundaryx=\u00b15.4 and all noncovered triangles/attributes exactly; retain minimum originalAABB boundaries and everywall/snow/cap surface. No sourceasset rewrite, no importsetting change, no graphics quality reduction.",
+    "source_triangle_counts_removed": {
+      "runner_day_deck_kerb_v1": 364,
+      "runner_day_deck_kerb_b_v1": 508,
+      "runner_day_deck_kerb_c_v1": 393
+    },
+    "per_complete_chunk_removed_triangles": 2530,
+    "final_census_nine_chunk_lod0_removed_total": 22770,
+    "metric_caveat": "These are exact sourcegeometry counts before rendererculling, not a promise of22770saved engineprimitive counters. Actualpeak accounting/camera must confirm <=100000. One boundedcandidate; do not add speculativefixes if residualgatefails.",
+    "test_change": "Replace obsolete assertion that all submerged interior decorative faces remain with exact retained-face attribute multiset equality, exactremoved-count predicate,negative boundarycases, unchanged source/AABB/cap/bluewall/materials/colliders/RNG/modulepositions,warmup registration/cacheboundedness, and realchunk opaque skin coverage. Preserve all currentlyapplicable invariants.",
+    "source_contract_note": "Existing test calls protecteddeck untouched; update only this now-intentional hiddengeometry invariant with stronger proof of exactvisiblepreservation, not a relaxedtrianglebudget."
+  },
+  "hitch": {
+    "observation_ms": 303.595,
+    "sample_frame": 1550,
+    "distance": 495.030254613394,
+    "stream_trace_captured": false,
+    "coordinator_new_evidence": "Root reports38Pythonhelperchecks overlapped tail of second30ssample; firstdebugsample max56ms.",
+    "disposition": "Contention confound; no streamhitch sourcefix justified. Runfinal performanceverification once with allheavyotherwork stopped. A repeatedisolatedstall would justify opt-in existingstream_trace=true diagnostic; do not label it streamingnow."
+  },
+  "validation_plan": [
+    "Root authorizes exacttwofileclaim before edits.",
+    "Rootruns focused runner_reference_walls plus course/reference/stream geometry checks from affected broadunion; preserves gate thresholds.",
+    "Rootruns existingproduction-profile high1920x1080seed20260907warmup5sample30enforce=true with no otherheavychecks; source/currentprofile recorded.",
+    "At finalturncapture, compare runner course/ice/wall before-after originals and unchanged references, preserving fullqualityandcamera. No interimcaptures.",
+    "If performance stillfails, retain candidate/report and analyze precise residual; no repeatedunchangedruns or shadow/qualityreductions."
+  ],
+  "inspected_sources": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_reference_walls.gd",
+      "sha256": "ff5a3a937a4c500a9f6f823cb819e2f071c07912487da95242b7933809e6bc86"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_track.gd",
+      "sha256": "51eb639ebfc312044a0c12334f9a59a60eadc43175d2a31df1f9b784746dbd75"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd",
+      "sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_reference_walls_test.gd",
+      "sha256": "f86cc08cf5220c48b0abee7877ec6c43ff24c2cd5040a4cf9f63850304df254f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/characters/reviewed_runner_penguin.gd",
+      "sha256": "edaa8f11101556f9e4789d61d3b9b577ad812577b6eba19f35bde704e02a7af6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/characters/runner_penguin_v1.glb.import",
+      "sha256": "46ee53430bcba0d537ee28fc65789b8ff6244c465ad03724822658b115333b3f"
+    }
+  ],
+  "actions": {
+    "files_written": [
+      "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/perf-correction.json",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_reference_walls.gd",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_reference_walls_test.gd"
+    ],
+    "engines": 0,
+    "tests": 0,
+    "browser": 0,
+    "build": 0,
+    "cleanup": false,
+    "read_only_geometry_analysis": true
+  },
+  "updated_utc": "2026-10-21T15:35:28.921228+00:00",
+  "implementation": {
+    "predicate": "All vertices satisfy abs(x) < 5.4, local y < 0.267 - 0.000001, abs(z) < 3.0. One-micrometre conservative height margin preserves float32-authored boundary and nearby faces.",
+    "removed_triangles_per_variant": {
+      "runner_day_deck_kerb_v1": 352,
+      "runner_day_deck_kerb_b_v1": 496,
+      "runner_day_deck_kerb_c_v1": 381
+    },
+    "triangles_per_complete_chunk": 2458,
+    "nine_chunk_lod0_geometry_saving": 22122,
+    "measured_renderer_saving": null,
+    "unchanged": "Imported GLBs/import settings, retained face attributes, exterior and end caps, source AABB, material/draw families, shadows, quality, seeded placements, collision and warmup behavior.",
+    "tests_added": [
+      "Exact retained triangle/normal/colour/UV multiset against pre-filter derivative construction",
+      "Exact removed counts for all three variants",
+      "Ten strict boundary/crossing negative cases plus interior positive case",
+      "Actual GlacialIceSkin shader opacity, plane dimensions, local height and all sixty module placements",
+      "Actual normal/catch camera methods: portrait/desktop, fallback/authored fit, start/max speed, ground/jump, reduced motion both states"
+    ],
+    "local_checks": [
+      {
+        "name": "git diff --check on two owned files",
+        "exit_code": 0
+      },
+      {
+        "name": "Read-only GLB geometric counts",
+        "status": "passed",
+        "engine_invocations": 0
+      }
+    ],
+    "engine_tests": "Pending coordinator; no pass claimed.",
+    "visual_review": "Pending final-turn source-frozen capture; no visual acceptance claimed.",
+    "files": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_reference_walls.gd",
+        "sha256": "20547e45d37bb3a2370d25667e3048043983951f42ffcd66ef956b71dbf85734"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_reference_walls_test.gd",
+        "sha256": "4b9b460bc8eaf0cfc2604043f7710074c8eba3c8b274806e6cfb570eab7d7a72"
+      }
+    ],
+    "diff_sha256": "3e6a6ae615dade5ddd23acb262c0e495eff565ba73b0cd2c9ec42829549648f5",
+    "opaque_shader": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/runner/materials/runner_painted_surface_v1.gdshader",
+      "sha256": "ae64fc0fd6dcb49454b1604535fca30306a44fef71e0af5998d7271626db3464",
+      "evidence": "depth_draw_opaque and cull_back; no ALPHA output. Actual _deck_material uses this shader."
+    },
+    "read_only_peer_review": {
+      "reviewer": "/root/release_import/mobile_equipment_review",
+      "disposition": "accepted within static scope",
+      "finding": "No concrete visibility flaw found. Strict predicate preserves X/Y/Z boundary triangles; unit-scale 0/PI cassette transforms and opaque undisplaced skin cover retained. Normal and catch cameras stay above cover; cassette shadows already disabled. Tests cover exact retained attributes, counts, all sixty placements and camera clearance.",
+      "engine_or_visual_acceptance": false,
+      "revision": "r1 only; r2 changes require coordinator validation"
+    },
+    "r2_corrections": [
+      "Keep actual cover height 0.267; subtract separate 0.000001 clearance only in removal predicate. Added exact boundary, nearby preserved face, and safely interior positive case.",
+      "Move yielding camera fixture after all unchanged authored/fallback and retry signature assertions and after course disposal. Give each camera SubViewport its own World3D so its physics player cannot interact with course fixtures."
+    ],
+    "r2_nonengine_validation": {
+      "float32_cases": {
+        "0.267": "preserved",
+        "0.2669995": "preserved",
+        "0.266998": "removed"
+      },
+      "source_geometry_counts_before_after_margin": {
+        "runner_day_deck_kerb_v1": [
+          352,
+          352
+        ],
+        "runner_day_deck_kerb_b_v1": [
+          496,
+          496
+        ],
+        "runner_day_deck_kerb_c_v1": [
+          381,
+          381
+        ]
+      },
+      "git_diff_check": "passed",
+      "engine_tests": "Not run by worker; pending root."
+    }
+  },
+  "coordinator_attempts": [
+    {
+      "revision": "r1",
+      "renderer": "OpenGL API 4.1 Metal Compatibility, Apple M2",
+      "result": "233/238 passed; failed honestly",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_reference_walls-current-r1.stdout",
+      "sha256": "d7c4f7402461260254b69d022b1102e690ca722a8c63fd9bae87218b3f9dc318",
+      "failures": [
+        "Exact y=0.267 boundary represented as float32 0.2669999897480011 was wrongly below double threshold",
+        "Four original gameplay signature assertions failed after new camera await advanced authored course before its initial signature; fallback/retry remained freshly reset."
+      ],
+      "accepted_subchecks": "Retained attributes, removed triangle counts, real cover coverage and camera clearance passed in this run; final candidate still requires affected rerun."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "build_id": "web-20261030-296b4bf86b36",
+  "accepted": true,
+  "browser": "Chrome",
+  "verified_utc": "2026-10-30T04:13:45.076323+00:00",
+  "url": "https://play.waddlewars.io/releases/web-20261030-296b4bf86b36/index.html?sound=off",
+  "visible": "Rendered main menu, Waddle Run, Daily Trail and navigation visible; boot loader gone",
+  "qa_bridge": "undefined",
+  "errors": "No game errors observed; unrelated extension warnings and existing Clerk development-key warning noted"
+}

@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "completed_utc": "2026-10-22T18:53:48.237488+00:00",
+  "status": "locally_complete_owner_review_next",
+  "progress_percent": 100,
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "export_source_fingerprint": "a60505bc2cea67231a6c22ef2d3cbcc202eae5b803662c76e3cebc1a042b7e9c",
+  "gallery_runtime_fingerprint": "291487bf94281ea1885a4cc07fe17b30059d7356977d655da5ad3daed21419ea",
+  "plan_id": "d68bc1ea86779336d4a9f18ad50ab33a374963dc6a4f6707c6ec17e714b51bc2",
+  "pack_sha256": "fe47558c7547ab65ce70e74abab705b124025c68e77fa19130901d5bd93e2901",
+  "gallery_manifest_sha256": "4c740718dc7bd3b077cb6b2fb18c4e0f7351db612c22fb5e542b7efb723ca378",
+  "changed_runtime_files": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "before": "57e7cb8a2f75a7950c477c1d27d54fcf7d1faab02207b19b5f2241704d414175",
+      "after": "5bb146e2305cb8d74c356b9a110bb84b07b502dc3b5b33c9bfc363a4dea0387b",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "66d093f07c4e8dd2135b04c4ce4f94d7b1951834a7303cc18dd4d91217ebe5cb",
+      "after": "2a3550d4afaf3480bc99fde99d5077611ddbaf235dbc582316d39aaa1d75559c",
+      "kind": "modified"
+    }
+  ],
+  "owned_file_sha256": {
+    "scripts/ui/main_menu_premium.gd": "5bb146e2305cb8d74c356b9a110bb84b07b502dc3b5b33c9bfc363a4dea0387b",
+    "scripts/ui/runner_hud.gd": "2a3550d4afaf3480bc99fde99d5077611ddbaf235dbc582316d39aaa1d75559c",
+    "tests/cosmetic_target_ui_test.gd": "51468cf27b3943f31816b178c19979f3452f84f642585ecdf849db5f19eadfac",
+    "tests/runner_end_fidelity_test.gd": "5bd928ee7995528a7736db43e8665b4fbb1bb0a2049868ad1ccd5e8c0051abdd",
+    "tests/runner_feedback_hud_test.gd": "c56a371e57d7215968c2da70ce4804df3e07bf05a253c84fa11beab3123b70b3",
+    "tools/qa/gallery_dependencies.json": "03872a524d919c29c10dd2381a1bf20c7992b19f4e6d589785e96fd9b7cfbed6",
+    "tools/qa/gallery_iteration.py": "c94d84ee6f8099b108013235be3d48dbff63bbfe56930184ef3db56079ed64ca",
+    "tools/qa/test_gallery_iteration.py": "ca0c6ffbb5ae8067cf303451c324919c5f0e921c50499d6bde6d2788c6aada9f",
+    "tools/qa/chrome_reference_export.py": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991",
+    "tools/qa/test_chrome_reference_export.py": "33541de43bbf9162cf18290afc8b5f3d15dc6f8ed341ac12aebbf70195acb097",
+    "tools/qa/gallery_iteration.md": "5344b1c422447d3b5bbc22d5a02872f0dcaffd30ecb0c35d50cbeee046279d45"
+  },
+  "checks": {
+    "engine_assertions": 1198,
+    "failed": 0,
+    "groups": {
+      "cosmetic_target_ui": 315,
+      "runner_guidance_hud": 320,
+      "runner_inrun_art": 292,
+      "runner_end_fidelity": 163,
+      "runner_feedback_hud": 108
+    },
+    "retained_validity": "Later runtime edits only Results functions. Menu/guidance/in-run first-batch passes retained; end-state final-runtime r3 pass retained; feedback r4 corrects only assertion container.",
+    "qa_tools_passed": 48,
+    "qa_tools_failed": 0,
+    "qa_tools_skipped": 0,
+    "logs": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/local-checks.log",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/results-checks-r2.log",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/results-checks-r3.log",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/results-checks-r4.log"
+    ],
+    "diagnostics": "Known Results-fixture shutdown resource/ObjectDB warning retained. Registered harness passed; not a clean-device claim.",
+    "pre_push_gate": "Not run; no push or release this pass."
+  },
+  "visual_review": {
+    "fresh_catalogue": 44,
+    "reused_catalogue": 90,
+    "accepted_catalogue": 134,
+    "pending": 0,
+    "supplemental": [
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/results_daily_failed.json",
+        "sha256": "7df908e80429419cf1cb6f02a0bfd613f65fda7425548b0088a8b50d760437b7",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/results_daily_failed.jpg",
+        "image_sha256": "28ecb446093622e5ca56f7565bda75b33a0f9921051fe0a72895fc9563ad080f",
+        "logical_viewport": [
+          1920,
+          1080
+        ],
+        "canvas": [
+          1280,
+          720
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/results_daily_success.json",
+        "sha256": "c78a393ac52632ea84974d60c00d453699254be872e319e9e7bae430122aa156",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/results_daily_success.jpg",
+        "image_sha256": "756dc7b9fe9ac9ad8a00c9cf28692b75ce537ce859192a43c8097b385a5c26ea",
+        "logical_viewport": [
+          1920,
+          1080
+        ],
+        "canvas": [
+          1280,
+          720
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/runner_start.json",
+        "sha256": "7c52e6b014b419b5e5645b2acffd212934cff31bf568730e03b3ff1c8d9fae88",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/desktop/runner_start.jpg",
+        "image_sha256": "f463218e14eb76c624103d5dbe9a44f65dca76b1abe7c0018d68d0558b7d96cb",
+        "logical_viewport": [
+          1920,
+          1080
+        ],
+        "canvas": [
+          1280,
+          720
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/results_daily_failed.json",
+        "sha256": "c914dcd57a3753b23d0c83098d0dce80364ebbd20cba7717c23fa392b6fbecbe",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/results_daily_failed.jpg",
+        "image_sha256": "256281ac43d8a7a970144bdedc1d765180291800f6a5568c2d1df496360dac27",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          430,
+          932
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/results_daily_success.json",
+        "sha256": "747492410f3f86f66d96114f5ba2a1b0e0b71bc7b80d198b1bd7a27f1d3bec45",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/results_daily_success.jpg",
+        "image_sha256": "85e6db0a00a1566963f662285a3ad80ec9648e1a250cc59758fec9f1062e8917",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          430,
+          932
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/runner_start.json",
+        "sha256": "393d37ac6a883d9f69117c5a5ab1793b42387cbfe303b090654dfbf9b4d7b23b",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/mobile/runner_start.jpg",
+        "image_sha256": "61a6fc2617813899e07d81010f62f9bd6f4f0425ee8550d38650064c0f03eb80",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          430,
+          932
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/main_menu.json",
+        "sha256": "e1cb95b53534871666034fcb598fb4954cdc9b94d9ee95d56034bd8031dd44fc",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/main_menu.jpg",
+        "image_sha256": "c906acd4eb5ac07833cb7368fe10ad1e92d4ee6438149d31a1a91b5e7ed87663",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          360,
+          780
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/results_daily_failed.json",
+        "sha256": "d8285e22b894ab8be2deea7975de13f65b515a176288ec7dae2138c3d45b595c",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/results_daily_failed.jpg",
+        "image_sha256": "8c8c5927ca86ccdd0394f1eb734c9730e5184052ba3f9b538b6b38fb75b4d1ff",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          360,
+          780
+        ],
+        "accepted": true
+      },
+      {
+        "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/results_daily_success.json",
+        "sha256": "afaf01c5b8d6ecf296dc9bc785a2ced99f8a25fff7e9032408f6044b1b64d2d5",
+        "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/supplemental/smallphone/results_daily_success.jpg",
+        "image_sha256": "5ab47be2006127e2e611f7381b4ba8f2707601d8b23bb08e3076d7235151a06b",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "canvas": [
+          360,
+          780
+        ],
+        "accepted": true
+      }
+    ],
+    "comparison": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/references/comparison.html",
+    "comparison_sha256": "961cdb4efbb5f303545341f33b5595e8146e9d1c70d38556e5b99c6034feb381",
+    "reference_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/references/receipt.json",
+    "composition_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/references/comparison-receipt.json",
+    "findings": "Reduced Daily radius, real content inset, chunky type. Full phone Daily success/failure readable and scroll-free at360x780/430x932. Retry follows score; no nested scroll. Shorter-aspect screens may scroll whole page with actions first. Reference values/background illustrative; actual coral illustrated action retained.",
+    "scope": "Chrome simulations only. No physical-device/billing claim.",
+    "preservation": "All originals, rejected-r1, references and recipes retained locally; Drive upload pending, canonical CURRENT unchanged."
+  },
+  "qa_optimization": {
+    "catalogue_views_before": 134,
+    "catalogue_views_now": 44,
+    "reused_import_assets": 739,
+    "import_seconds": 4.844,
+    "reimport_asset_steps": 0,
+    "change": "Conservative dependency mapping, source-verified warm import reuse, batched affected tests, output-pixel checks, early stop on material visual failure.",
+    "remaining_cost": "Test harness still cold-imports; no new pipeline work auto-created.",
+    "duration_seconds": null,
+    "tokens": null,
+    "cost": null
+  },
+  "attempts": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/attempt-r1.json",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ui-refinement-20261022/attempt-r2.json",
+    "r3 test-only assertion pointed to wrapper rather than accessibility panel; r4 corrected, no intervening runtime edit."
+  ],
+  "cleanup": {
+    "receipt": "cleanup.json",
+    "browser": "stopped",
+    "server": "stopped",
+    "free_bytes_after": 9384439808,
+    "scope": "Only stopped isolated QA browser profiles removed; all exports/source/media/devices retained."
+  },
+  "external_gates": [
+    "Owner design approval",
+    "Physical device evidence",
+    "Actual billing",
+    "Separate release authorization"
+  ],
+  "next": "Owner review saved comparison. No Goal, heartbeat resume, build47 work or automatic scope expansion."
+}

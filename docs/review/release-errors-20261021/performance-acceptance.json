@@ -1,0 +1,46 @@
+{
+  "assignment": "WW-REL-PERF-CORRECTION",
+  "revision": 2,
+  "accepted_at": "2026-10-21T15:39:51.288693+00:00",
+  "status": "local_geometry_and_fixed_resolution_gate_passed_visual_and_native_pending",
+  "runtime_fingerprint": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "geometry": {
+    "passed": 240,
+    "failed": 0,
+    "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_reference_walls-current-r2.stdout",
+    "sha256": "12c81cbd315018b3ea66ff559d51b4122c2a0cbaaf5020a0cd81f235685c8e69"
+  },
+  "performance": {
+    "meets_gate": true,
+    "workload_valid": true,
+    "average_fps": 59.76,
+    "p95_frame_ms": 18.5,
+    "max_frame_ms": 65.56,
+    "primitives_peak": 99030,
+    "draw_calls_average": 171.74,
+    "draw_calls_peak": 184,
+    "actual_window_size": [
+      1920,
+      1080
+    ]
+  },
+  "report": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner-perf-corrected-r2.json",
+  "report_sha256": "ea3743c99eb4770f4ccbf95bdae54850c104145b5620010d2d9095005876fce4",
+  "quality": {
+    "effective_tier": "high",
+    "actual_msaa": "2x per unchanged Compatibility policy",
+    "requested_msaa": "4x",
+    "no_graphics_or_threshold_change": true
+  },
+  "limits": [
+    "30second macOS Compatibility fixed1920x1080 workload; no physicalphone/completeproductionclaim",
+    "Final visual and native package evidence pending"
+  ],
+  "attempts": [
+    "r1 geometry233/238: onefloatboundary precision and fourfixtureclock/world failures; correctedwithoutremovingassertions",
+    "r1 defaultdebugprobe116212primitives retained",
+    "r1 productionartprobe116192primitives and303.6msmax retained; hostworkoverlapconfoundedmax",
+    "r2 isolatedprobe99030primitives/65.56msmax passesunchangedthresholds"
+  ],
+  "cleanup": "Ownedengine exited; no storagecleanup becausefree18.36GB."
+}

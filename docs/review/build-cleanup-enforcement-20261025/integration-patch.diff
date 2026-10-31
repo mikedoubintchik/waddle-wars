@@ -1,0 +1,609 @@
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_native.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_native.py
+@@ -368,4 +368,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_android_upload.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_android_upload.py
+@@ -282,4 +282,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_android_debug.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_android_debug.py
+@@ -520,4 +520,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_ios_distribution.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_ios_distribution.py
+@@ -437,4 +437,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_web_worker.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_web_worker.py
+@@ -349,4 +349,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_ios_billing.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_ios_billing.py
+@@ -124,4 +124,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/prepare_web_release.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/prepare_web_release.py
+@@ -89,4 +89,7 @@
+     print(json.dumps({'build_id':build_id,'pack_bytes':spec['bytes'],'profiled_textures':packed['verified_textures'],'normal_audio':True,'qa_bridge':False}))
+ 
+ if __name__=='__main__':
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('out',type=Path);parser.add_argument('--godot',default='/Applications/Godot.app/Contents/MacOS/Godot');args=parser.parse_args();prepare(args.out.resolve(),args.godot)
+--- /Users/ninja/Fun/waddle-wars/tools/release/native_release.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/native_release.py
+@@ -479,4 +479,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if 'prepare' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/android_upload_signing.py
+@@ -373,4 +373,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if __import__('sys').argv[1:2] == ['build']:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/build_android_integration_qa.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/build_android_integration_qa.py
+@@ -314,4 +314,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if '--compile' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/Fun/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/Fun/waddle-wars/tools/release/android_upload_signing.py
+@@ -110,7 +110,7 @@
+ def clean_environment(jdk: Path, *, cache: Path | None = None, sdk: Path | None = None) -> dict[str, str]:
+     # No signing variables, Java option injection, unrelated service tokens, or
+     # inherited Gradle configuration. HOME preserves normal installed tools.
+-    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR") if key in os.environ}
++    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR", "WADDLE_BUILD_LEASE", "WADDLE_BUILD_TOKEN") if key in os.environ}
+     result.update(PATH=str(jdk / "bin") + ":/usr/bin:/bin", LANG="C", LC_ALL="C", TZ="UTC", JAVA_HOME=str(jdk))
+     if cache is not None:
+         result.update(GRADLE_USER_HOME=str(cache), GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.configuration-cache=false")
+--- /Users/ninja/Fun/waddle-wars/run_frontend_qa.sh
++++ /Users/ninja/Fun/waddle-wars/run_frontend_qa.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated premium front-end contract, capture, and performance harness.
+ #   ./run_frontend_qa.sh test
+ #   ./run_frontend_qa.sh shot screen=title out=/absolute/path/title.png w=1920 h=1080
+--- /Users/ninja/Fun/waddle-wars/run_runner_capture.sh
++++ /Users/ninja/Fun/waddle-wars/run_runner_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated windowed capture for runner's deterministic 360 m DAY golden slice.
+ # Usage: ./run_runner_capture.sh
+ #        ./run_runner_capture.sh w=540 h=960 out=/absolute/path/golden_portrait.png
+--- /Users/ninja/Fun/waddle-wars/run_art_gallery.sh
++++ /Users/ninja/Fun/waddle-wars/run_art_gallery.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated runtime-art contact sheet / 3D gallery capture.
+ #   ./run_art_gallery.sh group=course_posters out=/absolute/path/posters.png
+ 
+--- /Users/ninja/Fun/waddle-wars/run_hero_capture.sh
++++ /Users/ninja/Fun/waddle-wars/run_hero_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated authored-penguin visual matrix.
+ # Usage: ./run_hero_capture.sh output=/tmp/hero [render=silhouette]
+ # Optional matrix filters: views=side,chase orientations=landscape
+--- /Users/ninja/Fun/waddle-wars/run_hero_atlas_capture.sh
++++ /Users/ninja/Fun/waddle-wars/run_hero_atlas_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated normal-import atlas proof; no live scene, autoload, or player saves.
+ # Usage: ./run_hero_atlas_capture.sh CANDIDATE_LOD_DIR OUTPUT_LABEL \
+ #   [view=threequarter] [fps=60] [renderer=gl_compatibility] [mode=atlas] [lighting=legacy]
+--- /Users/ninja/Fun/waddle-wars/run_dusk_warmup_raster.sh
++++ /Users/ninja/Fun/waddle-wars/run_dusk_warmup_raster.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated untimed Compatibility pixel study. Usage: bash run_dusk_warmup_raster.sh fresh_label
+ set -euo pipefail
+ cd "$(dirname "$0")"
+--- /Users/ninja/Fun/waddle-wars/run_runner_peak_replay.sh
++++ /Users/ninja/Fun/waddle-wars/run_runner_peak_replay.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Untimed, isolated sequential runner replay. Never runs an FPS benchmark.
+ # Usage: ./run_runner_peak_replay.sh [out=/absolute/report.json] [reference=/absolute/reference.json]
+ # Optional: lod_sweep=true|false, verbose=true|false (retained shutdown details).
+--- /Users/ninja/Fun/waddle-wars/tools/deploy_cloudflare.sh
++++ /Users/ninja/Fun/waddle-wars/tools/deploy_cloudflare.sh
+@@ -1,4 +1,8 @@
+ #!/bin/zsh
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Deploy the web build to Cloudflare (R2 bucket + Worker).
+ # Usage: tools/deploy_cloudflare.sh
+ #
+--- /Users/ninja/Fun/waddle-wars/tools/qa/gallery_iteration.py
++++ /Users/ninja/Fun/waddle-wars/tools/qa/gallery_iteration.py
+@@ -409,4 +409,8 @@
+     try: result={'start':start,'plan':plan,'review':review,'build':build,'delivery-delta':delivery}[command](**args)
+     except (ValueError,KeyError,OSError) as error: parser.exit(1,f'ERROR: {error}\n')
+     print(json.dumps(result,indent=2))
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    if any(x in ('build', 'delivery-delta') for x in __import__('sys').argv[1:]):
++        import runpy as _batch_runpy
++        _batch_runpy.run_path(str(Path(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
++    main()
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py
+@@ -364,4 +364,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_upload.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_upload.py
+@@ -278,4 +278,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_debug.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_debug.py
+@@ -520,4 +520,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py
+@@ -437,4 +437,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_web_worker.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_web_worker.py
+@@ -349,4 +349,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_billing.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_billing.py
+@@ -124,4 +124,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py
+@@ -96,4 +96,7 @@
+     print(json.dumps({'build_id':build_id,'pack_bytes':spec['bytes'],'profiled_textures':packed['verified_textures'],'normal_audio':True,'qa_bridge':False}))
+ 
+ if __name__=='__main__':
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('out',type=Path);parser.add_argument('--godot',default='/Applications/Godot.app/Contents/MacOS/Godot');args=parser.parse_args();prepare(args.out.resolve(),args.godot)
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py
+@@ -494,4 +494,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if 'prepare' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py
+@@ -383,4 +383,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if __import__('sys').argv[1:2] == ['build']:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_integration_qa.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_integration_qa.py
+@@ -314,4 +314,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if '--compile' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py
+@@ -110,7 +110,7 @@
+ def clean_environment(jdk: Path, *, cache: Path | None = None, sdk: Path | None = None) -> dict[str, str]:
+     # No signing variables, Java option injection, unrelated service tokens, or
+     # inherited Gradle configuration. HOME preserves normal installed tools.
+-    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR") if key in os.environ}
++    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR", "WADDLE_BUILD_LEASE", "WADDLE_BUILD_TOKEN") if key in os.environ}
+     result.update(PATH=str(jdk / "bin") + ":/usr/bin:/bin", LANG="C", LC_ALL="C", TZ="UTC", JAVA_HOME=str(jdk))
+     if cache is not None:
+         result.update(GRADLE_USER_HOME=str(cache), GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.configuration-cache=false")
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_frontend_qa.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_frontend_qa.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated premium front-end contract, capture, and performance harness.
+ #   ./run_frontend_qa.sh test
+ #   ./run_frontend_qa.sh shot screen=title out=/absolute/path/title.png w=1920 h=1080
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_capture.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated windowed capture for runner's deterministic 360 m DAY golden slice.
+ # Usage: ./run_runner_capture.sh
+ #        ./run_runner_capture.sh w=540 h=960 out=/absolute/path/golden_portrait.png
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_art_gallery.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_art_gallery.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated runtime-art contact sheet / 3D gallery capture.
+ #   ./run_art_gallery.sh group=course_posters out=/absolute/path/posters.png
+ 
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_capture.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated authored-penguin visual matrix.
+ # Usage: ./run_hero_capture.sh output=/tmp/hero [render=silhouette]
+ # Optional matrix filters: views=side,chase orientations=landscape
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_atlas_capture.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_atlas_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated normal-import atlas proof; no live scene, autoload, or player saves.
+ # Usage: ./run_hero_atlas_capture.sh CANDIDATE_LOD_DIR OUTPUT_LABEL \
+ #   [view=threequarter] [fps=60] [renderer=gl_compatibility] [mode=atlas] [lighting=legacy]
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated untimed Compatibility pixel study. Usage: bash run_dusk_warmup_raster.sh fresh_label
+ set -euo pipefail
+ cd "$(dirname "$0")"
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_peak_replay.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_peak_replay.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Untimed, isolated sequential runner replay. Never runs an FPS benchmark.
+ # Usage: ./run_runner_peak_replay.sh [out=/absolute/report.json] [reference=/absolute/reference.json]
+ # Optional: lod_sweep=true|false, verbose=true|false (retained shutdown details).
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/deploy_cloudflare.sh
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/deploy_cloudflare.sh
+@@ -1,4 +1,8 @@
+ #!/bin/zsh
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Deploy the web build to Cloudflare (R2 bucket + Worker).
+ # Usage: tools/deploy_cloudflare.sh
+ #
+--- /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/gallery_iteration.py
++++ /Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/gallery_iteration.py
+@@ -429,4 +429,8 @@
+     try: result={'start':start,'plan':plan,'review':review,'build':build,'delivery-delta':delivery}[command](**args)
+     except (ValueError,KeyError,OSError) as error: parser.exit(1,f'ERROR: {error}\n')
+     print(json.dumps(result,indent=2))
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    if any(x in ('build', 'delivery-delta') for x in __import__('sys').argv[1:]):
++        import runpy as _batch_runpy
++        _batch_runpy.run_path(str(Path(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
++    main()
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_native.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_native.py
+@@ -369,4 +369,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_upload.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_upload.py
+@@ -285,4 +285,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_debug.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_debug.py
+@@ -520,4 +520,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_distribution.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_distribution.py
+@@ -437,4 +437,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_web_worker.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_web_worker.py
+@@ -349,4 +349,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_billing.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_billing.py
+@@ -124,4 +124,7 @@
+ 
+ 
+ if __name__ == "__main__":
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py
+@@ -139,4 +139,7 @@
+     print(json.dumps({'build_id':build_id,'pack_bytes':spec['bytes'],'profiled_textures':packed['verified_textures'],'normal_audio':True,'qa_bridge':False}))
+ 
+ if __name__=='__main__':
++    import runpy as _batch_runpy
++    from pathlib import Path as _BatchPath
++    _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('out',type=Path);parser.add_argument('--godot',default='/Applications/Godot.app/Contents/MacOS/Godot');args=parser.parse_args();prepare(args.out.resolve(),args.godot)
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py
+@@ -667,4 +667,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if 'prepare' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py
+@@ -407,4 +407,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if __import__('sys').argv[1:2] == ['build']:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_integration_qa.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_integration_qa.py
+@@ -314,4 +314,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    if '--compile' in __import__('sys').argv[1:]:
++        import runpy as _batch_runpy
++        from pathlib import Path as _BatchPath
++        _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
+     raise SystemExit(main())
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py
+@@ -126,7 +126,7 @@
+ def clean_environment(jdk: Path, *, cache: Path | None = None, sdk: Path | None = None) -> dict[str, str]:
+     # No signing variables, Java option injection, unrelated service tokens, or
+     # inherited Gradle configuration. HOME preserves normal installed tools.
+-    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR") if key in os.environ}
++    result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR", "WADDLE_BUILD_LEASE", "WADDLE_BUILD_TOKEN") if key in os.environ}
+     result.update(PATH=str(jdk / "bin") + ":/usr/bin:/bin", LANG="C", LC_ALL="C", TZ="UTC", JAVA_HOME=str(jdk))
+     if cache is not None:
+         result.update(GRADLE_USER_HOME=str(cache), GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.configuration-cache=false")
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_frontend_qa.sh
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_frontend_qa.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated premium front-end contract, capture, and performance harness.
+ #   ./run_frontend_qa.sh test
+ #   ./run_frontend_qa.sh shot screen=title out=/absolute/path/title.png w=1920 h=1080
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_runner_capture.sh
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_runner_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated windowed capture for runner's deterministic 360 m DAY golden slice.
+ # Usage: ./run_runner_capture.sh
+ #        ./run_runner_capture.sh w=540 h=960 out=/absolute/path/golden_portrait.png
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_art_gallery.sh
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_art_gallery.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated runtime-art contact sheet / 3D gallery capture.
+ #   ./run_art_gallery.sh group=course_posters out=/absolute/path/posters.png
+ 
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_hero_capture.sh
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_hero_capture.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Isolated authored-penguin visual matrix.
+ # Usage: ./run_hero_capture.sh output=/tmp/hero [render=silhouette]
+ # Optional matrix filters: views=side,chase orientations=landscape
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/deploy_cloudflare.sh
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/deploy_cloudflare.sh
+@@ -1,4 +1,8 @@
+ #!/bin/zsh
++
++# A successful build/QA batch must also finish its bounded cleanup.
++WW_BATCH_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)" || exit 2
++python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
+ # Deploy the web build to Cloudflare (R2 bucket + Worker).
+ # Usage: tools/deploy_cloudflare.sh
+ #
+--- /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/gallery_iteration.py
++++ /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/gallery_iteration.py
+@@ -429,4 +429,8 @@
+     try: result={'start':start,'plan':plan,'review':review,'build':build,'delivery-delta':delivery}[command](**args)
+     except (ValueError,KeyError,OSError) as error: parser.exit(1,f'ERROR: {error}\n')
+     print(json.dumps(result,indent=2))
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    if any(x in ('build', 'delivery-delta') for x in __import__('sys').argv[1:]):
++        import runpy as _batch_runpy
++        _batch_runpy.run_path(str(Path(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli']()
++    main()

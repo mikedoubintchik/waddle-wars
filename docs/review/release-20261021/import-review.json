@@ -1,0 +1,72 @@
+{
+  "assignment_id": "WW-REL-IMPORT-REVIEW",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T05:27:27.927172+00:00",
+  "status": "accepted_code_review_no_actionable_findings_engine_validation_pending",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "reviewed_assignment": "WW-REL-IMPORT-r2",
+  "scope_identity_sha256": "95b8fadeab3cfb949a228ba2fe2d36f51124a47f4a403ad69fc2dbe411cc2d77",
+  "scope_sha256": {
+    "tools/release/serial_import.py": "511076088015a18be0ed6e2246e54222686cfc7065aed1efb8439a07eff8ce27",
+    "tools/release/test_serial_import.py": "1eedf253db8c9bbdbcaafe0dd8b13fd46997e25aaf48ac5aa349c7b4793aebef",
+    "tools/qa/studio_viewer/.gdignore": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tools/release/prepare_web_release.py": "3ac3cecc961902cf28fa26053533d4b04644bcb9fc1bb9fd39584eb1406fb97d",
+    "tools/release/build_native.py": "c7fe79b141c52f621bda247e74e17adbdfbd2792b6a789fe3d7d76350158eeaa",
+    "run_tests.sh": "bcbbdc8f48556ea5f4897d6808fbf939f478d3ec977d601f58d80deb35125db0",
+    "tools/release/build_android_upload.py": "b22f9a394220e6cb58ab106917b433d8f04c1d9c94c5e134787800fe00684cb3",
+    "tools/release/android_upload_signing.py": "a759ce701d291ed83757c170a27f41f269bfd434a2366507716050b0ce02286a",
+    "tools/release/test_android_upload_signing.py": "1f3403bc0c5c3e3444bd67c4f8ea6537ec9ada195bf7e7a5535ee44898a48f96"
+  },
+  "findings": [],
+  "conclusion": "No actionable correctness, restoration, isolation or provenance regression found in the frozen serial-import change. This is code review acceptance only, not engine/import/export or release acceptance.",
+  "reviewed_contracts": [
+    {
+      "area": "Exact configuration restoration",
+      "evidence": "Helper retains original project.godot bytes, writes temporary scheduling/user-path settings, restores exact bytes and readback hash in finally. Restore/write failure propagates and prevents following export. No override.cfg is created; pre-existing override is rejected."
+    },
+    {
+      "area": "SIGINT/SIGTERM/SIGHUP and child lifecycle",
+      "evidence": "Scoped handlers raise SystemExit; active subprocess.run kills/reaps its direct child on BaseException before context finalization. Original handlers restored. Existing real Python child signal tests cover all three signals and exact source/config restoration. SIGKILL/power-loss explicitly remain incomplete, non-accepting attempts."
+    },
+    {
+      "area": "Copied-source isolation",
+      "evidence": "Helper rejects source identity, checkout-root .git, symlinked config, source-hardlinked config and receipt inside exported project. Web caller creates fresh copied project; native preparation uses copied source and verifies frozen prepared inventory; test harness uses fresh mktemp project and isolated user identity. Helper is an adapter for those trusted preparation paths, not a general arbitrary-directory isolation proof."
+    },
+    {
+      "area": "Import/export boundary",
+      "evidence": "All four adapters leave serial context before export/tests. Temporary application identity for native import is restored before artifact export. CLI restricts command to matching explicit --path/--import and excludes script/export flags. Test selectors, failure classifiers, runtime/fonts and .import content are unchanged by this correction."
+    },
+    {
+      "area": "Provenance",
+      "evidence": "Serial receipt binds original, temporary and restored configuration hashes plus helper SHA256. Web candidate identity includes helper hash and checks tooling/source/import-sidecar hashes after build. Android exporter and signing launcher pin helper and recheck immutable tools. Native receipt embeds serial receipt; native generated-import metadata verifies frozen source/export bytes after export."
+    },
+    {
+      "area": "Fresh dependency scan boundary",
+      "evidence": "studio_viewer/.gdignore excludes non-Godot third-party viewer/example assets. It does not exclude runtime resources or test scenes; all runtime/test resources still undergo fresh import."
+    }
+  ],
+  "checks_executed": {
+    "frozen_file_hash_matches": 9,
+    "frozen_file_hash_mismatches": 0,
+    "engine_runs": 0,
+    "unit_tests_rerun": 0,
+    "source_edits": 0,
+    "note": "Read-only code/diff review. Reused reported 166 passing focused tests instead of repeating unchanged relevant checks; coordinator independently runs complete release suite."
+  },
+  "reviewed_test_evidence": {
+    "source_report": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/import-plan.json",
+    "reported_pass": 166,
+    "reported_fail": 0,
+    "reported_skip": 0,
+    "serial_import_tests": 17,
+    "independently_reexecuted": false,
+    "coverage": "Exact CRLF restoration, existing settings, temporary user identity, child failure, exceptions, signal-handler restoration, source/symlink/hardlink rejection, override rejection, prior receipt retention, receipt placement, invalid/ambiguous config, CLI guard, missing executable/timeout, actual child SIGINT/SIGTERM/SIGHUP."
+  },
+  "remaining_acceptance": [
+    "Coordinator fresh engine import and entire mandatory suite must pass.",
+    "For each final artifact require serial receipt restored=true and matching original/restored hashes, successful import log, exact final project identity and pack/resource verification.",
+    "No physical-device, billing, visual acceptance or strict-art waiver inferred from this review."
+  ],
+  "cleanup": "No temporary processes, engine/browser sessions, new caches or fixture directories created. Only assigned import-review.json written.",
+  "ownership": "Returned: P/docs/review/release-20261021/import-review.json. No source ownership claimed."
+}

@@ -1,0 +1,53 @@
+{
+  "status": "locally_complete_not_deployed",
+  "verified_progress_percent": 100,
+  "completed_utc": "2026-10-26T21:47:19.209405+00:00",
+  "source_fingerprint": "cd6edc9451f724cd78021490025fdacf9ab62a5e880ab73cdf7192c7dc7a59d3",
+  "full_source_fingerprint": "9fe452020bda956f471ccb661b556d532ed25d21b3da148ef2aec904f5e8dee6",
+  "pack_sha256": "a562584be656e36322fbd3fca06d86b14470f4ca973396adc955bdfccf0f25f2",
+  "changes": [
+    {
+      "path": "scripts/runner/runner_reference_hazard_art.gd",
+      "before": "20cbf79bb955865aa9b10b6d8d7a374e749d225ac0edab2c26f7a381ef83da63",
+      "after": "4208fdd1d738800387de65d34d010083f512a4b82990ebdcc5a431e5a4600368",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "before": "a6d7ad838395f8c7a0da9ae13d493bcd0ce633f4871cc0f7da634189949ba150",
+      "after": "5ddb5aea18db1328664f683ce795487e670c87f373ded17b3c24f4020186330b",
+      "kind": "modified"
+    }
+  ],
+  "checks": {
+    "ice": {
+      "passed": 242,
+      "failed": 0
+    },
+    "seal": {
+      "passed": 16,
+      "failed": 0
+    },
+    "git_diff_check": "passed",
+    "visual": "10 affected catalogue views;6 supplemental close-grounding and seal-direction views;124 retained;0 pending"
+  },
+  "attempts": [
+    "Contact shadow source repro failed: .020 beneath .022 ice; raised to .030",
+    "First close view exposed transparent foot padding; corrected block8px/ridge10px plus1cm embedding; retained rejected-r1-originals and export",
+    "Final test fixture required explicit float type. Fixed fixture only; same successful final game export reused. Failed batch resumed before checks.",
+    "Visual wrapper attempt during test lock was rejected; no overlapping producer ran. Final serialized cleanup complete."
+  ],
+  "limitations": [
+    "Browser QA/touch emulation; seals synthetically placed at opposite phases using actual mover",
+    "Reference artwork remains fixed-camera2.5D; correction improves contact, not volumetric geometry",
+    "Originals local pending verified Drive preservation; no deployment"
+  ],
+  "cleanup": {
+    "free_gb": 35.36,
+    "retired": 0,
+    "browser_tab": "closed",
+    "server": "stopped",
+    "emulation": "reset",
+    "all_batches_reconciled": true
+  }
+}

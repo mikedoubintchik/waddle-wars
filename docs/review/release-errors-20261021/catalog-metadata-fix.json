@@ -1,0 +1,26 @@
+{
+  "assignment": "WW-REL-CATALOG-METADATA",
+  "status": "focused_engine_verified",
+  "at": "2026-10-21T15:03:48.851477+00:00",
+  "files": {
+    "scripts/art/art_catalog.gd": "1818f2d33dde36b4d30383384522fa62d7bfbcd8d891d98f8a3af6d6703efed0",
+    "tests/art_foundation_test.gd": "183fec3dfec6d7560cb9b9a72ef5068cb1fefeb4b454baa07b17891f7b33e85f",
+    "data/art/release_scope.json": "d96d51116ea3693bc71bde05c751db5e4eee47d027f95a0d2a257bb07d6e4871"
+  },
+  "checks": {
+    "art_foundation_engine": {
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/catalog-metadata-test.log"
+    }
+  },
+  "reason": "Approved JSON metadata was valid GodotResource but excluded from runtimekindlist, which made completecatalog transaction reject. Added metadata kind; realJSONsync/cache/preload verified. Expandedfrontend test retains requiredoriginalids and exactfullregisteredset.",
+  "attempts": [
+    {
+      "log": "build/release-errors-20261021/catalog-pre-fix.log",
+      "outcome": "Standalone SceneTree diagnostic cannot compile autoload identifiers; terminated ownedprocess. FileAccess/ResourceLoader bothconfirmedJSONpresent; no catalogue acceptance claimed."
+    }
+  ],
+  "remaining": "Full frozen successor groupgate and actual exportedpackage verification"
+}

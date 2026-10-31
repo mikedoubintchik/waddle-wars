@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "automation_id": "waddle-wars-marketing-pilot",
+  "active": true,
+  "schedule": "FREQ=DAILY;BYHOUR=12;BYMINUTE=0;BYSECOND=0",
+  "thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+  "approved_assets": 14,
+  "previous_prompt_preserved": true,
+  "scope": "Use collection as needed under existing marketing authorization and caps"
+}

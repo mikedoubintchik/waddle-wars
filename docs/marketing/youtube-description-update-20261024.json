@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-10-25T03:07:39.875160+00:00",
+  "status": "complete",
+  "videos": [
+    {
+      "id": "frAdb6St-4E",
+      "visibility": "public",
+      "change": "Preserved existing description and all three platform URLs; added channel-profile links direction.",
+      "verified": "Reloaded editor; description persisted; Save disabled."
+    },
+    {
+      "id": "fz0K3TSrS2A",
+      "visibility": "unlisted",
+      "change": "Added App Store and Google Play links alongside browser URL and channel-profile links direction; existing gameplay copy preserved.",
+      "verified": "Reloaded editor; description persisted; Save disabled."
+    }
+  ],
+  "inventory": "Videos tab empty; Shorts tab two of two uploads.",
+  "titles_and_visibility": "unchanged",
+  "shorts_links": "Description URLs remain non-clickable; profile links are intended click destination.",
+  "advanced_verification": "Still pending owner personal video; not claimed enabled."
+}

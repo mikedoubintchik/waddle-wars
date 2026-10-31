@@ -1,0 +1,7 @@
+{
+  "state": "android_upload_artifact_verified_offline",
+  "app_name": "Waddle Wars: Penguin Panic",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "play_registered": false,
+  "off_device_recovery": false
+}

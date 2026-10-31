@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "local_visual_accepted",
+  "recorded_at_utc": "2026-10-22T17:39:24.822041+00:00",
+  "package_progress": "4/4 local milestones verified (100% local)",
+  "plan_id": "27c9f7c2659e2cd4c8676bb113a026e4e4360c49c76a83de13f95c854dddbbc6",
+  "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+  "export_build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+  "gallery": {
+    "pages": 67,
+    "views": 134,
+    "accepted_views": 134,
+    "pending_views": 0,
+    "manifest_sha256": "0624cbd2464dacf2c99da95ff1c1372f014cb889972794cbedb7ed83119332cd"
+  },
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/before-daily-trail.png",
+      "sha256": "f2c14a7cea84be1665b8e048afe1afa6a06deb81481c21dc67ebb22da0247baf",
+      "bytes": 221772
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/reference-daily-trail.png",
+      "sha256": "e2530c7b7aab3794e0f4349fb70fe895f48a7e8e3ef520aa7cb7dfdd57eb7dd1",
+      "bytes": 27577
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/current-daily-trail-mobile-crop.jpg",
+      "sha256": "0dca4301d175ba665a7723f651504a01080164a3171e470bd4f9486d91f838dc",
+      "bytes": 14499
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/current-daily-trail-desktop-crop.jpg",
+      "sha256": "d1eb62fb67cbda9364d29c2a99cfa4464a35dbb931fbab76a57d33c37e370086",
+      "bytes": 18434
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/before-results.png",
+      "sha256": "bd43a16fdb1df3d488255585c5980eea22bf7eb2e33b2775dfa6b9a3227d5c80",
+      "bytes": 872736
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/reference-results.png",
+      "sha256": "45322f6aee8edce35e90f53b1a05e3d73cedb2137215c34cd24e489450fda019",
+      "bytes": 161128
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/supplemental/mobile/results_daily_failed.jpg",
+      "sha256": "1ae10cf788e37e76f38b89abdbd5a31e2257bdf59732583892699fac57378524",
+      "bytes": 101472
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/supplemental/mobile/results_daily_success.jpg",
+      "sha256": "65428489b080391caaab95f40d560c596e71df5d9bb6ed5e1e5c1c1c75e035f6",
+      "bytes": 102161
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/supplemental/mobile/results_daily_success_scrolled.jpg",
+      "sha256": "e187a7a604095d5794048d82dcf3c4a106d4a93bb7d3b08559ac63176f514afb",
+      "bytes": 102000
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/before-countdown-full.png",
+      "sha256": "e30369eb575efc8d2c2f535e352d2bf3cdd7b2565560c96c650d2b5fbafa8301",
+      "bytes": 4762021
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/reference-countdown.png",
+      "sha256": "41b74f5590cc4c9167952d2ce3d32df762a72a297987634b657b9ffbb9025391",
+      "bytes": 34827
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/supplemental/desktop/runner_start.jpg",
+      "sha256": "2bf171909ae9e7f8ef4f7cea8ccc0e6ece5c817a5edc20dc8b64314a3ba6cc4d",
+      "bytes": 188979
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/supplemental/mobile/runner_start.jpg",
+      "sha256": "16690d6ff7edfeab10332eabbb6306bf02cde45e42b707087f67f873feaad79e",
+      "bytes": 97291
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/references/side-by-side-final.html",
+      "sha256": "a68c560b5842c24785dd06b04aa92cf0d1dd886f9ff97249e6dbfe29c452e026",
+      "bytes": 4730
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/gallery/manifest.json",
+      "sha256": "0624cbd2464dacf2c99da95ff1c1372f014cb889972794cbedb7ed83119332cd",
+      "bytes": 496618
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/accepted-captures.json",
+      "sha256": "176aef0e7f720a54de52d2cdb7c3730c820a5d35aff9a87b3cd65326671b66b4",
+      "bytes": 209458
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/delivery-delta.json",
+      "sha256": "5fb555976ae881ec11c29e22f4429dede4b30af5d372c952c5c4be7bc008deb8",
+      "bytes": 232971
+    }
+  ],
+  "review": "All 134 QA original/sidecar pairs passed gallery review. Full desktop and mobile contact sheets plus affected original views inspected against owner-before and saved references. Supplemental results/start captures inspected at native size; phone Daily success next-goal list wheel-scroll reachability checked. Browser simulation only.",
+  "checks": {
+    "phone_safe_header": "500/500 passed",
+    "cosmetic_target_ui": "315/315 passed after final CTA size correction",
+    "obstacle_clearance": "23/23 passed",
+    "timed_slide": "57/57 passed",
+    "gallery_validation": "134/134 valid and accepted",
+    "git_diff_check": "passed"
+  },
+  "limits": [
+    "No physical-device observation",
+    "No live billing or paid activation",
+    "No release of current source",
+    "Daily success next-goal list may require scroll on phone with saving-goal card",
+    "Google Drive archival of this new evidence not performed; local ignored QA media retained"
+  ]
+}

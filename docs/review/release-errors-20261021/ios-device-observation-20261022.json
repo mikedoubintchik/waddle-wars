@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-22T16:12:49.224669+00:00",
+  "device": {
+    "model": "iPhone 15 Pro Max",
+    "ios": "26.6.1",
+    "udid": "00008130-000E3C843AF9001C"
+  },
+  "source_sha256": "bb2243160947f404674051e26a84877b598cd8d36c9e6e596472c7766f2d3577",
+  "version": "1.1.0",
+  "build_number": 47,
+  "ipa": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-export/waddlewars.ipa",
+    "sha256": "85736cd3e787683b22e5acddec8e960516245e4a2032f702a3b141b16451c373"
+  },
+  "qa_build": "Device-signed derivative from exact final-source exported Xcode project; PCK SHA f663d7d02956178164c1e505550d58b54b8ad5acede15a8b392059b52b21f047 matches distribution IPA. Not a TestFlight install.",
+  "observations": [
+    "Preserved prior active save and preferences before in-place installation; fish 1276 before install.",
+    "Launched physical iPhone build 47; Base Camp menu rendered; started moving guest run.",
+    "Natural Results displayed 399m, 49 fish banked; Run Again started a second moving run.",
+    "Pause returned to Base Camp; fish increased to 1350 after two runs.",
+    "After process termination and relaunch, Base Camp still displayed fish 1350.",
+    "Base Camp and Penguins presented guest/earned-fish controls; no Shop, buy, or restore entry."
+  ],
+  "limits": [
+    "No successful production sign-in, token refresh, or signed-in sign-out observed in this physical-phone session.",
+    "No TestFlight-installed build or actual Apple billing transaction tested.",
+    "Screenshot of Results is named physical-run.png; observation text identifies actual view."
+  ],
+  "evidence": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/ios-testflight-20261022/physical-run.png",
+      "sha256": "6a969ca8365c49d8a3f69cc0cfc332210cb72e3964ede43bb31b2f2d4181c76d"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/ios-testflight-20261022/physical-base-camp.png",
+      "sha256": "8d9d4c556bfd0a752797fbcae44a842175491c6d9fd9d35243cd1458dcdbfe08"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-device-active-save-20261022/active-save-receipt.json",
+      "sha256": "a1921620956b2abfc04fbbfd2bd2216bf94bb5b47f6a6432a250c096190beedc"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-device-active-save-20261022/iphone-dev-profile-receipt.json",
+      "sha256": "e059cdd38ea473379c493d39f4256b872fea4117fb5ab008279698402e2726e7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-keylabel-r1/phone-qa-build.log",
+      "sha256": "45d0c49b32bdd0617cd8aaa8c3ff23d39531c2c55933376ca2480f83114a2953"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-verification-receipt.json",
+      "sha256": "4043f147f87a10a68caa2f08aa3654eeefcae9f1dc1a2cf6da40d00c76a76e3e"
+    }
+  ]
+}

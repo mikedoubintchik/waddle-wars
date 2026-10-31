@@ -1,0 +1,27 @@
+{
+  "assignment": "WW12-BUILD52-RESERVE",
+  "revision": 2,
+  "status": "bounded_cache_subset_complete_larger_reserve_target_unmet",
+  "utc": "2026-10-31T00:07:07.648498+00:00",
+  "roots": [
+    "/Users/ninja/Library/Caches/Google/Chrome/Default/Code Cache",
+    "/Users/ninja/Library/Caches/Google/Chrome/Default/Cache/Cache_Data",
+    "/Users/ninja/Library/Caches/Codex/Default/Cache/Cache_Data"
+  ],
+  "removed_files": 2734,
+  "logical_bytes_removed": 280552732,
+  "changed_skipped": 0,
+  "free_before_bytes": 6918221824,
+  "free_after_bytes": 7206080512,
+  "observed_available_delta_bytes": 287858688,
+  "target_3_to_5_GB_met": false,
+  "blocker": "Inspected independent cache locations contain no further verified multi-GB regenerable subset. Native50/51/52, import caches, media and device data excluded. No broad archive workflow started.",
+  "measurement_note": "Actual statvfs includes concurrent archive writes; logical bytes do not establish physical savings.",
+  "shared_build_lock_acquired": false,
+  "build_state_modified": false,
+  "protected": "All native builds/failed attempts/import caches/source/currentmedia/devices; cookies/history/sessions/updates/indexes unchanged.",
+  "recipe": "Chrome/Codex regenerate downloaded HTTP and compiled JavaScript caches on demand.",
+  "plan": "/Users/ninja/.codex/archive-receipts/waddle-wars/build52-reserve-r2-20261030/plan.json",
+  "journal": "/Users/ninja/.codex/archive-receipts/waddle-wars/build52-reserve-r2-20261030/operations.jsonl",
+  "planned_paths_absent_after": 2734
+}

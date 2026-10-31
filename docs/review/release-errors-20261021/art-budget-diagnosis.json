@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-ART-BUDGET-DIAGNOSIS",
+  "revision": "r1",
+  "reviewer": "/root/release_import",
+  "completed_utc": "2026-10-21T14:45:12.033838+00:00",
+  "status": "diagnosis_complete_current_budget_gate_unclosed",
+  "scope": "Read-only counter semantics and retained evidence. No source/config/test edits, engine, browser, build, device actions, captures or cleanup.",
+  "conclusion": {
+    "aggregate_exceedance": "Proven for four retained QA route snapshots, 13.757%\u201319.473% over100000. This is actual recorded aggregate, not a per-asset defect or an exact visible-3D count.",
+    "visible_3d_exceedance_current": "Unknown: those sidecars omit visible/shadow/canvas breakdown.",
+    "gate_disposition": "Do not close: existing runner_perf_probe intentionally enforces100000 on the same aggregate. A manifest label mismatch does not authorize weakening that established gate. Current snapshots are paused synthetic QA route evidence, not a sustained validated performance run.",
+    "cause_attribution": "Unresolved. Root viewport shadows/canvas or other rendered viewports could contribute; no numerical subtraction is justified from existing sidecars. Historical high probe also exceeded visible3D, so assuming all excess is shadows/GUI is contradicted by prior evidence.",
+    "runtime_fix": "No precise runtime geometry/scene fix justified before source-bound decomposition. No graphics reduction, budget increase, or engine rewrite proposed."
+  },
+  "observed_current_gallery_samples": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/mobile/runner_hud.json",
+      "sha256": "03a32b6ccf9627f4b73241e392e1addfe95cf26f6404122714248dde5d9496c1",
+      "route": "runner_hud",
+      "primitives": 116123,
+      "draw_calls": 171,
+      "aggregate_limit": 100000,
+      "aggregate_excess": 16123,
+      "aggregate_excess_percent": 16.123,
+      "capture_utc": "2026-10-21T07:20:52.844Z",
+      "quality": "high",
+      "canvas_backing": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "tree_paused": true,
+      "settled_frames": 7,
+      "synthetic_state": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "build": {
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+        "production_head_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "qa_auth_isolation": "offline_visual_qa",
+        "runtime_audio_driver": "Dummy",
+        "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+      },
+      "viewport_visible_3d": null,
+      "viewport_shadow": null,
+      "viewport_canvas": null,
+      "per_asset_attribution": null
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/mobile/runner_ice.json",
+      "sha256": "d776a972ba5f81a9106d2d1e7ed3a5622f34e2df8557d715a39457e01dc5c70c",
+      "route": "runner_ice",
+      "primitives": 119473,
+      "draw_calls": 177,
+      "aggregate_limit": 100000,
+      "aggregate_excess": 19473,
+      "aggregate_excess_percent": 19.473,
+      "capture_utc": "2026-10-21T07:21:28.551Z",
+      "quality": "high",
+      "canvas_backing": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "tree_paused": true,
+      "settled_frames": 4,
+      "synthetic_state": "Fixed production track seed20261008; actual movement past warmup with temporary invulnerability; original immunity restored and normal player tick settles blink; first generated ice BLOCK8\u201312m ahead; paused for artwork review",
+      "build": {
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+        "production_head_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "qa_auth_isolation": "offline_visual_qa",
+        "runtime_audio_driver": "Dummy",
+        "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+      },
+      "viewport_visible_3d": null,
+      "viewport_shadow": null,
+      "viewport_canvas": null,
+      "per_asset_attribution": null
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/mobile/avalanche_catch.json",
+      "sha256": "a40217cc131abf4194947c62fecd4c3631a6c8b241f776313781baaa82e1880b",
+      "route": "avalanche_catch",
+      "primitives": 113757,
+      "draw_calls": 141,
+      "aggregate_limit": 100000,
+      "aggregate_excess": 13757,
+      "aggregate_excess_percent": 13.757,
+      "capture_utc": "2026-10-21T07:21:08.728Z",
+      "quality": "high",
+      "canvas_backing": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "tree_paused": true,
+      "settled_frames": 4,
+      "synthetic_state": "Three actual take_hit calls with iframes cleared; natural catch/fade timing, paused still",
+      "build": {
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+        "production_head_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "qa_auth_isolation": "offline_visual_qa",
+        "runtime_audio_driver": "Dummy",
+        "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+      },
+      "viewport_visible_3d": null,
+      "viewport_shadow": null,
+      "viewport_canvas": null,
+      "per_asset_attribution": null
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals-r2/mobile/avalanche_pressure_two.json",
+      "sha256": "28678b54ab0b6ada6ba4e670b4fa9f4aabf07c52918cef8948205a89ecdad01d",
+      "route": "avalanche_pressure_two",
+      "primitives": 118190,
+      "draw_calls": 164,
+      "aggregate_limit": 100000,
+      "aggregate_excess": 18190,
+      "aggregate_excess_percent": 18.19,
+      "capture_utc": "2026-10-21T07:21:45.286Z",
+      "quality": "high",
+      "canvas_backing": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "tree_paused": true,
+      "settled_frames": 2,
+      "synthetic_state": "2 real take_hit calls; 1.033 seconds real active play; temporary collision immunity for isolated aftereffect observation; real blink advanced to visible phase without overriding visibility; paused still",
+      "build": {
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "pack_sha256": "3571291d071317323d6f6d28fb6c0629f04ddb636e1c04de360a496c24c47b6d",
+        "production_head_sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+        "qa_auth_isolation": "offline_visual_qa",
+        "runtime_audio_driver": "Dummy",
+        "source_fingerprint": "1c9b3e7b63de95b6b6b056ad6a06057972baf3854e00ce7119f6f276152b819e",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+      },
+      "viewport_visible_3d": null,
+      "viewport_shadow": null,
+      "viewport_canvas": null,
+      "per_asset_attribution": null
+    }
+  ],
+  "metric_trace": [
+    {
+      "file": "tools/qa/chrome_reference_bridge.gd",
+      "lines": [
+        1007,
+        1022
+      ],
+      "finding": "snapshot() reads Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME and draw calls. _on_draw only counts submitted frames; _on_read takes snapshot on JS request. No per-viewport decomposition is retained."
+    },
+    {
+      "file": "main/performance.cpp",
+      "lines": [
+        267,
+        268
+      ],
+      "finding": "Performance monitor delegates directly to RenderingServer.get_rendering_info(TOTAL_PRIMITIVES_IN_FRAME)."
+    },
+    {
+      "file": "servers/rendering/rendering_server_default.cpp",
+      "lines": [
+        310,
+        311
+      ],
+      "finding": "RenderingServer delegates to RendererViewport.get_total_primitives_drawn()."
+    },
+    {
+      "file": "servers/rendering/renderer_viewport.cpp",
+      "lines": [
+        780,
+        981
+      ],
+      "finding": "draw_viewports iterates eligible active viewports and accumulates each rendered viewport visible3D plus shadow plus canvas. get_total_primitives_drawn returns that aggregate. Rendered offscreen viewports can count; disabled/unrendered ones do not. This does not mean every offscreen scene node is counted."
+    },
+    {
+      "file": "drivers/gles3/rasterizer_scene_gles3.cpp",
+      "lines": [
+        1450,
+        1474
+      ],
+      "finding": "The LOD branch adds primitive count without multiplying instance_count; non-LOD branch multiplies. Existing probe documents this limitation; no guessed correction is valid. Reported values are renderer counters, not exact mesh inventory."
+    }
+  ],
+  "established_gate": {
+    "manifest_key": "visible_primitives_high_max",
+    "value": 100000,
+    "probe_constant": "PRIMITIVE_LIMITS.high=100_000",
+    "probe_sample": "RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME",
+    "probe_gate": "primitive_peak <= PRIMITIVE_LIMITS[tier], together with FPS/frame-time/draw count/resolution/tier/workload checks",
+    "probe_existing_breakdown": "peak_primitive_sample already records root visible3D and shadow counters; workload_validation records visible3D min/peak to reject empty work. It does not replace aggregate gate with visible-only.",
+    "threshold_change_allowed": false,
+    "per_asset_budget_required": false
+  },
+  "retained_probe_reports": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/ice-ramp-perf-v4.json",
+      "sha256": "a889e89790930f015273ce5bbad63a72383343e13b31e93ff58a2e4448417208",
+      "tier": "medium",
+      "resolution": [
+        960,
+        540
+      ],
+      "renderer": "gl_compatibility",
+      "platform": "macOS",
+      "warmup_seconds": 2.0,
+      "sample_seconds": 5.016262,
+      "sample_frames": 301,
+      "average_fps": 60.0,
+      "draw_calls_peak": 130,
+      "primitives_peak": 71474,
+      "meets_gate": true,
+      "performance_thresholds_met": true,
+      "workload_valid": true,
+      "peak_context": {
+        "distance": 99.1188222222218,
+        "biome": 0,
+        "total_primitives_monitor": 71474,
+        "viewport_visible_primitives_monitor": 62324,
+        "viewport_shadow_primitives_monitor": 5218
+      },
+      "source_assets_sha256": "a669a58abbb88672bada34decedf16e7d5297710c1a802612b4409bf35776ad9",
+      "source_comparison": {
+        "matched_retained_entries": 77,
+        "different_retained_entries": 49,
+        "missing_retained_entries": [],
+        "different_paths": [
+          "assets/art/art_manifest.json",
+          "assets/art/runner/day/materials/runner_day_shell_v1.gdshader",
+          "assets/art/runner/day/materials/runner_day_shell_v1.tres",
+          "assets/art/runner/day/materials/runner_day_surface_v1.gdshader",
+          "assets/art/runner/day/materials/runner_day_surface_v1.tres",
+          "data/art/course_profiles/runner_day.tres",
+          "data/art/fragments/runner_day_kit_v1.json",
+          "data/art/runner_art_set_foundation.tres",
+          "project.godot",
+          "scripts/art/art_catalog.gd",
+          "scripts/characters/hero_penguin_rig.gd",
+          "scripts/characters/penguin_visual.gd",
+          "scripts/characters/trail_effect.gd",
+          "scripts/runner/runner_camera_composition.gd",
+          "scripts/runner/runner_chaser.gd",
+          "scripts/runner/runner_config.gd",
+          "scripts/runner/runner_game.gd",
+          "scripts/runner/runner_missions.gd",
+          "scripts/runner/runner_player.gd",
+          "scripts/runner/runner_touch.gd",
+          "scripts/runner/runner_track.gd",
+          "scripts/save/save_manager.gd",
+          "scripts/save/settings_manager.gd",
+          "scripts/ui/account_deletion_panel.gd",
+          "scripts/ui/achievements_menu.gd",
+          "scripts/ui/boot.gd",
+          "scripts/ui/controls_menu.gd",
+          "scripts/ui/cosmetic_shop_menu.gd",
+          "scripts/ui/credits_menu.gd",
+          "scripts/ui/customize_menu.gd",
+          "scripts/ui/front_end_backdrop.gd",
+          "scripts/ui/layout_profile.gd",
+          "scripts/ui/leaderboard_menu.gd",
+          "scripts/ui/main_menu.gd",
+          "scripts/ui/mode_select.gd",
+          "scripts/ui/pause_menu.gd",
+          "scripts/ui/penguin_loader.gd",
+          "scripts/ui/results.gd",
+          "scripts/ui/runner_hud.gd",
+          "scripts/ui/settings_menu.gd",
+          "scripts/ui/touch_scroll.gd",
+          "scripts/ui/ui_theme.gd",
+          "scripts/ui/utility_screen_layout.gd",
+          "scripts/utilities/audio_manager.gd",
+          "scripts/utilities/boot_warmup.gd",
+          "scripts/utilities/game_config.gd",
+          "scripts/utilities/initial_visual_warmup.gd",
+          "scripts/utilities/perf_ticker.gd",
+          "scripts/utilities/scene_router.gd"
+        ],
+        "scope": "Compared recorded non-.godot entries only; not complete-build equivalence."
+      },
+      "current_candidate_acceptance": false,
+      "reason": "Source differs materially; medium short-run passes cannot certify current high candidate."
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/runner/ice-ramp-perf-final.json",
+      "sha256": "d2c9e21140fd228eccecd1165aa2bee27fbc031d18c34e5203fa9b489cd0e25e",
+      "tier": "medium",
+      "resolution": [
+        960,
+        540
+      ],
+      "renderer": "gl_compatibility",
+      "platform": "macOS",
+      "warmup_seconds": 2.0,
+      "sample_seconds": 5.016452,
+      "sample_frames": 301,
+      "average_fps": 60.0,
+      "draw_calls_peak": 130,
+      "primitives_peak": 71446,
+      "meets_gate": true,
+      "performance_thresholds_met": true,
+      "workload_valid": true,
+      "peak_context": {
+        "distance": 99.1125125437138,
+        "biome": 0,
+        "total_primitives_monitor": 71446,
+        "viewport_visible_primitives_monitor": 62324,
+        "viewport_shadow_primitives_monitor": 5218
+      },
+      "source_assets_sha256": "dfe3805f307664d7d0ac63293d468d8138e6d4bcf773c3b15ce7fa058c66d7b0",
+      "source_comparison": {
+        "matched_retained_entries": 77,
+        "different_retained_entries": 49,
+        "missing_retained_entries": [],
+        "different_paths": [
+          "assets/art/art_manifest.json",
+          "assets/art/runner/day/materials/runner_day_shell_v1.gdshader",
+          "assets/art/runner/day/materials/runner_day_shell_v1.tres",
+          "assets/art/runner/day/materials/runner_day_surface_v1.gdshader",
+          "assets/art/runner/day/materials/runner_day_surface_v1.tres",
+          "data/art/course_profiles/runner_day.tres",
+          "data/art/fragments/runner_day_kit_v1.json",
+          "data/art/runner_art_set_foundation.tres",
+          "project.godot",
+          "scripts/art/art_catalog.gd",
+          "scripts/characters/hero_penguin_rig.gd",
+          "scripts/characters/penguin_visual.gd",
+          "scripts/characters/trail_effect.gd",
+          "scripts/runner/runner_camera_composition.gd",
+          "scripts/runner/runner_chaser.gd",
+          "scripts/runner/runner_config.gd",
+          "scripts/runner/runner_game.gd",
+          "scripts/runner/runner_missions.gd",
+          "scripts/runner/runner_player.gd",
+          "scripts/runner/runner_touch.gd",
+          "scripts/runner/runner_track.gd",
+          "scripts/save/save_manager.gd",
+          "scripts/save/settings_manager.gd",
+          "scripts/ui/account_deletion_panel.gd",
+          "scripts/ui/achievements_menu.gd",
+          "scripts/ui/boot.gd",
+          "scripts/ui/controls_menu.gd",
+          "scripts/ui/cosmetic_shop_menu.gd",
+          "scripts/ui/credits_menu.gd",
+          "scripts/ui/customize_menu.gd",
+          "scripts/ui/front_end_backdrop.gd",
+          "scripts/ui/layout_profile.gd",
+          "scripts/ui/leaderboard_menu.gd",
+          "scripts/ui/main_menu.gd",
+          "scripts/ui/mode_select.gd",
+          "scripts/ui/pause_menu.gd",
+          "scripts/ui/penguin_loader.gd",
+          "scripts/ui/results.gd",
+          "scripts/ui/runner_hud.gd",
+          "scripts/ui/settings_menu.gd",
+          "scripts/ui/touch_scroll.gd",
+          "scripts/ui/ui_theme.gd",
+          "scripts/ui/utility_screen_layout.gd",
+          "scripts/utilities/audio_manager.gd",
+          "scripts/utilities/boot_warmup.gd",
+          "scripts/utilities/game_config.gd",
+          "scripts/utilities/initial_visual_warmup.gd",
+          "scripts/utilities/perf_ticker.gd",
+          "scripts/utilities/scene_router.gd"
+        ],
+        "scope": "Compared recorded non-.godot entries only; not complete-build equivalence."
+      },
+      "current_candidate_acceptance": false,
+      "reason": "Source differs materially; medium short-run passes cannot certify current high candidate."
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/native-lag-20261007-v5/no-png-v1/runner-perf.json",
+      "sha256": "8cd1d14fcc3f010f94bcdda18fd9b92c4a97a912afa8ff496fcbdfbdf9079a8e",
+      "tier": "high",
+      "resolution": [
+        960,
+        540
+      ],
+      "renderer": "gl_compatibility",
+      "platform": "macOS",
+      "warmup_seconds": 5.0,
+      "sample_seconds": 30.005364,
+      "sample_frames": 1795,
+      "average_fps": 59.82,
+      "draw_calls_peak": 229,
+      "primitives_peak": 144865,
+      "meets_gate": false,
+      "performance_thresholds_met": false,
+      "workload_valid": true,
+      "peak_context": {
+        "distance": 362.478721386543,
+        "biome": 0,
+        "total_primitives_monitor": 144865,
+        "viewport_visible_primitives_monitor": 130902,
+        "viewport_shadow_primitives_monitor": 11353
+      },
+      "source_assets_sha256": "aef1bbc43f59d735151f51375ffb4a91d9ec0eb3fd93261093643a43771a4f8d",
+      "source_comparison": {
+        "matched_retained_entries": 119,
+        "different_retained_entries": 48,
+        "missing_retained_entries": [],
+        "different_paths": [
+          "assets/art/art_manifest.json",
+          "data/art/course_profiles/runner_day.tres",
+          "data/art/fragments/runner_day_kit_v1.json",
+          "data/art/fragments/runner_painted_v1.json",
+          "data/art/runner_art_set_foundation.tres",
+          "project.godot",
+          "scripts/art/art_catalog.gd",
+          "scripts/characters/hero_penguin_rig.gd",
+          "scripts/characters/penguin_visual.gd",
+          "scripts/characters/trail_effect.gd",
+          "scripts/runner/runner_camera_composition.gd",
+          "scripts/runner/runner_chaser.gd",
+          "scripts/runner/runner_config.gd",
+          "scripts/runner/runner_game.gd",
+          "scripts/runner/runner_missions.gd",
+          "scripts/runner/runner_painted_sea.gd",
+          "scripts/runner/runner_player.gd",
+          "scripts/runner/runner_touch.gd",
+          "scripts/runner/runner_track.gd",
+          "scripts/save/save_manager.gd",
+          "scripts/save/settings_manager.gd",
+          "scripts/ui/account_deletion_panel.gd",
+          "scripts/ui/achievements_premium.gd",
+          "scripts/ui/boot.gd",
+          "scripts/ui/controls_menu.gd",
+          "scripts/ui/customize_premium.gd",
+          "scripts/ui/expedition_submenu_shell.gd",
+          "scripts/ui/feedback_form.gd",
+          "scripts/ui/layout_profile.gd",
+          "scripts/ui/leaderboard_menu.gd",
+          "scripts/ui/leaderboard_premium.gd",
+          "scripts/ui/main_menu.gd",
+          "scripts/ui/main_menu_premium.gd",
+          "scripts/ui/mode_select.gd",
+          "scripts/ui/runner_end_art.gd",
+          "scripts/ui/runner_hud.gd",
+          "scripts/ui/runner_hud_art.gd",
+          "scripts/ui/settings_menu.gd",
+          "scripts/ui/settings_premium.gd",
+          "scripts/ui/touch_scroll.gd",
+          "scripts/ui/utility_reference_art.gd",
+          "scripts/ui/utility_screen_layout.gd",
+          "scripts/ui/wardrobe_outfit_library.gd",
+          "scripts/ui/wardrobe_outfit_preview.gd",
+          "scripts/utilities/audio_manager.gd",
+          "scripts/utilities/game_config.gd",
+          "scripts/utilities/initial_visual_warmup.gd",
+          "scripts/utilities/scene_router.gd"
+        ],
+        "scope": "Compared recorded non-.godot entries only; not complete-build equivalence."
+      },
+      "current_candidate_acceptance": false,
+      "reason": "Historical genuine high aggregate and visible-3D failure; source differs materially, cannot decide current candidate."
+    }
+  ],
+  "next_bounded_reproduction": {
+    "owner": "Coordinator serial engine/export/browser ownership; not executed by this worker.",
+    "step1": "Use final frozen source and a source-verified isolated imported snapshot with custom QA user directory. Run existing high probe unchanged: seed20260907,1920x1080,warmup5s,sample30s,enforce=true,census=true. Preserve stdout/stderr/report; bound process to120s. Do not treat old warm-cache source as current.",
+    "engine_argv_template": [
+      "/Applications/Godot.app/Contents/MacOS/Godot",
+      "--path",
+      "<source-verified isolated imported project>",
+      "--rendering-method",
+      "gl_compatibility",
+      "--log-file",
+      "<new evidence>/runner-high.log",
+      "res://tests/runner_perf_probe.tscn",
+      "--",
+      "tier=high",
+      "w=1920",
+      "h=1080",
+      "warmup=5",
+      "seconds=30",
+      "seed=20260907",
+      "enforce=true",
+      "census=true",
+      "out=<new evidence>/runner-high.json"
+    ],
+    "step1_limits": "Desktop Compatibility probe is an existing scoped gate, not physical-phone evidence and not exact reproduction of430x932 browser routes. Confirm workload_valid, resolution, effective tier, actual MSAA, fingerprint, renderer, genuine nonempty visible3D, exit status and logs. No bypass flags.",
+    "wrapper_caution": "run_runner_perf.sh currently uses direct fresh threaded import, unlike repaired release wrappers. Do not invoke unchanged as a blind import retry. Reuse coordinator source-verified isolated import or explicitly claim/adapt this wrapper to existing serial_import.py first, preserving original source/config restoration and all checks.",
+    "step2": "In next already-required final QA export, add scalar root-viewport visible/shadow/canvas counter fields to snapshot; preserve existing global primitives/draw_calls. Revisit only the four named route states at same430x932/DPR1/high geometry and request metadata after settled draw; no duplicate image capture required for a diagnostic-only read. Record total and components same snapshot, viewport path/RID context and frame count. If root sum differs from global, enumerate active SubViewports and their corresponding counters before attributing excess.",
+    "minimal_instrumentation_file_claim": [
+      "tools/qa/chrome_reference_bridge.gd",
+      "tests/chrome_reference_bridge_test.gd"
+    ],
+    "claim_status": "Proposed only; no edits or ownership assumed. Actual test path exists and checks bridge snapshot metadata.",
+    "snapshot_scalar_api": "RenderingServer.viewport_get_render_info(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE|SHADOW|CANVAS, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME), with separate calls for each type and matching draw-call values.",
+    "step3": "If source-bound aggregate remains>100000, retain failure and use measured peak context/geometry census to claim the specific expensive runtime contributor. If visible3D passes but aggregate fails, preserve both facts and existing aggregate gate; do not silently relax it. Only after a measured genuine fix run affected probe and focused visual comparison.",
+    "stop_condition": "One valid current probe plus four measured route decompositions; do not repeat unchanged measurements or launch a broad new profiling project."
+  },
+  "primary_sources": [
+    {
+      "url": "https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#enum-renderingserver-viewportrenderinfotype",
+      "supports": "Visible pass excludes shadows; shadow pass can render objects multiple times; canvas includes2D. Stable docs total-counter prose is abbreviated, so exact4.7.1 implementation controls aggregate interpretation."
+    },
+    {
+      "url": "https://github.com/godotengine/godot/blob/a13da4feb8d8aefc283c3763d33a2f170a18d541/servers/rendering/renderer_viewport.cpp#L960-L979",
+      "supports": "Exact engine aggregation across rendered viewports."
+    },
+    {
+      "url": "https://github.com/godotengine/godot/blob/a13da4feb8d8aefc283c3763d33a2f170a18d541/drivers/gles3/rasterizer_scene_gles3.cpp#L1445-L1474",
+      "supports": "Exact GLES3 instance-count limitation."
+    }
+  ],
+  "inspected_source_hashes": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_bridge.gd",
+      "sha256": "348541e61a8c18d695d7fa8e2ebfdaccd3b06893b961522250e29c2dcc27c554"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_perf_probe.gd",
+      "sha256": "c52a8149cd77426d7f7270028ffe16c8028bc13ee4127473359dd12088989e48"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_perf_metadata_test.gd",
+      "sha256": "3c58b1fbf4308b736d5bf62ce524dfaa26233ae8e99b79e8a7d7cbb0312697ad"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_perf.sh",
+      "sha256": "0f012637b5448c8bbef97f861ef67509b31aac8760308bfb01660fa52acb7623"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/assets/art/art_manifest.json",
+      "sha256": "6f24b807e4576752dc06d7473c78c8fda15b4acb2e2a1996bb1dc6edd06eeb3b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd",
+      "sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+    }
+  ],
+  "exact_engine_source_hashes": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/main/performance.cpp",
+      "sha256": "1e1b3d1468b383f69399d25e7637e4c34f9718987684a74191cd6ecb12f52c4d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/servers/rendering/rendering_server_default.cpp",
+      "sha256": "60cdf149a4cb8c8c7b49d562edcce2273e028e4a0a6cb067c7c478054a3dc3c9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/servers/rendering/renderer_viewport.cpp",
+      "sha256": "e1b9638d0e817a8784dbf1a6d3971d4b081bdb8f81884ada6b794336abe11ed2"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/drivers/gles3/rasterizer_scene_gles3.cpp",
+      "sha256": "6d0719c9cd2caf685a9825028183bdf058081d7bc92d4b27ed2587f39b081221"
+    }
+  ],
+  "engine_commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+  "cleanup": {
+    "performed": false,
+    "temporary_engine_or_device_resources_created": false
+  },
+  "attempts": [
+    {
+      "kind": "read_only",
+      "result": "Exact counter trace,4sidecars,3retained scopedprobe reports and official API docs inspected."
+    },
+    {
+      "kind": "non_mutating_search",
+      "result": "Initial shell glob docs/ART* had no matches; repeated bounded rg without glob. No inference based on failed lookup."
+    }
+  ],
+  "checks": {
+    "engine_runs": 0,
+    "test_runs": 0,
+    "browser_runs": 0,
+    "source_files_changed": 0,
+    "json_parse": "passed"
+  },
+  "unknowns": [
+    "Current visible3D primitive count in four gallery states",
+    "Actual dominant geometry family and shadow/canvas share",
+    "Current sustained high-tier gate outcome",
+    "Physical-device performance; not inferred from browser simulation"
+  ]
+}

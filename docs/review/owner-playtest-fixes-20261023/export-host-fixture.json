@@ -1,0 +1,64 @@
+{
+  "task": "Bounded export host fixture repair",
+  "revision": "r1",
+  "worker": "/root/playtest_challenges",
+  "status": "passed",
+  "created_at": "2026-10-23T21:17:09.326206+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": [
+    {
+      "path": "tests/test_chrome_reference_export.py",
+      "before_sha256": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "after_sha256": "30f823f6e42bd8789024a10f55d7ca5ad0f9e21be8e0f38fbc3ab72984a17164",
+      "bytes": 11647
+    }
+  ],
+  "assignment_diff_sha256": "af72f29c18b387ea69dfd7beb5542b887b7a40980b2ad7978bd549c87a9c5981",
+  "helper_unchanged": {
+    "path": "tools/qa/chrome_reference_export.py",
+    "sha256": "349f142dc5b76ab34d9db3a7d555177949b272cccabbd21d47667cd56676d991"
+  },
+  "cause": "Fixture predates preparation/build provenance contract: synthetic source lacked release_scope.py; synthetic manifests omitted serial/release helper and import-setting hashes; synthetic build lacked isolated project configuration and engine identity; pack verification assertion lacked release_scope_root.",
+  "repair": [
+    "Copy actual release-scope helper into temporary source fixture and bind real helper hashes.",
+    "Create independent source/project settings files; bind full prepared inventory/import settings; exercise real isolated serial-import context.",
+    "Mock engine identity and engine execution only, keeping build provenance/restore guards active; verify temporary serial setting during mocked import and exact restoration before mocked export.",
+    "Verify release_scope_root is supplied to pack verification, engine/serial receipts retained, unchanged source/export bytes and existing audio-mode assertions preserved."
+  ],
+  "actual_checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_chrome_reference_export -v",
+      "exit_code": 0,
+      "tests_run": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds_reported": 0.05,
+      "audio_subcases": [
+        false,
+        true
+      ]
+    },
+    {
+      "command": "git diff --check -- tests/test_chrome_reference_export.py",
+      "exit_code": 0
+    }
+  ],
+  "execution_boundary": {
+    "engine_import_export_runs": 0,
+    "browser_runs": 0,
+    "runtime_changes": 0,
+    "tool_guard_changes": 0,
+    "subprocesses_in_build": "mocked",
+    "engine_identity": "mocked",
+    "serial_import_context": "real temporary settings/receipt logic; no engine invoked"
+  },
+  "cleanup": {
+    "temporary_fixture_directories": "Removed automatically by TemporaryDirectory after each test.",
+    "bytecode": "Disabled for unittest run.",
+    "retained_before_copy": "/tmp/ww-export-host-test-before.py; small assignment diff reference only.",
+    "new_build_artifacts": 0
+  },
+  "next_step": "Coordinator may reuse this 3/3 local receipt; no rerun needed unless test/helper dependencies change."
+}

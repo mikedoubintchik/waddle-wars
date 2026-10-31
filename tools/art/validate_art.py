@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import re
@@ -39,6 +40,7 @@ ALLOWED_KINDS = {
     "mesh",
     "resource",
 }
+REFERENCE_ONLY_LICENSE_IDS = {"reference_unverified"}
 EXPECTED_BUDGETS: dict[str, int] = {
     "character_deform_bones_max": 36,
     "character_lod0_triangles_max": 25_000,
@@ -75,6 +77,21 @@ ASSET_CLASS_BUDGETS: dict[str, dict[str, int]] = {
         "lod0_triangles_min": 18_000,
         "lod0_triangles_max": 25_000,
         "surfaces_max": 2,
+    },
+    "character_lod": {
+        "lod0_triangles_min": 8_000,
+        "lod0_triangles_max": 12_000,
+        "surfaces_max": 2,
+    },
+    "gameplay_interactive": {
+        "lod0_triangles_min": 1_500,
+        "lod0_triangles_max": 5_000,
+        "surfaces_max": 1,
+    },
+    "gameplay_interactive_lod": {
+        "lod0_triangles_min": 250,
+        "lod0_triangles_max": 1_100,
+        "surfaces_max": 1,
     },
     "obstacle": {
         "lod0_triangles_min": 1_500,
@@ -132,7 +149,7 @@ KIND_EXTENSIONS = {
     "material": {".tres", ".res"},
     "texture": {".png", ".webp", ".jpg", ".jpeg", ".svg"},
     "mesh": {".glb", ".gltf", ".tres", ".res"},
-    "resource": {".tres", ".res"},
+    "resource": {".tres", ".res", ".gdshader", ".gdshaderinc"},
 }
 
 
@@ -223,11 +240,14 @@ def _png_size(path) -> tuple[int, int]:
     return struct.unpack(">II", header[16:24])
 
 class ArtValidator:
-    def __init__(self) -> None:
+    def __init__(self, *, include_review_fragments: bool = False) -> None:
         self.errors: list[str] = []
         self.notes: list[str] = []
         self.runtime: dict[str, Any] = {}
         self.source: dict[str, Any] = {}
+        self.include_review_fragments = include_review_fragments
+        self.review_asset_ids: set[str] = set()
+        self.unresolved_review_count = 0
 
     def error(self, message: str) -> None:
         self.errors.append(message)
@@ -255,12 +275,47 @@ class ArtValidator:
         self.runtime = self.load_json(RUNTIME_MANIFEST, "runtime manifest")
         self.source = self.load_json(SOURCE_MANIFEST, "source manifest")
         if self.runtime:
+            self._validate_canonical(RUNTIME_MANIFEST, self.runtime, "runtime manifest")
+        if self.source:
+            self._validate_canonical(SOURCE_MANIFEST, self.source, "source manifest")
+        if self.include_review_fragments and self.runtime and self.source:
+            self._load_review_fragments()
+        if self.runtime:
             self._validate_runtime()
         if self.source:
             self._validate_source()
         self._validate_cross_manifest()
         self._validate_repository_contract()
         return not self.errors
+
+    def _load_review_fragments(self) -> None:
+        """Validate the authoring inventory without registering it for release.
+
+        Only additional fragment entries may remain production_ready=false.
+        Central catalog entries are always held to the strict release contract.
+        Everything else uses the same hash, provenance, schema and orphan checks.
+        """
+        path = ROOT / "tools/art/merge_art_fragments.py"
+        spec = importlib.util.spec_from_file_location("_art_review_merger", path)
+        if spec is None or spec.loader is None:
+            self.error("cannot load art fragment merger")
+            return
+        merger = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(merger)
+        central_ids = {str(entry.get("id", "")) for entry in self.runtime.get("assets", [])
+                       if isinstance(entry, dict)}
+        try:
+            fragments = merger.load_fragments(ROOT / "data/art/fragments")
+            runtime, source, _counts = merger.merge_documents(self.runtime, self.source, fragments)
+        except (OSError, ValueError) as exc:
+            self.error(f"review fragment integrity: {exc}")
+            return
+        self.review_asset_ids = {str(entry.get("id", "")) for entry in runtime["assets"]} - central_ids
+        self.runtime, self.source = runtime, source
+        self.unresolved_review_count = sum(entry.get("production_ready") is False
+                                          for entry in runtime["assets"]
+                                          if entry.get("id") in self.review_asset_ids)
+        self.note(f"review integrity only; unresolved production_ready=false assets={self.unresolved_review_count}; release readiness is not evaluated as passed")
 
     def format_manifests(self) -> None:
         for path in (RUNTIME_MANIFEST, SOURCE_MANIFEST):
@@ -279,7 +334,6 @@ class ArtValidator:
 
     def _validate_runtime(self) -> None:
         data = self.runtime
-        self._validate_canonical(RUNTIME_MANIFEST, data, "runtime manifest")
         if data.get("schema_version") != SCHEMA_VERSION:
             self.error(f"runtime schema_version must be {SCHEMA_VERSION}")
         if not ID_RE.fullmatch(str(data.get("catalog_id", ""))):
@@ -378,6 +432,14 @@ class ArtValidator:
                 self.error(f"asset {asset_id} groups must be lower_snake_case array")
             elif groups != sorted(set(groups)):
                 self.error(f"asset {asset_id} groups must be sorted and unique")
+            screen_space_sampling = entry.get("sampling_policy") == "screen_space_no_mipmaps"
+            if "sampling_policy" in entry:
+                if not screen_space_sampling:
+                    self.error(f"asset {asset_id} has unknown sampling_policy")
+                elif kind != "texture" or not isinstance(groups, list) or "frontend" not in groups \
+                        or not path_value.startswith("res://assets/art/ui/") \
+                        or path is None or not path.is_relative_to((ROOT / "assets/art/ui").resolve()):
+                    self.error(f"asset {asset_id} screen_space_no_mipmaps is restricted to frontend UI textures")
             if kind == "texture" and isinstance(groups, list) and "frontend" in groups \
                     and path is not None and path.is_file():
                 import_path = path.with_name(path.name + ".import")
@@ -403,11 +465,20 @@ class ArtValidator:
                             f"frontend texture {asset_id} is {width}x{height} and VRAM "
                             "compressed; iOS Safari renders that as garbage, so it must "
                             "be imported lossless (compress/mode=0)")
-                    if "mipmaps/generate=true" not in import_settings:
+                    # Flat UI plates and icons can deliberately retain their
+                    # original no-mipmap import to avoid extra resident memory.
+                    # This exception requires explicit asset metadata; it must
+                    # never silently apply to world/3D textures.
+                    if screen_space_sampling and "mipmaps/generate=false" not in import_settings:
+                        self.error(f"frontend texture {asset_id} sampling_policy requires mipmaps/generate=false")
+                    elif not screen_space_sampling and "mipmaps/generate=true" not in import_settings:
                         self.error(f"frontend texture {asset_id} must generate mipmaps")
             if str(entry.get("license_id", "")) not in license_ids:
                 self.error(f"asset {asset_id} uses unknown license_id")
-            if entry.get("production_ready") is not True:
+            if str(entry.get("license_id", "")) in REFERENCE_ONLY_LICENSE_IDS:
+                self.error(f"asset {asset_id} cannot use source-only reference license")
+            review_only = asset_id in self.review_asset_ids and entry.get("production_ready") is False
+            if entry.get("production_ready") is not True and not review_only:
                 self.error(f"asset {asset_id} must be production_ready=true before registration")
             if not ID_RE.fullmatch(str(entry.get("source_export_id", ""))):
                 self.error(f"asset {asset_id} source_export_id is invalid")
@@ -427,7 +498,6 @@ class ArtValidator:
 
     def _validate_source(self) -> None:
         data = self.source
-        self._validate_canonical(SOURCE_MANIFEST, data, "source manifest")
         if data.get("schema_version") != SCHEMA_VERSION:
             self.error(f"source schema_version must be {SCHEMA_VERSION}")
         if data.get("blender_version") != BLENDER_VERSION:
@@ -460,6 +530,8 @@ class ArtValidator:
                 self.error(f"export {job_id} forward_axis must be -Z")
             if str(job.get("license_id", "")) not in runtime_license_ids:
                 self.error(f"export {job_id} uses unknown license_id")
+            if str(job.get("license_id", "")) in REFERENCE_ONLY_LICENSE_IDS:
+                self.error(f"export {job_id} cannot use source-only reference license")
             collection = str(job.get("collection", ""))
             if not ID_RE.fullmatch(collection):
                 self.error(f"export {job_id} collection must be lower_snake_case")
@@ -525,7 +597,7 @@ class ArtValidator:
                 if bool(job.get("export_animations", False)) \
                         and not expected.get("required_animations"):
                     self.error(f"export {job_id} animations require required_animations")
-                if asset_class == "character":
+                if asset_class in {"character", "character_lod"}:
                     if job.get("export_animations") is not True:
                         self.error(f"export {job_id} character must export animations")
                     if strict_int(expected.get("deform_bones_max")) != 36:
@@ -600,10 +672,11 @@ class ArtValidator:
         if len(concept_ids) != len(set(concept_ids)):
             self.error("source concept IDs must be unique")
         # A sibling `.prompt.md` marks a non-runtime PNG as a generated concept.
-        # UI production images are audited separately below; texture sources do
-        # not carry prompt records and therefore are not misclassified here.
+        # UI and painted runner production images are audited separately below;
+        # a sibling prompt does not turn their runtime source into a concept.
         for path in (ROOT / "art_src").rglob("*.png"):
-            if path.is_relative_to(ROOT / "art_src/ui"):
+            if path.is_relative_to(ROOT / "art_src/ui") \
+                    or path.is_relative_to(ROOT / "art_src/runner/painted"):
                 continue
             prompt = path.with_suffix(".prompt.md")
             if prompt.is_file() and path.resolve() not in concept_files:
@@ -619,7 +692,9 @@ class ArtValidator:
             generated_assets = []
         generated_ids: list[str] = []
         generated_files: set[Path] = set()
-        generated_root = (ROOT / "art_src/ui").resolve()
+        generated_roots = tuple((ROOT / value).resolve() for value in (
+            "art_src/ui", "art_src/runner/painted",
+        ))
         for entry in generated_assets:
             if not isinstance(entry, dict):
                 self.error("generated asset entry must be an object")
@@ -631,11 +706,10 @@ class ArtValidator:
             path = (ROOT / str(entry.get("path", ""))).resolve()
             prompt_path = (ROOT / str(entry.get("prompt_path", ""))).resolve()
             for candidate, label in ((path, "path"), (prompt_path, "prompt_path")):
-                try:
-                    candidate.relative_to(generated_root)
-                except ValueError:
+                if not any(candidate.is_relative_to(root) for root in generated_roots):
                     self.error(
-                        f"generated asset {generated_id} {label} must stay below art_src/ui"
+                        f"generated asset {generated_id} {label} must stay below "
+                        "art_src/ui or art_src/runner/painted"
                     )
             if not path.is_file():
                 self.error(f"generated asset {generated_id} image is missing")
@@ -665,7 +739,10 @@ class ArtValidator:
         if len(generated_ids) != len(set(generated_ids)):
             self.error("generated asset IDs must be unique")
         for path in (ROOT / "art_src/ui").rglob("*.png"):
-            if path.resolve() not in generated_files:
+            if path.resolve() not in generated_files | concept_files:
+                self.error(f"unregistered generated source: {path.relative_to(ROOT)}")
+        for path in (ROOT / "art_src/runner/painted").rglob("*.png"):
+            if path.resolve() not in generated_files | concept_files:
                 self.error(f"unregistered generated source: {path.relative_to(ROOT)}")
 
     def _validate_cross_manifest(self) -> None:
@@ -795,12 +872,14 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--format", action="store_true", help="canonicalize both manifests before validation")
     parser.add_argument("--quiet", action="store_true", help="only print failures and final result")
+    parser.add_argument("--review-fragments", action="store_true",
+                        help="check authoring integrity including review fragments; does not pass release readiness")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    validator = ArtValidator()
+    validator = ArtValidator(include_review_fragments=args.review_fragments)
     if args.format:
         validator.format_manifests()
         validator.errors.clear()
@@ -819,6 +898,8 @@ def main() -> int:
             f"[art] PASS assets={asset_count} exports={export_count} "
             f"generated={generated_count} concepts={concept_count}"
         )
+        if args.review_fragments:
+            print(f"[art] REVIEW_INTEGRITY_ONLY unresolved_review_assets={validator.unresolved_review_count} release_ready=false")
         if asset_count == 0:
             print("[art] NOTE foundation only; no authored runtime assets registered")
         return 0

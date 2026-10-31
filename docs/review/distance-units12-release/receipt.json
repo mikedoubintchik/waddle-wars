@@ -1,0 +1,73 @@
+{
+  "status": "deployed",
+  "completion_percent": 100,
+  "version": "1.2.0",
+  "build_id": "web-20261027-b3b378171249",
+  "source_fingerprint": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a",
+  "public_entrypoint_sha256": "49060eac785d9998377560d8807a5771c14eac1175e5b345b40b34a6eb5ba5b8",
+  "url": "https://play.waddlewars.io/",
+  "utc": "2026-10-27T16:58:14.683786+00:00",
+  "local_gate": "local-gate.json",
+  "browser": "browser.json",
+  "checks": {
+    "hud": 531,
+    "distance": 10,
+    "failed": 0
+  },
+  "fixture_correction": "Populate mission panel as live run does; additionally require visible panel while retaining original overlap assertion. No runtime layout change.",
+  "build_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 118.41,
+      "log_sha256": "cdb3fb446490d1525465eeb4105e3d9399c0b958816a60e85aaac6bd0240992b",
+      "error": false
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 10.34,
+      "log_sha256": "02f9da8037652170e81eb2d13a51f1cbeb28b4d81493ea5a55b80acbb97f35cb",
+      "error": false
+    }
+  ],
+  "staged": {
+    "build_id": "web-20261027-b3b378171249",
+    "manifest_sha256": "8951a67684fbc3896db56a8afba820fe6d2a6cd672e358fea4b706567aa45b4b",
+    "pack_sha256": "286b4528c9695516116571d454f3bcf5954cff1e649f56be861c846bff925671",
+    "all_assets_verified": true,
+    "utc": "2026-10-27T16:55:59.835100+00:00"
+  },
+  "promotion": {
+    "build_id": "web-20261027-b3b378171249",
+    "manifest_sha256": "8951a67684fbc3896db56a8afba820fe6d2a6cd672e358fea4b706567aa45b4b",
+    "root_sha256": "49060eac785d9998377560d8807a5771c14eac1175e5b345b40b34a6eb5ba5b8",
+    "rollback_sha256": "abff730edaa0733f25159fbb2c79024a489e6bf5492b83cf209c2cc89e6a6eef",
+    "utc": "2026-10-27T16:57:46.478061+00:00"
+  },
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "distance-units12-release-promote",
+    "status": "cleanup_complete",
+    "plan_identity": "f0219ac90adbd4011b53398555f0ee52dab283a7f5a33c14cc3337a3a06024ce",
+    "operations": [],
+    "available_bytes_before": 26208501760,
+    "utc": "2026-10-27T16:57:46.531978+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 26208485376,
+    "actual_available_change_bytes": -16384,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Source-verified approved hazard/seal web release. Reuse reviewed visuals and behavior receipts; fresh production package and browser boot.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "native": "Unchanged1.1build51",
+  "preservation": "Current/rollback retained; unique QA originals retained pending Drive preservation; no remote CI"
+}

@@ -1,0 +1,12 @@
+{
+  "build_id": "web-20261026-f9a2ea7f15b9",
+  "source_fingerprint": "5af1faaab868f407ee812e6c40000e92b26aab2a68566fb92f5fd1c9de647f78",
+  "manifest_sha256": "6cf1c130405c094bd16e4731b8b06a14a58071e57fff98e21221f9f8d2392f69",
+  "checks_reused": 586,
+  "failures": 0,
+  "skips": 0,
+  "workflow_inventory": "No .github/workflows in selected checkout or primary; no remote CI required. Direct verified R2 publication.",
+  "evidence": "run-loading-completion.json",
+  "visuals": "Reviewed scheduling-only dependency mapping; unchanged134dated views reused,0fresh captures,0unknown dependency paths.",
+  "checked_utc": "2026-10-26T17:33:38.128945+00:00"
+}

@@ -1,0 +1,540 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":2027,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":2028,"phase":"disabled_non_web"}
+[runner_feedback_hud] PASS native fixture physical window matches logical canvas (792, 1408)
+[runner_feedback_hud] PASS daily caption gives finish while current distance remains live
+[runner_feedback_hud] PASS daily target caption fully readable inside existing headline
+[runner_feedback_hud] PASS daily target does not overlap mission panel
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (792, 1408) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (792, 1408) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (792, 1408) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (792, 1408) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (792, 1408) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (792, 1408) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: 1B
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: 1B
+[runner_feedback_hud] PASS daily (792, 1408) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (792, 1408) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (792, 1408) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (792, 1408) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (792, 1408) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS daily (792, 1408) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS normal run restores original caption without changing current distance
+[runner_feedback_hud] PASS 792x1408 no nested results scroll
+[runner_feedback_hud] PASS 792x1408 only whole-page fallback scroll exists
+[runner_feedback_hud] PASS 792x1408 action remains in first view: 
+[runner_feedback_hud] PASS 792x1408 action remains in first view: 
+[runner_feedback_hud] PASS 792x1408 retry follows score before secondary details
+[runner_feedback_hud] PASS 792x1408 concise action uses accepted game typography
+[runner_feedback_hud] PASS 792x1408 repeated date and comparison removed
+[runner_feedback_hud] PASS 792x1408 full readable feedback ResultsFailureInstruction
+[runner_feedback_hud] PASS 792x1408 feedback within painted card ResultsFailureInstruction
+[runner_feedback_hud] PASS 792x1408 actual banked rewards and all goals preserved
+[runner_feedback_hud] PASS 792x1408 hint and banked amount share one recap
+[runner_feedback_hud] PASS 792x1408 recap uses rounded game type
+[runner_feedback_hud] PASS 792x1408 visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 792x1408 BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 792x1408 actual reward ink stays within recap
+[runner_feedback_hud] PASS 792x1408 target offers explicit wardrobe review
+[runner_feedback_hud] PASS 792x1408 review emits routing only
+[runner_feedback_hud] PASS 792x1408 retry clears extended result references
+[runner_feedback_hud] PASS native fixture physical window matches logical canvas (800, 1733)
+[runner_feedback_hud] PASS daily caption gives finish while current distance remains live
+[runner_feedback_hud] PASS daily target caption fully readable inside existing headline
+[runner_feedback_hud] PASS daily target does not overlap mission panel
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (800, 1733) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (800, 1733) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (800, 1733) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (800, 1733) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (800, 1733) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (800, 1733) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: 1B
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: 1B
+[runner_feedback_hud] PASS daily (800, 1733) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (800, 1733) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (800, 1733) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (800, 1733) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (800, 1733) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS daily (800, 1733) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS normal run restores original caption without changing current distance
+[runner_feedback_hud] PASS 800x1733 no nested results scroll
+[runner_feedback_hud] PASS 800x1733 only whole-page fallback scroll exists
+[runner_feedback_hud] PASS 800x1733 action remains in first view: 
+[runner_feedback_hud] PASS 800x1733 action remains in first view: 
+[runner_feedback_hud] PASS 800x1733 retry follows score before secondary details
+[runner_feedback_hud] PASS 800x1733 concise action uses accepted game typography
+[runner_feedback_hud] PASS 800x1733 repeated date and comparison removed
+[runner_feedback_hud] PASS 800x1733 full readable feedback ResultsFailureInstruction
+[runner_feedback_hud] PASS 800x1733 feedback within painted card ResultsFailureInstruction
+[runner_feedback_hud] PASS 800x1733 actual banked rewards and all goals preserved
+[runner_feedback_hud] PASS 800x1733 hint and banked amount share one recap
+[runner_feedback_hud] PASS 800x1733 recap uses rounded game type
+[runner_feedback_hud] PASS 800x1733 visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 800x1733 BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 800x1733 actual reward ink stays within recap
+[runner_feedback_hud] PASS 800x1733 target offers explicit wardrobe review
+[runner_feedback_hud] PASS 800x1733 review emits routing only
+[runner_feedback_hud] PASS 800x1733 complete results fit portrait page
+[runner_feedback_hud] PASS 800x1733 portrait page needs no scrolling at common size
+[runner_feedback_hud] PASS 800x1733 retry clears extended result references
+[runner_feedback_hud] PASS native fixture physical window matches logical canvas (941, 1672)
+[runner_feedback_hud] PASS daily caption gives finish while current distance remains live
+[runner_feedback_hud] PASS daily target caption fully readable inside existing headline
+[runner_feedback_hud] PASS daily target does not overlap mission panel
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (941, 1672) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (941, 1672) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (941, 1672) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (941, 1672) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (941, 1672) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (941, 1672) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: 1B
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: 1B
+[runner_feedback_hud] PASS daily (941, 1672) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (941, 1672) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (941, 1672) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (941, 1672) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (941, 1672) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS daily (941, 1672) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS normal run restores original caption without changing current distance
+[runner_feedback_hud] PASS 941x1672 no nested results scroll
+[runner_feedback_hud] PASS 941x1672 only whole-page fallback scroll exists
+[runner_feedback_hud] PASS 941x1672 action remains in first view: 
+[runner_feedback_hud] PASS 941x1672 action remains in first view: 
+[runner_feedback_hud] PASS 941x1672 retry follows score before secondary details
+[runner_feedback_hud] PASS 941x1672 concise action uses accepted game typography
+[runner_feedback_hud] PASS 941x1672 repeated date and comparison removed
+[runner_feedback_hud] PASS 941x1672 full readable feedback ResultsFailureInstruction
+[runner_feedback_hud] PASS 941x1672 feedback within painted card ResultsFailureInstruction
+[runner_feedback_hud] PASS 941x1672 actual banked rewards and all goals preserved
+[runner_feedback_hud] PASS 941x1672 hint and banked amount share one recap
+[runner_feedback_hud] PASS 941x1672 recap uses rounded game type
+[runner_feedback_hud] PASS 941x1672 visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 941x1672 BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 941x1672 actual reward ink stays within recap
+[runner_feedback_hud] PASS 941x1672 target offers explicit wardrobe review
+[runner_feedback_hud] PASS 941x1672 review emits routing only
+[runner_feedback_hud] PASS 941x1672 retry clears extended result references
+[runner_feedback_hud] PASS native fixture physical window matches logical canvas (1672, 941)
+[runner_feedback_hud] PASS daily caption gives finish while current distance remains live
+[runner_feedback_hud] PASS daily target caption fully readable inside existing headline
+[runner_feedback_hud] PASS daily target does not overlap mission panel
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1672, 941) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1672, 941) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1672, 941) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1672, 941) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1672, 941) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1672, 941) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: 1000M
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: 1000M
+[runner_feedback_hud] PASS daily (1672, 941) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1672, 941) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1672, 941) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1672, 941) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1672, 941) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS daily (1672, 941) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS normal run restores original caption without changing current distance
+[runner_feedback_hud] PASS 1672x941 no nested results scroll
+[runner_feedback_hud] PASS 1672x941 only whole-page fallback scroll exists
+[runner_feedback_hud] PASS 1672x941 action remains in first view: 
+[runner_feedback_hud] PASS 1672x941 action remains in first view: 
+[runner_feedback_hud] PASS 1672x941 retry follows score before secondary details
+[runner_feedback_hud] PASS 1672x941 concise action uses accepted game typography
+[runner_feedback_hud] PASS 1672x941 repeated date and comparison removed
+[runner_feedback_hud] PASS 1672x941 full readable feedback ResultsFailureInstruction
+[runner_feedback_hud] PASS 1672x941 feedback within painted card ResultsFailureInstruction
+[runner_feedback_hud] PASS 1672x941 actual banked rewards and all goals preserved
+[runner_feedback_hud] PASS 1672x941 hint and banked amount share one recap
+[runner_feedback_hud] PASS 1672x941 recap uses rounded game type
+[runner_feedback_hud] PASS 1672x941 visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 1672x941 BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 1672x941 actual reward ink stays within recap
+[runner_feedback_hud] PASS 1672x941 target offers explicit wardrobe review
+[runner_feedback_hud] PASS 1672x941 review emits routing only
+[runner_feedback_hud] PASS 1672x941 retry clears extended result references
+[runner_feedback_hud] PASS native fixture physical window matches logical canvas (1920, 1200)
+[runner_feedback_hud] PASS daily caption gives finish while current distance remains live
+[runner_feedback_hud] PASS daily target caption fully readable inside existing headline
+[runner_feedback_hud] PASS daily target does not overlap mission panel
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1920, 1200) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1920, 1200) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1920, 1200) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1920, 1200) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1920, 1200) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1920, 1200) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: 1000M
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: 1000M
+[runner_feedback_hud] PASS daily (1920, 1200) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS daily (1920, 1200) distance and score groups vertically centred together
+[runner_feedback_hud] PASS daily (1920, 1200) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS daily (1920, 1200) extreme score keeps reference type size
+[runner_feedback_hud] PASS daily (1920, 1200) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS daily (1920, 1200) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS normal run restores original caption without changing current distance
+[runner_feedback_hud] PASS 1920x1200 no nested results scroll
+[runner_feedback_hud] PASS 1920x1200 only whole-page fallback scroll exists
+[runner_feedback_hud] PASS 1920x1200 action remains in first view: 
+[runner_feedback_hud] PASS 1920x1200 action remains in first view: 
+[runner_feedback_hud] PASS 1920x1200 retry follows score before secondary details
+[runner_feedback_hud] PASS 1920x1200 concise action uses accepted game typography
+[runner_feedback_hud] PASS 1920x1200 repeated date and comparison removed
+[runner_feedback_hud] PASS 1920x1200 full readable feedback ResultsFailureInstruction
+[runner_feedback_hud] PASS 1920x1200 feedback within painted card ResultsFailureInstruction
+[runner_feedback_hud] PASS 1920x1200 actual banked rewards and all goals preserved
+[runner_feedback_hud] PASS 1920x1200 hint and banked amount share one recap
+[runner_feedback_hud] PASS 1920x1200 recap uses rounded game type
+[runner_feedback_hud] PASS 1920x1200 visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 1920x1200 BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 1920x1200 actual reward ink stays within recap
+[runner_feedback_hud] PASS 1920x1200 target offers explicit wardrobe review
+[runner_feedback_hud] PASS 1920x1200 review emits routing only
+[runner_feedback_hud] PASS 1920x1200 retry clears extended result references
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (360, 780) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (360, 780) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (360, 780) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (360, 780) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (360, 780) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (360, 780) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: 1B
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: 1B
+[runner_feedback_hud] PASS phone (360, 780) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (360, 780) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (360, 780) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (360, 780) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (360, 780) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS phone (360, 780) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS 360x780 daily failed readable output-pixel title/body/metrics/score
+[runner_feedback_hud] PASS 360x780 daily failed whole results and retry fit without nested scroll
+[runner_feedback_hud] PASS 360x780 daily failed no page scroll
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork 360x780 daily failed
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas 360x780 daily failed
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering 360x780 daily failed
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size 360x780 daily failed (painted(241.7143, 68.0))
+[runner_feedback_hud] PASS 360x780 daily failedvisible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 360x780 daily failedBANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 360x780 daily failedactual reward ink stays within recap
+[runner_feedback_hud] PASS 360x780 daily complete readable output-pixel title/body/metrics/score
+[runner_feedback_hud] PASS 360x780 daily complete whole results and retry fit without nested scroll
+[runner_feedback_hud] PASS 360x780 daily complete no page scroll
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork 360x780 daily complete
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas 360x780 daily complete
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering 360x780 daily complete
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size 360x780 daily complete (painted(241.7143, 68.0))
+[runner_feedback_hud] PASS 360x780 daily completevisible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 360x780 daily completeBANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 360x780 daily completeactual reward ink stays within recap
+[runner_feedback_hud] PASS daily record plus completed chip and next goal needs no scrollbar with simulated phone safe area (360, 780)
+[runner_feedback_hud] PASS full Daily success card clears reserved bottom safe area (360, 780)
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork safe-area success (360, 780)
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas safe-area success (360, 780)
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering safe-area success (360, 780)
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size safe-area success (360, 780) (painted(241.7143, 68.0))
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 60 m
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 60 m
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 433
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 433
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (430, 932) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (430, 932) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 1.2 km
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 1.2 km
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 99,999
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 99,999
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (430, 932) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (430, 932) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 999 km
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 999 km
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 999M
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 999M
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (430, 932) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (430, 932) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 1M km
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 1M km
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: 1B
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: 1B
+[runner_feedback_hud] PASS phone (430, 932) complete headline text fits without clipping: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) headline ink stays inside paint-safe margins: DAILY · 1,200 m
+[runner_feedback_hud] PASS phone (430, 932) distance and score groups vertically centred together
+[runner_feedback_hud] PASS phone (430, 932) compact values retain exact accessible amounts
+[runner_feedback_hud] PASS phone (430, 932) extreme score keeps reference type size
+[runner_feedback_hud] PASS phone (430, 932) completed cumulative fish row cannot be mistaken for current-run count
+[runner_feedback_hud] PASS phone (430, 932) completed challenge removes empty scope and count footer
+[runner_feedback_hud] PASS 430x932 daily failed readable output-pixel title/body/metrics/score
+[runner_feedback_hud] PASS 430x932 daily failed whole results and retry fit without nested scroll
+[runner_feedback_hud] PASS 430x932 daily failed no page scroll
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork 430x932 daily failed
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas 430x932 daily failed
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering 430x932 daily failed
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size 430x932 daily failed (painted(290.4126, 81.70001))
+[runner_feedback_hud] PASS 430x932 daily failedvisible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 430x932 daily failedBANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 430x932 daily failedactual reward ink stays within recap
+[runner_feedback_hud] PASS 430x932 daily complete readable output-pixel title/body/metrics/score
+[runner_feedback_hud] PASS 430x932 daily complete whole results and retry fit without nested scroll
+[runner_feedback_hud] PASS 430x932 daily complete no page scroll
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork 430x932 daily complete
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas 430x932 daily complete
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering 430x932 daily complete
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size 430x932 daily complete (painted(290.4126, 81.70001))
+[runner_feedback_hud] PASS 430x932 daily completevisible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS 430x932 daily completeBANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS 430x932 daily completeactual reward ink stays within recap
+[runner_feedback_hud] PASS daily record plus completed chip and next goal needs no scrollbar with simulated phone safe area (430, 932)
+[runner_feedback_hud] PASS full Daily success card clears reserved bottom safe area (430, 932)
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork safe-area success (430, 932)
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas safe-area success (430, 932)
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering safe-area success (430, 932)
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size safe-area success (430, 932) (painted(290.4126, 81.70001))
+[runner_feedback_hud] PASS desktop recap preserves actual rebound label and does not show swipe art
+[runner_feedback_hud] PASS desktop reference physical window1280x720 endless completed
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureHeading endless completed
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureHeading endless completed
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsBankedCaption endless completed
+[runner_feedback_hud] PASS desktop full reference text ResultsBankedCaption endless completed
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsChallengeHeading endless completed
+[runner_feedback_hud] PASS desktop full reference text ResultsChallengeHeading endless completed
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureInstruction endless completed
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureInstruction endless completed
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFishBanked endless completed
+[runner_feedback_hud] PASS desktop full reference text ResultsFishBanked endless completed
+[runner_feedback_hud] PASS desktop goal/chip matches18px reference endless completed
+[runner_feedback_hud] PASS desktop goal/chip matches18px reference endless completed
+[runner_feedback_hud] PASS desktop reference type retains complete first-view Results without scrolling endless completed
+[runner_feedback_hud] PASS desktop reference endless completedvisible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS desktop reference endless completedBANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS desktop reference endless completedactual reward ink stays within recap
+[runner_feedback_hud] PASS desktop reference physical window1280x720 { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureHeading { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureHeading { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsBankedCaption { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsBankedCaption { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsNextGoalHeading { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsNextGoalHeading { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsGoalScope { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsGoalScope { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureInstruction { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureInstruction { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultMissionProgress { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultMissionProgress { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFishBanked { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop full reference text ResultsFishBanked { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop goal/chip matches18px reference { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop reference type retains complete first-view Results without scrolling { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": false }visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": false }BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": false }actual reward ink stays within recap
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering { "id": "daily", "completed": false }
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size { "id": "daily", "completed": false } (painted(265.4118, 74.66667))
+[runner_feedback_hud] PASS desktop reference physical window1280x720 { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsRecapHeading { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsRecapHeading { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsBankedCaption { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsBankedCaption { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsNextGoalHeading { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsNextGoalHeading { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsGoalScope { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsGoalScope { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureInstruction { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureInstruction { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultMissionProgress { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultMissionProgress { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFishBanked { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop full reference text ResultsFishBanked { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop goal/chip matches18px reference { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop reference type retains complete first-view Results without scrolling { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": true }visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": true }BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS desktop reference { "id": "daily", "completed": true }actual reward ink stays within recap
+[runner_feedback_hud] PASS daily icy title uses native transparent artwork { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS daily title preserves original and trims only transparent canvas { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS daily title retains native semantics without duplicate plain lettering { "id": "daily", "completed": true }
+[runner_feedback_hud] PASS daily ice lettering remains readable and inset at physical size { "id": "daily", "completed": true } (painted(265.4118, 74.66667))
+[runner_feedback_hud] PASS desktop reference physical window1280x720 { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureHeading { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureHeading { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsBankedCaption { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsBankedCaption { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsNextGoalHeading { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsNextGoalHeading { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsGoalScope { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsGoalScope { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFailureInstruction { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsFailureInstruction { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultMissionProgress { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultMissionProgress { "id": "endless" }
+[runner_feedback_hud] PASS desktop output-pixel reference floor ResultsFishBanked { "id": "endless" }
+[runner_feedback_hud] PASS desktop full reference text ResultsFishBanked { "id": "endless" }
+[runner_feedback_hud] PASS desktop goal/chip matches18px reference { "id": "endless" }
+[runner_feedback_hud] PASS desktop reference type retains complete first-view Results without scrolling { "id": "endless" }
+[runner_feedback_hud] PASS desktop reference { "id": "endless" }visible fish and numeral share optical center without overlap
+[runner_feedback_hud] PASS desktop reference { "id": "endless" }BANKED centered under complete fish/count unit
+[runner_feedback_hud] PASS desktop reference { "id": "endless" }actual reward ink stays within recap
+[runner_feedback_hud] PASS endless keeps original live heading without Daily Trail art
+[runner_feedback_hud] PASS daily result has compact live heading
+[runner_feedback_hud] PASS daily finish never invents a collision cause or repeats distance
+[runner_feedback_hud] PASS daily score clearly separate from endless record
+[runner_feedback_hud] PASS daily retry visible and accessible captions keep trail intent
+[runner_feedback_hud] PASS daily retry invokes the run restart signal
+[runner_feedback_hud] PASS daily result does not claim normal personal best
+[runner_feedback_hud] PASS daily failure has compact title without giant retry banner
+[runner_feedback_hud] PASS existing distance readout exposes target accessibly
+[runner_feedback_hud] PASS fresh run clears prior accessible target
+[runner_feedback_hud] DONE: 531 passed, 0 failed
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

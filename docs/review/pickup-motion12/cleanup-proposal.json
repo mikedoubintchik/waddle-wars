@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "assignment": "WW12-PICKUP-CLEANUP",
+  "revision": 1,
+  "checked_utc": "2026-10-29T15:04:27.142037+00:00",
+  "status": "bounded_proposal_complete_target_recovery_blocked",
+  "free_bytes_now": 14883319808,
+  "threshold_bytes": 15000000000,
+  "candidate": {
+    "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/gradle-user/wrapper/dists",
+    "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+    "proof": "gradle_cache",
+    "logical_bytes": 288392850,
+    "allocated_bytes_du_k": 289021952,
+    "files": 318,
+    "recipe_pins": [
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/receipt.json",
+        "bytes": 930703,
+        "sha256": "1d06a16f0c680d86ebb1a072ff5ddb1efeb1b1ce8de2be169deaf081958231bb",
+        "identity": {
+          "dev": 16777234,
+          "ino": 258589044,
+          "mtime_ns": 1792904503900236429,
+          "ctime_ns": 1792904503900236429
+        }
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/project/android/build/build.gradle",
+        "bytes": 12187,
+        "sha256": "ed953e0de4e3334ad6959e30178e9d312a2b6ec8eb664e477913040dbae7d232",
+        "identity": {
+          "dev": 16777234,
+          "ino": 258588876,
+          "mtime_ns": 1792904157025529752,
+          "ctime_ns": 1792904157025529752
+        }
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/project/android/build/settings.gradle",
+        "bytes": 548,
+        "sha256": "653f2bdd4087a4f34da4e3cb731e41fc9791337a35e998f18cf637cdb2daa05a",
+        "identity": {
+          "dev": 16777234,
+          "ino": 258588965,
+          "mtime_ns": 1792904157031172713,
+          "ctime_ns": 1792904157031172713
+        }
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/project/android/build/gradle/wrapper/gradle-wrapper.properties",
+        "bytes": 233,
+        "sha256": "9aaa00cfbcf73d3726b647453c639e63e0bc1f32afdde686c679673fe53a3dc3",
+        "identity": {
+          "dev": 16777234,
+          "ino": 258589036,
+          "mtime_ns": 1792904157363751206,
+          "ctime_ns": 1792904157363751206
+        }
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/project/android/build/gradle/wrapper/gradle-wrapper.jar",
+        "bytes": 59203,
+        "sha256": "e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637",
+        "identity": {
+          "dev": 16777234,
+          "ino": 258589035,
+          "mtime_ns": 1792904157363635331,
+          "ctime_ns": 1792904157363635331
+        }
+      }
+    ],
+    "successful_receipt_state": "android_upload_artifact_verified_offline",
+    "recipe": "Retain candidate project, receipt and wrapper pins. Normal Gradle invocation using GRADLE_USER_HOME=<candidate>/gradle-user and retained project/android/build/gradlew re-downloads pinned distribution; no signed release rebuild required for cleanup.",
+    "eligibility": "Fallback cache exception supported by build_batch.py shape/cache_inputs. Sealing plus immediate open-file/dependency guards still required.",
+    "active_process_observation": "No Gradle, Godot or build_batch process found apart from inspection command.",
+    "symlinks": []
+  },
+  "protected_warm_cache": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/gradle-user",
+  "bounded_inventory_result": "Only nonempty eligible non-warm cache found is b50 wrapper/dists (288392850 logical bytes). All other existing nonempty Gradle caches belong to protected b51 warm cache. No source, visual evidence, device state or signed packages inventoried for deletion.",
+  "target_gap": "Only288392850 logical bytes found outside protected b51 warm cache; insufficient for approximately1.5GB target. Unique QA/source copies need byte-duplicate or verified Drive preservation proof. df briefly showed15274217472 available bytes; final statvfs measured14883319808. Free space is moving; coordinator must remeasure after active batch completes.",
+  "recommended_action": "Recheck free space after active work finishes. If still below15GB, serialize b50 wrapper/dists retirement only: construct Android plan with b51 current and warm, b50 fallback, existing shared restore and exact gradle_cache item recorded here. Seal via build_batch.py seal then execute build_batch.py run --plan <sealed-plan> -- /usr/bin/true. Recheck actual space; stop if15GB restored. Do not claim1.5GB recovery or delete b51 warm cache. Further recovery needs targeted duplicate/archive proof outside this bounded investigation.",
+  "verification": "Read-only policy/code/receipt checks; exact recipe hashes recorded. No sealing, deletion, build, browser, archive, shared retention mutation or analytics edits performed.",
+  "completion_percent": 100,
+  "remaining": "Coordinator rechecks free space and accepts/defer proposal. Logical byte count is not guaranteed APFS physical recovery."
+}

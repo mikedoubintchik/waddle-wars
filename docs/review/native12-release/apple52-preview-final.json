@@ -1,0 +1,56 @@
+{
+  "data": [
+    {
+      "type": "appPreviews",
+      "id": "aa000019-668c-85b0-8136-b4f7177ee5b3",
+      "attributes": {
+        "fileSize": 31763913,
+        "fileName": "waddle-wars-app-preview52-tv-726e13bc8a1bfdb9e22b0c1e1bd7df613ace391f9c44d3270b98ea066fc3f92d.mp4",
+        "sourceFileChecksum": "2794cd3098a2af50ad17f56c3fd579d5",
+        "previewFrameTimeCode": "00:00:05:01",
+        "mimeType": "video/mp4",
+        "videoUrl": "https://apptrailers.itunes.apple.com/itunes-assets/PurpleVideo221/v4/c6/dc/ab/c6dcab66-7a5b-9dfc-b7d8-8bd36b0321a8/P1537713526_default.m3u8",
+        "previewFrameImage": {
+          "image": {
+            "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/b7/66/e2/b766e2b0-1418-ad6f-fba5-e97b725296b1/rvop_60297455_baee19a345d947b292be4f33e034c9bd_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+            "width": 886,
+            "height": 1920
+          },
+          "state": {
+            "errors": null,
+            "warnings": null,
+            "state": "COMPLETE"
+          }
+        },
+        "previewImage": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/b7/66/e2/b766e2b0-1418-ad6f-fba5-e97b725296b1/rvop_60297455_baee19a345d947b292be4f33e034c9bd_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+          "width": 886,
+          "height": 1920
+        },
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        },
+        "videoDeliveryState": {
+          "errors": null,
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/aa000019-668c-85b0-8136-b4f7177ee5b3"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/40a505d3-6c2f-4761-b2d3-6e123e9239c7/appPreviews"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 50
+    }
+  }
+}

@@ -1,0 +1,341 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":1905,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":1905,"phase":"disabled_non_web"}
+[runner_platform] contract checks starting
+[runner_platform] PASS full_sensor_orientation
+[runner_platform] PASS expand_stretch_for_both_aspects
+[runner_platform] PASS layout_class_portrait_narrow
+[runner_platform] PASS safe_rect_portrait_narrow
+[runner_platform] PASS touch_left_bounded_portrait_narrow
+[runner_platform] PASS touch_right_bounded_portrait_narrow
+[runner_platform] PASS touch_zones_separated_portrait_narrow
+[runner_platform] PASS presentation_geometry_portrait_narrow
+[runner_platform] PASS layout_class_landscape_wide
+[runner_platform] PASS safe_rect_landscape_wide
+[runner_platform] PASS touch_left_bounded_landscape_wide
+[runner_platform] PASS touch_right_bounded_landscape_wide
+[runner_platform] PASS touch_zones_separated_landscape_wide
+[runner_platform] PASS presentation_geometry_landscape_wide
+[runner_platform] PASS layout_class_landscape_compact
+[runner_platform] PASS safe_rect_landscape_compact
+[runner_platform] PASS touch_left_bounded_landscape_compact
+[runner_platform] PASS touch_right_bounded_landscape_compact
+[runner_platform] PASS touch_zones_separated_landscape_compact
+[runner_platform] PASS presentation_geometry_landscape_compact
+[runner_platform] PASS layout_class_portrait_tablet
+[runner_platform] PASS safe_rect_portrait_tablet
+[runner_platform] PASS touch_left_bounded_portrait_tablet
+[runner_platform] PASS touch_right_bounded_portrait_tablet
+[runner_platform] PASS touch_zones_separated_portrait_tablet
+[runner_platform] PASS presentation_geometry_portrait_tablet
+[runner_platform] PASS safe_inset_class_landscape_wide_to_compact
+[runner_platform] PASS safe_inset_touch_bounded_landscape_wide_to_compact
+[runner_platform] PASS safe_inset_class_portrait_tablet_to_narrow
+[runner_platform] PASS safe_inset_touch_bounded_portrait_tablet_to_narrow
+[runner_platform] PASS portrait_overlay_policy_unblocked
+[runner_platform] PASS portrait_overlay_has_no_input_tree
+[runner_platform] PASS runner_touch_zone_portrait
+[runner_platform] PASS runner_touch_center_allowed_portrait
+[runner_platform] PASS runner_touch_unsafe_rejected_portrait
+[runner_platform] PASS race_touch_shove_portrait_x0.5
+[runner_platform] PASS race_touch_item_portrait_x0.5
+[runner_platform] PASS race_touch_back_portrait_x0.5
+[runner_platform] PASS race_touch_pause_portrait_x0.5
+[runner_platform] PASS race_touch_shove_portrait_x1.0
+[runner_platform] PASS race_touch_item_portrait_x1.0
+[runner_platform] PASS race_touch_back_portrait_x1.0
+[runner_platform] PASS race_touch_pause_portrait_x1.0
+[runner_platform] PASS race_touch_shove_portrait_x2.0
+[runner_platform] PASS race_touch_item_portrait_x2.0
+[runner_platform] PASS race_touch_back_portrait_x2.0
+[runner_platform] PASS race_touch_pause_portrait_x2.0
+[runner_platform] PASS runner_touch_zone_landscape
+[runner_platform] PASS runner_touch_center_allowed_landscape
+[runner_platform] PASS runner_touch_unsafe_rejected_landscape
+[runner_platform] PASS race_touch_shove_landscape_x0.5
+[runner_platform] PASS race_touch_item_landscape_x0.5
+[runner_platform] PASS race_touch_back_landscape_x0.5
+[runner_platform] PASS race_touch_pause_landscape_x0.5
+[runner_platform] PASS race_touch_shove_landscape_x1.0
+[runner_platform] PASS race_touch_item_landscape_x1.0
+[runner_platform] PASS race_touch_back_landscape_x1.0
+[runner_platform] PASS race_touch_pause_landscape_x1.0
+[runner_platform] PASS race_touch_shove_landscape_x2.0
+[runner_platform] PASS race_touch_item_landscape_x2.0
+[runner_platform] PASS race_touch_back_landscape_x2.0
+[runner_platform] PASS race_touch_pause_landscape_x2.0
+[runner_platform] PASS landscape_touch_layout_preserved_shove
+[runner_platform] PASS landscape_touch_layout_preserved_item
+[runner_platform] PASS landscape_touch_layout_preserved_back
+[runner_platform] PASS landscape_touch_layout_preserved_pause
+[runner_platform] PASS race_touch_runtime_shove_portrait
+[runner_platform] PASS race_touch_runtime_item_portrait
+[runner_platform] PASS race_touch_runtime_back_portrait
+[runner_platform] PASS race_touch_runtime_pause_portrait
+[runner_platform] PASS runner_touch_runtime_rejects_unsafe_portrait
+[runner_platform] PASS runner_touch_runtime_accepts_safe_portrait
+[runner_platform] PASS camera_shake_mode_valid
+[runner_platform] PASS accessibility_high_contrast_pickups_boolean
+[runner_platform] PASS accessibility_reduced_flashing_boolean
+[runner_platform] PASS accessibility_colorblind_cues_boolean
+[runner_platform] PASS accessibility_pause_on_disconnect_boolean
+[runner_platform] PASS accessibility_audio_visual_cues_boolean
+[runner_platform] PASS hud_scale_usable
+[runner_platform] PASS ui_scale_usable
+[runner_platform] PASS runner_camera_shake_off
+[runner_platform] PASS runner_camera_shake_reduced
+[runner_platform] PASS runner_camera_shake_full
+[runner_platform] PASS runner_mvp_uses_distinct_legacy_species
+[runner_platform] PASS runner_go_starts_run_without_recovery_delay
+[runner_platform] PASS runner_iframe_blink_default
+[runner_platform] PASS runner_iframe_visible_reduced_flashing
+[runner_platform] PASS web_quality_scale_order
+[runner_platform] PASS governor_scale_steps_monotonic
+[runner_platform] PASS governor_preserves_native_first
+[runner_platform] PASS web_screen_space_aa_disabled
+[runner_platform] PASS governor_targets_halved_vsync
+[runner_platform] PASS native_compat_uncapped_is_stable_60
+[runner_platform] PASS native_compat_explicit_120_preserved
+[runner_platform] PASS mobile_uncapped_preserved
+[runner_platform] PASS web_browser_pacing_preserved
+[runner_platform] PASS gentle_speed_at_two_minutes
+[runner_platform] PASS speed_ceiling_below_reflex_spike
+[runner_platform] PASS four_obstacle_free_opening_chunks
+[runner_platform] PASS intro_has_no_compulsory_jump_slide_or_seal
+[runner_platform] PASS biome_not_awarded_early
+[runner_platform] PASS dusk_milestone_persists
+[runner_platform] PASS biome_reward_once
+[runner_platform] PASS runner_only_leaderboard
+[runner_platform] PASS mvp_species_uses_visible_legacy_silhouette
+[runner_platform] PASS mvp_cosmetic_attached_head
+[runner_platform] PASS mvp_cosmetic_attached_face
+[runner_platform] PASS mvp_cosmetic_attached_neck
+[runner_platform] PASS mvp_trail_has_readable_particle_art
+[runner_platform] PASS rainbow_trail_has_gradient
+[runner_platform] PASS earwarmers_use_crown_arch_not_face_halo
+[runner_platform] PASS runner_warmup_external_probes_registered
+[runner_platform] PASS runner_warmup_registration_idempotent
+[runner_platform] PASS runner_warmup_registration_bounded
+[runner_platform] PASS runner_warmup_contains_exact_tunnel_pair
+[runner_platform] PASS runner_warmup_contains_exact_tunnel_cue_pair
+[runner_platform] PASS runner_warmup_contains_exact_streamed_ice_pair
+[runner_platform] PASS runner_warmup_streamed_ice_shader_exact
+[runner_platform] PASS runner_warmup_tunnel_reuses_prop_signature
+[runner_platform] PASS runner_warmup_no_extra_two_sided_vertex_colour_signature
+[runner_platform] PASS runner_warmup_exact_streamed_prefix
+[runner_platform] PASS runner_warmup_queue_contains_streamed_keys
+[runner_platform] PASS runner_warmup_queue_bounded
+[runner_platform] PASS runner_warmup_queue_deterministic_rebuild
+[runner_platform] PASS runner_warmup_one_new_resource_per_frame
+[runner_platform] PASS runner_warmup_trace_waits_for_following_frame
+[runner_platform] PASS runner_warmup_prior_probe_retained_through_next_draw
+[runner_platform] PASS runner_warmup_queued_probes_submit_draw_instances
+[runner_platform] PASS runner_warmup_loader_holds_until_probe_drawn
+[runner_platform] PASS runner_no_countdown_during_construction
+[runner_platform] PASS loader_recognizes_unbuilt_runner_root
+WARNING: Runner DAY review preview enabled (production_ready=false); release catalog unchanged
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _initialize_art_foundation (res://scripts/runner/runner_game.gd:475)
+         [1] _ready (res://scripts/runner/runner_game.gd:200)
+         [2] _test_runner_visible_countdown (res://tests/runner_platform_tests.gd:546)
+         [3] _ready (res://tests/runner_platform_tests.gd:31)
+[runner_platform] PASS runner_headless_build_ready
+[runner_platform] PASS runner_reports_completed_setup_milestones
+[runner_platform] PASS loader_recognizes_finished_runner_root
+[runner_platform] PASS runner_cannot_pause_under_loading_overlay
+[runner_platform] PASS runner_hazard_clocks_disabled_while_loading
+[runner_platform] PASS runner_no_countdown_during_warmup
+[runner_platform] PASS loader_preserves_startup_recovery_redirect
+[runner_platform] PASS runner_no_countdown_during_loader_fade
+[runner_platform] PASS runner_discards_last_loading_frame_delta
+[runner_platform] PASS runner_hazard_clocks_resume_for_visible_countdown
+[runner_platform] PASS runner_visible_countdown_advances
+[runner_platform] PASS runner_go_enables_input
+[runner_platform] PASS runner_presenting_retry_preserves_dead_result
+[runner_platform] PASS runner_presenting_retry_preserves_exact_dead_player
+[runner_platform] PASS runner_presenting_retry_preserves_mission_run_state
+[runner_platform] PASS runner_busy_retry_preserves_dead_result
+[runner_platform] PASS runner_busy_retry_preserves_exact_dead_player
+[runner_platform] PASS runner_busy_retry_preserves_mission_run_state
+[runner_platform] PASS runner_idle_retry_resets_previous_result_and_mission_baselines
+[runner_platform] PASS runner_retry_keeps_warm_presentation
+[runner_platform] PASS runner_retry_moves_on_first_process
+[runner_platform] PASS loader_recognizes_nested_warmup
+[runner_platform] PASS loader_releases_finished_nested_warmup
+[runner_platform] PASS runner_touch_pause_hidden_before_play
+[runner_platform] PASS runner_touch_pause_loading_signal_rejected
+[runner_platform] PASS runner_touch_pause_countdown_signal_rejected
+[runner_platform] PASS runner_pause_real_button_opens_existing_overlay
+[runner_platform] PASS runner_pause_existing_resume_button_gui_works
+[runner_platform] PASS runner_pause_safe_live_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_live_matches_budget_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_no_headline_overlap_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_powerups_below_control_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_entry_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_emulated_touch_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_resume_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_portrait_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_safe_live_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_live_matches_budget_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_no_headline_overlap_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_powerups_below_control_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_entry_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_emulated_touch_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_resume_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_portrait_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_safe_live_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_live_matches_budget_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_no_headline_overlap_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_powerups_below_control_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_entry_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_emulated_touch_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_resume_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_landscape_(24.0, 24.0, 24.0, 24.0)_x0.8
+[runner_platform] PASS runner_pause_safe_live_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_live_matches_budget_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_no_headline_overlap_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_powerups_below_control_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_entry_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_emulated_touch_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_second_resume_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_landscape_(13.0, 29.0, 47.0, 31.0)_x0.8
+[runner_platform] PASS runner_pause_safe_live_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_live_matches_budget_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_no_headline_overlap_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_powerups_below_control_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_entry_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_emulated_touch_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_resume_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_portrait_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_safe_live_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_live_matches_budget_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_no_headline_overlap_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_powerups_below_control_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_entry_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_emulated_touch_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_resume_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_portrait_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_safe_live_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_live_matches_budget_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_no_headline_overlap_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_powerups_below_control_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_entry_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_emulated_touch_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_resume_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_landscape_(24.0, 24.0, 24.0, 24.0)_x1.6
+[runner_platform] PASS runner_pause_safe_live_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_live_matches_budget_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_no_headline_overlap_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_powerups_below_control_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_entry_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_emulated_touch_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_drag_consumed_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_origin_release_no_movement_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_pause_no_double_toggle_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_pause_release_stays_paused_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_second_resume_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_resume_gui_cycle_no_movement_landscape_(13.0, 29.0, 47.0, 31.0)_x1.6
+[runner_platform] PASS runner_pause_touch_0_dispatch_and_cancel
+[runner_platform] PASS runner_pause_touch_emulated_mouse_no_double_toggle
+[runner_platform] PASS runner_pause_touch_0_gui_resume
+[runner_platform] PASS runner_pause_touch_0_drag_consumed
+[runner_platform] PASS runner_pause_touch_0_release_consumed_no_movement
+[runner_platform] PASS runner_pause_touch_emulated_release_cannot_repause
+[runner_platform] PASS runner_pause_touch_1_dispatch_and_cancel
+[runner_platform] PASS runner_pause_touch_1_gui_resume
+[runner_platform] PASS runner_pause_touch_1_drag_consumed
+[runner_platform] PASS runner_pause_touch_1_release_consumed_no_movement
+[runner_platform] PASS runner_pause_unowned_tap_still_jumps
+[runner_platform] PASS runner_pause_unowned_swipe_still_changes_lane
+[runner_platform] PASS runner_touch_pause_busy_rejected
+[runner_platform] PASS runner_touch_pause_results_hidden_and_rejected
+[runner_platform] PASS runner_touch_pause_no_active_run_rejected
+[runner_platform] PASS countdown_touch_cannot_begin_gesture
+[runner_platform] PASS countdown_touch_release_at_go_cannot_jump
+[runner_platform] PASS inactive_active_transition_discards_pending_tap
+[runner_platform] PASS dispatch_successful_swipe_confirms_lane
+[runner_platform] PASS dispatch_successful_tap_jumps_without_confirming
+[runner_platform] PASS dispatch_jump_clear_confirms
+[runner_platform] PASS dispatch_airborne_swipe_waits_for_landing
+[runner_platform] PASS dispatch_landed_slide_waits_for_clear
+[runner_platform] PASS dispatch_slide_clear_confirms
+[runner_platform] PASS skip_step0_finger0_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step0_emulated_press_owned_after_hide
+[runner_platform] PASS skip_step0_finger0_drag_owned_after_hide
+[runner_platform] PASS skip_step0_finger0_release_owned_after_hide
+[runner_platform] PASS skip_step0_emulated_release_owned_after_hide
+[runner_platform] PASS skip_step0_finger0_never_becomes_gameplay
+[runner_platform] PASS skip_step0_finger1_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step0_finger1_drag_owned_after_hide
+[runner_platform] PASS skip_step0_finger1_release_owned_after_hide
+[runner_platform] PASS skip_step0_finger1_never_becomes_gameplay
+[runner_platform] PASS skip_step1_finger0_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step1_emulated_press_owned_after_hide
+[runner_platform] PASS skip_step1_finger0_drag_owned_after_hide
+[runner_platform] PASS skip_step1_finger0_release_owned_after_hide
+[runner_platform] PASS skip_step1_emulated_release_owned_after_hide
+[runner_platform] PASS skip_step1_finger0_never_becomes_gameplay
+[runner_platform] PASS skip_step1_finger1_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step1_finger1_drag_owned_after_hide
+[runner_platform] PASS skip_step1_finger1_release_owned_after_hide
+[runner_platform] PASS skip_step1_finger1_never_becomes_gameplay
+[runner_platform] PASS skip_step2_finger0_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step2_emulated_press_owned_after_hide
+[runner_platform] PASS skip_step2_finger0_drag_owned_after_hide
+[runner_platform] PASS skip_step2_finger0_release_owned_after_hide
+[runner_platform] PASS skip_step2_emulated_release_owned_after_hide
+[runner_platform] PASS skip_step2_finger0_never_becomes_gameplay
+[runner_platform] PASS skip_step2_finger1_dispatch_hides_and_cancels
+[runner_platform] PASS skip_step2_finger1_drag_owned_after_hide
+[runner_platform] PASS skip_step2_finger1_release_owned_after_hide
+[runner_platform] PASS skip_step2_finger1_never_becomes_gameplay
+[runner_platform] PASS death_discards_pending_touch_without_resurrection
+[runner_platform] PASS pause_feedback_inside_reference_card
+[runner_platform] PASS pause_feedback_reproduces_covered_hud_overlap
+[runner_platform] PASS pause_feedback_new_touch_reaches_overlay_once
+[runner_platform] PASS pause_feedback_never_resumes_or_owns_new_touch
+[runner_platform] PASS pause_feedback_close_preserves_pause
+[runner_platform] PASS pause_feedback_resume_still_works
+[runner_platform] PASS runner_tunnel_static_two_cues
+[runner_platform] PASS runner_tunnel_static_no_dynamic_lights
+[runner_platform] PASS runner_tunnel_static_existing_signature
+[runner_platform] PASS runner_tunnel_static_retry_no_growth
+[runner_platform] PASS runner_tunnel_static_churn_parity_no_lights
+[runner_platform] PASS runner_stream_trace_disabled_by_default
+[runner_platform] PASS runner_stream_trace_opening_chunks
+[runner_platform] PASS runner_stream_trace_stage_cpu_fields
+[runner_platform] PASS runner_stream_trace_spawn_retire_counts
+[runner_platform] PASS runner_stream_trace_snapshot
+[runner_platform] PASS race_registered_with_governor
+[runner_platform] PASS runner_registered_with_governor
+[runner_platform] DONE: 328 passed, 0 failed

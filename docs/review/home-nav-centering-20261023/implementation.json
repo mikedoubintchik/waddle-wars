@@ -1,0 +1,11 @@
+{
+  "assignment": "WW-20261023-HOME-NAV-CENTER",
+  "revision": "r1",
+  "baseline": "0cf1a6628fb11b486857fb8e27f22999567d1c130a34e9e299a543734a2172cf",
+  "change": "Add phone bottom-safe-area amount to top shelf padding, balancing visible ivory without changing art, destination bounds or desktop layout.",
+  "changed_runtime": [
+    "scripts/ui/main_menu_premium.gd"
+  ],
+  "source_sha256": "6cb376685fc06627956fa5bfc003dee4a22857a2b410faf29ea06f8fa5f4d13f",
+  "native_reuse": "All retained native scripts/scenes match current turn-start inventory; copy only this changed menu source and exact existing relevant tests."
+}

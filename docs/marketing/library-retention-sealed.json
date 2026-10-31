@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "batch_id": "marketing-library-20261026",
+  "platform": "qa",
+  "recipe": "python3 /Users/ninja/Fun/waddle-wars/docs/marketing/render_library.py --out /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library; existing source hash pinned; only owned marketing subdirectory written. Existing QA evidence retained in place, no release or runtime modification.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot"
+  ],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/docs/marketing"
+  ],
+  "live_reference_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/marketing/MEDIA_LIBRARY.json"
+  ],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/marketing/library-cleanup-20261026.json",
+  "sealed_utc": "2026-10-26T16:22:25.755228+00:00"
+}

@@ -1,0 +1,5 @@
+{
+  "reason": "Catch presentation and weather changes only; asset resource paths unchanged from prior frozen ramp-motion12 source; no excluded QA asset dependencies added",
+  "file": "scripts/runner/runner_game.gd",
+  "sha256": "02651d0f7a71c166f38ade8772a2f2d63289bb7dba6d242587b8bfac0ee6539b"
+}

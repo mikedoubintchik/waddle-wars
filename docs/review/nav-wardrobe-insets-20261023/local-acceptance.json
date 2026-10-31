@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "completed_utc": "2026-10-23T23:32:35.945271+00:00",
+  "status": "local correction complete; owner review next; not deployed",
+  "verified_progress_percent": 100,
+  "milestones": [
+    "Existing reference and owner intent applied",
+    "Scoped implementation/native checks pass",
+    "Final exact-source screenshots and comparisons accepted",
+    "Processes stopped, handoffs closed and checkpoint saved"
+  ],
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source": {
+    "runtime_inventory": "350b6ac6c417b950181008af9f6b62cbd889f12988f83c93d428307e6f077913",
+    "export_source": "a290087509477a4181aab13755eb9da3c12bb7d83882da8bb00ada3df473ec1d",
+    "plan_id": "4c32e7d3ff0fa25b3ea05b801e0ec4d3f5a1fc8d7a4f614b80be021c7ed565d1",
+    "pack_sha256": "f3f2eb2c34939a631f6bbbc6f6544c177e3fd6fb66dfc4e0b1272e3cf04a0d6c",
+    "runtime_diff": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/nav-wardrobe-insets-20261023/runtime.diff",
+    "runtime_diff_sha256": "4f480bd5b8c2ab0bbc216a84816879304c64fd2f6eb2f48af4095bd1179b29dc",
+    "files": {
+      "scripts/ui/main_menu_premium.gd": "1d79c2927fd7f1ba7d2853bef0833e5e5d077b290ffb2edba54d1b27be1746e2",
+      "scripts/ui/customize_premium.gd": "8dc0bd9ab16abfdc6314a8ad3dbb613bedd0cdd028fc610d7f8535cf8158c521",
+      "tests/menu_composition_fidelity_test.gd": "284a27ec2fce95b273216185c8c6fda43ac56e9c7b089caabb04e32a41d4d542"
+    }
+  },
+  "changes": [
+    "Original Home panel top/height retained; all three icon+caption groups8px lower; desktop unchanged",
+    "Header currency inset within opaque ivory surface, centered and large balances abbreviated while exact accessible value retained",
+    "Desktop Trying on enclosed in wardrobe with centered hanger/status and compact fixed Reset; phone compact adaptation; idle Choose an item hint fits one line"
+  ],
+  "checks": {
+    "native": [
+      {
+        "case": "home_missions_fidelity",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "[home-missions] 390/390 checks passed; 0 captures"
+        ],
+        "seconds": 4.93
+      },
+      {
+        "case": "phone_safe_header",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "[phone-safe-header] 500/500 passed"
+        ],
+        "seconds": 16.16
+      },
+      {
+        "case": "menu_composition_fidelity",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "[menu-composition] 418/418 passed; 0 frames"
+        ],
+        "seconds": 5.88
+      },
+      {
+        "case": "wardrobe_preview_flow",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "[wardrobe-preview] 168/168 passed; 0 captures; catalog 480/480"
+        ],
+        "seconds": 8.98
+      }
+    ],
+    "assertions_passed": 1476,
+    "catalogue_passed": 480,
+    "failed": 0,
+    "skipped": 0,
+    "design_system": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/checks/design-system-final.json",
+    "whitespace": "git diff --check passed for changed runtime/test/design manifest",
+    "unchanged_relevant_passes_retained": true,
+    "preexisting_broader_gaps": {
+      "cosmetic_target_ui": 8,
+      "runner_repeat_menu": 1,
+      "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/home-nav-centering-20261023/native-validation.json",
+      "scope": "Same failures reproduced on pre-edit source; no tests weakened; not a full pre-push/release certification"
+    }
+  },
+  "visual": {
+    "gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/gallery/manifest.json",
+    "gallery_sha256": "0f0212ffb955c8e6d109744da15a160270e3eda4b9c40b17a9db3332f0278463",
+    "fresh_views": 78,
+    "reused_views": 56,
+    "pending": 0,
+    "comparisons": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/comparison/index.html",
+    "comparisons_sha256": "41382e86a50c7d75ca18f3a52abccfd4e273593ade2032ff0707ffc3da807124",
+    "acceptance_sha256": "5a38ef194bd827c0c9c9c6bbf89b3cb5195016abbfad10c048d6561cefc45a0c",
+    "reports": {
+      "desktop": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/checks/review-desktop/report.json",
+        "sha256": "63efe88fcd089931cde8163353ed94e44bf217aa01a1833cde048e052b009da8"
+      },
+      "mobile": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/checks/review-mobile/report.json",
+        "sha256": "cd893b1e05443151ea250c228e38a68d4b9ff8e332aef894916c10503b22205e"
+      }
+    },
+    "limits": [
+      "Phone is430x932Chrome touch simulation, not a physical device",
+      "Live Trying on/Equip/Reset text intentionally differs from reference navigation mockup",
+      "Existing thumbnails, reward row and sample outfits differ from reference; no pixel-identical full-screen claim"
+    ]
+  },
+  "attempts": [
+    {
+      "id": "prior-home-r1",
+      "result": "Owner rejected panel height increase; preserved, never promoted",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/home-nav-centering-20261023/owner-rejection.json"
+    },
+    {
+      "id": "header-max-format",
+      "result": "Focused maximum balance exposed unsupported scientific formatting; corrected to Q abbreviation,414/414pass",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/checks/header-bounds/results.json"
+    },
+    {
+      "id": "footer-idle-wrap",
+      "result": "Final key-view inspection caught idle hint orphaned last word; shortened before remaining matrix.418composition+168previewpass",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023/rejected-r1/reason.json"
+    },
+    {
+      "id": "receipt-schema",
+      "result": "Acceptance assembly initially expected path instead of file; no images accepted until report hashes normalized and all78validated"
+    }
+  ],
+  "build_efficiency": {
+    "imports_reused": 741,
+    "fresh_reimports": 0,
+    "import_seconds": 9.379,
+    "no_remote_ci": true
+  },
+  "cleanup": {
+    "owned_engine_tab_server_watcher": "stopped; emulation cleared",
+    "source_saves_media": "preserved",
+    "storage_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/bounded-nav-storage-20261023-r2/receipt.json",
+    "logical_cache_bytes_removed": 182397234,
+    "measured_available_gain_bytes": 552960,
+    "available_bytes_now": 14307344384,
+    "bounded_candidate_exhausted": true,
+    "media_archive": "Unique originals/references retained locally; Drive readback required before deletion. CURRENT unchanged."
+  },
+  "next": "Owner reviews saved comparisons. No automated extra audits/captures/release queued. Any later deployment requires applicable local release gates.",
+  "production_unchanged": "web-20261023-91a893e46aea"
+}

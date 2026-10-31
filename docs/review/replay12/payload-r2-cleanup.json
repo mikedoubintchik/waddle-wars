@@ -1,0 +1,11 @@
+{
+  "status": "build_failed_outputs_preserved",
+  "batch_id": "replay12-payload-admission-r2",
+  "utc": "2026-10-26T18:11:46.872352+00:00",
+  "pending_retirement_roots": [],
+  "reason": "Replacement failed/interrupted; no successor-dependent deletion authorized",
+  "actual_available_change_bytes": 0,
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-21T06:10:46.622105+00:00",
+  "version": "1.1.0",
+  "build_number": 47,
+  "runtime": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+  "source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+  "android": {
+    "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47/receipt.json",
+    "receipt_sha256": "2ea0aa7a7ab52bfb375ad88eec0e13d85cf62df2eac8f33c469e5f612f7fa7e7",
+    "state": "android_upload_artifact_verified_offline",
+    "artifact": {
+      "path": "project/build/waddle-wars.aab",
+      "sha256": "6a7f403da19e026b7e94f4ef54a69cd08299dbf1bca6643a6bf1808fbaf87ef2",
+      "bytes": 480129517
+    },
+    "destination": "internal testing",
+    "uploaded": false
+  },
+  "ios": {
+    "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-verification-receipt.json",
+    "receipt_sha256": "90b79c9e026c2558bc92fe71d7c12571da57d4053a0e4fe54add98a87fc0bf98",
+    "state": "ipa_verified",
+    "artifact": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-export/waddlewars.ipa",
+      "sha256": "4741bfc0839296bb89572926121953e4c32eaedc4954760e0a8754db61bf815c",
+      "bytes": 486604029
+    },
+    "destination": "TestFlight Waddle Wars Internal",
+    "uploaded": false
+  },
+  "web": {
+    "state": "building",
+    "uploaded": false
+  },
+  "remaining": [
+    "native runtime smoke",
+    "final gallery acceptance",
+    "strict repository-wide art catalogue exception or conformance",
+    "iOS account release audit",
+    "three remote deliveries and readbacks"
+  ],
+  "web_export": {
+    "state": "exported_verified_locally",
+    "build_id": "web-20261021-1ad255373658",
+    "directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r2",
+    "pack_bytes": 219187744,
+    "normal_audio": true,
+    "qa_bridge": false,
+    "published": false
+  },
+  "android_smoke": {
+    "state": "installed47_source_equivalent_startup_only",
+    "ui_blocker": "CUA cannot bind standalone qemu app; Android Studio running-device surface cannot mirror this externally-started emulator. No alternative UI-control technology used.",
+    "signer_resolution": "Existing emulator uses Android Debug certificate; bundletool universal APK already matched. Installed exact matching-signer payload with -r, no erase.",
+    "device_shutdown_restored": true
+  }
+}

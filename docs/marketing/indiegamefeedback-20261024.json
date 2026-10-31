@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-25T00:49:12.306834+00:00",
+  "publication": {
+    "id": "M18",
+    "date": "2026-10-24",
+    "platform_id": "1xeolua",
+    "community": "indieGamefeedback",
+    "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/",
+    "title": "Waddle Wars: can you read the obstacle route before the avalanche catches up?",
+    "status": "published_verified",
+    "flair": "Feedback Request",
+    "brand_affiliate": true,
+    "all_platform_links": true,
+    "verified_at": "2026-10-25T00:49:12.306834+00:00",
+    "proof": "qa_shots/marketing-pilot/indiegamefeedback-natural-copy-20261024.png",
+    "media": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/Waddle-Wars-obstacle-readability.gif",
+      "sha256": "e4f7d0a6d955868a7dd33c304eff0fff7d3f29a2baf18987d88e61903c16d258",
+      "bytes": 7424568,
+      "duration_seconds": 7.54,
+      "frames": 113,
+      "fps": 15,
+      "width": 360,
+      "height": 640,
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_build": "web-20261024-55941c393525",
+      "source_interval_seconds": [
+        10,
+        17.5
+      ],
+      "distinct_from": "M11/M17 first-run fish-loop source; this uses separate second-run footage, two heart losses, slide and jump.",
+      "verification": "Decoded all source previously; final GIF sampled each second. Live player screenshots advance327m to386m; permalink reloaded, no removal notice.",
+      "speed": "normal; frame-rate reduction only; loop boundary explicit return to start"
+    },
+    "eligibility": "Current expanded two rules allow indie gameplay/feedback, no NSFW. Old/new sidebars and prior Community Guide reveal no numeric karma gate. Authenticated old Reddit header1 total karma; enabled composer accepted native GIF; public post verified.",
+    "duplicate_check": "Title/domain query returned no prior result before submission.",
+    "copy_revision": "Owner requested natural copy and no boilerplate disclaimers. Revised body and all links reloaded/verified; GIF retained."
+  },
+  "participation": {
+    "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xd7urn/comment/19rlwgu8gbdvl/",
+    "topic": "Astraya equip-control readability observed in embedded gameplay",
+    "verified": true,
+    "claimed_play_experience": false,
+    "copy_revised": "The tiny “Release E” text gets lost under “Press Flurry,” especially with the opponent moving beside it. I’d put a bigger E keycap right under the selected move, then flash “Equipped” when you let go. The caption does the work here; the in-game prompt needs to be that clear too."
+  },
+  "copy_owner_update": {
+    "style": "Natural concise conversational public copy; one specific observation/question; few sentences per reply.",
+    "avoid": [
+      "Boilerplate disclaimers",
+      "Consultant language",
+      "Stacked feedback checklists",
+      "Stock praise",
+      "Repeated canned hooks",
+      "Production jargon like distinct gameplay clip"
+    ],
+    "required": "Comply with actual required disclosures and identify creator honestly. Never invent play experience or feature parity. Internal receipts retain platform/edit/source details."
+  },
+  "automation": "Native prompt update success; persisted ACTIVE and copy correction verified. Existing current-chat noon daily schedule preserved.",
+  "recipe": "ffmpeg -ss 10 -i This-route-cost-two-hearts.mp4 -t 7.5 -filter_complex '[0:v]fps=15,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3' -loop 0 Waddle-Wars-obstacle-readability.gif",
+  "preservation": "Source MP4, GIF and unique publication/participation proof retained locally. Drive preservation pending.",
+  "cleanup": {
+    "removed_regenerable_contact_sheets": [
+      {
+        "path": "/tmp/waddle-obstacle-review.jpg",
+        "bytes": 73344
+      },
+      {
+        "path": "/tmp/waddle-obstacle-late-review.jpg",
+        "bytes": 69898
+      },
+      {
+        "path": "/tmp/waddle-final-gif-review.jpg",
+        "bytes": 81847
+      }
+    ],
+    "actual_available_space_delta_bytes": 208896,
+    "retained": "GIF, source clip and original frames, unique proofs; no whole batch eligible for retirement without Drive preservation"
+  },
+  "copy_revision_verified": "Post shortened, saved and verified after reload; Astraya reply shortened and rendered save completion verified."
+}

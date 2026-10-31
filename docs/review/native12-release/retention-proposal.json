@@ -1,0 +1,119 @@
+{
+  "assignment": "WW12-NATIVE-RETENTION",
+  "revision": 1,
+  "status": "proposal_complete_preservation_required_before_whole_retirement",
+  "prepared_utc": "2026-10-30T23:40:00.873166+00:00",
+  "scope": "Read-only bounded receipt/root review; no broad inventory, binary rehash, Drive provider refresh, upload, deletion, build, browser or archive mutation performed. Only this proposal written.",
+  "eligible_whole_roots_now": [],
+  "retained_fallback_for_build52": [
+    "android-guest-production-current-b51",
+    "ios-guest-production-current-b51",
+    "ios-guest-production-archive-current-b51"
+  ],
+  "anticipated_outputs": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive"
+  ],
+  "latest_known_archive": {
+    "verified-complete-index.json": {
+      "drive_id": "196HBvEFS7GLsfQ4YiVmijgkm5S68-Mnq",
+      "bytes": 2680270,
+      "sha256": "e6771911f6cfe607a849b9c43d3c86ca87d45a5ee426bda694401b6bf53dc6c4",
+      "raw_readback_verified": true
+    },
+    "verified-complete-manifest.json": {
+      "drive_id": "1by0yeAx5wN7lmamAxN0aRqu1-OX34w06",
+      "bytes": 284926,
+      "sha256": "2b799376bd6ee487270da189b064a5adf0af799ffe64af507175b9051599c09f",
+      "raw_readback_verified": true
+    },
+    "CURRENT-final-proof.json": {
+      "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "bytes": 52057,
+      "sha256": "bb81666e95af7843c6a5302f46b3806d8a157052b289d14304679a99ed621b3e",
+      "raw_readback_verified": true
+    }
+  },
+  "raw_index": {
+    "path": "/Users/ninja/.codex/archive-receipts/waddle-wars/cleanup-20261029/complete-two-old-exports-index.json",
+    "sha256": "50231246b8dcea3071bbe28f320f25f7a5c1eccde06499e951219dcdcebc37c0"
+  },
+  "archive_shortcut_warning": "docs/review/visual-archive/storage-archive-current.json still points to Oct26 index/CURRENT118ee; Oct29 completed cleanup published newer CURRENTbb8166 and index50231246. Use verified Oct29 receipts, then fresh relevant provider checks; do not restore old pointer. No shortcut changed here.",
+  "roots": [
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+      "exists": true,
+      "whole_retirement_proof": "No complete sealed byte/alias preservation receipt for this entire remaining root identified in referenced cleanup records. Prior receipts explicitly kept build50 as fallback/source master.",
+      "required": "Targeted remaining-file inventory and classification for this root only; reuse indexed exact objects, preserve new unique source/package/evidence bytes with raw Drive readback and exact aliases/recipes. Seal after checks; published CURRENT and fresh provider identities required.",
+      "retain_exact_artifacts": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/project/build/waddle-wars.aab"
+      ],
+      "records": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/receipt.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50/logs"
+      ],
+      "missing_proof": [
+        "Remaining historical project/source/import settings and unsigned AAB have no complete root retirement proof. Receipt-declared unsigned SHA a2336b9b5751c46343b8e42e07c21dc0b7bb2b1f92d2c6d74baffbdae0c73616 is absent from latest known object index; actual package identities must be checked because receipt unsigned_path names waddle-wars.aab while both signed/unsigned filenames exist.",
+        "SDK masters in project/android/build/libs/debug and release remain referenced by prior duplicate-retirement recipes; verify byte-identical retained51/52 masters and update exact recreation dependency references before removing50 copies.",
+        "Do not infer android-user contents regenerable: retain unknown state unless classified under existing authorization."
+      ]
+    },
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50",
+      "exists": true,
+      "whole_retirement_proof": "No complete sealed byte/alias preservation receipt for this entire remaining root identified in referenced cleanup records. Prior receipts explicitly kept build50 as fallback/source master.",
+      "required": "Targeted remaining-file inventory and classification for this root only; reuse indexed exact objects, preserve new unique source/package/evidence bytes with raw Drive readback and exact aliases/recipes. Seal after checks; published CURRENT and fresh provider identities required.",
+      "records": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/logs",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/inputs"
+      ],
+      "missing_proof": [
+        "Remaining source/native project/export PCK, inputs and unproven import files require source/alias archive proof.",
+        "MoltenVK iOS-arm64 library is an explicit retained historical master; preserve or bind verified identical51/52 counterpart before retirement.",
+        "Archive50 verification/invocation references candidate50; preserve exact recipe/receipt identity when relocating small records."
+      ]
+    },
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "exists": true,
+      "whole_retirement_proof": "No complete sealed byte/alias preservation receipt for this entire remaining root identified in referenced cleanup records. Prior receipts explicitly kept build50 as fallback/source master.",
+      "required": "Targeted remaining-file inventory and classification for this root only; reuse indexed exact objects, preserve new unique source/package/evidence bytes with raw Drive readback and exact aliases/recipes. Seal after checks; published CURRENT and fresh provider identities required.",
+      "retain_exact_artifacts": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-export/waddlewars.ipa",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/WaddleWars-build50.xcarchive"
+      ],
+      "records": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/archive-invocation.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/archive-verification-receipt.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/export-options.plist",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/archive.log",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-export.log",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/Archive-build50.xcresult"
+      ],
+      "missing_proof": [
+        "Canonical xcarchive/dSYMs/signing material remain protected; existing authorization does not permit deleting release archive. Keep exact archive as well as IPA. xcresult may be large evidence, not automatically a small record.",
+        "DerivedData/ModuleCache.noindex was retained because51 had no equivalent warm iOS compiler cache. Select useful52 warm cache only after successful replacement.",
+        "Expanded verification directories can retire only after exact member/signature/inventory equivalence to retained IPA/xcarchive and no live use; no whole-directory proof produced in this review."
+      ]
+    }
+  ],
+  "prior_relevant_receipts": [
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-retirement.json",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-cache-plan.json",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/historical-native-cleanup-20261026/native-retirement.json",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/native-cleanup-20261029/native-retirement.json"
+  ],
+  "minimal_next_steps": [
+    "Coordinator owns one targeted preservation pass for the three build50 roots; no broad scan. Protect signed AAB, IPA, entire xcarchive/dSYMs/signing, required records and SDK dependency masters.",
+    "Reuse latest verified index for unchanged content, upload/read back only unique remainder; produce exact aliases/recreation recipe and sealed identities. Fresh-check required providers/CURRENT; publish CURRENT last only if adding new preserved content.",
+    "Build52 outer plan lists52 current,51 fallback, one useful warm cache and shared restore. Represent50 canonical releases via exact retained_releases entries, never blanket whole-root exemptions. Do not mark all stale50 descendants retained without disposition.",
+    "After52 succeeds and passes applicable gates, acquire canonical lock, check retained sources/consumer references and unchanged sealed membership, relocate useful records and retire only proven eligible50 subtrees. Whole root deletion requires preserved artifacts relocated or root remains a minimal artifact shell; no release archive deletion.",
+    "If complete50 preservation cannot be finished before the next build gate, report that concrete prerequisite rather than bypassing tracked-output checks or deleting state."
+  ],
+  "not_a_sealed_execution_plan": true,
+  "unmeasured": "No folder-size savings estimate or actual-space gain claimed; no deletion performed."
+}

@@ -1,0 +1,51 @@
+WADDLE WARS READ-ONLY CLEANUP/PRESERVATION PREFLIGHT — 2026-10-19
+
+100% preflight complete. No cleanup, move, upload, pointer update, browser, build or device action. Concurrent source freeze respected; no runtime fingerprint chosen or recomputed. Only this handoff pair created.
+
+Available disk space: 60.63 GiB (65,096,155,136 bytes) at 2026-10-19T20:00:20.476442+00:00. Both 10 GiB Android and 6 GiB Web reserves satisfied. du tree allocations are inventory only, not physical recovery promises.
+
+Liveness: 0 engine/import/export/build processes; 0 scoped TCP listeners. 33 scoped agent/helper processes observed, principally main-checkout CWD references; leave coordinator/agent processes alone. Snapshot only, no browser/remote-server inspection.
+
+Checkouts
+/Users/ninja/Fun/waddle-wars
+HEAD 737a1c81b45308cd2a57e8063a059bb56ad36f31; tracked status entries 148, untracked 3908. Dirty source identity remains coordinator's concurrent inventory responsibility.
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars
+HEAD dcb6fb79a39726d3f73eac5e20d9114ab1124cfe; tracked status entries 913, untracked 174. Dirty source identity remains coordinator's concurrent inventory responsibility.
+
+Retained shared QA restore
+/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored
+Catalogue entry present. 19,609 incoming symlinks observed across QA/build roots; never move/retire this restore while linked. 17 broken historical wrapper/Swift symlinks observed in bounded scope, without a new-breakage comparison claim.
+
+Accepted working gallery
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/browser-input-avalanche-leaderboard-20261017/gallery/manifest.json
+67 pages, 134 accepted views, zero pending in retained manifest. All 536 local reference/capture/pair/phone dependencies present. No new capture, review or release parity certification.
+
+Archive receipts
+/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-18-thorough-storage-cleanup.json
+/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/retirement-gate.json
+Local CURRENT readback /Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/CURRENT-final-readback.md
+SHA-256 87048bbac6013175a440d24b5a3491afe9ac7a5a1a0b546d27632b4c21633e88
+Local index /Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/archive-index.json
+SHA-256 9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49
+Both exact identities match latest stored receipt. No fresh Drive readback. Historical gate's full_restore.output is retired staging, not current shared restore.
+
+Warm caches — retain
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/web-spacing-release/project/.godot (214.0 MiB allocated-tree inventory)
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-waddle-faster-20261017/candidate/.godot (447.0 MiB allocated-tree inventory)
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-b-fast-20261017/web-export/project/.godot (214.0 MiB allocated-tree inventory)
+Android build46 warm cache retention recorded in 2026-10-18-additional-storage-cleanup.json; canonical external cache not traversed in this two-checkout preflight.
+
+Regenerable candidate class, not deletion clearance
+/Users/ninja/Fun/waddle-wars/.godot/editor
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/.godot/editor
+/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-contract/project/.godot
+Only small editor/contract metadata candidates identified without new large byte-preservation proof. Existing large QA/build trees contain source snapshots, canonical/current packages and protected evidence. Age and folder size are insufficient retirement proof.
+
+Readiness gaps before any future cleanup
+- No cleanup/move/build/upload/pointer/browser/device action authorized in this preflight; concurrent source freeze must finish before any mutation.
+- Both runtime checkouts dirty and divergent. Coordinator must select baseline using full frozen runtime identity; HEAD alone is insufficient.
+- No fresh Google Drive/CURRENT remote readback or full restore byte audit in this pass; local dated receipt identities only.
+- Larger copied projects, signed packages, unique/unproven imports and pending evidence are protected until source/retained-copy proof and mandatory archive gate complete.
+- Historical unknown upload attempts part087/part092 remain audit-sensitive; current upload-state summaries do not authorize orphan or staging deletion.
+
+Exact metadata and protection paths: cleanup-preflight.json. No blocker to this bounded preflight; no mutation clearance granted by it.

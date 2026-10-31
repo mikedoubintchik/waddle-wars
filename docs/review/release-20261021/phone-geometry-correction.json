@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-REL-PHONE-GEOMETRY-r1",
+  "status": "correction_frozen_pending_coordinator_engine_checks_and_visual_recapture",
+  "prepared_at": "2026-10-21T06:53:51.697063+00:00",
+  "parent_runtime_before": "411655a49d5e91612eafeeb379e81db849c1f05550eca9d03e4f63bf692735ce",
+  "exact_assignment_diff_sha256": "6b1d249d4f2106e87a1dca2781685004323f200a0118adeb0f677f32b8935ced",
+  "files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/runner_hud.gd",
+      "before_sha256": "4c7aeb901c75cc847f89457f400f6b84419eb701f282fd9f5065d391028bbe11",
+      "after_sha256": "8879e2e2c45fb32b8147f8e7ffc548ffd4f3b1f6dd6a457cfbed8af184f7cec4",
+      "exact_assignment_diff": "--- a/scripts/ui/runner_hud.gd\n+++ b/scripts/ui/runner_hud.gd\n@@ -1797,27 +1797,29 @@\n \t\treturn\n \tvar portrait := _view_size.y >= _view_size.x\n \tvar result_unit := (_view_size.x / 1080.0) if portrait else (_view_size.y / 1560.0)\n-\t_scale_result_layout(_results_card, result_unit)\n-\tif _results_detail_scroll != null:\n-\t\t# Only the ledger scrolls; retry and destination remain in the first view.\n-\t\t# Reserve the title/hero in portrait and full-size actions in both profiles.\n-\t\tvar action_height := _game_over_buttons.get_combined_minimum_size().y\n-\t\tvar available := _view_size.y * (0.70 if portrait else 0.90) - action_height - 70.0 * result_unit\n-\t\tvar detail_height := minf(_results_summary.get_combined_minimum_size().y,\n-\t\t\tmaxf(200.0 * result_unit, available))\n-\t\tif not is_equal_approx(_results_detail_scroll.custom_minimum_size.y, detail_height):\n-\t\t\t_results_detail_scroll.custom_minimum_size.y = detail_height\n-\t(_results_inset_margin.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN if portrait else BoxContainer.ALIGNMENT_END\n-\t_results_inset_margin.add_theme_constant_override(\"margin_bottom\", roundi(_view_size.y * 0.04) if not portrait else 16)\n-\tif _results_background != null:\n-\t\t_results_background.texture = RunnerHUDArt.caught_background(portrait)\n-\t_results_stage.visible = not portrait\n-\t_results_art_space.visible = portrait\n-\t# Reserve the actual card height first. At the touch layout's 792x1408\n-\t# logical size, a fixed 43% hero spacer hid Base Camp below the first view.\n-\tvar card_height := _results_card.get_combined_minimum_size().y\n-\t_results_art_space.custom_minimum_size.y = minf(_view_size.y * 0.36,\n-\t\tmaxf(0.0, _view_size.y - card_height - 64.0)) if portrait else 0.0\n+\t# Results live outside the scaled in-run root; use viewport-space insets.\n+\tvar bottom_inset := LayoutProfile.for_viewport(get_viewport()).safe_insets.w if portrait else 0.0\n+\t_scale_result_layout(_results_card, result_unit)\n+\tif _results_detail_scroll != null:\n+\t\t# Only the ledger scrolls; retry and destination remain in the first view.\n+\t\t# Reserve the title/hero in portrait and full-size actions in both profiles.\n+\t\tvar action_height := _game_over_buttons.get_combined_minimum_size().y\n+\t\tvar available := _view_size.y * (0.70 if portrait else 0.90) - action_height - 70.0 * result_unit\n+\t\tvar detail_height := minf(_results_summary.get_combined_minimum_size().y,\n+\t\t\tmaxf(200.0 * result_unit, available))\n+\t\tif not is_equal_approx(_results_detail_scroll.custom_minimum_size.y, detail_height):\n+\t\t\t_results_detail_scroll.custom_minimum_size.y = detail_height\n+\t(_results_inset_margin.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN if portrait else BoxContainer.ALIGNMENT_END\n+\t_results_inset_margin.add_theme_constant_override(\"margin_bottom\", roundi(_view_size.y * 0.04) if not portrait else ceili(16.0 + bottom_inset))\n+\tif _results_background != null:\n+\t\t_results_background.texture = RunnerHUDArt.caught_background(portrait)\n+\t_results_stage.visible = not portrait\n+\t_results_art_space.visible = portrait\n+\t# Reserve the actual card height first. At the touch layout's 792x1408\n+\t# logical size, a fixed 43% hero spacer hid Base Camp below the first view.\n+\tvar card_height := _results_card.get_combined_minimum_size().y\n+\t_results_art_space.custom_minimum_size.y = minf(_view_size.y * 0.36,\n+\t\tmaxf(0.0, _view_size.y - bottom_inset - card_height - 64.0)) if portrait else 0.0\n \t_results_title.anchor_top = 0.05 if portrait else 0.02\n \t_results_title.anchor_left = 0.08 if portrait else 0.035\n \t_results_title.anchor_right = 0.92 if portrait else 0.47\n",
+      "exact_assignment_diff_sha256": "44fa1f7da2de453346357f5d2d3c62e861aceb3d6e68fa80c1b3913e0eb19442"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/phone_safe_header_test.gd",
+      "before_sha256": "743ac32e251a5305564d13348736b9a153945f2121f98148a062857a282687a2",
+      "after_sha256": "5e7bc7ced96279e99afa10e6746b26d16b453bb55dac5188b38e44a3dfec8288",
+      "exact_assignment_diff": "--- a/tests/phone_safe_header_test.gd\n+++ b/tests/phone_safe_header_test.gd\n@@ -114,14 +114,44 @@\n \t\t\t\t\"Achievements count and title have separate columns \" + str(shape))\n \t\tpage.free()\n \tawait _check_wardrobe_names(viewport, shape)\n-\tvar form := preload(\"res://scripts/ui/feedback_form.gd\").new()\n-\tform.open(viewport)\n-\tawait _settle()\n-\tif shape.y > shape.x or insets != Vector4.ZERO:\n-\t\t_check(safe.grow(1).encloses(form._wordmark.get_global_rect()), \"Feedback title clears island\")\n-\t\t_check(absf(form._wordmark.get_global_rect().get_center().y-form._back.get_global_rect().get_center().y)<1,\n-\t\t\t\"Feedback back/title share center line\")\n-\tviewport.queue_free()\n+\tif shape.y > shape.x:\n+\t\tawait _check_runner_results(viewport, shape)\n+\tvar form := preload(\"res://scripts/ui/feedback_form.gd\").new()\n+\tform.open(viewport)\n+\tawait _settle()\n+\tif shape.y > shape.x or insets != Vector4.ZERO:\n+\t\t_check(safe.grow(1).encloses(form._wordmark.get_global_rect()), \"Feedback title clears island\")\n+\t\t_check(absf(form._wordmark.get_global_rect().get_center().y-form._back.get_global_rect().get_center().y)<1,\n+\t\t\t\"Feedback back/title share center line\")\n+\tviewport.queue_free()\n+\tawait get_tree().process_frame\n+\n+func _check_runner_results(viewport: Viewport, shape: Vector2i) -> void:\n+\tvar hud := RunnerHUD.new()\n+\tviewport.add_child(hud)\n+\thud.setup()\n+\tvar safe := LayoutProfile.for_viewport(viewport).safe_rect\n+\tvar goal := {\"id\":\"jump_total\", \"kind\":RunnerMissions.Kind.JUMP_TOTAL,\n+\t\t\"text\":\"Jump 5 times in total\", \"current\":2, \"target\":5, \"progress\":0.4}\n+\tfor summary: Dictionary in [\n+\t\t{\"distance\":34.0, \"score\":184, \"best\":184, \"fish\":6, \"mission_rows\":[goal],\n+\t\t\t\"board\":{\"total\":3, \"fish_reward\":25, \"xp_reward\":120},\n+\t\t\t\"feedback\":{\"cause\":{\"headline\":\"Run ended\", \"instruction\":\"No obstacle detail recorded.\"},\n+\t\t\t\t\"distance_text\":\"Distance best: 187.2 m \u00b7 153.2 m short of your best\"}},\n+\t\t{\"distance\":363.0, \"score\":1038, \"best\":6692, \"fish\":27,\n+\t\t\t\"missions\":[\"Collect 15 fish in one run\", \"Run 150 m at x2 or better in one run\"]}]:\n+\t\thud.show_game_over(summary)\n+\t\tawait _settle()\n+\t\tfor child: Node in hud._game_over_buttons.get_children():\n+\t\t\tvar button := child as Button\n+\t\t\tvar rect := button.get_global_rect()\n+\t\t\t_check(Rect2(Vector2.ZERO, Vector2(shape)).grow(1).encloses(rect)\n+\t\t\t\tand rect.position.y >= safe.position.y - 1.0 and rect.end.y <= safe.end.y + 1.0,\n+\t\t\t\t\"Runner Results action clears camera and home indicator in first view %s %s: %s safe=%s\" %\n+\t\t\t\t[shape, button.text, rect, safe])\n+\t\t\t_check(button.is_visible_in_tree() and not button.disabled,\n+\t\t\t\t\"Runner Results action remains available \" + button.text)\n+\thud.free()\n \tawait get_tree().process_frame\n \n func _check_wardrobe_names(viewport: Viewport, shape: Vector2i) -> void:\n",
+      "exact_assignment_diff_sha256": "1578679fe90353a70a8db924ab169d4a2c45b3e7127b78b8d50b74a0a5621628"
+    }
+  ],
+  "diagnosis": [
+    {
+      "issue": "Portrait Results Base Camp crosses home-indicator safe boundary",
+      "confirmed": true,
+      "observed": "Current 430x932 original: Base Camp bottom approximately907 CSS px, safe bottom898; sidecar logical800x1733 with bottom inset63.22103.",
+      "cause": "Results lives outside scaled in-run root. Portrait hero-space budget and bottom margin used raw viewport height without the viewport bottom safe inset."
+    },
+    {
+      "issue": "runner_slide powerup stack supposedly clipped at right edge430",
+      "confirmed": false,
+      "disposition": "No runtime change; coordinator and independent sub-agent review agree current/prior complete rings, icons and countdowns remain inside approximately410\u2013414 CSS px, with sky before edge430.",
+      "source_basis": "TOP_RIGHT with GROW_DIRECTION_BEGIN, right margin max(36*s,safe_x). At default scale, peak1.28 refresh grows128-unit slot by17.92 per side, below36-unit margin; no demonstrated viewport clipping.",
+      "reviewer": "/root/release_web/desktop_equipment_review"
+    }
+  ],
+  "correction": [
+    "Read portrait Results bottom inset directly from LayoutProfile.for_viewport(get_viewport()), in unscaled viewport units.",
+    "Add bottom inset to portrait footer margin and subtract it from hero-space budget. Preserve action sizes, content, art and desktop branch.",
+    "Add actual-Control-tree bounds assertions for exact observed reward/next-goal summary and two-completed-goal summary at existing notched and smaller portrait fixtures. Both actions must be visible/enabled and inside viewport, below top safe edge and above home-indicator boundary."
+  ],
+  "actual_checks": [
+    {
+      "name": "git diff --check for owned files",
+      "result": "pass"
+    },
+    {
+      "name": "Starting HUD hash matches coordinator assignment",
+      "result": "pass"
+    },
+    {
+      "name": "Powerup build/update/animation and in-run relayout unchanged byte-for-byte",
+      "result": "pass"
+    },
+    {
+      "name": "Test uses existing JUMP_TOTAL enum and shipped show_game_over dictionary fields",
+      "result": "source_inspected"
+    }
+  ],
+  "required_coordinator_checks": [
+    "res://tests/phone_safe_header_test.tscn: new real-tree safe-area regression at existing physical/logical window fixtures",
+    "res://tests/runner_results_rows_test.tscn: desktop and portrait completed-row/button regression",
+    "res://tests/runner_feedback_hud_test.tscn: extended/daily/target summaries and first-view actions",
+    "res://tests/runner_inrun_art_test.tscn: accepted HUD/result artwork and default geometry regression"
+  ],
+  "engine_test_result": "not_run_here; coordinator owns serialized engine execution",
+  "visual_followup": "After all turn work/checks finish, regenerate affected mobile Results views and review against existing references/prior, plus coordinator gallery dependency plan. Current mobile Results acceptance remains failed until correction verified. Desktop branch unchanged; static source proof is not recapture acceptance.",
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/mobile/results.jpg",
+      "sha256": "bc90ab1ae3e6211d7196f2d336f3492c3b387f3d8d33ada35eff3e4115beb81d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/mobile/results.json",
+      "sha256": "0a3cf1e2353dfef3e1050fb2bea1a629d8cebec58958701d25a9d9227c9534ef"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/captures/mobile-results.jpg",
+      "sha256": "8d860638ed9802c4f1f858479ece6a38f770d2e33e42e06f75341b69c9d73f58"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/mobile-results.png",
+      "sha256": "311d672b38bff4fa0754b036f44eef3360a87948af35653eaf3e316641f19f16"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/mobile/runner_slide.jpg",
+      "sha256": "85992e1190df403a3cda371a7372e5a00ae03756f267a6ec23f21664b901c010"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/originals/mobile/runner_slide.json",
+      "sha256": "8c0e569515405140652158aeda9eaac1798e06578863f1ad311be63f84ebcc78"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/captures/mobile-runner_slide.jpg",
+      "sha256": "df638e9fe2b0b6b197783adbbf95dced843b746ff0cdde362eaab0dcae69ed67"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/references/mobile-runner_slide.png",
+      "sha256": "bbbe4888a88881532929e1116260d91bfeb4d11e17edfbdf1b67cb24edbd3444"
+    }
+  ],
+  "scope_preserved": [
+    "No art changes",
+    "No powerup geometry change",
+    "No browser, engine, capture, API or cleanup performed",
+    "Dirty/untracked unrelated source preserved"
+  ],
+  "remaining": "Coordinator runs focused engine checks; if green, rebuild source-bound candidates and finish affected final gallery review before release."
+}

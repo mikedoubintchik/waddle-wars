@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "batch_id": "native12-store-media",
+  "platform": "qa",
+  "recipe": "Four actual frozen-source Godot gameplay captures at exact store sizes; no runtime edits; retain originals.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/native12-store-media"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/media-cleanup.json",
+  "deferred_retirement": [],
+  "sealed_utc": "2026-10-31T00:01:26.328744+00:00"
+}

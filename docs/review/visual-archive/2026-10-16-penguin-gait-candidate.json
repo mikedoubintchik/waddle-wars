@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-16T23:37:51.819606+00:00",
+  "status": "user_rejected",
+  "user_approved": false,
+  "deployment_authorized": false,
+  "deployment_performed": false,
+  "decision_source": "User decision relayed by root coordinator",
+  "user_feedback": "body looks disconnected from the feet and isn't leaning anymore. make reference animation first and iterate on that with me.",
+  "next_step": "Standalone reference animation and iteration with user before further game changes.",
+  "frozen_prior_manifest": {
+    "sha256": "4d73de00e5b02967d421ce0cae1f26a3fcdbd10aba85cdc566b8b1dacd3f99a2",
+    "status_recorded_at_capture": "candidate_awaiting_user_approval",
+    "bytes_unchanged": true
+  },
+  "archive": {
+    "status": "local_verified_remote_upload_outcome_unknown",
+    "zip_filename": "Waddle-Wars-Penguin-Gait-Candidate-20261016.zip",
+    "sha256": "511c58af6ef388c7b91e2d7ad178b02eb897f35e5299e012bc709a50e6799a21",
+    "bytes": 38011189,
+    "logical_files": 102,
+    "unique_objects": 92,
+    "local_restore_verified": true,
+    "folder_id": "1kpmu2NSF_fbLrbVnPhJI1vqiJixuVi83",
+    "folder_url": "https://drive.google.com/drive/folders/1kpmu2NSF_fbLrbVnPhJI1vqiJixuVi83",
+    "attempt_result": "MCP request timed out",
+    "reconciliation": "Folder listing and subsequent exact-name/parent search returned no matching files; timeout outcome remains unknown.",
+    "remote_file_id": null,
+    "remote_readback_verified": false,
+    "retry_stopped_at_user_direction": true
+  },
+  "current_updated": false,
+  "prior_media_deleted_or_modified": false
+}

@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "published_current_readback_and_full_restore_verified",
+  "snapshot_id": "waddle-studio-final-20261013",
+  "created_utc": "2026-10-13T18:05:36.582601+00:00",
+  "folder_id": "1bVi8KanGAYoE88HVqFJqiy4lXzuJyw3b",
+  "archive_index": {
+    "name": "archive-index.json",
+    "drive_id": "1MQt7HehDAoLtCB8-Z8mTrqOxvWbpPVAw",
+    "sha256": "d660d049c189e86678f5f4c7bdf4b0870937b8a957cdb9a95789f33a4a6e7fd4",
+    "bytes": 1123744,
+    "verified_utc": "2026-10-13T18:01:41.210168+00:00"
+  },
+  "restore_kit": {
+    "name": "Waddle-Wars-Studio-Restore-Kit-20261013.zip",
+    "drive_id": "1laLs5_qrFLgFFGdtE2M4wJH_WJB46dcc",
+    "sha256": "af426ca955e29482209a2448f920d484c167a155a25cc0cdc3c4a5efbb133d45",
+    "bytes": 2703964,
+    "verified_utc": "2026-10-13T18:04:34.303758+00:00"
+  },
+  "verification_receipt": {
+    "name": "verification-receipt.json",
+    "drive_id": "1y1e-KjAj-dmeklgsnfowJrIg0ArOUYnx",
+    "sha256": "2909c90114659e2b8ef0f26828d20de22acbb28b3892cb55cae38168c300ff5c",
+    "bytes": 3009,
+    "verified_utc": "2026-10-13T18:04:34.405321+00:00"
+  },
+  "sealed_publication_receipt": {
+    "name": "publication-upload-receipt.json",
+    "drive_id": "1n1-rF6X3mj9lBgcgF42uGYHlsA88Hqky",
+    "sha256": "e9281642938fd79d73c09848e4a647fb60cdf07f0ed0629a2265d038e5c8a44a",
+    "bytes": 2961,
+    "verified_utc": "2026-10-13T18:05:36.359959+00:00"
+  },
+  "manifest_sha256": "be8466ff5ee4011ccafb3668ea98c303d37fd1cdea78d1241218d8bf0f8cb0a9",
+  "bundle_plan_sha256": "62254e33df264c5d5994fbc00857b90955837585b3dc4884cce6f0ff385695b4",
+  "counts": {
+    "logical_paths": 3825,
+    "unique_objects": 2108,
+    "new_objects": 886,
+    "inherited_objects": 1222,
+    "new_bundles": 5,
+    "inherited_bundles": 8,
+    "reused_drive_originals": 73,
+    "new_object_bytes": 284863817
+  },
+  "full_restore": {
+    "status": "restored_and_hash_verified",
+    "manifest_sha256": "be8466ff5ee4011ccafb3668ea98c303d37fd1cdea78d1241218d8bf0f8cb0a9",
+    "logical_files": 3825,
+    "unique_objects": 2108,
+    "restored_bytes": 2026443020,
+    "network_access": false,
+    "archive_index_sha256": "d660d049c189e86678f5f4c7bdf4b0870937b8a957cdb9a95789f33a4a6e7fd4",
+    "verified_bundles": 13,
+    "bundled_objects": 2035,
+    "reused_objects": 73,
+    "restore_actions": {
+      "captures_created": false,
+      "acceptance_granted": false
+    }
+  },
+  "studio_validation": {
+    "local_links_checked": 1106,
+    "output_hashes_checked": 2028,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": [
+      "http://127.0.0.1:54620/"
+    ]
+  },
+  "gallery": {
+    "pages": 67,
+    "accepted_views": 134,
+    "fresh_views": 134,
+    "pending_current_views": 0,
+    "manifest_sha256": "bbc1b113c96f7df7d598d795a7edb1b7e3d544151040ab32950f1a7431fbeeaf"
+  },
+  "source_snapshot": {
+    "files_verified": 73,
+    "manifest_sha256": "a99cb62a3b06920aaf4d298c8286863fccc861468bc3156fc15fc32e9e5a4648"
+  },
+  "kit_members_checked": 8,
+  "kit_filename": "Waddle-Wars-Studio-Restore-Kit-20261013.zip",
+  "entrypoint": "studio/index.html",
+  "prior_entrypoint": "gallery/index.html",
+  "current_modified": true,
+  "next_action": "Native device purchase/restore acceptance remains pending; verified archive publication complete.",
+  "completed_utc": "2026-10-13T18:07:46.576935+00:00",
+  "folder_url": "https://drive.google.com/drive/folders/1bVi8KanGAYoE88HVqFJqiy4lXzuJyw3b",
+  "current": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 9517,
+    "sha256": "c985d2ace044f0d35fbd3f71bfff5464a70cbfe0b17a1397d2e146bb46af3692",
+    "verified_utc": "2026-10-13T18:07:46.576935+00:00",
+    "raw_bytes_equal": true,
+    "target_index_id_verified": "1MQt7HehDAoLtCB8-Z8mTrqOxvWbpPVAw",
+    "target_index_sha256_verified": "d660d049c189e86678f5f4c7bdf4b0870937b8a957cdb9a95789f33a4a6e7fd4",
+    "prior_pointer_sha256": "e614a58ce4b8e8f58b91428c9b7f9a6b6bbdb357b61afe3e529a8eb5dda38480"
+  },
+  "local_studio": {
+    "pid": 38550,
+    "url": "http://127.0.0.1:60253/",
+    "directory": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-studio-final-20261013/restored/studio",
+    "previous_pid": 37217,
+    "served_from_verified_drive_restore": true,
+    "served_html_sha256": "0b3047b1cb82a507934c5837d20b81c6126cda9612ac28c2d2fde082e4412241",
+    "served_html_bytes": 477244
+  },
+  "purchase_validation": {
+    "scope": "RevenueCat Test Store browser E2E",
+    "status": "passed",
+    "receipt_drive_id": "1NUBYtCdsrwxTROY9l95moebjUgu2y5lx",
+    "receipt_sha256": "09511edb2ca4f5185dbdd97e9de9ea308c772b0c4cda345a7870443a3c5ea485",
+    "browser_assertions": {
+      "passed": 77,
+      "total": 77
+    },
+    "build_assertions": {
+      "passed": 5,
+      "total": 5
+    },
+    "provider_assertions": {
+      "passed": 10,
+      "total": 10
+    },
+    "runtime_equivalence_assertions": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "native_limits": [
+    "Android native adapters and installed debug APK compile; emulator UI control unavailable, native purchase and restore unverified.",
+    "iOS ARM64 adapters compile; available Godot simulator engine architecture mismatches installed simulator runtime. Native app checkout unverified."
+  ],
+  "history_limits": [
+    "Most October12 full-resolution originals, original complete manifest/acceptance record and historical gameplay review movies/frame sequences remain unrecovered.",
+    "New October13 gallery is fresh dated evidence; recovered display images, contact sheets and stepped reference animatics retain labels."
+  ],
+  "git_storage": "No archive media or build binaries committed. Only small receipts and source/tool changes; no push or PR."
+}

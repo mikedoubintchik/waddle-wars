@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-10-25T02:41:38.406025+00:00",
+  "count": 75,
+  "target": 100,
+  "unique_comment_ids": 75,
+  "baseline": 12,
+  "new_comments": 63,
+  "all_new_proofs_present": true,
+  "latest_batch": [
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaxf9/working_on_a_volleyball_minigame_for_my_prison/19rm1e2c4jysk/",
+      "copy": "I\u2019d collapse the regular quest list while volleyball is active. The ball and hit prompts already need a lot of attention, and \u201creturn to your cell\u201d is competing with the rally in the top-right corner.",
+      "topic": "Prison volleyball HUD focus",
+      "observation": "Watched first-personvolleyball rally, HITprompt andballtrail, persistentCURRENT OBJECTIVESquestlist withreturntocellrightupperquarter. Noothercomments. Suggestedcontextualquestcollapse.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-071-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:36:15.933Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xec7pc/die_before_light_a_hardcore_roguelite_platformer/19rm1hyp8nts0/",
+      "copy": "The A/D/S boxes under the hearts look like key prompts, but the pause screen explains they\u2019re boon slots for attack, dash and skill. Since A/D also move the character, I\u2019d use a sword, dash trail and skill icon there instead.",
+      "topic": "Die Before Light boon-slot labels",
+      "observation": "Played SellswordCryptdepth1, used movement/mouseattack/Qriposte; pause verified1kill2/6HP. HUDboxlettersA/D/S appearedkey-like; pause labelledATTACKDASHSKILLWAVE. ConcreteHUDambiguity, no progression/difficultyclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-072-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:38:42.488Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rm1j5sncn6s/",
+      "copy": "Does the flag catch units where they are when it lands, or when the delayed burst happens? Baiting the helicopters into its radius during the delay sounds like a fun use for it.",
+      "topic": "Giant cat delayed flag timing",
+      "observation": "Read delayedarea-claimdescription andwatchedPragueflagclipshowingtanks/choppers/policeandclaimbursts. Asked exacttimingmechanicnotexplained; nopersonalgameplayclaim. Evidence giant-cat-flag-clip-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-073-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:39:26.682Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea9z1/v085_of_my_2d_basketball_management_sim_is_out/19rm1kjpft2mb/",
+      "copy": "Can I pause a match while changing lineups and tactics, or does the clock keep running? The Steam page emphasizes real-time coaching, and that distinction would help me tell whether it\u2019s about planning each move or reacting quickly from the bench.",
+      "topic": "Basketball Dynasty tactical pause clarity",
+      "observation": "Read SteamLiveMatchManagement: realtimesubstitutions/tacticalboard/offensivefocus/pressintensity affectstamina/fouls. No pausebehaviorgiven. Askedmeaningfulmechanic andstoreclarity, noinstallation/playclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-074-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:40:18.263Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/19rm1mdqoo0ea/",
+      "copy": "I\u2019d give the collectible flowers a stronger outline or a little bobbing motion. They share white/yellow colors with flowers painted into the ground, so I had to look twice to separate pickups from decoration during the dash.",
+      "topic": "Arena collectible visibility",
+      "observation": "Watched forestarena at2s12sand25-28s, slimescollectlargewhitedaisies,+10andCHAIN7visible. Groundalsocontainswhiteyellowfloraldecoration. Suggesteddistinctoutline/motion, no mobileplayclaimorbeforeafterjudgment.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-075-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:41:26.792Z"
+    }
+  ],
+  "goal_status": "active",
+  "remaining": 25,
+  "karma": "Not remeasured; last observed 1 post / 9 comment, attribution unknown.",
+  "reply_check": "Dedicated comment-replies inbox checked at batch start. No new gaming reply requiring response."
+}

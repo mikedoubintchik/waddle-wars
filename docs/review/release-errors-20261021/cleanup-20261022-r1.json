@@ -1,0 +1,222 @@
+{
+  "assignment": "WW-20261022-SPACE-r1",
+  "recorded_at_utc": "2026-10-22T16:24:15.351651+00:00",
+  "initial_free_bytes": 7967649792,
+  "final_free_bytes": 11886039040,
+  "target_bytes": 15000000000,
+  "paths": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "b5abbb283de0faa40057ea40a1b7ed5f62065fb6ac20a98c65be4136c889da04",
+      "logical_bytes": 463091522,
+      "allocated_bytes": 467550208,
+      "free_before_bytes": 7967641600,
+      "free_after_bytes": 8435675136,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-waddle-faster-20261017/candidate/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1489,
+      "source_settings_pairs": 737,
+      "source_settings_digest_sha256": "2109433cb24eab2ea5e3c75bf9a78184ce954cd5b37b484db7f9c11bb17e20e4",
+      "logical_bytes": 462165149,
+      "allocated_bytes": 466644992,
+      "free_before_bytes": 8435572736,
+      "free_after_bytes": 8452907008,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r2/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818567,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 8453451776,
+      "free_after_bytes": 8678469632,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r3/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818557,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 8678400000,
+      "free_after_bytes": 8903385088,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/gallery-export/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818592,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 8903114752,
+      "free_after_bytes": 9128427520,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/gallery-export-r2/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818569,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 9128087552,
+      "free_after_bytes": 9353252864,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-state-review-export/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818566,
+      "allocated_bytes": 224337920,
+      "free_before_bytes": 9353142272,
+      "free_after_bytes": 9578237952,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; all source files and import settings retained, no Git LFS pointer; only old cloned project cache removed."
+    },
+    {
+      "path": "/Users/ninja/Library/Caches/ms-playwright/webkit-2287",
+      "status": "removed_downloaded_browser_cache",
+      "files": 6767,
+      "logical_bytes": 507138810,
+      "allocated_bytes": 520810496,
+      "free_before_bytes": 9576935424,
+      "free_after_bytes": 9883541504,
+      "proof": "Versioned Playwright browser download, reinstallable from retained Playwright package; Chromium 1223 and headless shell retained warm."
+    },
+    {
+      "path": "/Users/ninja/Library/Caches/ms-playwright/firefox-1522",
+      "status": "removed_downloaded_browser_cache",
+      "files": 96,
+      "logical_bytes": 284364141,
+      "allocated_bytes": 284647424,
+      "free_before_bytes": 9883541504,
+      "free_after_bytes": 10168762368,
+      "proof": "Versioned Playwright browser download, reinstallable from retained Playwright package; Chromium 1223 and headless shell retained warm."
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261017-b46/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1489,
+      "source_settings_pairs": 737,
+      "source_settings_digest_sha256": "2109433cb24eab2ea5e3c75bf9a78184ce954cd5b37b484db7f9c11bb17e20e4",
+      "logical_bytes": 462165144,
+      "allocated_bytes": 466612224,
+      "free_before_bytes": 10163130368,
+      "free_after_bytes": 10630885376,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; source and import settings retained, no LFS pointer; old clone only."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-candidate/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818585,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 10630799360,
+      "free_after_bytes": 10855145472,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; source and import settings retained, no LFS pointer; old clone only."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-keylabel-r1/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818564,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 10834620416,
+      "free_after_bytes": 11058135040,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; source and import settings retained, no LFS pointer; old clone only."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/gallery-export/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1493,
+      "source_settings_pairs": 739,
+      "source_settings_digest_sha256": "5255975739d65ceda3f96dbb11b16cbb1d7cf482cf9d5fd47ef061d56127bb77",
+      "logical_bytes": 219818562,
+      "allocated_bytes": 224329728,
+      "free_before_bytes": 11039182848,
+      "free_after_bytes": 11264835584,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; source and import settings retained, no LFS pointer; old clone only."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/browser-input-avalanche-leaderboard-20261017/web-spacing-release/project/.godot/imported",
+      "status": "removed_regenerable_import_cache",
+      "files": 1489,
+      "source_settings_pairs": 737,
+      "source_settings_digest_sha256": "10cd62bab6ec841b5b87597dc132bfef6c7cc92fc5ceaf4cc25554d193e46792",
+      "logical_bytes": 218892191,
+      "allocated_bytes": 223391744,
+      "free_before_bytes": 11264790528,
+      "free_after_bytes": 11488505856,
+      "proof": "Every non-md5 imported output named in retained .import sidecar; source and import settings retained, no LFS pointer; old clone only."
+    },
+    {
+      "path": "/Users/ninja/Library/Developer/Xcode/DerivedData/WaddleRevenueCatTest-fplrquwdflnnwthkwyfwhlqzwxkr/Index.noindex",
+      "status": "removed_regenerable_tool_cache",
+      "files": 809,
+      "logical_bytes": 304368512,
+      "allocated_bytes": 257691648,
+      "free_before_bytes": 11455160320,
+      "free_after_bytes": 11486081024,
+      "proof": "Regenerable Xcode index; Logs and Build retained; current waddlewars warm cache retained."
+    },
+    {
+      "path": "/Users/ninja/Library/Caches/pip",
+      "status": "removed_regenerable_tool_cache",
+      "files": 187,
+      "logical_bytes": 146842440,
+      "allocated_bytes": 147288064,
+      "free_before_bytes": 11486081024,
+      "free_after_bytes": 11633532928,
+      "proof": "Regenerable pip HTTP/wheel cache; installed runtimes/packages retained."
+    },
+    {
+      "path": "/Users/ninja/Library/Caches/node-gyp",
+      "status": "removed_regenerable_tool_cache",
+      "files": 2368,
+      "logical_bytes": 50922201,
+      "allocated_bytes": 55721984,
+      "free_before_bytes": 11633336320,
+      "free_after_bytes": 11690872832,
+      "proof": "Regenerable node-gyp download/cache; installed Node/runtime and project source retained."
+    },
+    {
+      "path": "/Users/ninja/Library/Caches/ms-playwright/chromium_headless_shell-1223",
+      "status": "removed_downloaded_browser_cache",
+      "files": 19,
+      "logical_bytes": 199614542,
+      "allocated_bytes": 199655424,
+      "free_before_bytes": 11685543936,
+      "free_after_bytes": 11886039040,
+      "proof": "Versioned Playwright headless-shell download, reinstallable; Chromium 1223 full browser retained warm."
+    }
+  ],
+  "protected": [
+    "current ios-release-20261022-b47-r6",
+    "signed IPA/archive",
+    "active devices",
+    "QA originals",
+    "current gallery/export"
+  ],
+  "remaining_gap_bytes": 3113960960,
+  "limits": "Threshold remains below 15GB after bounded proven-cache cleanup. Remaining large candidates include active current iOS source/import, signed IPA/archive, retained QA originals, current small/large simulators, active Chrome/Codex caches, and three old import caches lacking complete source/import proof. No protected or unproven path removed."
+}

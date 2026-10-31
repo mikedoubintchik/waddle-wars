@@ -1,0 +1,15 @@
+{
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "runtime": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+  "export_source": "6a5e9491f499dc218449914868db040d73f7815cc1b770cd286a0ffdb17ee050",
+  "scope_hashes": {
+    "scripts/ui/customize_premium.gd": "c9a9f7fdbbd691a6859edd21b5a49162f41c77fbaab4bbd6fb17545c03dd4eb4",
+    "scripts/ui/wardrobe_category_surface.gd": "044dd93a1fb8d65f6e0d163c77071d2d7b9e03915916d7c95f4c41f7b6d7a9cb",
+    "scripts/shaders/wardrobe_card_portrait.gdshader": "88d8103dab6ff29ee5bb760d0464621b2a57632b8ff870e5306eda84c633f99c",
+    "tests/menu_composition_fidelity_test.gd": "0286aff92b077a66149f634aa90e6a644c9b7f9c30db77f52f19e9f1edf67444",
+    "tests/wardrobe_preview_flow_test.gd": "7e895f70064c15af5122906b6be35ac6b9f7162d95c37ee389182afcd1f796e6"
+  },
+  "git_diff_sha256": "5b8e77a6e812e9b5dd979e1cfcff26ee0938d7c9a009d638e96d34bb51258e84",
+  "note": "Diff vs historicalHEAD includes existing edits. source-before contains exact3runtime files at turnstart; capture-request binds this turn3runtime deltas. Dirty/untracked preserved.",
+  "turn_runtime_diff_sha256": "7623223a1cdff5a1bc85b7135de431be00513bc5b6635183fd0858b8fbe67a74"
+}

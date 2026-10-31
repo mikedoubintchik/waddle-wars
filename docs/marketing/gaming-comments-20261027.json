@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "id": "19rqm6t17i0gz",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqm6t17i0gz/",
+      "parent_id": "19rqggo8778is",
+      "text": "Retested in Chrome on macOS: the HUD is above the bricks now, with the first row fully readable. At a simulated 390px phone width, though, the itch embed stays wider than the screen and cuts off the right side, even after reloading. That looks like an embed-sizing issue rather than the old HUD overlap.",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/reply-01.png",
+      "verified": true,
+      "date": "2026-10-27",
+      "observed_score": 1,
+      "score_note": "Immediate visible score, not earned karma evidence."
+    },
+    {
+      "id": "19rqm7ayb9sdc",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xguxqb/my_strongest_spell_is_cheap_to_cast_but_destroys/19rqm7ayb9sdc/",
+      "parent_id": "1xguxqb",
+      "text": "I\u2019d label it \u201cmass destroyed,\u201d not \u201cmass spent.\u201d You\u2019re losing something you could have collected, not paying from your health/mana pool, and that distinction explains why the spell is cheap in empty space. An early fight beside a small, visible deposit could teach that trade without sacrificing a whole mine.",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/comment-02.png",
+      "verified": true,
+      "date": "2026-10-27",
+      "observed_score": 1,
+      "score_note": "Immediate visible score, not earned karma evidence."
+    }
+  ],
+  "count": 2,
+  "ceiling": 20
+}

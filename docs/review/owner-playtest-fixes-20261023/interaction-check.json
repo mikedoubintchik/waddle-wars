@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-10-23T21:45:04.504717+00:00",
+  "disposition": "passed",
+  "flow": "Normal Home > Penguins first entry > select Adelie > EQUIP PENGUIN > back > WADDLE RUN",
+  "fixture": "Offline QA seeded owned Adelie and fish balance. No actual purchases or account writes. Last requested QA route in sidecar is fixture origin, not UI step.",
+  "observed": {
+    "trying_on_copy": true,
+    "per_item_equip_instruction": true,
+    "equipped_confirmation": true,
+    "equipped_body": "body_adelie",
+    "normal_run": true,
+    "reviewed_renderer_active": true,
+    "procedural_visible_meshes": 0,
+    "front_fallback": false,
+    "clip": "gait/waddle",
+    "species": "adelie"
+  },
+  "evidence": [
+    {
+      "step": "01-normal-first-entry",
+      "path": "qa_shots/owner-playtest-fixes-20261023/interactions/01-normal-first-entry.jpg",
+      "sha256": "ea64eb5956ef3b3189f49fbf157e7b7a2941ee2691865c1053fbc69d7a6affef",
+      "sidecar_sha256": "932b0d365e96ffb7bc38dcb623c7eab749760673ad5bf8e353d564abddaea112"
+    },
+    {
+      "step": "02-adelie-trying-on",
+      "path": "qa_shots/owner-playtest-fixes-20261023/interactions/02-adelie-trying-on.jpg",
+      "sha256": "3b130e4d01133e8659f55eab32801d9297d8022dcc9c4bee3e0ddd1b4b468124",
+      "sidecar_sha256": "65d3800605ae2fcd504fd1f034f4db5970565a2831ae937a8c5b8bba55180efc"
+    },
+    {
+      "step": "03-adelie-equipped",
+      "path": "qa_shots/owner-playtest-fixes-20261023/interactions/03-adelie-equipped.jpg",
+      "sha256": "8b8e9ecebec9e26a47b655121d042ebcca5025b69daf7ec98a125fe64fd66f04",
+      "sidecar_sha256": "e7f7e76f3946a0fe4ab3441f69d6b721877d95cc5fe271ef0f82f6a7acadbe66"
+    },
+    {
+      "step": "04-normal-adelie-run",
+      "path": "qa_shots/owner-playtest-fixes-20261023/interactions/04-normal-adelie-run.jpg",
+      "sha256": "d26ec95405981c63c444da7997d9084f3524e535ea6d8313b6920a5ff2993768",
+      "sidecar_sha256": "5d7ea02edc1e81ea3665d3cec43783729c45d078838ecad42bba667aa8a1303c"
+    }
+  ],
+  "limits": "One ordinary Adelie selection/equip/run flow; other species verified through native assertions and static rear-pose captures. No physical-device or billing claim."
+}

@@ -1,0 +1,726 @@
+{
+  "updated_at": "2026-10-30T23:51:14.987460+00:00",
+  "assets": [
+    {
+      "asset_id": "One-more-fish",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+      "sha256": "8710fce58f4c2144a25fd4f58181ffa241b80f5d89935fe99debed5db453fd39",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "363"
+          }
+        ],
+        "format": {
+          "duration": "12.100000",
+          "size": "6199656"
+        }
+      },
+      "source_build": "web-20261024-55941c393525",
+      "published_uses": [
+        {
+          "id": "M03",
+          "url": "https://youtube.com/shorts/qKXDosCgcqY"
+        },
+        {
+          "id": "M23",
+          "url": "https://www.reddit.com/r/IndieDev/comments/1xg0yss/i_put_fish_in_the_worst_places_in_my_penguin/"
+        }
+      ],
+      "status": "existing_verified_source",
+      "fresh_footage": false,
+      "audio": "silent",
+      "reuse_gate": "Check live rules, prior community publications and latest release visuals; derivatives are not fresh footage.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "This-route-cost-two-hearts",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "589"
+          }
+        ],
+        "format": {
+          "duration": "19.633333",
+          "size": "9372430"
+        }
+      },
+      "source_build": "web-20261024-55941c393525",
+      "published_uses": [],
+      "status": "existing_verified_source",
+      "fresh_footage": false,
+      "audio": "silent",
+      "reuse_gate": "Check live rules, prior community publications and latest release visuals; derivatives are not fresh footage.",
+      "derived_publications": [
+        {
+          "id": "M18",
+          "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/",
+          "source_interval_seconds": [
+            10,
+            17.5
+          ]
+        },
+        {
+          "id": "M22",
+          "url": "https://www.reddit.com/r/IndieGame/comments/1xeow5s/i_made_a_penguin_runner/",
+          "source_interval_seconds": [
+            2,
+            9.5
+          ]
+        }
+      ],
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "Waddle-Wars-gameplay-loop",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/Waddle-Wars-gameplay-loop.gif",
+      "sha256": "0a43370533f0752a6b39b7bef863f20e92c84a23c41906b8ce179c1c9e94c961",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 360,
+            "height": 640,
+            "nb_frames": "120"
+          }
+        ],
+        "format": {
+          "duration": "8.000000",
+          "size": "9743995"
+        }
+      },
+      "source_build": "web-20261024-55941c393525",
+      "published_uses": [
+        {
+          "id": "M11",
+          "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlvvhoqhuud/"
+        },
+        {
+          "id": "M17",
+          "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeoic1/fish_trails_across_three_lanes_in_waddle_wars/"
+        }
+      ],
+      "status": "existing_verified_source",
+      "fresh_footage": false,
+      "audio": "silent",
+      "reuse_gate": "Check live rules, prior community publications and latest release visuals; derivatives are not fresh footage.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "Waddle-Wars-lane-chase",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/Waddle-Wars-lane-chase.gif",
+      "sha256": "0a400c6e2b9d18cd215e265f4828bfcfdd2441672fd9c5d93217dffa55763ed1",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 360,
+            "height": 640,
+            "nb_frames": "113"
+          }
+        ],
+        "format": {
+          "duration": "7.540000",
+          "size": "8317999"
+        }
+      },
+      "source_build": "web-20261024-55941c393525",
+      "published_uses": [
+        {
+          "id": "M22",
+          "url": "https://www.reddit.com/r/IndieGame/comments/1xeow5s/i_made_a_penguin_runner/"
+        }
+      ],
+      "status": "existing_verified_source",
+      "fresh_footage": false,
+      "audio": "silent",
+      "reuse_gate": "Check live rules, prior community publications and latest release visuals; derivatives are not fresh footage.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "Waddle-Wars-obstacle-readability",
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/Waddle-Wars-obstacle-readability.gif",
+      "sha256": "e4f7d0a6d955868a7dd33c304eff0fff7d3f29a2baf18987d88e61903c16d258",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "gif",
+            "width": 360,
+            "height": 640,
+            "nb_frames": "113"
+          }
+        ],
+        "format": {
+          "duration": "7.540000",
+          "size": "7424568"
+        }
+      },
+      "source_build": "web-20261024-55941c393525",
+      "published_uses": [
+        {
+          "id": "M18",
+          "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/"
+        }
+      ],
+      "status": "existing_verified_source",
+      "fresh_footage": false,
+      "audio": "silent",
+      "reuse_gate": "Check live rules, prior community publications and latest release visuals; derivatives are not fresh footage.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "name": "Two-hearts-tight",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Two-hearts-tight.mp4",
+      "sha256": "988fb8fdff73c385a4ac77e48bb6519b63725e136c6940749e718dd494d1a0b4",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        8.0,
+        18.4
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Shorter opening and 0.77s retained end card; both real heart losses preserved.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=8.0:end=18.4,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Two-hearts-tight.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "312"
+          }
+        ],
+        "format": {
+          "duration": "10.366667",
+          "size": "4342703"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced from305m/three hearts to393m/one heart and stopped cleanly on end card at10.367s. Contact sheet inspected every0.5s; jump, both damage events, readable HUD and ending visible.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication.",
+      "asset_id": "Two-hearts-tight",
+      "published_uses": [],
+      "related_previous_publications": [
+        "M18",
+        "M22"
+      ],
+      "status": "prepared_verified_not_published",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "name": "Harbour-lanes-clean",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Harbour-lanes-clean.mp4",
+      "sha256": "b2649c49f058bb989d4d9c3b7816e3fda8457f27bb1fb30c48134e58774b6914",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        3.0,
+        9.5
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Caption-free native MP4 companion to M22 scene; not new footage.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=3.0:end=9.5,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Harbour-lanes-clean.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "195"
+          }
+        ],
+        "format": {
+          "duration": "6.466667",
+          "size": "3665903"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced211m to318m, stopped at6.467s; all lanes retained, no caption/end card. Retains original capture-gap hard cut; edited excerpt, not continuous new take.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication.",
+      "asset_id": "Harbour-lanes-clean",
+      "published_uses": [],
+      "related_previous_publications": [
+        "M18",
+        "M22"
+      ],
+      "status": "prepared_verified_not_published",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "name": "Obstacle-cost-clean",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Obstacle-cost-clean.mp4",
+      "sha256": "f28ac799a55c72b3aed034599e693978a81f6561b27ae47c3f40a18a6437323e",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+      "source_sha256": "962e4fe903d8a4c66afc3c08c4fcf485c9ef3ddc3eafe7a6901537f6f4e62a50",
+      "source_interval_seconds": [
+        10.0,
+        17.5
+      ],
+      "source_build": "web-20261024-55941c393525",
+      "note": "Native MP4 companion to M18 scene; no end card; not new footage.",
+      "command": [
+        "/opt/homebrew/bin/ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-i",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/This-route-cost-two-hearts.mp4",
+        "-vf",
+        "trim=start=10.0:end=17.5,setpts=PTS-STARTPTS",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-library/Obstacle-cost-clean.mp4"
+      ],
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 540,
+            "height": 960,
+            "nb_frames": "225"
+          }
+        ],
+        "format": {
+          "duration": "7.466667",
+          "size": "3100041"
+        }
+      },
+      "decode": "pass",
+      "visual_acceptance": "accepted",
+      "audio": "silent",
+      "fresh_footage": false,
+      "verified_at": "2026-10-26T16:25:35.122169+00:00",
+      "visual_review": "QuickTime playback advanced335m to413m, stopped at7.467s; contact sheet confirms both heart losses and subsequent jump/slide, no caption/end card.",
+      "publication_status": "not_published",
+      "latest_release_parity": "Not asserted; October24 web source. Recheck relevance before future publication.",
+      "asset_id": "Obstacle-cost-clean",
+      "published_uses": [],
+      "related_previous_publications": [
+        "M18",
+        "M22"
+      ],
+      "status": "prepared_verified_not_published",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-01-Should-have-stayed-right",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/01-Should-have-stayed-right.mp4",
+      "sha256": "c6c191cc69b658b1665d1b11c4630ac9c57bcacc266716755793984e3cf2a8ab",
+      "duration_seconds": 11.7,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-02-One-heart-left",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/02-One-heart-left.mp4",
+      "sha256": "bf2e6f31a85d11a544f172f4b4864ad5da7b0ea1bf1484c0cc7934e92673a837",
+      "duration_seconds": 11.733334,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-03-Left-middle-or-right",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/03-Left-middle-or-right.mp4",
+      "sha256": "2d9d3f01f8a572efcb498e9d11f75ac39378689461d40e401ae375e55b5b5481",
+      "duration_seconds": 9.2,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-04-Finally-got-it",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/04-Finally-got-it.mp4",
+      "sha256": "b608a30b6760c5bd3f6c1589ebd55136ee452e40622a41c9646a3521f750ad10",
+      "duration_seconds": 13.400001,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-05-No-fish-challenge",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/05-No-fish-challenge.mp4",
+      "sha256": "7fa5cdc7055978fe84c9a9860be8162fbeeb9a1b72554fed951bc113902a7dfc",
+      "duration_seconds": 7.433332999999999,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-06-That-slide",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/06-That-slide.mp4",
+      "sha256": "2d9cc820896fa3b47e559078feebe2865bf823e0e820f1cd4f64760ca278b164",
+      "duration_seconds": 8.266667,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-07-703-metres",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/07-703-metres.mp4",
+      "sha256": "a30092e07186cceee862b8065f45fd014fb11a81dfcc440a699401f418574e2f",
+      "duration_seconds": 7.733333,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-08-Getting-ready",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/08-Getting-ready.mp4",
+      "sha256": "f913f6b806609973713fc301e35b47bb038a57d3cae00175db646dc192e8fb18",
+      "duration_seconds": 11.266668,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-09-One-more-mission",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/09-One-more-mission.mp4",
+      "sha256": "56dd982c964037c33e0d4ca9b7b3a154080aaefd83579803ba4b8f96b8a34ba2",
+      "duration_seconds": 11.333334,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-10-Todays-trail",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/10-Todays-trail.mp4",
+      "sha256": "672935ecc196bdf8184a491fd252d8b046fc4ed4e069364d895ed3c6cdae794d",
+      "duration_seconds": 16.866668,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-11-Title-to-trouble",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/11-Title-to-trouble.mp4",
+      "sha256": "e40cbc42ec68a4b48a2916afb66946ed50aa6232e25ae2a51230847b3f80f9ed",
+      "duration_seconds": 12.666666999999999,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-12-Beat-the-last-run",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/12-Beat-the-last-run.mp4",
+      "sha256": "afb35d2f3ff7092946ec89ac85e1718bc26cd1fc7da6c10bc34e8b6288abeae4",
+      "duration_seconds": 11.466667,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-Trailer-portrait",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-portrait.mp4",
+      "sha256": "a6df3ce6331cf724c7171a34f679d7c85abbffc028fe4bf899e3f5317ac5b479",
+      "duration_seconds": 31.8,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "fresh-20261026-Trailer-landscape",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-landscape.mp4",
+      "sha256": "ab32962962dfd02a5b5dc2f538533769806fe5d7c429fe0f22c1e203dfa6641c",
+      "duration_seconds": 34.666667,
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "status": "approved_for_promotion",
+      "published_uses": [],
+      "receipt": "video-set-20261026.json",
+      "approval": "Owner October26: heartbeat can use these videos as needed for promotion.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "requires_scene_specific_recheck",
+        "reason": "October27 release changed danger HUD, obstacle graphics and catch animation. Approval retained; do not describe old gameplay as current. Hearts-based edits unsuitable for current-web framing."
+      }
+    },
+    {
+      "asset_id": "current-20261027-seal-catch",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/The-seal-got-me.mp4",
+      "sha256": "a498093d70c825687a3e40b9614b332dddb3b117c48004a6f7217f7c20ec33d6",
+      "source_build": "web-20261027-8fb12e45f2ee",
+      "duration_seconds": 6.766667,
+      "source_frames": [
+        2413,
+        2810
+      ],
+      "gaps_hard_cut": [],
+      "audio": "Game music added; not live recorded audio.",
+      "claim": "Actual crossing-seal collision and avalanche catch; no escape or record claim.",
+      "status": "published_reddit_superseded_for_youtube_preserved",
+      "verification": "Full ffmpeg decode pass; every0.5s contact sheet inspected; Chrome player reached ended=true at6.766667,readyState4,noerror. Current danger HUD, seal and actual831m/4690result visible.",
+      "published_uses": [
+        {
+          "platform": "reddit",
+          "community": "SoloDevelopment",
+          "date": "2026-10-28",
+          "url": "https://www.reddit.com/r/SoloDevelopment/comments/1xhfclr/the_seal_ended_my_penguins_run/",
+          "publication_id": "1xhfclr"
+        }
+      ],
+      "recipe": "docs/marketing/render_current_short_20261027.py",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/clip-playback.png",
+      "approval": "Existing routine gameplay preparation/publication authority; recheck source relevance and community eligibility at use.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "status": "older_visuals",
+        "reason": "October30graphics1.2 release changes ramps/obstacles; retained source, replaced for M04."
+      },
+      "superseded_by": "current-20261030-ramp-jump"
+    },
+    {
+      "asset_id": "current-20261030-ramp-jump",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/Penguins-can-jump.mp4",
+      "sha256": "cb0c5c59bc01d9b3ce6430f0d6290f6da8ac43da79c3dd8f6de3c8c85bd7058a",
+      "source_build": "web-20261030-296b4bf86b36",
+      "source_identity": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+      "duration_seconds": 8.634,
+      "source_frames": [
+        140,
+        380
+      ],
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/run",
+      "audio": "Game music added; not live-recorded audio.",
+      "claim": "Real ramp jump and fish magnet,186m to324m. No record or mobile parity claim.",
+      "status": "published_verified",
+      "verification": "Full ffmpeg decode passed; QuickTime playback0 to8.634s inspected; source interval has no >=0.3s capture gaps. Reddit native player advanced to0:07/0:08. Public YouTube playback verified under WaddleWarsPenguinPanic.",
+      "recipe": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/render_recipe.py",
+      "acceptance_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/media-receipt.json",
+      "published_uses": [
+        {
+          "platform": "youtube",
+          "date": "2026-10-30",
+          "publication_id": "Kle_26WcnsI",
+          "url": "https://youtube.com/shorts/Kle_26WcnsI"
+        },
+        {
+          "platform": "reddit",
+          "community": "IndieGamesDevel",
+          "date": "2026-10-30",
+          "publication_id": "1xjv73m",
+          "url": "https://www.reddit.com/r/IndieGamesDevel/comments/1xjv73m/a_fish_magnet_makes_the_ramps_more_fun/"
+        }
+      ],
+      "approval": "Existing gameplay-media/publication authority; community and current-media checks required at each future use.",
+      "current_web_readiness": {
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "status": "current_build_captured"
+      }
+    }
+  ],
+  "source_preservation": "Original frames/timings and accepted exports retained; Drive preservation pending.",
+  "production_blocker": null,
+  "render_recipe": {
+    "path": "docs/marketing/render_library.py",
+    "status": "executed_three_outputs_verified",
+    "requires": "Active qa build_batch lease and registered owned_outputs; no accepted pointer mutation."
+  },
+  "acceptance_receipt": "docs/marketing/library-accepted-20261026.json"
+}

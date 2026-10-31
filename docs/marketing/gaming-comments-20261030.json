@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-30",
+  "count": 1,
+  "comments": [
+    {
+      "reply_id": "19rwjb5coohur",
+      "comment_id": "19rwjb5coohur",
+      "parent_id": "1xjqksv",
+      "community": "gamedesign",
+      "date": "2026-10-30",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xjqksv/how_can_i_make_a_3rd_person_game_scary/19rwjb5coohur/",
+      "text": "Try one hallway where you can hear something around the corner, but have to turn away from it to unlock the exit. Give the player enough warning to choose whether to keep unlocking or stop and look. That tests tension from a vulnerable action, even when the camera lets you see your character.",
+      "status": "published_verified",
+      "verified": true,
+      "checked_at": "2026-10-30T23:51:14.987460+00:00",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/gaming-comment.png",
+      "selection_rationale": "Three-hour-old question,7comments and several participants; existing answers name games/fixed cameras. Adds concrete prototype for vulnerability and player choice without repeating them.",
+      "observed_score": 1,
+      "karma_attribution": "unknown",
+      "next_action": "Monitor genuine follow-up in comment-replies inbox."
+    }
+  ]
+}

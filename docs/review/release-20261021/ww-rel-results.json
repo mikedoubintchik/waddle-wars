@@ -1,0 +1,80 @@
+{
+  "assignment_id": "WW-REL-RESULTS",
+  "revision": 1,
+  "status": "implemented_frozen_coordinator_engine_and_visual_verification_pending",
+  "recorded_at_utc": "2026-10-21T05:33:47.405108+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "turn_start_snapshot": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-20261021/source-start.json",
+  "diagnosis": "Real action-height shortfall. Compact summary Base Camp authored100 units becomes69.23 at1080/1560 desktop scale; card/mission geometry already enclosed. Existing >70 assertion is retained, not outdated. Accepted Oct20 screenshot logical1920x1200 did not exercise this shorter desktop profile.",
+  "changed_files": {
+    "scripts/ui/runner_hud.gd": "4c7aeb901c75cc847f89457f400f6b84419eb701f282fd9f5065d391028bbe11"
+  },
+  "before_sha256": {
+    "scripts/ui/runner_hud.gd": "473176d4a367267c24b6801e67d8d549dc1b3d9ded9ab5ae6e51cfea0922a68b"
+  },
+  "unchanged_test_sha256": {
+    "tests/runner_end_fidelity_test.gd": "6c4d3627363482bd0baad05ce1041895f7a19753b1004c2fa678ba02231e88fd"
+  },
+  "assignment_patch_sha256": "8337be891ff9ccb14b38885c246e7f2c8f34305be0e626cb6f7819f4c2a49859",
+  "patch": "--- before/scripts/ui/runner_hud.gd\n+++ after/scripts/ui/runner_hud.gd\n@@ -1870,8 +1870,12 @@\n \t\tif node.name == \"IllustratedAction\":\n \t\t\tnode.set_meta(\"results_design_offsets\", Vector2(node.offset_left, node.offset_right))\n \tif node != _results_card and node != _results_detail_scroll:\n-\t\tvar minimum: Vector2 = node.get_meta(\"results_design_min\")\n-\t\tif not node.custom_minimum_size.is_equal_approx(minimum * unit): node.custom_minimum_size = minimum * unit\n+\t\tvar minimum: Vector2 = node.get_meta(\"results_design_min\") * unit\n+\t\t# Dense desktop summaries scale Base Camp below its touch-target floor\n+\t\t# at 1080px height. Keep the authored art/text scale; reserve hit area.\n+\t\tif node is Button and node.get_parent() == _game_over_buttons:\n+\t\t\tminimum.y = maxf(minimum.y, 72.0)\n+\t\tif not node.custom_minimum_size.is_equal_approx(minimum): node.custom_minimum_size = minimum\n \tfor key: String in node.get_meta(\"results_design_constants\"):\n \t\tvar value := roundi(float(node.get_meta(\"results_design_constants\")[key]) * unit)\n \t\tif node.get_theme_constant(key) != value: node.add_theme_constant_override(key, value)\n",
+  "implementation": "Clamp only direct Results action custom minimum height to72 after authored scaling. Descendant fonts/art, widths, mission data/count and all other layout metrics keep original scale. Minimum applies before scroll/detail/card height reservation.",
+  "evidence": {
+    "failure_log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+    "failures": [
+      "runner_end_fidelity BASE CAMP height for2completed1920x1080",
+      "runner_end_fidelity BASE CAMP height for3completed1920x1080"
+    ],
+    "accepted_screenshot": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/originals/desktop/results_completed.jpg",
+    "accepted_screenshot_sha256": "54dfb7b487b5b336874f4ceabc027a442abb3cd85b84de7368210d02318d4259",
+    "accepted_screenshot_logical_viewport": [
+      1920,
+      1200
+    ],
+    "reference_inspected": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/one_more_run/results-daily-reference-v1.png",
+    "owner_acceptance": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json"
+  },
+  "checks_executed": {
+    "scoped_diff_check_exit": 0,
+    "reverse_patch_matches_before_sha256": true,
+    "original_test_bytes_unchanged": true,
+    "arithmetic_profiles_checked": 4,
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "arithmetic_model": [
+      {
+        "profile": "desktop1920x1080",
+        "dense_camp_before": 69.23076923076923,
+        "dense_camp_after": 72,
+        "normal_camp_before": 76.15384615384615,
+        "normal_camp_after": 76.15384615384615
+      },
+      {
+        "profile": "accepted_desktop1920x1200",
+        "dense_camp_before": 76.92307692307693,
+        "dense_camp_after": 76.92307692307693,
+        "normal_camp_before": 84.61538461538461,
+        "normal_camp_after": 84.61538461538461
+      },
+      {
+        "profile": "portrait1080x1920",
+        "dense_camp_before": 100,
+        "dense_camp_after": 100,
+        "normal_camp_before": 110,
+        "normal_camp_after": 110
+      },
+      {
+        "profile": "portrait792x1408",
+        "dense_camp_before": 73.33333333333333,
+        "dense_camp_after": 73.33333333333333,
+        "normal_camp_before": 80.66666666666666,
+        "normal_camp_after": 80.66666666666666
+      }
+    ]
+  },
+  "remaining": [
+    "Coordinator run runner_end_fidelity and Results-related suite on isolated current source. Original >70 assertion must pass for2/3completed desktop; all cardbounds/mission/full-label checks remain.",
+    "Final renderer/visual comparison at1920x1080 and accepted1920x1200 plus affected phone evidence after all turn work. No screenshot generated by worker."
+  ],
+  "cleanup": "No engine/browser/export/process/temp source created; no cleanup/deletion.",
+  "ownership": "Returned scripts/ui/runner_hud.gd, tests/runner_end_fidelity_test.gd and report ownership."
+}

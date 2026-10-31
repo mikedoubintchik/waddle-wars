@@ -1,0 +1,179 @@
+{
+  "schema": 2,
+  "sample_utc": "2026-10-31T02:16:42.714368+00:00",
+  "index": {
+    "drive_id": "1hPV9R32bsNYA8uPpdYo_zNu5rFjwSwX7",
+    "bytes": 4621543,
+    "sha256": "87c8b1b1c7b602fa19034352002039096fb2ce45a0d292c1851d62f91b7a2f50",
+    "metadata": {
+      "id": "1hPV9R32bsNYA8uPpdYo_zNu5rFjwSwX7",
+      "title": "full-cleanup-20261030-final-index.json.gz",
+      "size": "4621543",
+      "modified_time": "2026-10-31T02:13:02.321Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "shared": false
+    },
+    "raw_readback_verified": true,
+    "utc": "2026-10-31T02:13:08.687860+00:00",
+    "name": "full-cleanup-20261030-final-index.json.gz",
+    "format": "gzip",
+    "decoded_index": {
+      "name": "index.json",
+      "path": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/final/index.json",
+      "bytes": 39498851,
+      "sha256": "5d519773fa6f69bb10dd08996d765fe57fb709241ccfc27037b40adaa715149d"
+    }
+  },
+  "manifest": {
+    "drive_id": "12UfUWG040elCkmCmTJjfBh7clblXTpo-",
+    "bytes": 7053770,
+    "sha256": "e91c4e0c9634854aa742674ded1ecf3b3ef9eaead79943a7c24f8cb410b7d1bf",
+    "metadata": {
+      "id": "12UfUWG040elCkmCmTJjfBh7clblXTpo-",
+      "title": "full-cleanup-20261030-final-manifest.json.gz",
+      "size": "7053770",
+      "modified_time": "2026-10-31T02:13:05.063Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "shared": false
+    },
+    "raw_readback_verified": true,
+    "utc": "2026-10-31T02:13:08.588701+00:00"
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 66029,
+    "sha256": "ca0f46a9fb7682229825ea4a28ecc10512cf924e623174304ca53dc6b41a96f8",
+    "raw_readback_verified": true,
+    "status": "raw_readback_verified",
+    "utc": "2026-10-31T03:11:58.820275+00:00",
+    "readback_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/shop-retirement-20261030/CURRENT-readback.md",
+    "remote_publication_verified": true,
+    "archive_index_sha256": "5d519773fa6f69bb10dd08996d765fe57fb709241ccfc27037b40adaa715149d"
+  },
+  "receipt": "docs/review/full-cleanup-20261030/receipt.json",
+  "human_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/CLEANUP-RECEIPT.md",
+  "shared_full_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "restore_instructions": {
+    "drive_id": "16r1MXKniYbPO_Xy86uKIrDQ0N_-UQkWX",
+    "bytes": 4082,
+    "sha256": "cf13c52c0981f75d47b5eed387f637184cee6b44f41c837e53a9289f7923809c",
+    "metadata": {
+      "id": "16r1MXKniYbPO_Xy86uKIrDQ0N_-UQkWX",
+      "title": "full-cleanup-20261030-final-RESTORE.md",
+      "size": "4082",
+      "modified_time": "2026-10-31T02:13:36.881Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "shared": false
+    },
+    "raw_readback_verified": true,
+    "utc": "2026-10-31T02:13:38.993433+00:00"
+  },
+  "preservation_gate": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/final/final-preservation-gate.json",
+  "unsigned_package_dependency": "Exact protected LOCAL signedbases required; standalonecloudrestore notclaimed",
+  "remaining_unproven_cache": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/.godot/imported",
+    "files": 0,
+    "logical_bytes": 0,
+    "reason": "Exact687originals nowpreserved with aliases/rawverified newobjects in finalindex; retired by nativeowner"
+  },
+  "predecessor": {
+    "index": {
+      "drive_id": "1h6Bd5gGX8odvH5ifrgr0Lp_o5q2SMHyL",
+      "bytes": 2666147,
+      "sha256": "1665bbe867dcf91ddc5dcc0db8bf7d8eb2f55e65a72e25944e7a57fe7c1b77de",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T14:57:23.315064+00:00",
+      "metadata": {
+        "id": "1h6Bd5gGX8odvH5ifrgr0Lp_o5q2SMHyL",
+        "title": "complete-post-audit-index.json.gz",
+        "mime_type": "application/gzip",
+        "size": "2666147",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T14:57:03.590Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      },
+      "name": "complete-post-audit-index.json.gz",
+      "format": "gzip",
+      "decoded_index": {
+        "name": "complete-post-audit-index.json",
+        "bytes": 22186537,
+        "sha256": "edeb99aaa67ae45a996a46ec7c01262480bad679d8d4f1a2a338b8f032e7ab68",
+        "local_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/complete-post-audit-index.json"
+      }
+    },
+    "manifest": {
+      "drive_id": "1kM-YhIu7gdwsRWZqQ4myaF0Mfd7xbyO1",
+      "bytes": 1320798,
+      "sha256": "5e19140162c36213514c8b977c3be31ae546ebb28f7b4e31a408fef883e0bd0d",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T14:57:29.866541+00:00",
+      "metadata": {
+        "id": "1kM-YhIu7gdwsRWZqQ4myaF0Mfd7xbyO1",
+        "title": "complete-post-audit-manifest.json.gz",
+        "mime_type": "application/gzip",
+        "size": "1320798",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T14:57:06.756Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      },
+      "name": "complete-post-audit-manifest.json.gz"
+    },
+    "CURRENT": {
+      "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "bytes": 50317,
+      "sha256": "118ee1b97f9f57187a1f614f691e9b65e021510a9f493a7b45d36250b327d7d0",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T14:58:26.360949+00:00",
+      "metadata": {
+        "id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+        "title": "CURRENT \u2014 Waddle Wars Comparisons.md",
+        "mime_type": "text/markdown",
+        "size": "50317",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T14:58:23.730Z",
+        "parent_ids": [
+          "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    },
+    "receipt": "docs/review/visual-archive/storage-post-audit-retirement-20261026.json"
+  },
+  "format_note": "Index Drive transport is gzip. Decode to JSON; use decoded_index.sha256 for retirement tools. CURRENT binds both transport and raw JSON hashes.",
+  "native_executable_retirement": "/Users/ninja/.codex/archive-receipts/waddle-wars/old40s-review-20261030/retired-reconstruction-dependencies.json",
+  "source_reconciliation": "/Users/ninja/.codex/archive-receipts/waddle-wars/worktree-reconciliation-20261030/source-preservation-proof.json",
+  "shop_retirement_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/shop-retirement-20261030/receipt.json"
+}

@@ -1,0 +1,82 @@
+{
+  "assignment_id": "WW-20261023-PLAYTEST-WARDROBE",
+  "revision": "bridge-material-review-r2",
+  "mode": "authorized test-only correction; coordinator focused retry pending",
+  "recorded_at": "2026-10-23T21:16:21.071848+00:00",
+  "evidence": {
+    "path": "qa_shots/tests/waddle-wars-tests-44255-15471/chrome_reference_bridge.stdout.txt",
+    "sha256": "bd9edaccc6186a562b61c4ef9deacbc7197b465d40ae44c435d0a964c6bc13d0",
+    "observation": "All 598 bridge assertions pass; one engine ERROR Parameter material is null at material_get_instance_shader_parameters in dummy material storage, between Little Blue initial save-state checks and completed staged run."
+  },
+  "proven_path": [
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "line": 366,
+      "fact": "Fixture creates a RunnerPlayer and immediately calls setup before staging."
+    },
+    {
+      "path": "tools/qa/chrome_reference_bridge.gd",
+      "line": 678,
+      "fact": "Every recognized outfit route requests restart unconditionally."
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "line": 1306,
+      "fact": "restart queues first player for deletion and immediately instantiates/setup a replacement."
+    },
+    {
+      "path": "scripts/characters/reviewed_runner_penguin.gd",
+      "line": 102,
+      "fact": "Initialize requires active imported material to equal mesh original before Variants.apply; fresh candidate does not already carry our species override."
+    },
+    {
+      "path": "scripts/characters/reviewed_penguin_variants.gd",
+      "line": 72,
+      "fact": "Clearing changed by this task is conditional on an existing tagged override. It cannot execute for the fresh fit candidate. Little Blue still uses established _little_blue_texture path, not new species cache."
+    }
+  ],
+  "likely_cause": {
+    "confidence": "plausible lifecycle cause; engine reproduction required",
+    "description": "Fixture creates then destroys Little Blue per-instance material before first frame. Unlike retained Emperor imported material, duplicated variant material can become unreferenced while a dummy-renderer instance parameter update is queued. Timing matches first staged dynamic material teardown, but log has no GDScript/native callstack proving exact queued operation."
+  },
+  "minimal_candidate_correction": {
+    "path": "tests/chrome_reference_bridge_test.gd",
+    "operation": "Remove redundant game.player.setup(game._player_visual_config()) in _test_outfit_fixtures; retain blank RunnerPlayer placeholder consumed by shipping RunnerGame.restart.",
+    "reason": "All fit routes necessarily restart and construct the actual tested player; first renderer never contributes to assertions. Eliminates setup/teardown churn without skipping real restart, save/ownership/camera/renderer/action checks.",
+    "additional_assertion": "After _stage_runner, assert game.player._visual.has_reviewed_runner_backend() and is_reviewed_runner_visible().",
+    "scope": "test only; do not suppress engine warnings or change renderer/production material clearing on this evidence."
+  },
+  "next_step": "Coordinator copies this one revised test into preserved imported project and performs one focused chrome_reference_bridge retry; retain engine diagnostic gate.",
+  "checks_run": [
+    "Read targeted error log and bridge/runner/material source paths",
+    "git diff --check for revised test passes"
+  ],
+  "checks_not_run": [
+    "Worker did not run engine, import, browser or tests; coordinator owns focused revised-test retry"
+  ],
+  "cleanup": {
+    "outputs": [
+      "docs/review/owner-playtest-fixes-20261023/bridge-material-review.json"
+    ],
+    "large_outputs": false,
+    "deleted_paths": []
+  },
+  "focused_reproduction": {
+    "path": "qa_shots/owner-playtest-fixes-20261023/checks/native-r3/chrome_reference_bridge.stdout.txt",
+    "sha256": "2a95fbda04a0eec45d2d8efd52ec7c7fc682a398ffb9e72423051f5ecdae4bba",
+    "same_error_count": 1,
+    "assertion_pass_lines": 598,
+    "observed": "Same null-material engine diagnostic reproduced on coordinator original-fixture r3; correction not yet run."
+  },
+  "applied_correction": {
+    "path": "tests/chrome_reference_bridge_test.gd",
+    "sha256": "c08db71fde1c89eb323f18a25461ab5de6fcb3be60c2897dcfc1e4f477c13ea9",
+    "changes": [
+      "Removed redundant first-player setup before guaranteed outfit restart",
+      "Added explicit post-stage assertion that shipping restart initialized visible reviewed gameplay renderer"
+    ],
+    "production_changes": false,
+    "diagnostic_suppression": false,
+    "existing_assertions_removed": 0
+  }
+}

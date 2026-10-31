@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-10-24T16:46:11.692965+00:00",
+  "available_before_bytes": 14661971968,
+  "current_output": "build/wardrobe-footer-containment/export-silent",
+  "fallback_and_warm_seed": "build/wardrobe-footer-containment/export-combined",
+  "shared_native_restore": "build/owner-playtest-fixes-20261023/native-retry-project",
+  "known_superseded_cleanup_candidate": "build/nav-wardrobe-insets-20261023/export-final-r2",
+  "preserve": "Source/logs/recipes/unique packs/all QA originals and reference. No Drive deletion or device retirement.",
+  "superseded_unbuilt_prepare": "build/wardrobe-footer-containment/export",
+  "reason": "Nonsilent final capture rejected. Corrected --silent export requires fresh output; rejected original source/receipts/media preserved.",
+  "previous_fallback": "build/wardrobe-footer-containment/export-final"
+}

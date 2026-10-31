@@ -1,0 +1,1000 @@
+{
+  "schema": 1,
+  "assignment": "WW-Q4-ARCHIVE-PLAN",
+  "revision": "r1",
+  "status": "read_only_plan_complete_pending_root_freeze_and_execution",
+  "plan_completion_percent": 100,
+  "Q4_preservation_complete": false,
+  "created_utc": "2026-10-19T22:22:16.004036+00:00",
+  "authority": "Finite local Q1-Q4 archive planning only; root owns all engine/export/browser/archive mutations; no Goal/new chat/release action",
+  "exclusive_output": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q4-archive-plan.json",
+  "implementation_checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "canonical_docs": "/Users/ninja/Fun/waddle-wars/docs",
+  "reviewed_state": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md",
+    "sha256": "4de2ca935cf70d546a1ad55a613c0a141e75bf2fee7068a2da6c863131c509a7",
+    "bytes": 11829
+  },
+  "earlier_preflight": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/cleanup-preflight.json",
+    "sha256": "9121893f92e1f38d2b637053a9099c39c4f492baaf367e88b225e32da0bfff07",
+    "bytes": 15389
+  },
+  "predecessor": {
+    "CURRENT": {
+      "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "mime_type": "text/markdown",
+      "bytes": 29527,
+      "sha256": "87048bbac6013175a440d24b5a3491afe9ac7a5a1a0b546d27632b4c21633e88",
+      "raw_readback_verified_this_plan": true,
+      "readback_in_memory_only": true,
+      "remote_modified_time": "2026-10-17T22:09:55.283Z",
+      "parent_id": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv",
+      "local_retained_readback": "/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/CURRENT-final-readback.md"
+    },
+    "archive_index": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/archive-index.json",
+      "sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+      "bytes": 13210772,
+      "drive_id": "1C-kOs-u9th5CFgWxud_gZYqMkQEgGI3L",
+      "status": "content_readback_verified",
+      "snapshot_id": "waddle-preservation-20261017-small-completion",
+      "fresh_remote_metadata_accessible": true,
+      "fresh_remote_byte_readback": false,
+      "hash_bound_by_fresh_CURRENT": true
+    },
+    "file_manifest": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/upload-file-manifest.json",
+      "sha256": "ccf5e50002f31710703502572b151f4e86ca20113e546f06d7585ee9aeb578ff",
+      "bytes": 25420829,
+      "drive_id": "1l7yA1Z6MUukOPgmxTeLcOa_FmPugisLU"
+    },
+    "bundle_plan": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/bundle-plan.json",
+      "sha256": "d60f1180fe0439549a906639f7c1cc655471d7e765969125b33ddcfd5499e776",
+      "bytes": 5927848,
+      "drive_id": "1Ctxbw8kV9anuKWzZWeC0_Ts8bOk5vpWl"
+    },
+    "dated_collection_id": "19stOMAET2xTRrQk4nXwBIOKycUNFQzYh",
+    "collection_parent_id": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv",
+    "portable_restore_kit_drive_id": "1VYx2u_wYYgA640CTQ4OQrszr4YpwQPz_",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+    "current_shared_entrypoint": "studio-native-android-delivery-20261014/index.html",
+    "gate_receipt": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/retention-20261017/retirement-gate.json",
+      "sha256": "7a8921bbc34070d66dc27ed20155d86b7500bd9b4d95ad06b0d052a48aa59c57",
+      "bytes": 5676
+    },
+    "latest_storage_receipt": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-18-thorough-storage-cleanup.json",
+      "sha256": "53a76a9f4d3413b073e178b54d934cccaa36e426fea639a194d92dbb115407e6",
+      "bytes": 6377
+    },
+    "inherited_raw_readback_scope": "Retained predecessor bundle/object evidence; this pass checked CURRENT raw bytes and specific index/folder metadata only, not every payload."
+  },
+  "available_Q1_inputs": {
+    "acceptance_receipt": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q1-local-acceptance.json",
+      "sha256": "50c80a31823da85c6c1d29cf04e2f30c7bdddd5f2274ee7e37cf18f50e5c57e7",
+      "bytes": 14678
+    },
+    "runtime_fingerprint": "5c96ee9b90939fbb48f7f97b5899b9921a20de54f914052afb62a1bbdc116ba5",
+    "candidate_fingerprint": "5e3b0df3df37282048c4a2e6a887fdd3db9a2f55cf409ba262caa7fd4b78b820",
+    "gallery_manifest": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/gallery/manifest.json",
+      "sha256": "a2c545809180cff61aff820c84174f952e77149bee5ef4556a3ef3578cb10f90",
+      "bytes": 522450
+    },
+    "gallery_status": "accepted",
+    "page_count": 67,
+    "accepted_views": 134,
+    "pending_views": 0,
+    "delivery_delta": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/delivery-delta.json",
+      "sha256": "7a8903d9024bb2bf3e1313a8e6ef05c08366008fe5c813f0ef9ca92286ab4228",
+      "bytes": 232927,
+      "new_files": 545,
+      "reused_files": 77,
+      "new_bytes": 144703553,
+      "note": "Local presentation delta only; reuse candidates require predecessor object membership/accessibility. It omits some raw preservation inputs."
+    },
+    "raw_originals": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/originals",
+      "files": 142,
+      "captures": 71,
+      "raw_sidecars": 71,
+      "bytes": 47366421
+    },
+    "raw_corrected_and_guidance": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/successor",
+      "files": 186,
+      "captures": 93,
+      "raw_sidecars": 93,
+      "bytes": 26538960
+    },
+    "pre_Q1_sources": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019/source-before",
+      "files": 26,
+      "bytes": 720495
+    },
+    "accepted_Q1_source_original_locations": [
+      {
+        "logical_relative_path": "run_tests.sh",
+        "expected_q1_sha256": "aa21e977fdbe7ec0ddd16c9dd8d09330a926e47a77b2a88b29bddb0166f714df",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/harness-before/run_tests.sh",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/runner/runner_game.gd",
+        "expected_q1_sha256": "ca90add7c5fc16450739f272e3cf36872d897e0d6bd404ea0503241f59d35971",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_game.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/runner/runner_guidance.gd",
+        "expected_q1_sha256": "67365eb64ba9116d1eff88a9440fe96b5f5a3cb4ff44e16a78c0d70f8dd550e0",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_guidance.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/runner/runner_player.gd",
+        "expected_q1_sha256": "272cd813e83510866204f48befd7c1f7b5f5c4fe48dcbf834af21e17f11da178",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_player.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/runner/runner_touch.gd",
+        "expected_q1_sha256": "3a5d6bf1da86d3a6e5c522e2d52975472048dda4ea6dd22dee6aa2b7f4b644c3",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_touch.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/save/cloud_save_reconciler.gd",
+        "expected_q1_sha256": "7092bbff1f5e719322da405978ce5f5d10d3b31cad05a08e1eb5f696827a9c0f",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/save/cloud_save_reconciler.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/save/save_manager.gd",
+        "expected_q1_sha256": "c48e6be1b0ccc37bb46a75b2d0766988c6d7eaa5aff966235666dc264990e7a1",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/save/save_manager.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/ui/controls_menu.gd",
+        "expected_q1_sha256": "5b9ebd2638c8ec70a405c886cf16749bc2391c224c233a4adbf664c49df2840d",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/controls_menu.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/ui/runner_hud.gd",
+        "expected_q1_sha256": "69d93aeee472499383e6fb37834e76062b4976ea6c80edfcb1ebeb2756b29ea8",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/runner_hud.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/ui/settings_menu.gd",
+        "expected_q1_sha256": "2d29faf1a4e7ca89dc6a52f35a858a488636326bf5ed6968bd09999cb37beaf0",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/settings_menu.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "scripts/ui/settings_premium.gd",
+        "expected_q1_sha256": "681a6c2a718c4a592a3fa030e35511e0c0ca6b6f38d23526ac7830d2d1817be6",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/settings_premium.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/chrome_reference_bridge_test.gd",
+        "expected_q1_sha256": "22153838d99e384be9bbaff03cdd95cef25522cf0cf9078ac78d9c7eb2245472",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/chrome_reference_bridge_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/cloud_save_reconcile_test.gd",
+        "expected_q1_sha256": "92962f28555b50111743516de74d2d6119b7e7a5c9fee7e23974e3c6cc657aa1",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/cloud_save_reconcile_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/controls_binding_icons_test.gd",
+        "expected_q1_sha256": "17d3b34f2d4ef7d319c3a7655eced4281f04d6c13e8f0eef25c79d7b046c4c14",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/controls_binding_icons_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/cosmetic_trail_test.gd",
+        "expected_q1_sha256": "6401898a6727f3a56840a7cfd3f2c5d19c515549b7171b1cd3ae9d19c83b566c",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/cosmetic_trail_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/frontend_presentation_test.gd",
+        "expected_q1_sha256": "db066e4901287fb064d169d8c500e976acd27d9f8f47295b1311bc58269e7eee",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/frontend_presentation_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/menu_fidelity_test.gd",
+        "expected_q1_sha256": "982f61cad838693baf24736a84e5dae822c8662e514bb61bb3d7d11cb3fdf6c5",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/menu_fidelity_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/page_fidelity_corrections_test.gd",
+        "expected_q1_sha256": "1c4ca91e462794edaa462b089974f7a2f708f1d3f0a89b6361779c26f2517ece",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/page_fidelity_corrections_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/reviewed_runner_penguin_test.gd",
+        "expected_q1_sha256": "d28f983c4b6bf0b4fdb41e9af205d75b24ba24b72976ffe7e717eb8697ee7529",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/reviewed_runner_penguin_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_camera_motion_test.gd",
+        "expected_q1_sha256": "609e393f145b4fd2a35edb5aca6f535b13954346782d2492df7d42604f884ce7",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_camera_motion_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_guidance_hud_test.gd",
+        "expected_q1_sha256": "0e07984c351dfb5b2df188a1437b85ce5b91ebcb8a306f370896d74427473a0c",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_hud_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_guidance_hud_test.tscn",
+        "expected_q1_sha256": "6205a6bbf18339830e1d345fee7fd5371f6566d526702c1a691068c7e1106f9c",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_hud_test.tscn",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_guidance_test.gd",
+        "expected_q1_sha256": "c874a76e341f06a12325a6e1e62f52b19bce5be6b6c0ae92bcc4e8b9a4083728",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_guidance_test.tscn",
+        "expected_q1_sha256": "03d310a2520f365af324119d6d00a187c786b16abbe266020fe5a826963dc315",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_test.tscn",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_platform_tests.gd",
+        "expected_q1_sha256": "475c7c1a14f3c7a71fd1340aa78e0aedc8455fbb74411e0368a09f876fba7f6a",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_platform_tests.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_reference_pose_test.gd",
+        "expected_q1_sha256": "7bb4db7d1d79de55ce6f7f2f4ec71c43346fc5f49616dc5c3afc5ed7d58e7f06",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_reference_pose_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/runner_retry_hud_test.gd",
+        "expected_q1_sha256": "fedb4e3d548a3ee825d4408472b9ad223f70a15b975f797bf7630ad91f83f741",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_retry_hud_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/settings_tabs_reference_test.gd",
+        "expected_q1_sha256": "6d0852959f11ac8058d41fa1908a44b7564028dd49c731d7bd8de710bcc043b4",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/settings_tabs_reference_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tests/utility_frontend_test.gd",
+        "expected_q1_sha256": "5a2badef3a016262e900db5f05399e5d0956e24c82535a20fea300dc5d33b942",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/utility_frontend_test.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      },
+      {
+        "logical_relative_path": "tools/qa/chrome_reference_bridge.gd",
+        "expected_q1_sha256": "0c14edc02ca8abf04dcd8716d6677311aa7d97debe2f8af69a70c84845dab78f",
+        "available_original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_bridge.gd",
+        "reverify_at_freeze": true,
+        "role": "accepted_Q1_version_not_Q2_final_source"
+      }
+    ],
+    "Q1_export_receipts": {
+      "root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019",
+      "existing_small_receipts_and_logs": [
+        {
+          "name": "build.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/build.json",
+          "sha256": "ecd4546633516db29dfadfeea4b6a3367dce5ebb7463ad71308b247cf5fca9b8",
+          "bytes": 4602
+        },
+        {
+          "name": "export.log",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/export.log",
+          "sha256": "38348c2ab37c74e660cfbc6b26e95d015ff03c5d91ce80e9f51a51e7dc1b7e15",
+          "bytes": 266886
+        },
+        {
+          "name": "guard-end.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/guard-end.json",
+          "sha256": "5e5dbd112bf8110b03163bce2b2cc204857594561b7933ebd5af89cd7e576915",
+          "bytes": 416
+        },
+        {
+          "name": "guard.log",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/guard.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "name": "import.log",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/import.log",
+          "sha256": "e965f8310a3d2e5ec5ba49c7e04134e0289adfe58218e9935b3efd6fae69ee0d",
+          "bytes": 218384
+        },
+        {
+          "name": "manifest.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/manifest.json",
+          "sha256": "899b458d1d6ef48437ccca4164e69e9ef73e1309a61be84097802860118f880d",
+          "bytes": 333009
+        },
+        {
+          "name": "qa-auth-isolation.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/qa-auth-isolation.json",
+          "sha256": "d51d67d1c80dcee17cef4931da27bf64536569f74b0a55dea25eff31acc5481b",
+          "bytes": 939
+        },
+        {
+          "name": "qa-stop.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/qa-stop.json",
+          "sha256": "aec813dde9289ca00c9fef8e9c3de54dc310e1b60952be43c2f78abdbf2acdf4",
+          "bytes": 16
+        },
+        {
+          "name": "renderer-identity.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/renderer-identity.json",
+          "sha256": "2b397bba46f4657bb7248bb47bce4b5af2a54b87d8baab96e61083fd3ae0254f",
+          "bytes": 388
+        },
+        {
+          "name": "server.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/server.json",
+          "sha256": "acbabb3d553e6f581dbafa20932e82cc747b4929277a49ca6d46c23957178870",
+          "bytes": 177
+        },
+        {
+          "name": "server.log",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/server.log",
+          "sha256": "3e72724fc4fe2d4dce16d7a188d1da8dc208c6bdcde3ee1107334c2ef10f9c53",
+          "bytes": 2256
+        },
+        {
+          "name": "web-import-profile-pack.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/web-import-profile-pack.json",
+          "sha256": "d4dfe90cb702fab2ae2eacda7bf3b8ccab50d9fb013cb85b84573db831ec9ec5",
+          "bytes": 373
+        },
+        {
+          "name": "web-pack-memory.json",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/web-pack-memory.json",
+          "sha256": "9546577424282962965ab9c910a6ef7606723a8f0bc3bcfdbf31a918a952b984",
+          "bytes": 271
+        }
+      ],
+      "privacy": "Keep original offline-QA fields in restricted preservation; no public-session disclosure",
+      "exclude_full_project_and_pck_wasm": true
+    },
+    "required_review_metadata": [
+      "accepted-captures.json",
+      "pre-correction-accepted.json",
+      "pre-correction-reuse-proof.json",
+      "guidance-accepted.json",
+      "candidate-corrected.json",
+      "source-corrected.json",
+      "source-start.json",
+      "build-receipt.json",
+      "capture-request.json",
+      "dependencies.json",
+      "plans/",
+      "visual-reviews/",
+      "composite-validation.json",
+      "all original failed/corrected test and renderer logs",
+      "browser-process-cleanup.json",
+      "superseded-import-cache-cleanup.json"
+    ],
+    "evidence_labels": "Keep accepted/rejected/pre-correction roles, original capture dates, emulated-phone limits and four skipped broader checks. Archiving creates no human study, motion approval, device result or release pass."
+  },
+  "Q2_Q3": {
+    "editing_iteration_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019",
+    "final_candidate_fingerprint": null,
+    "final_gallery_manifest": null,
+    "motion_manifest": null,
+    "status": "Editing; deliberately not bound",
+    "required_after_freeze": [
+      "Final standard 67-page gallery with exact acceptance/source binding, full sidebar, older evidence and This turn.",
+      "All Q2 original motion video/GIF bytes or complete original frame sequence; frame order, fps/timing/loop, capture tool/version, original sidecars, reviewed role and explicit approval/missing labels.",
+      "Model/rig/clip/material/texture dependencies and authored originals (e.g. GLB/Blend source), source hashes, exact generation/capture scripts and configuration; reuse prior originals only by exact hash and accessible verified ID.",
+      "Q2 wardrobe/front/catch/runner evidence and rejected/failed variants with honest status.",
+      "Q3 frozen client/backend originals and before snapshots, validation/migration evidence, logs and exact product/platform/privacy external gates. Do not archive credentials, real user data or production sessions."
+    ]
+  },
+  "helper_constraints": {
+    "helpers": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/plan_visual_archive_delta.py",
+        "sha256": "ac49bb445f1d232e517b76e2b50f5eaa31d311ec199ae66af114db9b271a47ef",
+        "bytes": 15490
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+        "sha256": "27e176c2b7baac46532d3ce3ab28d23c26e2e4c5a66ff70a8ba57f787cc5fc7c",
+        "bytes": 13478
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/restore_visual_archive.py",
+        "sha256": "c7a9151f794cea4c0a93779b8df938ddd7d452498a6ae9d6c776e47849e8d63b",
+        "bytes": 6158
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/retire_visual_cache.py",
+        "sha256": "1f698be8a1ee69722cc8d0b4ab954960224c466f7767c67a52a38894790aa245",
+        "bytes": 7294
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/build_waddle_studio.py",
+        "sha256": "907b264015c8a358c76c1d27a46c38db8da9245fd595c8a58d262ec38b49920e",
+        "bytes": 37837
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/gallery_iteration.py",
+        "sha256": "502c33e8b9eb1376979f2035c3cb1c186c323e16a2baac77f0b7342d07833a92",
+        "bytes": 33192
+      }
+    ],
+    "predecessor_object_count": 25069,
+    "predecessor_unique_object_bytes": 8793173949,
+    "predecessor_manifest_aliases": 82853,
+    "bounded_metadata_availability": {
+      "available_local_candidate_objects": 18154,
+      "missing_local_candidate_objects": 6915,
+      "missing_local_candidate_bytes": 4678449724,
+      "all_missing_storage": "bundle",
+      "scope": "Only index-declared shared restore paths plus explicit main/shop cleanup aliases; existence/size, not fresh byte verification",
+      "estimate_note": "Availability by existence/size only; hash verification may change required recovery bytes. No broad cache search performed."
+    },
+    "prepare_requires": "SHA-bound content_readback_verified index, bound adjacent manifest/plan and complete regular-file object namespace; symlinks rejected",
+    "new_object_limit_bytes_including_zip_overhead": 60000000,
+    "restore_requires": "empty/absent output; cannot restore into nonempty shared root",
+    "upload_state_requires": "exact immutable job plan; four MIME types ZIP/JSON/HTML/Markdown; raw originals go inside verified ZIPs",
+    "no_native_Doc_conversion": true,
+    "sharing_visibility_freshly_verified": false,
+    "policy_resolution": "State helper alone grants no cleanup authority. Coordinator finite Q4 cleanup authorization plus mandatory successor preservation gate governs later bounded retirement; this plan authorizes no mutation.",
+    "complete_regular_base_namespace_not_identified": true,
+    "known_predecessor_object_directories_absent": [
+      "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/objects",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/readback-objects"
+    ],
+    "retirement_supported_proofs": "Current retire_visual_cache.py accepts original object/chunk hashes or verified audit ZIP members; it does not directly recognize whole packaging/readback ZIP hashes from index.bundles or unarchived state metadata."
+  },
+  "execution_recipe": [
+    {
+      "step": 1,
+      "action": "Coordinator freeze and ownership",
+      "required": [
+        "Q2/Q3 source edits, local checks, motion/wardrobe review and final full-gallery acceptance complete; final inventory identities recorded by root.",
+        "Bind FINAL_GALLERY, Q2_FROZEN_PRESERVATION_SUBSET, Q3_FROZEN_EVIDENCE_SUBSET only then. Q2/Q3 final hashes and acceptance remain null in this plan.",
+        "Check available bytes and maintain 10 GiB Android / 6 GiB Web reserves; archive does not authorize release, paid activation or privacy changes.",
+        "Stop only root-owned engine/export/browser jobs according to coordinator lease. Do not repeat accepted Q1 baseline or captures.",
+        "Verify predecessor CURRENT raw SHA immediately before work and immediately before publish; abort on conflict."
+      ]
+    },
+    {
+      "step": 2,
+      "action": "Reconstitute only prerequisite object namespace, no second full restore",
+      "new_paths": [
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/base-objects",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/rolling-predecessor-readback"
+      ],
+      "bridge": "Existing helper requires every predecessor object as a regular bare-SHA file. It rejects symlinks; do not patch out checks or pass a symlink view.",
+      "method": [
+        "Create empty object directory; iterate SHA-bound predecessor manifest, group aliases by original SHA and expected size. Resolve only known retained shared-restore paths and explicit cleanup-preserved main/shop mappings. Hash candidate bytes before accepting.",
+        "For available bytes, use macOS clonefile to new regular digest-named files with no byte-copy fallback; fail rather than silently allocate full copies. Frozen shared originals must remain unchanged. Hardlink alternative requires explicit immutable-source discipline; clonefile is preferred.",
+        "For missing objects, group by exact index bundle_drive_id. Fetch only required predecessor bundles one at a time, verify metadata then full raw ZIP SHA/size against predecessor index, accept only declared regular objects/<sha> members with expected hashes/sizes. Stream missing whole originals to new bare-SHA regular files.",
+        "Retain only one at-most-60,000,000-byte rolling predecessor ZIP after its member verification; keep raw readback receipts. Never retry an unknown remote write: no uploads are needed for predecessor recovery.",
+        "Verify all 25,069 prerequisite object SHA/size records; no regular object cache currently exists. This is temporary prerequisite staging, not a replacement media backup. Retire after completed successor gate in same task."
+      ]
+    },
+    {
+      "step": 3,
+      "action": "Build self-contained current Studio from frozen final gallery and retained Penguin archive",
+      "command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/build_waddle_studio.py",
+        "--root",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+        "--recovered-archive",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+        "--base-gallery",
+        "${FINAL_GALLERY}",
+        "--output",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/studio/site",
+        "--model-viewer-bundle",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored/studio-native-android-delivery-20261014/penguin/penguin-model.js",
+        "--preserve-gallery-iteration"
+      ],
+      "then_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/build_waddle_studio.py",
+        "--validate-only",
+        "--output",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/studio/site"
+      ],
+      "guards": [
+        "Output must be new/empty; preserve full 67-page sidebar, dated older evidence, This turn, Penguin references and compiled viewer/license/build receipt.",
+        "No live-shop URL or localhost dependency in archive package. Preserve original provenance and acceptance; packaging creates no new acceptance.",
+        "Do not archive current editing Q2 tree wholesale. Root prepares explicit frozen regular-file evidence/source subsets with role labels, original frames/sidecars and complete motion recipes.",
+        "Q1 raw originals/successor folders include rejected/pre-correction and accepted frames; preserve all with original dates and labels.",
+        "Current gallery builder does not carry pre-correction frames into a history media tree automatically; Q1 raw evidence and predecessor archive remain required."
+      ]
+    },
+    {
+      "step": 4,
+      "action": "Prepare immutable incremental archive using exact existing helper",
+      "command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/plan_visual_archive_delta.py",
+        "prepare",
+        "--base-index",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/archive-index.json",
+        "--base-index-sha256",
+        "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+        "--base-objects",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/base-objects",
+        "--snapshot-id",
+        "waddle-q4-iteration-20261019-r1",
+        "--output",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta",
+        "--studio-entrypoint",
+        "studio-q4-20261019-r1/index.html",
+        "--tree",
+        "studio-q4-20261019-r1=/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/studio/site",
+        "--tree",
+        "evidence/q4-20261019-r1/q1=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/first-ten-minutes-20261019",
+        "--tree",
+        "evidence/q4-20261019-r1/q2-motion-source=${Q2_FROZEN_PRESERVATION_SUBSET}",
+        "--tree",
+        "evidence/q4-20261019-r1/q3=${Q3_FROZEN_EVIDENCE_SUBSET}",
+        "--file",
+        "evidence/q4-20261019-r1/q1-local-acceptance.json=/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q1-local-acceptance.json",
+        "--file",
+        "evidence/q4-20261019-r1/q4-archive-plan.json=/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q4-archive-plan.json",
+        "--exclude",
+        "evidence/q4-20261019-r1/*/__pycache__/*",
+        "--exclude",
+        "evidence/q4-20261019-r1/*/node_modules/*",
+        "--exclude",
+        "evidence/q4-20261019-r1/*/.godot/*",
+        "--exclude",
+        "evidence/q4-20261019-r1/*/project/*",
+        "--exclude",
+        "evidence/q4-20261019-r1/*.pck",
+        "--exclude",
+        "evidence/q4-20261019-r1/*.wasm",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/run_tests.sh=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/harness-before/run_tests.sh",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/runner/runner_game.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_game.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/runner/runner_guidance.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_guidance.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/runner/runner_player.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_player.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/runner/runner_touch.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/runner/runner_touch.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/save/cloud_save_reconciler.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/save/cloud_save_reconciler.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/save/save_manager.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/save/save_manager.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/ui/controls_menu.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/controls_menu.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/ui/runner_hud.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/runner_hud.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/ui/settings_menu.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/settings_menu.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/scripts/ui/settings_premium.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/tests/q1-corrected-20261019/project/scripts/ui/settings_premium.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/chrome_reference_bridge_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/chrome_reference_bridge_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/cloud_save_reconcile_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/cloud_save_reconcile_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/controls_binding_icons_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/controls_binding_icons_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/cosmetic_trail_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/cosmetic_trail_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/frontend_presentation_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/frontend_presentation_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/menu_fidelity_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/menu_fidelity_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/page_fidelity_corrections_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/page_fidelity_corrections_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/reviewed_runner_penguin_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/reviewed_runner_penguin_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_camera_motion_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_camera_motion_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_guidance_hud_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_hud_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_guidance_hud_test.tscn=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_hud_test.tscn",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_guidance_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_guidance_test.tscn=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_guidance_test.tscn",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_platform_tests.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_platform_tests.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_reference_pose_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_reference_pose_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/runner_retry_hud_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_retry_hud_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/settings_tabs_reference_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/settings_tabs_reference_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tests/utility_frontend_test.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/utility_frontend_test.gd",
+        "--file",
+        "source/q4-20261019-r1/q1-accepted/tools/qa/chrome_reference_bridge.gd=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_bridge.gd",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/plan_visual_archive_delta.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/plan_visual_archive_delta.py",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/drive_snapshot_state.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/restore_visual_archive.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/restore_visual_archive.py",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/retire_visual_cache.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/retire_visual_cache.py",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/build_waddle_studio.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/build_waddle_studio.py",
+        "--file",
+        "source/q4-20261019-r1/tools/qa/gallery_iteration.py=/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/gallery_iteration.py"
+      ],
+      "guards": [
+        "Command is a template only; variables must be replaced after final freeze. New snapshot/output required if any input changes.",
+        "Inherited logical paths remain unchanged; new prefixes are dated and cannot reuse inherited logical paths.",
+        "Only delta-upload-plan.json is uploaded. Full bundle-plan.json intentionally retains predecessor bundle references; never reupload those old bundles.",
+        "Inspect excluded_paths and complete upload-file-manifest: no lost original source, recipe, sidecar, receipt or required rejected evidence. Preserve individual source originals explicitly, not full export projects/PCK/WASM.",
+        "New originals must fit standalone 60,000,000-byte ZIP cap including headers; oversized raw motion/source originals block this helper. Do not silently split, transcode or degrade; root must provide a verified supported path or retain pending local originals without claiming archive completion."
+      ]
+    },
+    {
+      "step": 5,
+      "action": "Upload/readback state machine, root only",
+      "create_folder_api": {
+        "tool": "mcp__codex_apps__google_drive_create_folder",
+        "arguments": {
+          "name": "Waddle Wars — Q4 iteration preservation — 2026-10-19",
+          "parent_folder": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv"
+        },
+        "guard": "Create only after final freeze and checking inherited private sharing. Capture actual returned folder ID; do not invent it. No sharing changes."
+      },
+      "init_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+        "init",
+        "--plan",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/delta-upload-plan.json",
+        "--state",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/delta-upload-state.json",
+        "--folder-id",
+        "${NEW_DATED_FOLDER_ID}"
+      ],
+      "per_job_commands": [
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "verify-local",
+          "--state",
+          "${STATE}",
+          "--key",
+          "${KEY}"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "attempt",
+          "--state",
+          "${STATE}",
+          "--key",
+          "${KEY}"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "uploaded",
+          "--state",
+          "${STATE}",
+          "--key",
+          "${KEY}",
+          "--drive-id",
+          "${RETURNED_ID}"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "verified",
+          "--state",
+          "${STATE}",
+          "--key",
+          "${KEY}",
+          "--remote-sha256",
+          "${RAW_SHA256}",
+          "--remote-bytes",
+          "${RAW_BYTES}",
+          "--parent-id",
+          "${NEW_DATED_FOLDER_ID}",
+          "--remote-name",
+          "${KEY}",
+          "--remote-mime",
+          "${MIME}"
+        ]
+      ],
+      "upload_api": {
+        "tool": "mcp__codex_apps__google_drive_upload_file",
+        "arguments": {
+          "file_uri": "${ABSOLUTE_LOCAL_JOB_PATH}",
+          "file_name": "${KEY}",
+          "mime_type": "${MIME}",
+          "parent_folder_id": "${NEW_DATED_FOLDER_ID}"
+        }
+      },
+      "readback_apis": [
+        {
+          "tool": "mcp__codex_apps__google_drive_get_file_metadata",
+          "arguments": {
+            "fileId": "${RETURNED_ID}",
+            "fields": "id,name,mimeType,size,parents,modifiedTime"
+          }
+        },
+        {
+          "tool": "mcp__codex_apps__google_drive_fetch",
+          "arguments": {
+            "url": "${METADATA_RETURNED_GOOGLE_DRIVE_URL}",
+            "download_raw_file": true,
+            "include_base64": false
+          }
+        }
+      ],
+      "readback_method": "Consume returned file_uri.download_url only in volatile runtime; hash raw bytes and count; for new ZIPs persist exact readback bytes in delta/readback-bundles for finalize. Do not log/store signed URLs. Metadata checksum fields are omitted by connector and are not byte proof. Never convert stored evidence to Google-native documents.",
+      "concurrency": "Uploads sequential; up to three independent readbacks concurrently. Save definite returned ID immediately, resume existing ID rather than upload again.",
+      "unknown_outcome_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+        "failed",
+        "--state",
+        "${STATE}",
+        "--key",
+        "${KEY}",
+        "--outcome",
+        "unknown"
+      ],
+      "unknown_outcome_guard": "Reconcile exact name+parent+raw hash before any repeat; never blind retry/reset/replace ID. Do not store provider error text or download URLs in state."
+    },
+    {
+      "step": 6,
+      "action": "Finalize content-bound index, then independently upload/readback index and seal receipt",
+      "commands": [
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/plan_visual_archive_delta.py",
+          "finalize",
+          "--directory",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta",
+          "--state",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/delta-upload-state.json",
+          "--readback-bundles",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/readback-bundles"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "init",
+          "--plan",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/index-upload-plan.json",
+          "--state",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/index-upload-state.json",
+          "--folder-id",
+          "${NEW_DATED_FOLDER_ID}"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "seal",
+          "--state",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/index-upload-state.json",
+          "--receipt",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/index-upload-receipt.json"
+        ],
+        [
+          "python3",
+          "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+          "current-ready",
+          "--state",
+          "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/index-upload-state.json"
+        ]
+      ],
+      "guards": [
+        "Upload/read back archive-index.json through same job state sequence before seal. Then upload/read back reserved __receipt__ job under actual receipt basename. current-ready requires every job including receipt verified.",
+        "Freshly check metadata accessibility and expected sizes for every inherited bundle/direct object/chunk ID; retain historical raw readback identities and label their dates honestly.",
+        "Index is immutable. Do not edit it after upload; any change requires new immutable delta/snapshot."
+      ]
+    },
+    {
+      "step": 7,
+      "action": "Incremental restoration and catalogue validation without duplicate full restore",
+      "method": [
+        "The existing restore_visual_archive.py refuses a nonempty output. Do not aim it at current shared root and do not remove/rename shared root.",
+        "Derive SHA-bound subtree manifests from the final verified full upload-file-manifest: each new dated prefix gets its own manifest with only that prefix stripped. Preserve all fields/provenance and record original global-index SHA plus subset hash. New outputs must be absent/empty and non-overlapping with inherited paths.",
+        "Populate verified raw new objects from exact readback bundles. Combine with prerequisite regular base objects without copying old bytes again (exclusive regular APFS clones or a coordinator-reviewed read-only regular-file namespace).",
+        "Use existing restore helper separately on each new dated subtree, e.g. studio-q4-20261019-r1, evidence/q4-20261019-r1, source/q4-20261019-r1 and newly added archive-records predecessor metadata. This adds new paths beside existing catalogue; no inherited aliases overwritten.",
+        "Verify global manifest/path safety and all unique object bytes; verify all newly materialized paths, full 67-page/orientation UI, Penguin dependencies, original motion sequence/source recipe, raw sidecars and source originals. Validate new Studio using --validate-only.",
+        "Record exact verification scope. Historical forensic aliases absent from existing shared restore remain Drive-only unless materialized; never claim a fresh complete 82,853+alias restore occurred. If a complete-retention gate cannot honestly be satisfied under incremental scope, stop before CURRENT/cleanup and keep local evidence."
+      ],
+      "subtree_restore_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/restore_visual_archive.py",
+        "--manifest",
+        "${SHA_BOUND_PREFIX_SUBSET_MANIFEST}",
+        "--objects",
+        "${COMBINED_VERIFIED_REGULAR_OBJECTS}",
+        "--output",
+        "${SHARED_RESTORE_NEW_EMPTY_DATED_PREFIX}"
+      ],
+      "new_studio_validate_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/build_waddle_studio.py",
+        "--validate-only",
+        "--output",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored/studio-q4-20261019-r1"
+      ]
+    },
+    {
+      "step": 8,
+      "action": "Publish CURRENT last, only after honest completed preservation gate",
+      "prerequisites": [
+        "All delta content, immutable index, sealed index receipt and optional updated restore kit read back by raw SHA/size.",
+        "Full current 67-page catalogue/Penguin and source/motion evidence verified; no hidden missing/partial originals.",
+        "Root rereads CURRENT immediately and sees expected predecessor SHA; sole publisher lease held. API has no conditional update header, so abort on conflicting CURRENT.",
+        "Keep public gallery sidecars sanitized; raw sidecars/source context remain in existing restricted sharing. No permission expansion."
+      ],
+      "update_api": {
+        "tool": "mcp__codex_apps__google_drive_update_file",
+        "arguments": {
+          "fileId": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+          "file_uri": "${ABSOLUTE_LOCAL_CURRENT_MD}",
+          "mime_type": "text/markdown"
+        },
+        "preserve": "same pointer ID, name, parents and sharing; include predecessor and new immutable index/manifest/receipt IDs and exact hashes"
+      },
+      "verify_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/drive_snapshot_state.py",
+        "current-verified",
+        "--state",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/index-upload-state.json",
+        "--local-path",
+        "${ABSOLUTE_LOCAL_CURRENT_MD}",
+        "--drive-id",
+        "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+        "--remote-sha256",
+        "${FRESH_CURRENT_RAW_SHA256}",
+        "--remote-bytes",
+        "${FRESH_CURRENT_RAW_BYTES}"
+      ]
+    },
+    {
+      "step": 9,
+      "action": "Mandatory successor cleanup after successful gate, root only",
+      "dry_run_command": [
+        "python3",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/retire_visual_cache.py",
+        "--workspace",
+        "/Users/ninja/Fun/waddle-wars",
+        "--index",
+        "${NEW_VERIFIED_ARCHIVE_INDEX}",
+        "--index-sha256",
+        "${NEW_INDEX_SHA256}",
+        "--current-readback",
+        "${FRESH_CURRENT_READBACK}",
+        "--gate-receipt",
+        "${NEW_COMPLETED_PRESERVATION_GATE_RECEIPT}",
+        "--receipt",
+        "${DURABLE_RETIREMENT_RECEIPT}",
+        "--retire-root",
+        "${EXPLICIT_VERIFIED_TEMP_ROOT}",
+        "--keep-root",
+        "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+        "--dependency-root",
+        "/Users/ninja/Fun/waddle-wars/qa_shots",
+        "--dependency-root",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots",
+        "--dependency-root",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build"
+      ],
+      "guards": [
+        "Review dry-run; apply same explicit verified root set with --apply only after source freeze, live dependency and textual entrypoint checks. Main/shop workspaces need separate workspace-scoped runs if roots span both.",
+        "Keep one shared full usable QA catalogue plus current working evidence and one useful warm import cache/platform. Never retire shared restore or current Q1/Q2 source/evidence merely because archived.",
+        "Retire temporary regular base-object namespace, old/new readbacks, packaging and verification staging in same successful successor task; any unindexed receipt/state must first be preserved in a verified audit ZIP or retained outside disposable root.",
+        "No pending/unknown uploads, unverified unique original, source snapshot, signing, canonical release, save data or active device state deletion.",
+        "Record exact paths/logical bytes and actual available space before/after. APFS folder sizes are not savings proof. Existing incoming symlinks require byte-identical rebind and gallery validation before any affected root retirement.",
+        "Use retirement helper for covered original-object staging only. Whole packaging/readback ZIPs need a separately reviewed exact-file whole-bundle proof from frozen job/index + raw Drive readback before root cleanup, or bounded tested helper support. Do not pass unsupported bundle/state trees to --apply, weaken checks, or create duplicate large audit backups merely to satisfy this gap."
+      ]
+    }
+  ],
+  "blocking_dependencies": [
+    "Q2/Q3 final source/capture/acceptance freeze not complete; do not bind editing outputs.",
+    "Base object namespace absent; 6,915 index objects lack local candidates in bounded checks. Need verified bounded recovery before existing prepare helper can run.",
+    "Select and record honest incremental restore verification scope; helper rejects nonempty shared output. No duplicate full restore or false all-alias restoration claim.",
+    "Check original motion/source file sizes and private-sharing preservation after final freeze. Any oversized new original or unverified unique file stays pending.",
+    "Whole-bundle/readback/state retirement is outside current original-object proof matcher; root must select a supported exact-byte cleanup path after gate, without rebacking up bundles or weakening retention checks."
+  ],
+  "local_checks_for_root_if_helpers_change_or_checks_required": [
+    [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/test_plan_visual_archive_delta.py",
+      "-v"
+    ],
+    [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/test_drive_snapshot_state.py",
+      "-q"
+    ],
+    [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/test_restore_visual_archive.py",
+      "-q"
+    ],
+    [
+      "python3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/test_retire_visual_cache.py",
+      "-v"
+    ]
+  ],
+  "cleanup_this_assignment": {
+    "created_files": [
+      "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q4-archive-plan.json"
+    ],
+    "packaging_or_payload_copies_created": 0,
+    "uploads": 0,
+    "CURRENT_changes": 0,
+    "deletions_moves_archives": 0,
+    "engine_browser_device_actions": 0,
+    "source_edits": 0,
+    "commits": 0,
+    "runtime_memory_only_Drive_readback": true
+  }
+}

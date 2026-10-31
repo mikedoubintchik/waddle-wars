@@ -1,0 +1,33 @@
+{
+  "data": {
+    "type": "appPreviews",
+    "id": "aa000019-668c-85b0-8136-b4f7177ee5b3",
+    "attributes": {
+      "fileSize": 31763913,
+      "fileName": "waddle-wars-app-preview52-tv-726e13bc8a1bfdb9e22b0c1e1bd7df613ace391f9c44d3270b98ea066fc3f92d.mp4",
+      "sourceFileChecksum": null,
+      "previewFrameTimeCode": "",
+      "mimeType": "video/mp4",
+      "videoUrl": "",
+      "previewFrameImage": null,
+      "previewImage": null,
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "UPLOAD_COMPLETE"
+      },
+      "videoDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "UPLOAD_COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/aa000019-668c-85b0-8136-b4f7177ee5b3"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/aa000019-668c-85b0-8136-b4f7177ee5b3"
+  }
+}

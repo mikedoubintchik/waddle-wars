@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-10-25T02:58:55.257667+00:00",
+  "automation_id": "waddle-wars-marketing-pilot",
+  "status": "ACTIVE",
+  "kind": "heartbeat",
+  "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+  "native_update_readback_verified": true,
+  "schedule": "Daily noon America/New_York, unchanged",
+  "daily_comment_budget": 20,
+  "includes_followups": true,
+  "original_goal_status": "paused",
+  "original_target": 100,
+  "verified_comments": 81,
+  "remaining_unfinished": 19,
+  "unique_comment_ids": 81,
+  "all_69_new_proofs_present": true,
+  "prompt_sha256": "fc4fcdaf80c533d3c654770d13e6df774264ddcbb971158fc621386337954a2c",
+  "owner_stop_respected": "No further public comments or replies after stop instruction.",
+  "unpublished_work": "Packsmith opening test stopped during first customer screen; no feedback posted or counted. No pending Reddit editor/submission.",
+  "selection": "Prioritize useful contributions to active gaming threads with plausible wider readership. No promised votes, reciprocal engagement or filler.",
+  "karma": "Last observed1post/9comment; no new measurement or attribution claimed."
+}

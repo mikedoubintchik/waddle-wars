@@ -1,0 +1,10 @@
+{
+  "baseline": "obstacle-textures12",
+  "restored": [
+    "web/analytics.js",
+    "web/oauth-home.html",
+    "web/oauth-privacy.html",
+    "export_presets.cfg"
+  ],
+  "active_checkout_untouched": true
+}

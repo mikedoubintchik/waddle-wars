@@ -1,0 +1,79 @@
+{
+  "assignment": "WW-WEB-ERRORS-20261026-r2",
+  "utc": "2026-10-26T15:18:10.062891+00:00",
+  "status": "local_fixes_and_automated_coverage_complete_native_delivery_unverified",
+  "verified_progress_percent": 80,
+  "milestones": {
+    "reproduced_lifecycle_fix": true,
+    "diagnostics": true,
+    "automated_coverage": true,
+    "source_version_1_2_0": true,
+    "actual_android_delivery": false
+  },
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "head": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "file_sha256": {
+    "web/analytics.js": "4d571584efb972f1aa287e5e37788612d42651594feab276da038b22e79d22e6",
+    "export_presets.cfg": "83987239e66ceaff2dea0f6a6791bc684dd3be4e624b163e4fb1b2ea02f03714",
+    "scripts/utilities/scene_router.gd": "a0a46c79223c3e296d2d652e510501be22d098b13facdfcf8a3d8e1e22e7d44a",
+    "scripts/utilities/telemetry.gd": "48c1a985becf9d2acb18dde3e28b1159834b369c92e30ee05d556ee471b50595",
+    "tools/tests/web_analytics.test.mjs": "91d147ada6ba8d29be922b651f354c4c036f9f41244afaa0e0a6829a7d233cfa",
+    "project.godot": "c32d3643b0abf47562c9ef1fedb456fcd52e9893c87209700b095accf7f34403",
+    "docs/analytics/REPORTING.md": "84ddf59841e9b8b9455bab69b5c2e664c36f1312710ad1247d2aa1d18c655d2d",
+    "run_tests.sh": "e1fe4fd7b0cb1c69fe4b941c52da8fdada2c36b63a616f6f7c570152e86edc8b",
+    "tests/scene_router_recovery_test.gd": "8062090fee646a15b46d35b3676f988df387168b6e9816ef04e7942704e6d73b",
+    "tests/test_loading_clock.mjs": "5489dce9eb2a4ab92ad0aa853579ea7fa15ea387832248fe0926934c74f9ebc9",
+    "tests/telemetry_test.gd": "39d0f7a2573f527f09c3269b0560e340f485b846e857cf8c89c7d73d022e307e",
+    "web-host/src/telemetry.test.mjs": "84ed2fc962919840dc0c2f9e8e74f58735b3ea0d7e96e2721f0a513b559d94c9"
+  },
+  "scoped_tracked_diff_sha256": "8892ce380a694f5e0dec6ee6f52a3306bbf45761478b90903479811ec37dc328",
+  "checks": {
+    "telemetry": {
+      "passed": 56,
+      "failed": 0
+    },
+    "scene_router_recovery": {
+      "passed": 153,
+      "failed": 0
+    },
+    "scene_router_presentation": {
+      "passed": 68,
+      "failed": 0
+    },
+    "node_clock_analytics_endpoint": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    "web_shell_assertions": {
+      "passed": 110,
+      "failed": 0
+    },
+    "capture_parse": "pass; no visual capture",
+    "analytics_mirror": "pass",
+    "shell_syntax": "pass",
+    "scoped_diff_check": "pass",
+    "independent_runtime_review": "no actionable findings"
+  },
+  "evidence_root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/loading-reliability",
+  "android_smoke": {
+    "result": "incomplete",
+    "installed_version": "1.1.0(51), not new1.2 source",
+    "blocker": "System UI ANR delayed navigation; Settings still loading at final capture; bounded delivery smoke stopped without consent change or verified ingestion",
+    "consent_changed": false,
+    "reinstalled": false,
+    "device_data_preserved": true,
+    "emulator_stopped": true,
+    "note": "No zero-error or actual delivery claim. Session remained open beyond five-minute budget while collecting/checkpointing; no further UI attempts. Future smoke must enforce wall-clock stop."
+  },
+  "cleanup": [
+    "r2-tests-cleanup.json",
+    "r2-android-cleanup.json"
+  ],
+  "final_available_bytes": 48646496256,
+  "cleanup_actual_reclaimed_bytes": 0,
+  "historical_causation": "Hidden/background clock defect reproduced locally; neither historical production incident proven to share this cause. New fixed-vocabulary reason and active duration improve next incident diagnosis.",
+  "visuals": "No layout/style change; prior visual evidence reused; smoke screenshots show existing51 only, not1.2 acceptance. No refreshed gallery claimed.",
+  "release": "No push, deployment, upload or store mutation. Source version1.2.0; next native package needs fresh build>51 and explicit release validation.",
+  "next": "One bounded consented Android delivery smoke with responsive prepared emulator; do not rebuild/retest unchanged shared components."
+}

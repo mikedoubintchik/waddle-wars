@@ -1,0 +1,92 @@
+{
+  "assignment_id": "WW-REL-CHALLENGE-BALANCE",
+  "revision": 2,
+  "recorded_at_utc": "2026-10-21T15:40:54.640547+00:00",
+  "status": "test_only_correction_frozen_pending_coordinator_engine_rerun",
+  "runtime_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_hashes": {
+    "scripts/runner/runner_mission_pacing.gd": "a2ebda35e86ff4f3a9125979d8a8c6b405aa265dfd7ac81b13cf328acc6f33e6",
+    "scripts/runner/runner_missions.gd": "d6fe5929acc9eb5f745632585d8f3d228174926d0451564837dc1671c178e159",
+    "scripts/save/cloud_save_reconciler.gd": "9d1b688411e5089ed1e3f6f9a462afd646fff230e3026d8ec83fe0db486def4b",
+    "tests/runner_repeat_play_test.gd": "bebe8ae0f8cd32679f646f3544596d01e115bd0bc845af9cd5713cdd9188675c",
+    "tests/runner_repeat_play_ui_test.gd": "83caf90c2fdb4bc2b336ba3d621c5822056b223781f866c28723a5ae0e254b20",
+    "tests/cloud_save_reconcile_test.gd": "bb80f8be4f8c30132ca07b3bf493d9acf8da9f928dd69422d111c528765e6193",
+    "tests/runner_pacing_calibration_test.gd": "ff0e08d2a37fc1c2ef6e9a82463ad6efd422ad339dbf2a6f5eec53c0480f95ab"
+  },
+  "source_identity": "15de20cfc8e2481ab61809fd1fa982d193bc8ca5a5d5ab2f15f9d2d809dfd54a",
+  "identity_algorithm": "SHA256 of sorted compact JSON mapping relative paths to SHA256",
+  "changed_from_r1": [
+    "tests/runner_repeat_play_test.gd",
+    "tests/cloud_save_reconcile_test.gd"
+  ],
+  "runtime_changed": false,
+  "prior_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/challenge-balance.json",
+  "diagnostic_evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/future-marker-diagnostic.stdout",
+      "sha256": "23d23e3cb3aa8efd6c249a2ca1eaab2848685347081367355228b67c74200205"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/earned-row-diagnostic.stdout",
+      "sha256": "180b6b7f94c7b47387e74ae8ffeb39352812bc4349e26feb461bac9cf4f0c115"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/runner_repeat_play-current-r1.stdout",
+      "sha256": "ff8929e1a702c7d99c897e7b10423a7cc1ef25826a342a6071474dbaaa546a08"
+    }
+  ],
+  "root_cause": {
+    "repeat_play": "Dictionary/Array deep equality rejected persisted numeric targets600.0/20.0/5.0 against integer600/20/5. All field values and marker4 survived; no runtime mutation defect established.",
+    "cloud": "All56 failures at one earned-row Dictionary equality assertion. Target/progress300.0 compared against integer300; all six individual fields equal, distance230/action3 survived. No earned progress loss established."
+  },
+  "correction": {
+    "numeric": "Require both field types to be TYPE_INT or TYPE_FLOAT and exact scalar equality; no tolerance, coercion from strings/bools or field whitelist.",
+    "structure": "Same row size and every exact expected key; all nonnumeric fields retain exact type and value. Array size/order and every row checked. Unknown fields included.",
+    "future_marker": "Retained original value4 assertion and strengthened with TYPE_INT.",
+    "negative_cases_per_fixture": 12,
+    "cases": "Exact numeric equivalence; mutation of each of6original fields; missing key; extra key; numeric string; bool; changed unknown-field value.",
+    "untouched": "Runtime, save format, migration, wallet ancestry, rewards, target calibration, cloud authorization and all surrounding integration assertions."
+  },
+  "verification": {
+    "r1_pins_verified": 7,
+    "git_diff_check": {
+      "exit_code": 0,
+      "files": 2
+    },
+    "engine_tests_run_by_worker": 0,
+    "before_actual_coordinator_results": {
+      "runner_repeat_play": {
+        "pass": 90,
+        "fail": 1,
+        "total": 91
+      },
+      "cloud_save_reconcile": {
+        "pass": 389,
+        "fail": 56,
+        "total": 445
+      },
+      "runner_repeat_play_ui": {
+        "pass": 40,
+        "fail": 0
+      },
+      "runner_repeat_menu": {
+        "pass": 148,
+        "fail": 0
+      },
+      "pacing_calibration": {
+        "pass": 2674,
+        "fail": 0
+      }
+    },
+    "pending_coordinator_groups": [
+      "runner_repeat_play",
+      "cloud_save_reconcile"
+    ],
+    "expected_new_totals_not_pass_claims": {
+      "runner_repeat_play": 103,
+      "cloud_save_reconcile": 457
+    }
+  },
+  "cleanup": "No engine/import/build/UI/remote processes or cleanup performed; existing source/evidence retained.",
+  "ownership": "Returned all challenge runtime/test/report scopes after this receipt; coordinator owns engine verification."
+}

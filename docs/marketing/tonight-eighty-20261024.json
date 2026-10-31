@@ -1,0 +1,86 @@
+{
+  "verified_at": "2026-10-25T02:52:38.295104+00:00",
+  "count": 80,
+  "target": 100,
+  "unique_comment_ids": 80,
+  "baseline": 12,
+  "new_comments": 68,
+  "all_new_proofs_present": true,
+  "latest_batch": [
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/19rm1uzcs3cx0/",
+      "copy": "I lost Sal behind the open carrier door at the start. Fading those front bars when he\u2019s behind them would make the first few steps easier to read, especially since that\u2019s where the movement lesson begins.",
+      "topic": "Second Tail carrier foreground visibility",
+      "observation": "Played newgame skipintro, readSplicemovementprompt, movedSaltoopencarrierwiredoor; barscoveredwhitebody. JournalconfirmsleavecarrierfollowSplice. Browserinputlatencyobserved; no movementbugclaim. Screenshots in toolshowunpauseddoor; saved second-tail-opening-playtest-20261024.png journal.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-076-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:46:48.188Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/19rm1wtu820f4/",
+      "copy": "The dossier answers are blurred visually, but their full text is already exposed in the page\u2019s accessibility tree before pressing Reveal Answer. I\u2019d keep those answers hidden from assistive technology until revealed too, so screen-reader users don\u2019t get the dive spoiled.",
+      "topic": "DEEP unrevealed answer accessibility leak",
+      "observation": "Inspected MemorydossierwithoutRevealinteraction. Screenshotshowedblurredanswercards; nativeAXtreeexposedfullCOREFACTanswertext for10questions. Noquizcompletionorunaidedscoreclaim; didnotuseanswersforplay. Evidence deep-unrevealed-dossier-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-077-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:47:57.085Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rm1zmdgx8md/",
+      "copy": "The first aim made sense, and I reached wave 3. In the itch embed, though, the score/wave/balls strip overlaps the top row of bricks. I\u2019d put that strip above the playfield so the brick numbers stay completely clear.",
+      "topic": "RIFT VOLLEY HUD and board overlap",
+      "observation": "Playedfirsttwo volleys to wave3score180; screenshotshowsheader y110-169 crossingtopbrickrow y155-181, initialleftbrick partlyunderballspanel. Mouseaimreleaseworked. Evidence rift-volley-hud-overlap-playtest-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-078-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:49:41.769Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedjfz/game_title_rail_mania/19rm22jwr8lyd/",
+      "copy": "Finished the first yard in two moves. The little 1\u20132 target train below the tracks, together with \u201c1 nearest the engine,\u201d made the objective clear before I moved anything. I\u2019d keep that diagram visible even on the busier layouts.",
+      "topic": "Rail Mania target diagram clarity",
+      "observation": "PlayedEnglishUScampaignFirstDayattheYard, coupled1thenpushedto2anduncoupled. GOLDTrainbuilt2movespar2verified. Target1-2diagram andinstruction1nearestenginehelpedgoal. Evidence rail-mania-first-yard-gold-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-079-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:51:30.970Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm23j6zlhok/",
+      "copy": "That troop commitment is the trade-off I was missing. I\u2019d put \u201craiding troops can\u2019t join the invasion army\u201d beside the raid order, so players see what they\u2019re giving up before submitting their plans.",
+      "topic": "Diplomacy raid troop cost follow-up",
+      "observation": "Developerreply19rm1zmqjmzep clarified simultaneoussubmittedorders, provincialraiders unavailabletoinvasionarmies andprovincewealth/traderoutesloot. ReadparentcontextandrespondedwithspecificorderUIcostexplanation.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-080-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:52:13.551Z"
+    }
+  ],
+  "reply_triage": [
+    {
+      "reply_id": "19rm1zmqjmzep",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm1zmqjmzep/",
+      "parent_id": "19rm0pojsuabo",
+      "checked_at": "2026-10-25T02:52:38.295104+00:00",
+      "status": "answered",
+      "context": "Developer explained submitted orders, provincial raiders separate from invasion army, province wealth/trade routes determine loot.",
+      "authored_reply_url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm23j6zlhok/",
+      "authored_text": "That troop commitment is the trade-off I was missing. I\u2019d put \u201craiding troops can\u2019t join the invasion army\u201d beside the raid order, so players see what they\u2019re giving up before submitting their plans.",
+      "next_action": "Monitor only for substantive follow-up."
+    },
+    {
+      "reply_id": "19rm1o4dj95gl",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaxf9/working_on_a_volleyball_minigame_for_my_prison/19rm1o4dj95gl/",
+      "parent_id": "19rm1e2c4jysk",
+      "copy": "Fair point. Thanks I will make changes.",
+      "checked_at": "2026-10-25T02:52:38.295104+00:00",
+      "status": "no_reply_needed",
+      "reason": "Acknowledgment read with parent; no unanswered question. No filler posted."
+    }
+  ],
+  "goal_status": "active",
+  "remaining": 20,
+  "karma": "Not remeasured; last observed 1 post / 9 comment, attribution unknown."
+}

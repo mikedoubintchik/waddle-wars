@@ -1,0 +1,11 @@
+{
+  "activation_count": 1,
+  "maximum_activations": 12,
+  "status": "completed_automation_deleted",
+  "automation_id": "continue-waddle-wars-iteration",
+  "cadence_minutes": 5,
+  "pause_on": "verified submission, actionable error, or12unchanged activations",
+  "next_action": "External store review; automatic Apple release after approval",
+  "last_activation_utc": "2026-10-31T00:31:37.836Z",
+  "apple_review_state": "WAITING_FOR_REVIEW"
+}

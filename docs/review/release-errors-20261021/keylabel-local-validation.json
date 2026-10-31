@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-21T17:33:26.089257+00:00",
+  "runtime_sha256": "ec028a07e8b93c691f0e61d6e35ad280354a0f0ddcef93ef66dfc0e6033fbf5c",
+  "native_sha256": "bb2243160947f404674051e26a84877b598cd8d36c9e6e596472c7766f2d3577",
+  "changed_files": [
+    "scripts/save/settings_manager.gd"
+  ],
+  "checks": {
+    "controls_binding_icons": {
+      "passed": 430,
+      "failed": 0
+    },
+    "runner_guidance": {
+      "passed": 52,
+      "failed": 0
+    },
+    "runner_guidance_hud": {
+      "passed": 314,
+      "failed": 0
+    },
+    "runner_feedback": {
+      "passed": 44,
+      "failed": 0
+    },
+    "runner_feedback_hud": {
+      "passed": 114,
+      "failed": 0
+    }
+  },
+  "assertions_passed": 954,
+  "failed": 0,
+  "skipped": 0,
+  "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/keylabel-regression-r1.log",
+  "log_sha256": "24bbb09d3c24e7f36fcd8e5d6168a81541f9d40115b4af0f0f6d34415fb70243",
+  "retained_unaffected_gate": "docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+  "remaining": "ActualcorrectedAndroidResults/Controlsfreshlog; iOSnativevalidation; rebuiltpackageidentities; finalgalleryandordinaryWeb. Priorofflinepackages source7b9 remainpredecessors."
+}

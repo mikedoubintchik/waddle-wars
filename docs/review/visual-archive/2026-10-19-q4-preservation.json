@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "assignment": "WW-Q4-ARCHIVE-EXEC-r1",
+  "status": "preservation_and_retention_complete",
+  "updated_utc": "2026-10-19T23:41:39.511057+00:00",
+  "plan_sha256": "08ee442b6a4f9e04e6a3c00b9a3704590f6d5faf41f2b5e3cbb4e855d5abe593",
+  "staging": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1",
+  "base_index": {
+    "drive_id": "1C-kOs-u9th5CFgWxud_gZYqMkQEgGI3L",
+    "sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49"
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "unchanged": false,
+    "fresh_prepublication_sha256": "87048bbac6013175a440d24b5a3491afe9ac7a5a1a0b546d27632b4c21633e88",
+    "draft": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/CURRENT-draft.md",
+      "sha256": "839c700a38a3cd62ffe67c2b46bd22699c63dccbac1849a6f962a4686bc5e113",
+      "bytes": 33549
+    },
+    "publication_reserved_to_root": false,
+    "status": "raw_readback_verified",
+    "sha256": "839c700a38a3cd62ffe67c2b46bd22699c63dccbac1849a6f962a4686bc5e113",
+    "bytes": 33549,
+    "verified_utc": "2026-10-19T23:35:50.138177+00:00",
+    "same_id_name_parent_private_sharing": true,
+    "archive_index_sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+    "publication_verified": true
+  },
+  "source_edits": false,
+  "uploads": 10,
+  "new_delta_prepared": true,
+  "waiting_for_root_frozen_input_release": false,
+  "no_second_full_restore": true,
+  "free_bytes_now": 48492736512,
+  "local_objects_verified": 18154,
+  "required_objects": 25069,
+  "missing_objects": 0,
+  "missing_object_bytes": 4678449724,
+  "required_rolling_bundle_reads": 111,
+  "local_clone_before_free_bytes": 59380482048,
+  "local_clone_after_free_bytes": 58794160128,
+  "bundle_reads_verified": 111,
+  "recovered_objects": 6915,
+  "frozen_input_release": {
+    "status": "root_frozen_input_release_hash_verified",
+    "verified_utc": "2026-10-19T22:55:53.558425+00:00",
+    "freeze_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-preservation-20261019/freeze-manifest.json",
+    "freeze_manifest_sha256": "b3b1744a085b985d6350645964cd9fcdfd98c1b8e656188fd8c0e0e5c8f0b532",
+    "files": 1013,
+    "bytes": 520108983,
+    "production_runtime": "5536b109a16f9bd2bfca913ced9fdb7d7599eed92fc625747ed9516c06cf0ccc",
+    "final_gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/gallery/manifest.json",
+    "gallery_manifest_sha256": "548d7f6de871d85c843019ea96fdd179d4ad0520064e17d7a1c3c672577a8787",
+    "accepted_views": 134,
+    "pending_views": 0,
+    "q2_frozen_subset": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-preservation-20261019/q2",
+    "q3_frozen_subset": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-preservation-20261019/q3",
+    "q2_acceptance": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/q2-visual-local-acceptance.json",
+    "q2_acceptance_sha256": "2c903d094f5343a71ec68099edd893fcbeca97e7b6ce5bfafba73431dd048bc5",
+    "CURRENT_publication_and_deletion_reserved_to_root": true
+  },
+  "predecessor_object_verification": {
+    "status": "all_predecessor_objects_hash_size_verified",
+    "base_index_sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "objects": 25069,
+    "bytes": 8793173949,
+    "verified_utc": "2026-10-19T23:11:36.651553+00:00",
+    "regular_files_only": true,
+    "no_second_full_restore": true,
+    "frozen_input_release_received": true,
+    "free_bytes": 52535099392
+  },
+  "delta_prepare": {
+    "schema": 1,
+    "snapshot_id": "waddle-q4-iteration-20261019-r1",
+    "status": "local_plan_frozen_no_uploads",
+    "base_index_sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "manifest_sha256": "2848d5f85ee3006181f856805d44fbcbba362317c26d6202495e9f815d4323fe",
+    "bundle_plan_sha256": "18e1d3dad94d7e87475ba1605901b546d41b984f9c1333e1646104e03e358953",
+    "upload_plan_sha256": "58e572e0a7c822e783d42426b07b564c05a0f03229797b5c3aed6798aba8ffbb",
+    "logical_paths": 87038,
+    "unique_objects": 26177,
+    "new_objects": 1108,
+    "reused_objects": 25069,
+    "new_object_bytes": 354116353,
+    "new_bundles": 6,
+    "studio_entrypoint": "studio-q4-20261019-r1/index.html",
+    "excluded_paths": [],
+    "network_access": false,
+    "current_modified": false
+  },
+  "archive_execution_config": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/archive-execution-config.json",
+  "upload_jobs": {
+    "delta-upload-state.json::bundle-plan.json": {
+      "key": "bundle-plan.json",
+      "status": "verified",
+      "drive_id": "176eCNPNoMgW8pEGMI6tmHukBnL4vrJsu",
+      "sha256": "18e1d3dad94d7e87475ba1605901b546d41b984f9c1333e1646104e03e358953",
+      "bytes": 6191054,
+      "remote_sha256": "18e1d3dad94d7e87475ba1605901b546d41b984f9c1333e1646104e03e358953",
+      "remote_bytes": 6191054
+    },
+    "delta-upload-state.json::upload-file-manifest.json": {
+      "key": "upload-file-manifest.json",
+      "status": "verified",
+      "drive_id": "1fumU1DyHXl5Pd2VB6_1C07PMbkUO_Uet",
+      "sha256": "2848d5f85ee3006181f856805d44fbcbba362317c26d6202495e9f815d4323fe",
+      "bytes": 26536030,
+      "remote_sha256": "2848d5f85ee3006181f856805d44fbcbba362317c26d6202495e9f815d4323fe",
+      "remote_bytes": 26536030
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part001.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part001.zip",
+      "status": "verified",
+      "drive_id": "15UwoXAPsZoBaqhZjg9Sx0TUTud7LKQtz",
+      "sha256": "5672847a2f26a7aa7fc1af0c1a7c0875555dde5491fc75b7a2eb8a1b6e3a1a56",
+      "bytes": 59875116,
+      "remote_sha256": "5672847a2f26a7aa7fc1af0c1a7c0875555dde5491fc75b7a2eb8a1b6e3a1a56",
+      "remote_bytes": 59875116
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part002.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part002.zip",
+      "status": "verified",
+      "drive_id": "1wjb4LBX5Rnt_rKJuuBclAgbzbhc487VV",
+      "sha256": "a072313ecdd13cc4747c68a8fd519e209f6b1c1aa81ba73d89f868a72fdb7b1f",
+      "bytes": 59562028,
+      "remote_sha256": "a072313ecdd13cc4747c68a8fd519e209f6b1c1aa81ba73d89f868a72fdb7b1f",
+      "remote_bytes": 59562028
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part003.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part003.zip",
+      "status": "verified",
+      "drive_id": "1w4V7LbNkkPuDE0-8bn3-gyh7quKe8UkU",
+      "sha256": "001e199055e13e94dc47b5a04721e6c3b3e06b779eec43441f36f13f4498238e",
+      "bytes": 59572657,
+      "remote_sha256": "001e199055e13e94dc47b5a04721e6c3b3e06b779eec43441f36f13f4498238e",
+      "remote_bytes": 59572657
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part004.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part004.zip",
+      "status": "verified",
+      "drive_id": "1_V6T8d1eVwlfUs1rv3fYneV_T2zPpi5s",
+      "sha256": "89fb16b216d38d81ba66aa9147c713de68d906db34c407cd3b33a42095114b46",
+      "bytes": 59928622,
+      "remote_sha256": "89fb16b216d38d81ba66aa9147c713de68d906db34c407cd3b33a42095114b46",
+      "remote_bytes": 59928622
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part005.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part005.zip",
+      "status": "verified",
+      "drive_id": "1U32evvRfi7t9EvxeRO1m4_AXGQtlIdk7",
+      "sha256": "7e3d9714a34619318492d5bf7be47fd7958c063fbcd4a93310aa3c15e8578682",
+      "bytes": 59904093,
+      "remote_sha256": "7e3d9714a34619318492d5bf7be47fd7958c063fbcd4a93310aa3c15e8578682",
+      "remote_bytes": 59904093
+    },
+    "delta-upload-state.json::waddle-q4-iteration-20261019-r1-part006.zip": {
+      "key": "waddle-q4-iteration-20261019-r1-part006.zip",
+      "status": "verified",
+      "drive_id": "1zFROqFFHAxTsBH3XXldcNcHQgMSp-lyc",
+      "sha256": "f9f3be7a302ebebfb02574b5fe3f0ee33e63b7ad6a6de0baf49858976f450dc4",
+      "bytes": 55517729,
+      "remote_sha256": "f9f3be7a302ebebfb02574b5fe3f0ee33e63b7ad6a6de0baf49858976f450dc4",
+      "remote_bytes": 55517729
+    },
+    "index-upload-state.json::archive-index.json": {
+      "key": "archive-index.json",
+      "status": "verified",
+      "drive_id": "10Pccbeu8c40SkHYuXd1i1a2nfdClzto8",
+      "sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+      "bytes": 13794705,
+      "remote_sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+      "remote_bytes": 13794705
+    },
+    "index-upload-state.json::__receipt__": {
+      "key": "__receipt__",
+      "status": "verified",
+      "drive_id": "1L7NNTRL91SyJCEgmA0MXDCsknWwnoqeO",
+      "sha256": "ebdea93937d6a0eee0e94b5636573613bf5fa061800e783d27823cda0525ca69",
+      "bytes": 720,
+      "remote_sha256": "ebdea93937d6a0eee0e94b5636573613bf5fa061800e783d27823cda0525ca69",
+      "remote_bytes": 720
+    }
+  },
+  "CURRENT_publication_and_deletion_reserved_to_root": true,
+  "predecessor_initial_missing_objects": 6915,
+  "archive_destination": {
+    "id": "1VKhhEvmAfblvl5ULHOtApBzxhUDZq6h0",
+    "name": "Waddle Wars \u2014 Q4 iteration preservation \u2014 2026-10-19",
+    "parent_id": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv",
+    "url": "https://drive.google.com/drive/folders/1VKhhEvmAfblvl5ULHOtApBzxhUDZq6h0",
+    "private_sharing_verified": true,
+    "sharing_changed": false,
+    "permissions": [
+      {
+        "type": "user",
+        "role": "owner"
+      }
+    ]
+  },
+  "archive_index": {
+    "drive_id": "10Pccbeu8c40SkHYuXd1i1a2nfdClzto8",
+    "sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+    "bytes": 13794705
+  },
+  "file_manifest": {
+    "drive_id": "1fumU1DyHXl5Pd2VB6_1C07PMbkUO_Uet",
+    "path": "upload-file-manifest.json",
+    "sha256": "2848d5f85ee3006181f856805d44fbcbba362317c26d6202495e9f815d4323fe"
+  },
+  "bundle_plan": {
+    "drive_id": "176eCNPNoMgW8pEGMI6tmHukBnL4vrJsu",
+    "path": "bundle-plan.json",
+    "sha256": "18e1d3dad94d7e87475ba1605901b546d41b984f9c1333e1646104e03e358953"
+  },
+  "sealed_index_receipt": {
+    "drive_id": "1L7NNTRL91SyJCEgmA0MXDCsknWwnoqeO",
+    "sha256": "ebdea93937d6a0eee0e94b5636573613bf5fa061800e783d27823cda0525ca69",
+    "bytes": 720
+  },
+  "production_runtime": "5536b109a16f9bd2bfca913ced9fdb7d7599eed92fc625747ed9516c06cf0ccc",
+  "freeze_manifest_sha256": "b3b1744a085b985d6350645964cd9fcdfd98c1b8e656188fd8c0e0e5c8f0b532",
+  "all_frozen_inputs_rechecked": 1013,
+  "non_LFS_frozen_source_files_checked": 58,
+  "accepted_Q1_source_versions": 30,
+  "original_Founder_motion_clips": [
+    {
+      "logical_path": "evidence/q4-20261019-r1/q2-motion-source/evidence/founder-originals/motion/desktop-sequence-v1.webm",
+      "sha256": "fab376cc5e697c4f1a7c4784c1e7b96733939746a1c8b0a1f0963949fe86a661",
+      "bytes": 5570834
+    },
+    {
+      "logical_path": "evidence/q4-20261019-r1/q2-motion-source/evidence/founder-originals/motion/mobile-sequence-v1.webm",
+      "sha256": "6b11dc6066985c19427692aac6a4ec1bd5e4deb1497ae10b7244ee1cae164095",
+      "bytes": 4867897
+    }
+  ],
+  "full_restore": {
+    "status": "restored_and_hash_verified",
+    "scope": "Current full67-page Studio/Penguin plus all new dated evidence/source/archive-record subtrees, with all global unique object bytes verified; no claim of fresh materialization of all inherited forensic aliases",
+    "output": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+    "logical_files": 4185,
+    "global_manifest_paths_resolvable": 87038,
+    "global_unique_objects_verified": 26177,
+    "manifest_sha256": "2848d5f85ee3006181f856805d44fbcbba362317c26d6202495e9f815d4323fe",
+    "all_released_inputs_restored": 1013,
+    "accepted_Q1_source_versions_restored": 30,
+    "inherited_forensic_aliases_materialized_this_task": false
+  },
+  "current_studio_manifest_sha256": "cc265e49b392399b78ea95fc552b01eab6515aadc9cda2be8d36d683182605a0",
+  "catalogue_validation": {
+    "local_links_checked": 1084,
+    "output_hashes_checked": 2006,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": []
+  },
+  "preservation_candidate_gate": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/preservation-candidate-gate.json",
+    "sha256": "17c2d91569ef28776ee04810394c9c82ae53f88a7ed63d8ddef2a9fa3c318053",
+    "bytes": 2914
+  },
+  "incremental_restore_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/incremental-restore-validation.json",
+    "sha256": "cc655f92b97fb0670eab4750f138fa281a84aae0989085a416866bc64380471b",
+    "bytes": 4727
+  },
+  "retirement_dry_run": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/retirement-dry-run-result.json",
+    "sha256": "a90a9a8808ab5649e49034dedb20b59ce44d257bd8086f83f46062ff48bd9cec",
+    "bytes": 2042
+  },
+  "retirement_candidate_coverage": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/retirement-candidates-file-coverage.json",
+    "sha256": "755d7d6e0fdb2786dea9529c17edbf302fe36c4660b58d0028f113b9fece5aaf",
+    "bytes": 1936
+  },
+  "helper_source_edits": false,
+  "shared_restore_changed": false,
+  "second_full_predecessor_restore_created": false,
+  "original_media_deletions": 0,
+  "sharing_changes": 0,
+  "engine_browser_device_actions": 0,
+  "free_gib_now": 45.16238021850586,
+  "remaining_actions": [],
+  "retained_external_gates": [
+    "Owner Founder motion/front/smoothness approval",
+    "Physical-device verification",
+    "Human first-session study and broader release checks",
+    "Actual platform billing, product/privacy setup and live activation"
+  ],
+  "lease_scope": "Only granted Q4 staging subtree and this canonical receipt written; root owns CURRENT/deletion/promotion.",
+  "completed_preservation_gate": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/preservation-completed-gate.json",
+    "sha256": "5f6f06622fc4af6c60d70ac044660f9db546a117be515d9839b0c2e983df94d4"
+  },
+  "retention_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-19-q4-retention.json",
+    "sha256": "34d7c8224d3fa0e93412308788100d8f8455326878a36abf69db510bdff1f270",
+    "bytes": 4720
+  }
+}

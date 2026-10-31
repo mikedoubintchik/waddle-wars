@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "ww-diagnose: simple name/description frontmatter, no placeholders, mirrored bytes match",
+    "ww-tdd: simple name/description frontmatter, no placeholders, mirrored bytes match",
+    "ww-handoff: simple name/description frontmatter, no placeholders, mirrored bytes match",
+    "ww-grill: simple name/description frontmatter, no placeholders, mirrored bytes match",
+    "Current checkpoint and entrypoint links resolve",
+    "Complete prior ledger hash preserved; three returned assignments remain pending"
+  ],
+  "failed": 0,
+  "official_quick_validate": "Unavailable: PyYAML missing from system and bundled Python. Used bounded plain-frontmatter/reference/mirror checks; no dependencies installed.",
+  "independent_behavior_review": "3 scenarios reviewed; no safety gap; explicit owner reconsideration wording corrected",
+  "counts": {
+    "AGENTS.md": {
+      "before_lines": 100,
+      "after_lines": 29,
+      "before_bytes": 14273,
+      "after_bytes": 4071
+    },
+    "docs/ACTIVE_STATE.md": {
+      "before_lines": 559,
+      "after_lines": 40,
+      "before_bytes": 121070,
+      "after_bytes": 3887
+    },
+    "docs/HANDOFFS.json": {
+      "before_lines": 9673,
+      "after_lines": 104,
+      "before_bytes": 563304,
+      "after_bytes": 4547
+    }
+  },
+  "game_runtime_tests": "Not run; 1.2 integration remains pending",
+  "global_settings_changed": false,
+  "release_or_automation_changes": false
+}

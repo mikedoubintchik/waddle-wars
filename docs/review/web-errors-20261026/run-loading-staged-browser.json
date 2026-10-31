@@ -1,0 +1,72 @@
+{
+  "build_id": "web-20261026-f9a2ea7f15b9",
+  "accepted": true,
+  "scope": "Exact staged production candidate; menu and Waddle Run countdown/gameplay observed; no console errors.",
+  "menu_to_countdown_ms": 6359.9000000059605,
+  "details": {
+    "build": "web-20261026-f9a2ea7f15b9",
+    "events": [
+      {
+        "name": "loading_started",
+        "fields": {
+          "path": "res://scenes/gameplay/runner.tscn",
+          "route": "go_to",
+          "serial": 2
+        },
+        "at": 36796.810000002384,
+        "hidden": false
+      },
+      {
+        "name": "loading_finished",
+        "fields": {
+          "path": "res://scenes/gameplay/runner.tscn",
+          "serial": 2
+        },
+        "at": 43156.710000008345,
+        "hidden": false
+      },
+      {
+        "name": "runner_countdown_ready",
+        "fields": {
+          "retry": false
+        },
+        "at": 43157.33000001311,
+        "hidden": false
+      },
+      {
+        "name": "runner_running",
+        "fields": {
+          "max_fps": 0,
+          "msaa_3d": 1,
+          "quality": "high",
+          "retry": false,
+          "scale_3d": 1,
+          "viewport_height": 1295,
+          "viewport_width": 1920
+        },
+        "at": 46158.65500000119,
+        "hidden": false
+      }
+    ],
+    "scheduler": {
+      "loading": false,
+      "hidden": false,
+      "pageHidden": false,
+      "contextLost": false,
+      "pending": 1,
+      "backgroundCallbacks": 0,
+      "nativeCallbacks": 3086,
+      "intervalMs": 100
+    },
+    "cache": {
+      "pending": 0,
+      "hits": 0,
+      "misses": 1,
+      "writes": 1,
+      "failures": 0,
+      "maxCacheQueuedBytes": 646417
+    }
+  },
+  "hidden_behavior_reused": "run-loading-hidden.json and run-loading-returned.json, same candidate bytes",
+  "console_errors": []
+}

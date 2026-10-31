@@ -1,0 +1,49 @@
+{
+  "assignment_id": "WW-REL-WARDROBE",
+  "revision": 1,
+  "status": "source_correction_frozen_runtime_verification_pending",
+  "recorded_at_utc": "2026-10-21T05:31:27.873715+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/customize_premium.gd": {
+      "before_sha256": "2f8672445bb8a86140471b8ffd16c4fc9e3c7eef552c6ac7a505c85a7fe2ca49",
+      "after_sha256": "fe5a9faf759097abc9a3bd3323e302b7a5e7b18dcc149e2e1e6c522891fe0472"
+    }
+  },
+  "diagnosis": {
+    "observed": "[menu-composition] clipped: WardrobeGalleryScroll [P: (1068.28, 576.0), S: (695.0, 332.0)] by [P: (950.0, 175.0), S: (932.0, 706.0)]",
+    "test": "menu_composition_fidelity:226/227pass",
+    "physical_window": [
+      960,
+      540
+    ],
+    "logical_canvas": [
+      1920,
+      1080
+    ],
+    "gallery_bottom": 908,
+    "outer_scroll_bottom": 881,
+    "overflow_logical_pixels": 27,
+    "cause": "Desktop ExpeditionPage retains shell gutter separation round(1920*0.02)=38. Pagination and Reset were reparented outside its choices scroll, so two gaps consume76logicalpixels. Full-size action floor and complete two-line card content are retained; gallery extends beyond remaining scroll viewport."
+  },
+  "correction": "Override desktop ExpeditionPage separation with existing scaled8-unit spacing before child layout. Default-scale two gaps shrink76->16, reclaim60logicalpixels for choices. Portrait12-unit spacing and all content/card/font/touch-target minima remain unchanged. No test changes.",
+  "checks": {
+    "git_diff_check": "passed",
+    "source_scope": "Exact single five-line desktop-only addition verified; portrait spacing retained",
+    "geometry_inference": "At reported default scale, parent scroll gains60logicalpixels; expected bottom941 vs existing gallerybottom908. This is source-based inference, not runtime proof.",
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "tests_run": 0,
+    "screenshots": 0
+  },
+  "required_coordinator_verification": [
+    "Focused menu_composition_fidelity including bothorientations:227/227 required",
+    "cosmetic_target_ui and customize_orientation_reflow for complete cards/target/action/footer visibility and input",
+    "Final source-frozen gallery changed-view matrix and reference comparison; owner turn-start snapshot alreadyrecorded"
+  ],
+  "evidence": {
+    "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+    "note": "Full suite log stillrunning; no unstable full-log hash asserted."
+  },
+  "cleanup": "No engine/browser/process/cache cleanup or temporary source copies. Scope returned tocoordinator."
+}

@@ -1,0 +1,31 @@
+{
+  "source_fingerprint": "988592957ec1022d0c6af80e2c81ca0fa4998a3b1bceaf75db08c10d517e2e55",
+  "workflows": "No .github/workflows in implementation or primary. No Git push or remote CI.",
+  "applicable_gates": [
+    "Source equals reviewed gallery",
+    "Reuse49 latest seal assertions,268 ice,140 stream,518 HUD and79 retry assertions for unchanged relevant implementations",
+    "Production import/export and script parse",
+    "Release art scope and actual pack/profile",
+    "Production leaderboard distribution binding",
+    "Web JS syntax, loader/cache/analytics synchronization",
+    "Manifest and pack reassembly",
+    "Staged asset byte verification, actual Chrome boot, guarded entrypoint promotion/readback"
+  ],
+  "reused_checks": {
+    "seal": 49,
+    "ice": 268,
+    "stream": 140,
+    "hud": 518,
+    "retry": 79,
+    "skipped": 0
+  },
+  "native": "Web-only; no native boundary changes",
+  "evidence": [
+    "../seal-jump12/receipt.json",
+    "../hazard-footprint12/receipt.json",
+    "../hazards12/receipt.json"
+  ],
+  "production_packaging": "PASS: serial import99.0s, export8.64s; script parsing, art scope/PCK/profile, JS syntax, analytics/cache/scheduler sync, channel and reassembly.",
+  "staged_assets": "31 uploaded and byte-verified; assembled pack verified",
+  "build_id": "web-20261027-8fb12e45f2ee"
+}

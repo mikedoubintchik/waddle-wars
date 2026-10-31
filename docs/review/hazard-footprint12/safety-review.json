@@ -1,0 +1,20 @@
+{
+  "assignment": "WW12-FOOTPRINT",
+  "reviewer": "seal_safety",
+  "result": "accepted with corrections integrated",
+  "findings": [
+    "Solid collider must be narrower than5.36m to preserve an outer lane around0.42m player capsule; chosen5m gives0.18m clearance",
+    "Old hard seal train spacing could be5.4m; now12m admission in both directions across chunks",
+    "Nearest-lane bot occupancy insufficient; full extent and global safe target integrated",
+    "Band arrays clear on reset; single serial staged job preserves chronological admission; caps bound memory"
+  ],
+  "worker_modified_files": [],
+  "measurements": {
+    "lane_width_m": 3.1,
+    "visible_card_width_m": 6.0,
+    "opaque_seal_width_approx_m": 5.65,
+    "collider_width_m": 5.0,
+    "sweep_m": 1.55,
+    "encounter_clearance_m": 12.0
+  }
+}

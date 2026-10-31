@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-23",
+  "scope": "$0 four-week marketing pilot; eight Shorts and up to four eligible Reddit posts. Owner selected dedicated YouTube channel.",
+  "reddit": {
+    "account": "NinjaConsultingLLC",
+    "url": "https://www.reddit.com/r/playmygame/comments/1xdp7yj/waddle_wars_penguin_panic_a_free_browser_runner/",
+    "status": "Published; permalink verified; standard AutoModerator welcome, no removal shown",
+    "next_post_not_before": "2026-11-23",
+    "excluded": {
+      "indiegames": "No generative AI text/assets",
+      "AndroidGaming": "50 community karma and sustained nonpromotional activity not established"
+    },
+    "body_updated": "Fun copy, two current web screenshots, no AI mention, no em dashes in body, both store links added.",
+    "title_limitation": "Reddit titles immutable; original em dash remains. No delete/repost without resolving permanent deletion and community one-post-per-month restriction."
+  },
+  "youtube": {
+    "name": "Waddle Wars: Penguin Panic",
+    "handle": "WaddleWarsPenguinPanic",
+    "channel_id": "UCSmrOTyKRX38EjN_3hN3enQ",
+    "channel_url": "https://www.youtube.com/@WaddleWarsPenguinPanic",
+    "status": "Created and first corrected Short published; YouTube copyright check no issues",
+    "video_url": "https://youtube.com/shorts/frAdb6St-4E",
+    "title": "Those fish are NOT worth it 🐧 | Waddle Wars: Penguin Panic #Shorts"
+  },
+  "clip": {
+    "path": "/tmp/waddle-marketing/Waddle-Wars-Current-Lane-Run.mp4",
+    "library_id": "libfile_742bb932295c81918bbd1dc1c4a899c7",
+    "library_version": 1,
+    "sha256": "5a7ef4653ae8a0e8959296a7dc3d00b5f85af537989925f237cc6a6058be11fe",
+    "bytes": 8577380,
+    "source": "Live ordinary Chrome gameplay at https://play.waddlewars.io/?sound=off",
+    "build": "web-20261023-91a893e46aea",
+    "originals": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/take2",
+    "recipe": "CDP Page screencast JPEG92 540x960; ordinary arrow-key inputs left/right/up/down; timestamps in timing.json; ffmpeg concat frame durations, fps30 H264 CRF18 yuv420p faststart; no runtime modifications",
+    "validation": "663 frames over18.98s; decoded video contact sheet inspected, latest gold-blue fish and player occupying left/center/right lanes. Published as web footage, mobile versions may differ."
+  },
+  "automation": "ACTIVE: waddle-wars-marketing-pilot; daily 12:00 America/New_York, attached to successor 01a1705d-77f7-71f2-8a6c-4334569bfdf0; native create/view and persisted configuration verified October 24.",
+  "next": "Continue useful gaming-only discussion and remaining eligible queue; M22 IndieGame already live. Older copy edited; no delete/repost for immutable titles.",
+  "cleanup": {
+    "free_before_bytes": 19436826624,
+    "retained": "MP4, final preview, publication evidence; all source recordings unchanged",
+    "removed": [
+      {
+        "path": "/tmp/waddle-marketing-review.jpg",
+        "bytes": 89383,
+        "reason": "Inspected regenerable contact sheet; source retained"
+      },
+      {
+        "path": "/tmp/waddle-android-review.jpg",
+        "bytes": 53370,
+        "reason": "Inspected regenerable contact sheet; source retained"
+      }
+    ],
+    "free_after_bytes": 19436957696
+  },
+  "preferences": [
+    "No em dashes",
+    "Fun player-facing copy",
+    "Current release media only",
+    "Show actual lane changes",
+    "Promote App Store and Google Play as well as browser",
+    "No unsolicited AI disclosure; respect community rules and do not claim handmade art"
+  ],
+  "mobile_links": {
+    "apple": "https://apps.apple.com/app/id6818416048",
+    "google": "https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars"
+  },
+  "rejected_clip": {
+    "path": "/tmp/waddle-marketing/Waddle-Wars-Fish-First.mp4",
+    "library_id": "libfile_742bb932295c81918bbd1dc1c4a899c7",
+    "sha256": "09f1a61d46013fdb3748283f1582b2cd63e1d121d00146cfe0993017f113ac3a",
+    "bytes": 2690022,
+    "source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/android46-avalanche.mp4",
+    "duration_seconds": 16.8,
+    "recipe": "ffmpeg trim to16.8, mute, crop1080:2280:0:120, scale510:1076, pad720:1280:105:102 navy153047, LilitaOne captions ivoryfff5df: Fish first. Survival second.; Waddle Wars - Penguin Panic. H264 CRF20 yuv420p faststart.",
+    "validation": "Decoded successfully; source contact sheet and final frame inspected. Original source retained."
+  },
+  "cleanup_correction": {
+    "before_free_bytes": 18855608320,
+    "scope": "Own /tmp/waddle-marketing batch only",
+    "source_retention": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot",
+    "pending": "New unique frame originals and screenshots retained locally; Drive archive preservation pending. Do not delete these sources.",
+    "removed": [
+      {
+        "path": "/tmp/waddle-marketing/current-review.jpg",
+        "bytes": 101473,
+        "reason": "Regenerable contact sheet, inspected; source frames retained"
+      },
+      {
+        "path": "/tmp/waddle-marketing/take2-review.jpg",
+        "bytes": 73852,
+        "reason": "Regenerable contact sheet, inspected; source frames retained"
+      }
+    ],
+    "after_free_bytes": 18855739392
+  },
+  "compact_reddit_update": {
+    "verified": true,
+    "layout": "Copy and browser/iOS/Android links above one 1080x960 side-by-side screenshot pair",
+    "proof": "qa_shots/marketing-pilot/reddit-compact.png",
+    "image_recipe": "ffmpeg current-run.png current-menu.png scale each 540:960 then hstack; JPEG output",
+    "source_images_retained": true
+  },
+  "youtube_branding": {
+    "verified_public": true,
+    "channel": "https://www.youtube.com/@WaddleWarsPenguinPanic",
+    "changes": [
+      "Official v4 penguin app icon avatar",
+      "Snowy banner with mobile-safe logo and character",
+      "Fun channel description without em dashes",
+      "App Store, Google Play and browser profile links",
+      "Public support email",
+      "End-of-video penguin watermark",
+      "Home tab enabled and current gameplay Short featured as trailer"
+    ],
+    "banner_source": "generated_images/exec-f7411c20-db72-4a0c-ae18-9effc0803807.png",
+    "banner_upload": "/tmp/waddle-marketing/youtube-banner-final.jpg",
+    "banner_recipe": "ffmpeg scale=2560:1440 -q:v 2; uploaded JPEG",
+    "proof": "qa_shots/marketing-pilot/youtube-channel-branded.png",
+    "cleanup": {
+      "removed_regenerable_intermediate": "/tmp/waddle-marketing/youtube-banner.png",
+      "bytes": 8433024,
+      "retained_source": "generated_images/exec-a1abf78f-395f-4bd1-94af-a2a45123daaf.png",
+      "free_before": 16461242368,
+      "free_after": 16469663744,
+      "unique_sources_and_evidence": "retained"
+    }
+  },
+  "prepared_clips_receipt": "docs/marketing/clips-ready-20261024.json",
+  "reddit_acceleration_receipt": "docs/marketing/reddit-accelerated-20261024.json",
+  "final_reddit_receipt": "docs/marketing/indiedev-gameplay-20261024.json",
+  "current_scope_override": "Owner October24 removed former four-post Reddit cap. Expand relevant gaming-community queue and authentic gaming-only participation; gameplay GIFs preferred where allowed. Existing Shorts cap8, spend0 and Nov20 review remain.",
+  "latest_reddit_receipt": "docs/marketing/indiegame-copy-cleanup-20261024.json"
+}

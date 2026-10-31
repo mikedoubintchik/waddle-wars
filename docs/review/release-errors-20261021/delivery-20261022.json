@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-10-22T15:47:30.303037+00:00",
+  "source": {
+    "runtime_fingerprint": "ec028a07e8b93c691f0e61d6e35ad280354a0f0ddcef93ef66dfc0e6033fbf5c",
+    "native_fingerprint": "bb2243160947f404674051e26a84877b598cd8d36c9e6e596472c7766f2d3577",
+    "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+    "dirty_source_preserved": true
+  },
+  "web": {
+    "state": "production_live_verified",
+    "build_id": "web-20261022-e946aae7bfbc",
+    "root_sha256": "bd65eed8212181b0766038bd47d9a1331da0301905dc57c1c000cd077a81e313",
+    "promote_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-keylabel-r1/deployment/promoted.json",
+    "staged_browser_receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-keylabel-r1/deployment/browser-receipt.json",
+    "production_screenshot": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/web-keylabel-r1/deployment/production-menu.png",
+      "sha256": "a06bbb96c15b3b503a460718d3fa6a4970f0cdea6c2bf95e4c414c9874092885"
+    },
+    "https_root_sha256": "bd65eed8212181b0766038bd47d9a1331da0301905dc57c1c000cd077a81e313"
+  },
+  "android": {
+    "state": "internal_testing_available",
+    "version": "1.1.0",
+    "build": 47,
+    "signed_aab": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47-r4/project/build/waddle-wars.aab",
+      "sha256": "dcde2beaf938610a4ebe53ad542c45b446e97c2e7bae1a1f8d83da2a3a304c8a"
+    },
+    "track_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/tracks/4701677298489060686?tab=releases",
+    "release_details_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/tracks/4701677298489060686/releases/4/details",
+    "tester_list": "Ninja Testers",
+    "testers_selected": 3,
+    "console_status": "Available to internal testers",
+    "console_proof": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/android-internal-live-b47.png",
+      "sha256": "940f80916d140ec749dc59d48c31783f1cce6af0aabfcf3a0805ff002eb79a82"
+    },
+    "local_qa": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/android-smoke-keylabel-r1/keylabel-native-acceptance.json",
+    "warnings": [
+      "No R8 deobfuscation file",
+      "No native debug symbols"
+    ],
+    "play_generated_install_verified": false
+  },
+  "ios": {
+    "state": "offline_ipa_verified_upload_blocked",
+    "version": "1.1.0",
+    "build": 47,
+    "ipa": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-export/waddlewars.ipa",
+      "sha256": "85736cd3e787683b22e5acddec8e960516245e4a2032f702a3b141b16451c373"
+    },
+    "required_unblock": "Actual final-source native guest/no-payment observation on supported iOS runtime, followed by exact ios_account_release_audit.py pass; no TestFlight upload yet. Existing physical-phone test waived but not passed.",
+    "attempt": "iOS-on-Mac link passed; direct .app open failed incorrect executable format; exported engine xcframework has ios-arm64 only, no simulator slice. Paired phone left untouched.",
+    "account_preparation": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-account-preparation.json",
+    "simulator_template_evidence": "Installed stock Godot 4.7.1 ios.zip contains simulator slices; Waddle Wars custom 46 MB ios-template.zip contains only ios-arm64 device slices. Stock template is not equivalent to the custom shipping native engine, so simulator QA cannot close final artifact gate."
+  },
+  "gallery": {
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-errors-20261021/gallery/manifest.json",
+    "sha256": "42dcfbb8055f17747e92826f8df12e58df2fae811ef7666fddefe8d5fd74c5bc",
+    "pages": 67,
+    "accepted_views": 134,
+    "pending_views": 0,
+    "delivery_delta": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/release-errors-20261021/delivery-delta.json",
+    "drive_archive_publication": "pending; originals retained locally"
+  },
+  "scope": [
+    "Android internal only",
+    "Web production",
+    "No TestFlight upload",
+    "No public Android promotion",
+    "No paid activation, privacy change, or Apple review-queue change"
+  ],
+  "cleanup": "Five bounded, proof-backed regenerable cache removals after free space fell below 15GB; all source, signed artifacts, QA originals, active emulator data retained. No further cleanup this turn."
+}

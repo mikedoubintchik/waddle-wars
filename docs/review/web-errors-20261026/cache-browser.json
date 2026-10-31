@@ -1,0 +1,47 @@
+{
+  "assignment": "WW-WEB-PERSISTENT-CACHE-20261026-r1",
+  "browser_bridge_sha256": "19fcecfd0b9c40abb1a115193738d96bd9675f9848a61472f95b6d4858707a1f",
+  "method": "Exact local cache bridge installed only in Chrome diagnostic document using CDP Runtime.evaluate; real production pack fetched through bridge. No deployment, no network throttling, no user save/consent changes. Cold baseline origin Cache Storage empty.",
+  "pack": {
+    "bytes": 186898692,
+    "sha256": "512bb533f236584cf90f70380fafefc16d41e2c7e28fab83adb66f687edd2956"
+  },
+  "cold": {
+    "elapsed_ms": 21702.02,
+    "transfer_bytes": 186898992,
+    "cache_write": 1,
+    "failures": 0,
+    "peak_cache_queue_bytes": 465104
+  },
+  "warm": {
+    "elapsed_ms": 574.475,
+    "new_network_entries": 0,
+    "cache_hits": 1,
+    "sha256_matches": true
+  },
+  "fresh_document": {
+    "elapsed_ms": 445,
+    "network_entries": 0,
+    "cache_hits": 1,
+    "bytes": 186898692
+  },
+  "limits": "Pack-read timings only; includes byte consumption/hash where cold/warm checked. Not full1.2 game startup or representative population benchmark. First download payload unchanged. Browser may evict functional cache or deny storage.",
+  "cleanup": "Exact newly created diagnostic production cache deleted and confirmed true. No production files changed.",
+  "local_game_smoke": {
+    "label": "Existing QA Godot export + exact new embedded bridge; localhost throttled pack approx10MB/s, not new1.2 binary or production deployment",
+    "cold_menu_ms": 27556.1,
+    "warm_menu_ms": 4941,
+    "cold_pack_transfer_bytes": 186937940,
+    "warm_pack_network_entries": 0,
+    "cold_cache_writes": 1,
+    "warm_cache_hits": 1,
+    "failures": 0,
+    "peak_cache_queue_bytes": 131280,
+    "cold_time_origin_ms": 1793029925371.9,
+    "cold_first_draw_utc": "2026-10-26T15:52:32.928Z",
+    "warm_time_origin_ms": 1793029969087,
+    "warm_first_draw_utc": "2026-10-26T15:52:54.028Z",
+    "unthrottled_fallback": "Initial localhost transfer668ms outpaced optional cache sink;2MiB cap aborted cache safely; menu still drew. Throttled realistic transfer then persisted successfully.",
+    "cleanup": "Exact diagnostic localhost cache deleted true; tab closed; both local servers stopped by batch exit."
+  }
+}

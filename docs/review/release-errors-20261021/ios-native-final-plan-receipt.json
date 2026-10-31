@@ -1,0 +1,108 @@
+{
+  "assignment_id": "WW-REL-IOS-FINAL-QA-PLAN",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T16:48:53.670123+00:00",
+  "status": "read_only_plan_complete_native_build_pending",
+  "plan": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-plan.json",
+    "sha256": "d9669b4125227ce4091845b65c45a6c70e75b34f1fe84a5dbf5dce7b0628ac90"
+  },
+  "planner": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/plan_native_ios_on_mac.py",
+    "sha256": "5fc9d4569ce5379053935bc16bb77f8fce7b8698825c835394b97df567b5ba1e",
+    "bytes": 9785
+  },
+  "source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+  "candidate_receipt": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/receipt.json",
+    "sha256": "aae24a2b9a513807f13fa0627a04b6e41ed52022912890819b7ca687daf10d12",
+    "bytes": 576638
+  },
+  "export_artifacts_verified": 42,
+  "pck": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/project/build/ios/waddlewars.pck",
+    "sha256": "ec282927927b9b3439116c6ae5761f962c589cf0295036116f7d5eb1871e5201",
+    "bytes": 400456308
+  },
+  "production_auth_plugin": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/project/build/ios/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a",
+    "sha256": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b",
+    "bytes": 290384
+  },
+  "destination": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1",
+  "destination_uncreated": true,
+  "actual_checks": [
+    "Existing planner hash matched assigned 5fc9d4569ce5379053935bc16bb77f8fce7b8698825c835394b97df567b5ba1e before invocation.",
+    "Completed frozen iOS export, correct source/bundle/version47/free-offline policy/native accounts and import restoration verified.",
+    "All42 exported artifact hashes matched receipt; arm64 iPhoneOS release engine verified, no Simulator/Catalyst substitution.",
+    "Existing development profile covers bundle, team, retained certificate and this host; profile unexpired and local signing identity available. App entitlements unchanged/empty.",
+    "Plan output written; destination still absent and candidate receipt hash still matches afterward."
+  ],
+  "commands": [
+    {
+      "stage": "clone",
+      "argv": [
+        "/bin/cp",
+        "-cR",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r5/project/build/ios",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1"
+      ]
+    },
+    {
+      "stage": "verify_destination",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars.xcodeproj",
+        "-scheme",
+        "waddlewars",
+        "-showdestinations"
+      ]
+    },
+    {
+      "stage": "native_link",
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-project",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/waddlewars.xcodeproj",
+        "-scheme",
+        "waddlewars",
+        "-configuration",
+        "Release",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/DerivedData",
+        "-resultBundlePath",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-final-r1/Build-native-ios-on-mac.xcresult",
+        "-jobs",
+        "1",
+        "CODE_SIGN_STYLE=Manual",
+        "CODE_SIGN_IDENTITY=CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+        "DEVELOPMENT_TEAM=V8MBW2V2C2",
+        "PROVISIONING_PROFILE=871d2179-f886-4f79-9056-ab6db2c3b7ec",
+        "PROVISIONING_PROFILE_SPECIFIER=",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "build"
+      ]
+    }
+  ],
+  "coordinator_steps": [
+    "Wait until current archive/export owner finishes; retain exclusive build ownership. Cheap storage reserve check.",
+    "Recheck this plan receipt and42artifact hashes immediately before executing clone command; do not silently regenerate stale plan.",
+    "Clone existing export into previously absent ios-native-final-r1 with planned COW command. No source, project, PCK, plugin, entitlement or engine edits.",
+    "Run planned showdestinations and require My Mac (Designed for iPad/iPhone). Then execute exact Release native_link argv with manual existing development identity/profile; preserve complete log and xcresult.",
+    "Verify signed product, effective entitlements/profile, ARM64 IOS platform, bundle/version47, auth linkage, exact PCK and unchanged export artifacts.",
+    "Root performs serialized CUA Xcode launch using verified product, Release Run Without Building, Debug executable off, supported Dummy audio only. Bind actual running wrapper executable/PCK to linked product.",
+    "Observe guest gameplay, natural end/retry and persisted save; keep account/payment boundaries. Label ios_on_mac_native; no physical-phone, Simulator-success, billing or touch-performance claim."
+  ],
+  "actual_native_builds": 0,
+  "actual_engine_runs": 0,
+  "actual_ui_calls": 0,
+  "candidate_mutations": 0,
+  "security_mutations": 0,
+  "provisioning_mutations": 0,
+  "cleanup": "None. Destination remains uncreated; retained export/signing inputs untouched.",
+  "ownership": "Plan and receipt frozen; returned to coordinator."
+}

@@ -1,0 +1,221 @@
+{
+  "at": "2026-10-25T16:05:02.672649+00:00",
+  "account": "NinjaConsultingLLC",
+  "triaged": [
+    {
+      "reply_id": "19rmyrcr8wvfo",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/19rmyrcr8wvfo/?context=3",
+      "parent_id": "19rm0tbep3nkw",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"TabiPin! \u2014 a free browser game about guessing travel times across Japan\":\n      - /url: /r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"k_games_jp\":\n      - /url: https://old.reddit.com/user/k_games_jp\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 58 minutes ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/19rm0tbep3nkw/?context=3\n  - paragraph: 99 points\u2014just one minute off! Thanks for playing and for the wording suggestion. \u201cUnder target\u201d is much clearer for a time-based game. I\u2019ve updated the official-site version to use \u201cunder target\u201d / \u201cover target\u201d and adjusted the Japanese wording too. Glad the side-by-side times were helpful!\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmsz83d9q79",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/19rmsz83d9q79/?context=3",
+      "parent_id": "19rm19snxozc2",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - 'link \"World of Frontiers: showing extreme danger on the star chart, jump gate and HUD\"':\n      - /url: /r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"FloriMTV\":\n      - /url: https://old.reddit.com/user/FloriMTV\n    - text: via\n    - link \"/r/gamedevscreens\":\n      - /url: /r/gamedevscreens\n    - text: sent\n    - time: 3 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/19rm19snxozc2/?context=3\n  - paragraph: Thanks for the feedback. :-) In general Shattered Rift, the Crossroads and the Dead Sector are known as PvP Zones.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmpwj62ywde",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/19rmpwj62ywde/?context=3",
+      "parent_id": "19rlzgxvimbmt",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"How do you give players agency in a game where an AI does the fighting?\":\n      - /url: /r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"goyasapiens\":\n      - /url: https://old.reddit.com/user/goyasapiens\n    - text: via\n    - link \"/r/gamedesign\":\n      - /url: /r/gamedesign\n    - text: sent\n    - time: 4 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/19rlzgxvimbmt/?context=3\n  - paragraph: \"Your exact example would have bitten you: the built-in general understood orders that name a country (\\\"peace with Hungary\\\", \\\"take Romania\\\"), but \\\"hold the northern border\\\" names nobody, so it quietly fell back on its own doctrine. Shipped a fix today: the moment you send orders, the general reads them back (\\\"Hold: Russia, Finland \u00b7 Peace: Hungary \u00b7 Gold: save\\\"), flags anything it didn't understand, and lets you turn it into per-border fronts before the turn. Directions like \\\"northern border\\\" now map to your actual neighbours. Thanks, this was a great catch.\"\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmp8bdl8kck",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/19rmp8bdl8kck/?context=3",
+      "parent_id": "19rm0r9n1szyd",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"We made a little AI that turns the universe into paperclips\":\n      - /url: /r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Kitchen-Beautiful545\":\n      - /url: https://old.reddit.com/user/Kitchen-Beautiful545\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 4 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/19rm0r9n1szyd/?context=3\n  - paragraph: \"Thank you! Your comment made us realize those little changes are easy to miss. We\u2019ve added scene history so you can revisit them: tap Astra on mobile, or \u201cScene history\u201d on desktop.\"\n  - paragraph: It\u2019s meant to be a humorous meme game, our take on Universal Paperclips by Frank Lantz / Everybody House Games. We thought it was relevant to revisit now in the AI-alignment era, especially after the Hugging Face incident. We should have said that upfront.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmo7gk2vsn7",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/19rmo7gk2vsn7/?context=3",
+      "parent_id": "19rm0dtfjw2pt",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - 'link \"Sudoku Overtime: every right answer buys you time, every wrong one costs you\"':\n      - /url: /r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Objective-Cable7801\":\n      - /url: https://old.reddit.com/user/Objective-Cable7801\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 4 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/19rm0dtfjw2pt/?context=3\n  - paragraph: Yes so it gets harder each level basically\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmmydfwd3cx",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeml79/i_made_a_browser_game_called_weildbuild/19rmmydfwd3cx/?context=3",
+      "parent_id": "19rm0358fm4ar",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"I made a browser game called Weildbuild\":\n      - /url: /r/playmygame/comments/1xeml79/i_made_a_browser_game_called_weildbuild/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"_Gab_riel\":\n      - /url: https://old.reddit.com/user/_Gab_riel\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 5 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xeml79/i_made_a_browser_game_called_weildbuild/19rm0358fm4ar/?context=3\n  - paragraph: Ah! I see! Thank you so much for the feedback! I really needed some! I'll work on it!\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmmn2u4du74",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedzb6/i_built_a_free_daily_puzzle_where_every_move/19rmmn2u4du74/?context=3",
+      "parent_id": "19rm27lug05yb",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"I built a free daily puzzle where every move controls two boards \u2014 looking for feedback!\":\n      - /url: /r/playmygame/comments/1xedzb6/i_built_a_free_daily_puzzle_where_every_move/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"uncle-logic\":\n      - /url: https://old.reddit.com/user/uncle-logic\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 5 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xedzb6/i_built_a_free_daily_puzzle_where_every_move/19rm27lug05yb/?context=3\n  - paragraph: Thanks for the feedback! I do have an interactive tutorial in the settings menu, I think I'll work on a better way to show that though\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmlgka0ek74",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/19rmlgka0ek74/?context=3",
+      "parent_id": "19rm10yqbfwle",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - 'link \"Game Title: Fleur of a Kind\"':\n      - /url: /r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"mythosaz\":\n      - /url: https://old.reddit.com/user/mythosaz\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 5 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/19rm10yqbfwle/?context=3\n  - paragraph: Feedback appreciated. Thank you.\n  - paragraph:\n    - text: There is a \"Discard\" button, and there is a single state-aware \"Go Out\"/\"Salvage\" button.\n    - text: If you can go out, it greys Discard, lights up \"Go Out.\"\n    - text: If someone else has already gone out, it greys Discard, lights up \"Salvage\"\n  - paragraph: The positioning, change in color, name, are all to let the player know it's not a normal discard. That it's \"the other button.\"\n  - paragraph: ...but you're right. The coach and the game feed use \"discard\" -- which isn't a match.\n  - paragraph: It'll be clarified in the next build, or I'll add it to the coach walkthrough.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmldp9hnpxc",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/19rmldp9hnpxc/?context=3",
+      "parent_id": "19rm1mdqoo0ea",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"I\u2019ve been reworking the arena in my mobile game. Here\u2019s the before and after\":\n      - /url: /r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Agisprites\":\n      - /url: https://old.reddit.com/user/Agisprites\n    - text: via\n    - link \"/r/gamedevscreens\":\n      - /url: /r/gamedevscreens\n    - text: sent\n    - time: 5 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/19rm1mdqoo0ea/?context=3\n  - paragraph: Good catch, I\u2019ll try a stronger outline and a subtle bobbing motion. Thanks!\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmia6g0v35u",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rmia6g0v35u/?context=3",
+      "parent_id": "19rm0akfbuvgi",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"New dungeon roguelite game, give it a try!\":\n      - /url: /r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Saiksitoo\":\n      - /url: https://old.reddit.com/user/Saiksitoo\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 7 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rm0akfbuvgi/?context=3\n  - paragraph: I just changed the XP bar, try it now and tell me what you think!\n",
+      "status": "no_reply_needed",
+      "reason": "Reopened Gigamax Dungeon and entered with Charmander. Live HUD visibly shows EXP 0/91 under HP, confirming requested label fix. No further issue found or filler acknowledgment posted.",
+      "next_action": "Monitor future substantive feedback."
+    },
+    {
+      "reply_id": "19rmi0j119jut",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rmi0j119jut/?context=3",
+      "parent_id": "19rm0akfbuvgi",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"New dungeon roguelite game, give it a try!\":\n      - /url: /r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Saiksitoo\":\n      - /url: https://old.reddit.com/user/Saiksitoo\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 7 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rm0akfbuvgi/?context=3\n  - paragraph: Yes! That's the XP bar. When it completes, you level up. Are you liking the game?\n",
+      "status": "no_reply_needed",
+      "reason": "Reopened Gigamax Dungeon and entered with Charmander. Live HUD visibly shows EXP 0/91 under HP, confirming requested label fix. No further issue found or filler acknowledgment posted.",
+      "next_action": "Monitor future substantive feedback."
+    },
+    {
+      "reply_id": "19rmfvzq9baqq",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedjfz/game_title_rail_mania/19rmfvzq9baqq/?context=3",
+      "parent_id": "19rm22jwr8lyd",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - 'link \"Game Title: Rail Mania\"':\n      - /url: /r/playmygame/comments/1xedjfz/game_title_rail_mania/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"memebecker\":\n      - /url: https://old.reddit.com/user/memebecker\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 8 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xedjfz/game_title_rail_mania/19rm22jwr8lyd/?context=3\n  - paragraph: Thank you yes every level has the goal train to make preview, even if it's always the wagon numbers in ascending order.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmfhw7d0tk3",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/19rmfhw7d0tk3/?context=3",
+      "parent_id": "19rm1wtu820f4",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"DEEP \u2013 A daily trivia descent where 10 questions get progressively harder into oceanic depth zones (No sign-up)\":\n      - /url: /r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Fairytlly\":\n      - /url: https://old.reddit.com/user/Fairytlly\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 8 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/19rm1wtu820f4/?context=3\n  - paragraph: Thank you for the feedback! We will consider it and gather some more feedback for the next updates.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmdxcjc7ruo",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xei7y4/made_meteors_trigger_tsunamis_if_they_hit_the/19rmdxcjc7ruo/?context=3",
+      "parent_id": "19rlxxnoo9yv5",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"Made meteors trigger tsunamis if they hit the ocean\":\n      - /url: /r/gamedevscreens/comments/1xei7y4/made_meteors_trigger_tsunamis_if_they_hit_the/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"_agge_\":\n      - /url: https://old.reddit.com/user/_agge_\n    - text: via\n    - link \"/r/gamedevscreens\":\n      - /url: /r/gamedevscreens\n    - text: sent\n    - time: 8 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedevscreens/comments/1xei7y4/made_meteors_trigger_tsunamis_if_they_hit_the/19rlxxnoo9yv5/?context=3\n  - paragraph: Yes :) You can build wave breakers as well that will consume some of the wave height.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmdvpfrxyjm",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/19rmdvpfrxyjm/?context=3",
+      "parent_id": "19rlzjgnviecl",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"My necromancer has a very different idea of air support.\":\n      - /url: /r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"AC-Daniel\":\n      - /url: https://old.reddit.com/user/AC-Daniel\n    - text: via\n    - link \"/r/gamedevscreens\":\n      - /url: /r/gamedevscreens\n    - text: sent\n    - time: 8 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/19rlzjgnviecl/?context=3\n  - paragraph: I used to enable friendly fire, but people didnt like it\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmdijko5b8i",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/19rmdijko5b8i/?context=3",
+      "parent_id": "19rm1uzcs3cx0",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - 'link \"Second Tail: two pet rats trying to get home. Free browser demo\"':\n      - /url: /r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"parmuzin1992\":\n      - /url: https://old.reddit.com/user/parmuzin1992\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 8 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/19rm1uzcs3cx0/?context=3\n  - paragraph: thank you I will check and fix it\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rmbeb1pxahx",
+      "url": "https://old.reddit.com/r/IndieDev/comments/1x9fobc/rindiedev_weekly_monday_megathread_october_18/19rmbeb1pxahx/?context=3",
+      "parent_id": "19rlvxz6sirmp",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"r/IndieDev Weekly Monday Megathread - October 18, 2026 - New users start here! Show us what you're working on! Have a chat! Ask a question!\":\n      - /url: /r/IndieDev/comments/1x9fobc/rindiedev_weekly_monday_megathread_october_18/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Hour-Cardiologist615\":\n      - /url: https://old.reddit.com/user/Hour-Cardiologist615\n    - text: via\n    - link \"/r/IndieDev\":\n      - /url: /r/IndieDev\n    - text: sent\n    - time: 9 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/IndieDev/comments/1x9fobc/rindiedev_weekly_monday_megathread_october_18/19rlvxz6sirmp/?context=3\n  - paragraph:\n    - text: Yes, and there is slow motion. Maybe I could make it more aggressive.\n    - text: And I will mark the next star better.\n    - text: Thanks!\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm93auwj0zm",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xenr5t/the_last_message_a_free_5minute_mystery_three/19rm93auwj0zm/?context=3",
+      "parent_id": "19rm028qoerph",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"The Last Message \u2014 a free 5-minute mystery. Three people. One liar.\":\n      - /url: /r/playmygame/comments/1xenr5t/the_last_message_a_free_5minute_mystery_three/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"theunreadcases\":\n      - /url: https://old.reddit.com/user/theunreadcases\n    - text: via\n    - link \"/r/playmygame\":\n      - /url: /r/playmygame\n    - text: sent\n    - time: 10 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/playmygame/comments/1xenr5t/the_last_message_a_free_5minute_mystery_three/19rm028qoerph/?context=3\n  - paragraph: ya. this is for beginners\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm8i33ggheq",
+      "url": "https://old.reddit.com/r/gamedev/comments/1xegzwt/working_on_a_boss_encounter_and_trying_to_battle/19rm8i33ggheq/?context=3",
+      "parent_id": "19rlykex16otg",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"Working on a boss encounter and trying to battle test it, how I start to love my save cheat editor script\":\n      - /url: /r/gamedev/comments/1xegzwt/working_on_a_boss_encounter_and_trying_to_battle/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"KptEmreU\":\n      - /url: https://old.reddit.com/user/KptEmreU\n    - text: via\n    - link \"/r/gamedev\":\n      - /url: /r/gamedev\n    - text: sent\n    - time: 10 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedev/comments/1xegzwt/working_on_a_boss_encounter_and_trying_to_battle/19rlykex16otg/?context=3\n  - paragraph:\n    - text: Super nice idea. Actually saves are kept as named Json files and my game is deterministic. But there was no replay that scenario button. I have build a dropdown for previous saves now.\n    - text: The game is always created on the idea that the player has 1 ironman save that auto saves. There is also no save game button on the entire game. It is a requiem to old cabinet games where 1 coin should take you to the win at the end + there are some persistant upgrades that gave you power to push through when you play the game again and again.\n  - paragraph: \"![img](bhh2oig6sjxh1)\"\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm7mqshu31g",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/19rm7mqshu31g/?context=3",
+      "parent_id": "19rlzn5hwmlsw",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"Periodic Table Traditional Roguelike?\":\n      - /url: /r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"tilesofthenadirat\":\n      - /url: https://old.reddit.com/user/tilesofthenadirat\n    - text: via\n    - link \"/r/gamedevscreens\":\n      - /url: /r/gamedevscreens\n    - text: sent\n    - time: 11 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/19rlzn5hwmlsw/?context=3\n  - paragraph: Thank you! In the game, player start with a locked camera, but yes, it seems reasonable to give him more visual standouts.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm4uuw39gpt",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9iaei/should_a_knockedout_creature_be_gone_for_the_rest/19rm4uuw39gpt/?context=3",
+      "parent_id": "19rlz31oxua5g",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"Should a knocked-out creature be gone for the rest of a roguelike run? I went with yes, and it changed how people draft\":\n      - /url: /r/gamedesign/comments/1x9iaei/should_a_knockedout_creature_be_gone_for_the_rest/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"tkayy\":\n      - /url: https://old.reddit.com/user/tkayy\n    - text: via\n    - link \"/r/gamedesign\":\n      - /url: /r/gamedesign\n    - text: sent\n    - time: 12 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/gamedesign/comments/1x9iaei/should_a_knockedout_creature_be_gone_for_the_rest/19rlz31oxua5g/?context=3\n  - paragraph: They all come with a taunt, forcing the other side to swing on them before your regular creatures\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm47l3e0fia",
+      "url": "https://old.reddit.com/r/IndieDev/comments/1xenvdy/building_my_own_2d_level_design_suite_free_and/19rm47l3e0fia/?context=3",
+      "parent_id": "19rlygezp1if9",
+      "checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "context": "\n    - link \"Building my own 2D level design suite. Free and Open Source.\":\n      - /url: /r/IndieDev/comments/1xenvdy/building_my_own_2d_level_design_suite_free_and/\n  - paragraph\n  - button \"upvote\"\n  - button \"downvote\"\n  - paragraph:\n    - text: from\n    - link \"Cuddles_theBear\":\n      - /url: https://old.reddit.com/user/Cuddles_theBear\n    - text: via\n    - link \"/r/IndieDev\":\n      - /url: /r/IndieDev\n    - text: sent\n    - time: 12 hours ago\n  - paragraph:\n    - link \"show parent\":\n      - /url: /r/IndieDev/comments/1xenvdy/building_my_own_2d_level_design_suite_free_and/19rlygezp1if9/?context=3\n  - paragraph: All entities are defined relative to their rooms, so if you move a room the annotation goes with it. Resizing is gonna depend on which corner you resize from, but all other entities will transform the same way so it will stick to the same object it was originally on.\n",
+      "status": "no_reply_needed",
+      "reason": "Read reply and parent context. Developer answered prior question or acknowledged feedback; no new unanswered question. No filler response."
+    },
+    {
+      "reply_id": "19rm281gdnnur",
+      "parent_id": "19rm1kjpft2mb",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea9z1/v085_of_my_2d_basketball_management_sim_is_out/19rm281gdnnur/",
+      "checked_at": "2026-10-25T16:05:17.742356+00:00",
+      "status": "no_reply_needed",
+      "context": "Developer confirms lineup/tactics changes available paused or live; statistics guide changes. Read in parent context; question answered.",
+      "reason": "No unresolved question; skip filler acknowledgment."
+    }
+  ],
+  "new_public_comments": 0,
+  "daily_budget": 20,
+  "original_goal": "paused at81/100; unchanged",
+  "pending": [],
+  "karma": "Not remeasured; no attribution claimed",
+  "next_short": "M04 October30; M03 already published October25, no duplicate."
+}

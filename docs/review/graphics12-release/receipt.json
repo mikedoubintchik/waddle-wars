@@ -1,0 +1,31 @@
+{
+  "status": "released",
+  "version": "1.2.0",
+  "build_id": "web-20261030-296b4bf86b36",
+  "source_fingerprint": "15c451276e3ad2975e3aab404dd5fbb3a1954da2c30d267a0403b8d2bad4d194",
+  "url": "https://play.waddlewars.io/",
+  "completed_utc": "2026-10-30T04:16:07.610602+00:00",
+  "local_gate": "local-gate.json",
+  "browser": "browser.json",
+  "promotion": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/package/deployment/promoted.json",
+  "public_root_verified": true,
+  "checks": {
+    "platform": 328,
+    "reused_graphics": 231,
+    "failed": 0
+  },
+  "visuals": {
+    "fresh": 32,
+    "retained": 102,
+    "pending": 0,
+    "gallery": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/gallery-work/gallery/index.html"
+  },
+  "cleanup": "All batches completed; server stopped, browser emulation cleared, final live tab retained;19.28GB free",
+  "attempts": [
+    "Stale tutorial fixture corrected to matching obstacle-clear contract; no runtime change",
+    "Initial QA batch declared web platform rejected before build; reconciled and correctly registered under QA",
+    "Browser capture batch timeout resumed only missing frames; no source changes",
+    "System Python missing Pillow; used documented bundled runtime"
+  ],
+  "remaining": "Front view explicitly deferred; analytics drafts remain parked and excluded; native unchanged"
+}

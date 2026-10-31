@@ -1,0 +1,152 @@
+{
+  "assignment": "WW-WARDROBE-REFERENCE-CRITIQUE r1",
+  "disposition": "composition_rejected; focused redesign_required",
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/customize.jpg",
+      "sha256": "f3773f5ba125b67dccab6195f9ecc546a91ab84f5d559883481fb50811c96da0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "291a57848ad9d99ddca92408bc3230ef674c29c3f936ece43e99a824b5ecabc2"
+    }
+  ],
+  "review_limit": "Read-only full-frame critique. Pixel figures below are visual approximations, not automated boundary measurements. Approved source is desktop full-page reference; phone targets adapt that composition under explicit owner direction.",
+  "prior_review_failure": "Earlier pass accepted control containment and treated missing phone enclosure/blue portrait blanks as inherited variants. That was insufficient: the composition visibly diverges from the approved reference and owner intent. Those assumptions are superseded for this assignment.",
+  "corrections": [
+    {
+      "priority": 1,
+      "area": "Shared composition",
+      "finding": "Reference treats categories, cards and footer as one compact wardrobe module. Current phone splits them into separate scenic islands; desktop cards are undersized inside a tall enclosure.",
+      "action": "Use one warm ivory snowy enclosure around phone categories, cards, pagination and footer. Preserve desktop enclosure material. Fill vertical space with properly scaled card imagery rather than stretching empty rows.",
+      "targets": {
+        "phone_430": "Shared face spans approximately x15\u2013415; keep functional content 12\u201316 px inside opaque face. Fit complete module without new page scroll.",
+        "desktop_1280": "Current body cards roughly 165\u2013170 px tall; reference at equal full-page width roughly 205\u2013210 px. Increase card/portrait allocation by approximately 35\u201345 px before adding any outer height."
+      }
+    },
+    {
+      "priority": 1,
+      "area": "Category containment",
+      "finding": "Selected coral still meets or crosses local painted top boundary, especially end-cap Penguins; Hats has almost no opaque gutter above it.",
+      "action": "Inset painted selected surface independently from full 44px hit target. Evaluate curved local edge, not global rectangular bounds. Preserve icon/label readability.",
+      "targets": {
+        "top_clearance_px": [
+          5,
+          8
+        ],
+        "end_cap_side_clearance_px": [
+          5,
+          8
+        ],
+        "coral_to_divider_clearance_px": [
+          4,
+          6
+        ],
+        "phone_selected_painted_height_px": [
+          44,
+          48
+        ],
+        "note": "Phone target is a starting range inside existing row, not a mandate to clip the icon/label stack. Maintain at least 44px interactive height and existing label fonts."
+      }
+    },
+    {
+      "priority": 1,
+      "area": "Divider",
+      "finding": "Current thin line is immediately against selected tab bottom; it reads like an underline glued to coral. Reference has a soft shelf bevel and breathing room.",
+      "action": "Keep warm taupe/ivory material edge beneath complete row, inset from rounded ends. Separate from selected coral and card halo.",
+      "targets": {
+        "selected_tab_to_divider_px": [
+          4,
+          6
+        ],
+        "divider_to_card_halo_px": [
+          8,
+          12
+        ],
+        "line_thickness_physical_px": 1,
+        "shadow_max_px": 2
+      }
+    },
+    {
+      "priority": 1,
+      "area": "Card-to-footer gap",
+      "finding": "Desktop body-card bottom about y547 and footer top about y615 creates roughly 68px of dead space. Reference scaled to 1280 has roughly 14\u201318px between card group and footer. Phone cards end about y762 while footer starts about y850, an approximately 88px scenic void.",
+      "action": "Place pagination directly after cards; footer follows with small consistent spacing. Remove elastic blank row growth. Grow card images into recovered space.",
+      "targets": {
+        "desktop_total_card_to_footer_gap_px": [
+          16,
+          24
+        ],
+        "phone_total_card_to_footer_gap_including_dots_px": [
+          20,
+          28
+        ],
+        "note": "Dot row may explain a small increase versus reference, which shows no pagination dots. No large leftover spacer."
+      }
+    },
+    {
+      "priority": 1,
+      "area": "Penguin card imagery",
+      "finding": "Phone body images occupy upper roughly 60% of blue tile and leave approximately 40% empty below; current penguins read as tiny top-aligned cutouts. Reference portraits fill their windows with face and upper body.",
+      "action": "Use portrait-cover framing with shared face/eye anchor and preserved aspect, clipped by rounded image window. Fill the image window; avoid stretching full-body art or leaving a separate flat-blue lower strip. Center accessory art independently; hats/scarves should not use face crop.",
+      "targets": {
+        "body_ink_window_coverage": "Approximately 85\u2013100% of window height, allowing natural transparent silhouette only.",
+        "phone_three_card_width_px": [
+          104,
+          114
+        ],
+        "phone_body_card_height_px": [
+          150,
+          175
+        ],
+        "note": "Width targets assume smaller/inset arrow gutters; retain three readable choices and border halo."
+      }
+    },
+    {
+      "priority": 2,
+      "area": "Carousel arrows",
+      "finding": "Approved full-page reference does not show carousel arrows. Current phone arrows float on world background and consume large side gutters, shrinking cards.",
+      "action": "Treat arrows as an explicit responsive extension, not an exact reference match. Reuse approved ivory/navy navigation roundel artwork, put them inside enclosure at card vertical center, and overlay/inset rather than reserving large external gutters. Keep 44px hit areas while visible arrow art may be 24\u201330px. Retain swipe navigation.",
+      "note": "Do not generate new arrow artwork or claim reference includes arrows it does not contain."
+    },
+    {
+      "priority": 2,
+      "area": "Trying-on footer",
+      "finding": "Large hanger, item count, status sentence, repeated helper and Reset compete in a narrow footer; current idle repeats the main EQUIPPED action.",
+      "action": "Use single-line active state: hanger + TRYING ON + RESET. Remove item count and repeated Equip each item to keep it helper from persistent footer. Idle may read YOUR OUTFIT, with Reset absent/disabled when no pending preview. Keep main selected-item action explicit EQUIP PENGUIN/EQUIP HAT/etc.",
+      "targets": {
+        "phone_footer_height_px": [
+          44,
+          48
+        ],
+        "footer_text": "Lilita One navy; preserve readable size and align icon/text ink vertically.",
+        "reset": "At least 44px hit target; stays inside capsule with side gutter.",
+        "semantics": "Reset cancels temporary previews; Equip persists only selected item. Compact copy must not imply one button equips the whole outfit."
+      }
+    }
+  ],
+  "acceptance": [
+    "Compare full desktop reference/current at equal output width; judge card scale, painted gutters, bevel and total blank space before inspecting control bounds.",
+    "Compare idle Penguins, selected Hats and selected Trails on phone, plus one long-name/price case. Require one shared ivory module, full portrait windows and contained end caps.",
+    "No selected coral or icon ink crosses local opaque material edge; separator has clear air above/below.",
+    "No page scrolling introduced at supported common phone sizes; target rectangles at least 44px.",
+    "Use existing source art, fonts and material; no new reference variants needed for this correction."
+  ],
+  "known_sample_differences": [
+    "Reference includes scarf/outfit and three example body choices; current inventory/selected item may differ. Compare composition rather than fixture names/balance.",
+    "Reference desktop has no save-target row, carousel arrows or pagination dots. Existing functional additions must fit compactly; they do not justify oversized gaps."
+  ],
+  "cleanup": "No source, engine, browser, captures or analytics work. Sole write this critique; all evidence preserved."
+}

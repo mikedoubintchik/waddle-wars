@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "assets": {
+    "7c2e0f06951f954d9cd75561b78a2d73071ae553428bc29feebc42b4961e4d13": {
+      "sha256": "c5ee1c0048f0ac385ec5947c5768b0835d1aff585fa1c05f19790b56723fbc3b",
+      "md5": "63d30ab4263b4781181d9a5c2ada5cbd",
+      "bytes": 4530093,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/native12-store-media/ipad-gameplay_0.png",
+      "kind": "screenshot",
+      "set_id": "6165f097-6a61-46ba-b0f4-380cdb0a42c1",
+      "remote_name": "ipad-gameplay_0-c5ee1c0048f0ac385ec5947c5768b0835d1aff585fa1c05f19790b56723fbc3b.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "cae9d7cb-fa91-45af-aa1c-9cbd1f22e575",
+        "b9903f2c-85da-4713-ab55-b5b29e43322f",
+        "42afea37-1529-4bbd-9a9f-5e3757d6cf91",
+        "bfac1b2e-39b2-470c-ad5a-d637c6a7915b"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4530093,
+          "sha256": "c5ee1c0048f0ac385ec5947c5768b0835d1aff585fa1c05f19790b56723fbc3b"
+        }
+      ],
+      "id": "0f000019-668c-85b0-8037-20fe88a45abc",
+      "observation": {
+        "id": "0f000019-668c-85b0-8037-20fe88a45abc",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1793405368
+      }
+    }
+  },
+  "orders": {}
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "paths": [
+        "scripts/ui/runner_hud.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Owner-requested exact challenge component heading/padding/scope-label edit only; shared component validated at both sizes. Unknown paths remain full catalogue."
+    }
+  ]
+}

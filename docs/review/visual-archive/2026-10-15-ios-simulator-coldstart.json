@@ -1,0 +1,164 @@
+{
+  "acceptance": {
+    "limitations": [
+      "Simulator software OpenGL still very slow: approximately4\u20135 seconds per rendered gameplay frame in these observations. No playable frame-rate acceptance.",
+      "Reduced raster sharpness, dynamic shadows disabled and MSAA disabled in this explicit Simulator Debug candidate. Full-quality Simulator launch not accepted.",
+      "Exact stock iOS unsupported-mouse display-server diagnostic retained and independently matched to unchanged baseline; no zero-error claim.",
+      "Host driver caches not erased; this is three new-process launches, including fresh app data and a Simulator reboot.",
+      "No new purchase, restore, outfit-fit or physical-device acceptance in this task.",
+      "Dated67-page web gallery preserved; conservative134 web views remain pending, CURRENT unchanged."
+    ],
+    "native_launches": 3,
+    "native_pause_resume_verified": true,
+    "sha256": "a3f4c539d9457cfa52fe99059bce40290c568a277d6c701b6b7ec94c25fc73b7",
+    "status": "native_simulator_launch_verified_with_rendering_limitations"
+  },
+  "archive": {
+    "bytes": 746916,
+    "drive_id": "1ni3WTt1UDFdwX_X8ZvrtWXkJRdFS75em",
+    "filename": "Waddle-Wars-iOS-Simulator-Coldstart-20261015.zip",
+    "raw_readback_verified": true,
+    "sha256": "f2109a8a726b4f24fe08aa2551405bc596e86320e9e55ed2149a2d9c78953823",
+    "url": "https://drive.google.com/file/d/1ni3WTt1UDFdwX_X8ZvrtWXkJRdFS75em/view"
+  },
+  "content_manifest": {
+    "bytes": 12622,
+    "path": "content-manifest.json",
+    "sha256": "59512232783be3b5d7600a1cb9c5a144721e1f0e0dba3a2102c98e09c12e27af"
+  },
+  "folder": {
+    "drive_id": "1SAUfqDMbfglGngO4uj98nvBfq2sNpp04",
+    "parent_id": "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv",
+    "url": "https://drive.google.com/drive/folders/1SAUfqDMbfglGngO4uj98nvBfq2sNpp04"
+  },
+  "frozen_plan_id": "7e4eb0065187bd54a6a2b5a5bb1b9e11c5120bd5c2db80ca46a8d6e3d22884e3",
+  "media_committed_to_git": false,
+  "predecessor": {
+    "archive_index_drive_id": "1Jbd-leR5tkeJCAPijGEWSNERoFQ8smwp",
+    "archive_index_sha256": "c45f67cd70ce947b4ce2292d8cf3b9acb6fbfdce1673e4031c6fd6c16c63a4cf",
+    "current_drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "current_updated_by_this_supplement": false,
+    "dated_web_gallery_pages": 67,
+    "previous_media_modified_or_deleted": false,
+    "web_refresh_views_pending": 134
+  },
+  "remote_ci_triggered": false,
+  "schema": 1,
+  "scope": "Focused iOS Simulator cold-start source and reviewed evidence supplement; full gallery unchanged.",
+  "snapshot_id": "ios-simulator-coldstart-20261015",
+  "source_files": [
+    {
+      "bytes": 3823,
+      "path": "docs/review/2026-10-15-ios-simulator-cold-start.md",
+      "sha256": "5877d8dc696711a2c6f22027e28fbab294019edde027e49d8c1075a788700a70"
+    },
+    {
+      "bytes": 73658,
+      "path": "scripts/runner/runner_game.gd",
+      "sha256": "b2fa1e94ec7348106125dd2be12d5538d4d144e6e0db481396d4224a4b2a0972"
+    },
+    {
+      "bytes": 47943,
+      "path": "scripts/utilities/scene_router.gd",
+      "sha256": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9"
+    },
+    {
+      "bytes": 5306,
+      "path": "tests/runner_hud_shader_warmup_test.gd",
+      "sha256": "2722147562fe23f95e33b5466d273f5b48be3507194b031c47ad8f85d1250e8d"
+    },
+    {
+      "bytes": 201,
+      "path": "tests/runner_hud_shader_warmup_test.tscn",
+      "sha256": "1577e29d378d4bda4b52d8d76261b4148bf324368a022e70cd12ca5b7ae9716f"
+    },
+    {
+      "bytes": 49083,
+      "path": "tests/runner_platform_tests.gd",
+      "sha256": "e348aedd0d5f7ad1d583c683720ec74e13f02bcdecad68debd9ede25cf11cf31"
+    },
+    {
+      "bytes": 187,
+      "path": "tests/runner_platform_tests.tscn",
+      "sha256": "5a63a70bf6694d84d25315ae9f3f50dac14b2c1053010a811665b1ae63cff1a3"
+    },
+    {
+      "bytes": 43916,
+      "path": "tests/scene_router_recovery_test.gd",
+      "sha256": "f58ed6fd6068ca0db50057ad5f8f3365312d84f303dca733bee792d97b3dc930"
+    },
+    {
+      "bytes": 196,
+      "path": "tests/scene_router_recovery_test.tscn",
+      "sha256": "5c4445555ab5c6a634cfb3e0cec8f9b04139a0a974108f11825eda10625b0387"
+    },
+    {
+      "bytes": 15493,
+      "path": "tools/dev/analyze_ios_native_run.py",
+      "sha256": "08de006476143f97685f7647f861869ae262bf9e80e019d8810b5dfbf0da92b1"
+    },
+    {
+      "bytes": 3103,
+      "path": "tools/dev/ios-simulator-software-raster.md",
+      "sha256": "b5bc253cd8a014688e0803dde81c357892b54dea23580c4ba3fda77c25406eee"
+    },
+    {
+      "bytes": 6291,
+      "path": "tools/dev/ios_simulator_raster_profile.gd",
+      "sha256": "bab73d51dd02de968037befc019eec86cb0228e7f23c6aed0a2a434430063500"
+    },
+    {
+      "bytes": 13732,
+      "path": "tools/dev/prepare_revenuecat_native.py",
+      "sha256": "e82d7136a203f7165801e48f8891237c32292f50bc7aaffe6253a5ae4b8bcc5b"
+    },
+    {
+      "bytes": 10025,
+      "path": "tools/dev/test_analyze_ios_native_run.py",
+      "sha256": "e0fb9508918ceda322c8d9135742673a768657b63da8f93db71f078016947947"
+    },
+    {
+      "bytes": 8486,
+      "path": "tools/dev/test_ios_simulator_raster_profile.gd",
+      "sha256": "5067e1dd221c71e2cd2fcecdc0a3f40ddeb8187989f10ba2a41fc5e831554ec8"
+    },
+    {
+      "bytes": 208,
+      "path": "tools/dev/test_ios_simulator_raster_profile.tscn",
+      "sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523"
+    },
+    {
+      "bytes": 11915,
+      "path": "tools/dev/test_prepare_revenuecat_native.py",
+      "sha256": "aaa7ee6ecf065d0d17db01988c01cc3e80ec7baf3095db062ec9a0199e066b34"
+    }
+  ],
+  "status": "supplement_published_and_raw_readback_verified",
+  "verification": {
+    "acceptance_documents": 1,
+    "complete_remote_receipt_sha256_matched": true,
+    "complete_remote_zip_sha256_matched": true,
+    "final_analysis_documents": 3,
+    "final_original_pngs": 3,
+    "metadata_id_name_mime_size_parent_matched": true,
+    "private_account_save_or_config_included": false,
+    "private_raw_native_logs_included": false,
+    "remote_zip_members_verified": 43,
+    "signed_download_urls_saved": false,
+    "source_files": 17,
+    "validation_groups": [
+      "final-stage",
+      "software-raster-helper-v2",
+      "native-trace-analyzer"
+    ]
+  },
+  "verification_receipt": {
+    "bytes": 9813,
+    "drive_id": "1AQpyQqEAimjrxg8-mjoZI3SUS9vad7W1",
+    "filename": "supplement-verification.json",
+    "raw_readback_verified": true,
+    "sha256": "a989dde520bab1388dfc9633c930a276b8013e0ab6517e35638d57ff87d590df",
+    "url": "https://drive.google.com/file/d/1AQpyQqEAimjrxg8-mjoZI3SUS9vad7W1/view"
+  },
+  "verified_utc": "2026-10-15T15:14:21.569933+00:00"
+}

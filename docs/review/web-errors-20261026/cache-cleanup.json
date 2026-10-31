@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "web-persistent-cache-r1",
+  "status": "cleanup_complete",
+  "plan_identity": "0b7fdeb90c388ee24fed2582b186049b0b26cb631c4719d0b2d774a37d032161",
+  "operations": [],
+  "available_bytes_before": 52609286144,
+  "utc": "2026-10-26T15:53:52.828234+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 52609269760,
+  "actual_available_change_bytes": -16384,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Implement asset-cache bridge; Node regression; local browser cache harness + existing production binary via diagnostic local shell, cold/warm network bytes. No new Godot export or deployment. Stop server and remove regenerable temp only.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

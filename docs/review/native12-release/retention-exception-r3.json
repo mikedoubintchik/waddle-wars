@@ -1,0 +1,37 @@
+{
+  "authorization": "Owner: Yes\u2014keep old builds; finish release",
+  "scope": "One-time native1.2 build52 retain whole old50/51 folders; defer archival retirement",
+  "minimum_reserves_and_all_release_gates_unchanged": true,
+  "schema": 1,
+  "kind": "owner_authorized_retention_deferral",
+  "batches": {
+    "native12-android-b52": {
+      "platform": "android",
+      "current": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-graphics12-production-b52",
+      "roots": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50"
+      ]
+    },
+    "native12-ios-b52": {
+      "platform": "ios",
+      "current": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52",
+      "roots": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50"
+      ]
+    },
+    "native12-ios-b52-r2": {
+      "platform": "ios",
+      "current": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52",
+      "roots": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50"
+      ]
+    },
+    "native12-ios-b52-r3": {
+      "platform": "ios",
+      "current": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52",
+      "roots": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50"
+      ]
+    }
+  }
+}

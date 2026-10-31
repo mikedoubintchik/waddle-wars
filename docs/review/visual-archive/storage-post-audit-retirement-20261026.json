@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "status": "eight_whole_historical_batches_and_native_intermediates_retired",
+  "date": "2026-10-26",
+  "archive_index": {
+    "drive_id": "1h6Bd5gGX8odvH5ifrgr0Lp_o5q2SMHyL",
+    "bytes": 2666147,
+    "sha256": "1665bbe867dcf91ddc5dcc0db8bf7d8eb2f55e65a72e25944e7a57fe7c1b77de",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T14:57:23.315064+00:00",
+    "metadata": {
+      "id": "1h6Bd5gGX8odvH5ifrgr0Lp_o5q2SMHyL",
+      "title": "complete-post-audit-index.json.gz",
+      "mime_type": "application/gzip",
+      "size": "2666147",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T14:57:03.590Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    "name": "complete-post-audit-index.json.gz",
+    "format": "gzip",
+    "decoded_index": {
+      "name": "complete-post-audit-index.json",
+      "bytes": 22186537,
+      "sha256": "edeb99aaa67ae45a996a46ec7c01262480bad679d8d4f1a2a338b8f032e7ab68",
+      "local_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/complete-post-audit-index.json"
+    }
+  },
+  "manifest": {
+    "drive_id": "1kM-YhIu7gdwsRWZqQ4myaF0Mfd7xbyO1",
+    "bytes": 1320798,
+    "sha256": "5e19140162c36213514c8b977c3be31ae546ebb28f7b4e31a408fef883e0bd0d",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T14:57:29.866541+00:00",
+    "metadata": {
+      "id": "1kM-YhIu7gdwsRWZqQ4myaF0Mfd7xbyO1",
+      "title": "complete-post-audit-manifest.json.gz",
+      "mime_type": "application/gzip",
+      "size": "1320798",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T14:57:06.756Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 50317,
+    "sha256": "118ee1b97f9f57187a1f614f691e9b65e021510a9f493a7b45d36250b327d7d0",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T14:58:26.360949+00:00",
+    "metadata": {
+      "id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "title": "CURRENT \u2014 Waddle Wars Comparisons.md",
+      "mime_type": "text/markdown",
+      "size": "50317",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T14:58:23.730Z",
+      "parent_ids": [
+        "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "preservation_gate": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/final-preservation-gate.json",
+  "native_cleanup_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-retirement.json",
+  "human_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/CLEANUP-RECEIPT.md",
+  "required_inherited_provider_identities": 224,
+  "new_verified_payload_ZIPs": 71,
+  "no_full_backup_or_new_QA_acceptance": true,
+  "result": {
+    "status": "complete_eight_whole_historical_batches_retired",
+    "utc": "2026-10-26T15:17:02.436199+00:00",
+    "roots": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/project",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate/project",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/nav-wardrobe-insets-20261023",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-playtest-fixes-20261023",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022"
+    ],
+    "regular_files_deleted": 13530,
+    "links_unlinked_without_target_traversal": 0,
+    "small_records_moved": 154,
+    "logical_regular_bytes_deleted": 3385661868,
+    "available_bytes_before": 48832585728,
+    "available_bytes_after": 51893551104,
+    "actual_available_change_bytes": 3060965376,
+    "measurement_note": "Actual filesystem availability delta; concurrent unrelated work can affect it. Logical APFS sizes are not physical savings.",
+    "operations": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/final-operations.jsonl",
+    "protected_paths": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/.godot",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/gradle-user/caches",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-current-b51/project/.godot",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/project/.godot",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-reference-fit/export-r4",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-reference-fit/export-r3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate/build",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/build",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-rollout-20261023"
+    ],
+    "current_catalogues_after": {
+      "status": "unchanged_identity_and_membership",
+      "nodes_checked": 3423,
+      "catalogues": [
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery"
+      ]
+    },
+    "retained_active_reference_native51_store_nodes": 5998,
+    "source_deletions_after": [
+      {
+        "worktree": "/Users/ninja/Fun/waddle-wars",
+        "new_tracked_deletions": []
+      },
+      {
+        "worktree": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+        "new_tracked_deletions": []
+      },
+      {
+        "worktree": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "new_tracked_deletions": []
+      }
+    ],
+    "index_sha256": "edeb99aaa67ae45a996a46ec7c01262480bad679d8d4f1a2a338b8f032e7ab68",
+    "CURRENT_sha256": "118ee1b97f9f57187a1f614f691e9b65e021510a9f493a7b45d36250b327d7d0",
+    "symbolic_links": "Selected trees were symlink-free; no linked target traversal or deletion."
+  },
+  "native_result": {
+    "schema": 1,
+    "status": "complete_authorized_native_post_audit_cleanup",
+    "completed_utc": "2026-10-26T14:41:55.025793+00:00",
+    "regular_files_removed": 5680,
+    "logical_bytes_removed": 3241497909,
+    "available_before_first_stage_bytes": 47452856320,
+    "available_after_final_stage_bytes": 51386695680,
+    "native_run_net_available_change_bytes": 3933839360,
+    "sum_of_immediate_deletion_interval_net_gains_bytes": 3051069440,
+    "measurement": "Actual statvfs available blocks, not folder sizes. Intervening QA/system allocations/frees affect full-run net; parent full-task before/after is authoritative for overall recovery.",
+    "stages": [
+      {
+        "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-ipa-retirement.json",
+        "status": "complete_two_verified_expanded_IPA_copies_retired",
+        "logical_bytes_removed": 1017866997,
+        "free_before_bytes": 47452856320,
+        "free_after_bytes": 48471113728,
+        "net_available_gain_bytes": 1018257408
+      },
+      {
+        "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-cache-retirement.json",
+        "status": "complete_proven_native_cache_intermediate_retirement",
+        "logical_bytes_removed": 2141439430,
+        "free_before_bytes": 49458339840,
+        "free_after_bytes": 51408973824,
+        "net_available_gain_bytes": 1950633984
+      },
+      {
+        "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-base-retirement.json",
+        "status": "complete_previously_blocked_baseZIP_retired_after_targeted_name_normalization_proof",
+        "logical_bytes_removed": 82191482,
+        "free_before_bytes": 51304517632,
+        "free_after_bytes": 51386695680,
+        "net_available_gain_bytes": 82178048
+      }
+    ],
+    "exact_deleted_IPA_verification_roots": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification/unpacked",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-verification/unpacked"
+    ],
+    "cache_and_intermediate_plan": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-cache-plan.json",
+    "exact_journals": [
+      "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/ipa-verification-retirement-ops.jsonl",
+      "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-cache-ops.jsonl",
+      "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-base-ops.jsonl"
+    ],
+    "remaining_native_holds": [
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/DerivedData/ModuleCache.noindex",
+        "reason": "Retained as useful warm iOS compiler cache; current51 archive ModuleCache absent. This is a cache-specific hold, not whole fallback-root exemption."
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app",
+        "reason": "Preserve signing/log/link material"
+      }
+    ],
+    "resolved_targeted_blocker": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsCommerceRegistration41/project/android/build/build/intermediates/module_bundle/standardRelease/buildStandardReleasePreBundle/base.zip",
+      "resolution": "Every actual uncompressed member SHA matched retained canonical signed AAB. One prior name mismatch was only a double slash: root/META-INF//version-control-info.textproto maps to base/root/META-INF/version-control-info.textproto with identical46-byte content. Generated ZIP container may be regenerated; no claim of identical outer archive bytes.",
+      "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/post-audit-cleanup-20261026/native-base-retirement.json"
+    },
+    "current51_warm_Gradle_cache_preserved": true,
+    "fallback50_native_source_and_canonical_artifacts_preserved": true,
+    "iOS50_ModuleCache_preserved_until_current51_compiler_warm_cache_exists": true,
+    "canonical_signed_releases_xcarchives_IPAs_AABs_canonical_dSYMs_source_code_signing_and_state_preserved": true,
+    "canonical_batch_lock_used_for_every_deletion_stage": true,
+    "no_further_native_inventory_or_work_pending": true,
+    "Drive_changes": false,
+    "replacement_backups": false
+  },
+  "actual_space": {
+    "available_before_bytes": 47269203968,
+    "available_after_bytes": 51640582144,
+    "net_available_change_bytes": 4371378176,
+    "method": "statvfs f_bavail * f_frsize. Whole-pass net includes concurrent live builds and APFS accounting; phase windows/logical sizes must not be added as exclusive physical gains."
+  },
+  "native_preservation_receipts": {
+    "drive_id": "14FjsjaHK-x3wtVRCHMlZ8FwOsqKJ8NEH",
+    "bytes": 1365683,
+    "sha256": "2c0a087e9dd8527fb26409a78d38030b8927e0d06dc0051b349dfc2f4e98cb94",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T15:21:23.571487+00:00",
+    "metadata": {
+      "id": "14FjsjaHK-x3wtVRCHMlZ8FwOsqKJ8NEH",
+      "title": "post-audit-native-preservation-receipts.zip",
+      "mime_type": "application/zip",
+      "size": "1365683",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T15:21:18.997Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "final_receipts": {
+    "status": "final_receipts_archived_and_full_raw_readback_verified",
+    "utc": "2026-10-26T15:26:41.576512+00:00",
+    "human": {
+      "drive_id": "1S9f02azS6rk5fe_GUOjzN2BTbUEEOIcE",
+      "bytes": 3632,
+      "sha256": "11b6ef799e1b83fb2b0d205e0fab85f33329ad0dcc18adb04df72a367db1c757",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T15:26:34.863825+00:00",
+      "metadata": {
+        "id": "1S9f02azS6rk5fe_GUOjzN2BTbUEEOIcE",
+        "title": "post-audit-CLEANUP-RECEIPT.md",
+        "mime_type": "text/markdown",
+        "size": "3632",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T15:25:51.797Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    },
+    "json": {
+      "drive_id": "1AeZTOkhcmudpIunGO-zyQ0CinqxY6RNq",
+      "bytes": 16834,
+      "sha256": "d44afe28adb70c8d6496ebcc0860f4d59b1b00f2e360f39bd06f1f7260241029",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T15:26:36.690855+00:00",
+      "metadata": {
+        "id": "1AeZTOkhcmudpIunGO-zyQ0CinqxY6RNq",
+        "title": "post-audit-FINAL-CLEANUP-RECEIPT.json",
+        "mime_type": "application/json",
+        "size": "16834",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T15:25:53.857Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    },
+    "operations": {
+      "drive_id": "1uW35rv4ZeVrlLVuOy5YijCYF-WqjjbeX",
+      "bytes": 1986560,
+      "sha256": "44db2f3bf930c16c57676d942b23bccf5d3de2b769e96e1a7a58538ef17f080a",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T15:26:41.514366+00:00",
+      "metadata": {
+        "id": "1uW35rv4ZeVrlLVuOy5YijCYF-WqjjbeX",
+        "title": "post-audit-EXACT-CLEANUP-OPERATIONS.jsonl.gz",
+        "mime_type": "application/gzip",
+        "size": "1986560",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T15:25:56.477Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    }
+  }
+}

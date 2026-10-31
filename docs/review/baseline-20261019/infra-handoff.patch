@@ -1,0 +1,386 @@
+diff --git a/docs/cloudflare-monitor-fix-2026-10-15.md b/docs/cloudflare-monitor-fix-2026-10-15.md
+new file mode 100644
+--- /dev/null
++++ b/docs/cloudflare-monitor-fix-2026-10-15.md
+@@ -0,0 +1,91 @@
++# Leaderboard monitor routing fix — October 15, 2026
++
++## Cause and reproduction
++
++The web Worker's five-minute cron used global `fetch()` to call the
++same-account `waddle-wars-leaderboard.ninjaconsultingllc.workers.dev` hostname.
++Cloudflare rejected that Worker-to-Worker request with **HTTP 404**,
++`Content-Type: text/plain; charset=UTF-8`, body **`error code: 1042\n`**.
++The public endpoint returned HTTP 200 with valid leaderboard entries. The
++original monitor discarded the upstream status/body, so all failures appeared
++as `monitor: leaderboard_unavailable`.
++
++Reproduced in an isolated Cloudflare remote-development preview with the same
++compatibility date (`2026-01-01`) and request URL, User-Agent, and timeout.
++Adding `global_fetch_strictly_public` alone still returned 1042. An explicit
++`LEADERBOARD` service binding to the production leaderboard returned HTTP 200,
++`application/json`, and a valid `entries` array.
++
++Cloudflare documents this routing restriction under
++[Worker to Worker communication](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#worker-to-worker-communication).
++
++## Correction
++
++- Bind `LEADERBOARD` to `waddle-wars-leaderboard` in `web-host/wrangler.toml`.
++- Call `env.LEADERBOARD.fetch()` with the existing read-only query.
++- Preserve the eight-second timeout, R2 probes, error alert codes and cron.
++- Include fixed failure reasons and HTTP status in failure logs, without
++  recording response bodies, account data, or exception messages.
++- Fail visibly when the service binding is absent.
++
++The cron now checks the production leaderboard handler and D1 through the
++binding. Public DNS, TLS, and edge routing remain separate incident/deployment
++checks. No leaderboard deployment, database migration, game export, R2 media
++upload, or alert-policy change was performed.
++
++## Local validation and deployment
++
++No `.github/workflows` directory exists in this checkout. Applicable gates for
++this monitoring-only change:
++
++| Check | Result |
++| --- | --- |
++| `node --test web-host/src/*.test.mjs` | 29 passed; 0 failed, skipped, or canceled |
++| Wrangler deploy dry-run, production web config | Passed; expected `LEADERBOARD` binding present |
++| Wrangler local runtime with local R2 fixtures and bound leaderboard fixture | Health HTTP 200; `/__scheduled` HTTP 200, `Ran scheduled event`; no monitor errors |
++| `git diff --check -- web-host` | Passed |
++| Production baseline vs pre-edit local bundle | Byte-identical |
++| Candidate bundle diff vs production baseline | Scheduled monitor only |
++| Config comparison | Existing bindings, variables, compatibility settings preserved |
++
++An auxiliary direct-Miniflare harness failed to initialize and was replaced
++by the successful Wrangler local-runtime check; it is not counted as a pass.
++An extra predeployment baseline comparison had a multipart-name parser error;
++the shell continued into the already locally validated deployment. Postdeploy
++version-history readback confirmed the predecessor was the expected baseline,
++and source/settings readback verified the exact intended deployment.
++
++- Prior production version: `d6a126d0-d0e9-4212-9d11-1a7033551ef6`.
++- New production version: `733f9c4f-d317-4a6d-84e9-b62d39b0a57b`, 100%.
++- Deployment timestamp: `2026-10-15T19:48:48.351144Z` (3:48 PM ET).
++- Tested/deployed bundle SHA256:
++  `32c154f97b8401bfd41d942b48141d393bffafd4c2247bb434b68978398362a9`.
++- Source/config fingerprint:
++  `829b763686770bfddd136538c08e33faf02cec0bdbf6161c04903c345a3cb323`.
++- Deployed source was downloaded and compared byte-for-byte with tested bundle.
++- Existing bindings, secrets, variables and compatibility settings were verified
++  unchanged; the production `LEADERBOARD` binding was verified present.
++- No Git push, PR, or remote CI run.
++
++Postdeploy public checks: homepage HTTP 200; health HTTP 200 with `ok: true`;
++public leaderboard HTTP 200 with valid entries.
++
++## Production cron verification
++
++Two consecutive five-minute invocations of the deployed version passed:
++
++| Invocation timestamp (UTC / ET) | Outcome | Logs | Exceptions | Wall time |
++| --- | --- | --- | --- | --- |
++| `2026-10-15T19:50:45.015Z` / 3:50:45 PM ET | `ok` | 0 | 0 | 665 ms |
++| `2026-10-15T19:55:44.310Z` / 3:55:44 PM ET | `ok` | 0 | 0 | 593 ms |
++
++Both identify script version `733f9c4f-d317-4a6d-84e9-b62d39b0a57b`.
++Their scheduled timestamps differ by exactly 300,000 ms. The sanitized
++[verification receipt](cloudflare-monitor-fix-2026-10-15.receipt.json) preserves
++version, scheduled and invocation timestamps, outcome, empty log/exception
++arrays, runtime duration, source hashes, and local test counts. Verification
++complete. No ongoing monitoring automation was created.
++
++Local detailed build/test/deployment and tail evidence:
++`/tmp/waddle-monitor-20261015/`. Temporary raw data is not a durable archive;
++the final sanitized cron receipt belongs beside this document.
+diff --git a/docs/cloudflare-monitor-fix-2026-10-15.receipt.json b/docs/cloudflare-monitor-fix-2026-10-15.receipt.json
+new file mode 100644
+--- /dev/null
++++ b/docs/cloudflare-monitor-fix-2026-10-15.receipt.json
+@@ -0,0 +1,52 @@
++{
++  "bundle_sha256": "32c154f97b8401bfd41d942b48141d393bffafd4c2247bb434b68978398362a9",
++  "source_sha256": {
++    "web-host/wrangler.toml": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
++    "web-host/src/worker.js": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
++    "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
++    "web-host/src/telemetry.js": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6"
++  },
++  "source_config_fingerprint": "829b763686770bfddd136538c08e33faf02cec0bdbf6161c04903c345a3cb323",
++  "baseline_version": "d6a126d0-d0e9-4212-9d11-1a7033551ef6",
++  "deployed_version": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b",
++  "local_tests": {
++    "passed": 29,
++    "failed": 0,
++    "skipped": 0,
++    "cancelled": 0
++  },
++  "scheduled_invocations": [
++    {
++      "outcome": "ok",
++      "event": {
++        "cron": "*/5 * * * *",
++        "scheduledTime": 1792093842000
++      },
++      "eventTimestamp": 1792093845015,
++      "logs": [],
++      "exceptions": [],
++      "scriptVersion": {
++        "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
++      },
++      "cpuTime": 1,
++      "wallTime": 665
++    },
++    {
++      "outcome": "ok",
++      "event": {
++        "cron": "*/5 * * * *",
++        "scheduledTime": 1792094142000
++      },
++      "eventTimestamp": 1792094144310,
++      "logs": [],
++      "exceptions": [],
++      "scriptVersion": {
++        "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
++      },
++      "cpuTime": 1,
++      "wallTime": 593
++    }
++  ],
++  "verification_complete": true,
++  "verified_at": "2026-10-15T19:56:10.548026+00:00"
++}
+diff --git a/web-host/MONITORING.md b/web-host/MONITORING.md
+--- a/web-host/MONITORING.md
++++ b/web-host/MONITORING.md
+@@ -13,7 +13,8 @@
+   fixed operational errors. Cloudflare's plan retention and allowance apply.
+   Revisit sampling if daily logs approach the included allowance.
+ - Every five minutes: scheduled web Worker checks the two R2 entry documents
+-  and performs a read-only public leaderboard query (which exercises D1).
++  and performs a read-only leaderboard query through the `LEADERBOARD` service
++  binding (which exercises the production Worker and D1).
+ 
+ Native game analytics remain off until native privacy and store disclosures
+ are updated and a reviewed mobile build is released. Browser gameplay events
+@@ -28,6 +29,24 @@
+ failures log `monitor: web_entries_unavailable`, `monitor: web_r2_unavailable`,
+ or `monitor: leaderboard_unavailable` with no response data. The alert depends
+ on Workers Logs remaining enabled.
++
++The leaderboard probe requires the `LEADERBOARD` service binding to
++`waddle-wars-leaderboard`. Cloudflare rejects a global fetch to this same-account
++`workers.dev` URL with HTTP 404 and `error code: 1042`, even while public clients
++receive HTTP 200. The routing flag `global_fetch_strictly_public` alone also
++returned 1042 in the diagnostic preview; use the explicit binding. The cron
++checks the production leaderboard handler and D1; it does not verify public
++DNS/TLS/edge routing. Check the public endpoint separately during incident
++response and deployment verification.
++Leaderboard failures include a fixed `reason` (`binding_missing`, `http_status`,
++`invalid_json`, `invalid_entries`, or `fetch_failed`) and HTTP status when
++available. Response bodies and exception messages remain excluded from logs.
++
++Before a monitoring-only Worker deployment, run
++`node --test web-host/src/*.test.mjs` and a Wrangler dry-run with
++`web-host/wrangler.toml`. Deploy only that Worker; no game export, R2 upload,
++or leaderboard deployment is needed. Verify the public endpoints and at least
++two consecutive production scheduled invocations with no monitor errors.
+ 
+ When alerted: check [web health](https://play.waddlewars.io/api/health),
+ [public leaderboard](https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard?mode=runner&course=runner&limit=1),
+diff --git a/web-host/src/monitoring.test.mjs b/web-host/src/monitoring.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/web-host/src/monitoring.test.mjs
+@@ -0,0 +1,94 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import worker from './worker.js';
++
++function probe(t, fetchResponse, site = { head: async () => ({ size: 1 }) }) {
++  const errors = [];
++  const requests = [];
++  t.mock.method(console, 'error', (...args) => errors.push(args));
++  t.mock.method(globalThis, 'fetch', () => { assert.fail('probe must use its service binding, not global fetch'); });
++  const leaderboard = { fetch: async (...args) => {
++    requests.push(args);
++    if (fetchResponse instanceof Error) throw fetchResponse;
++    return fetchResponse;
++  } };
++  return { errors, requests, run: () => worker.scheduled({}, { SITE: site, LEADERBOARD: leaderboard }) };
++}
++
++test('deployed configuration binds the production leaderboard service', () => {
++  const config = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
++  assert.match(config, /\[\[services\]\]\s+binding = "LEADERBOARD"\s+service = "waddle-wars-leaderboard"/,
++    'The cron needs an explicit binding; global fetch reproduces HTTP 404 / error 1042');
++});
++
++test('scheduled probe checks both entry documents and the D1-backed leaderboard through its binding', async t => {
++  const keys = [];
++  const p = probe(t, Response.json({ entries: [] }), {
++    head: async key => { keys.push(key); return { size: 1 }; },
++  });
++  await p.run();
++  assert.deepEqual(keys, ['oauth-home.html', 'index.html']);
++  assert.deepEqual(p.errors, []);
++  assert.equal(p.requests.length, 1);
++  const [url, options] = p.requests[0];
++  assert.equal(url, 'https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard?mode=runner&course=runner&limit=1');
++  assert.equal(options.headers['User-Agent'], 'WaddleWarsHealth/1');
++  assert.ok(options.signal instanceof AbortSignal);
++  assert.equal(options.signal.aborted, false);
++});
++
++test('missing service binding alerts instead of silently skipping the database check', async t => {
++  const p = probe(t, Response.json({ entries: [] }));
++  await worker.scheduled({}, { SITE: { head: async () => ({ size: 1 }) } });
++  assert.deepEqual(p.errors, [['monitor: leaderboard_unavailable', { reason: 'binding_missing' }]]);
++  assert.equal(p.requests.length, 0);
++});
++
++test('edge errors retain the alert code and HTTP status without logging response contents', async t => {
++  const p = probe(t, new Response('error code: 1042\nprivate upstream response', { status: 404 }));
++  await p.run();
++  assert.deepEqual(p.errors, [['monitor: leaderboard_unavailable', { reason: 'http_status', status: 404 }]]);
++});
++
++test('invalid JSON remains an alert with a distinct safe reason', async t => {
++  const p = probe(t, new Response('private non-JSON response'));
++  await p.run();
++  assert.deepEqual(p.errors, [['monitor: leaderboard_unavailable', { reason: 'invalid_json' }]]);
++});
++
++test('HTTP success without leaderboard entries remains an alert', async t => {
++  for (const body of [null, {}, { entries: {} }]) {
++    const p = probe(t, Response.json(body));
++    await p.run();
++    assert.deepEqual(p.errors, [['monitor: leaderboard_unavailable', { reason: 'invalid_entries' }]]);
++    t.mock.restoreAll();
++  }
++});
++
++test('network exceptions and timeouts do not leak error details into logs', async t => {
++  for (const failure of [new Error('private connection details'), new DOMException('private timeout details', 'TimeoutError')]) {
++    const p = probe(t, failure);
++    await p.run();
++    assert.deepEqual(p.errors, [['monitor: leaderboard_unavailable', { reason: 'fetch_failed' }]]);
++    t.mock.restoreAll();
++  }
++});
++
++test('missing R2 entries still alert and do not skip the leaderboard check', async t => {
++  const p = probe(t, Response.json({ entries: [] }), { head: async () => null });
++  await p.run();
++  assert.deepEqual(p.errors, [['monitor: web_entries_unavailable']]);
++  assert.equal(p.requests.length, 1);
++});
++
++test('R2 exceptions and leaderboard failures produce independent alerts', async t => {
++  const p = probe(t, new Response('unavailable', { status: 503 }), {
++    head: async () => { throw new Error('private R2 details'); },
++  });
++  await p.run();
++  assert.deepEqual(p.errors, [
++    ['monitor: web_r2_unavailable'],
++    ['monitor: leaderboard_unavailable', { reason: 'http_status', status: 503 }],
++  ]);
++});
+diff --git a/web-host/src/telemetry.test.mjs b/web-host/src/telemetry.test.mjs
+--- a/web-host/src/telemetry.test.mjs
++++ b/web-host/src/telemetry.test.mjs
+@@ -64,15 +64,14 @@
+   finally { console.error = old; }
+ });
+ 
+-test('scheduled monitor checks web entries and live leaderboard query', async () => {
++test('scheduled monitor checks web entries and bound leaderboard query', async () => {
+   const f = fixture();
+-  const originalFetch = globalThis.fetch;
+   const originalError = console.error;
+   const calls = [], errors = [];
+-  globalThis.fetch = async url => {
++  f.env.LEADERBOARD = { fetch: async url => {
+     calls.push(url);
+     return new Response(JSON.stringify({ entries: [] }), { status: 200 });
+-  };
++  } };
+   console.error = message => errors.push(message);
+   try {
+     await worker.scheduled({}, f.env);
+@@ -80,8 +79,8 @@
+     assert.match(calls[0], /\/api\/leaderboard\?mode=runner/);
+     assert.deepEqual(errors, []);
+     f.env.SITE.head = async () => null;
+-    globalThis.fetch = async () => new Response('{}', { status: 503 });
++    f.env.LEADERBOARD.fetch = async () => new Response('{}', { status: 503 });
+     await worker.scheduled({}, f.env);
+     assert.deepEqual(errors, ['monitor: web_entries_unavailable', 'monitor: leaderboard_unavailable']);
+-  } finally { globalThis.fetch = originalFetch; console.error = originalError; }
++  } finally { console.error = originalError; }
+ });
+diff --git a/web-host/src/worker.js b/web-host/src/worker.js
+--- a/web-host/src/worker.js
++++ b/web-host/src/worker.js
+@@ -155,22 +155,39 @@
+ export default {
+   async scheduled(_event, env) {
+     // One small probe every five minutes checks both delivery and the public
+-    // leaderboard's database query. Alert rules watch these fixed error codes.
++    // leaderboard's database query. Use a service binding: global fetch to the
++    // same-account workers.dev hostname fails at the edge with error 1042.
++    // Alert rules watch these fixed error codes.
+     try {
+       const [home, game] = await Promise.all([
+         env.SITE.head('oauth-home.html'), env.SITE.head('index.html'),
+       ]);
+       if (!home || !game) console.error('monitor: web_entries_unavailable');
+     } catch { console.error('monitor: web_r2_unavailable'); }
++    if (!env.LEADERBOARD) {
++      console.error('monitor: leaderboard_unavailable', { reason: 'binding_missing' });
++      return;
++    }
+     try {
+-      const response = await fetch('https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard?mode=runner&course=runner&limit=1', {
++      const response = await env.LEADERBOARD.fetch('https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard?mode=runner&course=runner&limit=1', {
+         headers: { 'User-Agent': 'WaddleWarsHealth/1' },
+         signal: AbortSignal.timeout(8000),
+       });
+-      if (!response.ok || !Array.isArray((await response.json()).entries)) {
+-        console.error('monitor: leaderboard_unavailable');
++      if (!response.ok) {
++        console.error('monitor: leaderboard_unavailable', { reason: 'http_status', status: response.status });
++        await response.body?.cancel();
++      } else {
++        let body;
++        try { body = await response.json(); }
++        catch {
++          console.error('monitor: leaderboard_unavailable', { reason: 'invalid_json' });
++          return;
++        }
++        if (!Array.isArray(body?.entries)) {
++          console.error('monitor: leaderboard_unavailable', { reason: 'invalid_entries' });
++        }
+       }
+-    } catch { console.error('monitor: leaderboard_unavailable'); }
++    } catch { console.error('monitor: leaderboard_unavailable', { reason: 'fetch_failed' }); }
+   },
+   async fetch(request, env) {
+     const url = new URL(request.url);
+diff --git a/web-host/wrangler.toml b/web-host/wrangler.toml
+--- a/web-host/wrangler.toml
++++ b/web-host/wrangler.toml
+@@ -10,6 +10,11 @@
+ 
+ [triggers]
+ crons = ["*/5 * * * *"]
++
++# Same-account workers.dev URLs cannot be called with global fetch (1042).
++[[services]]
++binding = "LEADERBOARD"
++service = "waddle-wars-leaderboard"
+ 
+ [[analytics_engine_datasets]]
+ binding = "GAME_EVENTS"

@@ -1,0 +1,295 @@
+{
+  "checked_at": "2026-10-26T17:09:31.100892+00:00",
+  "removed_regenerable_edit_parts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-02.mp4",
+      "bytes": 297629,
+      "sha256": "324b636c5b9aee93c067798e1d58ad4de467edeab64d9bffd93e52231343cf4a"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-03.mp4",
+      "bytes": 272732,
+      "sha256": "26a254030a7f04de7b0e25bece204755568d40a204972af8c5c85cc08db118ba"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-card.mp4",
+      "bytes": 116229,
+      "sha256": "462c5cd58c37feab380557f01f482328d07414a0e1d92334a62b5b4876a7bce0"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-01.mp4",
+      "bytes": 275478,
+      "sha256": "a147920929bdb06f2578b96d2481e055a05156e43466425b003bfc37b5c6a2dc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-00.mp4",
+      "bytes": 3829519,
+      "sha256": "4326dc64b96ee1f3345aa01497f543cd0c13f4942d03425febef5b4a47c586cb"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/10-Todays-trail-02.mp4",
+      "bytes": 2183841,
+      "sha256": "468d08fbd3a4ac2f2fe2c5dd74ab10da0240cabf4f77edf3f77ae11dd1f3ba2f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/11-Title-to-trouble-02.mp4",
+      "bytes": 4470060,
+      "sha256": "380592249944338d1202f8b5b7f411d770b6628832aecf25465d4793da242fb6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-04.mp4",
+      "bytes": 262183,
+      "sha256": "7b130b2f50f05da6519f66ee60c32371bd70aaf9b736162b493039cb557e7b5e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/10-Todays-trail-03.mp4",
+      "bytes": 158971,
+      "sha256": "3474533007a6d630050ef1feb4a299f0ab2797ab55582b4558ef5450eeb9c4b5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-05.mp4",
+      "bytes": 5164159,
+      "sha256": "c39ca82981c001f27592eb3365fc12ceafd895e6cad1a8089fa3605eaedb2f2d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-07.mp4",
+      "bytes": 9206085,
+      "sha256": "c8c559e86477bfb27eb07b57f022e23a487d3b2fe733a61ab5ffa86291351374"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-08.mp4",
+      "bytes": 165015,
+      "sha256": "f43831535d5c57ca41a3c50d1a4ddcfebf475fe2e6852346d3ea68021288701e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/10-Todays-trail-01.mp4",
+      "bytes": 4709451,
+      "sha256": "dd13c2ab22eba351bf70cc754dba01476f874ee0013c96ca274444ff90be822c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/11-Title-to-trouble-01.mp4",
+      "bytes": 166678,
+      "sha256": "7f0b2fc914ec18df8879154721893590c848425285ee311317b76322451aec78"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-09.mp4",
+      "bytes": 3534022,
+      "sha256": "bf836942b2b7d63b4008b2edac0d4517280b5dd0364148433d8bf684d8b1c222"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-landscape-06.mp4",
+      "bytes": 279544,
+      "sha256": "a7ade89744bc250df9a610a9461bee4973d86169db683dbbe21b5cf0551611f3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/11-Title-to-trouble-00.mp4",
+      "bytes": 298142,
+      "sha256": "cd804657500e9be45e6f80e4d28d1ce9babc49c7e041055adcb1d97292d7d8f8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/10-Todays-trail-00.mp4",
+      "bytes": 165046,
+      "sha256": "051d0fe35e456faf4de48840636f7f6f09252c98daeb6fac10df29d55e8fab19"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/08-Getting-ready-00.mp4",
+      "bytes": 143650,
+      "sha256": "93fef67d6c5a51988307901455ac0d3f4d16aaabc2bed101d72638c255ee1411"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/08-Getting-ready-01.mp4",
+      "bytes": 145934,
+      "sha256": "0a0f5f8bba83bc87c8847cd645f34ada0b2168c11cb965bedbadccff0858122c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/08-Getting-ready-03.mp4",
+      "bytes": 143414,
+      "sha256": "262a75c266ad92cf0ee77e5d207fa571e8ecfca606e0762c7cde2ca50fe57054"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/07-703-metres-01.mp4",
+      "bytes": 107090,
+      "sha256": "409d6f6056887ad21c6c3b40244b9848771be5183a2bf2abe79670162ec01871"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/07-703-metres-00.mp4",
+      "bytes": 2513604,
+      "sha256": "7def98b14c6f6047a716fde927652566e9262d30abb986bdf089281852196730"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/08-Getting-ready-02.mp4",
+      "bytes": 145950,
+      "sha256": "8ab46e1f52c29315b11445d2e764dac016d1ff0d082a6cbf79aef80fb4e93cae"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/08-Getting-ready-04.mp4",
+      "bytes": 2777708,
+      "sha256": "b4b23fa7f276bfab27fc9f5c7b57aa19a61556dfc800c7389938152204fa74d5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/12-Beat-the-last-run-01.mp4",
+      "bytes": 3649760,
+      "sha256": "bf330bf707e00a88d0205f9020d3a2537766919fda4ed2dc047972d502e866eb"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/12-Beat-the-last-run-00.mp4",
+      "bytes": 115099,
+      "sha256": "c453a643d8c41f135e7edf8a15368db9521090be16e5bd9d0a67d29953f2ad3e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/12-Beat-the-last-run-02.mp4",
+      "bytes": 162398,
+      "sha256": "a1d9c48d01c442f4481d540a61e543397c66dff41ece6a98fee099be9ff872c2"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/05-No-fish-challenge-00.mp4",
+      "bytes": 2563420,
+      "sha256": "2d1e3fdc3359081565cefb1b5bdc9b82f464374630a440ba433c417730f793ea"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/05-No-fish-challenge-01.mp4",
+      "bytes": 2176055,
+      "sha256": "2368a22cf3b62ac5865527563dc3b20aef838002ec59f9e3baa37f0ba56f07c6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-card.mp4",
+      "bytes": 71297,
+      "sha256": "4d9d737b1bd645432b42564b5d203ec6482df1cd22abb843fb49331b65bd6dd3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/04-Finally-got-it-01.mp4",
+      "bytes": 1034587,
+      "sha256": "3726570706f7568d58a1519da3dd62ccb6ec05ba32346533f1b8d721d59ba20b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/09-One-more-mission-02.mp4",
+      "bytes": 3744901,
+      "sha256": "fbb51dff97801371950512eff2785086f180c6afd62cea63fed73155d2af44e2"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-04.mp4",
+      "bytes": 145657,
+      "sha256": "8a0ea8e2f7fa99767aae682af040d4f6b21e44935b5195060309d77c572e7233"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/06-That-slide-00.mp4",
+      "bytes": 1828530,
+      "sha256": "65feba7e46bd21d96c762515230a129c1f983f7267925d7e8fcc17642baf4b46"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/06-That-slide-01.mp4",
+      "bytes": 1442151,
+      "sha256": "1d0a5753179fc045e0e74dbd9a27b73d0ef3f210e58d7300eda827a10b817404"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-05.mp4",
+      "bytes": 2549657,
+      "sha256": "85f3c11930b0ca1ece4fe76f4a7fd482a4431b255af70e92840329602300285c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/04-Finally-got-it-00.mp4",
+      "bytes": 1735756,
+      "sha256": "f35fadc1d64bee39cacf883246faf2b3420ecd95498bb30783a6738b321caf72"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/04-Finally-got-it-02.mp4",
+      "bytes": 2297294,
+      "sha256": "87def027357e66218982ace4f0d5fd0a743d299c9d00668b65cfeea811a06d1d"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/09-One-more-mission-01.mp4",
+      "bytes": 2674097,
+      "sha256": "75141bd96880e5944161fa1e159d76606188d4a285a9761038909ea3275efaf5"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-07.mp4",
+      "bytes": 1285104,
+      "sha256": "7adc40effe6bcfa780d4e2026e5acc051fb6ed716a42569cba8ccf1c9c76e380"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-06.mp4",
+      "bytes": 2044659,
+      "sha256": "109cb3c759a20e0b8a1a70612cac44a18253a707b1bfb948aaae0796ee3e8b62"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/09-One-more-mission-00.mp4",
+      "bytes": 162736,
+      "sha256": "21c662e16533c7ce321c077976803ec36d0aa799d48cb17c4e47e1ea0111ec81"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/02-One-heart-left-02.mp4",
+      "bytes": 158936,
+      "sha256": "eafbcfbc247baa63270f28a1190f6365af1a8087ac9c548cd1dbc82e53fb9925"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-02.mp4",
+      "bytes": 165941,
+      "sha256": "1a77b41e43496a0e5eeee9af2f387e27664177ed43da751289339136f4991c58"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/03-Left-middle-or-right-02.mp4",
+      "bytes": 2498209,
+      "sha256": "f58c1942b6f8c48ee7c7507f224788542d80d690e3d3c3c5c48254ade9f29b01"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/01-Should-have-stayed-right-00.mp4",
+      "bytes": 2616639,
+      "sha256": "0c32a701eb2dee3f2d95ab17a320a89748ee5801b6991b07619a03500c699742"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/01-Should-have-stayed-right-01.mp4",
+      "bytes": 1894337,
+      "sha256": "5be8332ef5d2150b86c5590249f2cf08364a4968a20446fb2f1041c27e8377b1"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-03.mp4",
+      "bytes": 145169,
+      "sha256": "092a053faaa087b16332b337299dfc55f776d80f37f84c58978bcaff1b79ea09"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/02-One-heart-left-01.mp4",
+      "bytes": 2183841,
+      "sha256": "468d08fbd3a4ac2f2fe2c5dd74ab10da0240cabf4f77edf3f77ae11dd1f3ba2f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-01.mp4",
+      "bytes": 190573,
+      "sha256": "a901b9c67f671916c3b36852e64287cf0ff0d75982a72d2143457beb946f0e23"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/03-Left-middle-or-right-01.mp4",
+      "bytes": 121816,
+      "sha256": "2eeee592ce0699c593f8fd7c6d3640408c73712c3e8c8b2ef423ef97c90abe2c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/01-Should-have-stayed-right-02.mp4",
+      "bytes": 1549054,
+      "sha256": "5faf4138eb6c964ecac1c7ab14c1a8ec0247cd7940d990c54116cf147b1211a3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/03-Left-middle-or-right-00.mp4",
+      "bytes": 1343952,
+      "sha256": "196966644b4a75738359d02e54ed103b2800e34dc311b7f6b63cf4052f7c791a"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/Trailer-portrait-00.mp4",
+      "bytes": 1304930,
+      "sha256": "1b698fa8c85599870077566ad1278bfe22e7a76008a2bcb1ff3d7f4e77d6e9ac"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/edit-parts/02-One-heart-left-00.mp4",
+      "bytes": 1140163,
+      "sha256": "a27ccd4c6c76ae4ab9c9cff2f6f7bf8385ec35b9ccbab25ac4690e320ea7dd9b"
+    }
+  ],
+  "logical_bytes": 86528852,
+  "actual_free_bytes_before": 46987440128,
+  "actual_free_bytes_after": 47091384320,
+  "retained": [
+    "All original JPEGs/timing/hashes",
+    "All final MP4s",
+    "All concat lists/caption files",
+    "docs/marketing/render_video_set.py"
+  ],
+  "recipe_sha256": "47ed85189cf9cd53aaec4701c3ca15bb443bf5087fcaf671b4d63a2ddf801559"
+}

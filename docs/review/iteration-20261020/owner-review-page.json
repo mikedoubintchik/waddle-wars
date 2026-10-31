@@ -1,0 +1,2254 @@
+{
+  "schema": "waddle-wars.owner-review-page.v1",
+  "assignment": "WW-REPEAT-OWNER-REVIEW",
+  "revision": "r1",
+  "prepared_utc": "2026-10-20T15:07:30.616881+00:00",
+  "status": "locally_complete_and_accepted_owner_review_ready",
+  "page": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261020/index.html",
+  "page_sha256": "de1e2ae1f37fe29886e180dcab05857586e01d7e5227d5d6b476fad031923361",
+  "progress_percent": 100,
+  "milestones": [
+    {
+      "name": "Audit and scope",
+      "complete": true
+    },
+    {
+      "name": "Save-safe domain work",
+      "complete": true
+    },
+    {
+      "name": "UI and references",
+      "complete": true
+    },
+    {
+      "name": "Final visual review",
+      "complete": true
+    },
+    {
+      "name": "Review delivery and checkpoint",
+      "complete": true
+    }
+  ],
+  "source_identity": {
+    "runtime_fingerprint": "3cb84882c4fedfae0301ea6c40bc524dbb163aa9904d1c7b412555da2b89e2b8",
+    "export_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+    "freeze_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/source-freeze-r2.json",
+    "freeze_sha256": "05f90abea03e5883c4781fd4b9ebc6bee4ff106358838eff4baafdde8c6c3e39"
+  },
+  "current_capture_count": 32,
+  "expected_current_count": 32,
+  "visual_acceptance": {
+    "status": "accepted_for_local_browser_still_review",
+    "owner": "coordinator and independent desktop/mobile reviewers",
+    "claim": true,
+    "scope": "Selected original hashes match accepted catalogue/supplemental inputs; no independent re-review performed by owner-page builder."
+  },
+  "history": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-20261019/index.html",
+    "before_sha256": "b3d5980e25daf356c6864f6b208f7e94964ed37be400f237d2d9b3ef1f10680e",
+    "after_sha256": "147c651e45a0f42dac18f967517ed9d5760a87e1d61438116c9da8d351b5ab47",
+    "change": "Current-review banner added/updated only; original dated content remains intact.",
+    "original_content_preserved": true
+  },
+  "prior_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/manifest.json",
+    "sha256": "2754d554fff4aa93bb392e279153c01f33e1f2187881047c8a66674ee77bc229"
+  },
+  "reference_receipts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/reference-receipts.json",
+      "sha256": "2fb5870c2905408d548b9d00fd084694c19c9b648f27aebec567d34b4a364d09"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/reference-worker-receipts.json",
+      "sha256": "94dc27f8302ec21fd0827a63408a5b9b123c23afd317c3a108959412cabbf295"
+    }
+  ],
+  "gallery": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/index.html",
+    "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/index.html",
+    "role": "Full 67-page gallery",
+    "status": "accepted",
+    "exists": true,
+    "sha256": "e37d7896957d86969196fb201ec6eb2c674d3b2b0ab8204c8a8d90898d1618a5",
+    "note": "",
+    "page_count": 67,
+    "accepted_views": 134,
+    "pending_views": 0,
+    "fresh_views": 43,
+    "retained_views": 91,
+    "supplementals_accepted": 12
+  },
+  "rows": [
+    {
+      "id": "controls-mobile",
+      "route": "controls",
+      "title": "Controls",
+      "group": "navigation",
+      "platform": "mobile",
+      "note": "Control instructions, optical padding and real keyboard bindings.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_controls_reference_v3.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_controls_reference_v3.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4",
+        "note": "Phone Controls hierarchy and painted-interior padding reference"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/controls.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/controls.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "ed17fab50c0925b65c1e04a4437e0f71ec38b353cf02974a802b1a338e11ec82",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "aeacfe48339921104fece28a7bf6a0eb09c3d17685f8ee57c1b4d9826421e8c8",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:17:02.468Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "ef0da31450f19c7a3dd9d736e620d885020fd0cb3e7ba6d72a05e3cfd0b7341b",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:17:02.468Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "controls-desktop",
+      "route": "controls",
+      "title": "Controls",
+      "group": "navigation",
+      "platform": "desktop",
+      "note": "Control instructions, optical padding and real keyboard bindings.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "bfe25b26e1e0b92121b6149a4e2893bb53d8bce8d6db4e5a92368cb4c4f147bb",
+        "note": "All five rows and required labels legible; optical inset improved. Back to Settings duplicates top-left back navigation as requested; final runtime responsive fit remains untested."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/controls.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/controls.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "2aeac8f584dea337bd854e8dc36d9e74e26295c0846bf6c4ecc8ab48d25f9635",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "9f6829c6f79ac5765dcfd4fe67a2662c983d8640733f955e8d62c7f44919fa2e",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:12:27.086Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "63f42f5f99a32eb4b95fc2498f5f0b94c02fcbc2d365aed3c4bfe530127437b7",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:12:27.086Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "settings_gameplay-mobile",
+      "route": "settings_gameplay",
+      "title": "Optional guidance setting",
+      "group": "navigation",
+      "platform": "mobile",
+      "note": "The optional lesson remains a player choice; this is its Settings entry.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-settings_gameplay.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-settings_gameplay.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/settings_gameplay.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/settings_gameplay.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "e3ef215a1fba53dc828d8e373157c494fd0110ee08a1760c7a8ff1919edfccae",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/settings_gameplay.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/settings_gameplay.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "e3ef215a1fba53dc828d8e373157c494fd0110ee08a1760c7a8ff1919edfccae",
+        "note": "Phone browser simulation; not physical-device evidence. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:40:30.598Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/settings_gameplay.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/settings_gameplay.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "266200e8729ec3e2165c74976f946bef32178dff86bcd7ca16c851d6deb0621c",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:40:30.598Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/settings_gameplay.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "settings_gameplay-desktop",
+      "route": "settings_gameplay",
+      "title": "Optional guidance setting",
+      "group": "navigation",
+      "platform": "desktop",
+      "note": "The optional lesson remains a player choice; this is its Settings entry.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/desktop-settings_gameplay.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/desktop-settings_gameplay.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/settings_gameplay.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/settings_gameplay.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "79abc5ea4f2946d07cbb2088e565407e54b3e841a3a6f2992d0c93de3132400c",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/settings_gameplay.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/settings_gameplay.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "79abc5ea4f2946d07cbb2088e565407e54b3e841a3a6f2992d0c93de3132400c",
+        "note": "Desktop browser still. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:49:43.164Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/settings_gameplay.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/settings_gameplay.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "923bb23d0a2f860ed08c2b3c3896ae534c43d644f10f3917eb20896462c310f1",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:49:43.164Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/settings_gameplay.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "runner_guidance_lane-mobile",
+      "route": "runner_guidance_lane",
+      "title": "Tutorial · change lanes",
+      "group": "tutorial",
+      "platform": "mobile",
+      "note": "First action: swipe once per lane on phone; use displayed bindings on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+        "note": "Phone tutorial optical padding reference; gameplay details illustrative, native text remains runtime-owned"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_lane.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_lane.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "9305b3c5b093b6d09d35d3e4f9f9107002f1ef6fa3556fccb1bb6a9ad50782fe",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "1a321b387ce9eb12f87c247765321c2de6404581e14eda9687cc1a4f111436e6",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:47.935Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "81c84112e313d2504237ad2ebdc443a1cc2110e6d7c0236f3afd7b20319eed4a",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:47.935Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_lane-desktop",
+      "route": "runner_guidance_lane",
+      "title": "Tutorial · change lanes",
+      "group": "tutorial",
+      "platform": "desktop",
+      "note": "First action: swipe once per lane on phone; use displayed bindings on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_lane.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_lane.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "391d6999e753af8cf14888444cdd818e74da27a38f26df371489c69a8108cf3d",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "ac0f6de09f22906cd57439127e2b72c51b778639a2c763b2a7513f3bb7d8acb5",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:47.249Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "ec0e6d789fb38a61f974db9337e20e65650538e612217ace2b54f4b169010983",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:47.249Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_jump-mobile",
+      "route": "runner_guidance_jump",
+      "title": "Tutorial · jump",
+      "group": "tutorial",
+      "platform": "mobile",
+      "note": "Second action: swipe up or tap on phone; use displayed jump bindings on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+        "note": "Phone tutorial optical padding reference; gameplay details illustrative, native text remains runtime-owned"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_jump.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_jump.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "b283c24108989e10814e3d5a9f6c963c396cdfff09c4e5f98cab01df0e45da2b",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "ec9c8ae5fe95eccc205490e86c261a4dc5245c9f0e523ea216133218bc8b8df6",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:48.982Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "dac06c8cb72b31f38ae14f52119e539e4bb14bfbbc2c99872c69389df2df6814",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:48.982Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_jump-desktop",
+      "route": "runner_guidance_jump",
+      "title": "Tutorial · jump",
+      "group": "tutorial",
+      "platform": "desktop",
+      "note": "Second action: swipe up or tap on phone; use displayed jump bindings on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_jump.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_jump.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "407f9a2a71564ee2e9842aa757ed8bbcf4e4fbe7d36e21e9b8df765e2f553440",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "64a3dbffccfc18f56b52d0407428b08d4f1ef3508ce72ce24285d30b142d57e6",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:49.053Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "67c5ed0a0dbad6b29a20301024a6a50a98b4d025e63ebfa31e1df608f2939190",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:49.053Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_slide-mobile",
+      "route": "runner_guidance_slide",
+      "title": "Tutorial · slide",
+      "group": "tutorial",
+      "platform": "mobile",
+      "note": "Third action: timed downward swipe on phone; hold and release the bound slide key on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+        "note": "Phone tutorial optical padding reference; gameplay details illustrative, native text remains runtime-owned"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_slide.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_slide.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "8115ca52216c02901b547a92acd11f68a1250ccef1e49032e90a32c36eb40805",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "ac8d58ce1f33b17757780b4154a83c0bb3b931a805163da36362a86f9e9c6761",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:50.166Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "360143e5971306b7f414238a95bf0734216fd82315923803dc72c730374f329b",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:50.166Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_slide-desktop",
+      "route": "runner_guidance_slide",
+      "title": "Tutorial · slide",
+      "group": "tutorial",
+      "platform": "desktop",
+      "note": "Third action: timed downward swipe on phone; hold and release the bound slide key on desktop.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_slide.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_slide.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "f54976e154da0bae79fb0259ab1a6bf8059ab363d8ca73d68cda9031330fbd94",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "f46a70531fbb299903a62429b3fef4a918c9e57c10bd5d957b871b3a55e7a635",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:50.178Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "bfa718f7fa2dfa8ec0518ee9d47313fabd20b7d42b9c52520f3038df09aa27e1",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:50.178Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_complete-mobile",
+      "route": "runner_guidance_complete",
+      "title": "Tutorial · complete",
+      "group": "tutorial",
+      "platform": "mobile",
+      "note": "Completed optional guidance returns attention to the live goal.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+        "note": "Phone tutorial optical padding reference; gameplay details illustrative, native text remains runtime-owned"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_complete.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/mobile/runner_guidance_complete.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "526794b9e72853970a32aceb8afd843b3a417876a274b2dca1d9b9c40928dcad",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "8bea3fb5464c617babede6b4a9cb4afdd8235640bb8f0e8ad5be5d153b5f61e1",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:52.189Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "c7517aa81119e13eff961c8d3adb4e28ab3b08cb6e6bea852ea5a88bd0feda7e",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:52.189Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_guidance_complete-desktop",
+      "route": "runner_guidance_complete",
+      "title": "Tutorial · complete",
+      "group": "tutorial",
+      "platform": "desktop",
+      "note": "Completed optional guidance returns attention to the live goal.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_complete.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_complete.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "c384a659df7333425f92d031d4ccc603dcd8806857947bee9047f095dcc8cf73",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "6300a26d63bcb5799f1e070b1846734a02b4cfa9fdf21332a7e76c998c3b918a",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:52.249Z. QA-staged lesson checkpoint with real successful actions; paused still.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "c3eda84bfd23f1d35eb2cd1dbb88fb3aaba12f90153f7a97e0a3968a9c4c5507",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:52.249Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_start-mobile",
+      "route": "runner_start",
+      "title": "Run start",
+      "group": "running",
+      "platform": "mobile",
+      "note": "Three-second countdown and opaque high-contrast GO / objective plaque. Reduced motion disables the intro camera move; a still image cannot prove timing or motion.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+        "note": "GO/countdown opaque high-contrast plaque reference"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/runner_hud.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "cc22485b2f2d8c8f2f2b22df1e70002de6a252a5b5eb070bd899725e01a2ec4f",
+        "note": "No exact previous capture exists for this state. Related live HUD context only."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "3688340164c20c1cb8ef13ed6244bf08692808479a997f0ed9d2006d7ac82fe5",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:46.571Z. Shipping GO plaque re-shown on a paused QA run; no timing or motion proof.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "bc5eede5c735a611d64977b8e26fe3dbe377a6007b8ea5cb768b53b8865e41ea",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:46.571Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_start-desktop",
+      "route": "runner_start",
+      "title": "Run start",
+      "group": "running",
+      "platform": "desktop",
+      "note": "Three-second countdown and opaque high-contrast GO / objective plaque. Reduced motion disables the intro camera move; a still image cannot prove timing or motion.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/runner_hud.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "f4a74365ced36761a6a288cb5f5afb47d18f43f4264f79295b755e6a2c74b149",
+        "note": "No exact previous capture exists for this state. Related live HUD context only."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "bcdd1adc826d01a37e2f980b6db1db53da53cafc351a88de760289c7333800e6",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:45.829Z. Shipping GO plaque re-shown on a paused QA run; no timing or motion proof.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "98f046df2f7de917d50638ab0ebdbdc7de99bc62fdbded5a97d0a7e0e93fb624",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:45.829Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      }
+    },
+    {
+      "id": "runner_hud-mobile",
+      "route": "runner_hud",
+      "title": "Live next goal",
+      "group": "running",
+      "platform": "mobile",
+      "note": "Phone highlights one unfinished goal; desktop retains the board. Results and the next live run share the same next-goal selection.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+        "note": "GO/countdown opaque high-contrast plaque reference"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/runner_hud.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "cc22485b2f2d8c8f2f2b22df1e70002de6a252a5b5eb070bd899725e01a2ec4f",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "0a09fa395c479586cc6dd93c9f755c721d70bfa995caefd3741f4ad3ba047149",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:17:34.680Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "bec6632ff47f6865df14ec9ffa1c9dd18b5441a1184ce30fb1d28d2196f7bfde",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:17:34.680Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "runner_hud-desktop",
+      "route": "runner_hud",
+      "title": "Live next goal",
+      "group": "running",
+      "platform": "desktop",
+      "note": "Phone highlights one unfinished goal; desktop retains the board. Results and the next live run share the same next-goal selection.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "note": "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels. Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation. Generation omits OR Space keycap; preserve both keyboard alternatives in implementation. Still image does not validate motion, timing, or dynamic occlusion."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/runner_hud.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "f4a74365ced36761a6a288cb5f5afb47d18f43f4264f79295b755e6a2c74b149",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "eab99e405ccc1f3af3711e5310e793a48f1a0bcf99976b61c4c2f0d43e020e7e",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:12:41.114Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "46e7305c3859b54fd4f4f612249834b576663e7d84af60897a280dfeef257551",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:12:41.114Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "results-mobile",
+      "route": "results",
+      "title": "Results · retry target",
+      "group": "results",
+      "platform": "mobile",
+      "note": "Actual banked pickups and the shared next goal. Cumulative progress carries forward; single-run goals explicitly reset before retry.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+        "note": "Results hierarchy and repeat-play receipt/next-goal reference; synthetic values, existing scene/art stays runtime"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "eedc246587a3a8b6d12cbe87904debd1d6201592b4cb83acd0b5515e15bf5603",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "bccdac363a7af87d076e35f6385fd9dc8ac7d3da97f812cd51fb4c3c504d0fbf",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:18:27.494Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "2a0125cdc00e2bcbc80ec85bb9fe50dbf99b23b2e46572a99308990680636c1d",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:18:27.494Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "results-desktop",
+      "route": "results",
+      "title": "Results · retry target",
+      "group": "results",
+      "platform": "desktop",
+      "note": "Actual banked pickups and the shared next goal. Cumulative progress carries forward; single-run goals explicitly reset before retry.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+        "note": "Requested text present and legible. Banked 12 fish clearly separated from future 25 fish plus 120 XP reward. Run Again dominates Base Camp; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "5158d4f31ac201f1e2f5473276409df073f93e6272595b45bcc7317fc2515b30",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "bdeafb7611086ec5f7578b4b3b94cab98a791925d05430d93627fba8d8ea0703",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:13:17.584Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "fc5850307fbb676bb70e359b5df2e6ee77e5e9ec02bd7792914ebddff68906f6",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:13:17.584Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "results_completed-mobile",
+      "route": "results_completed",
+      "title": "Results · completed goals",
+      "group": "results",
+      "platform": "mobile",
+      "note": "Completed goals remain visible alongside the next unfinished goal.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+        "note": "Results hierarchy and repeat-play receipt/next-goal reference; synthetic values, existing scene/art stays runtime"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results_completed.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "49c633c4a0ec198bf918d89ae623ae644458235ed8c2871e7eba2d46a55c8327",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "23a793d3e1dc478ad9b47c69a7404584bd35a8f4416e7aa4599162f381d35072",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:19:47.728Z. QA forces the personal-best layout; no PB logic claim.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "9c2d0bfa97ae0ffc8d1bf17e31e43305e2b5e18fe798e155f4b334fb8d3d520b",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:19:47.728Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      },
+      "fixture": "QA-forced layout fixture: score 184 with a New Personal Best badge while the recorded best is 259. This intentionally tests the completed-goal / badge layout; it is not proof of personal-best eligibility."
+    },
+    {
+      "id": "results_completed-desktop",
+      "route": "results_completed",
+      "title": "Results · completed goals",
+      "group": "results",
+      "platform": "desktop",
+      "note": "Completed goals remain visible alongside the next unfinished goal.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+        "note": "Requested text present and legible. Banked 12 fish clearly separated from future 25 fish plus 120 XP reward. Run Again dominates Base Camp; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results_completed.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "fe4b39ac7b325ca211fb03cd0d5c247ef066ef7a47d0585cf787369af717206b",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "45d2e6db3d1afdb148c6f535d653cfc756fb313855a8e2e513d925dccc6f35ce",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:14:37.623Z. QA forces the personal-best layout; no PB logic claim.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "e1ed84113deed3a6681d454171fd9ddf48a5fc3fd7e3981295365fd3d8b6fbcb",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:14:37.623Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      },
+      "fixture": "QA-forced layout fixture: score 184 with a New Personal Best badge while the recorded best is 259. This intentionally tests the completed-goal / badge layout; it is not proof of personal-best eligibility."
+    },
+    {
+      "id": "results_rewards-mobile",
+      "route": "results_rewards",
+      "title": "Results · earned board reward",
+      "group": "results",
+      "platform": "mobile",
+      "note": "Actual newly earned board fish and XP are separate from banked pickups. Reading the receipt grants nothing; a finished board advances on the next run.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+        "note": "Results hierarchy and repeat-play receipt/next-goal reference; synthetic values, existing scene/art stays runtime"
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/results_completed.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "49c633c4a0ec198bf918d89ae623ae644458235ed8c2871e7eba2d46a55c8327",
+        "note": "No exact previous capture exists for this state. Related completed Results context only."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "0902b019bc7fb1e2faf8c2a06681c794e1b4d3edaad32fadcc09760c0b7d58e1",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:15:59.568Z. Synthetic starter-board summary and receipt; no grant during capture.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "2a5bc5f3a0c039af1365eaad61b5637ebfc64b35d0ac0aa666aec29e3b28c241",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:15:59.568Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      },
+      "fixture": "QA summary and reward receipt injected into the shipping Results UI for layout review. The still does not show a real grant; actual banking and reward behavior are covered by local tests."
+    },
+    {
+      "id": "results_rewards-desktop",
+      "route": "results_rewards",
+      "title": "Results · earned board reward",
+      "group": "results",
+      "platform": "desktop",
+      "note": "Actual newly earned board fish and XP are separate from banked pickups. Reading the receipt grants nothing; a finished board advances on the next run.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+        "note": "Requested text present and legible. Banked 12 fish clearly separated from future 25 fish plus 120 XP reward. Run Again dominates Base Camp; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results_completed.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results_completed.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "fe4b39ac7b325ca211fb03cd0d5c247ef066ef7a47d0585cf787369af717206b",
+        "note": "No exact previous capture exists for this state. Related completed Results context only."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "1b51f38f64e67b088fbea7c4a95a57f65d91e84402788fe8f4731b13a7b1b4f3",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:11:59.885Z. Synthetic starter-board summary and receipt; no grant during capture.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "0b73bd91e977c2ecc62d6ab67272621ac68e3067ed6b9941cddf01e204456609",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:11:59.885Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json"
+      },
+      "fixture": "QA summary and reward receipt injected into the shipping Results UI for layout review. The still does not show a real grant; actual banking and reward behavior are covered by local tests."
+    },
+    {
+      "id": "missions-mobile",
+      "route": "missions",
+      "title": "Missions · early boards",
+      "group": "missions",
+      "platform": "mobile",
+      "note": "Three shorter starter boards use cumulative distance, fish and proven actions. Real saved progress carries across runs; existing reward amounts stay unchanged. Targets remain a playtest candidate.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_missions_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_missions_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb",
+        "note": "Correct starter targets, progress, reward and Run Now. Generated map/hero uses about half screen, exceeding requested 38 percent; shrink art in implementation. Carry-over caption sits over snow and is approximately 12 px at 430 px display width; use quiet ivory and at least 16 px in implementation."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/missions.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/missions.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "11b82d98edbfabc53b08493a2a4a3ce77e0f7c425905c9decd5df51c59d904a7",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "8bc62af905f2c65c1975d3fd1348a32ce5b3de96998248aa8890a5029a07bfcd",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:16:50.361Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "ccc3715fb66e4ac9003e9ac776f96c5d201ce08a3bb305e3e9a32da6c3892c4b",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:16:50.361Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "missions-desktop",
+      "route": "missions",
+      "title": "Missions · early boards",
+      "group": "missions",
+      "platform": "desktop",
+      "note": "Three shorter starter boards use cumulative distance, fish and proven actions. Real saved progress carries across runs; existing reward amounts stay unchanged. Targets remain a playtest candidate.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/desktop-missions.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/desktop-missions.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/missions.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/missions.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "2afbdb4f531ce5d2c5a6d4e5c3f5bd581e5d85c7c946ab31b12c355f5c6e2f20",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/missions.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/missions.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "67a6c5e8ef3931f7a097a5f4f4527e654e9c4302736b3c1500f7a4bf279354a0",
+        "note": "Desktop browser still. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:48:25.809Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/missions.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/missions.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "7aa0235bffde0674ed1aba4a3866a5615a4ad8ef31f18536d3a0a32fbf25a332",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:48:25.809Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/missions.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize-mobile",
+      "route": "customize",
+      "title": "Wardrobe · full item names",
+      "group": "wardrobe",
+      "platform": "mobile",
+      "note": "Long item names and prices should stay readable inside the painted cards.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "b02ba0b61bd396f96467d982ba66ca48ef9f7e01049d1cbd666d758b403cb0b0",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "b02ba0b61bd396f96467d982ba66ca48ef9f7e01049d1cbd666d758b403cb0b0",
+        "note": "Phone browser simulation; not physical-device evidence. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:38:56.538Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "91135e964a48a37ee9d31b63c6deb3ca5a51af528769fe208c3fd63a6162bc4a",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:38:56.538Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize-desktop",
+      "route": "customize",
+      "title": "Wardrobe · full item names",
+      "group": "wardrobe",
+      "platform": "desktop",
+      "note": "Long item names and prices should stay readable inside the painted cards.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+        "note": "Full item names visible without ellipsis; longer names wrap onto two lines. Generated character accessories and card art are conceptual; retain actual runtime cosmetics and costs. Labels use comfortable inset; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "9ddf5f6a6a457eff67ad74013858f3d47d5aff5eb2ed1f2e0a5b4921fbceca61",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "b7bf9a38ff86f8fe5c5983b01902e55438dba32104d2940f0d2d136147d40087",
+        "note": "Desktop browser still. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:49:49.262Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "20dfbd9a0e3b132bf00721660708ae82b55e000aa9aa6c9fef455c91ce6f7a41",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:49:49.262Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize_trails-mobile",
+      "route": "customize_trails",
+      "title": "Wardrobe · trails",
+      "group": "wardrobe",
+      "platform": "mobile",
+      "note": "Trail names, selection and price layout use the same typography treatment.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize_trails.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize_trails.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize_trails.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize_trails.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "434ed7119fbec8f6086f3c62424b6650ca3594459205b6ce2c220246b05020bf",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_trails.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_trails.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "434ed7119fbec8f6086f3c62424b6650ca3594459205b6ce2c220246b05020bf",
+        "note": "Phone browser simulation; not physical-device evidence. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:40:36.748Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_trails.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_trails.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "e80b7c978debfeca54f62b2d9d8616daee5bd6b812434529cc2d1b47efba7ec8",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:40:36.748Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize_trails.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize_trails-desktop",
+      "route": "customize_trails",
+      "title": "Wardrobe · trails",
+      "group": "wardrobe",
+      "platform": "desktop",
+      "note": "Trail names, selection and price layout use the same typography treatment.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+        "note": "Full item names visible without ellipsis; longer names wrap onto two lines. Generated character accessories and card art are conceptual; retain actual runtime cosmetics and costs. Labels use comfortable inset; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize_trails.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize_trails.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "43a192224f75af17546cfceefb12ad9cf8e623bc5707f54d3e787acf039447a0",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_trails.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_trails.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "dd8395039dbdb42ff375305543f18997f4d1885d2f2ab544b83143cc4934f476",
+        "note": "Desktop browser still. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:49:50.390Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_trails.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_trails.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "682384e859036b846c5b80eedb4df7148953b35e40003a717b74c8c0edc4aa36",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:49:50.390Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize_trails.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize_insufficient-mobile",
+      "route": "customize_insufficient",
+      "title": "Wardrobe · insufficient fish",
+      "group": "wardrobe",
+      "platform": "mobile",
+      "note": "Existing earned-fish state; verify full labels and clear purchase availability.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize_insufficient.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/gallery/references/mobile-customize_insufficient.png",
+        "role": "Saved design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+        "note": "Reused saved gallery reference; illustrative values, not current game progress."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize_insufficient.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/customize_insufficient.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "2bb25061d3f0f73cf88e7d758f14a04818dc39231b894822f6f51e073b5b140a",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_insufficient.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_insufficient.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "2bb25061d3f0f73cf88e7d758f14a04818dc39231b894822f6f51e073b5b140a",
+        "note": "Phone browser simulation; not physical-device evidence. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:40:37.899Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_insufficient.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_insufficient.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "c195143d55eff03c221e8ed2afccc03953a9971ff62065b805bb08227414ce41",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:40:37.899Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize_insufficient.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "customize_insufficient-desktop",
+      "route": "customize_insufficient",
+      "title": "Wardrobe · insufficient fish",
+      "group": "wardrobe",
+      "platform": "desktop",
+      "note": "Existing earned-fish state; verify full labels and clear purchase availability.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+        "note": "Full item names visible without ellipsis; longer names wrap onto two lines. Generated character accessories and card art are conceptual; retain actual runtime cosmetics and costs. Labels use comfortable inset; no observed text/rim collision."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize_insufficient.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/customize_insufficient.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "673f72d6126216fe3791d6795fb4c7e9c0524dfc5d6058d65f2be7572517950a",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_insufficient.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_insufficient.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "a6bc02d3fc3adf3fdb16798c0d108666dd8aeecf621bd8e7a82681cdd61e4c3f",
+        "note": "Desktop browser still. Retained accepted view; original capture date/build preserved. Captured 2026-10-20T14:50:07.237Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_insufficient.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_insufficient.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "99d2214f1001f3cceb06a353a81e55875e22a79fbbf64a0aa8f8e78683cb3a07",
+        "accepted": true,
+        "capture_utc": "2026-10-20T14:50:07.237Z",
+        "capture_build_source_fingerprint": "f5d421e5533812c9adf939a95bbfd13893662277429c69af5e4ad721ad013cfe",
+        "retained_capture": true,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize_insufficient.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "cosmetic_shop-mobile",
+      "route": "cosmetic_shop",
+      "title": "Shop · existing test fixture",
+      "group": "shop",
+      "platform": "mobile",
+      "note": "Existing shop layout only. Monetization and character packs are deferred; no real billing proof.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_phone_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_phone_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "5bb69b725afe5ccd7eab028138504fa4ff5f198b6cfa046b0c55bff3008856f8",
+        "note": "Full bundle names are legible on two lines; restore status has quiet ivory background and distinct actions. Hero uses about 40 percent rather than requested maximum 35 percent; reduce hero and remove duplicate detail penguin before shrinking text. Smallest item captions are approximately 14 px at 430 px display width; raise to at least 16 px during implementation. Existing fish-price fixture only; no paid or Founder strategy."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/cosmetic_shop.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/cosmetic_shop.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "f33357cda7068f2c09cf04b7c4113663f8fde4b8411d6e03ff8c63f163dddfd3",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "05fa60d930465ba3a80a54ea345e69d9192e3414386e2333047350f72dccadc0",
+        "note": "Phone browser simulation; not physical-device evidence. Final corrected candidate. Captured 2026-10-20T15:16:52.887Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "026874c51d8c3e66415d16d3cf37347408c974cc378b6aa863739f4b1d3fa5f1",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:16:52.887Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    },
+    {
+      "id": "cosmetic_shop-desktop",
+      "route": "cosmetic_shop",
+      "title": "Shop · existing test fixture",
+      "group": "shop",
+      "platform": "desktop",
+      "note": "Existing shop layout only. Monetization and character packs are deferred; no real billing proof.",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+        "role": "Design reference",
+        "status": "available",
+        "exists": true,
+        "sha256": "dc20a0d97134e5aa66de02b2683e8fec13fb220c42ed64ccf6b9707637b172bd",
+        "note": "Full bundle names use two lines, item names legible, restore status rests on quiet ivory. Generated concept omits existing desktop back/currency header; retain runtime navigation and balance affordances. Caption is split into individual labels rather than one dot-separated line; all three item names present. Existing fish-price fixture only; no paid or Founder strategy."
+      },
+      "before": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/cosmetic_shop.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/cosmetic_shop.jpg",
+        "role": "Before · previous candidate",
+        "status": "available",
+        "exists": true,
+        "sha256": "4fe5aa7a62fc8964994a364ae9a5e218c4d85622a80fa422c17dc6434962718c",
+        "note": "Previous candidate; dated history, not approval of current work."
+      },
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.jpg",
+        "url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.jpg",
+        "role": "Current · locally accepted browser still",
+        "status": "locally_accepted",
+        "exists": true,
+        "sha256": "53c01b1e386a33a8ed390ee795d7b809944815f1aba8a9405e0cca2e878b8121",
+        "note": "Desktop browser still. Final corrected candidate. Captured 2026-10-20T15:12:24.531Z.",
+        "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.json",
+        "sidecar_url": "../../../../.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.json",
+        "sidecar_exists": true,
+        "sidecar_sha256": "1ab2513e0f344debc3d7cb26459cae9d249ea3a83c5f7e8bbc5bb417313f5ccb",
+        "accepted": true,
+        "capture_utc": "2026-10-20T15:12:24.531Z",
+        "capture_build_source_fingerprint": "1e23fa303e85ace2fd4545f77076229d172525f709236eac1fcf8820a9a69369",
+        "retained_capture": false,
+        "accepted_original_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.jpg",
+        "acceptance_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json"
+      }
+    }
+  ],
+  "checks": {
+    "json_parse": "passed",
+    "historical_body_preserved": true,
+    "all_reference_and_before_paths_exist": true,
+    "missing_current_images": "expected; pending labelled placeholders",
+    "browser_visual_review": "Not run for this page. Browser security blocked file:// opening; no workaround attempted. Game stills independently reviewed by assigned visual workers.",
+    "embedded_javascript_syntax": "passed (node --check; no browser execution)",
+    "comparison_matrix": "32 locally accepted views; 16 routes × desktop/phone",
+    "reference_before_mapping_review": {
+      "status": "passed",
+      "views": [
+        {
+          "route": "controls",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "controls",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "settings_gameplay",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "settings_gameplay",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_lane",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_lane",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_jump",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_jump",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_slide",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_slide",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_complete",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_guidance_complete",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_start",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": true,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_start",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": true,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_hud",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "runner_hud",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results_completed",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results_completed",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results_rewards",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": true,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "results_rewards",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": true,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "missions",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "missions",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize_trails",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize_trails",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize_insufficient",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "customize_insufficient",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "cosmetic_shop",
+          "platform": "mobile",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        },
+        {
+          "route": "cosmetic_shop",
+          "platform": "desktop",
+          "reference_exists": true,
+          "before_exists": true,
+          "before_contextual": false,
+          "current_exists": false,
+          "current_accepted": false
+        }
+      ],
+      "contextual_before_routes": [
+        "runner_start",
+        "results_rewards"
+      ],
+      "note": "Start uses prior live HUD context; new reward state uses prior completed Results. Neither is labelled an exact Before."
+    },
+    "current_acceptance": "all 32 selected originals and sidecars match explicit accepted receipts",
+    "gallery_summary": "67 pages, 134 accepted, zero pending; 43 fresh/91 retained; 12 accepted supplementals",
+    "source_identity": "Runtime and export identities pinned to coordinator final acceptance.",
+    "html_structure": "parsed; unique static IDs",
+    "local_links": {
+      "checked": 132,
+      "unique": 112,
+      "missing": 0
+    },
+    "pending_current_images": 0
+  },
+  "limitations": [
+    "Local completion only; not release authorization or full pre-push/CI gate.",
+    "All game evidence is browser stills; no physical-device, swipe feel, timing or motion certification.",
+    "Phone screenshots are browser simulations.",
+    "Results completed deliberately forces New Personal Best at score184 versus best259; layout fixture, not PB logic proof.",
+    "Reward supplemental uses synthetic summary/receipt in shipping UI; actual grants verified in local tests.",
+    "No measured retention/demand improvement or accessibility certification.",
+    "Monetization and new character packs deferred; existing shop QA fixtures only, no Apple/Google billing proof.",
+    "Owner page browser opening blocked by file:// security; no workaround, server or browser automation used.",
+    "Known native shutdown warnings retained in local receipt."
+  ],
+  "capture_policy": {
+    "current_directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals",
+    "rejected_r1_directory": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1",
+    "acceptance": "Coordinator final acceptance plus independent desktop/mobile reviews; every selected original verified against accepted image and sidecar hashes.",
+    "rule": "Current links use selected originals. Accepted unaffected earlier captures retain original dates/builds; rejected/superseded frames are excluded."
+  },
+  "finalized_utc": "2026-10-20T15:27:07.786792+00:00",
+  "test_summary": {
+    "suites": 16,
+    "passed": 4008,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Relevant local native suites; earlier passing results retained only where later changes do not affect their tested behavior. Not a full prepush/CI gate or physical-device/billing proof.",
+    "warnings": [
+      "Native shutdown resource-in-use warnings in retry/menu fixtures; existing Dummy material warning in425-assertion bridge fixture. Failed attempts kept separately."
+    ]
+  },
+  "final_link_verification": [
+    {
+      "route": "controls",
+      "platform": "mobile",
+      "sha256": "aeacfe48339921104fece28a7bf6a0eb09c3d17685f8ee57c1b4d9826421e8c8",
+      "sidecar_sha256": "ef0da31450f19c7a3dd9d736e620d885020fd0cb3e7ba6d72a05e3cfd0b7341b",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:17:02.468Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/controls.jpg"
+    },
+    {
+      "route": "controls",
+      "platform": "desktop",
+      "sha256": "9f6829c6f79ac5765dcfd4fe67a2662c983d8640733f955e8d62c7f44919fa2e",
+      "sidecar_sha256": "63f42f5f99a32eb4b95fc2498f5f0b94c02fcbc2d365aed3c4bfe530127437b7",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:12:27.086Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/controls.jpg"
+    },
+    {
+      "route": "settings_gameplay",
+      "platform": "mobile",
+      "sha256": "e3ef215a1fba53dc828d8e373157c494fd0110ee08a1760c7a8ff1919edfccae",
+      "sidecar_sha256": "266200e8729ec3e2165c74976f946bef32178dff86bcd7ca16c851d6deb0621c",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:40:30.598Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/settings_gameplay.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/settings_gameplay.jpg"
+    },
+    {
+      "route": "settings_gameplay",
+      "platform": "desktop",
+      "sha256": "79abc5ea4f2946d07cbb2088e565407e54b3e841a3a6f2992d0c93de3132400c",
+      "sidecar_sha256": "923bb23d0a2f860ed08c2b3c3896ae534c43d644f10f3917eb20896462c310f1",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:49:43.164Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/settings_gameplay.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/settings_gameplay.jpg"
+    },
+    {
+      "route": "runner_guidance_lane",
+      "platform": "mobile",
+      "sha256": "1a321b387ce9eb12f87c247765321c2de6404581e14eda9687cc1a4f111436e6",
+      "sidecar_sha256": "81c84112e313d2504237ad2ebdc443a1cc2110e6d7c0236f3afd7b20319eed4a",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:47.935Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_lane.jpg"
+    },
+    {
+      "route": "runner_guidance_lane",
+      "platform": "desktop",
+      "sha256": "ac0f6de09f22906cd57439127e2b72c51b778639a2c763b2a7513f3bb7d8acb5",
+      "sidecar_sha256": "ec0e6d789fb38a61f974db9337e20e65650538e612217ace2b54f4b169010983",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:47.249Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_lane.jpg"
+    },
+    {
+      "route": "runner_guidance_jump",
+      "platform": "mobile",
+      "sha256": "ec9c8ae5fe95eccc205490e86c261a4dc5245c9f0e523ea216133218bc8b8df6",
+      "sidecar_sha256": "dac06c8cb72b31f38ae14f52119e539e4bb14bfbbc2c99872c69389df2df6814",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:48.982Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_jump.jpg"
+    },
+    {
+      "route": "runner_guidance_jump",
+      "platform": "desktop",
+      "sha256": "64a3dbffccfc18f56b52d0407428b08d4f1ef3508ce72ce24285d30b142d57e6",
+      "sidecar_sha256": "67c5ed0a0dbad6b29a20301024a6a50a98b4d025e63ebfa31e1df608f2939190",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:49.053Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_jump.jpg"
+    },
+    {
+      "route": "runner_guidance_slide",
+      "platform": "mobile",
+      "sha256": "ac8d58ce1f33b17757780b4154a83c0bb3b931a805163da36362a86f9e9c6761",
+      "sidecar_sha256": "360143e5971306b7f414238a95bf0734216fd82315923803dc72c730374f329b",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:50.166Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_slide.jpg"
+    },
+    {
+      "route": "runner_guidance_slide",
+      "platform": "desktop",
+      "sha256": "f46a70531fbb299903a62429b3fef4a918c9e57c10bd5d957b871b3a55e7a635",
+      "sidecar_sha256": "bfa718f7fa2dfa8ec0518ee9d47313fabd20b7d42b9c52520f3038df09aa27e1",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:50.178Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_slide.jpg"
+    },
+    {
+      "route": "runner_guidance_complete",
+      "platform": "mobile",
+      "sha256": "8bea3fb5464c617babede6b4a9cb4afdd8235640bb8f0e8ad5be5d153b5f61e1",
+      "sidecar_sha256": "c7517aa81119e13eff961c8d3adb4e28ab3b08cb6e6bea852ea5a88bd0feda7e",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:52.189Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_guidance_complete.jpg"
+    },
+    {
+      "route": "runner_guidance_complete",
+      "platform": "desktop",
+      "sha256": "6300a26d63bcb5799f1e070b1846734a02b4cfa9fdf21332a7e76c998c3b918a",
+      "sidecar_sha256": "c3eda84bfd23f1d35eb2cd1dbb88fb3aaba12f90153f7a97e0a3968a9c4c5507",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:52.249Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_guidance_complete.jpg"
+    },
+    {
+      "route": "runner_start",
+      "platform": "mobile",
+      "sha256": "3688340164c20c1cb8ef13ed6244bf08692808479a997f0ed9d2006d7ac82fe5",
+      "sidecar_sha256": "bc5eede5c735a611d64977b8e26fe3dbe377a6007b8ea5cb768b53b8865e41ea",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:46.571Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_start.jpg"
+    },
+    {
+      "route": "runner_start",
+      "platform": "desktop",
+      "sha256": "bcdd1adc826d01a37e2f980b6db1db53da53cafc351a88de760289c7333800e6",
+      "sidecar_sha256": "98f046df2f7de917d50638ab0ebdbdc7de99bc62fdbded5a97d0a7e0e93fb624",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:45.829Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_start.jpg"
+    },
+    {
+      "route": "runner_hud",
+      "platform": "mobile",
+      "sha256": "0a09fa395c479586cc6dd93c9f755c721d70bfa995caefd3741f4ad3ba047149",
+      "sidecar_sha256": "bec6632ff47f6865df14ec9ffa1c9dd18b5441a1184ce30fb1d28d2196f7bfde",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:17:34.680Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/runner_hud.jpg"
+    },
+    {
+      "route": "runner_hud",
+      "platform": "desktop",
+      "sha256": "eab99e405ccc1f3af3711e5310e793a48f1a0bcf99976b61c4c2f0d43e020e7e",
+      "sidecar_sha256": "46e7305c3859b54fd4f4f612249834b576663e7d84af60897a280dfeef257551",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:12:41.114Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/runner_hud.jpg"
+    },
+    {
+      "route": "results",
+      "platform": "mobile",
+      "sha256": "bccdac363a7af87d076e35f6385fd9dc8ac7d3da97f812cd51fb4c3c504d0fbf",
+      "sidecar_sha256": "2a0125cdc00e2bcbc80ec85bb9fe50dbf99b23b2e46572a99308990680636c1d",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:18:27.494Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results.jpg"
+    },
+    {
+      "route": "results",
+      "platform": "desktop",
+      "sha256": "bdeafb7611086ec5f7578b4b3b94cab98a791925d05430d93627fba8d8ea0703",
+      "sidecar_sha256": "fc5850307fbb676bb70e359b5df2e6ee77e5e9ec02bd7792914ebddff68906f6",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:13:17.584Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results.jpg"
+    },
+    {
+      "route": "results_completed",
+      "platform": "mobile",
+      "sha256": "23a793d3e1dc478ad9b47c69a7404584bd35a8f4416e7aa4599162f381d35072",
+      "sidecar_sha256": "9c2d0bfa97ae0ffc8d1bf17e31e43305e2b5e18fe798e155f4b334fb8d3d520b",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:19:47.728Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_completed.jpg"
+    },
+    {
+      "route": "results_completed",
+      "platform": "desktop",
+      "sha256": "45d2e6db3d1afdb148c6f535d653cfc756fb313855a8e2e513d925dccc6f35ce",
+      "sidecar_sha256": "e1ed84113deed3a6681d454171fd9ddf48a5fc3fd7e3981295365fd3d8b6fbcb",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:14:37.623Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_completed.jpg"
+    },
+    {
+      "route": "results_rewards",
+      "platform": "mobile",
+      "sha256": "0902b019bc7fb1e2faf8c2a06681c794e1b4d3edaad32fadcc09760c0b7d58e1",
+      "sidecar_sha256": "2a5bc5f3a0c039af1365eaad61b5637ebfc64b35d0ac0aa666aec29e3b28c241",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:15:59.568Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/results_rewards.jpg"
+    },
+    {
+      "route": "results_rewards",
+      "platform": "desktop",
+      "sha256": "1b51f38f64e67b088fbea7c4a95a57f65d91e84402788fe8f4731b13a7b1b4f3",
+      "sidecar_sha256": "0b73bd91e977c2ecc62d6ab67272621ac68e3067ed6b9941cddf01e204456609",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:11:59.885Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/results_rewards.jpg"
+    },
+    {
+      "route": "missions",
+      "platform": "mobile",
+      "sha256": "8bc62af905f2c65c1975d3fd1348a32ce5b3de96998248aa8890a5029a07bfcd",
+      "sidecar_sha256": "ccc3715fb66e4ac9003e9ac776f96c5d201ce08a3bb305e3e9a32da6c3892c4b",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:16:50.361Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/missions.jpg"
+    },
+    {
+      "route": "missions",
+      "platform": "desktop",
+      "sha256": "67a6c5e8ef3931f7a097a5f4f4527e654e9c4302736b3c1500f7a4bf279354a0",
+      "sidecar_sha256": "7aa0235bffde0674ed1aba4a3866a5615a4ad8ef31f18536d3a0a32fbf25a332",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:48:25.809Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/missions.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/missions.jpg"
+    },
+    {
+      "route": "customize",
+      "platform": "mobile",
+      "sha256": "b02ba0b61bd396f96467d982ba66ca48ef9f7e01049d1cbd666d758b403cb0b0",
+      "sidecar_sha256": "91135e964a48a37ee9d31b63c6deb3ca5a51af528769fe208c3fd63a6162bc4a",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:38:56.538Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize.jpg"
+    },
+    {
+      "route": "customize",
+      "platform": "desktop",
+      "sha256": "b7bf9a38ff86f8fe5c5983b01902e55438dba32104d2940f0d2d136147d40087",
+      "sidecar_sha256": "20dfbd9a0e3b132bf00721660708ae82b55e000aa9aa6c9fef455c91ce6f7a41",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:49:49.262Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize.jpg"
+    },
+    {
+      "route": "customize_trails",
+      "platform": "mobile",
+      "sha256": "434ed7119fbec8f6086f3c62424b6650ca3594459205b6ce2c220246b05020bf",
+      "sidecar_sha256": "e80b7c978debfeca54f62b2d9d8616daee5bd6b812434529cc2d1b47efba7ec8",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:40:36.748Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize_trails.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_trails.jpg"
+    },
+    {
+      "route": "customize_trails",
+      "platform": "desktop",
+      "sha256": "dd8395039dbdb42ff375305543f18997f4d1885d2f2ab544b83143cc4934f476",
+      "sidecar_sha256": "682384e859036b846c5b80eedb4df7148953b35e40003a717b74c8c0edc4aa36",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:49:50.390Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize_trails.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_trails.jpg"
+    },
+    {
+      "route": "customize_insufficient",
+      "platform": "mobile",
+      "sha256": "2bb25061d3f0f73cf88e7d758f14a04818dc39231b894822f6f51e073b5b140a",
+      "sidecar_sha256": "c195143d55eff03c221e8ed2afccc03953a9971ff62065b805bb08227414ce41",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:40:37.899Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/mobile/customize_insufficient.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/customize_insufficient.jpg"
+    },
+    {
+      "route": "customize_insufficient",
+      "platform": "desktop",
+      "sha256": "a6bc02d3fc3adf3fdb16798c0d108666dd8aeecf621bd8e7a82681cdd61e4c3f",
+      "sidecar_sha256": "99d2214f1001f3cceb06a353a81e55875e22a79fbbf64a0aa8f8e78683cb3a07",
+      "matches_accepted_receipt": true,
+      "retained": true,
+      "capture_utc": "2026-10-20T14:50:07.237Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals-r1/desktop/customize_insufficient.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/customize_insufficient.jpg"
+    },
+    {
+      "route": "cosmetic_shop",
+      "platform": "mobile",
+      "sha256": "05fa60d930465ba3a80a54ea345e69d9192e3414386e2333047350f72dccadc0",
+      "sidecar_sha256": "026874c51d8c3e66415d16d3cf37347408c974cc378b6aa863739f4b1d3fa5f1",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:16:52.887Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/mobile/cosmetic_shop.jpg"
+    },
+    {
+      "route": "cosmetic_shop",
+      "platform": "desktop",
+      "sha256": "53c01b1e386a33a8ed390ee795d7b809944815f1aba8a9405e0cca2e878b8121",
+      "sidecar_sha256": "1ab2513e0f344debc3d7cb26459cae9d249ea3a83c5f7e8bbc5bb417313f5ccb",
+      "matches_accepted_receipt": true,
+      "retained": false,
+      "capture_utc": "2026-10-20T15:12:24.531Z",
+      "original_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.jpg",
+      "local_selected_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/originals/desktop/cosmetic_shop.jpg"
+    }
+  ],
+  "evidence_receipts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/gallery/manifest.json",
+      "sha256": "2861c55ac2c539652c8ff704a40ccad97656468e5172c428528479b834d5d514"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/accepted-supplementals.json",
+      "sha256": "261b24301dff01dd289d9c69fd239475ba9faa92e26c254a111700fd60c99a75"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/desktop-visual-review-r2.json",
+      "sha256": "1a9e892fc815b1d390993245638c5637f6fd57206f39bcbd4dabdae6ab26d750"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/mobile-visual-review-r2.json",
+      "sha256": "af7267c1dc3e72f02a293dc96d1d883a429d7c2d20b1e49581235be923318bcc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/checks/final-local-receipt.json",
+      "sha256": "b017666461e8c5a1685bdae229147843f0099bce47050b1a2544fb03d668f1f9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/source-freeze-r2.json",
+      "sha256": "05f90abea03e5883c4781fd4b9ebc6bee4ff106358838eff4baafdde8c6c3e39"
+    }
+  ],
+  "new_reference_count": 11
+}

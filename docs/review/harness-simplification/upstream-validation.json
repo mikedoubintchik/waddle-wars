@@ -1,0 +1,10 @@
+{
+  "upstream_git_blob_matches": 17,
+  "mirrored_file_hash_matches": 34,
+  "exact_adaptations_removed": 8,
+  "updater_same_revision_dry_run": "passed; zero changed files",
+  "diff_whitespace_check": "passed",
+  "automatic_update_enabled": false,
+  "discovery": "Six SKILL.md files under each repo .agents/skills; next-turn availability",
+  "remaining": "Run explicit updater --ref main to inspect future upstream changes; --apply to inherit them after review."
+}

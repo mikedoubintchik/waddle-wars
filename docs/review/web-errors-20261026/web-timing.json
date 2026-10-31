@@ -1,0 +1,56 @@
+{
+  "status": "measurement_complete",
+  "build": "web-20261025-94074ceb2eba",
+  "method": "Chrome current profile, visible diagnostic tab, qa/profile/sound=off. First observed load and normal refresh then navigate away/return. No cache clearing/disabling, no save/consent change. Single sample per scenario, not population benchmark.",
+  "first_observed": {
+    "time_origin_ms": 1793028237467.34,
+    "pack_transfer_bytes": 186898992,
+    "pack_body_bytes": 186898692,
+    "pack_duration_ms": 18391.095,
+    "pack_response_end_ms": 19020.74,
+    "wasm_transfer_bytes": 9488376,
+    "wasm_encoded_bytes": 9488076,
+    "wasm_decoded_bytes": 39513091,
+    "wasm_duration_ms": 1831.345,
+    "menu_first_draw_utc": "2026-10-26T15:24:20.719Z",
+    "menu_first_draw_approx_ms": 23251.66
+  },
+  "refresh": {
+    "time_origin_ms": 1793028285116.695,
+    "pack_transfer_bytes": 186898992,
+    "pack_duration_ms": 17864.605,
+    "pack_response_end_ms": 18242.36,
+    "wasm_transfer_bytes": 300,
+    "wasm_duration_ms": 540.885,
+    "menu_first_draw_utc": "2026-10-26T15:25:07.603Z",
+    "menu_first_draw_approx_ms": 22486.305
+  },
+  "return_navigation": {
+    "time_origin_ms": 1793028347660.94,
+    "pack_transfer_bytes": 186898992,
+    "pack_duration_ms": 17517.015,
+    "pack_response_end_ms": 17964.265,
+    "wasm_transfer_bytes": 300,
+    "wasm_duration_ms": 599.655,
+    "menu_first_draw_utc": "2026-10-26T15:26:09.885Z",
+    "menu_first_draw_approx_ms": 22224.06
+  },
+  "server": {
+    "pack_head_status": 200,
+    "pack_content_length": 186898692,
+    "cache_control": "public, max-age=0, must-revalidate",
+    "etag": "\"14cbbf2eb68a14391933a3717fc93441\"",
+    "conditional_head_status": 304,
+    "pack_content_encoding": "none observed",
+    "wasm_compression": "encoded9.49MB versus decoded39.51MB"
+  },
+  "finding": "Pack downloaded fully all three times; WASM body reused on subsequent loads. Server conditional response works. Exact reason browser did not retain/reuse pack not established; cannot promise immutable headers alone solve it.",
+  "recommendation": [
+    "Explicit version-keyed persistent pack cache with bounded retirement and safe quota/network fallback; do not cache player data or APIs.",
+    "Immutable cache headers only for immutable release assets; fresh root document selects new release.",
+    "Measure and reduce187MB pack; evaluate compression and deferred assets without visual downgrade."
+  ],
+  "no_runtime_edits_or_deploy": true,
+  "cleanup_receipt": "web-timing-cleanup.json",
+  "cleanup": "Diagnostic tab closed, no persistent browser settings changed; no retained media or asset downloads; sealed batch cleanup completed."
+}

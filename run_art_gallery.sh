@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+
+# A successful build/QA batch must also finish its bounded cleanup.
+WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
+python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
 # Isolated runtime-art contact sheet / 3D gallery capture.
 #   ./run_art_gallery.sh group=course_posters out=/absolute/path/posters.png
 
@@ -72,9 +76,13 @@ if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed loading resource' \
     exit 2
 fi
 
+for WW_BATCH_ARG in "out=$WADDLE_BATCH_CURRENT/gallery.png" "$@"; do
+    case "$WW_BATCH_ARG" in out=*) python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease --output "$(dirname "${WW_BATCH_ARG#out=}")" --platform qa || exit 2 ;; esac
+done
+mkdir -p "$WADDLE_BATCH_CURRENT" || exit 2
 "$GODOT_BIN" --path "$WW_GALLERY_PROJECT" --rendering-method gl_compatibility \
     --log-file "$WW_GALLERY_PROJECT/gallery.log" \
-    res://tests/art_gallery.tscn -- "$@"
+    res://tests/art_gallery.tscn -- "out=$WADDLE_BATCH_CURRENT/gallery.png" "$@"
 WW_GALLERY_CODE=$?
 if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed loading resource' \
         "$WW_GALLERY_PROJECT/gallery.log"; then

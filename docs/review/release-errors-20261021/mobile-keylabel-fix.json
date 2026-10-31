@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "assignment": "WW-REL-MOBILE-KEYLABEL-FIX-r1",
+  "status": "implemented_frozen_pending_coordinator_validation",
+  "completed_utc": "2026-10-21T17:26:00.526798+00:00",
+  "worker": "/root/release_import",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": [
+    "scripts/save/settings_manager.gd"
+  ],
+  "baseline_runtime_fingerprint": "7b9d3068ced8ce85ef4dec3af09a0ccfe45be4e3cd1ef48304809379a37efbc2",
+  "before_sha256": "b86432363b14e2a9aea61b225c78b226ad4f72e6d2617ec492f8b5afd3f9ada2",
+  "after_sha256": "f2ef5b0b1a42dd058d8ba16510b00f431b6cd80905b0128125dfadbe4909efcb",
+  "scoped_diff_sha256": "04842991559e0d8334e1ee56c3bbde91acd212fe7f5bd47cfaa929781360d056",
+  "scoped_diff": "--- before/scripts/save/settings_manager.gd\n+++ after/scripts/save/settings_manager.gd\n@@ -246,13 +246,13 @@\n \n ## Maps a physical key to the label the player's layout actually prints.\n ##\n-## The web display server does not implement keyboard_get_keycode_from_physical\n-## and pushes an error every call; a HUD hint asking once per frame turned that\n-## into hundreds of console errors a second, enough to lock up devtools. Web and\n-## headless both fall back to the physical code's own name, which is correct for\n-## QWERTY and merely approximate elsewhere.\n+## Android, iOS, web and headless display servers do not implement physical-key\n+## layout translation. Their layout count is zero; attempting translation emits\n+## an error. With no layout available, use the physical code's own name, which\n+## is correct for QWERTY and approximate elsewhere. Desktop layouts retain their\n+## actual translated labels.\n func _physical_key_name(code: int) -> String:\n-\tif GameConfig.is_headless() or OS.has_feature(\"web\"):\n+\tif GameConfig.is_headless() or OS.has_feature(\"web\") or DisplayServer.keyboard_get_layout_count() <= 0:\n \t\treturn OS.get_keycode_string(code)\n \treturn OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(code))\n \n",
+  "behavior": "Zero keyboard layouts uses existing physical-key name fallback, avoiding unsupported Android/iOS translation. Desktop layout translation stays unchanged when a layout exists.",
+  "unchanged": [
+    "Binding cache and invalidation",
+    "InputMap remaps and persistence",
+    "Joypad labels",
+    "Phone swipe guidance",
+    "Engine/API/error logging configuration",
+    "Source metadata and release-scope pins"
+  ],
+  "actual_checks": [
+    {
+      "name": "before bytes match frozen runtime entry",
+      "passed": true
+    },
+    {
+      "name": "exact scoped change only replaces one guard and its adjacent comment",
+      "passed": true
+    },
+    {
+      "name": "git diff --check -- scripts/save/settings_manager.gd",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "engines_tests_builds_ui_executed": false,
+  "required_coordinator_validation": {
+    "existing_groups": [
+      "controls_binding_icons",
+      "runner_guidance",
+      "runner_guidance_hud",
+      "runner_feedback",
+      "runner_feedback_hud"
+    ],
+    "suggested_filter_argv": [
+      "./run_tests.sh",
+      "controls_binding_icons",
+      "runner_guidance",
+      "runner_feedback"
+    ],
+    "native": [
+      "Rebuild corrected successor after applicable local gates.",
+      "Android actual backend: finish run\u2192Results, open Controls\u2192optional keyboard guide; require zero unsupported keyboard_get_keycode_from_physical errors in process-specific logs.",
+      "Retain predecessor logs/artifacts; successful headless tests alone do not close native error."
+    ],
+    "source_identity": "Coordinator must compute new full source identities; prior frozen packages remain predecessors."
+  },
+  "diagnosis_report": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/android-keylabel-diagnosis.json",
+  "cleanup": {
+    "deletions": 0,
+    "background_processes": 0,
+    "new_devices_or_sessions": 0
+  },
+  "ownership": "Released to coordinator; no further edits by worker."
+}

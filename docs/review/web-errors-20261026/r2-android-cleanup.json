@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "loading-reliability-r2-android-smoke",
+  "status": "cleanup_complete",
+  "plan_identity": "dc478690cf2beded273d6a4ca969fd346e7ed3913411eb36ebf6b516639e8c5b",
+  "operations": [],
+  "available_bytes_before": 48646504448,
+  "utc": "2026-10-26T15:16:44.913684+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 48646496256,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Existing WaddleWarsReleaseQA AVD, no wipe/reinstall/build. Verify installed51; read current UI via ADB; Basic/Retention/Off telemetry smoke <=5min with exact backend receipt and restored consent. Shut down emulator started by batch. Preserve current evidence.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

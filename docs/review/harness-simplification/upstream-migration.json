@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "revision": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+  "verified_upstream_files": 17,
+  "mirrored_checkouts": [
+    "/Users/ninja/Fun/waddle-wars",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars"
+  ],
+  "retired_adaptations": [
+    {
+      "root": "/Users/ninja/Fun/waddle-wars/.agents/skills/ww-diagnose",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "5807b0f3a6a6e0564077853df15c2fe91e1d0a5a8b4d1bef3123153c9345666d",
+        "agents/openai.yaml": "750c3dc273680d9975098b88427cae07e3064de459cd1452abdecf7d35ce3058"
+      }
+    },
+    {
+      "root": "/Users/ninja/Fun/waddle-wars/.agents/skills/ww-tdd",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "59725cb9c8f2d48cc9ac48787fc7a69a0cb2299f4b0dbc84a4c169ef77c5bc79",
+        "agents/openai.yaml": "1a0a5baece9912cc05a0e762aecb7d5c2130e95d7cc007a6233e91c27b96fe38"
+      }
+    },
+    {
+      "root": "/Users/ninja/Fun/waddle-wars/.agents/skills/ww-handoff",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "b100e60570ab582c6309984dbc0d00e402a6391ed4c5ce7923a2ff67abe551b7",
+        "agents/openai.yaml": "a5d358afa2a0d1e8b7c0ac355c2ca2aacd71d46a8fb8307e27c27cacd6ec6b65"
+      }
+    },
+    {
+      "root": "/Users/ninja/Fun/waddle-wars/.agents/skills/ww-grill",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "266b40ec833ff2a797ea5799f46c7d61ffa3a0578633518317646d85a27fb5cc",
+        "agents/openai.yaml": "033b645169304c53779f5715495eb2699c53b7afa959a7cc3539b633e12c26a8"
+      }
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.agents/skills/ww-diagnose",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "5807b0f3a6a6e0564077853df15c2fe91e1d0a5a8b4d1bef3123153c9345666d",
+        "agents/openai.yaml": "750c3dc273680d9975098b88427cae07e3064de459cd1452abdecf7d35ce3058"
+      }
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.agents/skills/ww-tdd",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "59725cb9c8f2d48cc9ac48787fc7a69a0cb2299f4b0dbc84a4c169ef77c5bc79",
+        "agents/openai.yaml": "1a0a5baece9912cc05a0e762aecb7d5c2130e95d7cc007a6233e91c27b96fe38"
+      }
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.agents/skills/ww-handoff",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "b100e60570ab582c6309984dbc0d00e402a6391ed4c5ce7923a2ff67abe551b7",
+        "agents/openai.yaml": "a5d358afa2a0d1e8b7c0ac355c2ca2aacd71d46a8fb8307e27c27cacd6ec6b65"
+      }
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.agents/skills/ww-grill",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "266b40ec833ff2a797ea5799f46c7d61ffa3a0578633518317646d85a27fb5cc",
+        "agents/openai.yaml": "033b645169304c53779f5715495eb2699c53b7afa959a7cc3539b633e12c26a8"
+      }
+    }
+  ],
+  "runtime_edits": false,
+  "global_settings_changed": false,
+  "automatic_updates": false
+}

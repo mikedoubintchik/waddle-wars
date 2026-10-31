@@ -1,0 +1,11 @@
+{
+  "status": "build_failed_outputs_preserved",
+  "batch_id": "avalanche12-export",
+  "utc": "2026-10-26T19:17:56.569003+00:00",
+  "pending_retirement_roots": [],
+  "reason": "Replacement failed/interrupted; no successor-dependent deletion authorized",
+  "actual_available_change_bytes": 0,
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ]
+}

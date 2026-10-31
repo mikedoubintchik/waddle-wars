@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-10-25T02:16:44.108230+00:00",
+  "count": 60,
+  "target": 100,
+  "unique_comment_ids": 60,
+  "new_comments": 48,
+  "baseline": 12,
+  "all_new_proofs_present": true,
+  "goal_status": "active",
+  "remaining": 40,
+  "latest_batch": [
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rm0akfbuvgi/",
+      "copy": "Tried Charmander through floor 2. Is the blue bar under HP experience? It fills during fights, but there\u2019s no label or number, so I wasn\u2019t sure whether attacks were using it. A small XP label would clear that up.",
+      "topic": "Gigamax Dungeon HUD clarity",
+      "observation": "Played first floor with Charmander, used Ember and movement, collected Oran Berry and entered floor 2. Observed unlabeled blue bar beneath HP. Evidence qa_shots/marketing-pilot/gigamax-floor-two-playtest-20261024.png",
+      "proof": "qa_shots/marketing-pilot/goal-comment-056-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:11:40.355Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/19rm0dtfjw2pt/",
+      "copy": "Cleared the first grid and reached the second. Starting the clock on the first answer lets me work out all four blanks before committing, so the opening is much more generous than 20 seconds sounds. Is that intended as a warm-up?",
+      "topic": "Sudoku Overtime opening timer",
+      "observation": "Played free mode, cleared four blanks on grid 1, reached grid 2 with 44.7 seconds then paused after 6 total correct. Start screen and board explicitly say clock starts on first number; first board remained at 20.0 while inspected.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-057-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:13:42.261Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelfqn/please_give_me_feedback_on_my_first_idle_game/19rm0gi730u2t/",
+      "copy": "The tutorial had me collect $0.60 from the lemonade stand, while one Hustle tap pays $1. That made the first company feel weaker than clicking. I\u2019d let the first shift finish before prompting Collect, so buying a business gets a more satisfying first payoff.",
+      "topic": "Hustle Tycoon first company payoff",
+      "observation": "Played opening tutorial: claimed fictional $100, bought Lucky Lemonade, started 1-minute shift at $7/min, tutorial immediately highlighted Collect. Collected $0.60 with 55 seconds left; Hustle displayed $1/tap. No real-money transaction. Screenshot hustle-first-collection-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-058-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:15:23.698Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xel6mp/fumble_run/19rm0hb192ohw/",
+      "copy": "Does ball security reset after a touchdown, or carry into the next week? That changes whether I\u2019d save iron gear for a tough matchup or wear it all season to avoid a slow death from accumulated hits.",
+      "topic": "Fumble Run season attrition",
+      "observation": "Read creator description: hits reduce ball security, fumble ends run; touchdowns advance eight-week season; iron gear improves ball security. Asked unresolved reset/carryover mechanic, no play claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-059-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:15:52.042Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xep5p9/game_title_fortigon_build_defenses_then_fight_in/19rm0i1fcy7dt/",
+      "copy": "In four-player co-op, is the tower budget shared? I can imagine switching out of first person to shore up a lane, only to find someone just spent the money elsewhere. Can players mark a planned tower before buying it?",
+      "topic": "Fortigon co-op building coordination",
+      "observation": "Read creator description: isometric tower building with first-person commander, towers remain active, four-player online co-op. Asked unresolved budget/coordination mechanic; no download or gameplay claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-060-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:16:22.599Z"
+    }
+  ],
+  "karma": "Not remeasured this batch. Last observed 1 post / 5 comment; no gain attributed."
+}

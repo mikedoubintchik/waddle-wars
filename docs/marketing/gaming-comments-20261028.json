@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-28",
+  "checked_at": "2026-10-28T15:30:51Z",
+  "comments": [
+    {
+      "id": "19rs6t1bkfx44",
+      "parent_id": "1xgmd6c",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xgmd6c/my_sim_has_no_script_and_players_cant_tell_why_a/19rs6t1bkfx44/",
+      "text": "Keep the tribe’s history accessible after it disappears. If a warning says “grain imports stopped,” let the final collapse summary link back to that same event and the trade route involved. Otherwise the player learns what to investigate just as the people and cards carrying the evidence are gone.",
+      "selection": "Active multi-participant discussion, eight comments; existing answers covered summaries/warnings but not retaining navigable evidence after tribe removal.",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/comment-01.png",
+      "verified": true,
+      "date": "2026-10-28",
+      "checked_at": "2026-10-28T15:30:51Z",
+      "observed_score": 1,
+      "score_note": "Immediate visible score; not earned karma evidence."
+    },
+    {
+      "id": "19rscah19wjs3",
+      "parent_id": "1xh1uif",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xh1uif/how_to_know_youre_designing_in_the_right/19rscah19wjs3/",
+      "text": "For that polished section, let the first playthrough happen without asking them to think aloud. Talking through every decision can change the tension you’re trying to measure. Afterwards, replay the moments where they hesitated and ask what they expected to happen; that helps distinguish dread from simply being lost.",
+      "selection": "Nine-comment discussion with OP follow-up about polished vertical slice. Existing answers covered what to prototype; added specific test-observation method, no invented play experience.",
+      "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261028/comment-02.png",
+      "verified": true,
+      "date": "2026-10-28",
+      "checked_at": "2026-10-28T15:30:51Z",
+      "observed_score": 1,
+      "score_note": "Immediate visible score; not earned karma evidence."
+    }
+  ],
+  "daily_count": 2,
+  "ceiling": 20,
+  "skipped": [
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xh5klb/how_do_i_make_a_shield_unit_in_a_boomer_shooter/",
+      "reason": "Read40comments; suggested flank/stagger/grenade approaches already well covered. No redundant comment."
+    }
+  ],
+  "karma": {
+    "post": 3,
+    "comment": 86,
+    "total": 89,
+    "attribution": "unknown; account also has unrelated activity outside marketing scope"
+  },
+  "observed_prior_comment_score": {
+    "id": "19rqm7ayb9sdc",
+    "score": 14
+  }
+}

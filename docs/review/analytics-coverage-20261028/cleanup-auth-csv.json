@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "batch_id": "android-reporting-auth-csv",
+  "status": "cleanup_complete",
+  "plan_identity": "a266797155938ec47186f6826875b5e2d7f6c321c2d72ff07e7f611cda345ccf",
+  "operations": [],
+  "available_bytes_before": 22523244544,
+  "utc": "2026-10-29T01:05:37.462222+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 22523240448,
+  "actual_available_change_bytes": -4096,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Run reporting collector regression checks and read-only provider collection; no builds, runtime changes or retirement.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-reporting"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

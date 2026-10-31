@@ -1,0 +1,22 @@
+{
+  "build_id": "web-20261026-ea95fe39d2c4",
+  "accepted": true,
+  "scope": "Exact staged production candidate, real Chrome QA/profile parameters, no telemetry/purchase actions",
+  "cold": {
+    "menu_ms": 19181.175,
+    "pack_transfer_ms": 14397.99,
+    "pack_transfer_bytes": 186904832,
+    "cache_writes": 1,
+    "cache_failures": 0,
+    "peak_cache_queue_bytes": 1448373
+  },
+  "warm": {
+    "menu_ms": 5673.645,
+    "cache_hits": 1,
+    "pack_network_requests": 0,
+    "cache_failures": 0
+  },
+  "console_errors": [],
+  "measurement": "Single cold/warm pair on current Mac/connection; not cross-device guarantee. Cache lag ceiling16MiB, real maximum1.45MB this run.",
+  "version": "1.2.0"
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-IOS-LOAD-DIAGNOSIS",
+  "revision": 2,
+  "reviewer": "/root/release_import",
+  "checked_at_utc": "2026-10-21T14:18:17.325545+00:00",
+  "status": "diagnosis_complete_final_source_bound_native_route_prepared_waiting_conformance_freeze",
+  "candidate": {
+    "runtime_sha256": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+    "native_source_sha256": "63e41e3a82f201a5c114daeea92113fdbe48cce195796593777999e7d0bbb79a",
+    "release_export": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios",
+    "version": "1.1.0",
+    "build": 47
+  },
+  "conclusion": {
+    "observed_cause": "Main thread is spending sampled time executing a real 3D draw through Apple Simulator software OpenGL. Current Simulator engine cannot select Metal/Vulkan. Evidence supports a renderer/environment bottleneck; it does not establish a game logic deadlock or identify one guilty mesh/shader.",
+    "minimal_source_fix": null,
+    "reason_no_runtime_fix_proposed": "Native covered-background, actual-instance batching and progress-accounting corrections already exist, and hashes match the failed r3 candidate and final r4. A new source change would be speculative without a measured current stage. Reducing graphics or extending deadlines solely for smoke would not meet acceptance.",
+    "recommended_materially_different_path": "Run the current exported iPhoneOS ARM64 Release engine and unchanged current PCK through Xcode My Mac (Designed for iPad/iPhone), using the supported mobile/Metal renderer and existing local development signing. This is real native iOS execution on Apple Silicon, not Simulator, Catalyst, a physical iPhone or a billing pass. Build only after final art-conformance source freeze and completed successor iOS export; current r4 is pre-conformance evidence only.",
+    "gate_effect": "Only actual new gameplay/retry/save/no-payment-entry observations may close their named native functional gaps. Historical Simulator failure remains failed; no waiver or physical-device/performance/billing conclusion."
+  },
+  "current_failure": {
+    "evidence": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/app.stderr.log",
+        "bytes": 732,
+        "sha256": "34043b54c8d65654e7c6188f41f4c964b21a5374531550ce083d13b013e45756"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/app.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/loading-sample.txt",
+        "bytes": 241490,
+        "sha256": "876440a33a7888811ab84d8529dd72dad5ba069572ea320882ef5dddec080fe5"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+        "bytes": 1713,
+        "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/install-receipt.json",
+        "bytes": 610,
+        "sha256": "833f32f08b7ec84adbb8ecef3d32919a5f9a2030101d73aa4ac2e8f5a50350e4"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/gameplay-loading-blocked.png",
+        "bytes": 454528,
+        "sha256": "6ab186cdb991496986c56b49b1c7efba2bfa2abdc664e601e56e524e5640ed2b"
+      }
+    ],
+    "recorded_pck_sha256": "cbdf2c3a65bce4802d01cb5cfb04a466a04252d33da6fb0d6eef89c07c0bdc15",
+    "recorded_executable_sha256": "a35fafc13c5bdf88034d4e265f73749f19fd1e4aa35ab971887105e1ec95d1c1",
+    "sample": {
+      "all_main_thread_samples_in_draw": 1037,
+      "fragment_transform_samples": 1014,
+      "path": [
+        "GDTView drawView",
+        "Main::iteration",
+        "RenderingServerDefault::_draw",
+        "RendererViewport::_draw_3d",
+        "RasterizerSceneGLES3::render_scene",
+        "glDrawElementsInstanced_IMM_ES2Exec",
+        "GLRendererFloat",
+        "glvmInterpretFPTransformFour"
+      ],
+      "observed_error": "Setting up an OpenGL ES 3.0 context.",
+      "inference": "CPU software fragment rasterization dominates the sampled interval, not a pending auth/network callback."
+    },
+    "exact_stage": "Unknown: app.stdout.log is empty, and Polishing the ice is a time-cycled decorative message (scene_router.gd:877), not a stage identifier. No current batch/milestone trace or final recovery observation is retained.",
+    "eventual_completion": "Not established. Do not relabel elapsed waiting or repeated launch as a completed bounded load."
+  },
+  "source_evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd",
+      "bytes": 83111,
+      "sha256": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/scene_router.gd",
+      "bytes": 47943,
+      "sha256": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/initial_visual_warmup.gd",
+      "bytes": 10955,
+      "sha256": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/shader_warmup.gd",
+      "bytes": 41168,
+      "sha256": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/project.godot",
+      "bytes": 14431,
+      "sha256": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33"
+    }
+  ],
+  "failed_candidate_to_current_loader_comparison": [
+    {
+      "file": "scripts/runner/runner_game.gd",
+      "hashes": {
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/project": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada"
+      },
+      "all_equal": true
+    },
+    {
+      "file": "scripts/utilities/scene_router.gd",
+      "hashes": {
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/project": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project": "300b8c19ba2eba0f7b533ae757d57bc787e890e03b6e6d4e58d7442f0829fce9"
+      },
+      "all_equal": true
+    },
+    {
+      "file": "scripts/utilities/initial_visual_warmup.gd",
+      "hashes": {
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/project": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178"
+      },
+      "all_equal": true
+    },
+    {
+      "file": "scripts/utilities/shader_warmup.gd",
+      "hashes": {
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r3/project": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project": "33631b19db2d3c41256a05da2f7f4817e1422f2db02a9a0dcc140d35aaffc811"
+      },
+      "all_equal": true
+    }
+  ],
+  "loader_contract": [
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "lines": [
+        285,
+        350
+      ],
+      "finding": "Native Compatibility defers sky behind opaque cover, warms real geometry with iOS batch isolation, awaits HUD/contact draws, restores exact sky and awaits real draw before build_finished."
+    },
+    {
+      "path": "scripts/utilities/initial_visual_warmup.gd",
+      "lines": [
+        154,
+        289
+      ],
+      "finding": "Four mobile originals per frame; post-draw increments completed count; full scene restored and settled before completion. Cannot preempt a synchronous GL draw."
+    },
+    {
+      "path": "scripts/utilities/scene_router.gd",
+      "lines": [
+        9,
+        11,
+        547,
+        659,
+        723,
+        877
+      ],
+      "finding": "30s without completed work,120s absolute watchdog; presentation waits for real post-draw and build completion. Timed watchdog cannot run while renderer blocks main thread. Friendly loading phrase cycles every3.2s and conceals internal stage."
+    }
+  ],
+  "engine_evidence": {
+    "template_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/ios-simulator-debug-template.receipt.json",
+      "bytes": 1354,
+      "sha256": "401c2e042eaadf0b37eb1e6b4f80b6e2f6c35ad67c37f3fc4fd47bdb574fb137"
+    },
+    "detect_source": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source/platform/ios/detect.py",
+      "bytes": 6711,
+      "sha256": "e7fe9867344d77e92ff4b318fc820ad05c0d5c0799032542cb5c59bfb568e478"
+    },
+    "detect_lines": [
+      156,
+      173
+    ],
+    "finding": "Godot4.7.1 a13da4feb explicitly disables Metal and Vulkan for simulator. A runtime --rendering-driver metal flag cannot enable a backend absent from this binary.",
+    "prior_capability_probe": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/ios-native-coldstart-20261014/diagnostics/metal-simulator-limits.json",
+      "bytes": 8470,
+      "sha256": "ba772b452ec40ed5bfc7cd49fc31939d98d5442a072387ba9cb32ec9af33b812"
+    },
+    "prior_probe_result": "Current engine-family probe aborted at MTLTextureTypeCubeArray allocation: Texture Cube Array is not supported on this device. Removing compile guard alone is not a supported fix."
+  },
+  "historical_evidence": [
+    {
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/ios-native-coldstart-20261014/diagnostics/native-cold-failure.json",
+        "bytes": 4244,
+        "sha256": "7e95f347fe0e3d3e1d649ce682e4b279f94deb25131757591379131514df2aa2"
+      },
+      "scope": "Stock full-quality GLES Simulator, exact same native batch strategy",
+      "result": "Failed after120661ms:20/115 originals complete; full-scene build never finished. Individual batches10.2s,51.1s,31.5s,16.5s,7.6s. No justification for unchanged retry."
+    },
+    {
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-15-ios-simulator-coldstart.json",
+        "bytes": 6627,
+        "sha256": "5ddc52d618bc0079883f7c89de39f2c4d8f99b9fa1a4e499589a5a66ae6a6d5d"
+      },
+      "scope": "Explicit reduced-raster isolated Simulator Test Store candidate",
+      "result": "Three launches reached gameplay132.4s/157.6s/135.3s after route, only with188x334 rendering, shadows/MSAA disabled; roughly4\u20135seconds/frame. Not full-quality parity; do not reuse."
+    },
+    {
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-14-native-ios-scoped-acceptance.json",
+        "bytes": 15180,
+        "sha256": "0f65c01c77b87d7cb51d8e44c4fc7739e3e737299cd65e147606913f84fcf399"
+      },
+      "scope": "Native iPhoneOS on Apple Silicon Designed for iPad/iPhone, mobile/Metal, scale1.0; earlier Test Store source",
+      "result": "Genuine native gameplay, retry and persistence observed. First build13.112s; later1.933s/1.807s; no timeout/resolution/art reduction or recovery. Demonstrates route feasibility, not current47 acceptance."
+    },
+    {
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-15-ios-phone-full-quality.json",
+        "bytes": 6201,
+        "sha256": "7610de4922b9e974fa162d43fc2072eabd67191094a71d57cb30461eeeb435bf"
+      },
+      "scope": "Earlier physical iPhone15ProMax full-quality Metal",
+      "result": "Gameplay frames observed; first-install25.074s failed15s performance threshold; retained-cache6.031s not fresh proof. Neither this evidence nor proposed Mac route closes current physical performance."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_ios.html",
+      "supports": "Compatibility-only Simulator; official alternative is exporting iOS project and selecting My Mac in Xcode Run Destinations."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/OpenGLES/Conceptual/OpenGLESHardwarePlatformGuide_iOS/OpenGLESiniOSSimulator/OpenGLESiniOSSimulator.html",
+      "supports": "Archived Apple docs explain software rasterization and absence of relation between Simulator OpenGL performance and actual hardware."
+    },
+    {
+      "url": "https://github.com/godotengine/godot/pull/102179",
+      "supports": "Merged engine policy disables unsupported Simulator Metal and Vulkan; consistent with retained exact4.7.1 source."
+    }
+  ],
+  "next_native_route": {
+    "executed": false,
+    "proposed_write_scope": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/ios-on-mac-r1"
+    ],
+    "runtime_edits_required": [],
+    "release_export_mutation_allowed": false,
+    "input_identity": [
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars.pck",
+        "bytes": 460271224,
+        "sha256": "2094688c6031ea497449d5c4b09df32f110147a9f0d7fc030d707cb539b08ec7"
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars.xcodeproj/project.pbxproj",
+        "bytes": 17719,
+        "sha256": "323d1fb8ba6c3b89b22644c41e806f8ff12e1767e57d5951cf5b3b689a48c13b"
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars.xcodeproj/xcshareddata/xcschemes/waddlewars.xcscheme",
+        "bytes": 3468,
+        "sha256": "6860aa5166d6253ebd33c6abfcfabe7ff835a73b7645aebfa32f6bd83e908254"
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars.xcframework/Info.plist",
+        "bytes": 791,
+        "sha256": "795fee40440b65ef0af9d8960d9589ffae3162bbb5565ab98fd17058eaa5c11b"
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars.xcframework/ios-arm64/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+        "bytes": 180885008,
+        "sha256": "f984f822c2f504d347b63452cfff264eb6546a75c564e83eb3bc7eb294265b0e"
+      },
+      {
+        "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/build/ios/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a",
+        "bytes": 290384,
+        "sha256": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b"
+      }
+    ],
+    "conditions": [
+      "Coordinator sole build/UI owner; final conformance freeze and successor export must precede derivative. No build now; no import/export for derivative. Cheap storage check applies.",
+      "Use a new isolated copy of exact final Xcode export. Keep existing iPhoneOS Release engine and production auth plugin; never substitute old Test Store PCK/helper/source or simulator engine.",
+      "Existing local development identity/profile and Mac provisioning UDID are verified compatible with actual empty export entitlements. Plan helper revalidates all prerequisites against successor; no automatic provisioning or security changes.",
+      "Preserve current active app data. Current bundle stays com.blubberandbyte.waddlewars. Do not copy old Test Store saves or create an isolated billing identity."
+    ],
+    "commands": [],
+    "launch": "Root uses supported Xcode UI, opens copied project, chooses My Mac (Designed for iPad/iPhone), scheme Run configuration Release, retains same derived products, Run Without Building. Capture final running wrapper executable/PCK paths and hashes; historical Xcode Run wrapper differed from CLI build, so built file identity alone is insufficient.",
+    "validation": [
+      "Rebind exact final successor receipt/PCK through helper; current r4 pack hash is historical only. Verify source export unchanged and actual running PCK matches final generated plan.",
+      "Verify running Mach-O iPhoneOS ARM64 (not macOS Catalyst or IOSSIMULATOR), current Release engine/plugin, version1.1.0(47), native_accounts enabled and paid paths disabled.",
+      "Require actual mobile/Metal and unchanged renderer/scale/shadows/MSAA/particles. Log renderer and preserve complete process diagnostics. Optional existing -- profile user argument logs phases without changing graphics; do not inject QA gameplay or billing autoloads.",
+      "Use actual native controls: Guest Waddle Run; observe loading cover removed, countdown and increasing distance, move/jump/slide, normal end, retry, menu return, save value persistence after quit/relaunch. Observe no paid purchase/restore entry points. Account cancellation may be repeated if needed on same native host, no invented successful sign-in.",
+      "Record elapsed route-to-live and errors honestly. If unchanged Metal route also stalls, stop and collect one bounded sample plus actual loader milestones, then request specific source ownership. Do not reduce graphics, extend timeout or retry indefinitely.",
+      "Capture final native originals once all turn work/checks finish and label iOS-on-Mac native functional evidence, not Simulator or physical phone."
+    ],
+    "status": "historical_preconformance_example_do_not_execute_after_successor_freeze"
+  },
+  "checks_performed": {
+    "read_only_source_hash_comparisons": 4,
+    "all_matched": true,
+    "release_pck_and_engine_inputs_hashes_match_receipt": true,
+    "new_runtime_tests": 0,
+    "builds": 0,
+    "ui_actions": 0,
+    "devices_started": 0,
+    "planner_nonengine_checks_passed": 4,
+    "planner_nonengine_checks_failed": 0,
+    "read_only_complete_export_artifact_verification": 42,
+    "local_signing_profile_and_host_compatibility_verified": true
+  },
+  "remaining_unblock": "Final art-conformance freeze and completed successor iOS export, then root regenerates recipe and executes full-quality native iOS-on-Mac route under exclusive build/UI ownership. Actual gameplay, retry, save persistence, no paid entry points and account evidence remain pending; physical-phone/performance/billing gates remain separate.",
+  "cleanup": {
+    "only_report_written": false,
+    "source_untouched": true,
+    "engine_build_ui_device_started": false,
+    "temporary_resources": [],
+    "ownership_returned": true,
+    "scratch_files_written": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/plan_native_ios_on_mac.py",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/preconformance-r4-plan.json",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/planner-checks.json"
+    ]
+  },
+  "final_source_aware_recipe": {
+    "helper": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/plan_native_ios_on_mac.py",
+      "bytes": 9785,
+      "sha256": "5fc9d4569ce5379053935bc16bb77f8fce7b8698825c835394b97df567b5ba1e"
+    },
+    "preconformance_read_only_selfcheck": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/preconformance-r4-plan.json",
+      "bytes": 12321,
+      "sha256": "7ff1860db2bdd60c12e8b6d8e9c450a388bb8bdc5ada053bbc69ac8f1e6c7c43"
+    },
+    "nonengine_checks": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/planner-checks.json",
+      "bytes": 577,
+      "sha256": "68836baef2d186785ea29aa862ad3c525a91ab74191f69a5fe39cc47742497fa"
+    },
+    "selfcheck_export_artifacts_verified": 42,
+    "executed_builds": 0,
+    "final_successor_required": true,
+    "command_template": [
+      "python3",
+      "-B",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/plan_native_ios_on_mac.py",
+      "--candidate",
+      "ABSOLUTE_COMPLETED_FINAL_IOS_CANDIDATE",
+      "--source-sha256",
+      "FINAL_RECEIPT_SOURCE_SHA256",
+      "--destination",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/ios-on-mac-final",
+      "--output",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/final-native-plan.json"
+    ],
+    "placeholders": "Resolve candidate and source SHA from coordinator final post-conformance export; helper refuses mismatch, existing destination, tampered artifacts, incompatible signing, missing host provision, or new entitlements. No command in preconformance plan authorizes stale execution.",
+    "build_recipe": "Generated argv uses exact Release iPhoneOS engine/plugin, unchanged PCK, Manual signing with retained development certificate/profile; no -allowProvisioningUpdates. Host My Mac destination verified before build.",
+    "release_quality": "No runtime source, settings, art, timeout, viewport, particles, shadows, MSAA or engine capability changes."
+  },
+  "signing_preflight": {
+    "identity_sha1": "CFC9DD0C7BE0F1DFD2109378B8323EA1E5DB3803",
+    "profile_uuid": "871d2179-f886-4f79-9056-ab6db2c3b7ec",
+    "profile": {
+      "path": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/871d2179-f886-4f79-9056-ab6db2c3b7ec.mobileprovision",
+      "bytes": 12402,
+      "sha256": "f9b10eae0ff53e8308d8ab0700933ff26dbd39836822a98d663b6e2032c07119"
+    },
+    "team": "V8MBW2V2C2",
+    "profile_not_expired": true,
+    "identity_present_in_keychain": true,
+    "identity_in_profile": true,
+    "actual_export_entitlements": {},
+    "host_provisioning_udid_in_profile": true,
+    "host_private_id_written": false,
+    "special_apple_signin_entitlement_not_required_by_actual_export": true,
+    "correction": "An initial cross-agent message inferred Sign in with Apple entitlement from provider availability. Direct export inspection disproved that assumption; retracted before action. Hardware UUID differs from provisioning UDID; actual provisioning UDID correctly matches profile. No authentication capability or entitlement changed."
+  }
+}

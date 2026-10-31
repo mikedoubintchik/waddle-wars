@@ -1,0 +1,100 @@
+{
+  "assignment": "WW-RUN-LOAD-r1",
+  "checked_at": "2026-10-26T17:23:54.747682+00:00",
+  "source": {
+    "scripts/utilities/scene_router.gd": "ee448ef5f0275091e5c9d7958018c769794d22283d21375495c5ed7a1b74891e",
+    "scripts/utilities/shader_warmup.gd": "c7258b0c99990598de263b775e667b08b5432a3798159229fc3e828f3b66cb68",
+    "scripts/utilities/initial_visual_warmup.gd": "e7393270a0dbb67057df5b072632473126b4bdb927e2dfcf72408ab4145431f2",
+    "web/loading_scheduler.js": "3b160cc2ecc566d1ae3c8fd423d936d15c0c818ce6c19c03ff123650d0754532",
+    "export_presets.cfg": "92ce3bd377ac6ed508430e768f22e01ee5a42d4207da62007a989ae264b238c0",
+    "tools/sync_web_loading_scheduler.py": "e9ca789afdf9b7193bb9a2a960b3515d3f09834ec01978ce36dcc6ccb4ab8ae6",
+    "tools/release/prepare_web_release.py": "500c646a555aaaeb848872e08783ce962d9ffd4820f218ee94a9fe88e5300ee8",
+    "tools/release/test_web_publication.py": "50ea163c2eefeded48fab05876fea1aaed75b5c742e69a52e0ab0c72eb739d53",
+    "tests/scene_router_presentation_test.gd": "3e94ed65ed085972829d9cebdac7091b022431cf1ac9a56c69c31b407e726874",
+    "tests/shader_warmup_geometry_test.gd": "a1c0eb7d8a1d41c4a0bfd0ae9fbee0b4b524b0386ed2e6f8f497308d7ac0c5ca",
+    "tests/initial_visual_warmup_tests.gd": "848eca360b82bc74c5240f13f4106496c395f4d7a9bac1dabf575a653b4f53a8",
+    "tools/tests/web_loading_scheduler.test.mjs": "25fd85a85ac73bbaea5ebe66ad9646d47b80423d0f8e96b3740ffcf4518eacef",
+    "data/art/release_scope.json": "9444512fe989771dea1ba8b6297e4002b927f56433556e57e952a8de4837edcb"
+  },
+  "checks": {
+    "router_presentation": 82,
+    "router_recovery": 153,
+    "shader_geometry": 113,
+    "shader_scope": 48,
+    "initial_visual": 137,
+    "scheduler_node": 16,
+    "publication": 37
+  },
+  "failed": 0,
+  "skipped": 0,
+  "browser_acceptance": {
+    "foreground_seconds": 5.2503,
+    "baseline_seconds": 9.367495,
+    "hidden_prepare_callbacks": 119,
+    "hidden_observed_seconds": 38.4364,
+    "countdown_events_while_hidden": 0,
+    "return_to_countdown_seconds": 0.2446,
+    "browser_method": "Chrome actual hidden document with debugger focus emulation disabled; default emulated visibility restored for return. First tab-switch attempt invalid because debugger forced visibility; discarded.",
+    "evidence": [
+      "run-loading-baseline.json",
+      "run-loading-visible.json",
+      "run-loading-hidden.json",
+      "run-loading-returned.json"
+    ]
+  },
+  "test_scope_note": "Headless router checks precede extra web-only activation at transition entry; candidate browser acceptance covers that final hook. Core foreground/warmup tested source unchanged.",
+  "candidate": "web-20261026-f9a2ea7f15b9",
+  "foreground_sample": {
+    "baseline_seconds": 9.367495,
+    "candidate_seconds": 5.2503,
+    "relative_reduction_percent": 43.951,
+    "scope": "one Chrome desktop sample each; production baseline vs local candidate; excludes initial download; not population benchmark"
+  },
+  "status": "local_functional_acceptance_complete_not_deployed",
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "run-loading-20261026",
+    "status": "cleanup_complete",
+    "plan_identity": "e20dd8016d0b01e0dfdde4529aa8a4bfa5f79948c1ccbcc41837eda6dc9e5923",
+    "operations": [],
+    "available_bytes_before": 47290925056,
+    "utc": "2026-10-26T17:30:23.714897+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 47290908672,
+    "actual_available_change_bytes": -16384,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Run loading optimization: turn-start source snapshot, adaptive web warmup, loading-only hidden timer scheduler, focused automated checks and local browser transition acceptance. No publication.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "build_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 96.38,
+      "log_sha256": "8026ca73ba25ebfa334af6dc6b8c09e810230d805ed824ebe27863253ca74351",
+      "error": false
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 7.68,
+      "log_sha256": "2352ef49a174dfaad44830f189efca9bfdb3d333a695e2c1f56eb94d8f5666f2",
+      "error": false
+    }
+  ],
+  "limitations": [
+    "Single desktop Chrome local candidate timing, not public-deployment or population benchmark.",
+    "Browsers can still throttle/freeze timers; no guaranteed hidden completion on suspended devices.",
+    "No visual style/asset changes. Default gallery map conservatively pending134views; never rewritten or falsely accepted. Exact reviewed scheduling-only dependency audit saved for separately authorized release.",
+    "Existing initial HTML boot cover shows wall-time longer-than-expected hint after30s hidden; observed during diagnostic reload, menu successfully resumed. No route failure occurred."
+  ],
+  "next": "Separately authorized web promotion using exact candidate + reviewed dependency mapping and applicable gate; no native1.1 rebuild."
+}

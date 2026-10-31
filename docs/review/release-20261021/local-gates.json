@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "assignment": "WW-REL-GATES",
+  "revision": 1,
+  "status": "complete_with_named_gaps",
+  "completed_utc": "2026-10-21T05:17:02.607475+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_identity": {
+    "gallery_runtime": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+    "native_source_sha256": "7b4de39900bf4a0322ff061081705075b8ee8d325cd7fba6baee50211fc604a5",
+    "native_runtime_files": 1982,
+    "accepted_runtime_expected": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+    "note": "Read-only inspection/nonengine checks. Import-repair agent owns later run_tests.sh/build_native.py/prepare_web_release.py/serial_import.py changes; affected test results require its final rerun.",
+    "nonengine_input_hashes_after_checks": {
+      "tools/release/prepare_native_auth_release.py": "39ce6bb2791813248c6d3804767fac4a65f43eaf55bc2fdf6d554ac6bdb33bc4",
+      "tools/release/web_import_profile.py": "887499b0978ae77fba1f30a4ca576fbcd1f04851604a175cc25aa9db6359378b",
+      "tools/release/test_import_metadata.py": "317384f8e83ec1ca7e2b8115373dec1416e5e7435df8d039d9565654bdf7885d",
+      "tools/release/build_android_upload.py": "b079ee345553fb9739195f37ef89aa4e6837ad30a45bf5eb37ebd3c5b4028fbb",
+      "tools/release/verify_native_auth_runtime.mjs": "9c86645787e46f9922e4e18cba1cb2362fa153c4f1cf17f719712ed31a801471",
+      "tools/release/test_android_integration_qa.py": "949e31f46005a15d5282f4acefca63515516acc863250a20d21357fb67c9cf60",
+      "tools/release/install_ios_billing.py": "82f40e3aa8e802398b77f654265c99e78797f23c8638386eea5a4063ee9a05b0",
+      "tools/release/test_build_native.py": "aeb45df794a11a149dc1d5631b67e518ee15ed50abf118372f6710fd7eb6729c",
+      "tools/release/test_verify_ios_profile.py": "c42e9fb778c666c7f9cca929d311d36af063c8c1010e30fa772024f0db6fced8",
+      "tools/release/android_signing_preflight.py": "5a508f60415fd61a19a7aa2b30e7999781a8724792ed86e20fdf31c9a88dafae",
+      "tools/release/test_android_password_vault.py": "131222878036461d2b3f72cf2e9bd5d2f291d1177c4e3c31fae901c747c9c0a8",
+      "tools/release/test_web_worker_sdk.py": "b308de86df5f80134c9fc8553a1f6a093e946ed179e90b9d35fddd79caa3812e",
+      "tools/release/test_ios_billing_builder.py": "f65ce904a352fec4a0a7a08a36870e41035d6395905601e2a00937e25836e939",
+      "tools/release/install_android_billing.py": "0bd5e25da827250b9092c185df97bb8ed5a39643740b4808903166f7e4b731c6",
+      "tools/release/release_audit.py": "fc6346230e61038a64cc2c231471f254fb562982b9a45ab61efe3aaf9cb4b143",
+      "tools/release/native_release.py": "825acfcc113365c10c05a63b37593dd0467c2514b17af1140b149b93ec00217f",
+      "tools/release/test_web_pack_memory.py": "16112302fb3c19b030b3bcb8b670c3ff0ddb2c076087c97ec8aafde60ba814f2",
+      "tools/release/test_android_upload_signing.py": "e27af81725eea57ba79035ff892411d2f8c572b423e8bdc6b5c5aba7b5f81010",
+      "tools/release/ios_account_release_audit.py": "0a4bf148c7d9394d70da261c7dafb58ec9519991286e11d841d9b378e41b0ab4",
+      "tools/release/test_signing_preflight.py": "1b75a6d0c318d5d28572abd2dd82f6b01917e7d472def6f5457a9b79ffcb71e0",
+      "tools/release/test_release_audit.py": "9a341a1ec13cc1a90255aaaf32986c93e7cbc7da5d3f93d870b76e54178e96e3",
+      "tools/release/test_android_release.py": "223a0333e2fb6e6a3c3c0922af4a17140af7337a32714974be46b60c3240a073",
+      "tools/release/test_android_signing_preflight.py": "fd28bbc8aeadd6b5859bc1df4b8c65ff5051f29222ef95eef5e66d56ef9fe102",
+      "tools/release/build_ios_distribution.py": "5bddf99785d8be651ac137ce82c1a71ad90e88b9dff86aa0081ac14cd97a207f",
+      "tools/release/test_android_release_policy.py": "c5c9fe122e8fd2d77bc572b48b0673a12fa26e104d8fbec0593307378c8d306d",
+      "tools/release/build_web_worker.py": "507c06abc46f7c058da63b8b7bb669fb1bfcd3ca99696c7098c4cba18a50abaf",
+      "tools/release/check_android_artifact.py": "029213b014886c23b820f6e86f6271248901bd5d8865d4e640012bfe0e9dd136",
+      "tools/release/android_password_vault.py": "6229e6d897d616e15d875752609950b0ed954d1af8150d0a4288ce642173287e",
+      "tools/release/test_android_relro.py": "d8ed2832b1ea3302e1f3d42263e711c97c31f7973c9f35f3726e753903409302",
+      "tools/release/test_ios_artifact.py": "7b748c127b6f1255b8206e0f9d6f77ed9f97090a0a200fbee000618b21112966",
+      "tools/release/test_native_release.py": "3bf9109917feaf66e735575afafcf85d21e64da664841a0e7cc49dafbd6dbf57",
+      "tools/release/verify_android_release.py": "c06a9832bb337170ca5fb2fc7a4ad52df7df50b656fb38313199f59bea7665a0",
+      "tools/release/test_web_eval_proxy.mjs": "12f1db094e5352bc155160354de1841d3f96811c0e98ae1dc79a39eda7004c70",
+      "tools/release/verify_ios_artifact.py": "bfb5d205d8956439714fec72bfcc404af1199b3eaf1267c4dab1f086d866345c",
+      "tools/release/publish_web_candidate.py": "850e295caf301cd841f43995b4f06ee9f724b00b50cb99eab25fcc2205a89363",
+      "tools/release/test_android_upload.py": "15a1dd8ae42a28f198a609791b33423bb96e1acb99d56005ec8c1ff9bb139811",
+      "tools/release/prepare_web_release.py": "3ac3cecc961902cf28fa26053533d4b04644bcb9fc1bb9fd39584eb1406fb97d",
+      "tools/release/test_private_artifacts.py": "4cfc0ac491078757e190f311d59389f245adbcb73379108521906e543e6f7c7b",
+      "tools/release/build_ios_billing.py": "6e93aaa30843cf6bd7fa9afb4dcfa156c57e2f95326b36117c3963a25d314965",
+      "tools/release/test_web_readback_context.mjs": "5f4e6ca2c489ff7f303c99baab7780d5605984e35d2b50d0c40044fb1abb130b",
+      "tools/release/build_ios_revenuecat.py": "38b5c797ca9a7e9971e06b8e328f40b2a849eec3006cb82c3bf1bbd9630e0d36",
+      "tools/release/build_android_integration_qa.py": "a3d4ca40734603f0fb8760b38db0798ce453e6abb8412f04bef7286453746c0a",
+      "tools/release/test_web_scissor_presentation.mjs": "7d856ba3a27451c73132df5d8cadabc65577dfd00b0ec6b105ee975aa7176740",
+      "tools/release/test_ios_distribution.py": "d420cc689986941ec68ac0670f6252e956141f5c2778c6f4d8ec7df88218d75e",
+      "tools/release/test_web_import_profile.py": "3650b5236bbfb6f8b0e14a1a0a81b05e9b80343e314356380b846c0feb30c646",
+      "tools/release/test_android_debug.py": "4539bad458e36983c40599de40b7fd12074ba1245521cd94e3b70005c481185c",
+      "tools/release/verify_leaderboard_runtime.mjs": "0da70b59880be05be7e2fafcce8c1e39617a636043713438b57da54b83c0fdbe",
+      "tools/release/signing_preflight.py": "bc313362bbe74e5bf8494a4811e71c74b5ea5d869af826615613484eebe093b3",
+      "tools/release/android_upload_signing.py": "b90a862415164e067fc4777ee56ec938312848ed272f82233f5933ef29021612",
+      "tools/release/build_android_debug.py": "003aef2c0e186c3d65c137748bafd5f0f6e5cf81942218b6cbe5d4c95634b1d8",
+      "tools/release/test_ios_account_release_audit.py": "40b91b4a11afaf43f5026d2d6ad1fe79085f8d269cab261addd34190731743a0",
+      "tools/release/web_pack_memory.py": "81709ae527a0cd36b3fb514a22b0492e929c0539d1e69d54feb318816d04a40c",
+      "tools/release/serial_import.py": "689e2d3339db7d62c9d92db7e8848d75aee69c24df3ff3dbf367f9f39855ad55",
+      "tools/release/verify_ios_profile.py": "94b79d573f7bfe47dfd56136f572386c65b67fa43afcdb3f7a2853fa3daff0f2",
+      "tools/release/build_native.py": "c7fe79b141c52f621bda247e74e17adbdfbd2792b6a789fe3d7d76350158eeaa",
+      "tools/release/prepare_leaderboard_release.py": "4f9d74cca9e9d9281de59a229be34dc8b117f32fac4b9c514f31fbbe58b5424f",
+      "tools/release/test_fastlane_android.py": "6bc5a9a853ecec6310262bc966bf425a8cfca6d20ac550de7553ad772791d1c8",
+      "tools/release/prepare_godot_headers.py": "2f628ef34dcc7193c701f1f74bd929a8c4babd78ab9e925545d270655ad22adb",
+      "tools/qa/instrument_autoload_ready.py": "b06ffa7cf15725f89e6ae51e9a607b037aef6db6e8b83e03462a7a46a55ee7e4",
+      "tools/qa/build_waddle_studio.py": "907b264015c8a358c76c1d27a46c38db8da9245fd595c8a58d262ec38b49920e",
+      "tools/qa/gallery_iteration.py": "502c33e8b9eb1376979f2035c3cb1c186c323e16a2baac77f0b7342d07833a92",
+      "tools/qa/chrome_process_sampler.py": "070a8df7fb9fb4627f20f8c7d1495d796644464ef51512e22e28fbb4151f3d44",
+      "tools/qa/test_plan_visual_archive_delta.py": "f8e2aae7e920cd4013ff98bd94639c0eb200c37f30be293181566a34181d0b47",
+      "tools/qa/founder_candidate_export.py": "85ca4d22376ac76d18d3ea8d74e449042cd0e9c9a2cfb1e00f39fd802c4abe89",
+      "tools/qa/test_build_water_review.py": "7a9a09535ae48bbb9d0404a332998cb12916476d119fec2c5e9cae8998776f06",
+      "tools/qa/restore_visual_archive.py": "c7a9151f794cea4c0a93779b8df938ddd7d452498a6ae9d6c776e47849e8d63b",
+      "tools/qa/test_build_waddle_studio.py": "ed1a798b85511fe6e960e5ead92695f1233d257736cc59b65a1d4625f0354389",
+      "tools/qa/chrome_reference_offline.py": "7b64af544b66164a8db883593f589ea79cd0fcfc8e4ef774ddd1afb7871d85df",
+      "tools/qa/shape_candidate_export.py": "d0c3e9329bea1ebcb55af3e6f04930668290f02ecf922cad25830f0777dc0758",
+      "tools/qa/run_dusk_visibility_delay.py": "2173d3ca557dea2abd90c9a14bda97a434d81515c798ec5b8891d394f3a19697",
+      "tools/qa/test_drive_snapshot_state.py": "5cb71a4ce3867b2367d89757daece96ebf9cd7a035f39cd1d225f631b90de5d2",
+      "tools/qa/validate_water_capture.py": "efea9f88fca85792f3ab8e7bb4a8b94a62b360ed18c5179c1aa2964fee221059",
+      "tools/qa/plan_visual_archive_delta.py": "ac49bb445f1d232e517b76e2b50f5eaa31d311ec199ae66af114db9b271a47ef",
+      "tools/qa/test_restore_visual_archive.py": "29a937c66706ac6aabcdbc5c0a7b9fbf0a711fd94773d5fc57864ecc7c84b3c2",
+      "tools/qa/runner_day_browser_export.py": "9f891a548a893c4e485d96ec89e2743c4f2100da33af71777827921d4478467e",
+      "tools/qa/test_gallery_iteration.py": "026619d71733a7892ec996fd72a4c1ea6576f0a6f262000b2d6a26b1d3f774ad",
+      "tools/qa/runner_color_candidate.py": "791dca645b0d6a1cc67343e6168b1cc6353f98e469a6b40b31bb26d0171503a2",
+      "tools/qa/retire_visual_cache.py": "5a441e4bd71d9c38c6f096a500eb8de742a17c637800094994430a01b58cc3fb",
+      "tools/qa/chrome_reference_watch.py": "de5020355f93f557dd906a5ef5c3bbe4f3b2217c02976619a6686767e84bf0ad",
+      "tools/qa/chrome_reference_export.py": "e594bf8ab7c7a797987441e2ffab7da2a0aa30f8816c4224192bc113aa8e8049",
+      "tools/qa/motion_candidate_pose_expectations.py": "cc21f28e187efc201c0fdb7644ccd7623e95347d72788609ecdf8eee95f545a3",
+      "tools/qa/build_menu_comparisons.py": "d4cb880572575f258a8a28e38b5c72312e3c0bb20d23ada22d68ef6e8ba9b0fe",
+      "tools/qa/test_validate_water_capture.py": "7bf62dfbae49e15d8979216f35b46d5626573e94021cc9d25be59c2d505819bd",
+      "tools/qa/test_retire_visual_cache.py": "8c186250ce4f7951ef86e1c1eced4c4199142c16ec876527e4d3408218b14163",
+      "tools/qa/drive_snapshot_state.py": "27e176c2b7baac46532d3ce3ab28d23c26e2e4c5a66ff70a8ba57f787cc5fc7c",
+      "tools/qa/test_founder_candidate_export.py": "e7975ee100177cb54a2cf88963b03117c93a14ce209ab3ada12d3bd892a679ca",
+      "tools/qa/hero_candidate_export.py": "f8f94da1984382dd5f9c273549379c3e4e9d5a230163d6687a40ce2a7095c2ce",
+      "tools/qa/build_water_review.py": "74cc4dca6662ca3bbe315080bdf1f0038105b626edd371ecbd5e47baf53ec3cf",
+      "tools/qa/scheduler_trace.py": "84f6031aaca27dcdf5d290a603f4208afa42e377cd6a8177e9bec97c60336724",
+      "tools/qa/instrument_web_pack_copy.py": "78a4e5c853a522324522c8d86acd41bbd72641393033e8be5b9bf7a6193d5b53",
+      "tools/qa/motion_candidate_export.py": "2d4ff3df7a973be44ea5d104c0cd0d36bf4fbb177832ae90f0f1d6a016b9e205",
+      "tools/qa/run_dusk_real_prewarm.py": "5d73248a719bd7a561e5846c7f11f3feb4c1a2a8d140d336a2e252a5ac497480",
+      "tools/qa/runner_web_perf.py": "26c4795707669f8114c6b1d525275774a1783cab633ef16c89672c21a07a3392",
+      "tests/test_hero_penguin_v12_face_z11.py": "3a72e390056afa2135a51247b4bd2aa01dd64a5806d1af1e25f2971865129588",
+      "tests/test_hero_candidate_export.py": "4cb05ac38e69b04f70882f87e0918fdf9ed4eabd4d00bcbbd6f47d639fbf3d57",
+      "tests/test_perf_browser_context.mjs": "f40dfab549bfc0a16320ded6d58bdbf245cdd2a3f15b60cc6d79f16829ea2f87",
+      "tests/account_retirement.test.mjs": "b39ca83a7c02c5a2406f872fa09054b2fe355008c08c13e50e2c14ccc3b34f84",
+      "tests/native_accounts_release.test.mjs": "a261910c4e0c912ad08cfbd83cc5603d7e7c12abbc825e4e60aba4f602492307",
+      "tests/web_audio_keepalive.test.mjs": "83e19d4638e69ca5f8396c17b20e70143588569b69f25d6cde0e6ba28b4d8e67",
+      "tests/commerce_revenuecat.test.mjs": "b01ffdb2b9605b5c8a810dee6ad1f9fe1f5e791f799aa65e3df9725a7a7ec206",
+      "tests/test_shape_local_surface_export.py": "16b4ba145579a432b1241996127a31488199e957da7d54e95b82bc4d674f9214",
+      "tests/test_chrome_reference_watch.py": "15b4e489837f4f8bbcce53734f62fc32e02221dc3c964c2276220ba341d904ff",
+      "tests/test_hero_v12_atlas.py": "79d34a875f1bf911e281342142a3415eaacb55afc88dc509ea3834cd752dc10b",
+      "tests/test_hero_penguin_v12_feather_detail_recipe.py": "9f3a3847988d188a986ffaedeae731d6b3e75e6f80f3602a3f89652795d9e9e6",
+      "tests/test_hero_penguin_v12_face_z14.py": "6181e94687fe97d069f55d09280d7acb632f5ae809d1afa6dc5c80b1d478679d",
+      "tests/test_hero_penguin_eye_pigment.py": "46bd9a93df6ca3939d6aee2baa02daeba7c70560c6b98441256c8d763c74c623",
+      "tests/test_runner_color_candidate.py": "9491f6f7ece7c3aee550ca5ab0a8346840f50c5396eb18730d401261208f35e9",
+      "tests/test_hero_penguin_v12_face_z10.py": "b2f55c9a45d1d43662010d032d1d9a638070faf61c81e2e6720b1bf52bfdbf19",
+      "tests/commerce_notifications.test.mjs": "6f522c9fb70af15df7db20d5808ed2854f8b590b20538ab4bb6a100dfc9a74d2",
+      "tests/test_hero_penguin_v12_study_provenance.py": "a6cc373ad739f2d7a1818176083f6ae99d17b7e60c4ec83ce59901fd333b8b9e",
+      "tests/test_hero_v12_atlas_runner_review.py": "8da9f87b6602c41265e4c5cd33e542b31852368c470ccbf8a49a4b6d263e3c46",
+      "tests/test_penguin_build_inputs.py": "2fd7e79e8f8dd0bd0f48fd07715cf1e7a8c5a492f179a4d459acc31d81e5852c",
+      "tests/hero_v12_source_cover_blender_test.py": "4cf16003474d69ea8899ddf3f993844d3fe25db99f7c6b5084ce5ded8ade622b",
+      "tests/test_hero_v12_retopology.py": "30d5eb8d53000cf6df700470d9b97f9b4cf41a589ae83219af0b2a841876b5b6",
+      "tests/test_shape_surface_export.py": "00f30414ba35fc0a6dfb7aad5c60da73df350bde0b750f1ab22f7fd1ceb0dab1",
+      "tests/test_hero_v12_candidate.py": "17211f8cdd11e825b44ac5172e03baaf9e4f944c007804ebbc699a3b050023fa",
+      "tests/test_hero_v12_runner_rim_study.py": "b3d95b7f580c2d60c02ea70f26f8b4d33f2c02d870e5b96fbc099b3efc2d745e",
+      "tests/test_scheduler_trace.py": "6979e256706c0237864cfbfe63af89d8089841e8f4f71f2d1e27ff6039346375",
+      "tests/web_auth_identity.test.mjs": "9c5f627bab20a3ab34c2e7a935f96644e73254bd4f945f04110b691a9d94273f",
+      "tests/test_hero_v12_retopology_membership.py": "08af05d68b8c93f20bc4a3789efd2b9f6f9bf7df0998e8fecb3833e1afb5f399",
+      "tests/test_runner_web_perf_collector.py": "d9acfb00b76732cbe7fc0327c176da665c8a4430dbbbd1dfb9a07bdc54947f1a",
+      "tests/test_penguin_silhouette_projection.py": "3955b8efcdc72af4c62ae20a36d82bcc892622642dab3b54ad955d47abb3bd5f",
+      "tests/web_audio_focus.test.mjs": "5f383edf2463abdbbd3efa910b3f626d024350fa28653f4b2bd31dd0a2d7d2b7",
+      "tests/test_hero_v12_atlas_export.py": "b9b094b9b137da0e324759e97b9896485480d363b6e872ea6fe65338816d7068",
+      "tests/test_hero_unified_face_review.py": "4c6250b3aa73c315fc8ac384388e8011fdbde8582be61f70aa8f06e8c79430fe",
+      "tests/web_api_lifetime.test.mjs": "e50f0422dac1bb4c5599bca16644c16d2f78bd999fc93c43a99c496dec41691a",
+      "tests/test_hero_v12_atlas_material_diagnostic.py": "2536349859aadb2216968a9bf940f42d9f75a1f79b306a3dbdb257f5defada82",
+      "tests/hero_v12_source_study_blender_test.py": "00551937a124aaa3d66624b2e55bdf63ba9e4b4bf0e9a8b0a8c82b29fc75eb25",
+      "tests/test_web_boot_layout.py": "06ca8d355edda437ec6361ba2b7ae1bc916ddc9c811e1031f6e5cc33ccf3721d",
+      "tests/clerk_issuer_cache.test.mjs": "b95efb5678d9fcf740602c45d4e5c08b02039ab99bbac6c5cddc56058eb85f79",
+      "tests/test_runner_day_duplicate_geometry.py": "67b58d0f6e441971228fe7c94a6380dffaf744fc4e9e90338649d779e4fdbd8c",
+      "tests/test_motion_candidate_export.py": "063a80dd61c38f42937243198a7720dd36e7407c05e12cf46f485900954bd027",
+      "tests/hero_v12_source_colors_blender_test.py": "02e5dee2e0d4d36f3b1942be9c9b82aa4e179e67b5a7cd5b86dd4d5c6a77c358",
+      "tests/capture_runner_catch.py": "a2b95bbd0adf1e1430dc1bd4abb8fe5ce9418fdcbf444ff36e810ea22bdc5901",
+      "tests/test_motion_pose_expectations.py": "45fc810478c8571b7512c6335e3afd00f9785a1f8b5ed176c0234ded05eb4c1e",
+      "tests/test_chrome_reference_offline.py": "60318d08979d622d22defd73ced5de3c86b90f82e46d21b686f22942363464b0",
+      "tests/account_deletion_page.test.mjs": "9a1d776f8082d7282ad36e0fab6df66aa254be466d8a3bbb7a50fda4fa8dcbbd",
+      "tests/test_hero_penguin_v12_source_study.py": "e38ab07ec2c3bfb2b6b31847f639f68b30fe6f0131923aa4a1c0da6c9121ae39",
+      "tests/test_art_tools.py": "b767ed6e6c97d5ef2f72a5103be32a14d0c2a57f248868385621d1d9c9dd52f1",
+      "tests/cloud_save_privacy.test.mjs": "abc759fdf35219387f9ed2d5fa18bf6055c5c790e0780d059a15f791260743e4",
+      "tests/account_deletion_web_transport.test.mjs": "27693d1735944ecb3784192b9fe8bb02bf46034aa6a727cd4c7a8ad0c72fab53",
+      "tests/test_hero_penguin_v12_face_z09.py": "633f92ad63dc7c0b7bf81134336c4d1057cc9f881922d68877723277411bbb6e",
+      "tests/test_hero_penguin_v12_design.py": "fe11e8c9a8a39c8fab24aa9f02994718138b231cf5a4b38b2cee1721193c57d0",
+      "tests/test_runner_radar_lod1_candidate.py": "bcfdcf000be0d6ea0e33b80e9c56cab496a9e6f352a37128aa028d83909ad01e",
+      "tests/leaderboard_privacy.test.mjs": "70ba6e5426967f417aca7240de66ac90690a144dc13c4aecb0284c9162132e73",
+      "tests/test_hero_v12_mouth_projection.py": "c4fb05bc6947a1029d6a9d88949801dad824507df3d16d559f4c87ee7ecd7346",
+      "tests/test_hero_unified_face_pipeline.py": "61c9028a1de3f42af196924fef25b3c4bef566389751cc3ea6898dbafc5f77ad",
+      "tests/test_hero_penguin_v12_face_z08.py": "5333647dfbc4d00ad13e2e9ae2ed7939a3d41e3d4017d012a22e4314226c8b30",
+      "tests/test_hero_v12_runner_review.py": "0273ecdfc9f10e85f86f56e78d6d7b16de547227e39ee5f6583714b31b023b5b",
+      "tests/web_auth_environment_pair.test.mjs": "fc3ff62dadfcac8b59781abcf39347596ef27b2efd3113f7d5c04ea96a158c41",
+      "tests/test_hero_penguin_v12_orbital_saddle.py": "6683f9b13838537f126369fbab0b3053346e7e93e487085c1bd0b2544e9bfcd7",
+      "tests/test_hero_v12_shared_texture_package.py": "f16ea99909f6f43c5cbdb8e665895f7d1c7c8e907c9566ce07339db930e8d143",
+      "tests/test_hero_penguin_v12_face_z07.py": "f27550516c8371ef7e3915e97a80c415ee7ea32047b9ad3c96fe9f6ab8529f1a",
+      "tests/test_loader_presentation_boundary.py": "a35211eff118ea017bd8747b6fbe163202ddac4c8333b56ac2bc49c6b3a08e8c",
+      "tests/test_hero_penguin_v12_face_z13.py": "e476ad648967ad948a840929a416fbe025982fab68e9af5014db10ba39ca8579",
+      "tests/item_cache_fresh_import_contract.py": "b211e4a0a7493cae9ba9f1b467c55040ada89863d364ff7cd698d119a10bafaf",
+      "tests/test_shape_candidate_export.py": "790a9a6fa0f8b0c501377f653de5405a0c4f976c621d2aa17f5c550c3b75e2ee",
+      "tests/test_hero_candidate_session.py": "37ccfc738efd2c1cb18bfddd54e1b494d7f0c116d8e87ea6b8398792ab3b787e",
+      "tests/test_chrome_reference_export.py": "68dce293cbffe3fc4d08f30fb79280f7c5b2a923c2b5c6523ee9c781a1fe848f",
+      "tests/commerce_backend.test.mjs": "b3bd585ef0eeeb160d10b0c24149fde2c3a9f4ecc587137ad70f1f0def7b86da",
+      "tests/test_hero_penguin_v12_face_z12.py": "f4e9a5434034d6395930ee7b18e08d35e13b4cdc11c9ab13fae9bb94fd177de5",
+      "tests/chrome_reference_bridge_shell.test.mjs": "14bb767ff0b4c36b367c42be0d45bf0e256d86658f528d8531018c1680ee8f1f",
+      "tests/test_hero_penguin_face_sculpt.py": "8bb29ae33b58fe67d4e1f8ef399cd2d35dc556da4ea85055dac4ee24335a422e",
+      "tests/test_runner_web_perf_shell.mjs": "95b0a5baafed4633ced1dd9b2a917874c633327c0a0db97ec715e3bef36f4f8c",
+      "tests/test_hero_penguin_v12_juvenile_sculpt.py": "d7064d5bb815953f9bda6db0efee805ef1c2212c4d3372fbda1ee40e8e4e0a28",
+      "tests/commerce_native_auth.test.mjs": "699ed89a438c622f5a0fe8e6c74733d2d484a9e0a17d3e444f15b00cf07abd71",
+      "web-host/src/worker.test.mjs": "c997b662c7043311e3eec1dcb955280ffb1fc73401a08e9d8c5be8c7276c2191",
+      "web-host/src/telemetry.test.mjs": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+      "web-host/src/feedback.test.mjs": "77b5e1e7288903e2f238e01a27660588b8ed3de11d9cdfc1b1619442e5081d50",
+      "web-host/src/monitoring.test.mjs": "89f920880745d3b37caaa337e11ccb2a89b6480f50ebd31147f26b4c3d935616"
+    },
+    "hash_timing_note": "Input map captured after nonengine checks. New serial-import source/test edits were assigned after checks; their changed entrypoints require focused rerun before receipt can bind final release revision."
+  },
+  "workflow_scope": {
+    "github_workflows_in_implementation": false,
+    "github_workflows_in_primary": false,
+    "path_filters": [],
+    "remote_ci_required_by_repository": false,
+    "actual_gate_sources": [
+      "AGENTS.md",
+      "tools/release/LAUNCH_RUNBOOK.md section1",
+      "run_tests.sh",
+      "data/art/fragments/README.md"
+    ],
+    "gate_quote": "Run the full local game gate: ./run_tests.sh with no filter. Then release helper unittest discover and native_release.py inspect. Skips remain gaps."
+  },
+  "executed_checks": [
+    {
+      "name": "release_helpers",
+      "command": [
+        "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/release",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_utc": "2026-10-21T05:11:28.211617+00:00",
+      "seconds": 12.934,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/release_helpers.log",
+      "log_sha256": "aca3478dfd545933923c4d810e8ca3d805a4e1aac550ef1292cc6fd86343d4fd",
+      "tests": 619,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "extra_web_node",
+      "command": [
+        "node",
+        "--test",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web-host/src/feedback.test.mjs",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web-host/src/monitoring.test.mjs",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web-host/src/telemetry.test.mjs",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/web-host/src/worker.test.mjs",
+        "tests/chrome_reference_bridge_shell.test.mjs",
+        "tests/clerk_issuer_cache.test.mjs",
+        "tests/native_accounts_release.test.mjs",
+        "tests/web_auth_environment_pair.test.mjs"
+      ],
+      "started_utc": "2026-10-21T05:11:28.211798+00:00",
+      "seconds": 0.503,
+      "exit_code": 1,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/extra_web_node.log",
+      "log_sha256": "9a2053f256d4ef4e18d8c358a230d1d56681bc248dacf080d0608b6b46eada8f",
+      "tests": 36,
+      "pass": 35,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "qa_gallery_helpers",
+      "command": [
+        "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/qa",
+        "-p",
+        "test_gallery_iteration.py",
+        "-v"
+      ],
+      "started_utc": "2026-10-21T05:11:28.211930+00:00",
+      "seconds": 1.697,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/qa_gallery_helpers.log",
+      "log_sha256": "22ba953cffb0d5c6dc1e19f81d3d922af2bac935415aa0ffc050249a57969f89",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "qa_export_source",
+      "command": [
+        "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_chrome_reference_export",
+        "tests.test_chrome_reference_offline",
+        "-v"
+      ],
+      "started_utc": "2026-10-21T05:11:28.715836+00:00",
+      "seconds": 0.243,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/qa_export_source.log",
+      "log_sha256": "547d89adab53302318923be5f14693af695e963e37246d5076c89d6f8b7af70a",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "art_release_integrity",
+      "command": [
+        "/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/art/validate_art.py"
+      ],
+      "started_utc": "2026-10-21T05:11:28.958975+00:00",
+      "seconds": 0.346,
+      "exit_code": 1,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/art_release_integrity.log",
+      "log_sha256": "f892fd3f25211798d54e414cb1b4a7a8ca881fbc81391e8b54bd6a53b2df8728"
+    },
+    {
+      "name": "shell_syntax",
+      "command": [
+        "bash",
+        "-n",
+        "run_tests.sh",
+        "tools/deploy_cloudflare.sh"
+      ],
+      "started_utc": "2026-10-21T05:11:29.311550+00:00",
+      "seconds": 0.021,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/shell_syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fastlane_syntax",
+      "command": [
+        "ruby",
+        "-c",
+        "fastlane/Fastfile"
+      ],
+      "started_utc": "2026-10-21T05:11:29.332573+00:00",
+      "seconds": 0.131,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/fastlane_syntax.log",
+      "log_sha256": "bbafef10c22b9323fa5589564990f57fbf57f9a632381d5e765dc5a3b25b4a1b"
+    },
+    {
+      "name": "gallery_js",
+      "command": [
+        "node",
+        "tools/qa/gallery_assets/gallery.test.mjs"
+      ],
+      "started_utc": "2026-10-21T05:11:29.463788+00:00",
+      "seconds": 0.041,
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/gallery_js.log",
+      "log_sha256": "0b59907adfae8f8405231060fc5c4605d24c3166a2420af2807e00fbd5cdded0"
+    },
+    {
+      "name": "native_accounts_deployed_v10",
+      "command": [
+        "node",
+        "--test",
+        "tests/native_accounts_release.test.mjs"
+      ],
+      "environment": {
+        "WADDLE_NATIVE_AUTH_CANDIDATE": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/native-auth-candidate-v10"
+      },
+      "exit_code": 0,
+      "seconds": 0.483,
+      "checked_utc": "2026-10-21T05:14:08.694919+00:00",
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/native_accounts_deployed_v10.log",
+      "log_sha256": "0fb8f7623575ba0d1f44a88a4c5417b0686a09512fd4e73535e53e0cc22db05c",
+      "worker_sha256": "d2baaa31334f99a4f32217b2d798e7eeba23d8e45396601be9ec3b7da9bf548a",
+      "retry_basis": "Correct retained exact deployed v10 Worker; v7 default absent in implementation checkout; no code change.",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "deploy_shell_syntax",
+      "command": [
+        "bash",
+        "-n",
+        "tools/deploy_cloudflare.sh"
+      ],
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/nonengine/deploy_shell_syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "release_helpers": {
+      "passed": 619,
+      "failed": 0,
+      "skipped": 0
+    },
+    "extra_current_node": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_deployed_backend": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa_gallery_helpers": {
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa_export_source": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gallery_interaction_contract": "passed; test script does not expose assertion count",
+    "syntax": "run_tests.sh, tools/deploy_cloudflare.sh and Fastfile passed; shell entrypoints checked individually.",
+    "strict_art": {
+      "exit_code": 1,
+      "errors": 1501,
+      "passed": false
+    },
+    "art_review_integrity": {
+      "exit_code": 1,
+      "errors": 20,
+      "passed": false
+    },
+    "initial_backend_attempt": "one test file startup failed from absent historical default path; corrected environment points at current deployed v10 and9checks pass. Initial failed log retained."
+  },
+  "art_applicability": {
+    "central_assets": 29,
+    "fragment_assets": 729,
+    "strict_unregistered_runtime": 726,
+    "fragment_registered_runtime": 724,
+    "runtime_without_any_registration": [
+      "assets/art/runner/collectible_fish_v1.png",
+      "assets/art/ui/guidance/gesture_atlas_v2.png"
+    ],
+    "qa_pack": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/export-r3/web/index.pck",
+    "qa_pack_sha256": "9dbd08b41df28d321e351a3a93cd2b5027d8c1163cb764d279fb0b45b2ab42e0",
+    "pack_entries": 1892,
+    "unknown_runtime_pack_matches": {
+      "assets/art/runner/collectible_fish_v1.png": [
+        ".godot/imported/collectible_fish_v1.png-b018b9ba940e7dae2eb7260cd591be5a.ctex",
+        "assets/art/runner/collectible_fish_v1.png.import"
+      ],
+      "assets/art/ui/guidance/gesture_atlas_v2.png": [
+        ".godot/imported/gesture_atlas_v2.png-75e082ffff15c4e235a90a08f77d8da4.ctex",
+        "assets/art/ui/guidance/gesture_atlas_v2.png.import"
+      ]
+    },
+    "fragment_readiness": {
+      "True": 512,
+      "False": 217
+    },
+    "note": "Existing final QA pack only; production candidate still requires exact package check. Source art and reference files excluded by release presets.",
+    "new_missing_records": [
+      {
+        "path": "art_src/runner/fish/collectible_fish_reference_v1.png",
+        "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+        "registry_kind": "generated_assets",
+        "existing_prompt_or_summary_record": "art_src/runner/fish/collectible_fish_reference_v1.prompt.md",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/guidance/navigation_reference_v1.png",
+        "sha256": "1021361beffb97768898bd1aff08aefed1f37ae3f460ee72576871aa83737da4",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/guidance/navigation_reference_v1.prompt.md",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/guidance/gesture_atlas_v2.png",
+        "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+        "registry_kind": "generated_assets",
+        "existing_prompt_or_summary_record": "art_src/ui/guidance/gesture_atlas_v2.prompt.md",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/guidance/tutorial_reference_v2.png",
+        "sha256": "47c4cd5ca30b163bf96828842400b2f4ec545b0f2bd7c128e9e1185604a4c7ce",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/guidance/tutorial_reference_v2.prompt.md",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/one_more_run/results-daily-reference-v1.png",
+        "sha256": "8ea22acec14e686fbbc8343bf7793daff5bf84acf497e5903a461dd656f85b78",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": null,
+        "provenance_gap": "Three One more run references have hashes in qa_shots/one-more-run-20261020/reference-receipt.json but no saved exact prompts beside originals. Recover original tool prompts or honestly label reconstructed provenance; never invent exact prompts."
+      },
+      {
+        "path": "art_src/ui/one_more_run/menu-target-reference-v1.png",
+        "sha256": "df730aef1e20ad7c9cd15a95d94122e9f40390c8c022ab65e3962f2e349314ae",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": null,
+        "provenance_gap": "Three One more run references have hashes in qa_shots/one-more-run-20261020/reference-receipt.json but no saved exact prompts beside originals. Recover original tool prompts or honestly label reconstructed provenance; never invent exact prompts."
+      },
+      {
+        "path": "art_src/ui/one_more_run/routes-reference-v1.png",
+        "sha256": "0ce6129ebdebfebbd2f7cc10a151524000d37e5b9c0f7d2160a71d21ec83324b",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": null,
+        "provenance_gap": "Three One more run references have hashes in qa_shots/one-more-run-20261020/reference-receipt.json but no saved exact prompts beside originals. Recover original tool prompts or honestly label reconstructed provenance; never invent exact prompts."
+      },
+      {
+        "path": "art_src/ui/repeat_play/phone_start_reference_v1.png",
+        "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/reference-receipts.json",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+        "sha256": "dc20a0d97134e5aa66de02b2683e8fec13fb220c42ed64ccf6b9707637b172bd",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/shop_desktop_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+        "sha256": "bfe25b26e1e0b92121b6149a4e2893bb53d8bce8d6db4e5a92368cb4c4f147bb",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/desktop_controls_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+        "sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/desktop_results_reference_v1.png",
+        "sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/desktop_results_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+        "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/reference-receipts.json",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/shop_phone_reference_v1.png",
+        "sha256": "5bb69b725afe5ccd7eab028138504fa4ff5f198b6cfa046b0c55bff3008856f8",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/shop_phone_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/phone_controls_reference_v3.png",
+        "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/reference-receipts.json",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+        "sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/wardrobe_desktop_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/phone_missions_reference_v1.png",
+        "sha256": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/phone_missions_reference_v1.prompt.txt",
+        "provenance_gap": null
+      },
+      {
+        "path": "art_src/ui/repeat_play/phone_results_reference_v1.png",
+        "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+        "registry_kind": "concepts",
+        "existing_prompt_or_summary_record": "art_src/ui/repeat_play/reference-receipts.json",
+        "provenance_gap": null
+      }
+    ],
+    "minimum_registration_patch": {
+      "new_fragment": "data/art/fragments/navigation_repeat_play_20261020.json",
+      "runtime_assets": [
+        "assets/art/runner/collectible_fish_v1.png",
+        "assets/art/ui/guidance/gesture_atlas_v2.png"
+      ],
+      "generated_assets": [
+        "art_src/runner/fish/collectible_fish_reference_v1.png",
+        "art_src/ui/guidance/gesture_atlas_v2.png"
+      ],
+      "concepts_count": 16,
+      "source_exports": [],
+      "runtime_source_binding": "Fish and gesture are byte-identical generated original/runtime pairs; bind exact hashes to generated_assets source_export_id, project_original license, real PNG dimensions, preserved prompt records. UI gesture sampler metadata must match its existing .import. Do not invent Blender export jobs.",
+      "fish_schema_gap": "Current source schema/validator allows generated_assets only under art_src/ui or art_src/runner/painted; fish lives art_src/runner/fish. Minimal semantically correct tooling fix: explicitly admit this fish root with tests and ensure source-only concept orphan detection recognizes registered generated sources. Alternative preserve original reference and clone exact source/prompt into already allowed painted root; no image editing necessary.",
+      "readiness": "Do not autoapprove historical217 false fragments. Existing visual acceptance can support only these2new assets; performance limits remain honest. Source-reference16entries stay art_direction_only."
+    },
+    "existing_policy_disposition": "Strict validator is explicitly a separate release gate in run_tests.sh and data/art/fragments/README.md. Latest release receipt records review-integrity passing, not strict release pass. No saved explicit waiver found in inspected evidence; cannot infer waiver from prior shipping or this general deploy request. Source-art/reference orphans are excluded from export, while imported unregistered runtime resources are genuinely packed. Needed: coordinator resolves precise scoped package/art policy against existing approval, or obtains named strict-gate exception. Do not silently mark strict pass."
+  },
+  "deployed_backend_contract": {
+    "candidate": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/native-auth-candidate-v10",
+    "version": "245c2505-dd75-43a5-9568-7ae2303dc321",
+    "worker_sha256": "d2baaa31334f99a4f32217b2d798e7eeba23d8e45396601be9ec3b7da9bf548a",
+    "evidence": "Primary qa_shots/tests/phone-signin-20261009/production-v2-terminal-receipt.json; worker/module hashes verified by release_web and current version readback by that worker",
+    "not_new_backend_release": true
+  },
+  "remaining_coordinator_checks": [
+    {
+      "gate": "Full game suite",
+      "command": "PATH=/Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin:$PATH GODOT=/Applications/Godot.app/Contents/MacOS/Godot bash run_tests.sh",
+      "expected": "49 registered host groups plus141 engine run_case invocations; conditional/window skips reported honestly, never pass. Includes fresh isolated import and user-data guard. Final serial-import repair must land first.",
+      "not_run_reason": "Coordinator owns engines/import and import correction."
+    },
+    {
+      "gate": "Actual draw/layout",
+      "command": "GODOT=/Applications/Godot.app/Contents/MacOS/Godot WW_TEST_WINDOW_ONLY=1 bash run_tests.sh hero_v12_atlas_shader orientation_recovery mobile_ui_audit race_hud_touch_layout",
+      "expected": "Real windows. Wrapper passes renderer=mobile for atlas; retain separate Compatibility actual-draw atlas proof if applicable, using same isolated source and --rendering-method gl_compatibility. Other window fixtures inspect actual layout. No physical-phone claim.",
+      "not_run_reason": "Coordinator owns visual/engine work."
+    },
+    {
+      "gate": "Initial warmup",
+      "command": "GODOT=/Applications/Godot.app/Contents/MacOS/Godot bash run_frontend_qa.sh window_mvp_remaining",
+      "expected": "Isolated real-window race HUD, initial warmup, runner portrait and landscape; serialized. Existing wrapper fresh-import crash may need same proven import solution. Final captures only after source freeze."
+    },
+    {
+      "gate": "Dusk pixel fixture",
+      "command": "GODOT=/Applications/Godot.app/Contents/MacOS/Godot bash run_dusk_warmup_raster.sh release-20261021-final",
+      "expected": "Compatibility actual draws, fixture_valid and production_surface_coverage_pass independently checked. Final captures only after freeze; use retained snapshot if wrapper import limitation still applies."
+    },
+    {
+      "gate": "Native inventory",
+      "command": "python3 tools/release/native_release.py inspect",
+      "expected": "Read-only host/tool evidence; not acceptance of null device/billing gates. Coordinator owns because helper invokes Godot version."
+    },
+    {
+      "gate": "Artifact verification",
+      "expected": "Android upload-signature/package/version/flags/16KB checks; iOS pinned profile/archive/IPA verification; exact source continuity; current config ios.accounts_enabled=true so use ios_account_release_audit.py with correct pinned account evidence. Offline-only release_audit.py intentionally rejects account-enabled iOS; do not toggle accounts to bypass."
+    },
+    {
+      "gate": "Web export",
+      "expected": "prepare_web_release strict import/export diagnostics, profiled imported texture byte check, memory/pack budget, JS syntax, no QA bridge, source unchanged, versioned upload byte readback/root compare-and-swap; publication owned by coordinator."
+    },
+    {
+      "gate": "Public pages",
+      "expected": "privacy/support/delete-data HTTPS bodies vs web/native exact bytes or pinned Cloudflare insertion; existing disclosure scope unchanged. No review or privacy edits implied."
+    }
+  ],
+  "changed_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/local-gates.json",
+    "build/release-20261021/nonengine/* (reports/harness/logs only)"
+  ],
+  "cleanup": {
+    "engines_or_servers_started": false,
+    "browser_opened": false,
+    "network_mutations": false,
+    "runtime_modified": false,
+    "resources_owned": [],
+    "ownership_returned": true,
+    "storage_cleanup": false
+  },
+  "observations": {
+    "missing_backend_fixture_resolved_by": "Correct deployed immutable candidate override, no backend changes",
+    "strict_art_not_passed": true,
+    "duration_tokens_cost": null
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "assignment": "WW-REL-NATIVE",
+  "revision": 1,
+  "delivery_key": "WW-REL-NATIVE-r1",
+  "status": "complete_read_only_handoff_with_named_release_gaps",
+  "checked_at_utc": "2026-10-21T05:14:15.295068+00:00",
+  "scope": "Recipe and read-only API/source reconciliation only. All build/upload/distribution commands below are instructions for the coordinator; none were executed.",
+  "source": {
+    "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+    "dirty_untracked_source_authoritative": true,
+    "gallery_scope_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+    "gallery_scope_file_count": 1294,
+    "native_release_inventory_sha256": "7b4de39900bf4a0322ff061081705075b8ee8d325cd7fba6baee50211fc604a5",
+    "native_release_file_count": 1982,
+    "frozen_inputs_matched": 45,
+    "frozen_inputs_mismatched": [],
+    "source_freeze": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-source-freeze.json",
+    "accepted_local_checks": {
+      "suites": 25,
+      "passed": 4565,
+      "failed": 0,
+      "skipped": 0,
+      "full_pre_push_gate": false,
+      "warnings": "Native fixture shutdown-resource warnings and Dummy material warning retained in exact logs."
+    },
+    "full_pre_push_gate_pass_claimed": false,
+    "fresh_tests_run_by_this_assignment": 0
+  },
+  "recommended_identity": {
+    "version": "1.1.0",
+    "build_number": 47,
+    "reason": "Project remains1.1.0; next increment after46. No new App Store marketing version or queue mutation is needed for internal TestFlight.",
+    "apple_unused_verified_read_only": true,
+    "apple_existing_builds": [
+      {
+        "id": "db9149cb-46f1-4166-9357-75c33a04d2f0",
+        "number": 46,
+        "state": "VALID"
+      },
+      {
+        "id": "e357d7fe-03b6-4d01-905b-9f64e5977ffd",
+        "number": 44,
+        "state": "VALID"
+      },
+      {
+        "id": "df2359fa-1dcf-496c-ad5d-cfd5ccfb9774",
+        "number": 40,
+        "state": "VALID"
+      }
+    ],
+    "apple_existing_prerelease_versions": [
+      {
+        "version": "1.1.0",
+        "platform": "IOS"
+      },
+      {
+        "version": "1.0.0",
+        "platform": "IOS"
+      }
+    ],
+    "android_unused_verified_fresh": false,
+    "android_last_verified_number": 46,
+    "android47_condition": "Coordinator must inspect current Play app bundle/release inventory, including drafts, before selecting47. No Play publishing API credential/path established in this release history; no browser allowed in this assignment.",
+    "not_reserved": true,
+    "recheck_before_upload": true
+  },
+  "tool_and_credential_paths": {
+    "python": "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "godot": "/Applications/Godot.app/Contents/MacOS/Godot",
+    "jdk": "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+    "android_sdk": "/Users/ninja/Library/Android/sdk",
+    "bundletool": "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+    "xcodebuild": "/usr/bin/xcodebuild",
+    "xcrun": "/usr/bin/xcrun",
+    "ios_template": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261009-b44/inputs/ios-template.zip",
+    "cms_helper": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+    "distribution_profile": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+    "installed_profile": "/Users/ninja/Library/Developer/Xcode/UserData/Provisioning Profiles/c3bb1e5e-1a26-4c73-adca-9a7640144116.mobileprovision",
+    "asc_private_key_file": "/Users/ninja/Work/chancey/AuthKey_4PNUZWB4J7.p8",
+    "android_signing_receipt": "/Users/ninja/Library/Application Support/WaddleWarsSigning/com.blubberandbyte.waddlewars/android-upload-v1/receipt.json",
+    "android_keychain_helper": "/Users/ninja/Library/Application Support/WaddleWarsSigning/com.blubberandbyte.waddlewars/android-upload-v1/keychain-helper"
+  },
+  "all_paths_exist": {
+    "python": true,
+    "godot": true,
+    "jdk": true,
+    "android_sdk": true,
+    "bundletool": true,
+    "xcodebuild": true,
+    "xcrun": true,
+    "ios_template": true,
+    "cms_helper": true,
+    "distribution_profile": true,
+    "installed_profile": true,
+    "asc_private_key_file": true,
+    "android_signing_receipt": true,
+    "android_keychain_helper": true
+  },
+  "credential_values_included": false,
+  "private_keys_or_passwords_printed_exported_or_created": false,
+  "signing_access_currently_proven": false,
+  "signing_prerequisites": "Coordinator runs narrow preflights before expensive exports. They compile/sign disposable probes, so were not run under read-only/no-build scope. Never create replacement keys or enable automatic provisioning to bypass access/profile failures.",
+  "commands_argv": {
+    "android_preflight": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_signing_preflight.py"
+    ],
+    "android_build": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py",
+      "build",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47",
+      "--jdk",
+      "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+      "--bundletool",
+      "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+      "--godot",
+      "/Applications/Godot.app/Contents/MacOS/Godot",
+      "--android-sdk",
+      "/Users/ninja/Library/Android/sdk",
+      "--python",
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "--version",
+      "1.1.0",
+      "--build-number",
+      "47"
+    ],
+    "ios_signing_preflight": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/signing_preflight.py",
+      "--identity-sha1",
+      "FDD4551BC510B9A31794CDA660864E324B883712"
+    ],
+    "ios_prepare": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py",
+      "prepare",
+      "ios",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47",
+      "--source",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "--version",
+      "1.1.0",
+      "--build-number",
+      "47",
+      "--team-id",
+      "V8MBW2V2C2",
+      "--ios-template",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261009-b44/inputs/ios-template.zip",
+      "--ios-template-sha256",
+      "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+    ],
+    "ios_export": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47",
+      "--godot",
+      "/Applications/Godot.app/Contents/MacOS/Godot"
+    ],
+    "ios_archive": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+      "archive",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47",
+      "--receipt-sha256",
+      "<sha256 of NEW candidate/receipt.json after export>",
+      "--source-sha256",
+      "<NEW candidate receipt source_sha256>",
+      "--team-id",
+      "V8MBW2V2C2",
+      "--certificate-sha1",
+      "FDD4551BC510B9A31794CDA660864E324B883712",
+      "--certificate-sha256",
+      "7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc",
+      "--installed-profile",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+      "--profile-sha256",
+      "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+      "--cms-helper",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+      "--cms-helper-sha256",
+      "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+      "--xcodebuild",
+      "/usr/bin/xcodebuild"
+    ],
+    "ios_ipa": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+      "ipa",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47",
+      "--archive-receipt-sha256",
+      "<sha256 of NEW archive-verification-receipt.json>",
+      "--cms-helper",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+      "--cms-helper-sha256",
+      "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+      "--xcodebuild",
+      "/usr/bin/xcodebuild"
+    ],
+    "ios_apple_validate": [
+      "/usr/bin/xcrun",
+      "altool",
+      "--validate-app",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-export/waddlewars.ipa",
+      "--api-key",
+      "<existing ASC key ID>",
+      "--api-issuer",
+      "<existing ASC issuer>"
+    ],
+    "ios_upload": [
+      "/usr/bin/xcrun",
+      "altool",
+      "--upload-package",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47/ipa-export/waddlewars.ipa",
+      "--api-key",
+      "<existing ASC key ID>",
+      "--api-issuer",
+      "<existing ASC issuer>"
+    ]
+  },
+  "command_bindings": {
+    "cwd_for_all": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "candidate_paths_are_proposals_only": true,
+    "fresh_candidates_absent": {
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47": true,
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47": true,
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47": true
+    },
+    "create_archive_run_first": "Create NEW outside-checkout archive run directory, owned by current user, mode0700; archive helper requires it already exists. Do not precreate native or Android candidate directory.",
+    "dynamic_hash_placeholders": "Resolve from the NEW immutable candidate/archive receipts immediately before each stage, never reuse build46 source or receipt hashes.",
+    "api_credentials": "Existing Apple key file and asc_status.py establish key ID/issuer locally. Pass identifiers only to altool; set API_PRIVATE_KEYS_DIR to the key file parent. Do not print private key or bearer tokens.",
+    "python_node": "For local tests include bundled Node bin in PATH: /Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin; NumPy field guards can use bundled Python /Users/ninja/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.",
+    "dated_scripts": "Read dated build46 scripts as recipes only; they hardcode old paths/build/source/notes and must not be rerun unchanged."
+  },
+  "android_internal_distribution": {
+    "package": "com.blubberandbyte.waddlewars",
+    "developer_id": "9132521315692749104",
+    "app_id": "4974838896609027403",
+    "internal_track_id": "4701677298489060686",
+    "track_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/tracks/4701677298489060686?tab=releases",
+    "tester_link": "https://play.google.com/apps/internaltest/4701677298489060686",
+    "tester_list": "Existing Ninja Testers, historically3 users; preserve membership",
+    "artifact": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-accepted-20261021-b47/project/build/waddle-wars.aab",
+    "recipe": [
+      "Coordinator verifies unused build number and completed local release receipt.",
+      "Upload verified signed AAB to existing internal track; save appropriate release notes; roll out to internal testing only.",
+      "Read back exact versionCode and Available to internal testers; retain screenshot/receipt."
+    ],
+    "production_promotion_authorized": false,
+    "internal_app_sharing": "Not used; separate feature previously required accepting new Terms. Do not use or accept agreements as a shortcut.",
+    "play_api_limit": "Documented RevenueCat service account is not release-publishing authority; no key or role expansion authorized here."
+  },
+  "testflight_distribution": {
+    "app_id": "6818416048",
+    "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+    "group_name": "Waddle Wars Internal",
+    "has_access_to_all_builds": false,
+    "recipe": [
+      "Upload NEW verified IPA with existing ASC key; retain altool successful delivery UUID and IPA SHA.",
+      "Wait for exact app/build47 processingState VALID; assert preReleaseVersion1.1.0.",
+      "Save English What to Test notes for the current accepted features and actual disabled-purchase edition.",
+      "Assign build to existing Waddle Wars Internal; verify membership and internalBuildState IN_BETA_TESTING.",
+      "Read back preserved App Store1.0/build44 submission and selected-build relationship."
+    ],
+    "api_operations_for_coordinator_only": [
+      {
+        "method": "GET",
+        "path": "/v1/builds?filter[app]=6818416048&filter[version]=47&include=preReleaseVersion"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/builds"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/betaBuildLocalizations",
+        "body_shape": {
+          "data": {
+            "type": "betaBuildLocalizations",
+            "attributes": {
+              "locale": "en-US",
+              "whatsNew": "<current build notes>"
+            },
+            "relationships": {
+              "build": {
+                "data": {
+                  "type": "builds",
+                  "id": "<NEW processed build ID>"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/v1/builds/<NEW processed build ID>/relationships/betaGroups",
+        "body_shape": {
+          "data": [
+            {
+              "type": "betaGroups",
+              "id": "fa03421f-a44f-4c24-8207-8bff01b5c299"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/v1/builds/<NEW processed build ID>/buildBetaDetail"
+      }
+    ],
+    "api_pitfall": "GET /builds/{id}/betaGroups is unsupported GET_RELATED (403). Read membership through betaGroups/{group}/builds instead.",
+    "external_beta_app_review_authorized": false
+  },
+  "preserved_review": {
+    "submission_id": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+    "submitted_at": "2026-10-09T19:34:59.448Z",
+    "state": "WAITING_FOR_REVIEW",
+    "app_store_version_id": "a6d22bde-8385-421c-b573-b0c91a898e8e",
+    "version": "1.0",
+    "selected_build_id": "e357d7fe-03b6-4d01-905b-9f64e5977ffd",
+    "selected_build_number": 44,
+    "release_type": "AFTER_APPROVAL",
+    "support_case": "103001910214",
+    "monitor": "check-waddle-wars-launch-reviews",
+    "do_not_withdraw_replace_resubmit_or_change_monitor": true
+  },
+  "native_release_policy": {
+    "launch_edition": "free_offline_mvp",
+    "ios_optional_accounts": true,
+    "real_money_purchases_enabled": false,
+    "native_commerce_flag": "Not enabled by existing free_offline_mvp policy; shipping current accepted game does not authorize paid activation.",
+    "ios_template_public_sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+  },
+  "remaining_gates": [
+    "Fresh Android max-version verification by coordinator.",
+    "Fresh keychain/codesign preflights; existing paths/hashes do not prove currently unlocked private-key access.",
+    "Current accepted4565 local assertions across25 suites are not the full release/pre-push gate. Coordinator owns applicable complete checks and honest skip/gap handling.",
+    "New immutable native export, signed archive/AAB/IPA verification and source continuity must pass.",
+    "iOS optional-account upload uses tools/release/ios_account_release_audit.py with exact current artifact/evidence. Current save_manager/cloud_save_reconciler changes mean Oct17 acceptance cannot simply be relabeled as current native/save validation. Retain exact isolated-D1/native-client and published-policy evidence per IOS_ACCOUNT_RELEASE.md; no destructive production account tests.",
+    "Existing native device/performance, actual Apple/Google purchase and Founder art gates remain distinct; this assignment did not test them.",
+    "Serialization: only coordinator holds engine/import/export/browser/archive resources. Cheap free-space checks before/after;10GiB Android reserve and6GiB Web reserve. No cleanup unless free bytes below15000000000 or explicit owner request."
+  ],
+  "evidence": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-source-freeze.json",
+      "sha256": "7d4fb73e91a9748c04f210a074334eece58745359c1b3cdcaae4b4b4dfa1124b"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json",
+      "sha256": "ecb1dddefe9fdc9de9613545649422cb783905f904f56e11006f735801232aa3"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/visual-archive/2026-10-17-android46-production-publication.json",
+      "sha256": "30855583df05fb2bde5bab4d87071e0e8b896c5d95dfe8704c5c2541e1fe0aa4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/visual-archive/2026-10-17-ios46-testflight.json",
+      "sha256": "a727a071bc37f01d6d2bd19a890202edd96b7c5139549602f5c4d82793dfdfac"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261017-b46/archive-invocation.json",
+      "sha256": "fe0f9444422bf12941c7986701996f205aee6782596a7efc20c4116a36220680"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261017-b46/ipa-invocation.json",
+      "sha256": "621f0792fbf7c96f734c736b4466bd838263ba8a3c97eeff65e4eb4fd6c1c7be"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/ios46-testflight-20261017/pre-upload-validation.json",
+      "sha256": "910f247c3bc4ec75d6a90568be906fc3b695df15fc90e491cccaf99d1d3584c6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/ios46-testflight-20261017/distribute46.py",
+      "sha256": "effba26ffe12abe41f035776abba1f7a52273edbe87a2f8ac3923e22ab0b68f9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/ios46-testflight-20261017/asc_status.py",
+      "sha256": "fcc4e172a442eb2e47c11630df693d7282ae327d64ae655808ca5236345f9b98"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/android-web-hotfix-parity-20261017/build_android_46.py",
+      "sha256": "02e7e24530deb030b2169a5e2c822c30174d19ec53e83c380ec39299a538aaea"
+    }
+  ],
+  "ownership": {
+    "returned": true,
+    "holds_runtime_writer": false,
+    "holds_engine_build_import_export": false,
+    "holds_browser": false,
+    "holds_archive_current": false,
+    "external_mutations": 0,
+    "automation_changes": 0,
+    "cleanup_performed": false,
+    "only_written_path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/native-plan.json"
+  }
+}

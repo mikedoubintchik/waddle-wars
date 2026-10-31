@@ -1,0 +1,8 @@
+{
+  "build_id": "web-20261027-b3b378171249",
+  "accepted": true,
+  "utc": "2026-10-27T16:57:34.354623+00:00",
+  "browser": "Chrome",
+  "result": "Production main menu rendered; loader absent; zero observed console errors; normal audio package muted by sound=off query only.",
+  "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/distance-units12/staged-boot.png"
+}

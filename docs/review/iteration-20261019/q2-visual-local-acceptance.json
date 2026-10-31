@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "accepted_at": "2026-10-19T22:52:22.365476+00:00",
+  "assignment": "WW-Q2-VISUAL-r1",
+  "technical_evidence_accepted": true,
+  "owner_motion_approval": false,
+  "physical_phone_evidence": false,
+  "front_catch_fidelity": "unresolved",
+  "review": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-visual-review.json",
+  "review_sha256": "dc63e7e0d2fcd5f77c5228eb819acd6fd336d793a561deb9d9359d9acae130a9",
+  "stills": 12,
+  "original_motion_clips": 2,
+  "sampled_motion_frames": 92,
+  "material_corrections_required": 0,
+  "remaining": [
+    "Owner motion approval",
+    "Smoothness/physical-phone performance",
+    "Front/catch fidelity",
+    "Production Founderproduct configuration andofferintegration"
+  ]
+}

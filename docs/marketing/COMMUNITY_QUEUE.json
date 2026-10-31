@@ -1,0 +1,1152 @@
+{
+  "updated_at": "2026-10-30T23:51:14.987460+00:00",
+  "owner_scope": "Expand beyond four Reddit promotions; gaming-only useful participation; prefer gameplay GIFs where allowed. Budget0, existing Nov20 end remains.",
+  "account": {
+    "username": "NinjaConsultingLLC",
+    "observed_total_karma": 111,
+    "age": "3 months",
+    "comment_karma": 109,
+    "eligibility_note": "Check actual totals and per-community karma fresh. No published numeric threshold is not a guarantee against hidden filters.",
+    "post_karma": 2,
+    "observed_at": "2026-10-30T23:51:14.987460+00:00",
+    "attribution": "Change unknown; unrelated activity not attributed to gaming."
+  },
+  "communities": [
+    {
+      "id": "M17",
+      "community": "gamedevscreens",
+      "status": "published",
+      "rules_url": "https://old.reddit.com/r/gamedevscreens/",
+      "requirements": "Own development/actual-game screens; GIFs explicitly welcome; links permitted in comments. No numeric karma gate found in inspected sidebar/composer.",
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeoic1/fish_trails_across_three_lanes_in_waddle_wars/",
+      "next_action": "Answer genuine replies; no duplicate submission."
+    },
+    {
+      "id": "M18",
+      "community": "indieGamefeedback",
+      "status": "published_verified",
+      "rules_url": "https://www.reddit.com/r/indieGamefeedback/",
+      "requirements": "Indie-game content only; no adult content. Description welcomes builds, screenshots and gameplay videos. Community Guide no extra gate. No numeric karma minimum published on inspected rules.",
+      "angle": "Jump-versus-slide obstacle readability; use distinct 6-10s cut from verified two-hearts clip, not identical fish-loop crosspost.",
+      "remaining_checks": [],
+      "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/",
+      "next_action": "Answer genuine comments; no duplicate submission."
+    },
+    {
+      "id": "M19",
+      "community": "playtesters",
+      "status": "conditional_genuine_playtest_only",
+      "rules_url": "https://www.reddit.com/r/playtesters/",
+      "requirements": "No promotion or social media. Genuine playtest: free playable game, short description and explicit feedback method. Unpaid Playtest flair; at most2 posts/week. No numeric karma threshold on inspected sidebar.",
+      "angle": "Two-minute first-run test of jump/slide recognition; Reddit comments as feedback method; no install solicitation.",
+      "remaining_checks": [
+        "Confirm genuine playtest scope and respect no-promotion rule",
+        "Expand remaining civility/frequency rules",
+        "Fresh duplicate and account/composer checks",
+        "Check GIF support"
+      ]
+    },
+    {
+      "id": "M21a",
+      "community": "IndieDev",
+      "status": "published_verified",
+      "requirements": "7 days account age and20 comment karma for standalone post; below threshold may use weekly megathread. Existing intro already live; do not repeat it.",
+      "rules_url": "https://www.reddit.com/r/indiedev/wiki/guidelines",
+      "standalone_publication": {
+        "id": "M23",
+        "platform_id": "1xg0yss",
+        "date": "2026-10-26",
+        "community": "IndieDev",
+        "url": "https://www.reddit.com/r/IndieDev/comments/1xg0yss/i_put_fish_in_the_worst_places_in_my_penguin/",
+        "title": "I put fish in the worst places in my penguin runner",
+        "status": "published_verified",
+        "media": "qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+        "source_build": "web-20261024-55941c393525",
+        "verification": "Live feed then permalink/reload, no removal notice. Actual gameplay frame then player advanced to0:12/0:12 ended screen. All three links present.",
+        "proof": "docs/marketing/daily-runs/2026-10-26-publication.png"
+      },
+      "eligibility_checked_at": "2026-10-26T16:04:34.328851+00:00"
+    },
+    {
+      "id": "M21b",
+      "community": "freegames",
+      "status": "blocked_below10_total_karma",
+      "requirements": "AutoModerator explicitly requires10 total karma; prior removed post retained. Threshold change does not authorize repost automatically.",
+      "rules_url": "https://www.reddit.com/r/freegames/comments/1xeo7xm/comment/19rlvldhfgs3o/"
+    },
+    {
+      "community": "AndroidGaming",
+      "status": "gated_authentic_community_history",
+      "requirements": "Historical50 community karma/activity requirement not satisfied; recheck live rules before reconsidering."
+    },
+    {
+      "id": "M22",
+      "community": "IndieGame",
+      "status": "published_verified",
+      "url": "https://www.reddit.com/r/IndieGame/comments/1xeow5s/i_made_a_penguin_runner/",
+      "requirements": "Sidebar says A place to share indie games, including yours. Pinned moderator post explicitly invites dev links and descriptions. No structured/sidebar numeric karma restriction; old/new sidebar checked, wiki disabled, composer accepts native GIF. Actual authenticated header1 total karma. Hidden filters remain unknowable until submission; permalink/reload shows no removal.",
+      "next_action": "Answer genuine replies, no duplicate post."
+    },
+    {
+      "id": "M26",
+      "community": "IndieGamesDevel",
+      "status": "published_verified",
+      "url": "https://www.reddit.com/r/IndieGamesDevel/comments/1xjv73m/a_fish_magnet_makes_the_ramps_more_fun/",
+      "requirements": "Public gaming community; no additional sidebar rules/pinned guidance, formal rules empty, wiki disabled. Search waddle no results, ledger no prior post. Account2post109comment,3months; no published numeric gate, hidden filters unknown. Composer accepts native video, tags unavailable. Other developer native media visible2daysold;97weeklyvisitors/5contributions. Explicit creator body.",
+      "next_action": "Monitor replies/moderation; never duplicate."
+    }
+  ],
+  "excluded": {
+    "SideProject": "Owner gaming-only scope",
+    "BrowserGames": "Private",
+    "HTML5games": "Posting approval required",
+    "DestroyMyGame": "No AI",
+    "indiegames": "Generative-content prohibition",
+    "IndieGaming": "Heavy GenAI prohibition and actual posting-history requirement",
+    "MobileGameDiscoveries": "Pinned welcome says no bots",
+    "IndieGamers": "Live rule prohibits promotion, trades, giveaways and polls",
+    "SmallAwesomeGames": "Ineligible: approval-only posting.",
+    "LetsPlayMyGame": "Ineligible: our platforms excluded.",
+    "UnnoticedIndieGames": "Approved-user-only submissions; latest visible posts3yearsold. CheckedOctober30; no modmail."
+  },
+  "media_policy": "Prefer short current actual gameplay GIFs/native video if allowed; verify live animation. Label web footage, edits and mobile differences. Screenshot fallback. No speed/outcome fabrication.",
+  "public_copy_style": {
+    "style": "Natural concise conversational public copy; one specific observation/question; few sentences per reply.",
+    "avoid": [
+      "Boilerplate disclaimers",
+      "Consultant language",
+      "Stacked feedback checklists",
+      "Stock praise",
+      "Repeated canned hooks",
+      "Production jargon like distinct gameplay clip"
+    ],
+    "required": "Comply with actual required disclosures and identify creator honestly. Never invent play experience or feature parity. Internal receipts retain platform/edit/source details.",
+    "headings": "Short plain titles; avoid branded-colon-long-question formulas, rhetorical filler or faux suspense. Existing Reddit submission titles immutable; do not delete/repost."
+  },
+  "followup_queue": [
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox3o/comment/19rlxdanazttt/",
+      "status": "author_answered_and_acknowledged",
+      "reply": {
+        "url": "https://www.reddit.com/r/IndieDev/comments/1xeox3o/comment/19rlxigdbymyo/",
+        "author": "_sodoj",
+        "text": "Yes it does! It has both undo and restart features (you can also undo the restart!)",
+        "observed_at": "2026-10-25T01:11:58.605348+00:00",
+        "original_comment_score": 1,
+        "original_self_upvote": true,
+        "account_post_karma": 1,
+        "account_comment_karma": 0,
+        "outcome": "Question answered; reply alone does not grant karma. No filler follow-up posted."
+      },
+      "checked_at": "2026-10-25T01:20:12.556857+00:00"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeoq77/comment/19rlxf1yechia/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox9q/comment/19rlxgqql5lq8/",
+      "status": "author_answered_and_acknowledged",
+      "checked_at": "2026-10-25T01:20:12.556857+00:00"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeo0s2/comment/19rlxrby9akkl/",
+      "status": "awaiting_genuine_reply",
+      "checked_at": "2026-10-25T01:20:12.556857+00:00"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xems3e/comment/19rlxsttu6nz6/",
+      "status": "author_answered_and_acknowledged",
+      "checked_at": "2026-10-25T01:20:12.556857+00:00"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xei7y4/comment/19rlxxnoo9yv5/",
+      "status": "no_reply_needed",
+      "checked_at": "2026-10-25T01:20:12.556857+00:00",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmdxcjc7ruo"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xehhvm/comment/19rly6puv7pvl/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xe640w/comment/19rly7etlx75t/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xe0py2/comment/19rly8gh72lc1/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdvpy0/comment/19rlyb7x2squa/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xcez1p/comment/19rlybnv2yq5d/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xd3axj/comment/19rlycmal3fep/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xd21zw/comment/19rlycwclv6io/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdm76r/comment/19rlyd674yx36/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdt3pz/comment/19rlyeb8469d1/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xepfl9/comment/19rlyfai6au9x/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xenvdy/comment/19rlygezp1if9/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rm47l3e0fia"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xeontp/comment/19rlyifr3kk04/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlyipmo4i1w/",
+      "status": "question_answered",
+      "checked_at": "2026-10-25T01:46:05.872045+00:00",
+      "parent_reply": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlysfpcl085/",
+      "our_answer": "https://old.reddit.com/r/gamedev/comments/1xeoclz/what_to_look_for_in_game_storefronts/19rlz4fbvp8wx/"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xe8vd0/comment/19rlyjc4mg8ir/",
+      "status": "author_acknowledged_no_reply_needed",
+      "checked_at": "2026-10-25T01:46:05.872045+00:00"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xegzwt/comment/19rlykex16otg/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rm8i33ggheq"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xefmr7/comment/19rlylqyee2w0/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xej3wd/comment/19rlymc6ebgbo/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xe75lv/comment/19rlyxan7bj8i/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedev/comments/1xe64g0/audiosfxmusic_are_scary_af_big_respect_to_people/19rlyz12wp03m/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xar42b/designing_a_songbuilding_mechanic_for_my/19rlz06z4wgf9/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xb0muh/looking_for_criticism_on_my_combat_system_mock_up/19rlz0x4i4qyt/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xa4wwx/how_you_manage_synergies_in_games_likes_rpgs_and/19rlz1o93xg2s/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9qzop/designing_a_turnbased_combat_system_inspired_by/19rlz1wg9fv1g/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x79j8a/i_made_a_community_usage_based_meta_shifting/19rlz2o9qgun6/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9iaei/should_a_knockedout_creature_be_gone_for_the_rest/19rlz31oxua5g/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rm4uuw39gpt"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedev/comments/1xeoclz/what_to_look_for_in_game_storefronts/19rlz4fbvp8wx/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xaohnz/from_the_scratch_community_hard_games_suggestions/19rlz5xt8pnus/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9kjty/has_anyone_explored_a_game_where_your_inputs/19rlz67wsfvhe/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/comment/19rlzb18cas05/",
+      "parent_reply": "https://www.reddit.com/r/indieGamefeedback/comments/1xeolua/comment/19rlz4y1kaz41/",
+      "status": "ai_preference_criticism_answered_factually",
+      "checked_at": "2026-10-25T01:52:44.246603+00:00",
+      "counted_in_tonight_goal": false,
+      "latest_reply": "https://old.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/19rlzfr8r9ah1/",
+      "next_action": "No further response to repeated AI-preference criticism unless a substantive question or actionable game feedback appears."
+    },
+    {
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rlzcg4ut1ms/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xeolua/waddle_wars_can_you_read_the_obstacle_route/19rlzfr8r9ah1/",
+      "status": "answered_monitor_for_substantive_reply_only",
+      "checked_at": "2026-10-25T01:52:44.246603+00:00",
+      "counted_in_tonight_goal": false,
+      "next_action": "No further response to repeated AI-preference criticism unless a substantive question or actionable game feedback appears."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/19rlzgxvimbmt/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmpwj62ywde"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xavphp/need_help_designing_a_mechanic/19rlzh8ixs2sk/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeczbk/horror_game_ui/19rlziqlwn734/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/19rlzjgnviecl/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmdvpfrxyjm"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeivpx/ive_reworked_the_cart_in_my_game_peddler_path_now/19rlzk4now744/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xedhpj/i_implemented_shadows_for_my_2d_sprites/19rlzkwdiuo4l/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/19rlzn5hwmlsw/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rm7mqshu31g"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecpjr/what_do_you_think_about/19rlzoed8gltv/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x7ly20/how_do_you_handle_bosstier_character_restrictions/19rlzq74p76yr/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepr3u/daily_browser_game/19rlzu2rgcu1t/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepaj7/snugs_thaw_roll_a_warm_little_creature_over_a/19rlzx1mpgwo2/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xempir/free_browser_game_write_your_move_in_an/19rm004hc97kw/",
+      "status": "no_reply_needed",
+      "last_reply_ids": [
+        "19roz7ry5gotd"
+      ],
+      "last_checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xenr5t/the_last_message_a_free_5minute_mystery_three/19rm028qoerph/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rm93auwj0zm"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeml79/i_made_a_browser_game_called_weildbuild/19rm0358fm4ar/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmmydfwd3cx"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rm0akfbuvgi/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmia6g0v35u",
+        "19rmi0j119jut"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/19rm0dtfjw2pt/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmo7gk2vsn7"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelfqn/please_give_me_feedback_on_my_first_idle_game/19rm0gi730u2t/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xel6mp/fumble_run/19rm0hb192ohw/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xep5p9/game_title_fortigon_build_defenses_then_fight_in/19rm0i1fcy7dt/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepnrg/game_title_pixfun_pixelart_coloring_by_number_on/19rm0l8t7lhhc/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0pojsuabo/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/19rm0r9n1szyd/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmp8bdl8kck"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/19rm0tbep3nkw/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmyrcr8wvfo"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekz7a/rooftop_balancing_game/19rm0xmsmgblw/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/19rm10yqbfwle/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmlgka0ek74"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeh9uu/pirate_brawl_a_handdrawn_roguelite/19rm15bkh6tog/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/19rm19snxozc2/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmsz83d9q79"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea00h/tv_writers1st_time_solodevs_adapting_sitcom_dumb/19rm1ba8hjrk2/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xe995s/question_on_visualizing_effects_and_status/19rm1c5opryn6/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaxf9/working_on_a_volleyball_minigame_for_my_prison/19rm1e2c4jysk/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xec7pc/die_before_light_a_hardcore_roguelite_platformer/19rm1hyp8nts0/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rm1j5sncn6s/",
+      "status": "no_reply_needed",
+      "last_reply_ids": [
+        "19rqcv9q93zhe"
+      ],
+      "last_checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea9z1/v085_of_my_2d_basketball_management_sim_is_out/19rm1kjpft2mb/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/19rm1mdqoo0ea/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmldp9hnpxc"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/19rm1uzcs3cx0/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmdijko5b8i"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/19rm1wtu820f4/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmfhw7d0tk3"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rm1zmdgx8md/",
+      "status": "answered",
+      "last_reply_ids": [
+        "19rqggo8778is"
+      ],
+      "last_checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedjfz/game_title_rail_mania/19rm22jwr8lyd/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmfvzq9baqq"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm23j6zlhok/",
+      "status": "awaiting_genuine_reply"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedzb6/i_built_a_free_daily_puzzle_where_every_move/19rm27lug05yb/",
+      "status": "no_reply_needed",
+      "last_checked_at": "2026-10-25T16:05:02.672649+00:00",
+      "last_reply_ids": [
+        "19rmmn2u4du74"
+      ],
+      "next_action": "Monitor substantive new replies only."
+    },
+    {
+      "reply_id": "19rn80aw6ec90",
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rn80aw6ec90/?context=3",
+      "parent_id": "19rlzcg4ut1ms",
+      "status": "answered",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "context": "Developer asks signed-in state and post vs larger game window; prior receipt confirms blank game iframe.",
+      "next_action": "Recheck exact original evidence and reply with verified environment; no invented window state.",
+      "authored_reply": {
+        "id": "19rotwb0zwvpd",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rotwb0zwvpd/",
+        "copy": "Just checked again in Chrome on macOS, signed in. The dark-blue panel is in the post itself, before any larger game window opens. The rest of the Reddit page loads, but there’s no start button inside the panel.",
+        "parent_id": "19rn80aw6ec90",
+        "rationale": "Direct developer reproduction question; repeated signed-in Chrome check confirms blank panel in post.",
+        "verified": true,
+        "proof": "docs/marketing/daily-runs/2026-10-26-comment-01.png",
+        "observed_score": 1,
+        "score_note": "Immediate visible score only; not evidence of earned karma."
+      },
+      "reproduction_proof": "docs/marketing/daily-runs/2026-10-26-poudreuse-panel.png"
+    },
+    {
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rotwb0zwvpd/",
+      "comment_id": "19rotwb0zwvpd",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xg0vk9/genuine_question_do_people_dislike_huds_in_games/19rotx2vaxiox/",
+      "comment_id": "19rotx2vaxiox",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xfkaes/how_do_you_stop_an_rpgs_early_game_from_becoming/19rotxmntyyx1/",
+      "comment_id": "19rotxmntyyx1",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xg0uey/fake_branching_vs_no_branching/19roty654gfb5/",
+      "comment_id": "19roty654gfb5",
+      "status": "no_reply_needed",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "next_action": "Monitor substantive new replies only.",
+      "last_reply_ids": [
+        "19rov0kzitwua"
+      ],
+      "last_checked_at": "2026-10-27T16:17:40.483870+00:00"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xfqxis/card_description_must_it_be_detailed/19rotyqyl8uw2/",
+      "comment_id": "19rotyqyl8uw2",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-26T16:13:12.408212+00:00",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "comment_id": "19rqm6t17i0gz",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqm6t17i0gz/",
+      "status": "awaiting_possible_reply",
+      "next_action": "Monitor substantive replies only."
+    },
+    {
+      "comment_id": "19rqm7ayb9sdc",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xguxqb/my_strongest_spell_is_cheap_to_cast_but_destroys/19rqm7ayb9sdc/",
+      "status": "awaiting_possible_reply",
+      "next_action": "Monitor substantive replies only."
+    },
+    {
+      "reply_id": "19rqggo8778is",
+      "parent_id": "19rm1zmdgx8md",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqggo8778is/?context=3",
+      "context": "comment replyGame Title: RIFT VOLLEY - free browser ricochet roguelite alpha\n\nfrom Lazycola via /r/playmygame sent 2 hours ago\n\nshow parent\n\nHey, thanks for the specific callout — that kind of detail actually helps a ton. I've since changed the HUD layout so the score/wave/balls strip sits in its own band above the playfield instead of overlapping the bricks. I've only checked this on desktop so far though, so I can't say for sure it's clean on mobile/touch yet. Mind giving it another look and letting me know if it's still overlapping on your end, especially if you're on a phone or tablet?\n\ncontextfull comments (5)reportblock usermark unreadreply",
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "status": "answered",
+      "next_action": "Monitor substantive new replies only.",
+      "authored_reply": {
+        "id": "19rqm6t17i0gz",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqm6t17i0gz/",
+        "parent_id": "19rqggo8778is",
+        "text": "Retested in Chrome on macOS: the HUD is above the bricks now, with the first row fully readable. At a simulated 390px phone width, though, the itch embed stays wider than the screen and cuts off the right side, even after reloading. That looks like an embed-sizing issue rather than the old HUD overlap.",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/reply-01.png",
+        "verified": true,
+        "date": "2026-10-27",
+        "observed_score": 1,
+        "score_note": "Immediate visible score, not earned karma evidence."
+      },
+      "evidence": [
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-desktop.png",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-phone-reload.png"
+      ]
+    },
+    {
+      "reply_id": "19rqcv9q93zhe",
+      "parent_id": "19rm1j5sncn6s",
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rqcv9q93zhe/?context=3",
+      "context": "comment replyI added a flag that lets this giant cat claim whole blocks of Prague\n\nfrom Standard-Maybe4791 via /r/gamedevscreens sent 3 hours ago\n\nshow parent\n\nAt the burst! The flag lands, plants itself and goes off about 0.75 s later – everything inside the radius at that moment gets hit. So yes, baiting helicopters into it during the delay is exactly the trick 😼 On Expeditions the radius is 25 % bigger.\n\ncontextfull comments (3)reportblock usermark unreadreply",
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "status": "no_reply_needed",
+      "next_action": "Monitor substantive new replies only.",
+      "reason": "Answered flag timing question; no unresolved follow-up."
+    },
+    {
+      "reply_id": "19roz7ry5gotd",
+      "parent_id": "19rm004hc97kw",
+      "url": "https://old.reddit.com/r/playmygame/comments/1xempir/free_browser_game_write_your_move_in_an/19roz7ry5gotd/?context=3",
+      "context": "comment replyFree browser game: write your move in an office-politics scenario, an AI judges it\n\nfrom pusco via /r/playmygame sent 21 hours ago\n\nshow parent\n\nYou’re right, that’s a bug in how the judge coaches. It shouldn’t send you to a remark from Laura the scene never gave you. I’m fixing the scene and adding a rule that the advice stays inside the facts. Appreciate you writing it up.\n\ncontextfull comments (6)reportblock usermark unreadreply",
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "status": "no_reply_needed",
+      "next_action": "Monitor substantive new replies only.",
+      "reason": "Developer acknowledged scenario bug and plans fix; no question."
+    },
+    {
+      "reply_id": "19rov0kzitwua",
+      "parent_id": "19roty654gfb5",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xg0uey/fake_branching_vs_no_branching/19rov0kzitwua/?context=3",
+      "context": "comment replyFake Branching VS No Branching\n\nfrom not_so_wierd via /r/gamedesign sent 23 hours ago\n\nshow parent\n\nThe Fallout 4 approach.\n\n- Yes\n- Reluctant yes.\n- Sassy yes.\n- [Charisma 8] No, but actually yes.\n\ncontextfull comments (23)reportblock usermark unreadreply",
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "status": "no_reply_needed",
+      "next_action": "Monitor substantive new replies only.",
+      "reason": "Humorous example agreeing with our point; no answer needed."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xgmd6c/my_sim_has_no_script_and_players_cant_tell_why_a/19rs6t1bkfx44/",
+      "comment_id": "19rs6t1bkfx44",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-28T15:30:51Z",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xh1uif/how_to_know_youre_designing_in_the_right/19rscah19wjs3/",
+      "comment_id": "19rscah19wjs3",
+      "status": "awaiting_possible_reply",
+      "checked_at": "2026-10-28T15:30:51Z",
+      "next_action": "Check comments inbox; answer substantive follow-up only."
+    },
+    {
+      "reply_id": "19rtni2ruzkat",
+      "parent_id": "19rotwb0zwvpd",
+      "status": "answered",
+      "scope": "item_only",
+      "blocks_other_workstreams": false,
+      "authored_reply": {
+        "reply_id": "19ru6hz5jak5f",
+        "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn’t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can’t tell yet whether the load is stuck or my capture is missing the frame’s requests.",
+        "parent_id": "19rtni2ruzkat",
+        "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "status": "published_verified",
+        "verified": true,
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/poudreuse-resolved.png",
+        "outcome": "October30 public parent context contains exact authored reply and developer follow-up.",
+        "community_visibility_verified": true
+      },
+      "next_action": "No further answer needed; developer acknowledged.",
+      "checked_at": "2026-10-30T23:51:14.987460+00:00",
+      "blocker": null,
+      "visibility_resolved_at": "2026-10-30T23:51:14.987460+00:00"
+    },
+    {
+      "comment_id": "19rwjb5coohur",
+      "parent_id": "1xjqksv",
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xjqksv/how_can_i_make_a_3rd_person_game_scary/19rwjb5coohur/",
+      "status": "awaiting_possible_reply",
+      "next_action": "Check comment-replies inbox; answer substantive questions only."
+    }
+  ],
+  "reply_monitoring": {
+    "enabled": true,
+    "schedule": "Start of each existing heartbeat run; between active outreach batches",
+    "sources": [
+      "Authenticated comment replies/inbox",
+      "Exact recorded comment permalink when context needed"
+    ],
+    "priority": "Direct human questions and corrections before fresh comments",
+    "last_checked_at": "2026-10-30T23:51:14.987460+00:00",
+    "latest_result": "No new gaming question. Prior diagnostic reply publicly visible; developer acknowledgment handled without filler.",
+    "no_filler": true,
+    "primary_inbox_url": "https://old.reddit.com/message/comments/",
+    "fallback_url": "https://www.reddit.com/notifications",
+    "account": "NinjaConsultingLLC",
+    "deduplicate_by": "Exact Reddit reply ID and existing authored answer in parent context",
+    "read_is_not_handled": true,
+    "checkpoint_policy": "Advance only through successfully triaged replies; retain pending items separately. First reconciliation covers outstanding tracked conversations.",
+    "triage_statuses": [
+      "answered",
+      "no_reply_needed",
+      "pending",
+      "inaccessible"
+    ],
+    "scope": "Gaming conversations and authorized marketing posts only",
+    "automation_verified_at": "2026-10-25T02:20:07.664937+00:00",
+    "automation_receipt": "docs/marketing/reply-inbox-automation-20261024.json",
+    "triaged_replies": [
+      {
+        "reply_id": "19rm0nvosra2q",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0nvosra2q/",
+        "parent_id": "19rlycwclv6io",
+        "copy": "A peace treaty only stops invasions not raids. Raids are designed for financial gains are are a separate action from actual invasions",
+        "status": "answered",
+        "checked_at": "2026-10-25T02:26:32.544518+00:00",
+        "authored_reply_url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0pojsuabo/",
+        "authored_text": "Got it. Since repeated raids only apply the relationship penalty once per turn, what stops me raiding the same kingdom as many times as possible before ending the turn? Does the loot run out, or is there another cost that makes the second raid less attractive?",
+        "next_action": "Monitor for explanation of raid repetition costs."
+      },
+      {
+        "reply_id": "19rm0vreyk25c",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xep5p9/game_title_fortigon_build_defenses_then_fight_in/19rm0vreyk25c/",
+        "parent_id": "19rm0i1fcy7dt",
+        "copy": "Each player has their own personal economy. And yes there is a ping system as well as planning blueprints you can place to indicate where you are wanting to build.",
+        "checked_at": "2026-10-25T02:29:16.331722+00:00",
+        "status": "no_reply_needed",
+        "reason": "Developer directly answered budget and blueprint questions; no unanswered question or correction remains. No filler acknowledgment posted."
+      },
+      {
+        "reply_id": "19rm1dw23i49u",
+        "url": "https://old.reddit.com/r/gamedevscreens/comments/1xe995s/question_on_visualizing_effects_and_status/19rm1dw23i49u/",
+        "parent_id": "19rm1c5opryn6",
+        "copy": "That's a great suggestion--thank you!",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment only; read in parent context. No filler reply.",
+        "checked_at": "2026-10-25T02:49:17.395604+00:00"
+      },
+      {
+        "reply_id": "19rm1zmqjmzep",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm1zmqjmzep/",
+        "parent_id": "19rm0pojsuabo",
+        "checked_at": "2026-10-25T02:52:38.295104+00:00",
+        "status": "answered",
+        "context": "Developer explained submitted orders, provincial raiders separate from invasion army, province wealth/trade routes determine loot.",
+        "authored_reply_url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm23j6zlhok/",
+        "authored_text": "That troop commitment is the trade-off I was missing. I’d put “raiding troops can’t join the invasion army” beside the raid order, so players see what they’re giving up before submitting their plans.",
+        "next_action": "Monitor only for substantive follow-up."
+      },
+      {
+        "reply_id": "19rm1o4dj95gl",
+        "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaxf9/working_on_a_volleyball_minigame_for_my_prison/19rm1o4dj95gl/",
+        "parent_id": "19rm1e2c4jysk",
+        "copy": "Fair point. Thanks I will make changes.",
+        "checked_at": "2026-10-25T02:52:38.295104+00:00",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment read with parent; no unanswered question. No filler posted."
+      },
+      {
+        "reply_id": "19rqggo8778is",
+        "parent_id": "19rm1zmdgx8md",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqggo8778is/?context=3",
+        "context": "comment replyGame Title: RIFT VOLLEY - free browser ricochet roguelite alpha\n\nfrom Lazycola via /r/playmygame sent 2 hours ago\n\nshow parent\n\nHey, thanks for the specific callout — that kind of detail actually helps a ton. I've since changed the HUD layout so the score/wave/balls strip sits in its own band above the playfield instead of overlapping the bricks. I've only checked this on desktop so far though, so I can't say for sure it's clean on mobile/touch yet. Mind giving it another look and letting me know if it's still overlapping on your end, especially if you're on a phone or tablet?\n\ncontextfull comments (5)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "answered",
+        "next_action": "Monitor substantive new replies only.",
+        "authored_reply": {
+          "id": "19rqm6t17i0gz",
+          "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqm6t17i0gz/",
+          "parent_id": "19rqggo8778is",
+          "text": "Retested in Chrome on macOS: the HUD is above the bricks now, with the first row fully readable. At a simulated 390px phone width, though, the itch embed stays wider than the screen and cuts off the right side, even after reloading. That looks like an embed-sizing issue rather than the old HUD overlap.",
+          "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/reply-01.png",
+          "verified": true,
+          "date": "2026-10-27",
+          "observed_score": 1,
+          "score_note": "Immediate visible score, not earned karma evidence."
+        },
+        "evidence": [
+          "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-desktop.png",
+          "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-phone-reload.png"
+        ]
+      },
+      {
+        "reply_id": "19rqcv9q93zhe",
+        "parent_id": "19rm1j5sncn6s",
+        "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rqcv9q93zhe/?context=3",
+        "context": "comment replyI added a flag that lets this giant cat claim whole blocks of Prague\n\nfrom Standard-Maybe4791 via /r/gamedevscreens sent 3 hours ago\n\nshow parent\n\nAt the burst! The flag lands, plants itself and goes off about 0.75 s later – everything inside the radius at that moment gets hit. So yes, baiting helicopters into it during the delay is exactly the trick 😼 On Expeditions the radius is 25 % bigger.\n\ncontextfull comments (3)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Answered flag timing question; no unresolved follow-up."
+      },
+      {
+        "reply_id": "19roz7ry5gotd",
+        "parent_id": "19rm004hc97kw",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xempir/free_browser_game_write_your_move_in_an/19roz7ry5gotd/?context=3",
+        "context": "comment replyFree browser game: write your move in an office-politics scenario, an AI judges it\n\nfrom pusco via /r/playmygame sent 21 hours ago\n\nshow parent\n\nYou’re right, that’s a bug in how the judge coaches. It shouldn’t send you to a remark from Laura the scene never gave you. I’m fixing the scene and adding a rule that the advice stays inside the facts. Appreciate you writing it up.\n\ncontextfull comments (6)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Developer acknowledged scenario bug and plans fix; no question."
+      },
+      {
+        "reply_id": "19rov0kzitwua",
+        "parent_id": "19roty654gfb5",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xg0uey/fake_branching_vs_no_branching/19rov0kzitwua/?context=3",
+        "context": "comment replyFake Branching VS No Branching\n\nfrom not_so_wierd via /r/gamedesign sent 23 hours ago\n\nshow parent\n\nThe Fallout 4 approach.\n\n- Yes\n- Reluctant yes.\n- Sassy yes.\n- [Charisma 8] No, but actually yes.\n\ncontextfull comments (23)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Humorous example agreeing with our point; no answer needed."
+      },
+      {
+        "reply_id": "19rqq1i5retfp",
+        "parent_id": "19rotwb0zwvpd",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rqq1i5retfp/?context=3",
+        "context": "Poudreuse developer acknowledged Chrome/macOS embedded-card report; keeping bug open, no new question.",
+        "status": "no_reply_needed",
+        "reason": "Already supplied requested environment details; update needs no filler acknowledgment.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      },
+      {
+        "reply_id": "19rqph6whiktd",
+        "parent_id": "19rqm7ayb9sdc",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xguxqb/my_strongest_spell_is_cheap_to_cast_but_destroys/19rqph6whiktd/?context=3",
+        "context": "Developer accepted mass-destroyed wording and plans to guide players.",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment; no outstanding question.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      },
+      {
+        "reply_id": "19rrtinxklvdx",
+        "parent_id": "1xhfclr",
+        "url": "https://old.reddit.com/r/SoloDevelopment/comments/1xhfclr/the_seal_ended_my_penguins_run/19rrtinxklvdx/",
+        "context": "Image-only reaction from samohtvii on new promotion; no authored textual question.",
+        "status": "no_reply_needed",
+        "reason": "No substantive question/correction visible. Reaction image meaning not inferred.",
+        "checked_at": "2026-10-28T15:30:51Z",
+        "next_action": "Monitor substantive new responses only."
+      },
+      {
+        "reply_id": "19rttqs5k5s3k",
+        "parent_id": "19rm0hb192ohw",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xel6mp/fumble_run/19rttqs5k5s3k/?context=3",
+        "checked_at": "2026-10-29T16:03:06.612122+00:00",
+        "status": "no_reply_needed",
+        "context": "Developer answered ball-security reset question: weekly reset.",
+        "reason": "Question answered; no filler acknowledgment."
+      },
+      {
+        "reply_id": "19rtni2ruzkat",
+        "parent_id": "19rotwb0zwvpd",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rtni2ruzkat/?context=3",
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "status": "answered",
+        "context": "Developer requests filenames/statuses for splash.html/css/js after reload. Parent checked; no authored answer exists.",
+        "next_action": "No further answer needed; developer acknowledged.",
+        "blocker": null,
+        "authored_reply": {
+          "reply_id": "19ru6hz5jak5f",
+          "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn’t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can’t tell yet whether the load is stuck or my capture is missing the frame’s requests.",
+          "parent_id": "19rtni2ruzkat",
+          "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+          "checked_at": "2026-10-30T23:51:14.987460+00:00",
+          "status": "published_verified",
+          "verified": true,
+          "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/poudreuse-resolved.png",
+          "outcome": "October30 public parent context contains exact authored reply and developer follow-up.",
+          "account_profile_verified": true,
+          "community_visibility_verified": true,
+          "last_verification": {
+            "checked_at": "2026-10-29T16:09:58.768383+00:00",
+            "classification": "progress",
+            "evidence": "Exact authored comment19ru6hz5jak5f and text visible in signed-in account comments. Reddit-provided permalink and full parent discussion omit it. Submission persistence confirmed; community visibility still unverified. No duplicate sent.",
+            "next_action": "Recheck existing comment after external visibility changes; do not repost or contact moderators."
+          }
+        },
+        "visibility_resolved_at": "2026-10-30T23:51:14.987460+00:00"
+      },
+      {
+        "reply_id": "19rualipfh94x",
+        "parent_id": "19ru6hz5jak5f",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rualipfh94x/?context=3",
+        "context": "Developer acknowledges diagnostic information and keeps their load bug open; no further request.",
+        "status": "no_reply_needed",
+        "reason": "Acknowledgment without question; no filler. Our preceding19ru6hz5jak5f is now public in context.",
+        "checked_at": "2026-10-30T23:51:14.987460+00:00",
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/poudreuse-resolved.png",
+        "next_action": "Monitor substantive new response only."
+      }
+    ],
+    "inbox_checkpoint": {
+      "newest_checked_reply": "19rualipfh94x",
+      "prior_boundary_reached": "19rttqs5k5s3k",
+      "remaining_pending": [],
+      "checked_at": "2026-10-30T23:51:14.987460+00:00",
+      "scope": "Gaming only; unrelated inbox activity ignored."
+    },
+    "pending_replies": []
+  },
+  "participation_rule_checks": {
+    "godot": {
+      "checked_at": "2026-10-25T01:59:33.825145+00:00",
+      "decision": "excluded_from_AI_authored_contributions",
+      "rule": "Copyright & AI-generated content requires proof of consent-only training data upon request; cannot establish that.",
+      "posted": false,
+      "source": "Live expanded r/godot sidebar rule10"
+    }
+  },
+  "comment_cadence": {
+    "effective_from": "2026-10-25T12:00:00-04:00",
+    "timezone": "America/New_York",
+    "daily_comment_budget": 20,
+    "includes_substantive_followups": true,
+    "quality_over_quota": true,
+    "selection": "Recent active gaming discussions with wider readership and an unanswered question where specific evidence-backed help adds value. Avoid near-empty showcases solely for author acknowledgment.",
+    "stop_through_local_date": "2026-10-24",
+    "no_catchup_for_paused_goal": true,
+    "automation_id": "waddle-wars-marketing-pilot",
+    "verified_at": "2026-10-25T02:58:55.257667+00:00"
+  },
+  "promotion_checks_20261026": [
+    {
+      "community": "iosgaming",
+      "source_urls": [
+        "https://old.reddit.com/r/iosgaming/"
+      ],
+      "checked_at": "2026-10-26T16:04:34.328851+00:00",
+      "eligibility_evidence": "Sidebar requires >250 combined karma and >=2months; developer self-promotion Saturday only and pinned permission. Account2post+33comment=35; age3months. Today Monday. Direct app links required; YouTube prohibited.",
+      "decision": "Skip: karma and weekday gates. No submission or duplicate.",
+      "next_action": "Reconsider only after >250karma and next permitted Saturday."
+    },
+    {
+      "community": "indiegamedev",
+      "source_urls": [
+        "https://old.reddit.com/r/indiegamedev/"
+      ],
+      "checked_at": "2026-10-26T16:04:34.328851+00:00",
+      "eligibility_evidence": "Live sidebar Submissions restricted; most recent visible posts2years old; no approval established. Numeric gate/format unknown; access restriction sufficient to skip.",
+      "decision": "Skip: restricted submissions; no modmail authorized.",
+      "next_action": "Replace with another active gaming candidate."
+    },
+    {
+      "community": "IndieDev",
+      "source_urls": [
+        "https://old.reddit.com/r/IndieDev/wiki/guidelines",
+        "https://old.reddit.com/r/IndieDev/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+        "https://www.reddit.com/r/IndieDev/submit"
+      ],
+      "checked_at": "2026-10-26T16:04:34.328851+00:00",
+      "eligibility_evidence": "Wiki7days+20comment karma; actual33comment,3months. Search no standalone history; existing megathread intro preserved. GIF/image preferred, Video flair/composer supports nativevideo. Only current rule capsulecomparisonsWednesday; unrelated togameplay. Hidden filters cannot be guaranteed.",
+      "decision": "Published M23 native gameplay video; fish-route design angle, three links, creator/BrandAffiliate disclosed.",
+      "next_action": "Monitor genuine replies and moderation; no repost."
+    }
+  ],
+  "promotion_checks_20261027": [
+    {
+      "community": "SmallAwesomeGames",
+      "source_urls": [
+        "https://old.reddit.com/r/SmallAwesomeGames/"
+      ],
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "eligibility_evidence": "Live sidebar: submissions restricted to approved users; community unmoderated. Latest visible submissions6years old. No numeric age/karma threshold shown; approval absent. Link flair requested. Account3post+66comment karma,3months. Ledger contains no prior campaign post here. No upload attempted; decisive gate fails before format/composer checks.",
+      "decision": "Ineligible: approval-only posting.",
+      "next_action": "Exclude until restriction changes; no unsolicited modmail."
+    },
+    {
+      "community": "LetsPlayMyGame",
+      "source_urls": [
+        "https://old.reddit.com/r/LetsPlayMyGame/"
+      ],
+      "checked_at": "2026-10-27T16:17:40.483870+00:00",
+      "eligibility_evidence": "Live sidebar explicitly excludes mobile and free browser games despite contradictory recent submissions. Link/selftext forms exist; no numeric karma/age minimum displayed. Account3post+66comment karma,3months. Ledger contains no prior campaign post here. No upload attempted; decisive gate fails before format/composer checks.",
+      "decision": "Ineligible: our platforms excluded.",
+      "next_action": "Do not post unless explicit platform rule changes."
+    }
+  ],
+  "promotion_checks_20261028": [
+    {
+      "community": "SoloDevelopment",
+      "source_urls": [
+        "https://old.reddit.com/r/SoloDevelopment/",
+        "https://www.reddit.com/r/SoloDevelopment/about/rules/",
+        "https://old.reddit.com/r/SoloDevelopment/comments/1inwcfk/what_does_it_mean_to_be_a_solo_developer/",
+        "https://old.reddit.com/r/SoloDevelopment/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+        "https://www.reddit.com/r/SoloDevelopment/submit",
+        "https://old.reddit.com/r/SoloDevelopment/wiki/index/"
+      ],
+      "checked_at": "2026-10-28T15:30:51Z",
+      "eligibility_evidence": "Rules: solo-led game showcases allowed with context, maximum two posts/week. Owner-led project and outsourced tools/tasks fit pinned definition. Account3post+86comment karma, age3months; no numeric account/community karma threshold published. Author search empty; campaign ledger no prior post. Native video composer accepted file; Game flair and BrandAffiliate set. Wiki resource directory has no additional numeric gate; wiki reviewed after publication, a sequencing lapse recorded honestly. Hidden filters never guaranteed.",
+      "decision": "Published M25 with fresh seal-collision/result-screen explanation and approved current-relevant footage.",
+      "next_action": "Monitor moderation/replies; do not duplicate. Check wiki before submission on future candidates."
+    },
+    {
+      "community": "GamePromotionHub",
+      "source_urls": [
+        "https://old.reddit.com/r/GamePromotionHub/",
+        "https://old.reddit.com/r/GamePromotionHub/about/rules/",
+        "https://old.reddit.com/r/GamePromotionHub/comments/1tegkgd/welcome_to_rgamepromotionhub_introduce_yourself/"
+      ],
+      "checked_at": "2026-10-28T15:30:51Z",
+      "eligibility_evidence": "Sidebar explicitly includes browser/mobile games, trailers and demos. Formal rules: civil behavior and no excessive promotion/spam. No numeric karma/age gate displayed; account3post+86comment,3months. Native videos visible in feed; no prior campaign submission in ledger. Latest post13days old and visible posts have no comments; pinned welcome contains only short incomplete what-to-post text. No wiki linked in observed old sidebar. Hidden filters remain unknown.",
+      "decision": "Deprioritized for weak audience: near-empty promotion feed offers little useful discussion; no submission/composer attempt.",
+      "next_action": "Prefer active gaming audiences; revisit only if real conversation develops."
+    }
+  ],
+  "promotion_checks_20261028_heartbeat": [
+    {
+      "community": "MobileGaming",
+      "source_urls": [
+        "https://old.reddit.com/r/MobileGaming/",
+        "https://old.reddit.com/r/MobileGaming/about/rules/"
+      ],
+      "checked_at": "2026-10-28T16:00:37Z",
+      "eligibility_evidence": "Live rule5 welcomes developer feedback but explicitly prohibits promotional posts and download links. Rule6 generally bars gameplay without review/critique, with developer exception governed byrule5. Sidebar noYouTube posts. No published numeric age/karma threshold; actual account2post/92comment,3months. Native videos visible. No prior campaign submission in ledger; decisive promotion prohibition means no composer/upload needed.",
+      "decision": "Ineligible for requested promotional footage/link post; did not disguise promotion as feedback.",
+      "next_action": "Exclude routine promotion unless rules change; no unsolicited modmail."
+    },
+    {
+      "community": "GameDevelopment",
+      "source_urls": [
+        "https://old.reddit.com/r/GameDevelopment/"
+      ],
+      "checked_at": "2026-10-28T16:00:37Z",
+      "eligibility_evidence": "Live sidebar rule6 prohibits AI-written posts/comments. Rule1 also prohibits self-promotion without developer value, allowing educational/postmortem content. Actual account2post/92comment,3months; no numeric eligibility gate displayed. No campaign duplicate. AI-authoring restriction decisively blocks our contributions regardless of media; no upload/composer attempted.",
+      "decision": "Ineligible for AI-authored promotion and comments.",
+      "next_action": "Exclude automated contributions while rule remains."
+    }
+  ],
+  "promotion_checks_20261029": [
+    {
+      "community": "casualgaming",
+      "source_urls": [
+        "https://old.reddit.com/r/casualgaming/"
+      ],
+      "checked_at": "2026-10-29T16:03:06.612122+00:00",
+      "eligibility_evidence": "Submissions restricted to approved users; sidebar prohibits self-promotion. Latest visible posts six years old. No numeric karma gate displayed; decisive approval and promotion blockers stop composer/media checks. Account observed2 post/101 comment karma, age3months; campaign ledger has no prior submission here. Hidden filters unknown.",
+      "decision": "Excluded; no submission.",
+      "next_action": "Do not revisit without a relevant rule change."
+    },
+    {
+      "community": "IndieGameDevs",
+      "source_urls": [
+        "https://old.reddit.com/r/IndieGameDevs/",
+        "https://old.reddit.com/r/IndieGameDevs/about/rules/"
+      ],
+      "checked_at": "2026-10-29T16:03:06.612122+00:00",
+      "eligibility_evidence": "Formal rule2 prohibits finished-game promotion; rule4 prohibits AI content in posts/comments. Native videos visible but those rules exclude our contribution. No numeric karma gate displayed. Account observed2 post/101 comment karma, age3months; campaign ledger has no prior submission here. Hidden filters unknown.",
+      "decision": "Excluded; no submission.",
+      "next_action": "Do not revisit without a relevant rule change."
+    }
+  ],
+  "pending_visibility_policy": "Item-level pending verification never blocks independently ready marketing work; no repost; retain unverified status and check at next scheduled inbox pass.",
+  "promotion_checks_20261030": [
+    {
+      "community": "UnnoticedIndieGames",
+      "source_urls": [
+        "https://old.reddit.com/r/UnnoticedIndieGames/"
+      ],
+      "checked_at": "2026-10-30T23:51:14.987460+00:00",
+      "eligibility_evidence": "Submissions restricted to approved users. Sidebar title format GAME by DEVELOPER(PLATFORMS); latest visible posts3yearsold. No numeric gate published; account2post109comment,3months. No previous campaign publication. Approval restriction stops composer check.",
+      "decision": "Excluded; no submission.",
+      "blocker": "Approved-user-only submissions; inactive audience.",
+      "next_action": "Do not revisit without rule/activity change."
+    },
+    {
+      "community": "IndieGamesDevel",
+      "source_urls": [
+        "https://old.reddit.com/r/IndieGamesDevel/",
+        "https://www.reddit.com/r/IndieGamesDevel/",
+        "https://old.reddit.com/r/IndieGamesDevel/about/rules/",
+        "https://old.reddit.com/r/IndieGamesDevel/wiki/index",
+        "https://old.reddit.com/r/IndieGamesDevel/search?q=waddle&restrict_sr=on",
+        "https://www.reddit.com/r/IndieGamesDevel/submit/"
+      ],
+      "checked_at": "2026-10-30T23:51:14.987460+00:00",
+      "eligibility_evidence": "Public gaming community; no additional sidebar rules/pinned guidance, formal rules empty, wiki disabled. Search waddle no results, ledger no prior post. Account2post109comment,3months; no published numeric gate, hidden filters unknown. Composer accepts native video, tags unavailable. Other developer native media visible2daysold;97weeklyvisitors/5contributions. Explicit creator body.",
+      "decision": "Published M26 and verified permalink/reload/native playback.",
+      "blocker": null,
+      "next_action": "Monitor replies/moderation; do not duplicate."
+    }
+  ]
+}

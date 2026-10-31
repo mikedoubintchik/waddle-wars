@@ -1,0 +1,11 @@
+{
+  "origin": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-current-b51/project/ios/plugins/WaddleStoreKit",
+  "destination": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12/source/ios/plugins/WaddleStoreKit",
+  "verified_against_frozen_native_source": true,
+  "files": {
+    "waddle_build_receipt.json": "292849b443a289d2248dd0537ccee323f18ed79f301c1adee9e947c25a6f8943",
+    "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534",
+    "WaddleStoreKit.debug.a": "e69de021aa9fb7b3386a49c070354c7c8b42b163fec0e6d268aa87687d88b38e",
+    "WaddleStoreKit.release.a": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b"
+  }
+}

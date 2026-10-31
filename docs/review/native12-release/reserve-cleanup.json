@@ -1,0 +1,24 @@
+{
+  "assignment": "WW12-BUILD52-RESERVE",
+  "status": "complete_bounded_independent_cache_cleanup",
+  "utc": "2026-10-30T23:53:15.076180+00:00",
+  "roots": [
+    "/Users/ninja/.npm/_cacache/content-v2",
+    "/Users/ninja/Library/Caches/Google/Chrome/Default/Cache/Cache_Data"
+  ],
+  "removed_files": 38882,
+  "logical_bytes_removed": 1103903355,
+  "changed_or_open_skipped": 0,
+  "free_before_bytes": 15260676096,
+  "free_after_bytes": 16417513472,
+  "observed_available_delta_bytes": 1156837376,
+  "measurement_note": "Actual statvfs interval includes concurrent native-build writes; logical bytes not physical guarantee.",
+  "protected": "All native50/51/52 folders, source, Godot warm caches, emulator state, unique QA/media, browser cookies/history/sessions, pending updates untouched.",
+  "shared_build_lock_acquired": false,
+  "build_state_modified": false,
+  "recipe": "npm refetches cached registry content on demand; Chrome refetches HTTP resources. No installed dependencies removed.",
+  "journal": "/Users/ninja/.codex/archive-receipts/waddle-wars/build52-reserve-20261030/operations.jsonl",
+  "plan": "/Users/ninja/.codex/archive-receipts/waddle-wars/build52-reserve-20261030/plan.json",
+  "deleted_paths_verified_absent": 38882,
+  "paths_recreated_or_remaining": 0
+}

@@ -1,0 +1,775 @@
+{
+  "status": "complete",
+  "policy": "Exact duplicate rejected JPGs only, every byte retained in accepted current original. Unique prior trail particles and all rejected sidecars/receipts retained. No Drive/CURRENT change.",
+  "files": [
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_gentoo.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "98eacecbdbfae86f0cc512e4f6ac96303bd288edfdde684bc0a63c8c75410d8c",
+      "bytes": 342264,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181158,
+        "size": 342264,
+        "mtime_ns": 1792861474372578730,
+        "ctime_ns": 1792861474372578730
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_goggles_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "ddde3d2a6534caa0b58538803a2df9d78fe7986480df01d2cdadc3f3338dc530",
+      "bytes": 345486,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181912,
+        "size": 345486,
+        "mtime_ns": 1792861486234505378,
+        "ctime_ns": 1792861486234505378
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_classic.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_classic.jpg",
+      "sha256": "f3773f5ba125b67dccab6195f9ecc546a91ab84f5d559883481fb50811c96da0",
+      "bytes": 343069,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181036,
+        "size": 343069,
+        "mtime_ns": 1792861472730454039,
+        "ctime_ns": 1792861472730454039
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_rockhopper.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "35a689970db3af243614fff9f0245d19ef65cbd962b520be8d268bc2f4b46e95",
+      "bytes": 357358,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181376,
+        "size": 357358,
+        "mtime_ns": 1792861478415504127,
+        "ctime_ns": 1792861478415504127
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_category_goggles.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "ddde3d2a6534caa0b58538803a2df9d78fe7986480df01d2cdadc3f3338dc530",
+      "bytes": 345486,
+      "identity": {
+        "device": 16777231,
+        "inode": 257179219,
+        "size": 345486,
+        "mtime_ns": 1792861447168481885,
+        "ctime_ns": 1792861447168481885
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_category_body.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_category_body.jpg",
+      "sha256": "f3773f5ba125b67dccab6195f9ecc546a91ab84f5d559883481fb50811c96da0",
+      "bytes": 343069,
+      "identity": {
+        "device": 16777231,
+        "inode": 257179155,
+        "size": 343069,
+        "mtime_ns": 1792861445837744178,
+        "ctime_ns": 1792861445837744178
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_macaroni.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "06d54a23806887c65ca128c9b3906962cf217b4f8315255f1319beaf9b9cb5c2",
+      "bytes": 356348,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181233,
+        "size": 356348,
+        "mtime_ns": 1792861475774766578,
+        "ctime_ns": 1792861475774766578
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_scarf_bowtie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "03f15bef2e26f0697df96e4471ed978aa71759c3e77581a3f07fbbe55a4564e2",
+      "bytes": 350595,
+      "identity": {
+        "device": 16777231,
+        "inode": 257186736,
+        "size": 350595,
+        "mtime_ns": 1792861509877443730,
+        "ctime_ns": 1792861509877443730
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/customize_insufficient.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/customize_insufficient.jpg",
+      "sha256": "b41417c89e208a4e1ecea86026649734f947d8b18b733c5abad93f21e340fed8",
+      "bytes": 346241,
+      "identity": {
+        "device": 16777231,
+        "inode": 257180620,
+        "size": 346241,
+        "mtime_ns": 1792861467592585121,
+        "ctime_ns": 1792861467592585121
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_hat_crown.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "5672cac4602aaef86ee5ad1c4c132ce6e4a876a5b26a0d947a5000b949bdba2b",
+      "bytes": 355352,
+      "identity": {
+        "device": 16777231,
+        "inode": 257184890,
+        "size": 355352,
+        "mtime_ns": 1792861504807381060,
+        "ctime_ns": 1792861504807381060
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_category_trail.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_category_trail.jpg",
+      "sha256": "6b581f5cc0716abcbcf2698e34230c13064776ef9218d2e75877931a07930667",
+      "bytes": 338016,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181709,
+        "size": 338016,
+        "mtime_ns": 1792861483673754124,
+        "ctime_ns": 1792861483673754124
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_scarf_red.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "9433c1fd259517a5fc5aa5b06800ba6657ee34f392250dc95aff1262501537aa",
+      "bytes": 358782,
+      "identity": {
+        "device": 16777231,
+        "inode": 257187050,
+        "size": 358782,
+        "mtime_ns": 1792861513792554636,
+        "ctime_ns": 1792861513792554636
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_category_scarf.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "f3e66cf0f6cb9ebba8b8095cece2990102c9f17613b273f4012e3bc81d8a8091",
+      "bytes": 341917,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181623,
+        "size": 341917,
+        "mtime_ns": 1792861482391654387,
+        "ctime_ns": 1792861482391654387
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_adelie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "f02df8bcd0e304ff49866e4ffd6ab62ca6c80d800ca517602524719b383af2d7",
+      "bytes": 343871,
+      "identity": {
+        "device": 16777231,
+        "inode": 257180861,
+        "size": 343871,
+        "mtime_ns": 1792861470248000491,
+        "ctime_ns": 1792861470248000491
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/customize_trails.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/customize_trails.jpg",
+      "sha256": "a489addac1e134aba81519db7aa0109616883f3938f0519d5c9dc0eb27d64296",
+      "bytes": 336691,
+      "identity": {
+        "device": 16777231,
+        "inode": 257180730,
+        "size": 336691,
+        "mtime_ns": 1792861468805551988,
+        "ctime_ns": 1792861468805551988
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_category_hat.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_category_hat.jpg",
+      "sha256": "0d62184eeab22bb613b7c8ae50765997108b114c92f6461226543f6dd5e50677",
+      "bytes": 338871,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181578,
+        "size": 338871,
+        "mtime_ns": 1792861481184038167,
+        "ctime_ns": 1792861481184038167
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_hat_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_none.jpg",
+      "sha256": "0d62184eeab22bb613b7c8ae50765997108b114c92f6461226543f6dd5e50677",
+      "bytes": 338871,
+      "identity": {
+        "device": 16777231,
+        "inode": 257185119,
+        "size": 338871,
+        "mtime_ns": 1792861508718058302,
+        "ctime_ns": 1792861508718058302
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_goggles_aviator.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "ae486fe5704a387841d3fbabda4e1cd18aa4d408f2f7fc051fed71d50e5c5d9e",
+      "bytes": 354435,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181814,
+        "size": 354435,
+        "mtime_ns": 1792861485008688488,
+        "ctime_ns": 1792861485008688488
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_hat_headset.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "64b93f57f221ba5ba03deb9aaaf79d813f6e2c0a6a7adc98ee6d8a7d1997279f",
+      "bytes": 354848,
+      "identity": {
+        "device": 16777231,
+        "inode": 257185064,
+        "size": 354848,
+        "mtime_ns": 1792861507517096224,
+        "ctime_ns": 1792861507517096224
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/customize.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/customize.jpg",
+      "sha256": "f3773f5ba125b67dccab6195f9ecc546a91ab84f5d559883481fb50811c96da0",
+      "bytes": 343069,
+      "identity": {
+        "device": 16777231,
+        "inode": 257178923,
+        "size": 343069,
+        "mtime_ns": 1792861443289743611,
+        "ctime_ns": 1792861443289743611
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_snowy.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "0f6f8bcee32417512488bba02f87729f0d3db82c5fb923f3234c7990151ecb00",
+      "bytes": 343254,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181503,
+        "size": 343254,
+        "mtime_ns": 1792861479826749434,
+        "ctime_ns": 1792861479826749434
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_hat_earwarmers.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "6530ac95c669067710345e9a1efd1ea906fdde1976ef5c565659c72e327cb611",
+      "bytes": 350276,
+      "identity": {
+        "device": 16777231,
+        "inode": 257184976,
+        "size": 350276,
+        "mtime_ns": 1792861506217651632,
+        "ctime_ns": 1792861506217651632
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_goggles_ski.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "b23dbacaefd6c361c0d73ebca3b606686f954b85a20866f2358ec6c1a4dbd8ca",
+      "bytes": 354816,
+      "identity": {
+        "device": 16777231,
+        "inode": 257184773,
+        "size": 354816,
+        "mtime_ns": 1792861503534207944,
+        "ctime_ns": 1792861503534207944
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_trail_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_trail_none.jpg",
+      "sha256": "6b581f5cc0716abcbcf2698e34230c13064776ef9218d2e75877931a07930667",
+      "bytes": 338016,
+      "identity": {
+        "device": 16777231,
+        "inode": 257187329,
+        "size": 338016,
+        "mtime_ns": 1792861517492017247,
+        "ctime_ns": 1792861517492017247
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_scarf_rainbow.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "c0d28f8dc98ae1cf736f802747757f72cda6479993d30bf02f5c61991a5929e5",
+      "bytes": 359443,
+      "identity": {
+        "device": 16777231,
+        "inode": 257186894,
+        "size": 359443,
+        "mtime_ns": 1792861512530432784,
+        "ctime_ns": 1792861512530432784
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_scarf_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "f3e66cf0f6cb9ebba8b8095cece2990102c9f17613b273f4012e3bc81d8a8091",
+      "bytes": 341917,
+      "identity": {
+        "device": 16777231,
+        "inode": 257186830,
+        "size": 341917,
+        "mtime_ns": 1792861511093243468,
+        "ctime_ns": 1792861511093243468
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_midnight.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "9ae782879eb86bc6bd739bfce6f9134682035f849e4b2581b368806b0f9f8eb9",
+      "bytes": 343378,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181316,
+        "size": 343378,
+        "mtime_ns": 1792861477079909077,
+        "ctime_ns": 1792861477079909077
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_hat_beanie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
+      "bytes": 352004,
+      "identity": {
+        "device": 16777231,
+        "inode": 257179043,
+        "size": 352004,
+        "mtime_ns": 1792861444693076325,
+        "ctime_ns": 1792861444693076325
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_body_chinstrap.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "b41417c89e208a4e1ecea86026649734f947d8b18b733c5abad93f21e340fed8",
+      "bytes": 346241,
+      "identity": {
+        "device": 16777231,
+        "inode": 257181002,
+        "size": 346241,
+        "mtime_ns": 1792861471482092902,
+        "ctime_ns": 1792861471482092902
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_gentoo.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "e427945b304bc7d45cebee0a0d2d4f8fb00964f305e17beff6cb00656b3ea9c4",
+      "bytes": 196260,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197148,
+        "size": 196260,
+        "mtime_ns": 1792861583369845747,
+        "ctime_ns": 1792861583369845747
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_goggles_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "bytes": 195129,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197258,
+        "size": 195129,
+        "mtime_ns": 1792861594568547893,
+        "ctime_ns": 1792861594568547893
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_classic.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "bytes": 197210,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197077,
+        "size": 197210,
+        "mtime_ns": 1792861582033370423,
+        "ctime_ns": 1792861582033370423
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_rockhopper.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "b3c1d2019846832a070262a2e909028abbebf5575c812d94f1299a02272eb465",
+      "bytes": 197788,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197223,
+        "size": 197788,
+        "mtime_ns": 1792861587316040470,
+        "ctime_ns": 1792861587316040470
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_category_goggles.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "bytes": 195129,
+      "identity": {
+        "device": 16777231,
+        "inode": 257195501,
+        "size": 195129,
+        "mtime_ns": 1792861556379919528,
+        "ctime_ns": 1792861556379919528
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_category_body.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_body.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "bytes": 197210,
+      "identity": {
+        "device": 16777231,
+        "inode": 257195461,
+        "size": 197210,
+        "mtime_ns": 1792861554127617218,
+        "ctime_ns": 1792861554127617218
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_macaroni.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "448fda1cec8ec7e00f6cc66f10f9e13b50385ccef5404927935ad197e3b1cfbf",
+      "bytes": 197175,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197202,
+        "size": 197175,
+        "mtime_ns": 1792861584617497323,
+        "ctime_ns": 1792861584617497323
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_scarf_bowtie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "2313c4dae94c645fe4b8c9067efd844b3d56018ae10024a34f72733acccb231d",
+      "bytes": 194315,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204563,
+        "size": 194315,
+        "mtime_ns": 1792861651738875493,
+        "ctime_ns": 1792861651738875493
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/customize_insufficient.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_insufficient.jpg",
+      "sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "bytes": 192859,
+      "identity": {
+        "device": 16777231,
+        "inode": 257196858,
+        "size": 192859,
+        "mtime_ns": 1792861576822164268,
+        "ctime_ns": 1792861576822164268
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_hat_crown.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "f5862560b1a0c3b5d949cb17e1ae2558c7447483ae6b8dee86985d1860d70595",
+      "bytes": 197389,
+      "identity": {
+        "device": 16777231,
+        "inode": 257203990,
+        "size": 197389,
+        "mtime_ns": 1792861633458375393,
+        "ctime_ns": 1792861633458375393
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_category_trail.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "bytes": 194757,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197253,
+        "size": 194757,
+        "mtime_ns": 1792861592078350256,
+        "ctime_ns": 1792861592078350256
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_scarf_red.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "1817fc836c42c874c6a2d4c78d15d2f4473e8e1d33e1fec966572315c75c8700",
+      "bytes": 197375,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204754,
+        "size": 197375,
+        "mtime_ns": 1792861655622900748,
+        "ctime_ns": 1792861655622900748
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_category_scarf.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "bytes": 196335,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197240,
+        "size": 196335,
+        "mtime_ns": 1792861591034270766,
+        "ctime_ns": 1792861591034270766
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_adelie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "083d6be0c03e71c8df40b646bb3de36b3ca5e93e32d3619ebe178204f2305f8f",
+      "bytes": 196867,
+      "identity": {
+        "device": 16777231,
+        "inode": 257196973,
+        "size": 196867,
+        "mtime_ns": 1792861579638315499,
+        "ctime_ns": 1792861579638315499
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/customize_trails.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_trails.jpg",
+      "sha256": "584024b5e95df21b69e6dcf44513b6ebc77a80b990fcfdf3fbdf31c8daa2a92d",
+      "bytes": 195017,
+      "identity": {
+        "device": 16777231,
+        "inode": 257196916,
+        "size": 195017,
+        "mtime_ns": 1792861578400174811,
+        "ctime_ns": 1792861578400174811
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_category_hat.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "bytes": 196046,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197230,
+        "size": 196046,
+        "mtime_ns": 1792861589830664574,
+        "ctime_ns": 1792861589830664574
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_hat_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "bytes": 196046,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204559,
+        "size": 196046,
+        "mtime_ns": 1792861650377385686,
+        "ctime_ns": 1792861650377385686
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_goggles_aviator.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "bac346acaea8d268dc7528b37e6115844c4a738b4a3ccff2edbb4a7782e5b217",
+      "bytes": 193628,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197256,
+        "size": 193628,
+        "mtime_ns": 1792861593433686643,
+        "ctime_ns": 1792861593433686643
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_hat_headset.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "7691b753d917011ea5d166b1e6b268e1d73a908b24a79813f1237b6f638cf551",
+      "bytes": 196935,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204531,
+        "size": 196935,
+        "mtime_ns": 1792861649163460167,
+        "ctime_ns": 1792861649163460167
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/customize.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "bytes": 197210,
+      "identity": {
+        "device": 16777231,
+        "inode": 257195113,
+        "size": 197210,
+        "mtime_ns": 1792861550332448878,
+        "ctime_ns": 1792861550332448878
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_snowy.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "28ddbfdbf3951267c40a1a13fc0dcd21a0d0c7b2c0ccb25b3309f651e59bf172",
+      "bytes": 191704,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197225,
+        "size": 191704,
+        "mtime_ns": 1792861588498364449,
+        "ctime_ns": 1792861588498364449
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_hat_earwarmers.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "e69d46d5c6302a300d7871104c41c8bfc8b85d677b2ec69b2022db14c42f515d",
+      "bytes": 195771,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204503,
+        "size": 195771,
+        "mtime_ns": 1792861647723223808,
+        "ctime_ns": 1792861647723223808
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_goggles_ski.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "3788f5636f4fa1ddd365d97a82015daef45f8edd805de43a203a0ff705f70c23",
+      "bytes": 193909,
+      "identity": {
+        "device": 16777231,
+        "inode": 257203742,
+        "size": 193909,
+        "mtime_ns": 1792861630715689525,
+        "ctime_ns": 1792861630715689525
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_trail_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "bytes": 194757,
+      "identity": {
+        "device": 16777231,
+        "inode": 257205747,
+        "size": 194757,
+        "mtime_ns": 1792861702688143767,
+        "ctime_ns": 1792861702688143767
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_scarf_rainbow.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "e65b7ad46f03f61818efc9e58ed4a5af7f748ea0735d31d21139c2e217686416",
+      "bytes": 199351,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204747,
+        "size": 199351,
+        "mtime_ns": 1792861654504813503,
+        "ctime_ns": 1792861654504813503
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_scarf_none.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "bytes": 196335,
+      "identity": {
+        "device": 16777231,
+        "inode": 257204569,
+        "size": 196335,
+        "mtime_ns": 1792861653113652542,
+        "ctime_ns": 1792861653113652542
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_midnight.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "0d985104bfcac44033aeb07b25f2497141c6e4e9f9a0228d15301d6a7617fd81",
+      "bytes": 190784,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197221,
+        "size": 190784,
+        "mtime_ns": 1792861585964631941,
+        "ctime_ns": 1792861585964631941
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_hat_beanie.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "291a57848ad9d99ddca92408bc3230ef674c29c3f936ece43e99a824b5ecabc2",
+      "bytes": 196259,
+      "identity": {
+        "device": 16777231,
+        "inode": 257195327,
+        "size": 196259,
+        "mtime_ns": 1792861551857736004,
+        "ctime_ns": 1792861551857736004
+      }
+    },
+    {
+      "removed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_body_chinstrap.jpg",
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "bytes": 192859,
+      "identity": {
+        "device": 16777231,
+        "inode": 257197019,
+        "size": 192859,
+        "mtime_ns": 1792861580869534038,
+        "ctime_ns": 1792861580869534038
+      }
+    }
+  ],
+  "removed_count": 58,
+  "logical_bytes": 15736393,
+  "retained_unique": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_trail_snowflake.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_trail_rainbow.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_trail_aurora.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/desktop/equipment_trail_fish.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_trail_snowflake.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_trail_rainbow.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_trail_aurora.jpg",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected/originals/mobile/equipment_trail_fish.jpg"
+  ],
+  "free_before_bytes": 12559110144,
+  "free_after_bytes": 12574846976,
+  "finished_at": "2026-10-24T17:17:56.973114+00:00"
+}

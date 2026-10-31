@@ -1,0 +1,29 @@
+Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+{
+  "app-store-attributes" : {
+    "buildAudienceType" : "APP_STORE_ELIGIBLE",
+    "computedMinMacOsVersion" : "12.0",
+    "computedMinVisionOsVersion" : "1.0",
+    "expirationDate" : "expirationDate",
+    "expired" : false,
+    "iconAssetToken" : {
+      "height" : 167,
+      "templateUrl" : "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/97/31/46/973146ec-7b4b-b580-f14a-0052baae0973/AppIcon-0-0-2x_U007epad-0-9-0-85-220.png/{w}x{h}bb.{f}",
+      "width" : 167
+    },
+    "minOsVersion" : "15.0",
+    "processingState" : "VALID",
+    "uploadedDate" : "uploadedDate",
+    "usesNonExemptEncryption" : false,
+    "version" : "47"
+  },
+  "build-audience-type" : "APP_STORE_ELIGIBLE",
+  "build-status" : "VALID",
+  "delivery-uuid" : "da14d34a-196e-4ffe-ab08-fc04a4cbdda7",
+  "expiration-date" : "1/20/27, 11:17:02",
+  "import-status" : "VALID",
+  "is-on-app-store-connect" : true,
+  "uploaded-date" : "10/22/26, 12:17:02",
+  "uses-non-exempt-encryption" : false
+}

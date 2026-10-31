@@ -1,0 +1,67 @@
+{
+  "observed_at": "2026-10-29T00:57:54.209704+00:00",
+  "completion": "configured_pending_live_store_data",
+  "tests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sources": {
+    "website": {
+      "status": "partial",
+      "unavailable_dates": [
+        {
+          "date": "2026-10-27",
+          "error": "Cloudflare GraphQL rejected query"
+        },
+        {
+          "date": "2026-10-28",
+          "error": "Cloudflare GraphQL rejected query"
+        }
+      ]
+    },
+    "gameplay_web_ios_android": {
+      "status": "accessible"
+    },
+    "android_vitals": {
+      "status": "accessible"
+    },
+    "android_store": {
+      "status": "unavailable",
+      "error": "HTTP 403"
+    },
+    "ios_store": {
+      "status": "accessible",
+      "coverage": "no_reportable_rows_not_zero_activity",
+      "ongoing_request_ids": [
+        "a459bd0f-488b-4230-ab02-9785a7764c10"
+      ]
+    }
+  },
+  "source_sha256": {
+    "tools/analytics/collect_live.py": "0012120686231687c909352a3f7477d9fdc3b3a50ae0aa1a4b6df86e94146fa6",
+    "tools/analytics/test_collect_live.py": "f47da5dba0eb03aecda19e1d4e192309871491559dfb0e2671fe03a14ba98b23"
+  },
+  "apple_key_id": "PZKQ7L69ML",
+  "apple_ongoing_request": "a459bd0f-488b-4230-ab02-9785a7764c10",
+  "google_bulk_permission": "owner_approved_saved_and_UI_verified; storage HTTP403 persists",
+  "automation": "waddle-wars-daily-performance; ACTIVE; noon America/New_York; API only",
+  "validation": "11 unit tests passed; live suite incomplete: partial Cloudflare daily queries and Google bulk403. Apple request access, Android vitals and D1 passed. Failed batches reconciled; no retirement. No further batch while Orchestrator gallery finishes.",
+  "next": "Noon job collects Android reports automatically; first Apple numerical data and native consented delivery remain separate.",
+  "latest_store_readback": {
+    "observed_at": "2026-10-29T00:58:50.290269+00:00",
+    "android_store": {
+      "status": "unavailable",
+      "error": "HTTP 403"
+    },
+    "ios_store": {
+      "status": "accessible",
+      "coverage": "no_reportable_rows_not_zero_activity",
+      "ongoing_request_ids": [
+        "a459bd0f-488b-4230-ab02-9785a7764c10"
+      ]
+    }
+  },
+  "access_check_cleanup": "cleanup-access.json completed; no retirement; Google403 remains; Apple report inventory now present, no reportable rows",
+  "android_access_resolution": "Verified complete: android-access-fix.json supersedes earlier Google403 gap; existing authorized account credential and actual CSV header fixed."
+}

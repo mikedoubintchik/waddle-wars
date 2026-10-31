@@ -1,0 +1,13 @@
+{
+  "plan_id": "9117b6a4d019eb9fce3ce60a986506486458da8657cb0395b7be8ef93a7ab828",
+  "changed_files": 6,
+  "carried_files": 0,
+  "routes": 67,
+  "views": 134,
+  "unknown_paths": [
+    "scripts/utilities/initial_visual_warmup.gd",
+    "scripts/utilities/scene_router.gd",
+    "scripts/utilities/shader_warmup.gd",
+    "web/loading_scheduler.js"
+  ]
+}

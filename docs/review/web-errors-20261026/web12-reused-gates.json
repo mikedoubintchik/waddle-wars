@@ -1,0 +1,27 @@
+{
+  "source_fingerprint": "e5593aa9f94081da29080541a57a538766f6d29284f2125ca7f25ba97368f02e",
+  "verified_reuse": {
+    "cache16_worker11_publication34_analytics22_shell110": true,
+    "router153_telemetry56_presentation68": true
+  },
+  "github_workflows_present": false,
+  "remote_ci_required": false,
+  "remaining": [
+    "actual import/export/PCK manifest",
+    "allhosttests and fresh bundle config parity",
+    "stagedbrowsercoldwarm",
+    "remote byte readback and root promotion"
+  ],
+  "android_live_delivery": "unverified, unrelated to web cache deployment",
+  "packaging_corrections": {
+    "release_scope": "Only router guarded source hash updated, no exclusion/resource changes",
+    "publisher": "curl readback replaces rejected urllib transport,37publication/prep tests pass",
+    "preflight": "scope guard now checked before source copy/import"
+  },
+  "current_tool_sha256": {
+    "data/art/release_scope.json": "81f4f192059ebc97e87845dc44fc80f423b2ec7210f04d6f30200745be1418ed",
+    "tools/release/prepare_web_release.py": "16636d5ad95210a75011d653bd636e579ba54c4e484b1f86905552e8eb4724e1",
+    "tools/release/publish_web_candidate.py": "a8b24a34a9effe8cdb4343f16b4dea3c7659ed5533aaf308724f755d8cc6e615",
+    "tools/release/test_web_publication.py": "1370a38469455a7eeb3e1b65bf931deebda48b457d45d55bb689dec3b3e3a027"
+  }
+}

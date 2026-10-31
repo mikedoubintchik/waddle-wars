@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-20T02:11:34.708157+00:00",
+  "owner_direction": "Confirmed: keep blue/teal penguin, ice-white/gold scarf and gold trail; finish missing front/catch previews before final approval",
+  "immediate_owner_input_remaining": "Final review of completed appearance/previews; no price or product-ID decision needed now",
+  "existing_direction": {
+    "price_usd": 1.99,
+    "ownership": "permanent",
+    "kind": "cosmetics only",
+    "contents": [
+      "Founder penguin appearance",
+      "Founder scarf",
+      "Golden Ice trail"
+    ],
+    "normal_equipment": "remains fish earnable"
+  },
+  "historical_store_records": {
+    "observed": "2026-10-11",
+    "fresh_provider_verification": false,
+    "apple_product": "founder_penguin",
+    "apple_record": "6821740411",
+    "google_product": "com.blubberandbyte.waddlewars.founder_penguin",
+    "google_buy_option": "standard",
+    "recorded_state": "draft, not active"
+  },
+  "local_work_remaining": [
+    "Complete truthful matching front/catch appearance review without changing approved rear gait",
+    "Paid-only acquisition type; never cost0 auto-owned",
+    "Founder client/server catalogue and pending-provider configuration template",
+    "Shop card/detail, exact inclusions, permanent ownership, localized-price/loading/unavailable states and restore action",
+    "Wardrobe/equip/save/run/retry consistency",
+    "Simulated success/cancel/failure/pending/restore/revocation/account isolation, preserving fish and earned gear",
+    "Final desktop/mobile visual evidence with references; device/billing test handoff"
+  ],
+  "external_gates": [
+    "Owner final appearance approval",
+    "Provider project/keys/offering/entitlement mapping verification and separately authorized service configuration/deployment",
+    "Physical-phone visual/performance evidence",
+    "Actual Apple sandbox and Google Play billing purchase/restore/refund/account-switch cases",
+    "Account-restoration/deletion policy, disclosures and live/release authorization"
+  ],
+  "account_local_default": "Same signed-in game account; no anonymous purchase, identity merging or cross-account transfer",
+  "reporting_correction": "Previous90% was commerce plumbing verification, not end-to-end Founder storefront integration",
+  "source_docs": [
+    "tools/commerce/MONETIZATION_DIRECTION.md",
+    "leaderboard/REVENUECAT.md",
+    "art_src/commerce/founder_candidate_v1.json"
+  ],
+  "no_secrets_requested": true
+}

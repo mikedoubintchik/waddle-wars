@@ -1,0 +1,75 @@
+{
+  "assignment": "WW-FOOTER-DIAGNOSIS r1",
+  "status": "correction_required",
+  "scope": "Read-only diagnosis of saved desktop/mobile browser simulation evidence; sole write is this report.",
+  "input_identity": {
+    "runtime_inventory_sha256": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+    "export_source_fingerprint": "b1780bfa9e04c13116b6b23cd31fa90a3a1c84e818e1d0c441c416b38dd936b6",
+    "pck_sha256": "5e632c319f6272db5ee775e760087d15820c863decf6327e47b5782d35771141"
+  },
+  "evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "8c57b80c2c164e8e14df843551d0edd62aa720a2274952c0cfc1cb81206d8737"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "7e00dfe4164e234e783e84fa951fd6408f98e0daa0dd59878cb4e671e9d391bd"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+    }
+  ],
+  "finding": {
+    "affected_surface": "Desktop WardrobeEnclosure painted bottom edge versus entire TryOnFooter capsule and shadow.",
+    "description": "Footer capsule nearly coincides with enclosure bottom rim. Reset glyph is inside its own capsule; changing Reset alone will not resolve parent containment.",
+    "visual_approximation_px": {
+      "desktop_frame_size": [
+        1280,
+        720
+      ],
+      "current_footer_bottom_y": [
+        685,
+        687
+      ],
+      "current_enclosure_bottom_y": 688,
+      "current_material_gap": [
+        0,
+        3
+      ],
+      "reference_frame_size": [
+        1672,
+        941
+      ],
+      "reference_footer_bottom_y": 864,
+      "reference_enclosure_bottom_y": 880,
+      "reference_gap_at_current_scale": 12
+    },
+    "measurement_caveat": "Pixel boundaries are visual approximations, not automated measurements.",
+    "phone": "Standalone footer has no WardrobeEnclosure and retains clear page-bottom space. Desktop enclosure correction should not alter phone."
+  },
+  "cause": {
+    "code": "scripts/ui/customize_premium.gd::_build_wardrobe and _build_try_on_footer; scripts/ui/expedition_menu_style.gd::material_card/material_box; scripts/ui/painted_menu_surface.gd",
+    "description": "Desktop enclosure vertical content padding is safe height * 0.010, about 7 physical pixels. Painted texture transparent/shadow/rim consumes that nominal separation. TryOnFooterInset has side margins only. Rect containment does not prove separation from the opaque material edge."
+  },
+  "recommended_correction": {
+    "bottom": "Add about 12\u201314 physical pixels of desktop-only bottom content inset, taking space from flexible choices area. Move footer upward; retain outer panel and footer heights.",
+    "sides": "Existing roughly 16 physical pixels of total side inset appear adequate after vertical correction. Add only 2\u20134 pixels per side if final curved lower corners still touch.",
+    "preserve": [
+      "Outer enclosure bounds/height",
+      "Footer capsule height",
+      "Phone standalone footer layout",
+      "Reset text, icon and hit target",
+      "Existing hanger scale"
+    ]
+  },
+  "acceptance_criteria": [
+    "Full desktop frame shows clear ivory separation below footer capsule including its shadow, approximately matching the saved reference at equal scale.",
+    "Footer and Reset remain inside the painted enclosure face, including curved bottom corners.",
+    "Overall panel/footer height unchanged; choice area absorbs inset.",
+    "Phone retains existing footer height and clear bottom space."
+  ],
+  "review_correction": "Prior review checked footer inner content but missed capsule-to-parent painted edge separation. Desktop containment acceptance is superseded by this finding.",
+  "cleanup": "No engine, browser, tests, captures or runtime writes. Existing originals preserved; no temporary artifacts created."
+}

@@ -1,0 +1,1210 @@
+{
+  "assignment": "WW-CONTAINMENT-PHONE-REVIEW r3",
+  "status": "accepted",
+  "runtime_inventory_sha256": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
+  "reviewed_export_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+  "environment": "430x932 phone browser simulation, logical viewport 800x1733, touch_points=1; not physical-device evidence.",
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89"
+  },
+  "review_method": "Inspected all 26 unique full frames at native 430px width on seven full-height sheets; seven byte-identical duplicate routes inherit corresponding exact-image verdict. Compared previous phone full-frame evidence and approved full desktop reference for material/layout contract. After silent-export correction, 29 byte-identical originals retained their visual verdict; only four changed trail originals received focused full-frame re-review. Final image and sidecar hashes recorded per route.",
+  "counts": {
+    "routes": 33,
+    "unique_images": 26,
+    "visual_accept": 33,
+    "visual_block": 0,
+    "final_capture_accept": 33
+  },
+  "findings": [
+    "Selected Penguins/Trails end caps and central Hats/Eyewear/Neckwear coral tabs now remain inside painted shelf. Icon ink and labels retain top clearance.",
+    "Thin warm horizontal divider runs below complete category row, stays inside curved ivory ends and remains subordinate to labels.",
+    "Footer hanger, idle/trying-on copy and Reset stay inside standalone phone capsule; clear page-bottom space retained.",
+    "No new clipping, overlap or label wrap found across all wardrobe variants.",
+    "Footer and category shelf remain compact; no taller parent panel introduced on phone."
+  ],
+  "geometry_evidence": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/checks/divider-final/results.json",
+    "receipt": "Existing 480/480 passing menu composition assertions; no tests rerun by reviewer. Native geometry provides hit-target evidence, screenshots alone do not prove 44px interactive bounds."
+  },
+  "known_variants": [
+    "First customize view is now true idle, matching equipment_body_classic and equipment_category_body exactly; older first customize showed beanie preview.",
+    "customize_insufficient selects Chinstrap and customize_trails carries Chinstrap body preview. These fixture state differences do not change containment verdict.",
+    "Phone uses stacked composition and standalone footer rather than desktop enclosure. Existing blue portrait padding and omitted phone card badges are unchanged accepted variants, outside this correction."
+  ],
+  "capture_blocker": null,
+  "routes": [
+    {
+      "route": "customize",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/customize.jpg",
+      "previous_sha256": "2ed209a7fae5ef9504b4bb723c186b97e6790052b0c24803915b727220458859",
+      "reviewed_nonsilent_sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize.json",
+      "sidecar_sha256": "c54b63ba6630e36b65d94f2f7961cc6aedce46fb586251108eab1c2dc5768511",
+      "capture_utc": "2026-10-24T17:13:54.318Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "customize_insufficient",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_insufficient.jpg",
+      "sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize_insufficient",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/customize_insufficient.jpg",
+      "previous_sha256": "66297dd30922bac1146c135acce412a16ac8bee7cf84d77634ce04a79882b1a8",
+      "reviewed_nonsilent_sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_insufficient.json",
+      "sidecar_sha256": "91b25ba74dd01dc74992960f69dbc6960932e28325f57d514ffbc29797db131a",
+      "capture_utc": "2026-10-24T17:13:58.919Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "customize_trails",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_trails.jpg",
+      "sha256": "584024b5e95df21b69e6dcf44513b6ebc77a80b990fcfdf3fbdf31c8daa2a92d",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize_trails",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/customize_trails.jpg",
+      "previous_sha256": "202f7de5e991cf34f2525115598402ea0613a427c1fe9afb75415690e28dbc12",
+      "reviewed_nonsilent_sha256": "584024b5e95df21b69e6dcf44513b6ebc77a80b990fcfdf3fbdf31c8daa2a92d",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize_trails.json",
+      "sidecar_sha256": "4d50f05a075b3081c9747af0dd8090db8744ff97882f450d8594defbe3a063ad",
+      "capture_utc": "2026-10-24T17:13:59.984Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_adelie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "083d6be0c03e71c8df40b646bb3de36b3ca5e93e32d3619ebe178204f2305f8f",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_adelie",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_adelie.jpg",
+      "previous_sha256": "3e62d8643ac07aa7f6ca7d7ac9f11e5233317779dbe293011b63657e5fbd9fad",
+      "reviewed_nonsilent_sha256": "083d6be0c03e71c8df40b646bb3de36b3ca5e93e32d3619ebe178204f2305f8f",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_adelie.json",
+      "sidecar_sha256": "7306a784e388c0fd6c1f4179011a542488f12523e5a37f6a20739b67bd476782",
+      "capture_utc": "2026-10-24T17:14:01.166Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_chinstrap",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize_insufficient",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_chinstrap.jpg",
+      "previous_sha256": "44cfe50a692752fa82c2c81b05417bef8588673042eb3f448c03cac22d9bf1ce",
+      "reviewed_nonsilent_sha256": "c7411cb3cdd7371e825977c82368cb5a709d17b6ab4d7619aed7677589d9d07a",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_chinstrap.json",
+      "sidecar_sha256": "d284313307ce1417a56145c6cd06f679c9ff4ecf4b5db69cf731abd9d2db7239",
+      "capture_utc": "2026-10-24T17:14:02.283Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_classic",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_classic.jpg",
+      "previous_sha256": "72a239763706aff7762e3f2b119bb0905d9a47c294faa07a2729cae7227c7c27",
+      "reviewed_nonsilent_sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_classic.json",
+      "sidecar_sha256": "3030fa280d1f295a6f0ca7a4f8657d2906833aabee80fc38ee40fd0087f26ccc",
+      "capture_utc": "2026-10-24T17:14:03.452Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_gentoo",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "e427945b304bc7d45cebee0a0d2d4f8fb00964f305e17beff6cb00656b3ea9c4",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_gentoo",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_gentoo.jpg",
+      "previous_sha256": "01ffa81fea3e26e25575dc2cecefd5eeaedd1854a6ac2cade8aeaa0673acccb7",
+      "reviewed_nonsilent_sha256": "e427945b304bc7d45cebee0a0d2d4f8fb00964f305e17beff6cb00656b3ea9c4",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_gentoo.json",
+      "sidecar_sha256": "435666c0e13056704b8aea044d26763ac1b635c3ad4be6e2f0c21a91f5937a92",
+      "capture_utc": "2026-10-24T17:14:04.670Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_macaroni",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "448fda1cec8ec7e00f6cc66f10f9e13b50385ccef5404927935ad197e3b1cfbf",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_macaroni",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_macaroni.jpg",
+      "previous_sha256": "2d5cea4c476d668120c0e13c11129b6a4f6380dd2e5f04210e8328af338f6ea6",
+      "reviewed_nonsilent_sha256": "448fda1cec8ec7e00f6cc66f10f9e13b50385ccef5404927935ad197e3b1cfbf",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_macaroni.json",
+      "sidecar_sha256": "3f405a853c903c120904f8b542affbca89867ff17b010cb9589046b402ebd911",
+      "capture_utc": "2026-10-24T17:14:06.005Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_midnight",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "0d985104bfcac44033aeb07b25f2497141c6e4e9f9a0228d15301d6a7617fd81",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_midnight",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_midnight.jpg",
+      "previous_sha256": "8a5f87f27e839d8c30aaa4b464723ce9d6027154da6f3ea794023abd6684f683",
+      "reviewed_nonsilent_sha256": "0d985104bfcac44033aeb07b25f2497141c6e4e9f9a0228d15301d6a7617fd81",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_midnight.json",
+      "sidecar_sha256": "87eed687498b03af732f1a7811fb25f368848cf756d57f1b410197a9b782bd11",
+      "capture_utc": "2026-10-24T17:14:07.189Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_rockhopper",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "b3c1d2019846832a070262a2e909028abbebf5575c812d94f1299a02272eb465",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_rockhopper",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_rockhopper.jpg",
+      "previous_sha256": "3c55432522931fc4bcc0cfbbed93ac4b69c730071aa4ff8a0b798ef6d5c591a9",
+      "reviewed_nonsilent_sha256": "b3c1d2019846832a070262a2e909028abbebf5575c812d94f1299a02272eb465",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_rockhopper.json",
+      "sidecar_sha256": "4dec50c21a0aa803d04d223d0166d529590ee5c76c6147128f00310c5cdd504b",
+      "capture_utc": "2026-10-24T17:14:08.542Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_body_snowy",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "28ddbfdbf3951267c40a1a13fc0dcd21a0d0c7b2c0ccb25b3309f651e59bf172",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_body_snowy",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_body_snowy.jpg",
+      "previous_sha256": "d3b5d5306a16b6aa9f085ae95e848a8c073647d84366cbf26a6e4e1bd9b6ccde",
+      "reviewed_nonsilent_sha256": "28ddbfdbf3951267c40a1a13fc0dcd21a0d0c7b2c0ccb25b3309f651e59bf172",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_snowy.json",
+      "sidecar_sha256": "4838eabaa8c91f02f50065c61e8ec600510d01bb6d3144a45cd1b5930ba02bb3",
+      "capture_utc": "2026-10-24T17:14:09.903Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_category_body",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_body.jpg",
+      "sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "customize",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_body.jpg",
+      "previous_sha256": "72a239763706aff7762e3f2b119bb0905d9a47c294faa07a2729cae7227c7c27",
+      "reviewed_nonsilent_sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_body.json",
+      "sidecar_sha256": "d4d8db8942662c50fd49a1de355f6cff587d0b7379f76c4cd16e2fb044e2086d",
+      "capture_utc": "2026-10-24T17:13:56.711Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_category_goggles",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_goggles",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_goggles.jpg",
+      "previous_sha256": "745c6d74e209ad1edffd21c131f6fe910081e10cce3e6ee2be855df84c8b8f15",
+      "reviewed_nonsilent_sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_goggles.json",
+      "sidecar_sha256": "e6f8668b8ef5e0fb19801dc31a6dc0c820e69b768bb0f5579f5676a2d5b87ffe",
+      "capture_utc": "2026-10-24T17:13:57.793Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_category_hat",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_hat",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_hat.jpg",
+      "previous_sha256": "d3b15469574d8bc9b20794e6a88b951ba359054fa95d54f4354bef44d4c43bc6",
+      "reviewed_nonsilent_sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_hat.json",
+      "sidecar_sha256": "d1faad708fea8bc1e54580af81f08e1d815948523be26278ac70b6a7c6c64f9d",
+      "capture_utc": "2026-10-24T17:14:11.083Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_category_scarf",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_scarf",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_scarf.jpg",
+      "previous_sha256": "4ece271d89a79177c14888222ea5e7df27e26220cbf6e272023ab1a5c906acd8",
+      "reviewed_nonsilent_sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_scarf.json",
+      "sidecar_sha256": "a30bf2596161d26afecb18ca932a716757d0376c4c008d738aca327145032486",
+      "capture_utc": "2026-10-24T17:14:12.209Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_category_trail",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_trail",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_category_trail.jpg",
+      "previous_sha256": "9d234be7e5bf959b69e1c22f4346e371b299a29187041b6787e3bde937fa3a99",
+      "reviewed_nonsilent_sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_category_trail.json",
+      "sidecar_sha256": "dadf2a52503eaac214eb1bfd61bcdaf6b6001d72a594ee32b03529b4bb3cffdc",
+      "capture_utc": "2026-10-24T17:14:13.385Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_goggles_aviator",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "bac346acaea8d268dc7528b37e6115844c4a738b4a3ccff2edbb4a7782e5b217",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_goggles_aviator",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_aviator.jpg",
+      "previous_sha256": "347f0848c5440dc3a5541575603a4fafdc552423a6cc41e00fc116ee312cb3d7",
+      "reviewed_nonsilent_sha256": "bac346acaea8d268dc7528b37e6115844c4a738b4a3ccff2edbb4a7782e5b217",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_aviator.json",
+      "sidecar_sha256": "7f0424fd21df4ab49f75fa861b382bcae3bf5b9db93621ee3552978da2e91040",
+      "capture_utc": "2026-10-24T17:14:30.617Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_goggles_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_goggles",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_none.jpg",
+      "previous_sha256": "745c6d74e209ad1edffd21c131f6fe910081e10cce3e6ee2be855df84c8b8f15",
+      "reviewed_nonsilent_sha256": "ef22dce12afe236c8246c51427188695c8eec9980a1de50d756d7d0e80058eb6",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_none.json",
+      "sidecar_sha256": "d6b8d56b55cc07d75921b43b183e68efe64f709b8a6268956f745d2de2d41b77",
+      "capture_utc": "2026-10-24T17:14:32.137Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_goggles_ski",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "3788f5636f4fa1ddd365d97a82015daef45f8edd805de43a203a0ff705f70c23",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_goggles_ski",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_goggles_ski.jpg",
+      "previous_sha256": "a95508887622659e84c209df8844033d397f5672c5b15c887b5b0c736229c214",
+      "reviewed_nonsilent_sha256": "3788f5636f4fa1ddd365d97a82015daef45f8edd805de43a203a0ff705f70c23",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_goggles_ski.json",
+      "sidecar_sha256": "84ee2bd1a0c749a8d5ce46d676f67b9b90fe2730f5d60494a6d38b02e519b193",
+      "capture_utc": "2026-10-24T17:14:33.580Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_hat_beanie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "291a57848ad9d99ddca92408bc3230ef674c29c3f936ece43e99a824b5ecabc2",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_hat_beanie",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_beanie.jpg",
+      "previous_sha256": "7e00dfe4164e234e783e84fa951fd6408f98e0daa0dd59878cb4e671e9d391bd",
+      "reviewed_nonsilent_sha256": "291a57848ad9d99ddca92408bc3230ef674c29c3f936ece43e99a824b5ecabc2",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_beanie.json",
+      "sidecar_sha256": "2bd37f5aef3fd59035811d91a97bbf972c781295e25dc24a0f60d3fde331a582",
+      "capture_utc": "2026-10-24T17:13:55.602Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_hat_crown",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "f5862560b1a0c3b5d949cb17e1ae2558c7447483ae6b8dee86985d1860d70595",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_hat_crown",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_crown.jpg",
+      "previous_sha256": "6912c361dab7fe84def23a3ef7ed1c8d00c92102ae17f1e15810e8b6863de0ba",
+      "reviewed_nonsilent_sha256": "f5862560b1a0c3b5d949cb17e1ae2558c7447483ae6b8dee86985d1860d70595",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_crown.json",
+      "sidecar_sha256": "5d90d26335c8cc766d41ee067a5e9a1677479edaeb5692b8cc9556388cfd1cff",
+      "capture_utc": "2026-10-24T17:14:39.072Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_hat_earwarmers",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "e69d46d5c6302a300d7871104c41c8bfc8b85d677b2ec69b2022db14c42f515d",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_hat_earwarmers",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_earwarmers.jpg",
+      "previous_sha256": "dd1fdf86d86d1f10f8bc97b16783a71b30b133f7bf038bfb5b693c318ef5c83a",
+      "reviewed_nonsilent_sha256": "e69d46d5c6302a300d7871104c41c8bfc8b85d677b2ec69b2022db14c42f515d",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "8160dbb61dd021f90ef0fe12b0e3c18b8230e27d9f78f61f6f865063dcea8eb9",
+      "capture_utc": "2026-10-24T17:14:43.206Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_hat_headset",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "7691b753d917011ea5d166b1e6b268e1d73a908b24a79813f1237b6f638cf551",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_hat_headset",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_headset.jpg",
+      "previous_sha256": "6bb1fe3d25ec878012cf5e1ead15ad7084147067fda05d329ced4a654db0a9ff",
+      "reviewed_nonsilent_sha256": "7691b753d917011ea5d166b1e6b268e1d73a908b24a79813f1237b6f638cf551",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_headset.json",
+      "sidecar_sha256": "7b9b8c0d4ba8eb353fb274e22696f13007bc5094e52cdd7893b4d2cece2356de",
+      "capture_utc": "2026-10-24T17:14:45.610Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_hat_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_hat",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_hat_none.jpg",
+      "previous_sha256": "d3b15469574d8bc9b20794e6a88b951ba359054fa95d54f4354bef44d4c43bc6",
+      "reviewed_nonsilent_sha256": "620b4f9f0513871ef980767a7d8d87b7afb07187e457a86dd09c0b5873041fb3",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_none.json",
+      "sidecar_sha256": "7eac77617577a5e7cadf4072efd83bfb6e86fb0b04d036d8b41ae0baabc6edcc",
+      "capture_utc": "2026-10-24T17:14:46.871Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_scarf_bowtie",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "2313c4dae94c645fe4b8c9067efd844b3d56018ae10024a34f72733acccb231d",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_scarf_bowtie",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_bowtie.jpg",
+      "previous_sha256": "e089f4f14ebbf6d041d6141da1fc2b9f10e5975e2d23ebf406b324bf50660647",
+      "reviewed_nonsilent_sha256": "2313c4dae94c645fe4b8c9067efd844b3d56018ae10024a34f72733acccb231d",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "04b681b1f8353c0bc296869225d89e251ce92d18a41f24a8214b13f0c10462a4",
+      "capture_utc": "2026-10-24T17:14:48.131Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_scarf_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_scarf",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_none.jpg",
+      "previous_sha256": "4ece271d89a79177c14888222ea5e7df27e26220cbf6e272023ab1a5c906acd8",
+      "reviewed_nonsilent_sha256": "e51495d3fb4212c03b2fc430d14f94a29a6e5f930dc157d9cd338cfaf4992fe7",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_none.json",
+      "sidecar_sha256": "368f5c91c2bf1b5fd2edfb609ffb44b99279df087bafe78456d0a1190bbdf722",
+      "capture_utc": "2026-10-24T17:14:49.618Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_scarf_rainbow",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "e65b7ad46f03f61818efc9e58ed4a5af7f748ea0735d31d21139c2e217686416",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_scarf_rainbow",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_rainbow.jpg",
+      "previous_sha256": "b2a2a57d81defe191720683d9518a3d7c3827634400b3261b5cd7c697008a8a1",
+      "reviewed_nonsilent_sha256": "e65b7ad46f03f61818efc9e58ed4a5af7f748ea0735d31d21139c2e217686416",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "ffe8c273ceac22adbaed94533b0021b049092e95afc4000316aa1bdc6e2b9fd0",
+      "capture_utc": "2026-10-24T17:14:51.091Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_scarf_red",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "1817fc836c42c874c6a2d4c78d15d2f4473e8e1d33e1fec966572315c75c8700",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_scarf_red",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_scarf_red.jpg",
+      "previous_sha256": "f1975e76b645cced1f47a119a7711aca015e9100748039f1c57cbbafa6c4fedf",
+      "reviewed_nonsilent_sha256": "1817fc836c42c874c6a2d4c78d15d2f4473e8e1d33e1fec966572315c75c8700",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_scarf_red.json",
+      "sidecar_sha256": "4b1467b695f698a1d6abcc4240814bbb922875e22ef45e360304d7dba2b88217",
+      "capture_utc": "2026-10-24T17:14:52.541Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_trail_aurora",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "e7d56758402c72b0484e9c42c96dbbf494bd30972085e4ffcdc27f5337061905",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_trail_aurora",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_aurora.jpg",
+      "previous_sha256": "c27ca99f7d00483173c171e9ca3623c517a00e8727ed971af0923309cd35915a",
+      "reviewed_nonsilent_sha256": "95fa02da15da58889e43141671a85cdf23b4c6bacfa226dad4b43b577709883d",
+      "review_method": "Focused full-original re-review: particle animation phase differs; category/footer geometry unchanged",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_aurora.json",
+      "sidecar_sha256": "4f642ad23761881327d5663b81fcbc00c71cb765bf0385e256856256b245c76a",
+      "capture_utc": "2026-10-24T17:14:53.771Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_trail_fish",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "507c210ee411fee8b97156eba586bec9eeab6195d735f0bad44f51e5dfc22e9a",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_trail_fish",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_fish.jpg",
+      "previous_sha256": "7b8d3736268f2e3ebb227b10666768aeb34b1ac5a84651cb45b6bb91abfef215",
+      "reviewed_nonsilent_sha256": "9085010612c58fd22a566de2f406c8c74f10b711d7df9380ba4b2326fa5db21e",
+      "review_method": "Focused full-original re-review: particle animation phase differs; category/footer geometry unchanged",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_fish.json",
+      "sidecar_sha256": "6230ffecd81c040b8c8802cbc309df2b4071ddb4b7747b261137de9b9eb7faf5",
+      "capture_utc": "2026-10-24T17:14:56.936Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_trail_none",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_category_trail",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_none.jpg",
+      "previous_sha256": "9d234be7e5bf959b69e1c22f4346e371b299a29187041b6787e3bde937fa3a99",
+      "reviewed_nonsilent_sha256": "0b064ca1c80619de125dbd755632ccfd679ea812653266a39d13a4e4409bec91",
+      "review_method": "Reuse completed exact-image visual review",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_none.json",
+      "sidecar_sha256": "229466512a29bb6244f825a59ebd5955de15074d842cba78c3471cd4bcac8fd9",
+      "capture_utc": "2026-10-24T17:14:58.901Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_trail_rainbow",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "4128bed82ae132aa1c5956c57420134aaf22f18ebb93f85fb1f9a69df91991b2",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_trail_rainbow",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_rainbow.jpg",
+      "previous_sha256": "2b8bd5f72e4f57db74b8c73cebc09714349b5e0edd8ebcd6808f9422e1ab7f47",
+      "reviewed_nonsilent_sha256": "ba7c225f942c5a9644ccba72dfe4001579368bb60e9b032157a7bb88f191ca6d",
+      "review_method": "Focused full-original re-review: particle animation phase differs; category/footer geometry unchanged",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_rainbow.json",
+      "sidecar_sha256": "e5c41269bc3dab67960a4d7233965afa941f7f286b573ecf5e9b35781895e24c",
+      "capture_utc": "2026-10-24T17:15:00.808Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    },
+    {
+      "route": "equipment_trail_snowflake",
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "805ad02eaf13d98df7e506360d34a5a6c825e263842ca2105488c2a0cd2c47ce",
+      "size": [
+        430,
+        932
+      ],
+      "status": "ready",
+      "error": "",
+      "export": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+      "visual_disposition": "accept",
+      "capture_disposition": "accept",
+      "reviewed_via": "equipment_trail_snowflake",
+      "previous_same_route_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/originals/mobile/equipment_trail_snowflake.jpg",
+      "previous_sha256": "881e0b06cd06ad66f10703166f63a0ee9f5bbf38a09d018f03e2d4823def11bb",
+      "reviewed_nonsilent_sha256": "a14f1a0bbd020970f8b5e47b7afa86231db7474e889f9e06c211f8eddc73fd70",
+      "review_method": "Focused full-original re-review: particle animation phase differs; category/footer geometry unchanged",
+      "sidecar_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_trail_snowflake.json",
+      "sidecar_sha256": "316ac891c5b53d751129edbef60c1169e284619c0de21d6a345ac91f18f707a8",
+      "capture_utc": "2026-10-24T17:15:04.895Z",
+      "capture_proof": {
+        "status": "ready",
+        "error": "",
+        "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc",
+        "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa",
+        "canvas_backing": [
+          430,
+          932
+        ],
+        "touch_points": 1
+      }
+    }
+  ],
+  "cleanup": "No runtime, test, engine, browser or capture changes. Existing seven review sheets represent the preliminary visually reviewed images; rejected originals preserved by root under attempts/nonsilent-rejected. Final originals untouched; only report updated.",
+  "silent_correction": {
+    "status": "closed",
+    "export_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-footer-containment/export-silent",
+    "identical_images_reused": 29,
+    "focused_re_review": [
+      "equipment_trail_aurora",
+      "equipment_trail_fish",
+      "equipment_trail_rainbow",
+      "equipment_trail_snowflake"
+    ],
+    "sidecars_verified": 33,
+    "failures": 0,
+    "rejected_evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected",
+    "pack_sha256": "77d83211347f2ed2df68b02b93fcd4c9b4533678589bfdeb5c703d781c2f9db0",
+    "note": "Source unchanged. Silent Dummy audio backend and offline visual-QA isolation verified from every final sidecar. Four changed trail images independently re-inspected in full; animation phase differences do not introduce layout defects."
+  }
+}

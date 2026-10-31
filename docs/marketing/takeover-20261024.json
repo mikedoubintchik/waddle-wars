@@ -1,0 +1,519 @@
+{
+  "at": "2026-10-25T00:07:56.463748+00:00",
+  "automation": {
+    "status": "ACTIVE",
+    "id": "waddle-wars-marketing-pilot",
+    "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+    "local_time": "12:00",
+    "timezone": "America/New_York",
+    "verified_at": "2026-10-25T00:03:58.655739+00:00",
+    "verification": "Native create success, native view success, persisted automation.toml ACTIVE and target thread verified",
+    "historical_failed_creation_attempts": 6,
+    "successor_schema_validation_rejections": 1
+  },
+  "baseline": {
+    "observed_at": "2026-10-25T00:03:58.655739+00:00",
+    "youtube": {
+      "views": 192,
+      "content_list_views": 190,
+      "engaged_views": 35,
+      "unique_viewers": 33,
+      "unique_viewers_note": "One day still processing",
+      "watch_time_hours": 0.2,
+      "average_view_duration_seconds": 12,
+      "retention_card_stayed_percent": 13.9,
+      "engagement_card_stayed_percent": 14.1,
+      "swiped_away_percent": 85.9,
+      "comments": 0,
+      "source": "Authenticated YouTube Studio, since published; cards have different refresh states"
+    },
+    "reddit": {
+      "views": 142,
+      "comments": 1,
+      "human_comments": 0,
+      "last_comment": "19rjsweu1xbgj",
+      "note": "AutoModerator only; no reply needed"
+    },
+    "attributed_installs": null,
+    "attributed_clicks": null,
+    "acquisition_note": "Unavailable in inspected platform metrics; no inference from views"
+  },
+  "M02": "partial",
+  "recording_recipe": "docs/marketing/RECORDING.md",
+  "retained_attempts": [
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00046.jpg",
+      "bytes": 105955,
+      "sha256": "8641c7903a47bbfa1b3b597e674b3da8951579c226e1a3a3c73584663c752380"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00052.jpg",
+      "bytes": 116559,
+      "sha256": "41d2d61d2aeafc2660f7f089a2fb274810d2257752a1982d7f98e650802bda8d"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00053.jpg",
+      "bytes": 116347,
+      "sha256": "79d7f509518393659cf5fcfbd32fdd426c6fb64af25b42f961d3cad1ac90024a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00047.jpg",
+      "bytes": 106180,
+      "sha256": "7916e1ab826ae74c62d6697147483e866dcc1e9c54aadd6604a3ae561e628b40"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00051.jpg",
+      "bytes": 115795,
+      "sha256": "06d468a0dc56cc4c4dd3f16d498be72837da22006f13c9ad1415cc7e7198dc8a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00045.jpg",
+      "bytes": 104182,
+      "sha256": "5726ca6dc8f43ae916513150debb54fea2290ae293f00596754a1d3994e8b59c"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00079.jpg",
+      "bytes": 160840,
+      "sha256": "8c6b7ec414f1f0981bbf2a4c4a2b3381797999492aba26509fc7cdb5cc1a25a4"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00078.jpg",
+      "bytes": 162857,
+      "sha256": "450d28f8307b6470a442142f998fded7b3f988a9c95eb39148853919d1d449d0"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00044.jpg",
+      "bytes": 101974,
+      "sha256": "38762b3f64ff787061cf047b7189668af956a13216da87bff71732c5d16fa418"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00050.jpg",
+      "bytes": 107920,
+      "sha256": "58502a23ff0eef7eaeeccf0ef90c80d5db6704d8adaa6fbbe6bf2891f0f16186"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00068.jpg",
+      "bytes": 96950,
+      "sha256": "74c6c23aefc177f481b2f86e4aec2508b0a40e4128a6ca724d92e96a437b7194"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00054.jpg",
+      "bytes": 105078,
+      "sha256": "a7997b8ebc06f9fe4a1cdbe489baae351da8abbfd9764b7cba3c715465518581"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00040.jpg",
+      "bytes": 98755,
+      "sha256": "769b969c51783cc0d138de2ee343e7eb96d84d45ab118b6df9789a971cc3a17c"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00041.jpg",
+      "bytes": 99347,
+      "sha256": "ba1f197ac827526c2671d1e83262cb839fb2cd7ff1cfb968061213d2c5b91385"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00055.jpg",
+      "bytes": 97616,
+      "sha256": "e64f42dd14489f5f104181e33d663fbdb46c1c232b0b8311f1a6147fc9a683c6"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00069.jpg",
+      "bytes": 96101,
+      "sha256": "bf80e76ffbc4d18274b13806aa5ad36547196bd5d1ad43d00b3ef4f5b1f9b951"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00043.jpg",
+      "bytes": 100731,
+      "sha256": "94f0a1099b8d9b319c207c6c1905c85dd6055f865c50f9f0573dcac52c6e206f"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00057.jpg",
+      "bytes": 100378,
+      "sha256": "f02f62a8724064d7f1159cd9a10eecac61915b8d72b9e2dc0c177c5a8285fbf4"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00080.jpg",
+      "bytes": 131876,
+      "sha256": "07db1f222c83ffa5ad8c1bd1488ccbf249fbb387f4891d02459950e86cdceffb"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00056.jpg",
+      "bytes": 97394,
+      "sha256": "3bbc43df237a4f334f777c575500da6c7a7772dc7e5e9f69b8d1255e19f6d4ff"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00042.jpg",
+      "bytes": 100510,
+      "sha256": "ba7d4ba14e8e8ae89816461fb17a3ec3b3073348b9ebee8cd172454ee347f594"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00025.jpg",
+      "bytes": 101214,
+      "sha256": "cc1dfc601fa2fa2908147631735f68ee6bd10dd55ec40a359f329acda2f9b6d1"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00031.jpg",
+      "bytes": 101050,
+      "sha256": "cc4f61a7ce1df534fc6156cf59d486139516e179c65223faa9cbf31b0296816c"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00019.jpg",
+      "bytes": 103867,
+      "sha256": "83b768c4f4eb502b77a869ebfb2bcfab854b47f56b12dc3fe80026bb81d14dc8"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00018.jpg",
+      "bytes": 103495,
+      "sha256": "f082365849fe0974cea94f19ace2d94c12b104ef50e9808e652fd3dca66d7991"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00030.jpg",
+      "bytes": 101251,
+      "sha256": "8679219aa9680fca925e2ee434c65a7a0b3856daf3295fd69a24af11689cd4ee"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00024.jpg",
+      "bytes": 100720,
+      "sha256": "e88b258bc45630c427cfe51372e773806662c145c06efe7925fa2afba5dc947d"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00032.jpg",
+      "bytes": 101217,
+      "sha256": "c77db028c3ed11b922e48d607300f86b1b7d76a2e31f082f36a045ba83f5d04a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00026.jpg",
+      "bytes": 100879,
+      "sha256": "ad155aaf56c941c9bc0ee16b64836ed461ead6c71fa63320ad0ff6d5f3cd7dd5"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00027.jpg",
+      "bytes": 101334,
+      "sha256": "b35953faf3bbdb7fbced2a61c0040dc6d43413ce8efd1db7f331189bc2543a9e"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00033.jpg",
+      "bytes": 98746,
+      "sha256": "e5fd1f5b15ac0f7c34573a879a7e1c155f8990563fced00e5b8215743db6ff0c"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00037.jpg",
+      "bytes": 98219,
+      "sha256": "4252e442dc7250f6c705f6f92eb748267d3c43396500b88b8a5dfa1fcd7f5baf"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00023.jpg",
+      "bytes": 100296,
+      "sha256": "31d0cb1150f93ec23b141995b3992cca3255c491e5a2451a15c6f3aa1a2ef9b7"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00022.jpg",
+      "bytes": 99815,
+      "sha256": "338c990c56484391b27cb9d7e4a61dc763b4d414cfcc1f557c155091cef913ca"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00036.jpg",
+      "bytes": 99936,
+      "sha256": "93bf34b5d167b4aeada10acee74d47d1799eff8aea9b0e22509eff00182e6068"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00008.jpg",
+      "bytes": 101136,
+      "sha256": "6bc49f86dcea64b1b45e612f115e9bee0d630324faf43f3e1f9a45bbfbf8af6b"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00020.jpg",
+      "bytes": 103498,
+      "sha256": "21dbafcd150a68ec8bb88178448cc5601acec524dbc4482fc99c3b729ede29e9"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00034.jpg",
+      "bytes": 100644,
+      "sha256": "e6edf3d6c63ae7d94ef7ef6410dc3123cd4eac401593046e28ed8aaa1c67f060"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00035.jpg",
+      "bytes": 100120,
+      "sha256": "e11387a67a5dabb4a9e2bc66ec6afa9c74de51a76b37a75df9badfe1489eabd0"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00021.jpg",
+      "bytes": 102796,
+      "sha256": "32381b3abd29fbce82645da0af9f914084700fc3d670f93a5ee9b89ddf4a5e49"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00009.jpg",
+      "bytes": 101247,
+      "sha256": "4bc6a23cc006d772533dd46a3c46fa89e7d5cea424ba014b8bdf64fbe2c61de5"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00004.jpg",
+      "bytes": 99868,
+      "sha256": "d477cb837d6828bc5673fe78d88f64e35da1711ba65cd3bc704824ec2420dab5"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00010.jpg",
+      "bytes": 101022,
+      "sha256": "7653a1d15086a89fcf2ace4d26c48a1747feb4e664e683fcd34f7e5363055794"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00038.jpg",
+      "bytes": 98314,
+      "sha256": "4f9adcf8ab19922d64f610cff4ae6405171691adfd48626590ffdb9d0fc43828"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00039.jpg",
+      "bytes": 98885,
+      "sha256": "b7598c992eaddc52737c6557f087a6c96634096e8cca94fe628b6e0394dea503"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00011.jpg",
+      "bytes": 101484,
+      "sha256": "1a0e051c493f3da4cf66289a3f4b739bdb724a9b4b0898eefdebe3230a7ad34a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00005.jpg",
+      "bytes": 100647,
+      "sha256": "6ef732ef009438c92f19b873a5de21964d885177366b92e3b3a08c67a68f226c"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00013.jpg",
+      "bytes": 102081,
+      "sha256": "e2ea9b7e4009cbc210eb1b468980c1c9337b340720737740cf2a25d98856f85a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00007.jpg",
+      "bytes": 101590,
+      "sha256": "d0fb2d266c65c45a23241b27bf63488a8069eb1c2b3eb5f5a0061174c4615973"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00006.jpg",
+      "bytes": 100751,
+      "sha256": "8ac3ae81eb57ec5128bb55b985bb70c4c6bd989663c0bc657ec0374cfc03f78f"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00012.jpg",
+      "bytes": 101971,
+      "sha256": "fd287220b4a80dd69cf6c18696a7c2043b2bced6fcfb848fb5ba34b844b6d9ae"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00016.jpg",
+      "bytes": 102536,
+      "sha256": "ad907c117098d0c6eb55fb554be1a20ce71bc7ea0d63701a00d3aebadacbaea5"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00002.jpg",
+      "bytes": 99667,
+      "sha256": "10b2369e2f22b5e6bac10b2464911b54abae83336c1e21d11b8334d8262008c6"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00003.jpg",
+      "bytes": 99975,
+      "sha256": "1f703ede4c3eed5cd7a8516878b17073e8b06540884f1bb9c5453a6436602a27"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00017.jpg",
+      "bytes": 103917,
+      "sha256": "8c2e4ae47f388fb420d5fcb8325074b1393244d1f49356c1336f474115ba238d"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00029.jpg",
+      "bytes": 101419,
+      "sha256": "245cd19e2b1ca4e7d471df5a25d0994edaa4ff1133cce9f1be6c2dbea251f5fa"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00001.jpg",
+      "bytes": 100143,
+      "sha256": "fe3ab64cbe5552f72772878eaf604adfd1defaea51552fd9e9afbedf3f6b01d3"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00015.jpg",
+      "bytes": 101390,
+      "sha256": "9fb8325085ffc42b1e3c386ddb3d843574caa87f60022f20a37b4a8370b980ae"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00014.jpg",
+      "bytes": 102041,
+      "sha256": "fa56b4aa83bad5d5908756b0795399e91eeade4747424ffa24f4469a76c4ea97"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00000.jpg",
+      "bytes": 101494,
+      "sha256": "e5ba860f056749580ab8db9c5549f21eaebe370f32a3b7b09a1143cb3eab1648"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00028.jpg",
+      "bytes": 101486,
+      "sha256": "c0247a21ff754bdf26ad546ac90fc574f7e19ec398a91f9ad51446afbc245d31"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00067.jpg",
+      "bytes": 97421,
+      "sha256": "5afe52c6f963182d72e6ae6bb2b9fd08d6b01e0df518e253dce02b77ca9c5108"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00073.jpg",
+      "bytes": 116205,
+      "sha256": "ba2084d69f234bb50872a65c17bd61667dcfb01b34b5af9a0757a66108a15f12"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00072.jpg",
+      "bytes": 115262,
+      "sha256": "1d0f2bd1172f05abe045a4e3243beec0994c4d86fc5c69b84a295cabbd77351b"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00066.jpg",
+      "bytes": 97053,
+      "sha256": "621b2b626edf1c7e9fb2149153a433b1ca3a36390599de3fca5e0fac58666231"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00070.jpg",
+      "bytes": 117533,
+      "sha256": "7c885811cb227c8953ad48254b09163257549fe9a2e9b72bf72e7df8447aebb3"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00064.jpg",
+      "bytes": 97640,
+      "sha256": "8e3d02cc78a759a57a0ca6d9219f07f1d8387d701d2e871763b7da5793397cef"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00058.jpg",
+      "bytes": 99882,
+      "sha256": "a51ee2a32d5ee955e8c72da438e2208c79a744901c13718bf570febed723b909"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00059.jpg",
+      "bytes": 99929,
+      "sha256": "935748bd17c9e7cee3662b02878096ec7bad36970b7af165b27b4b97c043edcb"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00065.jpg",
+      "bytes": 97956,
+      "sha256": "77f5e0a13c1731c7a125f35b477d903b471164d9727507b727cefb6aac7818c5"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00071.jpg",
+      "bytes": 116098,
+      "sha256": "952b1037ce6d9912dc44a6a4e91c72c1d8ff1908adf1661b830a3b8f4e688889"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00049.jpg",
+      "bytes": 107677,
+      "sha256": "1ed48f634b36e6bb30dd74d8b99b8fc41d5fd8d6ce205efe0e82138e207aca26"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00075.jpg",
+      "bytes": 111642,
+      "sha256": "1e61f0e0a651fff362e95dbb928aa581243d6f39654a9281be96564d3563cd38"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00061.jpg",
+      "bytes": 97588,
+      "sha256": "5dbc407b3fa98a1a495b53a732ec231fa1315b41621878a3be353ff1f893f7ac"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00060.jpg",
+      "bytes": 97338,
+      "sha256": "3102aaf6e727f98fd2f0cc398bc3b2c8b7126228fa332597a36c8c226146c583"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00074.jpg",
+      "bytes": 117519,
+      "sha256": "89da28d8aacd7936ee59f22d31517aa330252be44ca83677af3cf2d1e46d97d9"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00048.jpg",
+      "bytes": 107409,
+      "sha256": "538c8d592f59bfbf0d02caeabe4f07282c379f681ce6dfb285a1e46b137be62f"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00062.jpg",
+      "bytes": 97687,
+      "sha256": "dc700c92c98a0f48d6343fe38a59058e990517b6ec2bbd11f147cdcc26c8a2a0"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00076.jpg",
+      "bytes": 114551,
+      "sha256": "1ed3c149679436f368dfe2b84e0a40384b7dc6c52d9cdaeb0966b28951a5ce5a"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00077.jpg",
+      "bytes": 130876,
+      "sha256": "86acfa05d476fa271783700279e5857bf10e90c5233247444979f58a47cc5105"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish-full/00063.jpg",
+      "bytes": 97128,
+      "sha256": "86f600af3158ee13ea04b8087dcabd8d52ce0703e4d94400e7eb328e81493004"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/timing.json",
+      "bytes": 507,
+      "sha256": "5dbb405095cc8fd76fd989f5bf4c5d22e199e45939f7c621a2a8bcf7dbcd8450"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00008.jpg",
+      "bytes": 100845,
+      "sha256": "4be28956bf6483d6645672b3be6baaafaaae5f96f5c64cc8014ac79614f5b237"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00009.jpg",
+      "bytes": 100963,
+      "sha256": "b624d631471247d8ff87d11b2b6ebb8209cb5ae5fa3d9b658ccf7660fdd12008"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00004.jpg",
+      "bytes": 101879,
+      "sha256": "9f4ec71e24530f0c343f76fa859bbf452ba59b01dea95d1aaf3b278920c21273"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00010.jpg",
+      "bytes": 102263,
+      "sha256": "f0b6a91b9a55917c1030b831d9e66d844f8ae51b3c1a5af75511d022481448d9"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00005.jpg",
+      "bytes": 100297,
+      "sha256": "a78d9242dcc7ee3bbd020d29fbf72fc29aced67daa9e0cb010286cd548f816eb"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00007.jpg",
+      "bytes": 102442,
+      "sha256": "59c83228146317ddd6c010b9fd4b1608797b54a105de824396a2c1e0b0f98e16"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00006.jpg",
+      "bytes": 100385,
+      "sha256": "f5e33e3db8e43945ab2d5f873f5820a61a6e47d5193b582c327e94e4b684a195"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00002.jpg",
+      "bytes": 101346,
+      "sha256": "8904d1b09ea4a325f903836868ae451a3c4e0598c726a4287693c047a215860d"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00003.jpg",
+      "bytes": 103488,
+      "sha256": "28468fe27a3588c800c024b0db7b1afb16867e5ed84b028a651e072fe3e73354"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00001.jpg",
+      "bytes": 102376,
+      "sha256": "760e688b9095d5bc37ccd0c38bda20a68685f4ea515a7839c1adf581cbe6a691"
+    },
+    {
+      "path": "qa_shots/marketing-pilot/next-clips/fish/00000.jpg",
+      "bytes": 102652,
+      "sha256": "3d33e5163bc6a9814bcabf8234461f4d393ebb950522c82c7ea606dba835dfa1"
+    }
+  ],
+  "cleanup": {
+    "current": "qa_shots/marketing-pilot/next-clips",
+    "historical_source": "qa_shots/marketing-pilot/take2",
+    "removed": [],
+    "actual_free_space_gained_bytes": 0,
+    "free_after_bytes": 32242573312,
+    "reason": "Unique incomplete capture originals retained pending Drive preservation; no derived MP4/contact-sheet batch or duplicate restore created. No build. Recorder stopped, metrics cleared, own capture tab closed."
+  },
+  "new_publications": 0
+}

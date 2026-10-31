@@ -1,0 +1,16 @@
+{
+  "current_passed": 323,
+  "current_failed": 3,
+  "current_failures": [
+    "[runner_platform] FAIL dispatch_successful_tap_confirms_jump",
+    "[runner_platform] FAIL dispatch_airborne_swipe_waits_for_landing",
+    "[runner_platform] FAIL dispatch_landed_slide_confirms"
+  ],
+  "prior_game_failures": [
+    "[runner_platform] FAIL dispatch_successful_tap_confirms_jump",
+    "[runner_platform] FAIL dispatch_airborne_swipe_waits_for_landing",
+    "[runner_platform] FAIL dispatch_landed_slide_confirms"
+  ],
+  "comparison": "Prior ramp-motion12 runner_game restored temporarily inside failed isolated QA export; current source restored afterward; no active checkout source altered",
+  "disposition": "Pre-existing touch fixture failures, not waived or release-approved"
+}

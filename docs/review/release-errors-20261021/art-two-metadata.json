@@ -1,0 +1,97 @@
+{
+  "assignment": "WW-REL-ART-TWO-METADATA",
+  "revision": 1,
+  "updated_utc": "2026-10-21T16:32:38.880586+00:00",
+  "status": "accepted",
+  "component_review_sha256": "329b1172619e3389ea89b7f7f9902adb207148d229f51fd1694f66f1e925b273",
+  "central_before": 626,
+  "central_after": 628,
+  "promoted": [
+    {
+      "groups": [
+        "frontend",
+        "menu"
+      ],
+      "id": "legacy_texture_base_guest_icon_exact_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/ui/menu/base_guest_icon_exact_v1.webp",
+      "production_ready": true,
+      "sampling_policy": "screen_space_no_mipmaps",
+      "sha256": "1e1a8002552a15b074be842dccae34ad42f37f4962362a13eb2900151cbd18bb",
+      "source_export_id": "legacy_source_menu_base_guest_icon_exact_v1"
+    },
+    {
+      "groups": [
+        "frontend",
+        "runner",
+        "runner_hud"
+      ],
+      "id": "runner_surfaces_v4",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp",
+      "production_ready": true,
+      "sha256": "11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd",
+      "source_export_id": "imagegen_runner_surfaces_v4"
+    }
+  ],
+  "changes": [
+    {
+      "path": "data/art/fragments/legacy_menu_inventory_v11.json",
+      "before_sha256": "02bf3b779393296073e587a4e9683eeeb0f30c29f78438d0a8759d59dd7e81ee",
+      "after_sha256": "3964bad9c2c3087e4b817f49079d45c750b76ef68ba8f3e5cc3d3e2d8138ed2c",
+      "diff": "--- before/data/art/fragments/legacy_menu_inventory_v11.json\n+++ after/data/art/fragments/legacy_menu_inventory_v11.json\n@@ -1971,7 +1971,7 @@\n       \"kind\": \"texture\",\n       \"license_id\": \"project_original\",\n       \"path\": \"res://assets/art/ui/menu/base_guest_icon_exact_v1.webp\",\n-      \"production_ready\": false,\n+      \"production_ready\": true,\n       \"sampling_policy\": \"screen_space_no_mipmaps\",\n       \"sha256\": \"1e1a8002552a15b074be842dccae34ad42f37f4962362a13eb2900151cbd18bb\",\n       \"source_export_id\": \"legacy_source_menu_base_guest_icon_exact_v1\"\n"
+    },
+    {
+      "path": "data/art/fragments/runner_inrun_v4.json",
+      "before_sha256": "e1c078c5dd0c9df35602b8793e50bf337a35b845d4b108b9ae8a0b3a3a7698c5",
+      "after_sha256": "8ec2ef89adde7a4390283156c92386212d2708d97a2539836a8549d675e99fae",
+      "diff": "--- before/data/art/fragments/runner_inrun_v4.json\n+++ after/data/art/fragments/runner_inrun_v4.json\n@@ -279,7 +279,7 @@\n       \"kind\": \"texture\",\n       \"license_id\": \"project_original\",\n       \"path\": \"res://assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp\",\n-      \"production_ready\": false,\n+      \"production_ready\": true,\n       \"sha256\": \"11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd\",\n       \"source_export_id\": \"imagegen_runner_surfaces_v4\"\n     }\n"
+    },
+    {
+      "path": "assets/art/art_manifest.json",
+      "before_sha256": "6fcafca727368115f2689b0e2708c8dbb2c3fcab09aa41ea8e6354597d6a807a",
+      "after_sha256": "0f7514812ad57a8be7c2c4933656ad0ad0431ab5bdac5b6477ad4cc43bafd163",
+      "diff": "--- before/assets/art/art_manifest.json\n+++ after/assets/art/art_manifest.json\n@@ -699,6 +699,20 @@\n       \"sampling_policy\": \"screen_space_no_mipmaps\",\n       \"sha256\": \"676c42f39a3634f215333f30620b0ee0250aa5233b7306438c7d534d405dc423\",\n       \"source_export_id\": \"legacy_source_menu_base_camp_sign_v1\"\n+    },\n+    {\n+      \"groups\": [\n+        \"frontend\",\n+        \"menu\"\n+      ],\n+      \"id\": \"legacy_texture_base_guest_icon_exact_v1\",\n+      \"kind\": \"texture\",\n+      \"license_id\": \"project_original\",\n+      \"path\": \"res://assets/art/ui/menu/base_guest_icon_exact_v1.webp\",\n+      \"production_ready\": true,\n+      \"sampling_policy\": \"screen_space_no_mipmaps\",\n+      \"sha256\": \"1e1a8002552a15b074be842dccae34ad42f37f4962362a13eb2900151cbd18bb\",\n+      \"source_export_id\": \"legacy_source_menu_base_guest_icon_exact_v1\"\n     },\n     {\n       \"groups\": [\n@@ -1884,6 +1898,20 @@\n       \"production_ready\": true,\n       \"sha256\": \"e4bc51071f6725b2e89e7c6c9354cf090a76133c54e033375394a5ce8cd36dd1\",\n       \"source_export_id\": \"runner_penguin_v1\"\n+    },\n+    {\n+      \"groups\": [\n+        \"frontend\",\n+        \"runner\",\n+        \"runner_hud\"\n+      ],\n+      \"id\": \"runner_surfaces_v4\",\n+      \"kind\": \"texture\",\n+      \"license_id\": \"project_original\",\n+      \"path\": \"res://assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp\",\n+      \"production_ready\": true,\n+      \"sha256\": \"11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd\",\n+      \"source_export_id\": \"imagegen_runner_surfaces_v4\"\n     },\n     {\n       \"groups\": [\n"
+    }
+  ],
+  "source_media_unchanged": true,
+  "scope_exclusions_unchanged": true,
+  "checks": [
+    {
+      "name": "strict_art_with_actual_preserved_component_pack",
+      "pass": true,
+      "assets": 755,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/strict-art-final.log",
+      "sha256": "d7613b722bcb643cc652a82f59537b0ec0a413e1cdee83789e9d05dc7ddd0b0a",
+      "scope": "Shipping source strict catalogue plus actual127exclusions absence; finalshippingpack proof stillrequired"
+    },
+    {
+      "name": "art_tools",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-tools-final.log",
+      "sha256": "fd0320f2e09bf2389c94154e0c67e42d506df3200c2f3565491185cf43038d87"
+    },
+    {
+      "name": "native_release_helpers",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/native-release-final.log",
+      "sha256": "8351fa5bca15740b13c076448303249e2734c3aa6a7c51023c185d16fd9305ca"
+    },
+    {
+      "name": "art_foundation_engine",
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-foundation-final.log",
+      "sha256": "3636f0baba7f5dc1f3c75de0a1dbd1bb05f459e84bbbef65821ccf1a7f3c4a17"
+    }
+  ],
+  "runtime_final": "7b9d3068ced8ce85ef4dec3af09a0ccfe45be4e3cd1ef48304809379a37efbc2",
+  "native_final": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c"
+}

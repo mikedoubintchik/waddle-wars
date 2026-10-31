@@ -1,0 +1,95 @@
+{
+  "status": "complete_authorized_eligible_cleanup",
+  "utc": "2026-10-31T02:21:25.542329+00:00",
+  "available_before_bytes": 8616779776,
+  "available_after_bytes": 38242213888,
+  "actual_session_net_space_gained_bytes": 29625434112,
+  "measurement": "APFS statvfs available bytes; whole-session net includes concurrent writes. Logical sizes are not physical savings.",
+  "regular_files_deleted": 162408,
+  "logical_regular_bytes_deleted": 39214041526,
+  "qa_receipts": [
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/first-ready/retirement.json",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/package-native-ready/retirement.json",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/final/retirement.json"
+  ],
+  "native_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-native-cleanup-20261030/native-retirement-summary.json",
+  "exact_path_records": [
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/batch-operations.jsonl",
+    "/Users/ninja/.codex/archive-receipts/waddle-wars/full-native-cleanup-20261030/REMOVED-PATHS.txt"
+  ],
+  "preservation_gate": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/final/final-preservation-gate.json",
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 57803,
+    "sha256": "9e1c8d2f26651c31790795029203d48221007c10f70f548618d547085d5ee07f",
+    "metadata": {
+      "id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "title": "CURRENT \u2014 Waddle Wars Comparisons.md",
+      "size": "57803",
+      "modified_time": "2026-10-31T02:14:21.622Z",
+      "parent_ids": [
+        "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv"
+      ],
+      "shared": false
+    },
+    "raw_readback_verified": true,
+    "utc": "2026-10-31T02:15:23.278337+00:00",
+    "method": "Full original raw base64 bytes returned by provider fetch; CDN network endpoint timedout",
+    "readback_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/final/CURRENT-final-readback.md",
+    "status": "raw_readback_verified",
+    "archive_index_sha256": "5d519773fa6f69bb10dd08996d765fe57fb709241ccfc27037b40adaa715149d",
+    "remote_publication_verified": true
+  },
+  "archive_index": {
+    "drive_id": "1hPV9R32bsNYA8uPpdYo_zNu5rFjwSwX7",
+    "sha256": "5d519773fa6f69bb10dd08996d765fe57fb709241ccfc27037b40adaa715149d",
+    "bytes": 39498851,
+    "transport": {
+      "drive_id": "1hPV9R32bsNYA8uPpdYo_zNu5rFjwSwX7",
+      "bytes": 4621543,
+      "sha256": "87c8b1b1c7b602fa19034352002039096fb2ce45a0d292c1851d62f91b7a2f50",
+      "metadata": {
+        "id": "1hPV9R32bsNYA8uPpdYo_zNu5rFjwSwX7",
+        "title": "full-cleanup-20261030-final-index.json.gz",
+        "size": "4621543",
+        "modified_time": "2026-10-31T02:13:02.321Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "shared": false
+      },
+      "raw_readback_verified": true,
+      "utc": "2026-10-31T02:13:08.687860+00:00"
+    }
+  },
+  "verified_new_transports": 172,
+  "new_transport_bytes": 4774223028,
+  "unique_original_bytes_preserved": 11489925745,
+  "source_checks": [
+    {
+      "root": "/Users/ninja/Fun/waddle-wars",
+      "new_tracked_deletions": []
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "new_tracked_deletions": []
+    },
+    {
+      "root": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+      "new_tracked_deletions": []
+    }
+  ],
+  "preserved": [
+    "All native build50/51/52 folders",
+    "Canonical signed releases, release archives and signing material",
+    "Active source, worktrees, current test devices and data",
+    "Current and rollback web outputs",
+    "1362 live-reference files at original paths",
+    "Final receipts and recreation instructions"
+  ],
+  "rolling_payload_staging_empty": true,
+  "replacement_full_backup_created": false,
+  "producer_retention_gap": "/Users/ninja/Fun/waddle-wars/docs/review/full-cleanup-20261030/producer-gap-evidence.json",
+  "producer_retention_gap_fixed": false,
+  "restore_limitation": "Unsigned native recreation recipes require the explicitly protected local signed bases; standalone cloud reconstruction not claimed."
+}

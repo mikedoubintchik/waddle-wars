@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-NATIVE-ART-SCOPE",
+  "revision": 1,
+  "at_utc": "2026-10-21T14:30:33.846651+00:00",
+  "reviewer": "/root/release_import",
+  "status": "implemented_focused_checks_passed_frozen_for_integration",
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/export_presets.cfg",
+      "bytes": 48037,
+      "sha256": "e8e6c9126010d1a4b16c0e0475405378896a6fb82fa5654ea300f53a83486b4e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py",
+      "bytes": 26932,
+      "sha256": "063dc0d42edbc1a371c1d7b85a330f5a07b6db848f654a121cdd780fc60ecf95"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_native_release.py",
+      "bytes": 57526,
+      "sha256": "48475428e67087fb784165560645b693f935a520e6d53ecd1fe76755541baa31"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_android_upload.py",
+      "bytes": 53345,
+      "sha256": "0be30e8ce039185f112fff8821d851aa9c131d34fa1f0987294d19ddcfe45b8f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_android_debug.py",
+      "bytes": 35966,
+      "sha256": "577fd93ab879a3e4e3fa9df075dc5f89ee3094134588aac4b0053aff57b9e9bf"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/test_private_artifacts.py",
+      "bytes": 6278,
+      "sha256": "60367304ee7d11612e6bc63b9b09000d415b64849b09d35a7365aa2811fb14ee"
+    }
+  ],
+  "behavior": [
+    "All five existing Godot presets preserve their previous filters and append each of27 reviewed exact resource exclusions once. Existing Web course/day wildcard filters remain.",
+    "Generated Android and iOS presets append validated exact exclusions alongside private-source and deferred-SDK filters.",
+    "Native prepare resolves source checkout and passes source=source to export_preset. Direct callers retain module ROOT default. Validator implementation loads from this tool checkout while scope data/media/guard hashes come from the explicitly selected source.",
+    "Missing scope, unknown scope inventory, stale/missing media and stale dependency guard all reject before source copy or destination creation. No silent default to another checkout or production escape hatch."
+  ],
+  "tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_native_release",
+      "test_android_upload",
+      "test_android_debug",
+      "test_private_artifacts"
+    ],
+    "environment": {
+      "PYTHONPATH": "tools/release"
+    },
+    "log": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/native-art-scope-tests.log",
+      "bytes": 245,
+      "sha256": "7b264d8952d12b313779cf55ba6567f2502dba94560575a8b6b0540d33a632da"
+    },
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0,
+    "new_unmocked_cases": 5,
+    "new_case_coverage": [
+      "All5saved+bothgeneratedpresets retain existing exclusions and exact27",
+      "Valid independently pinned selected source prepares both platforms unchanged",
+      "Missing scope fails before destination exists despite valid tool checkout",
+      "Stale and missing scoped media fail before copy",
+      "Unknown inventory and changed guarded source rejected"
+    ],
+    "fixture_mock_scope": "Only existing synthetic art-free template/SDK/private-file fixtures mock new art-scope dependency; their original destination/private-file/source invariant assertions remain. New scope regression class does not mock validator.",
+    "python_syntax_checked_files": 5,
+    "git_diff_check": "passed"
+  },
+  "dependency_handoff": {
+    "worker": "/root/release_gates",
+    "api": "tools/art/release_scope.py release_exclusion_paths(root:Path)->tuple[str,...]",
+    "paths": "plain res-relative originals",
+    "api_owned_elsewhere": true,
+    "coordination": "Requested source=root and valid iOS team format in validate_release_configuration; warned current Godot multiline html/head_include requires proper parser handling."
+  },
+  "evidence_limits": [
+    "No Godot import/export/build/browser/device run by this assignment.",
+    "Focused Python suite is not full release gate or proof final PCK/AAB omit resources. Coordinator must run final-artifact package-membership API after final freeze/build.",
+    "Current existing native47pack is pre-integration. No native source acceptance was rebound to it."
+  ],
+  "cleanup": {
+    "source_preserved": true,
+    "test_tempdirs_cleaned_by_fixtures": true,
+    "engines_or_devices_started": false,
+    "storage_cleanup_performed": false,
+    "owned_files_frozen": true,
+    "ownership_returned": true
+  },
+  "next_step": "Coordinator integrate frozen filters with release_gates scope/guard changes, run required local gates, freeze successor, then verify actual Web/iOS PCK and Android package membership. Native-Mac full-quality route waits successor."
+}

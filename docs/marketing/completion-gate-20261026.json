@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-26T13:03:13.401486+00:00",
+  "cause": "October25 agent stopped after inbox triage; no promotional candidate evaluation or cross-workstream completion gate. Scheduling succeeded.",
+  "automation_updated_and_config_readback_verified": true,
+  "validator_checks": {
+    "inbox_only_rejected": true,
+    "complete_synthetic_fixture_accepted": true
+  },
+  "scope": "Enforces presence of evidence; cannot guarantee its quality or external browser availability.",
+  "schedule": "daily noon America/New_York unchanged",
+  "prior_run_status": "October25 partial: promotion/participation search not performed",
+  "remaining": "Next actual run must pass validator; no live promotion evaluation performed by this configuration repair."
+}

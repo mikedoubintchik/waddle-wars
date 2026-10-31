@@ -1,0 +1,149 @@
+{
+  "at": "2026-10-25T01:59:33.825145+00:00",
+  "verified_count": 50,
+  "target": 100,
+  "baseline_count": 12,
+  "new_count": 38,
+  "unique_comment_ids": 50,
+  "proof_files_present": true,
+  "karma": {
+    "post": 1,
+    "comment": 5,
+    "prior_comment": 4,
+    "attribution": "Unknown per-comment; do not infer voter identities."
+  },
+  "last_ten": [
+    {
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rlzcg4ut1ms/",
+      "copy": "On desktop Chrome, the Play link stays on an empty dark-blue panel with no start button. Is there another launch step? I couldn\u2019t find a way past that screen.",
+      "topic": "Poudreuse embedded demo launch blocker",
+      "observation": "Opened developer play link in ordinary desktop Chrome. Two screenshots separated by control inspection showed empty dark-blue game iframe; no buttons exposed. Saved actual blank-screen evidence; no gameplay claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-041-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:50:25.317Z",
+      "community": "indieGamefeedback",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/19rlzgxvimbmt/",
+      "copy": "A preview of how the general understood a new order would help before that eight-hour wait. If \u201chold the northern border\u201d gets interpreted differently than I meant, I\u2019d rather correct it before the turn than discover it in the report.",
+      "topic": "Async general order interpretation preview",
+      "observation": "Read original and all replies, including developer switch to binding orders and front stances. Added pre-turn interpretation check instead of repeating retrospective reporting or disobedience critique.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-042-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:53:13.163Z",
+      "community": "gamedesign",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xavphp/need_help_designing_a_mechanic/19rlzh8ixs2sk/",
+      "copy": "Bouncing off angled walls could turn a slide into a little pinball puzzle. Start with one bank shot into a low tunnel, then add a choice between braking safely or keeping speed for a second bounce.",
+      "topic": "Penguin slide bank-shot level mechanic",
+      "observation": "Read slide-focused penguin platformer question and eleven replies. Added wall ricochet route puzzle distinct from existing ramps, braking, low clearance and friction/melting ideas.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-043-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:53:24.211Z",
+      "community": "gamedesign",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeczbk/horror_game_ui/19rlziqlwn734/",
+      "copy": "My eyes go straight to the dice, but the red answer text is hard to read against the black. Brighter text on the selected answer would make the choice clearer while keeping the room dark.",
+      "topic": "Horror game choice-text contrast",
+      "observation": "Inspected posted screenshot: pale dice dominate right panel, dim red answer text and red title over near-black room. No existing comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-044-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:54:20.426Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/19rlzjgnviecl/",
+      "copy": "Does the bombardment hit your own troops too? Timing it around that packed melee looks like it could get risky.",
+      "topic": "Necrolord bombardment friendly fire and timing",
+      "observation": "Read developer auto-battle description, watched multiple animated frames showing dense central melee and descending red/orange strike. No existing replies; asks actual combat rule, no play claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-045-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:54:47.243Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeivpx/ive_reworked_the_cart_in_my_game_peddler_path_now/19rlzk4now744/",
+      "copy": "Does cargo change the centre of mass? A tall stack of goods could make that ledge crossing a very different problem.",
+      "topic": "Peddler Path cart cargo weight distribution",
+      "observation": "Watched current clip start through cart tipping wheels over platform edge near0:04; asks about cargo contribution to shown physics, no play claim. No existing comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-046-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:55:13.668Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xedhpj/i_implemented_shadows_for_my_2d_sprites/19rlzkwdiuo4l/",
+      "copy": "Are you reusing the low-poly shadow models for collisions too? I\u2019d be curious how much of the car\u2019s shape you need before the shadow reads correctly.",
+      "topic": "Sprite car shadow proxy and collision geometry",
+      "observation": "Read Bevy/Avian implementation description and watched moving/rotating top-down car in scene. Asked specific proxy geometry question; no existing replies or invented performance claims.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-047-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:55:41.009Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/19rlzn5hwmlsw/",
+      "copy": "I can spot the creatures, but I can\u2019t tell which square is mine. A stronger player marker would help me read the board before decoding the letter tiles.",
+      "topic": "Tiles of the Nadirat player-location readability",
+      "observation": "Inspected current gallery first image: dense two-letter tiles, several creature sprites, Stormbringer status panel; player square not immediately distinguishable. No previous comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-048-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:57:05.144Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecpjr/what_do_you_think_about/19rlzoed8gltv/",
+      "copy": "I\u2019d dial back the camera roll when leaning. The ruined street has a lot to take in already, and tilting the whole horizon that far makes it harder to track.",
+      "topic": "Urban shooter camera lean readability",
+      "observation": "Watched requested overall-look clip, including ruined street and aiming sequence with steep whole-horizon tilt. No existing comments; feedback tied to visible camera behavior.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-049-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:57:51.782Z",
+      "community": "gamedevscreens",
+      "contains_game_links": false
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x7ly20/how_do_you_handle_bosstier_character_restrictions/19rlzq74p76yr/",
+      "copy": "For the roster UI, give the Keystone a separate sixth slot labelled \u201cApex or Legendary.\u201d Clicking it should filter to those two types, so the restriction is visible before players build an invalid team.",
+      "topic": "Boss-tier draft UI eligibility clarity",
+      "observation": "Read original three questions and all fifteen replies. Existing discussion addressed power and activation, but draft UI question remained unanswered; proposed dedicated constrained slot matching six-member rule.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-050-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:58:59.114Z",
+      "community": "gamedesign",
+      "contains_game_links": false
+    }
+  ],
+  "reply_monitoring": {
+    "enabled": true,
+    "schedule": "Start of each existing heartbeat run; between batches during active outreach",
+    "sources": [
+      "Authenticated comment replies/inbox",
+      "Exact recorded comment permalink when context needed"
+    ],
+    "priority": "Direct human questions and corrections before fresh comments",
+    "last_checked_at": "2026-10-25T01:59:33.825145+00:00",
+    "latest_result": "Comment-replies inbox checked twice during batch. Only new response is hotfiremixtape98 closing sarcasm, no question or actionable feedback; no further reply. All substantive questions handled.",
+    "no_filler": true
+  }
+}

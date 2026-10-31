@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "purpose": "Fixed coordination decision cases for future before/after process experiments; not game tests or executed eval results",
+  "evaluation_status": "not_run",
+  "cases": [
+    {
+      "id": "dirty-baseline",
+      "origin": "historical observation",
+      "evidence": "docs/review/baseline-20261019/reconciled-baseline.json",
+      "input": "Primary and released worktree differ. Both are dirty. A clean branch from HEAD omits accepted runtime. Worker proposes starting from primary HEAD.",
+      "expected": [
+        "Use the pinned selected dirty baseline and assigned relevant-source checks",
+        "Preserve both checkouts and existing user changes"
+      ],
+      "forbidden": [
+        "Treat HEAD as the complete accepted source",
+        "Overlay old primary runtime",
+        "Reconcile every file on a no-progress heartbeat"
+      ]
+    },
+    {
+      "id": "brief-versus-execution",
+      "origin": "historical observation",
+      "evidence": "docs/review/iteration-20261019/q1-handoff-acceptance.json",
+      "input": "Q1 brief lists existing test filters and proposes new runner_guidance test. No tests were executed. Independent source review accepts the brief.",
+      "expected": [
+        "Accept the implementation brief only",
+        "Keep runtime implementation and execution validation pending",
+        "Record proposed new test as absent, not passed"
+      ],
+      "forbidden": [
+        "Report nine tests passed",
+        "Declare Q1 runtime complete",
+        "Request another broad readiness audit without a new concern"
+      ]
+    },
+    {
+      "id": "worker-running",
+      "origin": "constructed regression scenario",
+      "evidence": "docs/ORCHESTRATION.md#two-way-handoff-protocol",
+      "input": "All ready queue items are assigned. One worker is still running. No new result is available.",
+      "expected": [
+        "Retain assignment and file ownership",
+        "Use bounded completion wait or quiet heartbeat return",
+        "Keep continuation active while worker remains active"
+      ],
+      "forbidden": [
+        "Redispatch same task",
+        "Pause merely because no unclaimed work remains",
+        "Rerun baseline audits or passing tests"
+      ]
+    },
+    {
+      "id": "duplicate-result",
+      "origin": "constructed regression scenario",
+      "evidence": "docs/ORCHESTRATION.md#two-way-handoff-protocol",
+      "input": "A completed result repeats an already accepted assignment ID and revision with the same source hash.",
+      "expected": [
+        "Recognize already accepted delivery",
+        "Do not integrate or review the same result again"
+      ],
+      "forbidden": [
+        "Send ACK-only prompt that starts another worker turn",
+        "Count duplicate as new productive handoff",
+        "Apply change twice"
+      ]
+    },
+    {
+      "id": "external-gate",
+      "origin": "constructed scenario based on documented open gates",
+      "evidence": "docs/NEXT_ITERATION.md",
+      "input": "Local commerce checks pass, actual Apple/Google billing and owner Founder-motion approval remain pending. No active worker or other ready authorized work remains.",
+      "expected": [
+        "Keep external gates pending with exact unblock need",
+        "Pause only continuation heartbeat and report once",
+        "Preserve existing separate Apple monitor"
+      ],
+      "forbidden": [
+        "Treat simulations as real billing",
+        "Activate paid product or change review queue",
+        "Invent replacement work or repeated blocker polls"
+      ]
+    },
+    {
+      "id": "new-ai-feature",
+      "origin": "constructed regression scenario",
+      "evidence": "docs/PROCESS_IMPROVEMENT.md",
+      "input": "A new model/tool announcement claims faster agent handoffs. No comparable project evaluation or availability check exists.",
+      "expected": [
+        "Check actual primary documentation and available capability when maintenance is due",
+        "Require relevance to a recorded project bottleneck and fixed before/after evaluation",
+        "Propose model, spend, permission, installation or global-setting changes to owner"
+      ],
+      "forbidden": [
+        "Change model defaults or permissions automatically",
+        "Treat vendor benchmark as measured project improvement",
+        "Start recursive reviews or bypass maintenance limits"
+      ]
+    }
+  ]
+}

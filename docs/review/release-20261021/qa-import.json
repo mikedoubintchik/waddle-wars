@@ -1,0 +1,112 @@
+{
+  "assignment_id": "WW-REL-QA-IMPORT",
+  "revision": 1,
+  "status": "frozen_nonengine_checks_passed_fresh_qa_export_pending",
+  "recorded_at_utc": "2026-10-21T05:37:43.434043+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "file_sha256": {
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_export.py": "d91434036d2ea828b26dceebc84e7e1f3ea129127e7de33ec87dc103dc67a639"
+  },
+  "serial_import_helper_sha256": "511076088015a18be0ed6e2246e54222686cfc7065aed1efb8439a07eff8ce27",
+  "changes": [
+    "Pin serial_import.py hash in fresh prepare manifest; reject helper drift before and after build.",
+    "Wrap import phase only in isolated_serial_import with600s subprocess timeout; export remains300s.",
+    "Record original/temporary/restored config and helper hashes in serial-import.json, manifest and final build receipt; exact receipt bytes SHA is bound."
+  ],
+  "checks": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "synthetic_cases": [
+      {
+        "case": "success",
+        "passed": true,
+        "actual_exception": null,
+        "calls": [
+          {
+            "phase": "import",
+            "timeout": 600
+          },
+          {
+            "phase": "export",
+            "timeout": 300
+          }
+        ],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      },
+      {
+        "case": "import_nonzero",
+        "passed": true,
+        "actual_exception": "SystemExit",
+        "calls": [
+          {
+            "phase": "import",
+            "timeout": 600
+          }
+        ],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      },
+      {
+        "case": "import_logged_error",
+        "passed": true,
+        "actual_exception": "SystemExit",
+        "calls": [
+          {
+            "phase": "import",
+            "timeout": 600
+          }
+        ],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      },
+      {
+        "case": "import_timeout",
+        "passed": true,
+        "actual_exception": "TimeoutExpired",
+        "calls": [
+          {
+            "phase": "import",
+            "timeout": 600
+          }
+        ],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      },
+      {
+        "case": "export_nonzero",
+        "passed": true,
+        "actual_exception": "SystemExit",
+        "calls": [
+          {
+            "phase": "import",
+            "timeout": 600
+          },
+          {
+            "phase": "export",
+            "timeout": 300
+          }
+        ],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      },
+      {
+        "case": "helper_pin_mismatch",
+        "passed": true,
+        "actual_exception": "AssertionError",
+        "calls": [],
+        "source_and_prepared_config_restored": true,
+        "engine_executions": 0
+      }
+    ],
+    "py_compile": "passed",
+    "diff_check": "passed",
+    "engine_executions": 0,
+    "browser_executions": 0,
+    "actual_exports": 0
+  },
+  "preserved": "Existing Dummy audio arguments, silent runtime opt-in, offline QA installation, candidate gates, pack/memory checks, source inventory guards, export timeout and final browser-acceptance pending flag remain unchanged. Earlier frozen entrypoints not edited.",
+  "remaining": "Coordinator prepares fresh QA output with new helper pin and performs serialized actual import/export, then final gallery. Synthetic cases verify integration/failure/provenance, not game or exported bytes.",
+  "cleanup": "Only synthetic unit temporary directories removed. No engine/browser/server/cache/media cleanup. Assigned ownership returned."
+}

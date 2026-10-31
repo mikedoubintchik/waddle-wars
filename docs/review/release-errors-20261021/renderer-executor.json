@@ -1,0 +1,122 @@
+{
+  "assignment": "WW-REL-RENDERER-EXECUTOR",
+  "revision": "r1",
+  "created_utc": "2026-10-21T15:51:19.651729+00:00",
+  "status": "frozen_prepared_not_executed",
+  "helper": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-renderer-followups.py",
+  "helper_sha256": "7f0f893fdc782ce6fc16fcb8d9b4eb7264761e73fbcc9b94b485aa6761fe23f5",
+  "candidate_runtime": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "warm_project": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/project",
+  "original_project_sha256": "57df01035edd9924b6d7da9c9ed4a5ba162ac683a4221e9fc8383bc9c61e37e9",
+  "source_scope": "17 prepared fixture/support hashes frozen in helper. At --execute, existing gallery_iteration snapshot verifies runtime fingerprint and exact warm runtime file set, allowing only recorded isolated project.godot bytes. Full runtime hashing intentionally deferred while root suite runs.",
+  "cases": [
+    "atlas_compatibility",
+    "atlas_mobile",
+    "orientation_recovery",
+    "mobile_ui_audit",
+    "race_hud_touch_layout",
+    "scene_router_initial_warmup",
+    "chrome_reference_bridge",
+    "runner_dusk_warmup_raster"
+  ],
+  "default_behavior": "No cases: fail. Explicit cases without --execute: read-only argv preview. Execution order follows original recipe; Dusk last. Existing output directory refused.",
+  "example_preview_argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-renderer-followups.py",
+    "--case",
+    "atlas_compatibility",
+    "--case",
+    "atlas_mobile",
+    "--out",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r1"
+  ],
+  "example_execute_note": "Root chooses only actual outstanding gaps and adds --execute after releasing all other Godot ownership. Examples are not dispatches.",
+  "identity_policy": {
+    "ordinary": "waddle-wars-renderer-<case>-<fresh uuid>",
+    "chrome_reference_bridge": "waddle-chrome-reference-<case>-<fresh uuid>",
+    "runner_dusk_warmup_raster": "waddle-dusk-raster-<case>-<fresh uuid>",
+    "atlas": "Identity-only derivation plus removal of exactly one autoload section; no other settings changed."
+  },
+  "execution_guards": [
+    "Frozen runtime fingerprint and exact warm runtime file set, allowing only recorded project.godot isolation derivation",
+    "17 frozen fixture/support hashes, including atlas shader and copied QA bridge; source and warm project both must match",
+    "Fixed original project SHA and production-art selector",
+    "Completed restored serial-import receipt retained; no fresh-import claim",
+    "No concurrent Godot process",
+    "New result directory and fresh owned identity",
+    "Exact case summaries, nonempty engine log, actual requested renderer banner, positive assertion counts, zero failures/skips/engine errors",
+    "Chrome count at least448 because accepted supplemental source adds23 to previous425; actual count recorded",
+    "Process-group TERM then KILL bounded on timeout/interrupt; exact original project bytes restored in finally",
+    "Cleanup only while exact derived project bytes and generated identity remain active, using existing test_user_data_cleaner.gd; old user identity never cleaned"
+  ],
+  "dusk": {
+    "gate": "Require valid complete six-case diagnostic, three complete probe rows, fourteen1920x1080 PNGs, actual Compatibility, errors=[] and performance_claim=false.",
+    "coverage": "production_surface_coverage_pass stored separately. False is diagnostic_only_missing_coverage, never passed.",
+    "exit_codes": {
+      "0": "all explicitly selected cases passed",
+      "1": "failure, timeout, interrupt, diagnostic error, cleanup or restoration failure; stop remaining selected cases",
+      "3": "all selected executions complete, Dusk production coverage remains diagnostic gap"
+    }
+  },
+  "actual_checks": [
+    {
+      "name": "Python compile",
+      "result": "passed, no bytecode files created"
+    },
+    {
+      "name": "Eight-case dry argv",
+      "result": "passed; no engine/output directory/project writes"
+    },
+    {
+      "name": "No case default",
+      "result": "refused as required"
+    },
+    {
+      "name": "In-memory exact identity/autoload derivation",
+      "result": "passed"
+    },
+    {
+      "name": "Warm project bytes unchanged after dry checks",
+      "result": "passed"
+    },
+    {
+      "name": "Mocked subprocess lifecycle",
+      "result": "Success, timeout, startup interrupt and wait interrupt passed; no real processes launched by mocks. Child termination precedes project restoration."
+    }
+  ],
+  "actual_engine_cases": 0,
+  "actual_engine_results": null,
+  "cleanup": "None; no device, cache, evidence or player saves touched.",
+  "files_written": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/run-renderer-followups.py",
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/renderer-executor.json"
+  ],
+  "updated_utc": "2026-10-21T15:54:15.483433+00:00",
+  "prepared_fixture_sha256": {
+    "tests/test_user_data_cleaner.gd": "ec0a68eab8ea3430023a8e65b109c3b43fda1998287e53b94706ea92a92ae5ec",
+    "tests/hero_v12_atlas_shader_test.tscn": "6a211533f7c8cbe8ee500f3a48e6c35dddbe02f6d206f3d404222a29e2927b3c",
+    "tests/hero_v12_atlas_shader_test.gd": "e34225c79d9e0f04edd8e4c23376f5f601357eafaa73ea30a2dc20bbde3ac8cf",
+    "tests/shaders/hero_v12_atlas_review.gdshader": "31e7fb7359bc17fe590b41692ecd3dd386c712fb8fd2addf9cd3a785e76f654a",
+    "tests/orientation_recovery_test.tscn": "4886feaae824533f52e0eb7cf6282e7930794cfdca81f66c33f20511347451cf",
+    "tests/orientation_recovery_test.gd": "95b7257932cde6cc67e68add71fac326d780759a6c0d4f63c97c85415b38005f",
+    "tests/mobile_ui_audit.tscn": "7aba79d46e297836ff39e299e8c13749eb35f8d367feddc5b0ee5e8387cd6450",
+    "tests/mobile_ui_audit.gd": "3ed3402efc6301314d38fc8026a3e0378c2c263c81a01a29c181e48c1fbafc16",
+    "tests/race_hud_touch_layout.tscn": "ab565891353590d68cbb3f1e1b90a245bc5e9e5fa9e2b6d2bb9d9e5c1b857e8a",
+    "tests/race_hud_touch_layout.gd": "3df199df00a6a9f186f068e60ad8d62ab422e7d62f195c5ff64204da5dc83ca7",
+    "tests/scene_router_initial_warmup_test.tscn": "86f9e46569fd918d762666c5414855304c0b06d9aec1458564c70b5954e8a4ae",
+    "tests/scene_router_initial_warmup_test.gd": "19bccb8928682a16fd4ea2b5026453996ac7b3a5e7d924b9bbe0c9a4590ae83a",
+    "tests/chrome_reference_bridge_test.tscn": "dbbc7a06baef44f62b78fdbf721825217c78b0827e06d2cf92e2e8dd1a5a20fb",
+    "tests/chrome_reference_bridge_test.gd": "a07a9604736119e3ef8158700eb6db91d640cfc938df3f63075bd3b368cf1531",
+    "_qa_local/chrome_reference_bridge.gd": "ab859bee08af11d8191b6123c6e3d782513820f221024ef980b9b21823c3ebe8",
+    "tests/dusk_warmup_raster_test.tscn": "43bc35c37e34badf6a7ad0b5ee847fa176863633f204e1fef3e0de6b08b57d7f",
+    "tests/dusk_warmup_raster_test.gd": "fac13877750030477c1ba108d9ff2f942d6a1b1e7a505391c3909f94ff383da5"
+  },
+  "peer_review": {
+    "reviewer": "/root/release_import/mobile_equipment_review",
+    "initial_findings": [
+      "Popen registration needed protection against interrupt before the cleanup try",
+      "Final byte restoration needed protection against interrupt"
+    ],
+    "corrections": "Temporary handlers defer startup/stop interrupts until child ownership is registered or child stopped. Cleanup and final exact-byte restoration defer signals through verification; interrupted cleanup marks failure. No blocked signal mask inherited by child."
+  }
+}

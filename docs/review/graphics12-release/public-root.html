@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+<base href="/releases/web-20261030-296b4bf86b36/">
+<meta name="waddle-build" content="web-20261030-296b4bf86b36">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Waddle Wars</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #0d1729;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<!-- WADDLE_LOADING_SCHEDULER_START -->
+<script>
+/* Loading-only background progress for Godot's RAF-driven web main loop.
+ * Browsers can throttle or freeze timers too: this is best effort, not a
+ * background execution guarantee. SceneRouter keeps gameplay covered/paused
+ * until a real foreground presentation. No visibility or draw events are faked.
+ */
+(function (w) {
+  'use strict';
+  if (w.WaddleLoadingScheduler || !w.document ||
+      typeof w.requestAnimationFrame !== 'function' ||
+      typeof w.cancelAnimationFrame !== 'function') return;
+  const doc = w.document;
+  const nativeRequest = w.requestAnimationFrame.bind(w);
+  const nativeCancel = w.cancelAnimationFrame.bind(w);
+  const pending = new Map();
+  const INTERVAL_MS = 100;
+  let loading = false;
+  let pageHidden = false;
+  const lostContexts = new Set();
+  let backgroundCallbacks = 0;
+  let nativeCallbacks = 0;
+  const allowed = () => loading && doc.hidden && !pageHidden && lostContexts.size === 0;
+
+  function clearTimer(row) {
+    if (row.timer !== null) w.clearTimeout(row.timer);
+    row.timer = null;
+  }
+  function deliver(row, timestamp, background) {
+    // A cancelled native callback can already be queued. Identity plus map
+    // removal makes native/timer races and callback reentrancy exactly once.
+    if (pending.get(row.id) !== row) return;
+    pending.delete(row.id);
+    clearTimer(row);
+    if (background) {
+      nativeCancel(row.id);
+      backgroundCallbacks++;
+    } else nativeCallbacks++;
+    row.callback.call(w, timestamp);
+  }
+  function arm(row) {
+    if (!allowed() || row.timer !== null) return;
+    const timer = w.setTimeout(function () {
+      if (row.timer !== timer) return;
+      row.timer = null;
+      if (pending.get(row.id) !== row || !allowed()) return;
+      deliver(row, w.performance.now(), true);
+    }, INTERVAL_MS);
+    row.timer = timer;
+  }
+  function reconcile() {
+    for (const row of pending.values()) {
+      if (allowed()) arm(row);
+      else clearTimer(row);
+    }
+  }
+  w.requestAnimationFrame = function (callback) {
+    // Retain the browser's callback validation and numeric request ID contract.
+    if (typeof callback !== 'function') return nativeRequest(callback);
+    const row = { id: null, callback, timer: null };
+    row.id = nativeRequest(timestamp => deliver(row, timestamp, false));
+    pending.set(row.id, row);
+    arm(row);
+    return row.id;
+  };
+  w.cancelAnimationFrame = function (id) {
+    const row = pending.get(id);
+    if (row) {
+      pending.delete(id);
+      clearTimer(row);
+    }
+    nativeCancel(id);
+  };
+  doc.addEventListener('visibilitychange', reconcile);
+  // Context events do not bubble; capture sees canvas context loss. A loss in
+  // any canvas conservatively suspends fallback until that context is restored.
+  doc.addEventListener('webglcontextlost', event => {
+    lostContexts.add(event.target);
+    reconcile();
+  }, true);
+  doc.addEventListener('webglcontextrestored', event => {
+    lostContexts.delete(event.target);
+    reconcile();
+  }, true);
+  w.addEventListener('pagehide', () => { pageHidden = true; reconcile(); });
+  w.addEventListener('pageshow', () => { pageHidden = false; reconcile(); });
+  w.WaddleLoadingScheduler = Object.freeze({
+    setLoading(value) { loading = value === true; reconcile(); },
+    isHidden() { return Boolean(doc.hidden || pageHidden); },
+    snapshot() {
+      return { loading, hidden: Boolean(doc.hidden), pageHidden,
+        contextLost: lostContexts.size > 0, pending: pending.size,
+        backgroundCallbacks, nativeCallbacks, intervalMs: INTERVAL_MS };
+    }
+  });
+})(window);
+
+</script>
+<!-- WADDLE_LOADING_SCHEDULER_END -->
+<!-- WADDLE_ASSET_CACHE_START -->
+<script>
+/* Public immutable Godot packs only. Saves, APIs and unversioned URLs never enter here. */
+(function (root) {
+  'use strict';
+  if (!root || root.WaddleAssetCache || !root.fetch) return;
+  var original = root.fetch.bind(root), prefix = 'ww-game-pack-v1-';
+  var maxBytes = 300 * 1024 * 1024, maxCacheLag = 16 * 1024 * 1024, pending = new Set();
+  var stats = {hits:0, misses:0, writes:0, failures:0, maxCacheQueuedBytes:0};
+  function bounded(promise) {
+    return new Promise(function (resolve, reject) {
+      var timer = root.setTimeout(function () { reject(new Error('Cache lookup timeout')); }, 300);
+      Promise.resolve(promise).then(function (value) { root.clearTimeout(timer); resolve(value); }, function (error) { root.clearTimeout(timer); reject(error); });
+    });
+  }
+  function identify(input, init) {
+    try {
+      var request = typeof input === 'string' || input instanceof URL ? null : input;
+      var url = new URL(request ? request.url : String(input), root.document.baseURI);
+      var method = (init && init.method) || (request && request.method) || 'GET';
+      var headers = new Headers((init && init.headers) || (request && request.headers) || undefined);
+      var mode = (init && init.cache) || (request && request.cache);
+      // Preserve native fetch cancellation, including an already-aborted signal.
+      if ((init && init.signal) || (request && request.signal)) return null;
+      var match = url.pathname.match(/^\/releases\/(web-[0-9]{8}-[a-f0-9]{12})\/index\.pck$/);
+      if (url.origin !== root.location.origin || !match || url.search || url.hash || url.username || url.password || method !== 'GET' || headers.has('range') || headers.has('authorization') || mode === 'no-store' || mode === 'reload') return null;
+      return {url:url.href, name:prefix + match[1]};
+    } catch (_) { return null; }
+  }
+  function length(response) {
+    var value = Number(response.headers.get('Content-Length'));
+    return Number.isSafeInteger(value) && value > 0 && value <= maxBytes ? value : 0;
+  }
+  function valid(response) {
+    return response && response.status === 200 && !response.redirected && length(response) &&
+      (response.headers.get('Content-Type') || '').split(';')[0].trim() === 'application/octet-stream' &&
+      !response.headers.get('Content-Encoding');
+  }
+  function remember(cache, key, response) {
+    var expected = length(response), count = 0, active = true, cacheController;
+    var reader = response.body.getReader(), failWrite;
+    var aborted = new Promise(function (_, reject) { failWrite = reject; });
+    function stopCache(error) {
+      if (!active) return;
+      active = false;
+      cacheController.error(error);
+      failWrite(error);
+    }
+    // Do not use Response.clone(): its tee can buffer a whole 187 MB pack when
+    // disk is slower than the game. This optional branch has a 16 MiB byte budget.
+    var cacheBody = new ReadableStream({
+      start:function (controller) { cacheController = controller; },
+      cancel:function (reason) { stopCache(reason || new Error('Cache consumer cancelled')); }
+    }, {highWaterMark:maxCacheLag, size:function (chunk) { return chunk.byteLength; }});
+    var body = new ReadableStream({
+      async pull(controller) {
+        try {
+          var next = await reader.read();
+          if (next.done) {
+            if (active) {
+              if (count !== expected) stopCache(new Error('Truncated game pack'));
+              else { active = false; cacheController.close(); }
+            }
+            reader.releaseLock();
+            controller.close();
+            return;
+          }
+          count += next.value.byteLength;
+          if (active) {
+            if (count > expected) stopCache(new Error('Oversized game pack'));
+            else if (cacheController.desiredSize < next.value.byteLength) stopCache(new Error('Cache sink too slow'));
+            else {
+              cacheController.enqueue(next.value.slice());
+              stats.maxCacheQueuedBytes = Math.max(stats.maxCacheQueuedBytes, maxCacheLag - cacheController.desiredSize);
+            }
+          }
+          controller.enqueue(next.value);
+        } catch (error) {
+          stopCache(error);
+          controller.error(error);
+        }
+      },
+      cancel:function (reason) {
+        stopCache(reason || new Error('Download cancelled'));
+        return reader.cancel(reason);
+      }
+    }, {highWaterMark:0});
+    var work = Promise.race([
+      Promise.resolve().then(function () { return cache.put(key.url, new Response(cacheBody, {status:200, headers:response.headers})); }),
+      aborted
+    ]).then(async function () {
+      stats.writes++;
+      // Keep this release plus one fallback. Never touch unrelated origin caches.
+      var names = (await root.caches.keys()).filter(function (name) { return name.startsWith(prefix) && name !== key.name; });
+      await Promise.all(names.slice(0, -1).map(function (name) { return root.caches.delete(name); }));
+    }).catch(function (error) { stopCache(error); stats.failures++; });
+    pending.add(work);
+    work.then(function () { pending.delete(work); });
+    return new Response(body, {status:response.status, statusText:response.statusText, headers:response.headers});
+  }
+  root.fetch = async function (input, init) {
+    var key = identify(input, init), cache = null;
+    if (!key || !root.caches || typeof ReadableStream === 'undefined') return original(input, init);
+    try {
+      cache = await bounded(root.caches.open(key.name));
+      var hit = await bounded(cache.match(key.url));
+      if (valid(hit)) { stats.hits++; return hit; }
+      if (hit) await bounded(cache.delete(key.url));
+    } catch (_) { stats.failures++; cache = null; }
+    stats.misses++;
+    var response = await original(input, init); // Preserve real network errors; never fake success.
+    if (cache && valid(response)) {
+      return remember(cache, key, response);
+    }
+    return response;
+  };
+  root.WaddleAssetCache = {
+    snapshot:function () { return Object.assign({pending:pending.size}, stats); },
+    settled:function () { return Promise.all(Array.from(pending)); }
+  };
+})(typeof window === 'undefined' ? null : window);
+
+</script>
+<!-- WADDLE_ASSET_CACHE_END -->
+<!-- WADDLE_ANALYTICS_START -->
+<script>
+/* Waddle Wars analytics bridge. Fixed vocabulary, no URLs or error messages sent. */
+(function (root) {
+  'use strict';
+  if (!root || root.WaddleAnalytics) return;
+  var config = root.WADDLE_ANALYTICS_CONFIG || {};
+  var gamePage = config.surface !== 'homepage';
+  var storageKey = 'ww.analytics.consent.v1';
+  var installKey = 'ww.analytics.install.v1';
+  var consent = 'off', session = '', install = '', build = config.build || 'web-20261030-296b4bf86b36';
+  var pending = [], sending = false, generation = 0, loadSent = false, consentListener = null;
+  var firstMenuDuration = null, menuLoadReported = false;
+  var started = root.performance.now(), sessionStarted = started, sessionClosed = false, menuReady = false;
+  var sources = ['direct','google','bing','reddit','youtube','tiktok','instagram','facebook','discord','email','other'];
+  var media = ['organic','social','email','referral','cpc','other'];
+  var events = ['load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
+  var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];
+  var url = new URL(root.location.href);
+  var productionHosts = ['waddlewars.io','play.waddlewars.io','waddlewars.ninjaconsulting.ai'];
+  var qa = productionHosts.indexOf(url.hostname) < 0 || root.navigator.webdriver === true ||
+    ['qa','test','release_check','capture','headless'].some(function (key) { return url.searchParams.has(key); });
+  function read(key) { try { return root.localStorage.getItem(key); } catch (_) { return null; } }
+  function write(key, value) { try { if (value === null) root.localStorage.removeItem(key); else root.localStorage.setItem(key,value); } catch (_) {} }
+  function uuid() { return root.crypto.randomUUID(); }
+  function validID(value) { return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(value); }
+  function attribution() {
+    var source = url.searchParams.get('utm_source'), medium = url.searchParams.get('utm_medium');
+    if (!source) {
+      var host = ''; try { host = new URL(root.document.referrer).hostname; } catch (_) {}
+      source = 'direct';
+      var hosts = {'google.com':'google','bing.com':'bing','reddit.com':'reddit','youtube.com':'youtube','youtu.be':'youtube','tiktok.com':'tiktok','instagram.com':'instagram','facebook.com':'facebook','discord.com':'discord'};
+      if (host && productionHosts.indexOf(host) < 0) {
+        source = 'other';
+        Object.keys(hosts).some(function (known) { if (host === known || host.endsWith('.'+known)) { source = hosts[known]; return true; } return false; });
+      }
+    }
+    var value = {source:sources.indexOf(source) >= 0 ? source : 'other'};
+    if (media.indexOf(medium) >= 0) value.medium = medium;
+    var campaign = url.searchParams.get('utm_campaign');
+    if (Array.isArray(config.campaigns) && config.campaigns.indexOf(campaign) >= 0 && /^[a-z0-9_-]{1,48}$/.test(campaign)) value.campaign = campaign;
+    return value;
+  }
+  var acquisition = attribution();
+  function flush() {
+    if (sending || !pending.length || consent === 'off' || qa) return;
+    sending = true;
+    var item = pending[0], current = generation;
+    root.fetch('https://waddlewars.io/api/telemetry', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.payload),keepalive:true,credentials:'omit'})
+      .then(function (response) { if (!response.ok && (response.status === 429 || response.status >= 500)) throw new Error('retry'); })
+      .then(function () { if (current !== generation) return; pending.shift(); sending = false; flush(); })
+      .catch(function () {
+        if (current !== generation) return;
+        sending = false; item.attempts++;
+        if (item.attempts >= 3) { pending.shift(); flush(); }
+        else root.setTimeout(flush, 500 * Math.pow(2,item.attempts));
+      });
+  }
+  function track(event, fields) {
+    if (event === 'menu_ready' && firstMenuDuration === null) firstMenuDuration = Math.min(86400000,Math.round(root.performance.now()-started));
+    if (consent === 'off' || qa || events.indexOf(event) < 0 || pending.length >= 100) return false;
+    var payload = Object.assign({v:1,event:event,event_id:uuid(),session_id:session,consent:consent,platform:'web',build:build,environment:'production'},acquisition);
+    if (consent === 'retention') payload.install_id = install;
+    fields = fields || {};
+    fieldNames.forEach(function (key) { if (Object.prototype.hasOwnProperty.call(fields,key)) payload[key] = fields[key]; });
+    if (event === 'menu_ready') {
+      menuReady = true;
+      if (!menuLoadReported) { payload.duration_ms = firstMenuDuration; menuLoadReported = true; }
+      else delete payload.duration_ms; // Consent changes are not new page loads.
+    }
+    pending.push({payload:payload,attempts:0}); flush(); return true;
+  }
+  function notifyConsent() { if (consentListener) { try { consentListener(consent); } catch (_) {} } }
+  function setConsent(value) {
+    if (['off','anonymous','retention'].indexOf(value) < 0) return false;
+    if (value === consent) return true;
+    generation++; pending = []; sending = false; consent = value;
+    write(storageKey,value);
+    if (value !== 'retention') { write(installKey,null); install = ''; }
+    if (value === 'off' || qa) { session = ''; loadSent = false; notifyConsent(); return true; }
+    session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
+    if (value === 'retention') { install = read(installKey); if (!validID(install)) { install = uuid(); write(installKey,install); } }
+    if (gamePage) {
+      if (!loadSent) { loadSent = true; track('load_start'); }
+      track('session_start'); track('app_open');
+    }
+    notifyConsent();
+    return true;
+  }
+  var loaderFailed = false;
+  function loaderFailure() { if (!loaderFailed) { loaderFailed = true; track('client_error',{code:'loader'}); } }
+  root.WaddleAnalytics = {
+    track:track,setConsent:setConsent,loaderFailure:loaderFailure,
+    onConsentChange:function (callback) { consentListener = typeof callback === 'function' ? callback : null; },
+    isQA:function () { return qa; },
+    setBuild:function (value) { if (typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value)) build=value; },
+    getContext:function () { if (consent === 'off' || qa) return {consent:'off'}; var result=Object.assign({consent:consent,session_id:session},acquisition); if (install) result.install_id=install; return result; }
+  };
+  root.addEventListener('storage',function (event) {
+    if (event.key === storageKey && ['off','anonymous','retention'].indexOf(event.newValue) >= 0) setConsent(event.newValue);
+  });
+  root.addEventListener('pagehide',function (event) {
+    if (event && event.persisted) return; // BFCache preserves Godot and its active run.
+    if (!gamePage || sessionClosed || consent === 'off' || qa) return;
+    track('session_end',{duration_ms:Math.min(86400000,Math.round(root.performance.now()-sessionStarted)),reason:'background'});
+    sessionClosed = true;
+  });
+  root.addEventListener('pageshow',function (event) {
+    if (event && event.persisted) return;
+    if (!gamePage || !sessionClosed || consent === 'off' || qa) return;
+    session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
+    track('session_start'); track('app_open');
+  });
+  // Only the Godot fatal-notice observer calls loaderFailure(). A JavaScript
+  // exception before menu_ready is not proof that the engine loader failed.
+  root.addEventListener('error',function () { if (gamePage) track('client_error',{code:'runtime'}); });
+  root.addEventListener('unhandledrejection',function () { if (gamePage) track('client_error',{code:'runtime'}); });
+  root.document.addEventListener('click',function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[data-analytics-destination]') : null;
+    if (!link) return;
+    var destination = link.getAttribute('data-analytics-destination');
+    if (['play_browser','app_store','google_play'].indexOf(destination) < 0) return;
+    var placement = link.getAttribute('data-analytics-placement');
+    if (['hero','footer','menu','results','shop'].indexOf(placement) < 0) placement='other';
+    track('cta_click',{destination:destination,placement:placement});
+    if (destination === 'play_browser' && consent !== 'off' && !qa) {
+      try { var target = new URL(link.href,url.href); if (target.hostname === 'play.waddlewars.io') { target.searchParams.set('utm_source',acquisition.source); if (acquisition.medium) target.searchParams.set('utm_medium',acquisition.medium); if (acquisition.campaign) target.searchParams.set('utm_campaign',acquisition.campaign); link.href=target.href; } } catch (_) {}
+    }
+  });
+  var saved = read(storageKey);
+  if (saved === null) setConsent('anonymous');
+  else if (saved === 'anonymous' || saved === 'retention') setConsent(saved);
+})(typeof window === 'undefined' ? null : window);
+
+</script>
+<!-- WADDLE_ANALYTICS_END -->
+<script>
+// Graphics acceleration advice: no pre-engine context probe or benchmark.
+// Renderer text stays local to one boot inspection, never logged or saved.
+(function () {
+  var inspected = false;
+  var shown = false;
+  var observer = null;
+  var observerDeadline = null;
+  function stopWatching() {
+    if (observer) observer.disconnect();
+    observer = null;
+    if (observerDeadline !== null) window.clearTimeout(observerDeadline);
+    observerDeadline = null;
+  }
+  function desktopChrome() {
+    try {
+      var ua = navigator.userAgent || '';
+      var mobile = /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS/i.test(ua);
+      if (navigator.userAgentData && navigator.userAgentData.mobile === true) mobile = true;
+      return !mobile && /Chrome|Chromium/i.test(ua);
+    } catch (_) { return false; }
+  }
+  function guidance() {
+    if (desktopChrome()) {
+      return 'In desktop Chrome, open Settings > System > Use graphics acceleration when available. '
+        + 'Other Chromium browsers may use a different settings label. If you change it, save work '
+        + 'in other tabs before relaunching your browser. If already enabled, update your browser '
+        + 'and graphics drivers, or try another supported browser.';
+    }
+    return 'Update your browser and system software, check graphics support, or try another '
+      + 'supported browser or device. Browser restrictions or unsupported graphics can also cause this.';
+  }
+  function showAdvice(fatalNotice) {
+    if (shown || !document.body) return;
+    shown = true;
+    var host = document.createElement('section');
+    host.id = 'ww-graphics-advice';
+    host.setAttribute('role', 'region');
+    host.setAttribute('aria-labelledby', 'ww-graphics-advice-title');
+    host.setAttribute('aria-live', 'polite');
+    host.style.cssText = 'position:fixed;left:max(12px,env(safe-area-inset-left));'
+      + 'right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));'
+      + 'max-width:36rem;max-height:70vh;max-height:70dvh;overflow:auto;margin:0 auto;padding:18px;'
+      + 'box-sizing:border-box;background:#102b42;color:#f0f7ff;border:1px solid #78bbd9;'
+      + 'border-radius:16px;box-shadow:0 8px 30px #0006;z-index:2147483646;'
+      + 'font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left;';
+    var title = document.createElement('h2');
+    title.id = 'ww-graphics-advice-title';
+    title.textContent = fatalNotice ? 'WebGL2 support advice' : 'Graphics performance advice';
+    title.style.cssText = 'font-size:18px;line-height:1.3;margin:0 0 8px;';
+    var text = document.createElement('p');
+    text.style.cssText = 'margin:0 0 14px;';
+    text.textContent = (fatalNotice
+      ? 'This browser could not enable WebGL2. That does not tell us whether acceleration is switched off. '
+      : 'Your browser reports software graphics, which can make this game slow. Acceleration may be '
+        + 'disabled, unsupported or blocked; this page cannot read that browser setting. ') + guidance();
+    var dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.textContent = fatalNotice ? 'Dismiss advice' : 'Continue';
+    dismiss.style.cssText = 'min-height:44px;min-width:44px;padding:10px 20px;border:2px solid #b3e5ff;border-radius:999px;'
+      + 'color:#102b42;background:#b3e5ff;font:600 15px system-ui;cursor:pointer;touch-action:manipulation;';
+    function consume(event) { event.stopPropagation(); }
+    function close(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      host.remove();
+      // No focus() call: dismissing advice must not send Enter/click to canvas.
+    }
+    dismiss.addEventListener('click', close);
+    dismiss.addEventListener('keydown', function (event) {
+      event.stopPropagation();
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') close(event);
+    });
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend',
+      'click', 'keydown', 'keyup'].forEach(function (name) { host.addEventListener(name, consume); });
+    host.appendChild(title);
+    host.appendChild(text);
+    host.appendChild(dismiss);
+    if (fatalNotice) {
+      // Retain Godot's exact error and make both error and optional advice scrollable.
+      host.style.position = 'static';
+      host.style.maxHeight = 'none';
+      host.style.marginTop = '16px';
+      fatalNotice.style.overflow = 'auto';
+      fatalNotice.style.maxHeight = 'calc(100vh - 32px)';
+      fatalNotice.style.marginLeft = 'max(16px,env(safe-area-inset-left))';
+      fatalNotice.style.marginRight = 'max(16px,env(safe-area-inset-right))';
+      fatalNotice.appendChild(host);
+    } else document.body.appendChild(host);
+  }
+  function isSoftwareRenderer(value) {
+    if (typeof value !== 'string') return false;
+    var lower = value.slice(0, 512).toLowerCase();
+    return ['swiftshader', 'llvmpipe', 'softpipe', 'software rasterizer',
+      'gdi generic', 'microsoft basic render driver'].some(function (name) {
+      return lower.indexOf(name) !== -1;
+    });
+  }
+  window.__wwGraphicsAdvice = {
+    inspectRunningCanvas: function () {
+      if (inspected) return;
+      inspected = true;
+      stopWatching();
+      // Called only from Godot boot _ready, after Godot owns the actual context.
+      try {
+        var canvas = document.getElementById('canvas');
+        var context = canvas && canvas.getContext('webgl2');
+        if (!context) return;
+        var extension = context.getExtension('WEBGL_debug_renderer_info');
+        var renderer = context.getParameter(extension ? 37446 : 7937);
+        if (isSoftwareRenderer(renderer)) showAdvice(null);
+      } catch (_) { /* Restricted or unknown renderer is not acceleration-off evidence. */ }
+    }
+  };
+  function watchFatalNotice() {
+    if (inspected || shown) return;
+    var notice = document.getElementById('status-notice');
+    if (!notice) return;
+    var callbacks = 0;
+    function inspectNotice() {
+      if (inspected || shown) { stopWatching(); return; }
+      var text = typeof notice.textContent === 'string' ? notice.textContent.slice(0, 4096) : '';
+      var missingHeader = 'The following features required to run Godot projects on the Web are missing:';
+      var missingWebGL = 'WebGL2 - Check web browser configuration and hardware support';
+      if (notice.style.display === 'block' && text.indexOf(missingHeader) !== -1) {
+        stopWatching();
+        if (text.indexOf(missingWebGL) !== -1) showAdvice(notice);
+      } else if (++callbacks >= 32) stopWatching();
+    }
+    // Window load follows DOMContentLoaded boot-splash mounting. Checking an
+    // already-fatal notice here cannot race a later splash that masks it again.
+    inspectNotice();
+    if (inspected || shown || notice.style.display === 'block') return;
+    if (typeof window.MutationObserver !== 'function') return;
+    observer = new window.MutationObserver(inspectNotice);
+    observer.observe(notice, {childList:true, characterData:true, subtree:true,
+      attributes:true, attributeFilter:['style']});
+    observerDeadline = window.setTimeout(stopWatching, 30000);
+  }
+  if (document.readyState === 'complete') watchFatalNotice();
+  else window.addEventListener('load', watchFatalNotice, {once:true});
+})();
+</script>
+<script>
+// WW_IOS_AUDIO_KEEPALIVE_BEGIN
+// iOS WebKit silent-switch workaround. Keep this separate from game volume:
+// only a trusted gesture on iOS may start the silent media playback session.
+(function () {
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent || '')
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || document.__ww_ios_audio_helper) return;
+  document.__ww_ios_audio_helper = true;
+  var audio = null, silence = '', armed = false, suspended = document.hidden;
+  var failures = 0, maxFailures = 3;
+  var gestures = ['touchend', 'pointerup', 'click'];
+  function arm() {
+    if (armed || suspended || document.hidden || audio || failures >= maxFailures) return;
+    gestures.forEach(function (type) { window.addEventListener(type, unlock, true); });
+    armed = true;
+  }
+  function disarm() {
+    gestures.forEach(function (type) { window.removeEventListener(type, unlock, true); });
+    armed = false;
+  }
+  function release() {
+    var previous = audio;
+    audio = null;
+    if (!previous) return;
+    previous.removeEventListener('error', mediaError);
+    previous.removeEventListener('loadedmetadata', validateDuration);
+    previous.removeEventListener('durationchange', validateDuration);
+    if (document.__ww_silent_keepalive === previous) delete document.__ww_silent_keepalive;
+    try { previous.pause(); } catch (e) {}
+    try { previous.removeAttribute('src'); previous.load(); } catch (e) {}
+  }
+  function failed(element) {
+    if (audio !== element) return;
+    failures++;
+    release();
+    // No timer or automatic playback retry. A later trusted gesture may retry.
+    arm();
+  }
+  function mediaError(event) { failed(event.currentTarget); }
+  function validateDuration(event) {
+    var element = event.currentTarget;
+    if (event.type === 'durationchange' && element.readyState < 1) return;
+    // The authored file is exactly one second. Reject an empty/invalid decode
+    // before allowing the old zero-duration looping behavior to recur.
+    if (!isFinite(element.duration) || element.duration < 0.5) failed(element);
+  }
+  function silenceURI() {
+    if (silence) return silence;
+    // Exactly one second: mono PCM8, 8kHz. Unsigned PCM8 silence is 128.
+    // A zero-frame WAV with loop=true caused a Chrome seek/event storm.
+    var bytes = new Uint8Array(8044), header = new DataView(bytes.buffer);
+    function tag(offset, value) {
+      for (var i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
+    }
+    tag(0, 'RIFF'); header.setUint32(4, 8036, true); tag(8, 'WAVE');
+    tag(12, 'fmt '); header.setUint32(16, 16, true);
+    header.setUint16(20, 1, true); header.setUint16(22, 1, true);
+    header.setUint32(24, 8000, true); header.setUint32(28, 8000, true);
+    header.setUint16(32, 1, true); header.setUint16(34, 8, true);
+    tag(36, 'data'); header.setUint32(40, 8000, true);
+    bytes.fill(128, 44);
+    var binary = '';
+    for (var j = 0; j < bytes.length; j++) binary += String.fromCharCode(bytes[j]);
+    silence = 'data:audio/wav;base64,' + btoa(binary);
+    return silence;
+  }
+  function unlock(event) {
+    if (!event.isTrusted || suspended || document.hidden || audio || failures >= maxFailures) return;
+    disarm();
+    var element = null;
+    try {
+      element = document.createElement('audio');
+      audio = element;
+      document.__ww_silent_keepalive = element;
+      element.setAttribute('x-webkit-airplay', 'deny');
+      element.preload = 'auto';
+      element.loop = true;
+      element.src = silenceURI();
+      element.addEventListener('error', mediaError);
+      element.addEventListener('loadedmetadata', validateDuration);
+      element.addEventListener('durationchange', validateDuration);
+      var started = element.play();
+      if (started && typeof started.catch === 'function') {
+        started.catch(function () { failed(element); });
+      }
+    } catch (e) {
+      if (element) failed(element);
+      else { failures++; arm(); }
+    }
+  }
+  function suspend() {
+    suspended = true;
+    disarm();
+    release();
+  }
+  function resume() {
+    suspended = document.hidden;
+    arm();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) suspend(); else resume();
+  });
+  window.addEventListener('pagehide', suspend);
+  window.addEventListener('pageshow', resume);
+  arm();
+})();
+// WW_IOS_AUDIO_KEEPALIVE_END
+</script>
+<script>
+// WW_AUDIO_FOCUS_BEGIN
+// Deliver page focus directly to the engine; hidden tabs can stop RAF entirely.
+// One subscriber (AudioManager), bounded listeners, no polling or audio objects.
+(function () {
+  if (window.__ww_audio_focus) return;
+  var visible = !document.hidden, focused = document.hasFocus();
+  var active = visible && focused, listener = null;
+  function publish() {
+    var next = visible && focused;
+    if (next === active) return;
+    active = next;
+    if (listener) listener(active);
+  }
+  function refresh() {
+    visible = !document.hidden;
+    focused = document.hasFocus();
+    publish();
+  }
+  window.__ww_audio_focus = {
+    subscribe: function (callback) {
+      listener = callback;
+      visible = !document.hidden;
+      focused = document.hasFocus();
+      active = visible && focused;
+      if (listener) listener(active);
+    },
+    unsubscribe: function (callback) { if (listener === callback) listener = null; },
+    is_active: function () { return active; }
+  };
+  window.addEventListener('blur', function () { focused = false; publish(); });
+  window.addEventListener('focus', function () { focused = true; publish(); });
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pagehide', function () { visible = false; publish(); });
+  window.addEventListener('pageshow', refresh);
+  // Some mobile browsers omit the focus-in event after returning. A real
+  // visible-page interaction restores focus without changing any saved mute.
+  function trustedInteraction(event) {
+    if (event.isTrusted && !document.hidden) {
+      visible = true; focused = true; publish();
+    }
+  }
+  window.addEventListener('pointerdown', trustedInteraction, true);
+  window.addEventListener('touchstart', trustedInteraction, true);
+  window.addEventListener('keydown', trustedInteraction, true);
+})();
+// WW_AUDIO_FOCUS_END
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Waddle Wars">
+<script>
+// Phone browsers hand the page a viewport that changes size while you play:
+// the URL bar retracts on scroll and returns on tap, and every change resizes
+// the canvas under the game. Two things help, and both have to happen before
+// the engine measures anything.
+//
+// viewport-fit=cover lets the canvas reach under the notch and home indicator
+// instead of being letterboxed by them, and interactive-widget tells Chrome
+// not to resize the visual viewport when a virtual keyboard appears.
+//
+// The height is then pinned to the largest viewport the browser will give us
+// (100dvh via CSS, with a JS fallback that writes the measured height), so a
+// retracting URL bar no longer changes the game's idea of how tall it is
+// mid-session -- which is what left menus cut off at the bottom.
+(function () {
+  var meta = document.querySelector('meta[name=viewport]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'viewport');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content',
+    'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,'
+    + ' viewport-fit=cover, interactive-widget=resizes-content');
+
+  // Only the page gets styled. The canvas is Godot's to size: its own resize
+  // policy sets width/height from the window and the device pixel ratio, and
+  // an outside rule that forces 100vw/100dvh fights it. On iOS Safari that
+  // produced a canvas 473 CSS px wide inside a 402 px window — the menu ran
+  // off the right edge exactly as reported, while the desktop browser, whose
+  // viewport does not move under it, looked fine.
+  var style = document.createElement('style');
+  style.textContent =
+    'html,body{margin:0;padding:0;height:100%;overflow:hidden;'
+    + 'background:#0a1020;overscroll-behavior:none;}'
+    + 'canvas{touch-action:none;}';
+  document.head.appendChild(style);
+})();
+</script>
+<script>
+// Canvas sizing, owned by the page.
+//
+// The engine's adaptive policy measures the layout viewport and resizes the
+// canvas to match. On iOS Safari that is a feedback loop: a canvas a few
+// pixels too wide makes Safari zoom the page out to fit it, the zoomed-out
+// layout viewport reads WIDER in CSS pixels, so the canvas grows again. It
+// settles with the page at 85% zoom and the canvas 472 CSS px wide inside a
+// 402 px phone — every menu then runs off the right-hand edge, which is
+// exactly what a real iPhone showed while desktop browsers looked perfect.
+//
+// visualViewport is the honest measurement: it reports what the user can
+// actually see, and it does not inflate when the page zooms. Sizing from it
+// with the ratio capped by the budget below breaks the loop.
+(function () {
+  function ratio() {
+    var d = window.devicePixelRatio || 1;
+    return d;
+  }
+  function fit() {
+    var c = document.querySelector('canvas');
+    if (!c) return;
+    // The LAYOUT viewport, not the visual one. visualViewport reports what is
+    // currently on screen, which shrinks when the page is zoomed — sizing from
+    // it preserves a zoom instead of undoing it, and the page stayed pinned at
+    // 85% with the canvas overflowing. documentElement.clientWidth is the
+    // layout width in CSS pixels and does not move when the user pinches or
+    // when Safari zooms out to fit an overflowing element.
+    var doc = document.documentElement;
+    var w = Math.round(doc.clientWidth || window.innerWidth);
+    var h = Math.round(doc.clientHeight || window.innerHeight);
+    if (w < 1 || h < 1) return;
+    var r = ratio();
+    var bw = Math.round(w * r);
+    var bh = Math.round(h * r);
+    if (c.style.width !== w + 'px') c.style.width = w + 'px';
+    if (c.style.height !== h + 'px') c.style.height = h + 'px';
+    if (c.width !== bw) c.width = bw;
+    if (c.height !== bh) c.height = bh;
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+  document.addEventListener('DOMContentLoaded', fit);
+  setInterval(fit, 500);
+})();
+</script>
+<script>
+// Resolution policy, applied before the engine reads devicePixelRatio.
+//
+// Desktop keeps a 2.5 cap: uncapped it renders more pixels than the
+// single-threaded WASM build can afford, and the old cap of 2 left the
+// sharpest screens looking soft now that the art carries real detail.
+//
+// Phones get a PIXEL BUDGET instead of a ratio cap, because the same ratio
+// means different work on every device. At dpr 2.5 a 390x844 phone renders
+// 2.06 megapixels through a mobile tiler with MSAA on top, which is most of
+// why the game felt laggy in a phone browser. Budgeting ~1.25 Mp puts a
+// modern phone near dpr 2.0 and a large one lower. The in-game governor
+// still takes further steps if a device cannot hold the frame.
+(function () {
+  var d = window.devicePixelRatio || 1;
+  var coarse = false;
+  try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+  var touch = coarse || (navigator.maxTouchPoints || 0) > 1;
+  var w = window.innerWidth || 800;
+  var h = window.innerHeight || 600;
+  var cap = 2.5;
+  if (touch) {
+    var BUDGET = 1250000;
+    var css = Math.max(w * h, 1);
+    cap = Math.max(1.0, Math.min(2.5, Math.sqrt(BUDGET / css)));
+  }
+  if (d > cap) {
+    try {
+      Object.defineProperty(window, 'devicePixelRatio', {
+        get: function () { return cap; }
+      });
+    } catch (e) {}
+  }
+})();
+</script>
+<script>
+// Optional Clerk auth for the global leaderboard. The game polls
+// window.__ww_auth via JavaScriptBridge; everything works signed out.
+// Clerk's bundle is heavy, so it loads AFTER the game boots (idle) or on
+// demand at the first sign-in tap — never in competition with WASM startup.
+(function () {
+  var auth = { ready: false, signedIn: false, name: '', token: '', loading: false, error: '', identityEpoch: 0 };
+  window.__ww_auth = auth;
+  var sessionKey = '';
+  var authGeneration = 0;
+  var tokenRequest = 0;
+  function refreshToken() {
+    var c = window.Clerk;
+    var session = c && c.session;
+    var nextKey = c && c.user && session ? c.user.id + ':' + session.id : '';
+    if (sessionKey !== nextKey) {
+      sessionKey = nextKey;
+      authGeneration += 1;
+      auth.identityEpoch = authGeneration;
+      auth.token = '';
+    }
+    var generation = authGeneration;
+    var request = ++tokenRequest;
+    function current() {
+      var now = window.Clerk;
+      var key = now && now.user && now.session ? now.user.id + ':' + now.session.id : '';
+      return generation === authGeneration && request === tokenRequest && key === nextKey;
+    }
+    if (nextKey) {
+      session.getToken().then(function (t) { if (current()) auth.token = t || ''; })
+        .catch(function () { if (current()) auth.token = ''; });
+    } else {
+      auth.token = '';
+    }
+  }
+  function sync() {
+    var c = window.Clerk;
+    auth.signedIn = !!(c && c.user);
+    auth.name = c && c.user ? (c.user.username || c.user.fullName || 'Penguin') : '';
+    refreshToken();
+  }
+  var pendingSignIn = false;
+  var loadAttempt = 0;
+  function openSignIn() {
+    try { window.Clerk.openSignIn({}); auth.error = ''; }
+    catch (e) { auth.error = 'modal'; pendingSignIn = false; }
+  }
+  function ensureClerk() {
+    if (auth.ready || auth.loading) return;
+    auth.loading = true;
+    auth.error = '';
+    var attempt = ++loadAttempt;
+    var watchdog = setTimeout(function () {
+      if (attempt === loadAttempt && auth.loading) fail('timeout');
+    }, 15000);
+    function fail(reason) {
+      if (attempt !== loadAttempt) return;
+      clearTimeout(watchdog);
+      auth.loading = false;
+      auth.error = reason;
+      pendingSignIn = false;
+    }
+    function loaded() {
+      if (attempt !== loadAttempt || !auth.loading) return;
+      if (!window.Clerk || typeof window.Clerk.load !== 'function') { fail('script'); return; }
+      window.Clerk.load().then(function () {
+        if (attempt !== loadAttempt || !auth.loading) return;
+        clearTimeout(watchdog);
+        auth.loading = false;
+        auth.ready = true;
+        auth.error = '';
+        sync();
+        window.Clerk.addListener(function () { sync(); });
+        window.addEventListener('focus', sync);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+        setInterval(refreshToken, 45000);
+        if (pendingSignIn) { pendingSignIn = false; openSignIn(); }
+      }).catch(function () { fail('init'); });
+    }
+    if (window.Clerk) { loaded(); return; }
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.setAttribute('data-clerk-publishable-key', 'pk_test_c3R1bm5pbmctaGVuLTEzLmNsZXJrLmFjY291bnRzLmRldiQ');
+    s.src = 'https://stunning-hen-13.clerk.accounts.dev/npm/@clerk/clerk-js@5/dist/clerk.browser.js';
+    s.onload = loaded;
+    s.onerror = function () { fail('script'); };
+    document.head.appendChild(s);
+  }
+  auth.signIn = function () {
+    auth.error = '';
+    if (window.Clerk && auth.ready) openSignIn();
+    else { pendingSignIn = true; ensureClerk(); }
+  };
+  auth.signOut = function () { try { if (window.Clerk) window.Clerk.signOut(); } catch (e) {} };
+  // Load in the background once the page (and usually the WASM boot) is idle.
+  window.addEventListener('load', function () {
+    setTimeout(ensureClerk, 6000);
+  });
+})();
+</script>
+<script>
+// Plain-fetch bridge for the game's API calls: Godot's HTTPRequest has web
+// quirks, so on web the game starts a request here and polls for the result.
+(function () {
+  var api = { seq: 0, results: {} };
+  var pending = {};
+  window.__ww_api = api;
+  function request(url, options, redactError) {
+    var id = ++api.seq;
+    var controller = new AbortController();
+    var entry = { controller: controller, timer: null };
+    pending[id] = entry;
+    function finish(result) {
+      if (pending[id] !== entry) return;
+      delete pending[id];
+      clearTimeout(entry.timer);
+      api.results[id] = result;
+    }
+    function unavailable() {
+      return { done: true, ok: false, status: 0, body: '{"error":"network_unavailable"}' };
+    }
+    // Complete independently of fetch rejecting: a stalled body or a transport
+    // that ignores abort must still release the game's pending callback.
+    entry.timer = setTimeout(function () {
+      finish(unavailable());
+      controller.abort();
+    }, 20000);
+    options.signal = controller.signal;
+    function failed(error) {
+      finish(redactError ? unavailable() : { done: true, ok: false, status: 0, body: String(error) });
+    }
+    try {
+      fetch(url, options).then(function (r) {
+        return r.text().then(function (text) {
+          finish({ done: true, ok: r.ok, status: r.status, body: text });
+        });
+      }).catch(failed);
+    } catch (error) { failed(error); }
+    return id;
+  }
+  api.start = function (method, url, token, body) {
+    var headers = {};
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    if (body) headers['Content-Type'] = 'application/json';
+    return request(url, { method: method, headers: headers, body: body || undefined,
+      credentials: 'omit', redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer' }, false);
+  };
+  // A status-only deletion receipt is never a JWT, URL, cookie or request body.
+  api.startReceipt = function (url, receipt) {
+    var parsed;
+    try { parsed = new URL(url); } catch (e) { return 0; }
+    if (typeof receipt !== 'string' || !/^[a-f0-9]{64}$/.test(receipt) ||
+        parsed.protocol !== 'https:' || parsed.username || parsed.password ||
+        parsed.pathname !== '/api/account/deletion/receipt' || parsed.search || parsed.hash) return 0;
+    return request(parsed.href, { method: 'GET', headers: { 'X-Waddle-Deletion-Receipt': receipt },
+      credentials: 'omit', redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer' }, true);
+  };
+  api.cancel = function (id) {
+    var entry = pending[id];
+    delete pending[id];
+    delete api.results[id];
+    if (entry) {
+      clearTimeout(entry.timer);
+      entry.controller.abort();
+    }
+  };
+  api.poll = function (id) {
+    var r = api.results[id];
+    if (!r) return '';
+    delete api.results[id];
+    return JSON.stringify(r);
+  };
+})();
+</script>
+<script>
+// Godot's shell emits the viewport meta before this include; extend it so the
+// canvas draws under notches/home bars on iOS (safe-area handling is in-game).
+(function () {
+  var m = document.querySelector('meta[name=viewport]');
+  if (m && m.content.indexOf('viewport-fit') === -1) m.content += ', viewport-fit=cover';
+})();
+</script>
+<meta name='description' content='Play Waddle Wars free in your browser. Outrun the avalanche in Waddle Run: jump, slide, collect fish, and customize your penguin.'>
+<meta property='og:title' content='Waddle Wars'>
+<meta property='og:description' content='Outrun the avalanche in Waddle Run. Play free in your browser.'>
+<meta property='og:type' content='website'>
+<meta property='og:url' content='https://play.waddlewars.io/'>
+<meta property='og:image' content='https://play.waddlewars.io/share.png'>
+<meta name='twitter:card' content='summary_large_image'>
+<style>
+/* One startup surface. Godot's native status stays as an error fallback. */
+#status-progress { visibility: hidden !important; }
+#ww-boot-layer { position: fixed; inset: 0; z-index: 10; background: #b9d6e8 url('loader-basecamp-v3.webp') center / cover;
+  box-sizing: border-box; overflow-y: auto; padding: clamp(80px, 20vw, 124px) 16px max(24px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  color: #10264a; font: 800 16px/1.4 system-ui, sans-serif; text-align: center; }
+/* The painted snow rim occupies about 12% of the card height. Keep content
+   inside the ivory, with separate room for the overlapping logo and bob. */
+#ww-boot-card { position: relative; box-sizing: border-box; width: min(88vw, 560px);
+  padding: clamp(64px, 18vw, 108px) clamp(24px, 5vw, 48px) clamp(48px, 13vw, 72px);
+  margin: auto 0; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vw, 16px);
+  background: url('loader-card-v3.webp') center / 100% 100% no-repeat;
+  border: 0; filter: drop-shadow(0 8px 10px #17375444); }
+#ww-boot-mascot { display: block; width: min(82%, 330px); height: auto; margin: 0; flex-shrink: 0; object-fit: contain;
+  transform: translateZ(0); will-change: transform;
+  animation: ww-boot-waddle 580ms ease-in-out infinite alternate; }
+@keyframes ww-boot-waddle { from { transform: translate3d(-2px, 0, 0) rotate(-1deg); }
+  to { transform: translate3d(2px, -5px, 0) rotate(1deg); } }
+#ww-boot-title { position: absolute; width: 66%; aspect-ratio: 1672 / 941; top: 0; transform: translateY(-58%);
+  font-size: 0; background: url('loader-logo-v3.webp') center / contain no-repeat; }
+#ww-boot-message { margin: 0; padding: 0 4px; max-width: 100%; overflow-wrap: break-word;
+  font-weight: 900; font-size: clamp(18px, 3.4vw, 27px); line-height: 1.35; color: #10264a; min-height: 1.35em; }
+#ww-progress-track { position: relative; box-sizing: border-box; width: 100%; height: clamp(44px, 9vw, 72px); flex-shrink: 0;
+  background: url('loader-track-v3.webp') center / 100% 100% no-repeat; }
+#ww-progress-fill { position: absolute; left: 4.5%; top: 37%; width: 89.7%; height: 41.7%; transform: scaleX(0);
+  transform-origin: left center; border-radius: 999px; background: linear-gradient(180deg, #ffe0b6, #ff9975 15%, #f75b43 60%, #cc3d34);
+  box-shadow: inset 0 2px 2px #fff5d7, inset 0 -2px 2px #b93a31;
+  transition: transform 420ms linear; will-change: transform; }
+#ww-boot-retry { display: none; margin-top: 8px; margin-bottom: 20px; padding: 10px 20px;
+  color: #0d1729; background: #a9e8f4; border: 0; border-radius: 999px;
+  font: 700 15px system-ui, sans-serif; cursor: pointer; }
+@media (max-height: 600px) and (min-aspect-ratio: 6/5) {
+  #ww-boot-layer { padding: 64px 12px max(12px, env(safe-area-inset-bottom)); }
+  #ww-boot-card { width: min(84vw, 460px); padding: 56px 28px 40px; gap: 6px; }
+  #ww-boot-title { width: 40%; }
+  #ww-boot-mascot { width: auto; height: min(20vh, 86px); max-width: 70%; }
+  #ww-progress-track { height: 40px; }
+  #ww-boot-message { font-size: 16px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ww-progress-fill { transition: none; }
+  #ww-boot-mascot { animation: none; }
+}
+</style>
+<script>
+// Follow Godot's real downloaded-byte count, then keep this same surface over
+// engine startup and the boot scene until the main menu has rendered. A CSS
+// compositor animation remains fluid during Godot's synchronous callMain.
+(function () {
+  function mount() {
+    var status = document.getElementById('status');
+    var nativeBar = document.getElementById('status-progress');
+    var notice = document.getElementById('status-notice');
+    if (!status || !nativeBar || !notice || document.getElementById('ww-boot-layer')) return;
+    nativeBar.setAttribute('aria-hidden', 'true');
+    var layer = document.createElement('div');
+    layer.id = 'ww-boot-layer';
+    var card = document.createElement('div');
+    card.id = 'ww-boot-card';
+    var mascot = document.createElement('img');
+    mascot.id = 'ww-boot-mascot';
+    mascot.src = 'loader-courier-v3.webp';
+    mascot.alt = '';
+    var title = document.createElement('div');
+    title.id = 'ww-boot-title';
+    title.textContent = 'WADDLE WARS';
+    var message = document.createElement('div');
+    message.id = 'ww-boot-message';
+    message.textContent = 'Gathering tiny snow boots…';
+    var track = document.createElement('div');
+    track.id = 'ww-progress-track';
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', 'Downloading game files');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.setAttribute('aria-valuenow', '0');
+    var fill = document.createElement('div');
+    fill.id = 'ww-progress-fill';
+    track.appendChild(fill);
+    var retry = document.createElement('button');
+    retry.id = 'ww-boot-retry';
+    retry.type = 'button';
+    retry.textContent = 'Retry loading';
+    retry.addEventListener('click', function () { window.location.reload(); });
+    card.appendChild(title);
+    card.appendChild(mascot);
+    card.appendChild(track);
+    card.appendChild(message);
+    card.appendChild(retry);
+    layer.appendChild(card);
+    document.body.appendChild(layer);
+    var last = 0;
+    var observer;
+    var timer = window.setTimeout(function () {
+      if (!layer.isConnected) return;
+      message.textContent = 'Taking longer than expected…';
+      retry.style.display = 'block';
+    }, 30000);
+    function finish() {
+      if (observer) observer.disconnect();
+      if (timer) window.clearTimeout(timer);
+      layer.remove();
+      window.__wwBootReady = null;
+    }
+    window.__wwBootReady = finish;
+    function sync() {
+      if (!layer.isConnected) return;
+      if (notice.style.display === 'block') {
+        if (window.WaddleAnalytics) window.WaddleAnalytics.loaderFailure();
+        finish(); return;
+      }
+      if (!nativeBar.hasAttribute('value') || !nativeBar.hasAttribute('max')) return;
+      var loaded = Number(nativeBar.value);
+      var total = Number(nativeBar.max);
+      if (!Number.isFinite(loaded) || !Number.isFinite(total) || total <= 0) return;
+      var next = Math.max(last, Math.min(1, Math.max(0, loaded / total)));
+      if (next <= last) return;
+      last = next;
+      fill.style.transform = 'scaleX(' + next + ')';
+      track.setAttribute('aria-valuenow', String(Math.round(next * 100)));
+      message.textContent = next < 1 ? 'Packing the expedition…' : 'Opening the game…';
+    }
+    observer = new MutationObserver(sync);
+    observer.observe(nativeBar, { attributes: true, attributeFilter: ['value', 'max'] });
+    observer.observe(notice, { attributes: true, attributeFilter: ['style'] });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
+<meta name='theme-color' content='#0b1522'><script>
+// A phone browser can take the WebGL context away at any time -- another tab
+// wants the GPU, the OS reclaims memory, the app is backgrounded too long.
+// Godot's own handler answers that with a blocking alert() reading "WebGL
+// context lost, please reload the page", which on a phone is a system dialog
+// over a black screen with no way forward but the browser's own reload.
+//
+// Catching the event on window in the capture phase means this runs before it
+// ever reaches the canvas Godot listens on, so stopping propagation there
+// replaces that alert with a screen that matches the game and offers the one
+// action that helps. Context recovery can repeat under memory pressure. Keep the explicit
+// retry action visible; never turn recovery events into an automatic reload loop.
+(function () {
+  var shown = false;
+  function overlay() {
+    if (shown) return;
+    shown = true;
+    var host = document.createElement('div');
+    host.id = 'ww-gpu-lost';
+    host.setAttribute('role', 'alertdialog');
+    host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;'
+      + 'flex-direction:column;align-items:center;justify-content:center;gap:18px;'
+      + 'background:#0a1020;color:#e8f0ff;text-align:center;padding:24px;'
+      + 'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;';
+    var title = document.createElement('div');
+    title.textContent = 'Graphics paused';
+    title.style.cssText = 'font-size:26px;font-weight:700;letter-spacing:0.5px;';
+    var body = document.createElement('div');
+    body.textContent = 'Graphics could not continue. '
+      + 'Reload once to try again.';
+    body.style.cssText = 'font-size:16px;line-height:1.5;max-width:24em;opacity:0.82;';
+    var button = document.createElement('button');
+    button.textContent = 'Reload';
+    button.style.cssText = 'margin-top:6px;padding:14px 34px;font-size:18px;font-weight:600;'
+      + 'color:#0a1020;background:#7fd4ff;border:0;border-radius:999px;cursor:pointer;'
+      + 'touch-action:manipulation;';
+    button.addEventListener('click', function () { if (button.disabled) return; button.disabled = true; button.textContent = 'Reloading…'; location.reload(); });
+    host.appendChild(title);
+    host.appendChild(body);
+    host.appendChild(button);
+    document.body.appendChild(host);
+  }
+  window.addEventListener('webglcontextlost', function (e) {
+    if (e.target !== document.getElementById('canvas')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    overlay();
+  }, true);
+  window.addEventListener('webglcontextrestored', function (e) {
+    if (e.target !== document.getElementById('canvas')) return;
+    // Recovery can repeat under memory pressure. Never restart automatically.
+    overlay();
+  }, true);
+})();
+</script>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":189763100,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

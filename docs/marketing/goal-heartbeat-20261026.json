@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-26T16:16:00.357530+00:00",
+  "automation_id": "waddle-wars-marketing-pilot",
+  "status": "ACTIVE",
+  "rrule": "FREQ=DAILY;BYHOUR=12;BYMINUTE=0;BYSECOND=0",
+  "target_thread_id": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+  "prompt_sha256": "dac44a163fd883e9c14cce2188505e75ecd335ded68b45a7d91bf2a408fe88a8",
+  "goal_requirement_verified": true,
+  "preserved": "Prior prompt retained in full; daily noon cadence, current chat, approvals,20-comment ceiling,eight-Short cap and paused100-comment history unchanged."
+}

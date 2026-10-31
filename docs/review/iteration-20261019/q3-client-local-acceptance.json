@@ -1,0 +1,40 @@
+{
+  "assignment": "WW-Q3-CLIENT-r1",
+  "accepted_at": "2026-10-19T22:25:16.189425+00:00",
+  "source": {
+    "scripts/commerce/commerce_client.gd": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+    "tests/commerce_contract_test.gd": "681d9f223ed87b3d65b197f33e0547e4b309013ebcba1fc3b4848bdff1fccbd8"
+  },
+  "checks": {
+    "commerce_contract": {
+      "passed": 209,
+      "failed": 0,
+      "skipped": 0
+    },
+    "revenuecat_contract": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "prior_relevant_unchanged_offline_shop": {
+      "native_offline_mvp": 161,
+      "shop_functionality": 193,
+      "note": "Prior source517assertion run; later change confined to RevenueCat sandbox config/label, focused corrected contract209 and legacy32 passed"
+    }
+  },
+  "combined_log": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/combined-contract-attempt-1.log",
+    "sha256": "2c0eae38198f3a2573fedb48369f19c1afd2aa311ee57cf18c989fd476fae45d",
+    "overall_exit": 1,
+    "reason": "Unrelated Founder fixture/helper parse errors; commerce cases individually passed"
+  },
+  "review": "Independent initial review and coordinator focused sandbox integration correction clear",
+  "external_gates": [
+    "Actual Apple/Google billing",
+    "Physical device behavior",
+    "Owner Founder art/motion approval",
+    "Exact product configuration",
+    "Privacy/live activation"
+  ],
+  "cleanup": "Test snapshot/profile auto-cleaned; logs retained; no processes running"
+}

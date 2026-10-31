@@ -1,0 +1,70 @@
+{
+  "status": "deployed",
+  "completion_percent": 100,
+  "version": "1.2.0",
+  "build_id": "web-20261027-8fb12e45f2ee",
+  "source_fingerprint": "988592957ec1022d0c6af80e2c81ca0fa4998a3b1bceaf75db08c10d517e2e55",
+  "url": "https://play.waddlewars.io/",
+  "public_entrypoint_sha256": "abff730edaa0733f25159fbb2c79024a489e6bf5492b83cf209c2cc89e6a6eef",
+  "utc": "2026-10-27T15:50:35.827201+00:00",
+  "local_gate": "local-gate.json",
+  "browser": "browser.json",
+  "build_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 99.0,
+      "log_sha256": "cdb3fb446490d1525465eeb4105e3d9399c0b958816a60e85aaac6bd0240992b",
+      "error": false
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 8.64,
+      "log_sha256": "02f9da8037652170e81eb2d13a51f1cbeb28b4d81493ea5a55b80acbb97f35cb",
+      "error": false
+    }
+  ],
+  "staged": {
+    "build_id": "web-20261027-8fb12e45f2ee",
+    "manifest_sha256": "03392da80e69924249c8b10f9ec57f7b9476f39363dad733a03584a97ff52c39",
+    "pack_sha256": "ccd9f3ec8cfa83a60ea97a64c1b94c4466e6cdf531237a4c21af2bb74854cbe5",
+    "all_assets_verified": true,
+    "utc": "2026-10-27T15:47:37.441342+00:00"
+  },
+  "promotion": {
+    "build_id": "web-20261027-8fb12e45f2ee",
+    "manifest_sha256": "03392da80e69924249c8b10f9ec57f7b9476f39363dad733a03584a97ff52c39",
+    "root_sha256": "abff730edaa0733f25159fbb2c79024a489e6bf5492b83cf209c2cc89e6a6eef",
+    "rollback_sha256": "0ba6c5b7dc06f5e53f41e790e83c8ab18c2051b2b8af3fff46d2be2c7acee5a8",
+    "utc": "2026-10-27T15:49:10.437193+00:00"
+  },
+  "cleanup": {
+    "schema": 1,
+    "batch_id": "seal-jump12-release-promote",
+    "status": "cleanup_complete",
+    "plan_identity": "4070807a8db631c20608846ab305f6c469d6fd8ca57e520d46989413fb00befa",
+    "operations": [],
+    "available_bytes_before": 29639254016,
+    "utc": "2026-10-27T15:49:10.496664+00:00",
+    "retired_roots": [],
+    "logical_removed_bytes": 0,
+    "available_bytes_after": 29639245824,
+    "actual_available_change_bytes": -8192,
+    "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+    "recipe": "Source-verified approved hazard/seal web release. Reuse reviewed visuals and behavior receipts; fresh production package and browser boot.",
+    "current": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+    ],
+    "fallback": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+    ],
+    "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+  },
+  "native": "Unchanged1.1build51. Web-only release.",
+  "preservation": "Current and rollback artifacts retained; unique QA originals preserved; no remote CI or new gallery capture.",
+  "attempts": [
+    "Python urllib public readback returned403; standard curl succeeded and matched exact promoted entrypoint."
+  ]
+}

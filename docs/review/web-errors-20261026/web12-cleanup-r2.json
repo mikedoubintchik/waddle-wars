@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "web12-deploy-20261026-r2",
+  "status": "cleanup_complete",
+  "plan_identity": "cc5f2a27d8d2e2c5033c566ca2d358b5e1642a52fad073743c9118728af17cbc",
+  "operations": [],
+  "available_bytes_before": 52588904448,
+  "utc": "2026-10-26T15:57:48.510147+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 52588888064,
+  "actual_available_change_bytes": -16384,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Freeze source1.2; reuse exact local receipts; prepare immutable web release, deploy cache-only Worker preserving live bindings, stage/readback, Chrome cold/warm acceptance, promote root last. Retain candidate+prior fallback; stop temporary tools; cleanup receipt.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

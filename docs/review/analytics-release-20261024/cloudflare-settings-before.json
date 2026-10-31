@@ -1,0 +1,152 @@
+{
+  "read_at": "2026-10-24T17:51:27.435761+00:00",
+  "workers": {
+    "waddle-wars-web": {
+      "bindings": [
+        {
+          "type": "secret_text",
+          "name": "AWS_ACCESS_KEY_ID"
+        },
+        {
+          "name": "AWS_REGION",
+          "text": "us-east-1",
+          "type": "plain_text"
+        },
+        {
+          "type": "secret_text",
+          "name": "AWS_SECRET_ACCESS_KEY"
+        },
+        {
+          "dataset": "waddle_wars_cta_clicks",
+          "name": "CTA_CLICKS",
+          "type": "analytics_engine"
+        },
+        {
+          "name": "CTA_LIMITER",
+          "namespace_id": "2719083",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          },
+          "type": "ratelimit"
+        },
+        {
+          "name": "FEEDBACK_LIMITER",
+          "namespace_id": "2719081",
+          "simple": {
+            "limit": 5,
+            "period": 60
+          },
+          "type": "ratelimit"
+        },
+        {
+          "name": "FEEDBACK_TO_EMAIL",
+          "text": "support@waddlewars.io",
+          "type": "plain_text"
+        },
+        {
+          "dataset": "waddle_wars_game_events",
+          "name": "GAME_EVENTS",
+          "type": "analytics_engine"
+        },
+        {
+          "environment": "production",
+          "name": "LEADERBOARD",
+          "service": "waddle-wars-leaderboard",
+          "type": "service"
+        },
+        {
+          "name": "SES_FROM_EMAIL",
+          "text": "support@waddlewars.io",
+          "type": "plain_text"
+        },
+        {
+          "bucket_name": "waddle-wars-web",
+          "name": "SITE",
+          "type": "r2_bucket"
+        },
+        {
+          "name": "TELEMETRY_LIMITER",
+          "namespace_id": "2719082",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          },
+          "type": "ratelimit"
+        }
+      ],
+      "compatibility_date": "2026-01-01",
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "redact_query_string": false,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1,
+          "persist": true,
+          "invocation_logs": true
+        },
+        "traces": {
+          "enabled": false,
+          "persist": true,
+          "head_sampling_rate": 1
+        }
+      },
+      "logpush": false
+    },
+    "waddle-wars-leaderboard": {
+      "bindings": [
+        {
+          "name": "ACCOUNT_DELETION_LIMITER",
+          "namespace_id": "2042",
+          "simple": {
+            "limit": 10,
+            "period": 60
+          },
+          "type": "ratelimit"
+        },
+        {
+          "name": "CLERK_ISSUER",
+          "text": "https://stunning-hen-13.clerk.accounts.dev",
+          "type": "plain_text"
+        },
+        {
+          "type": "secret_text",
+          "name": "CLERK_SECRET_KEY"
+        },
+        {
+          "name": "COMMERCE_AUTH_LIMITER",
+          "namespace_id": "2041",
+          "simple": {
+            "limit": 120,
+            "period": 60
+          },
+          "type": "ratelimit"
+        },
+        {
+          "database_id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+          "id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+          "name": "DB",
+          "type": "d1"
+        },
+        {
+          "name": "NATIVE_ACCOUNTS_ENABLED",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "NATIVE_CLERK_ISSUER",
+          "text": "https://clerk.waddlewars.io",
+          "type": "plain_text"
+        },
+        {
+          "type": "secret_text",
+          "name": "NATIVE_CLERK_SECRET_KEY"
+        }
+      ],
+      "compatibility_date": "2026-08-01",
+      "observability": null,
+      "logpush": false
+    }
+  }
+}

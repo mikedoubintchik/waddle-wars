@@ -1,0 +1,20 @@
+{
+  "status": "local_color_correction_complete",
+  "source_fingerprint": "203dd62c52de4f8ec138deb85d9d0e02107e960d6b06bdfc7cac871c38b4bdee",
+  "build": {
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "pack_sha256": "bd387a9f2efeb5b27a5cba133250bdcecd6e2113e2d101ee96e856d0da7a297e",
+    "production_head_sha256": "c966ddafe2b7c6bdb5ec73e7d20a36d5d6640bd8dba4acdf03af3acdca6c94ed",
+    "qa_auth_isolation": "offline_visual_qa",
+    "runtime_audio_driver": "Dummy",
+    "source_fingerprint": "2d7247774427c0cddc5f7a078ce8b44275e147564105ca19e34af92543119893",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277"
+  },
+  "changed_file": "scripts/runner/runner_pickup_reference_art.gd",
+  "color": "#ffc13d",
+  "blend": "alpha mix, preserving gold against blue ice",
+  "checks_passed": 166,
+  "visuals": "6 actual pickup views desktop/phone plus3 motion clips; only changed pickup views compared",
+  "release_status": "Not deployed; full catalogue not refreshed for this narrow local review",
+  "cleanup": "All own batches complete. Prior guarded cache retirement remains blocked; no deletion retry without new evidence."
+}

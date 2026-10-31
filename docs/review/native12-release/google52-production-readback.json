@@ -1,0 +1,18 @@
+{
+  "track": "production",
+  "releases": [
+    {
+      "name": "1.2.0 (52)",
+      "versionCodes": [
+        "52"
+      ],
+      "releaseNotes": [
+        {
+          "language": "en-US",
+          "text": "A fresh look for your next run! Explore updated ice, snowy scenery, obstacles and animated power-ups. A clearer Avalanche Danger meter helps you read the chase. Learn lane changes, jumps and slides with contextual practice, and take on refreshed Daily Trail routes and challenge pacing."
+        }
+      ],
+      "status": "completed"
+    }
+  ]
+}

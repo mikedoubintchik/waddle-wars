@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-25T01:08:46.703729+00:00",
+  "owner_request": "Do a few useful gaming comments following conversation-first karma strategy.",
+  "comments": [
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox3o/comment/19rlxdanazttt/",
+      "topic": "204Snake undo and narrow-corridor route planning",
+      "copy": "Does this have undo? With the snake filling those narrow corridors, I’d want to try a route without restarting the whole puzzle.",
+      "observation": "Watched embedded overview, including2-valued blocks, snake route and narrow grid corridors around0:34 andlater.",
+      "proof": "qa_shots/marketing-pilot/204snake-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:08:46.703729+00:00",
+      "community": "IndieDev",
+      "promotional": false,
+      "contains_game_links": false,
+      "followup": "Await genuine author reply; do not post another comment just to bump thread."
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeoq77/comment/19rlxf1yechia/",
+      "topic": "Character mocap foot-contact testing",
+      "copy": "A faint floor grid would make the foot contact easier to judge. Against the plain white floor, it’s hard to tell whether the toes stay planted during the crouch.",
+      "observation": "Watched crossposted character motion; white floor, standing/side-step and kneeling poses inspected.",
+      "proof": "qa_shots/marketing-pilot/animation-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:08:46.703729+00:00",
+      "community": "IndieDev",
+      "promotional": false,
+      "contains_game_links": false,
+      "followup": "Await genuine author reply; do not post another comment just to bump thread."
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xeox9q/comment/19rlxgqql5lq8/",
+      "topic": "Wisp-card probability frequency",
+      "copy": "Is the +0.5% on the wisp card per tile, per turn or per run? Putting that next to the number would make the upgrade easier to judge.",
+      "observation": "Watched embedded launch trailer, island scene around0:17 and card screen around0:30 showing+0.5% chance at finding Hidden Wisps.",
+      "proof": "qa_shots/marketing-pilot/wisp-card-comment-20261024.png",
+      "verified": true,
+      "verified_at": "2026-10-25T01:08:46.703729+00:00",
+      "community": "IndieDev",
+      "promotional": false,
+      "contains_game_links": false,
+      "followup": "Await genuine author reply; do not post another comment just to bump thread."
+    }
+  ],
+  "karma_after": {
+    "post": 1,
+    "comment": 0,
+    "total": 1,
+    "source": "Authenticated old Reddit profile sidebar"
+  },
+  "scope": "No promotions, Waddle Wars links, vote requests, fabricated play experience or unrelated-topic comments.",
+  "next": "Respond to actual replies on these exact threads; no unchanged polling or filler replies.",
+  "preservation": "Three unique public comment proof screenshots retained locally; no build/encode batch or cleanup intermediate created."
+}

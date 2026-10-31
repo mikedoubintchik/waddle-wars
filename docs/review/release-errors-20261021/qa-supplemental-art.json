@@ -1,0 +1,128 @@
+{
+  "assignment_id": "WW-REL-QA-SUPPLEMENTAL-ART",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T15:02:36.007797+00:00",
+  "status": "implementation_and_static_review_complete_engine_and_capture_validation_pending",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_bridge.gd",
+      "sha256": "454f3989adb43fd83ddc7c70893e66f6df8a3357f7a2573b60f57fc1aad3d05c",
+      "before_sha256": "348541e61a8c18d695d7fa8e2ebfdaccd3b06893b961522250e29c2dcc27c554"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/chrome_reference_bridge_test.gd",
+      "sha256": "a07a9604736119e3ef8158700eb6db91d640cfc938df3f63075bd3b368cf1531",
+      "before_sha256": "34cc80848a967ee5237b83c389d78a72a87b4b5d8db79c9903c6b789997fee4f"
+    }
+  ],
+  "optional_routes": [
+    {
+      "name": "leaderboard_populated",
+      "shipping_scene": "res://scenes/menus/leaderboard.tscn",
+      "recipe": "Existing board._receive with4 deterministic entries:3 guest rows and own rank4. Serial advanced before population so pending offline failure cannot erase staged rows. No direct network call/submission in fixture.",
+      "asset": "res://assets/art/ui/menu/base_guest_icon_exact_v1.webp",
+      "evidence": "snapshot.supplemental_art_fixture records actual constructed guest_rows count3, own_rank4, source asset, offline/synthetic/save-restoration flags."
+    },
+    {
+      "name": "achievement_toast",
+      "shipping_scene": "Game.SCENE_RUNNER (resolved by existing production constant)",
+      "recipe": "Actual RunnerGame startup/presentation and2.25s movement; no synthetic power grants. Pause real scene, then attach SceneRouter._make_achievement_toast and call _place_achievement_toast with real HUD. Hold owned toast still; no achievement grant or fade claim.",
+      "asset": "res://assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp",
+      "evidence": "snapshot.supplemental_art_fixture identifies synthetic name, exact source asset, achievement_granted=false and hold_visible_still=true."
+    }
+  ],
+  "historical_mode_select": {
+    "route_retained": true,
+    "requested_scene": "res://scenes/menus/mode_select.tscn",
+    "production_guard": "SceneRouter.release_scene_destination",
+    "behavior": "Resolve guarded destination before routing and waiting; when redirected, show actual Home and restore its home panel.",
+    "evidence_label": "Deferred Race unavailable in release; redirected Home",
+    "snapshot": "route_redirect requested_scene/actual_scene, release_guard_honored=true, deferred_race_art_rendered=false",
+    "scope": "No Race picture fabricated, no excluded art reintroduced, no force-release guard disabled. Existing67-page gallery/catalogue files untouched; new states are optional only."
+  },
+  "isolation_and_restoration": {
+    "entry_requirements": [
+      "Existing localhost+exact-token bridge gate",
+      "Existing offline transport/auth fence: remote_connections_allowed=false and signedIn=false",
+      "application/config/use_custom_user_dir=true",
+      "custom_user_dir_name starts waddle-chrome-reference-"
+    ],
+    "save_scope": "Back up full isolated SaveManager.data and Game mode/course/daily context before optional state; restore after stopping old staged runner progression. Persist restored save before return. No real profile copied.",
+    "cleanup_paths": [
+      "request_route",
+      "_fail",
+      "stop",
+      "_exit_tree"
+    ],
+    "release_behavior": "Remove fixture-owned toast/board visuals on release while retaining full save-restoration obligation until route/error/stop/exit.",
+    "board_exit": "Clear synthetic rows using real unavailable response after restoring save data; invalidate pending prior response serial.",
+    "toast_exit": "Free only fixture-owned toast; production placement exit hook disconnects HUD bounds listeners.",
+    "runner_reuse": "Restoration stops old runner progression and marks next runner stage for real restart."
+  },
+  "test_coverage_added": {
+    "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/chrome_reference_bridge_test.gd",
+    "new_assertion_calls": 23,
+    "cases": [
+      "Exact optional route names and disabled gate",
+      "Offline fence and ordinary-profile denial",
+      "Real populated board guest artwork and own row",
+      "Stale response rejection",
+      "Next-route full-save and board restoration",
+      "Real toast panel source and name; no grant",
+      "Visual release preserves restoration obligation",
+      "Error restores save/mode/course/daily context",
+      "Bridge exit restores save",
+      "Forced release guard resolves historicalmode_select toHome with honest label",
+      "Ordinary runner destination unchanged"
+    ],
+    "executed": false,
+    "reason": "Assignment prohibits engines/UI/builds. Root owns affected game-test execution and final browser capture."
+  },
+  "local_checks": [
+    {
+      "check": "Unique top-level function names in both edited GDScript files",
+      "status": "PASS"
+    },
+    {
+      "check": "Save restoration hooks present on next route, error, stop and bridge exit",
+      "status": "PASS"
+    },
+    {
+      "check": "Race release destination resolved before scene equality/wait checks",
+      "status": "PASS"
+    },
+    {
+      "check": "Exact deferred-Race label retained; bridge does not set/disable force_release_content_scope",
+      "status": "PASS"
+    },
+    {
+      "check": "git diff --check for both assigned source files",
+      "status": "PASS"
+    }
+  ],
+  "not_claimed": [
+    "GDScript engine parse/test pass",
+    "Rendered desktop/mobile acceptance of two new states",
+    "Production-ready promotion of two assets",
+    "Global performance/native/device/package closure"
+  ],
+  "next_root_actions": [
+    "Run existing affected chrome_reference_bridge game checks on frozen files.",
+    "Final isolated release-filtered QA export and four supplemental originals: desktop/mobile leaderboard_populated and achievement_toast.",
+    "Inspect originals/references and preserve exact source/build/sidecar hashes before accepting remaining2art records.",
+    "Retain historical mode_select page with actual redirectedHome original and explicit deferred label."
+  ],
+  "writes_scope": {
+    "only_runtime_source_files": [
+      "tools/qa/chrome_reference_bridge.gd",
+      "tests/chrome_reference_bridge_test.gd"
+    ],
+    "only_report": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/qa-supplemental-art.json",
+    "engine_ui_build_network_actions": false,
+    "media_edits": false,
+    "runtime_game_edits": false,
+    "readiness_edits": false,
+    "cleanup": false
+  }
+}

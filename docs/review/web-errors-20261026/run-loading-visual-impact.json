@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "description": "Development audit: scheduling only. Exact same geometry/material queues, original visibility restoration, camera checks and final settle; no assets/layout/style/content edits. Focused browser startup/final rendering checks remain required. Existing iteration default mapping conservatively requests134views and is not rewritten or accepted. A future release may start with this reviewed nonvisual mapping and source pins after focused behavior acceptance.",
+  "source_pins": {
+    "scripts/utilities/initial_visual_warmup.gd": "e7393270a0dbb67057df5b072632473126b4bdb927e2dfcf72408ab4145431f2",
+    "scripts/utilities/shader_warmup.gd": "c7258b0c99990598de263b775e667b08b5432a3798159229fc3e828f3b66cb68",
+    "scripts/utilities/scene_router.gd": "ee448ef5f0275091e5c9d7958018c769794d22283d21375495c5ed7a1b74891e",
+    "web/loading_scheduler.js": "3b160cc2ecc566d1ae3c8fd423d936d15c0c818ce6c19c03ff123650d0754532",
+    "export_presets.cfg": "92ce3bd377ac6ed508430e768f22e01ee5a42d4207da62007a989ae264b238c0",
+    "data/art/release_scope.json": "9444512fe989771dea1ba8b6297e4002b927f56433556e57e952a8de4837edcb"
+  },
+  "rules": [
+    {
+      "paths": [
+        "scripts/utilities/initial_visual_warmup.gd"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    },
+    {
+      "paths": [
+        "scripts/utilities/shader_warmup.gd"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    },
+    {
+      "paths": [
+        "scripts/utilities/scene_router.gd"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    },
+    {
+      "paths": [
+        "web/loading_scheduler.js"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    },
+    {
+      "paths": [
+        "export_presets.cfg"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    },
+    {
+      "paths": [
+        "data/art/release_scope.json"
+      ],
+      "routes": [],
+      "reason": "Exact scheduling-only delta; preserved visual inventory and final presentation. Browser behavior evidence separately required."
+    }
+  ]
+}

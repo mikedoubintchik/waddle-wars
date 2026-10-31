@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "replay12-integration-start",
+  "status": "cleanup_complete",
+  "plan_identity": "86c522dd20cd675432d257e0d0170424566ee0675c247d5c1b2f9efe55121731",
+  "operations": [],
+  "available_bytes_before": 46743007232,
+  "utc": "2026-10-26T18:06:03.805320+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 46743003136,
+  "actual_available_change_bytes": -4096,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Metadata-only new-turn snapshot; prior unaccepted runtime changes carried from accepted release.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

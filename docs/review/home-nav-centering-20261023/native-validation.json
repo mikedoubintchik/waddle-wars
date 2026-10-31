@@ -1,0 +1,186 @@
+{
+  "source_sha256": "6cb376685fc06627956fa5bfc003dee4a22857a2b410faf29ea06f8fa5f4d13f",
+  "required_scoped_checks": [
+    {
+      "case": "home_missions_fidelity",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[home-missions] 390/390 checks passed; 0 captures"
+      ],
+      "seconds": 2.94
+    },
+    {
+      "case": "phone_safe_header",
+      "exit_code": 0,
+      "pass": true,
+      "errors": [],
+      "summary": [
+        "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+        "[phone-safe-header] 500/500 passed"
+      ],
+      "seconds": 11.75
+    }
+  ],
+  "scoped_assertions_passed": 890,
+  "scoped_failures": 0,
+  "skipped": 0,
+  "ancillary_preexisting_failures": [
+    {
+      "case": "cosmetic_target_ui",
+      "current": {
+        "case": "cosmetic_target_ui",
+        "exit_code": 1,
+        "pass": false,
+        "errors": [
+          "ERROR: [cosmetic-target-ui] daily heading and target retain readable game display hierarchy",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible",
+          "ERROR: [cosmetic-target-ui] daily heading and target retain readable game display hierarchy",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible"
+        ],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:96)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:96)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "[cosmetic-target-ui] 358 passed, 8 failed",
+          "   at: cleanup (core/object/object.cpp:2536)",
+          "   at: clear (core/io/resource.cpp:822)"
+        ],
+        "seconds": 3.51
+      },
+      "baseline": {
+        "case": "cosmetic_target_ui",
+        "exit_code": 1,
+        "pass": false,
+        "errors": [
+          "ERROR: [cosmetic-target-ui] daily heading and target retain readable game display hierarchy",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible",
+          "ERROR: [cosmetic-target-ui] daily heading and target retain readable game display hierarchy",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible",
+          "ERROR: [cosmetic-target-ui] daily retry retains objective and explicit action",
+          "ERROR: [cosmetic-target-ui] daily completion remains replayable with full rules accessible"
+        ],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:96)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:96)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:158)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] check (res://tests/cosmetic_target_ui_test.gd:283)",
+          "       [1] check_home (res://tests/cosmetic_target_ui_test.gd:162)",
+          "       [2] frames (res://tests/cosmetic_target_ui_test.gd:276)",
+          "[cosmetic-target-ui] 358 passed, 8 failed",
+          "   at: cleanup (core/object/object.cpp:2536)",
+          "   at: clear (core/io/resource.cpp:822)"
+        ],
+        "seconds": 3.54
+      }
+    },
+    {
+      "case": "runner_repeat_menu",
+      "current": {
+        "case": "runner_repeat_menu",
+        "exit_code": 1,
+        "pass": false,
+        "errors": [
+          "ERROR: [runner-repeat-menu] all six previously truncated names checked"
+        ],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] _expect (res://tests/runner_repeat_menu_test.gd:248)",
+          "       [1] _wardrobe_names (res://tests/runner_repeat_menu_test.gd:234)",
+          "       [2] _wait_layout (res://tests/runner_repeat_menu_test.gd:241)",
+          "[runner-repeat-menu] DONE: 220 passed, 1 failed",
+          "   at: cleanup (core/object/object.cpp:2536)",
+          "   at: clear (core/io/resource.cpp:822)"
+        ],
+        "seconds": 4.66
+      },
+      "baseline": {
+        "case": "runner_repeat_menu",
+        "exit_code": 1,
+        "pass": false,
+        "errors": [
+          "ERROR: [runner-repeat-menu] all six previously truncated names checked"
+        ],
+        "summary": [
+          "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org",
+          "   at: push_error (core/variant/variant_utility.cpp:1023)",
+          "       [0] _expect (res://tests/runner_repeat_menu_test.gd:248)",
+          "       [1] _wardrobe_names (res://tests/runner_repeat_menu_test.gd:234)",
+          "       [2] _wait_layout (res://tests/runner_repeat_menu_test.gd:241)",
+          "[runner-repeat-menu] DONE: 220 passed, 1 failed",
+          "   at: cleanup (core/object/object.cpp:2536)",
+          "   at: clear (core/io/resource.cpp:822)"
+        ],
+        "seconds": 4.59
+      }
+    }
+  ],
+  "disposition": "Alignment and safe-area checks pass. Broader Daily wording/type-size and wardrobe-name fixtures fail identically before correction. No assertion weakened; no full pre-push acceptance or deployment.",
+  "test_source_changes": []
+}

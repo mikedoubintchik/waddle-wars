@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-19T19:59:33.171138+00:00",
+  "files": [
+    {
+      "path": "docs/review/visual-archive/2026-10-17-preservation-before-cleanup.json",
+      "sha256": "dcb649ccbad2a5adaaba21b4287b70f3784958f0926de332593f2ed0b9627d64",
+      "action": "copy missing preservation receipt; original retained"
+    },
+    {
+      "path": "docs/review/visual-archive/2026-10-17-storage-cleanup-and-preservation.json",
+      "sha256": "29bf98c9b0f2eef8ca9c4550ca9a0fe9a10655d3eb6cbcd313e9dea797399a38",
+      "action": "copy missing preservation receipt; original retained"
+    }
+  ]
+}

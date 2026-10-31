@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-IOS-METAL-PREFLIGHT",
+  "revision": 1,
+  "reviewer": "/root/release_import",
+  "at_utc": "2026-10-21T14:24:31.024178+00:00",
+  "status": "preflight_verified_clone_link_held_by_coordinator",
+  "candidate_native_source_sha256": "63e41e3a82f201a5c114daeea92113fdbe48cce195796593777999e7d0bbb79a",
+  "candidate_runtime_sha256": "5c08b27c49ef0e70921e8a48a2489d5166115ffb5325488c0dd06cdabd4f248d",
+  "candidate_role": "r6 exact current production game resources; ordinary native guest-run/art observations only. Final successor acceptance is separate if art conformance changes source.",
+  "plan": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-art-plan.json",
+    "bytes": 12206,
+    "sha256": "b9200f3989f073713fe2a700031b842d941f07ac721180c38cf7a619bb7388eb"
+  },
+  "preflight": {
+    "export_artifacts_verified": 42,
+    "pck_sha256": "2094688c6031ea497449d5c4b09df32f110147a9f0d7fc030d707cb539b08ec7",
+    "signing_identity_present": true,
+    "profile_certificate_bundle_host_compatible": true,
+    "profile_uuid": "871d2179-f886-4f79-9056-ab6db2c3b7ec",
+    "special_export_entitlements": {},
+    "remote_provisioning_required": false,
+    "derivative_not_created": true
+  },
+  "storage": {
+    "cheap_free_bytes": 14590803968,
+    "threshold_bytes": 15000000000,
+    "cleanup_executed": false,
+    "bounded_option": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-load-diagnosis/renderer-cache-option.json",
+      "bytes": 702161,
+      "sha256": "579ac8597ca1ed68c1eeba58c6a590812d6e998fc411057d19cb6a68dd7c7483"
+    },
+    "option_logical_bytes": 463024321,
+    "option_allocated_bytes": 464523264,
+    "apfs_reclaim_guaranteed": false,
+    "retained_warm_platform_caches": "Android r2 .godot + Gradle caches; iOS r4 .godot",
+    "preserve": "All source, sidecars, signed/unsigned release artifacts, originals/media, saves, receipts/logs; unmapped import metadata retained."
+  },
+  "coordinator_hold": "Do not clone/link until source/reachability scope resolves and coordinator clears space. Avoid predecessor build solely to review hidden race art; GameConfig.RACE_VISIBLE_IN_MVP=false.",
+  "actual_build": {
+    "started": false,
+    "exit_code": null,
+    "static_link_verification": "pending build",
+    "launched": false,
+    "native_runtime_acceptance": false
+  },
+  "checks_not_claimed": [
+    "Gameplay",
+    "retry",
+    "local-save/relaunch",
+    "no-payment-entry",
+    "native account acceptance",
+    "physical-phone performance",
+    "billing"
+  ],
+  "ownership": {
+    "native_linker": "/root/release_import",
+    "UI": "coordinator",
+    "cleanup": "coordinator",
+    "engine_import_export": "not granted",
+    "status": "waiting_for_explicit_coordinator_scope_and_space_clear"
+  },
+  "changed_files": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/ios-native-art-plan.json",
+    "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/ios-native-art-preflight.json"
+  ],
+  "resources_started": []
+}

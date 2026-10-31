@@ -1,0 +1,855 @@
+{
+  "checked_at": "2026-10-26T17:09:31.100892+00:00",
+  "status": "review_ready",
+  "outputs": [
+    {
+      "title": "01-Should-have-stayed-right",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/01-Should-have-stayed-right.mp4",
+      "duration_seconds": 11.7,
+      "sha256": "c6c191cc69b658b1665d1b11c4630ac9c57bcacc266716755793984e3cf2a8ab",
+      "parts": [
+        {
+          "take": "daily-slide",
+          "frames": [
+            1320,
+            1560
+          ],
+          "caption": "I should have stayed right.",
+          "speed_multiplier": 1,
+          "duration": 3.9997398853302
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1560,
+            1810
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 4.184000015258789
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1560,
+            1690
+          ],
+          "caption": "Replay: yep. That lane.",
+          "speed_multiplier": 1.6,
+          "duration": 3.493494415283203
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "02-One-heart-left",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/02-One-heart-left.mp4",
+      "duration_seconds": 11.733334,
+      "sha256": "bf2e6f31a85d11a544f172f4b4864ad5da7b0ea1bf1484c0cc7934e92673a837",
+      "parts": [
+        {
+          "take": "daily",
+          "frames": [
+            1700,
+            1880
+          ],
+          "caption": "One heart left.",
+          "speed_multiplier": 1,
+          "duration": 3.001991033554077
+        },
+        {
+          "take": "daily",
+          "frames": [
+            1882,
+            2230
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 5.858942985534668
+        },
+        {
+          "take": "daily",
+          "frames": [
+            2230,
+            2400
+          ],
+          "caption": "So close.",
+          "speed_multiplier": 1,
+          "duration": 2.8666038513183594
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "03-Left-middle-or-right",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/03-Left-middle-or-right.mp4",
+      "duration_seconds": 9.2,
+      "sha256": "2d9d3f01f8a572efcb498e9d11f75ac39378689461d40e401ae375e55b5b5481",
+      "parts": [
+        {
+          "take": "daily-slide",
+          "frames": [
+            1380,
+            1500
+          ],
+          "caption": "Left, middle, or right?",
+          "speed_multiplier": 1,
+          "duration": 2.0004091262817383
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1500,
+            1501
+          ],
+          "caption": "Pick a lane.",
+          "speed_multiplier": 120,
+          "duration": 2.017679214477539
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1501,
+            1810
+          ],
+          "caption": "I picked badly.",
+          "speed_multiplier": 1,
+          "duration": 5.167136907577515
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "04-Finally-got-it",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/04-Finally-got-it.mp4",
+      "duration_seconds": 13.400001,
+      "sha256": "b608a30b6760c5bd3f6c1589ebd55136ee452e40622a41c9646a3521f750ad10",
+      "parts": [
+        {
+          "take": "daily",
+          "frames": [
+            1940,
+            2180
+          ],
+          "caption": "Too late.",
+          "speed_multiplier": 1,
+          "duration": 4.059608221054077
+        },
+        {
+          "take": "daily-third",
+          "frames": [
+            1770,
+            1990
+          ],
+          "caption": "Still too late.",
+          "speed_multiplier": 1,
+          "duration": 3.964601993560791
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1990,
+            2300
+          ],
+          "caption": "Finally.",
+          "speed_multiplier": 1,
+          "duration": 5.350719928741455
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "05-No-fish-challenge",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/05-No-fish-challenge.mp4",
+      "duration_seconds": 7.433332999999999,
+      "sha256": "7fa5cdc7055978fe84c9a9860be8162fbeeb9a1b72554fed951bc113902a7dfc",
+      "parts": [
+        {
+          "take": "daily-clean",
+          "frames": [
+            30,
+            270
+          ],
+          "caption": "Do not collect any fish.",
+          "speed_multiplier": 1,
+          "duration": 4.084366083145142
+        },
+        {
+          "take": "daily-clean",
+          "frames": [
+            270,
+            450
+          ],
+          "caption": "Well, that was quick.",
+          "speed_multiplier": 1,
+          "duration": 3.3192198276519775
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "06-That-slide",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/06-That-slide.mp4",
+      "duration_seconds": 8.266667,
+      "sha256": "2d9cc820896fa3b47e559078feebe2865bf823e0e820f1cd4f64760ca278b164",
+      "parts": [
+        {
+          "take": "daily-slide",
+          "frames": [
+            2030,
+            2280
+          ],
+          "caption": "That slide though.",
+          "speed_multiplier": 1,
+          "duration": 4.350974798202515
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            2120,
+            2250
+          ],
+          "caption": "Slow replay",
+          "speed_multiplier": 1.8,
+          "duration": 3.8980582237243664
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "07-703-metres",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/07-703-metres.mp4",
+      "duration_seconds": 7.733333,
+      "sha256": "a30092e07186cceee862b8065f45fd014fb11a81dfcc440a699401f418574e2f",
+      "parts": [
+        {
+          "take": "run02",
+          "frames": [
+            630,
+            960
+          ],
+          "caption": "703 metres. Then this.",
+          "speed_multiplier": 1,
+          "duration": 5.896981954574585
+        },
+        {
+          "take": "run02",
+          "frames": [
+            970,
+            1080
+          ],
+          "caption": "One more run?",
+          "speed_multiplier": 1,
+          "duration": 1.8311209678649902
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "08-Getting-ready",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/08-Getting-ready.mp4",
+      "duration_seconds": 11.266668,
+      "sha256": "f913f6b806609973713fc301e35b47bb038a57d3cae00175db646dc192e8fb18",
+      "parts": [
+        {
+          "take": "menu",
+          "frames": [
+            275,
+            362
+          ],
+          "caption": "Getting ready to cause trouble.",
+          "speed_multiplier": 1,
+          "duration": 1.450942039489746
+        },
+        {
+          "take": "menu",
+          "frames": [
+            390,
+            514
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 2.066287040710449
+        },
+        {
+          "take": "menu",
+          "frames": [
+            540,
+            663
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 2.0513498783111572
+        },
+        {
+          "take": "menu",
+          "frames": [
+            680,
+            750
+          ],
+          "caption": "This one.",
+          "speed_multiplier": 1,
+          "duration": 1.1671481132507324
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            30,
+            300
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 4.499444007873535
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "09-One-more-mission",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/09-One-more-mission.mp4",
+      "duration_seconds": 11.333334,
+      "sha256": "56dd982c964037c33e0d4ca9b7b3a154080aaefd83579803ba4b8f96b8a34ba2",
+      "parts": [
+        {
+          "take": "menu",
+          "frames": [
+            870,
+            993
+          ],
+          "caption": "One more mission.",
+          "speed_multiplier": 1,
+          "duration": 2.050095574061076
+        },
+        {
+          "take": "run03",
+          "frames": [
+            600,
+            825
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 3.7541890144348145
+        },
+        {
+          "take": "run03",
+          "frames": [
+            828,
+            1150
+          ],
+          "caption": "Board complete. +35 fish. +120 XP.",
+          "speed_multiplier": 1,
+          "duration": 5.483551025390625
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "10-Todays-trail",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/10-Todays-trail.mp4",
+      "duration_seconds": 16.866668,
+      "sha256": "672935ecc196bdf8184a491fd252d8b046fc4ed4e069364d895ed3c6cdae794d",
+      "parts": [
+        {
+          "take": "daily",
+          "frames": [
+            0,
+            88
+          ],
+          "caption": "Today\u2019s trail.",
+          "speed_multiplier": 1,
+          "duration": 1.4649848937988281
+        },
+        {
+          "take": "daily",
+          "frames": [
+            650,
+            1050
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 6.683193922042847
+        },
+        {
+          "take": "daily",
+          "frames": [
+            1882,
+            2230
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 5.858942985534668
+        },
+        {
+          "take": "daily",
+          "frames": [
+            2230,
+            2400
+          ],
+          "caption": "558 metres. Try again?",
+          "speed_multiplier": 1,
+          "duration": 2.8666038513183594
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "11-Title-to-trouble",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/11-Title-to-trouble.mp4",
+      "duration_seconds": 12.666666999999999,
+      "sha256": "e40cbc42ec68a4b48a2916afb66946ed50aa6232e25ae2a51230847b3f80f9ed",
+      "parts": [
+        {
+          "take": "daily",
+          "frames": [
+            100,
+            200
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 1.9679319858551025
+        },
+        {
+          "take": "menu",
+          "frames": [
+            0,
+            150
+          ],
+          "caption": "Looks peaceful.",
+          "speed_multiplier": 1,
+          "duration": 2.497614860534668
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1320,
+            1810
+          ],
+          "caption": "Give it a minute.",
+          "speed_multiplier": 1,
+          "duration": 8.18373990058899
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "12-Beat-the-last-run",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/12-Beat-the-last-run.mp4",
+      "duration_seconds": 11.466667,
+      "sha256": "afb35d2f3ff7092946ec89ac85e1718bc26cd1fc7da6c10bc34e8b6288abeae4",
+      "parts": [
+        {
+          "take": "daily-retry",
+          "frames": [
+            1710,
+            1830
+          ],
+          "caption": "Last run: 1,849.",
+          "speed_multiplier": 1,
+          "duration": 2.0001559257507324
+        },
+        {
+          "take": "daily-third",
+          "frames": [
+            1150,
+            1570
+          ],
+          "caption": "One more try.",
+          "speed_multiplier": 1,
+          "duration": 7.097926139831543
+        },
+        {
+          "take": "daily-third",
+          "frames": [
+            1900,
+            2037
+          ],
+          "caption": "2,133. A little better.",
+          "speed_multiplier": 1,
+          "duration": 2.3822627226511637
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "Trailer-portrait",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-portrait.mp4",
+      "duration_seconds": 31.8,
+      "sha256": "a6df3ce6331cf724c7171a34f679d7c85abbffc028fe4bf899e3f5317ac5b479",
+      "parts": [
+        {
+          "take": "daily-slide",
+          "frames": [
+            2090,
+            2270
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 3.1819260120391846
+        },
+        {
+          "take": "daily",
+          "frames": [
+            110,
+            170
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 1.2350380420684814
+        },
+        {
+          "take": "menu",
+          "frames": [
+            30,
+            120
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 1.4991798400878906
+        },
+        {
+          "take": "menu",
+          "frames": [
+            390,
+            510
+          ],
+          "caption": "Pick your penguin.",
+          "speed_multiplier": 1,
+          "duration": 2.0004329681396484
+        },
+        {
+          "take": "menu",
+          "frames": [
+            540,
+            650
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 1.8345749378204346
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            120,
+            360
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 3.999886989593506
+        },
+        {
+          "take": "daily",
+          "frames": [
+            760,
+            940
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 3.001433849334717
+        },
+        {
+          "take": "run03",
+          "frames": [
+            720,
+            825
+          ],
+          "caption": "One more mission.",
+          "speed_multiplier": 1,
+          "duration": 1.752030849456787
+        },
+        {
+          "take": "daily",
+          "frames": [
+            0,
+            87
+          ],
+          "caption": "A new daily trail.",
+          "speed_multiplier": 1,
+          "duration": 1.4470949172973633
+        },
+        {
+          "take": "daily-slide",
+          "frames": [
+            1810,
+            2300
+          ],
+          "caption": "Stay ahead of the avalanche.",
+          "speed_multiplier": 1,
+          "duration": 8.35177206993103
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    },
+    {
+      "title": "Trailer-landscape",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-landscape.mp4",
+      "duration_seconds": 34.666667,
+      "sha256": "ab32962962dfd02a5b5dc2f538533769806fe5d7c429fe0f22c1e203dfa6641c",
+      "parts": [
+        {
+          "take": "landscape-run",
+          "frames": [
+            750,
+            900
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 4.126815589269002
+        },
+        {
+          "take": "landscape-run",
+          "frames": [
+            30,
+            75
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 2.0527358214060465
+        },
+        {
+          "take": "landscape-menu",
+          "frames": [
+            0,
+            140
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 2.3625540733337402
+        },
+        {
+          "take": "landscape-menu",
+          "frames": [
+            280,
+            430
+          ],
+          "caption": "Pick your penguin.",
+          "speed_multiplier": 1,
+          "duration": 3.483354091644287
+        },
+        {
+          "take": "landscape-menu",
+          "frames": [
+            440,
+            520
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 1.9521141052246094
+        },
+        {
+          "take": "landscape-run",
+          "frames": [
+            530,
+            740
+          ],
+          "caption": "",
+          "speed_multiplier": 1,
+          "duration": 5.485136985778809
+        },
+        {
+          "take": "landscape-menu",
+          "frames": [
+            570,
+            637
+          ],
+          "caption": "One more mission.",
+          "speed_multiplier": 1,
+          "duration": 1.7993786493937174
+        },
+        {
+          "take": "landscape-run",
+          "frames": [
+            950,
+            1355
+          ],
+          "caption": "Stay ahead of the avalanche.",
+          "speed_multiplier": 1,
+          "duration": 9.819881041844688
+        }
+      ],
+      "music": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "audio_note": "Edited soundtrack from game music; screencast has no live audio.",
+      "status": "review_ready",
+      "source_build": "web-20261026-ea95fe39d2c4",
+      "publication_status": "not_published"
+    }
+  ],
+  "sources": [
+    {
+      "take": "daily-long",
+      "frames": 2614,
+      "bytes": 359801412,
+      "manifest_sha256": "387522459c1ec0b85a7f5f48db26ea476a64947dbf98edce5f11069972de09d6",
+      "timing_sha256": "fb9f78eacc83fa28632282bfaa3ac5a5ad007f3eb0e7b2bb5967faf23a7d588c"
+    },
+    {
+      "take": "daily-clean",
+      "frames": 2115,
+      "bytes": 295396641,
+      "manifest_sha256": "43606761300327b2c82eeeedcb2b76b0e69a235b5cdcdece70a4158785cf62e7",
+      "timing_sha256": "ebcfed55032128730227d7b53e2cc4a23cf20e4c15922b26537f6af8cea282b8"
+    },
+    {
+      "take": "run01",
+      "frames": 1361,
+      "bytes": 192277754,
+      "manifest_sha256": "60ac4bae0b35077cc56972b6cdabcbd4a820fec7ba555ced073059562480d64a",
+      "timing_sha256": "cd62b1d4a18e81dd922d50f19872a72fafaac2b1a7b10085e4f4b91d0dc51465"
+    },
+    {
+      "take": "daily",
+      "frames": 2415,
+      "bytes": 344812242,
+      "manifest_sha256": "55f869f86dee621f812fda6ad4c176bd7b5e4e4bde8fd5b68f8f404295fb0399",
+      "timing_sha256": "641c3979930d93368e76178ecc639ad603348054aa1e95c1f4b5b49dcf23e051"
+    },
+    {
+      "take": "landscape-run",
+      "frames": 1716,
+      "bytes": 418865059,
+      "manifest_sha256": "1c974e852e84e64567baa1248e91e4cd303a85e32432e4e4bce9e26bad6d0fa9",
+      "timing_sha256": "120b04d664b0f6f2ff9161d724c007590417f9e23a7cfa7096398e2dae0ebaf7"
+    },
+    {
+      "take": "daily-third",
+      "frames": 2037,
+      "bytes": 279393771,
+      "manifest_sha256": "8684120cb6bbf35e37e7d660f5a0cadad9fa851689f3488d7d81e75d781495f4",
+      "timing_sha256": "e95dc5ded2d830b5fb8bb0f4c335be16337000eb012739394b7b3dd187b5c976"
+    },
+    {
+      "take": "slide-attempt",
+      "frames": 2158,
+      "bytes": 308730598,
+      "manifest_sha256": "c14dc4de5b6cd13a2ba4d2c3ea704b1860d16b1734e033ebe14bbee4d0bfac18",
+      "timing_sha256": "23e49ba73935cb0c2939966f0df7107db2613aed660e5d0ef6af13710c1a5479"
+    },
+    {
+      "take": "menu",
+      "frames": 993,
+      "bytes": 188409494,
+      "manifest_sha256": "07d6c538f350e525563277aae016eb5ebd4cde62d07b462b6ca612f4a3a55565",
+      "timing_sha256": "6fa870ab164b3adab9d91be3c1e018ed5e820f5aa7d4f910759cd72939db33a4"
+    },
+    {
+      "take": "landscape-menu",
+      "frames": 637,
+      "bytes": 195817481,
+      "manifest_sha256": "f4fe57f83a9f2b5dd73fe82bce2aed5cb741f4eada5401369295052b8a650b59",
+      "timing_sha256": "a202dd3736b4e547803b06c045f60817cb3cfc9d9f6531d62c7c2bfb56dc5494"
+    },
+    {
+      "take": "daily-slide",
+      "frames": 2610,
+      "bytes": 363943734,
+      "manifest_sha256": "87736bdad58b46e50b3e76a5b4bb4b6e93643e37e5dc48c9005968352fdbe68b",
+      "timing_sha256": "8a9fc356190c45fb263b60596b78fa93867412e3be5bc96b0a0e68f2b104ed92"
+    },
+    {
+      "take": "run02",
+      "frames": 1082,
+      "bytes": 149857403,
+      "manifest_sha256": "8ba53fc712e70e57a5af82a1654ab7bba58c0164ce22305f90cae4ed2017b6aa",
+      "timing_sha256": "d7fdfa4361521bfeef35e021962f953633b0f8be7814c50f81be60f266651863"
+    },
+    {
+      "take": "run03",
+      "frames": 1740,
+      "bytes": 254298606,
+      "manifest_sha256": "b672b645704bfefa696eacefb9ba04e5d147b5d0efb5aee134980b77af052498",
+      "timing_sha256": "ea5251cbef8c0bcff1479edd663e6aed3d9a817b4fd130e8e76d7f22b52fc2fc"
+    },
+    {
+      "take": "daily-retry",
+      "frames": 1833,
+      "bytes": 254917582,
+      "manifest_sha256": "89ee4945761714077dc4ed9fe39c501a5f4b3854f226c14ccbfbe30e5a36ece7",
+      "timing_sha256": "80523cc077564764ad3b2b5a3cf47ccc8ef8396d1fba90e83cd1757441322d8e"
+    }
+  ],
+  "verification": [
+    "Full ffmpeg video/audio decode for all fourteen MP4s",
+    "All fourteen browser video elements readyState 4 with no media errors",
+    "Contact-sheet visual review of every edit; captions moved away from score numbers",
+    "Landscape and portrait trailer browser playback inspected",
+    "Slide mission progress subsequently observed 1/30; actual slide succeeds at 558m"
+  ],
+  "editorial_changes": [
+    "Best-run concept changed to factual 703 metres; no all-time-record claim",
+    "Score improvement compares consecutive 1849 and 2133 attempts, not daily best 3008",
+    "Challenge and some clips shorter than briefs because genuine useful action ends sooner"
+  ],
+  "audio": "Game-owned procedural music, tools/generate_audio.py music_title/music_race; added soundtrack, not live-captured audio",
+  "preservation": "All captured JPEG originals, timing, hashes and recipes retained locally. Drive archival pending; no original deletion.",
+  "gallery": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/index.html",
+  "browser_playback": {
+    "Trailer-landscape": {
+      "ended": true,
+      "currentTime": 34.666667,
+      "error": null
+    },
+    "Trailer-portrait": {
+      "ended": true,
+      "currentTime": 31.8,
+      "error": null
+    }
+  },
+  "cleanup": {
+    "batch_receipt": "video-set-cleanup-20261026.json",
+    "intermediate_receipt": "video-set-intermediate-cleanup-20261026.json",
+    "status": "complete",
+    "actual_intermediate_space_reclaimed_mb": 103.9,
+    "free_gb": 47.09
+  }
+}

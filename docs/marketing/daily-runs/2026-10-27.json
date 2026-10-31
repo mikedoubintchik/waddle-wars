@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-27",
+  "timezone": "America/New_York",
+  "checked_at": "2026-10-27T16:17:40.483870+00:00",
+  "status": "complete",
+  "inbox": {
+    "status": "complete",
+    "evidence": [
+      {
+        "reply_id": "19rqggo8778is",
+        "parent_id": "19rm1zmdgx8md",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqggo8778is/?context=3",
+        "context": "comment replyGame Title: RIFT VOLLEY - free browser ricochet roguelite alpha\n\nfrom Lazycola via /r/playmygame sent 2 hours ago\n\nshow parent\n\nHey, thanks for the specific callout — that kind of detail actually helps a ton. I've since changed the HUD layout so the score/wave/balls strip sits in its own band above the playfield instead of overlapping the bricks. I've only checked this on desktop so far though, so I can't say for sure it's clean on mobile/touch yet. Mind giving it another look and letting me know if it's still overlapping on your end, especially if you're on a phone or tablet?\n\ncontextfull comments (5)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "answered",
+        "next_action": "Monitor substantive new replies only.",
+        "authored_reply": {
+          "id": "19rqm6t17i0gz",
+          "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rqm6t17i0gz/",
+          "parent_id": "19rqggo8778is",
+          "text": "Retested in Chrome on macOS: the HUD is above the bricks now, with the first row fully readable. At a simulated 390px phone width, though, the itch embed stays wider than the screen and cuts off the right side, even after reloading. That looks like an embed-sizing issue rather than the old HUD overlap.",
+          "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/reply-01.png",
+          "verified": true,
+          "date": "2026-10-27",
+          "observed_score": 1,
+          "score_note": "Immediate visible score, not earned karma evidence."
+        },
+        "evidence": [
+          "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-desktop.png",
+          "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/rift-phone-reload.png"
+        ]
+      },
+      {
+        "reply_id": "19rqcv9q93zhe",
+        "parent_id": "19rm1j5sncn6s",
+        "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rqcv9q93zhe/?context=3",
+        "context": "comment replyI added a flag that lets this giant cat claim whole blocks of Prague\n\nfrom Standard-Maybe4791 via /r/gamedevscreens sent 3 hours ago\n\nshow parent\n\nAt the burst! The flag lands, plants itself and goes off about 0.75 s later – everything inside the radius at that moment gets hit. So yes, baiting helicopters into it during the delay is exactly the trick 😼 On Expeditions the radius is 25 % bigger.\n\ncontextfull comments (3)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Answered flag timing question; no unresolved follow-up."
+      },
+      {
+        "reply_id": "19roz7ry5gotd",
+        "parent_id": "19rm004hc97kw",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xempir/free_browser_game_write_your_move_in_an/19roz7ry5gotd/?context=3",
+        "context": "comment replyFree browser game: write your move in an office-politics scenario, an AI judges it\n\nfrom pusco via /r/playmygame sent 21 hours ago\n\nshow parent\n\nYou’re right, that’s a bug in how the judge coaches. It shouldn’t send you to a remark from Laura the scene never gave you. I’m fixing the scene and adding a rule that the advice stays inside the facts. Appreciate you writing it up.\n\ncontextfull comments (6)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Developer acknowledged scenario bug and plans fix; no question."
+      },
+      {
+        "reply_id": "19rov0kzitwua",
+        "parent_id": "19roty654gfb5",
+        "url": "https://old.reddit.com/r/gamedesign/comments/1xg0uey/fake_branching_vs_no_branching/19rov0kzitwua/?context=3",
+        "context": "comment replyFake Branching VS No Branching\n\nfrom not_so_wierd via /r/gamedesign sent 23 hours ago\n\nshow parent\n\nThe Fallout 4 approach.\n\n- Yes\n- Reluctant yes.\n- Sassy yes.\n- [Charisma 8] No, but actually yes.\n\ncontextfull comments (23)reportblock usermark unreadreply",
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "status": "no_reply_needed",
+        "next_action": "Monitor substantive new replies only.",
+        "reason": "Humorous example agreeing with our point; no answer needed."
+      }
+    ],
+    "actions": "Four new gaming replies opened in parent context; one retested and answered; three no reply needed. Authenticated NinjaConsultingLLC; prior boundary reached; unrelated activity excluded. Inbox rechecked after batch, no newer gaming replies.",
+    "next_action": "Monitor two new authored comments; no pending questions."
+  },
+  "promotion": {
+    "status": "complete",
+    "evidence": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/community-checks.json",
+    "candidates": [
+      {
+        "community": "SmallAwesomeGames",
+        "source_urls": [
+          "https://old.reddit.com/r/SmallAwesomeGames/"
+        ],
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "eligibility_evidence": "Live sidebar: submissions restricted to approved users; community unmoderated. Latest visible submissions6years old. No numeric age/karma threshold shown; approval absent. Link flair requested. Account3post+66comment karma,3months. Ledger contains no prior campaign post here. No upload attempted; decisive gate fails before format/composer checks.",
+        "decision": "Ineligible: approval-only posting.",
+        "next_action": "Exclude until restriction changes; no unsolicited modmail."
+      },
+      {
+        "community": "LetsPlayMyGame",
+        "source_urls": [
+          "https://old.reddit.com/r/LetsPlayMyGame/"
+        ],
+        "checked_at": "2026-10-27T16:17:40.483870+00:00",
+        "eligibility_evidence": "Live sidebar explicitly excludes mobile and free browser games despite contradictory recent submissions. Link/selftext forms exist; no numeric karma/age minimum displayed. Account3post+66comment karma,3months. Ledger contains no prior campaign post here. No upload attempted; decisive gate fails before format/composer checks.",
+        "decision": "Ineligible: our platforms excluded.",
+        "next_action": "Do not post unless explicit platform rule changes."
+      }
+    ],
+    "actions": "No publication: two decisive live eligibility failures. Existing published IDs untouched.",
+    "next_action": "Discover replacements; current short now available for eligible audience."
+  },
+  "youtube": {
+    "status": "complete",
+    "evidence": [
+      "Live Studio inventory: qKXDosCgcqY publicOct25,39views; frAdb6St-4E publicOct23,532views; fz0K3TSrS2A unlistedOct24,2views. All0comments.",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261027/short-receipt.json",
+      "docs/ACTIVE_STATE.md"
+    ],
+    "actions": "Skipped Oct27 duplicate; prepared current-web6.77s M04 replacement with actual seal collision/catch and updated copy.14approved older assets preserved with freshness flags. No upload.",
+    "next_action": "M04 dueOctober30; recheck release relevance before publishing. Two of eight public pilotShorts used."
+  },
+  "participation": {
+    "status": "complete",
+    "evidence": [
+      "docs/marketing/gaming-comments-20261027.json",
+      "https://old.reddit.com/r/gamedesign/"
+    ],
+    "actions": "One developer follow-up plus one specific resource-tradeoff comment verified. Selected recent1hour/6comment active discussion with unanswered distinction between world resources destroyed and held currency spent. Skipped already-covered prior threads and weak opportunities.",
+    "next_action": "Check genuine replies;2/20 dailycomments, no forced quota."
+  },
+  "new_nonpromotional_comments": 2,
+  "daily_comment_count": 2,
+  "publications": [],
+  "karma": {
+    "post": 3,
+    "comment": 66,
+    "total": 69,
+    "attribution": "unknown",
+    "separate_score_observation": {
+      "comment_id": "19roty654gfb5",
+      "score": 25
+    }
+  },
+  "goal": {
+    "objective": "Complete four marketing workstreams and ready useful actions forOctober27.",
+    "native_goal_status": "complete",
+    "progress_estimate_percent": 100,
+    "completed": [
+      "Inbox triage and substantive retest reply",
+      "Two fresh promotion eligibility decisions",
+      "YouTube inventory and current-web short preparation",
+      "Useful gaming discussion contribution",
+      "Storage cleanup complete; four-stream validator and unique-ID/hash checks pass"
+    ],
+    "remaining": [],
+    "blockers": []
+  },
+  "cleanup_receipt": "docs/marketing/daily-runs/2026-10-27-cleanup.json"
+}

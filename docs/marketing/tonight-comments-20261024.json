@@ -1,0 +1,700 @@
+{
+  "new_comments": [
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xehhvm/comment/19rly6puv7pvl/",
+      "copy": "Let upgrades follow the player rather than one weapon. Otherwise a cool new moveset has to compete with five hours of investment in the old one, and the variety stays in the menu.",
+      "topic": "Weapon variety and upgrade investment",
+      "observation": "Read original discussion and all five displayed comments; existing suggestions covered utility and synergies, not sunk upgrade cost.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-013-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:24:25.996Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xe640w/comment/19rly7etlx75t/",
+      "copy": "Let testers start straight at 10–12 with free retries. Keep one board fixed and change only train spacing; paid continues and three difficulty knobs moving together make it hard to see which part is breaking.",
+      "topic": "Train puzzle endgame difficulty isolation",
+      "observation": "Read full developer description and displayed replies. Suggest controlled direct-level testing beyond existing slow-motion and fairness comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-014-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:24:53.386Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xe0py2/comment/19rly8gh72lc1/",
+      "copy": "I’d separate earning the collectible from marking a place as verified. Let players finish the hunt, but keep the accessibility report pending until another visit or person confirms it.",
+      "topic": "AR game rewards versus trusted accessibility data",
+      "observation": "Read original and existing not-visible answer. Added independent verification state rather than repeating camera-failure advice.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-015-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:25:31.025Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdvpy0/comment/19rlyb7x2squa/",
+      "copy": "Give enemies a shared attack budget. Ten enemies can look frantic while only two commit at once, leaving room to spot the caster you need to interrupt. Raising the budget then adds pressure without just speeding every animation up.",
+      "topic": "Fast combat with readable simultaneous threats",
+      "observation": "Read OP and all seven displayed replies; added enemy concurrency as a tunable pressure mechanic, beyond existing loadout, slow-time and positioning suggestions.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-016-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:27:14.181Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xcez1p/comment/19rlybnv2yq5d/",
+      "copy": "I’d drop the affection leaderboard. It rewards volume even if the cat is meant to have boundaries. A little scrapbook of things it learned about you would make the relationship visible without ranking it.",
+      "topic": "Pet affection feedback without grinding",
+      "observation": "Read full described Bond Score, traits, emergent tags and leaderboard; only existing reply discussed cats rejecting petting.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-017-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:27:30.711Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xd3axj/comment/19rlycmal3fep/",
+      "copy": "I’d want a way to catch something I missed without chasing it off the bottom of the screen. A backward strike or short tether could make a near-miss recoverable while the level keeps pushing forward.",
+      "topic": "Melee scroller recovery after targets pass",
+      "observation": "Read OP and four displayed replies; existing replies covered defensive positioning, knockback and readable targets, not recovering targets behind the player.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-018-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:28:06.496Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xd21zw/comment/19rlycwclv6io/",
+      "copy": "Does peace still allow raids? As written, I can negotiate protection from invasion and keep raiding the other kingdom. That could be a fun cold-war mechanic, but I’d make that loophole explicit in the treaty terms.",
+      "topic": "Diplomacy treaty raid loophole",
+      "observation": "Read complete ten-part rules and two replies; treaty explicitly bars invasion while raids remain separately defined.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-019-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:28:16.864Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdm76r/comment/19rlyd674yx36/",
+      "copy": "For your graveyard-to-city transition, a ghost that patrols through walls could become a train passing behind fences. Same timing challenge, different fiction. Keep the warning sound and timing familiar so players can use what they learned.",
+      "topic": "Enemy reuse across graveyard and city worlds",
+      "observation": "Read OP followup naming graveyard and city and all displayed answers. Added concrete cross-theme encounter and retained learning cues.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-020-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:28:29.622Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedesign/comments/1xdt3pz/comment/19rlyeb8469d1/",
+      "copy": "Make the ostrich’s huge reach a liability up close. A kiwi getting inside those long kicks and pecking its ankles is a matchup I’d want to see.",
+      "topic": "Flightless bird fighter reach matchup",
+      "observation": "Read pitch and displayed replies; added ostrich versus kiwi reach/dead-zone matchup without promoting Waddle Wars.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-021-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:29:09.780Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xepfl9/comment/19rlyfai6au9x/",
+      "copy": "The open grass around the chickens keeps it from feeling crowded to me. I’d leave a narrow dirt path between the crop rows, though; the tomatoes and cabbages merge into one block at this zoom.",
+      "topic": "Farm crop density screenshot feedback",
+      "observation": "Inspected dusk farm screenshot: chickens on open grass, densely adjacent red tomato and pale cabbage rows. Responds directly to crowded-field question.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-022-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:29:48.143Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xenvdy/comment/19rlygezp1if9/",
+      "copy": "",
+      "community": "IndieDev",
+      "topic": "Level editor annotation attachment",
+      "observation": "Read full features and existing replies. Modern composer did not update after submission; verified exactly one comment in authenticated profile with permalink.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-023-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:30:41.626Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xeontp/comment/19rlyifr3kk04/",
+      "copy": "How did you fix the colour cycling after remastering? Did you keep a mask for the original cycling palette entries, or replace those effects with separate animations? That seems like the tricky bit of preserving the original look.",
+      "topic": "Sidewinder colour cycling preservation",
+      "observation": "Read full original post and human replies. Author specifically identified remastering breaking colour cycling; asks concrete implementation followup, no claimed playtest.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-024-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:31:44.119Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlyipmo4i1w/",
+      "copy": "Beyond the audience, I’d look at how safely I can ship an update: separate test builds, quick rollback, and clear crash reports. A smaller cut loses its appeal fast if fixing a broken release is a struggle.",
+      "topic": "Game storefront release tooling",
+      "observation": "Read OP request and four displayed replies, which focused on audience. Added specific developer release-management criteria without store comparison claims.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-025-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:31:54.319Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xe8vd0/comment/19rlyjc4mg8ir/",
+      "copy": "Those numbers give you only two days per season. I’d check that against crop growth first: if planting and harvesting need several mornings, players could miss a whole growing season before they’ve learned the routine.",
+      "topic": "Homesteading season length versus crop growth",
+      "observation": "Read exact 40-minute season and 20-minute day proposal plus existing playtest replies; noted two-day season implication not already discussed.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-026-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:32:17.798Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xegzwt/comment/19rlykex16otg/",
+      "copy": "Can you export a failing setup as a named preset? “Damaged ship, no healing, boss phase 2” would be handy to rerun after every balance change, especially once a bug is fixed and easy to forget.",
+      "topic": "Boss test presets for regression checks",
+      "observation": "Read full save-cheat workflow: specific loadout and health, fixed seed, validation and normal loading. No existing replies. Suggested durable named failing cases.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-027-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:32:57.881Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xefmr7/comment/19rlylqyee2w0/",
+      "copy": "For a tiny Godot 4 experiment, make two separate scenes, level1.tscn and level2.tscn, each with its own player. From a button in level1, call get_tree().change_scene_to_file(\"res://level2.tscn\"). That replaces the current scene, so you can learn the swap before touching your working puzzle grid. The docs show this under “Changing current scene”: https://docs.godotengine.org/en/stable/tutorials/scripting/scene_tree.html",
+      "community": "gamedev",
+      "topic": "Godot 4 scene swap exercise",
+      "observation": "Read full question and replies; verified method in official docs. Modern editor did not update; authenticated profile confirms exactly one comment.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-028-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:33:59.421Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xej3wd/comment/19rlymc6ebgbo/",
+      "copy": "Include a short video of one interesting turn, with the choices visible. That lets someone assess the design before they commit to printing pieces and reading the rules. Still offer the print-and-play for people who want to dig in.",
+      "topic": "Print-and-play portfolio review friction",
+      "observation": "Read question and three replies. Existing answers cover design iteration and GDD; added video of a concrete turn to make physical game inspectable without printing.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-029-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:34:09.728Z"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedev/comments/1xe75lv/comment/19rlyxan7bj8i/",
+      "copy": "He could win by taking the weapon apart during the fight. Bait the wielder into overheating it, expose the joins, then break the thing he knows how to build. That gives the blacksmith a way to win besides becoming a better swordsman.",
+      "community": "gamedev",
+      "topic": "Blacksmith boss fight uses weapon construction knowledge",
+      "observation": "Read original and all eight displayed replies; added taking apart forged weapon as playable countermechanic, rather than another stronger sword.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-030-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:41:14.523Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedev/comments/1xe64g0/audiosfxmusic_are_scary_af_big_respect_to_people/19rlyz12wp03m/",
+      "copy": "Put a cap on how many copies of the same effect can play at once. Twenty mobs landing the same hit sound can bury the one warning the player needs to hear, even when each sound is good on its own.",
+      "topic": "Game audio concurrency and warning clarity",
+      "observation": "Read OP and all eight replies; added per-effect concurrency limit beyond existing mixer grouping and pitch variation suggestions.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-031-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:42:03.913Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xar42b/designing_a_songbuilding_mechanic_for_my/19rlz06z4wgf9/",
+      "copy": "Could you reserve one line in the bridge for the selected Trace and keep the rest fixed? A handful of lines written to the same metre could give the investigation an audible payoff without multiplying whole-song recordings.",
+      "topic": "Song builder bounded lyric variants",
+      "observation": "Read complete Trace and four-lyric-outcome design plus both existing replies. Added one interchangeable bridge line to bound recording combinations, unlike whole-song bundles or instrumental stems.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-032-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:42:47.384Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xb0muh/looking_for_criticism_on_my_combat_system_mock_up/19rlz0x4i4qyt/",
+      "copy": "The kick is doing a lot of work here. At zero coins and sharpness, after a missed throw, it’s your only reliable route back into combat. I’d test that state first, especially against enemies that punish getting close.",
+      "topic": "Combat resource starvation recovery",
+      "observation": "Read full coin, overdraft, sharpness, throw and zero-resource rules. No existing comments; identified kick dependence after missed zero-sharpness throw.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-033-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:43:14.563Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xa4wwx/how_you_manage_synergies_in_games_likes_rpgs_and/19rlz1o93xg2s/",
+      "copy": "Decide early whether damage from a triggered ability can trigger another ability. “Burn deals damage” plus “damage applies burn” is an easy loop to miss. A once-per-action limit still leaves room for combos without needing a special fix for every pair.",
+      "topic": "Roguelike synergy trigger recursion",
+      "observation": "Read four-character, race/class and keyword setup plus all four replies; added explicit chained-trigger policy absent from existing matrix and simulation advice.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-034-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:43:42.516Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9qzop/designing_a_turnbased_combat_system_inspired_by/19rlz1wg9fv1g/",
+      "copy": "A pilum hit could force a choice: spend an action clearing the shield, or drop it and keep moving. That gives the throw a tactical payoff beyond damage, and creates a brief opening for your archers.",
+      "topic": "Pilum shield tactical choice",
+      "observation": "Read full mechanics and squad-scale clarification. Suggested gameplay tradeoff, not historical accuracy claim. Verified own comment after quotation formatting initially prevented receipt match.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-035-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:44:09.324Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x79j8a/i_made_a_community_usage_based_meta_shifting/19rlz2o9qgun6/",
+      "copy": "What happens to a saved build when the weekly update puts it over budget? I’d show the upcoming prices before they take effect, so returning players can adjust instead of discovering their deck no longer works at matchmaking.",
+      "topic": "Dynamic component pricing and saved build validity",
+      "observation": "Read complete era-specific market system and four replies. Existing discussion covered win/pick rates and solver issue; added player-facing effect on saved builds across weekly price changes.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-036-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:44:20.344Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9iaei/should_a_knockedout_creature_be_gone_for_the_rest/19rlz31oxua5g/",
+      "copy": "Can the stand-in do anything defensive, like guard another creature? An empty slot with no useful action could make taking a replacement compulsory, which would erase the spoils choice right when the run gets interesting.",
+      "topic": "Creature attrition fallback tactical usefulness",
+      "observation": "Read knockout rules, passive stand-in, rewards and all eight replies; added effect of inert fallback on meaningful replacement-versus-upgrade choice.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-037-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:44:33.993Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedev/comments/1xeoclz/what_to_look_for_in_game_storefronts/19rlz4fbvp8wx/",
+      "copy": "For our browser game, Godot web exports with a small local preview script for testing. Production builds live in separate versioned folders; we keep the previous build intact and can switch the entry page back for rollback.",
+      "topic": "Storefront developer asks actual test-build and rollback tools",
+      "observation": "Read parent and developer question. Answer verified against tools/dev/README.md and deployed web receipt in ACTIVE_STATE.md; no invented Steam experience.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-038-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:45:44.457Z",
+      "parent_reply": "https://www.reddit.com/r/gamedev/comments/1xeoclz/comment/19rlysfpcl085/"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xaohnz/from_the_scratch_community_hard_games_suggestions/19rlz5xt8pnus/",
+      "copy": "A tower where jumping swaps which platforms are solid. You have to plan both the landing and the next jump, because your safe route disappears behind you. Show the inactive platforms as outlines so mistakes come from the puzzle, not guessing.",
+      "topic": "Scratch hard-game mechanic suggestion",
+      "observation": "Read no-horror/no-add-ons suggestion request and three existing replies, which supplied no mechanic. Offered one bounded platform-state puzzle and readable inactive-state cue.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-039-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:46:22.055Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x9kjty/has_anyone_explored_a_game_where_your_inputs/19rlz67wsfvhe/",
+      "copy": "Undo would need to roll back every layer together. If one button saves the inner character and kills the outer one, being able to inspect and reverse that move could make the conflict a puzzle rather than a restart trap.",
+      "topic": "Nested input puzzle synchronized undo",
+      "observation": "Read full propagation concept and ten existing replies; added cross-layer reversible state to make conflicting consequences learnable, absent from existing comparisons and layer-count advice.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-040-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:46:32.800Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rlzcg4ut1ms/",
+      "copy": "On desktop Chrome, the Play link stays on an empty dark-blue panel with no start button. Is there another launch step? I couldn’t find a way past that screen.",
+      "topic": "Poudreuse embedded demo launch blocker",
+      "observation": "Opened developer play link in ordinary desktop Chrome. Two screenshots separated by control inspection showed empty dark-blue game iframe; no buttons exposed. Saved actual blank-screen evidence; no gameplay claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-041-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:50:25.317Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xcaf6i/how_do_you_give_players_agency_in_a_game_where_an/19rlzgxvimbmt/",
+      "copy": "A preview of how the general understood a new order would help before that eight-hour wait. If “hold the northern border” gets interpreted differently than I meant, I’d rather correct it before the turn than discover it in the report.",
+      "topic": "Async general order interpretation preview",
+      "observation": "Read original and all replies, including developer switch to binding orders and front stances. Added pre-turn interpretation check instead of repeating retrospective reporting or disobedience critique.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-042-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:53:13.163Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xavphp/need_help_designing_a_mechanic/19rlzh8ixs2sk/",
+      "copy": "Bouncing off angled walls could turn a slide into a little pinball puzzle. Start with one bank shot into a low tunnel, then add a choice between braking safely or keeping speed for a second bounce.",
+      "topic": "Penguin slide bank-shot level mechanic",
+      "observation": "Read slide-focused penguin platformer question and eleven replies. Added wall ricochet route puzzle distinct from existing ramps, braking, low clearance and friction/melting ideas.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-043-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:53:24.211Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeczbk/horror_game_ui/19rlziqlwn734/",
+      "copy": "My eyes go straight to the dice, but the red answer text is hard to read against the black. Brighter text on the selected answer would make the choice clearer while keeping the room dark.",
+      "topic": "Horror game choice-text contrast",
+      "observation": "Inspected posted screenshot: pale dice dominate right panel, dim red answer text and red title over near-black room. No existing comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-044-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:54:20.426Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeg1pn/my_necromancer_has_a_very_different_idea_of_air/19rlzjgnviecl/",
+      "copy": "Does the bombardment hit your own troops too? Timing it around that packed melee looks like it could get risky.",
+      "topic": "Necrolord bombardment friendly fire and timing",
+      "observation": "Read developer auto-battle description, watched multiple animated frames showing dense central melee and descending red/orange strike. No existing replies; asks actual combat rule, no play claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-045-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:54:47.243Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeivpx/ive_reworked_the_cart_in_my_game_peddler_path_now/19rlzk4now744/",
+      "copy": "Does cargo change the centre of mass? A tall stack of goods could make that ledge crossing a very different problem.",
+      "topic": "Peddler Path cart cargo weight distribution",
+      "observation": "Watched current clip start through cart tipping wheels over platform edge near0:04; asks about cargo contribution to shown physics, no play claim. No existing comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-046-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:55:13.668Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xedhpj/i_implemented_shadows_for_my_2d_sprites/19rlzkwdiuo4l/",
+      "copy": "Are you reusing the low-poly shadow models for collisions too? I’d be curious how much of the car’s shape you need before the shadow reads correctly.",
+      "topic": "Sprite car shadow proxy and collision geometry",
+      "observation": "Read Bevy/Avian implementation description and watched moving/rotating top-down car in scene. Asked specific proxy geometry question; no existing replies or invented performance claims.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-047-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:55:41.009Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecw46/periodic_table_traditional_roguelike/19rlzn5hwmlsw/",
+      "copy": "I can spot the creatures, but I can’t tell which square is mine. A stronger player marker would help me read the board before decoding the letter tiles.",
+      "topic": "Tiles of the Nadirat player-location readability",
+      "observation": "Inspected current gallery first image: dense two-letter tiles, several creature sprites, Stormbringer status panel; player square not immediately distinguishable. No previous comments.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-048-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:57:05.144Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xecpjr/what_do_you_think_about/19rlzoed8gltv/",
+      "copy": "I’d dial back the camera roll when leaning. The ruined street has a lot to take in already, and tilting the whole horizon that far makes it harder to track.",
+      "topic": "Urban shooter camera lean readability",
+      "observation": "Watched requested overall-look clip, including ruined street and aiming sequence with steep whole-horizon tilt. No existing comments; feedback tied to visible camera behavior.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-049-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:57:51.782Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1x7ly20/how_do_you_handle_bosstier_character_restrictions/19rlzq74p76yr/",
+      "copy": "For the roster UI, give the Keystone a separate sixth slot labelled “Apex or Legendary.” Clicking it should filter to those two types, so the restriction is visible before players build an invalid team.",
+      "topic": "Boss-tier draft UI eligibility clarity",
+      "observation": "Read original three questions and all fifteen replies. Existing discussion addressed power and activation, but draft UI question remained unanswered; proposed dedicated constrained slot matching six-member rule.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-050-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T01:58:59.114Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepr3u/daily_browser_game/19rlzu2rgcu1t/",
+      "copy": "Got 97 on the first bracket. Seeing it swing makes the result easy to understand. One unscored practice shape before the daily five would be handy for learning how the pin works.",
+      "topic": "Poise first-shape playtest and practice onboarding",
+      "observation": "Opened actual public demo, started today’s five, placed pin on glass/steel Bracket, dropped it and received97points/0.5cm/6degree swing. Captured result screenshot; feedback scoped to first object. Only AutoModerator reply existed.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-051-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:01:23.987Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepaj7/snugs_thaw_roll_a_warm_little_creature_over_a/19rlzx1mpgwo2/",
+      "copy": "Finished at 12% with 11 wisps hugged. The ending felt like a personal score screen, so I didn’t get much sense of helping the next player. Showing “meadow started at X%, you left it at Y%” would make the shared part clearer.",
+      "topic": "Snug’s Thaw actual run shared-progress feedback",
+      "observation": "Played full60second run in desktop browser from no-prior-players intro; result12percent thawed,11wisps hugged, Your best. Captured result. Directly answers developer’s shared-meadow versus own-game question; no external share action.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-052-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:03:14.756Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xempir/free_browser_game_write_your_move_in_an/19rm004hc97kw/",
+      "copy": "The judge gave me 7/10, then suggested building on a previous remark from Laura that the scene never supplied. I’d keep the stronger-move advice inside the facts of the scenario, otherwise it feels like I’m being marked down for not inventing backstory.",
+      "topic": "Machiavelli Dojo verdict relies on absent scenario facts",
+      "observation": "Played no-account The Better Idea round using fictional low-risk trial response. Verdict7/10 Victory; stronger move explicitly refers to a previous Laura remark absent from presented scene. Saved verdict screenshot; feedback targets scoring fairness.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-053-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:05:09.801Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xenr5t/the_last_message_a_free_5minute_mystery_three/19rm028qoerph/",
+      "copy": "Solved it without using hints. The case-notes panel already points to the key comparison, so it felt very guided. I’d put those notes behind the hint button and let people connect the exhibits first.",
+      "topic": "UNREAD CASES solved playtest and optional hint strength",
+      "observation": "Read six exhibits through actual UI, chose culprit and supporting evidence, solved four-digit in-game lock. Final Case001Solved,2submissions,0hints. Saved screenshot. No culprit,code or solution details in public feedback, respecting spoiler request.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-054-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:06:29.075Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeml79/i_made_a_browser_game_called_weildbuild/19rm0358fm4ar/",
+      "copy": "“Join the Fun” goes straight to registration, before showing a world or editor. A screenshot or guest world on that first page would give people a reason to sign up.",
+      "topic": "WeildBuild first-screen registration friction",
+      "observation": "Visited public landing page and clicked Join the Fun. Verified registration dialog with username,password and agreement checkbox before any world/editor; did not register or accept terms. Saved screenshot; feedback limited to observed onboarding.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-055-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:07:02.797Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xencx6/new_dungeon_roguelite_game_give_it_a_try/19rm0akfbuvgi/",
+      "copy": "Tried Charmander through floor 2. Is the blue bar under HP experience? It fills during fights, but there’s no label or number, so I wasn’t sure whether attacks were using it. A small XP label would clear that up.",
+      "topic": "Gigamax Dungeon HUD clarity",
+      "observation": "Played first floor with Charmander, used Ember and movement, collected Oran Berry and entered floor 2. Observed unlabeled blue bar beneath HP. Evidence qa_shots/marketing-pilot/gigamax-floor-two-playtest-20261024.png",
+      "proof": "qa_shots/marketing-pilot/goal-comment-056-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:11:40.355Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelmem/sudoku_overtime_every_right_answer_buys_you_time/19rm0dtfjw2pt/",
+      "copy": "Cleared the first grid and reached the second. Starting the clock on the first answer lets me work out all four blanks before committing, so the opening is much more generous than 20 seconds sounds. Is that intended as a warm-up?",
+      "topic": "Sudoku Overtime opening timer",
+      "observation": "Played free mode, cleared four blanks on grid 1, reached grid 2 with 44.7 seconds then paused after 6 total correct. Start screen and board explicitly say clock starts on first number; first board remained at 20.0 while inspected.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-057-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:13:42.261Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xelfqn/please_give_me_feedback_on_my_first_idle_game/19rm0gi730u2t/",
+      "copy": "The tutorial had me collect $0.60 from the lemonade stand, while one Hustle tap pays $1. That made the first company feel weaker than clicking. I’d let the first shift finish before prompting Collect, so buying a business gets a more satisfying first payoff.",
+      "topic": "Hustle Tycoon first company payoff",
+      "observation": "Played opening tutorial: claimed fictional $100, bought Lucky Lemonade, started 1-minute shift at $7/min, tutorial immediately highlighted Collect. Collected $0.60 with 55 seconds left; Hustle displayed $1/tap. No real-money transaction. Screenshot hustle-first-collection-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-058-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:15:23.698Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xel6mp/fumble_run/19rm0hb192ohw/",
+      "copy": "Does ball security reset after a touchdown, or carry into the next week? That changes whether I’d save iron gear for a tough matchup or wear it all season to avoid a slow death from accumulated hits.",
+      "topic": "Fumble Run season attrition",
+      "observation": "Read creator description: hits reduce ball security, fumble ends run; touchdowns advance eight-week season; iron gear improves ball security. Asked unresolved reset/carryover mechanic, no play claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-059-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:15:52.042Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xep5p9/game_title_fortigon_build_defenses_then_fight_in/19rm0i1fcy7dt/",
+      "copy": "In four-player co-op, is the tower budget shared? I can imagine switching out of first person to shore up a lane, only to find someone just spent the money elsewhere. Can players mark a planned tower before buying it?",
+      "topic": "Fortigon co-op building coordination",
+      "observation": "Read creator description: isometric tower building with first-person commander, towers remain active, four-player online co-op. Asked unresolved budget/coordination mechanic; no download or gameplay claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-060-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:16:22.599Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xepnrg/game_title_pixfun_pixelart_coloring_by_number_on/19rm0l8t7lhhc/",
+      "copy": "In the clip, the floating bucket/brush/bomb row sits over numbered cells near the bottom of the canvas. Can that row collapse while coloring? I’d want to hide the helpers and keep more of the picture visible when zoomed in.",
+      "topic": "Pixfun canvas tool overlay",
+      "observation": "Watched Reddit coloring clip showing floating helper toolbar covering numbered cells above palette. Asked whether toolbar can collapse; no iOS play claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-061-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:18:27.579Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm0pojsuabo/",
+      "copy": "Got it. Since repeated raids only apply the relationship penalty once per turn, what stops me raiding the same kingdom as many times as possible before ending the turn? Does the loot run out, or is there another cost that makes the second raid less attractive?",
+      "topic": "Diplomacy repeated raid incentive follow-up",
+      "observation": "Developer clarified peace permits financial raids. Full rules read: repeated raid relationship penalty does not accumulate within turn. Asked depletion/action-cost constraint; parent19rm0nvosra2q.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-062-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:21:09.071Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeozb8/we_made_a_little_ai_that_turns_the_universe_into/19rm0r9n1szyd/",
+      "copy": "The landscape print tossed on the floor to make room for the first framed paperclip got me. Such a small change to the workshop, but it already makes Astra’s priorities feel a bit wrong. More little changes like that as production grows would be fun.",
+      "topic": "Astra environmental storytelling",
+      "observation": "Played opening, made20 clips, saw first-customer milestone and robot framingpaperclip with displaced landscape print on floor. Screenshot astra-first-paperclip-playtest-20261024.png. Observation about actual scene, no later-game claim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-063-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:22:04.083Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekwyo/tabipin_a_free_browser_game_about_guessing_travel/19rm0tbep3nkw/",
+      "copy": "Got 99 on a 4-hour trip from Utsunomiya toward Nagoya: 3h 59m. The target and actual time side by side are clear. “1 min too near” reads a little oddly, though; “1 min under target” would fit the time-based guessing better.",
+      "topic": "TabiPin result wording",
+      "observation": "Played Utsunomiya area4h target, pinned nearNagoya, watched train journey, result3h59min99/100A1mintoo near. Screenshot tabipin-route-result-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-064-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:23:21.034Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xekz7a/rooftop_balancing_game/19rm0xmsmgblw/",
+      "copy": "The red X when a seat overlaps another guest is helpful. The animal icon beside the seated count took longer to figure out: I wasn’t sure whether it meant the guest I was placing or the one after. A small “Next” label would help me plan around the bears.",
+      "topic": "One More Chair guest preview clarity",
+      "observation": "Played five guest placements, saw red X on overlapping ghost at660 and roof tilt afterbear. HUD animal icon beside count lacked label and didnot match guestinflight on screenshots. No completed12-guest claim. Evidence one-more-chair-playtest-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-065-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:26:02.015Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/19rm10yqbfwle/",
+      "copy": "On my last turn the prompt said “Discard to finish,” but Discard stayed disabled after I selected a card. Salvage did finish the hand. I’d call that button “Discard and score” or mention Salvage in the prompt; the two different names made me think I’d missed a step.",
+      "topic": "Fleur final-turn action wording",
+      "observation": "Played sharp bot anonymously. Botwentout, drew9spades, selectedQspades. Discarddisabled, Salvageenabled; Salvage discardedQ and scored23leftover. Observed instruction mismatch directly. Screenshot fleur-first-hand-result-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-066-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:28:06.584Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeh9uu/pirate_brawl_a_handdrawn_roguelite/19rm15bkh6tog/",
+      "copy": "Clicking Tutorial in the browser build gave me a Unity alert: “TypeError: not granted”. After dismissing it I was still on the main menu. This was Chrome on macOS through the itch page, in case that helps narrow it down.",
+      "topic": "Pirate Brawl tutorial startup bug",
+      "observation": "Loaded Unity browserbuild to menu, clicked visibleTutorial at510,312. Tool and AX recorded exact Unity JavaScriptalert TypeError:notgranted. Dismissedvia getJsDialog.dismiss, observedstillmainmenu. No gameplayclaim. Screenshot piratebrawl-after-tutorial-error-20261024.png; alerttext retainedinreceipt.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-067-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:30:49.878Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/19rm19snxozc2/",
+      "copy": "The warning beside Jump works best for me, because it’s right at the decision. I’d add “PvP enabled” there too. “Leviathan or group recommended” tells me to expect strong enemies, but not that another player might be the danger.",
+      "topic": "World of Frontiers jump warning clarity",
+      "observation": "Read fullpost and inspectedstar chart, jumpbuttonwarning and persistentHUDstillat0:19. Jumpwarning readsEXTREMEDANGERLeviathanorgrouprecommended; PvPlabelvisibleonsectorHUD butnotjumpwarning. No balance/playtestclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-068-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:33:36.547Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea00h/tv_writers1st_time_solodevs_adapting_sitcom_dumb/19rm1ba8hjrk2/",
+      "copy": "The green dialogue box blends into the lawn. I’d try a cream box with dark text and put DOG WALKER on its own line above the dialogue. That would make the joke easier to read without changing the park’s colors.",
+      "topic": "Dumb Sherlock dialogue contrast",
+      "observation": "Inspected screenshot parkgreenlawn with translucentgreenbox atbottom, yellowDOGWALKERinlinewhitetext. No existingcomments, concretepopupfeedbackrequested. Evidence dumb-sherlock-dialogue-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-069-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:34:32.127Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xe995s/question_on_visualizing_effects_and_status/19rm1c5opryn6/",
+      "copy": "The overlapping purple fear effects are hiding the characters more than the labels are. I’d make that a brief burst when fear lands, then leave a small icon above each affected unit. Selecting a unit could show the full status names and durations.",
+      "topic": "Dungeon status effect clutter",
+      "observation": "Inspected screenshot multipleFrighenedlabels with overlappingpurpleauras obscuringcharacters andBurningflames. Suggestedvisualspecific onsetburst/persistenticon/selectiondetails. Evidence dungeon-status-clutter-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-070-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:35:09.382Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaxf9/working_on_a_volleyball_minigame_for_my_prison/19rm1e2c4jysk/",
+      "copy": "I’d collapse the regular quest list while volleyball is active. The ball and hit prompts already need a lot of attention, and “return to your cell” is competing with the rally in the top-right corner.",
+      "topic": "Prison volleyball HUD focus",
+      "observation": "Watched first-personvolleyball rally, HITprompt andballtrail, persistentCURRENT OBJECTIVESquestlist withreturntocellrightupperquarter. Noothercomments. Suggestedcontextualquestcollapse.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-071-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:36:15.933Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xec7pc/die_before_light_a_hardcore_roguelite_platformer/19rm1hyp8nts0/",
+      "copy": "The A/D/S boxes under the hearts look like key prompts, but the pause screen explains they’re boon slots for attack, dash and skill. Since A/D also move the character, I’d use a sword, dash trail and skill icon there instead.",
+      "topic": "Die Before Light boon-slot labels",
+      "observation": "Played SellswordCryptdepth1, used movement/mouseattack/Qriposte; pause verified1kill2/6HP. HUDboxlettersA/D/S appearedkey-like; pause labelledATTACKDASHSKILLWAVE. ConcreteHUDambiguity, no progression/difficultyclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-072-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:38:42.488Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeallo/i_added_a_flag_that_lets_this_giant_cat_claim/19rm1j5sncn6s/",
+      "copy": "Does the flag catch units where they are when it lands, or when the delayed burst happens? Baiting the helicopters into its radius during the delay sounds like a fun use for it.",
+      "topic": "Giant cat delayed flag timing",
+      "observation": "Read delayedarea-claimdescription andwatchedPragueflagclipshowingtanks/choppers/policeandclaimbursts. Asked exacttimingmechanicnotexplained; nopersonalgameplayclaim. Evidence giant-cat-flag-clip-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-073-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:39:26.682Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea9z1/v085_of_my_2d_basketball_management_sim_is_out/19rm1kjpft2mb/",
+      "copy": "Can I pause a match while changing lineups and tactics, or does the clock keep running? The Steam page emphasizes real-time coaching, and that distinction would help me tell whether it’s about planning each move or reacting quickly from the bench.",
+      "topic": "Basketball Dynasty tactical pause clarity",
+      "observation": "Read SteamLiveMatchManagement: realtimesubstitutions/tacticalboard/offensivefocus/pressintensity affectstamina/fouls. No pausebehaviorgiven. Askedmeaningfulmechanic andstoreclarity, noinstallation/playclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-074-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:40:18.263Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xeaof7/ive_been_reworking_the_arena_in_my_mobile_game/19rm1mdqoo0ea/",
+      "copy": "I’d give the collectible flowers a stronger outline or a little bobbing motion. They share white/yellow colors with flowers painted into the ground, so I had to look twice to separate pickups from decoration during the dash.",
+      "topic": "Arena collectible visibility",
+      "observation": "Watched forestarena at2s12sand25-28s, slimescollectlargewhitedaisies,+10andCHAIN7visible. Groundalsocontainswhiteyellowfloraldecoration. Suggesteddistinctoutline/motion, no mobileplayclaimorbeforeafterjudgment.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-075-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:41:26.792Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeexhy/second_tail_two_pet_rats_trying_to_get_home_free/19rm1uzcs3cx0/",
+      "copy": "I lost Sal behind the open carrier door at the start. Fading those front bars when he’s behind them would make the first few steps easier to read, especially since that’s where the movement lesson begins.",
+      "topic": "Second Tail carrier foreground visibility",
+      "observation": "Played newgame skipintro, readSplicemovementprompt, movedSaltoopencarrierwiredoor; barscoveredwhitebody. JournalconfirmsleavecarrierfollowSplice. Browserinputlatencyobserved; no movementbugclaim. Screenshots in toolshowunpauseddoor; saved second-tail-opening-playtest-20261024.png journal.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-076-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:46:48.188Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xefm4q/deep_a_daily_trivia_descent_where_10_questions/19rm1wtu820f4/",
+      "copy": "The dossier answers are blurred visually, but their full text is already exposed in the page’s accessibility tree before pressing Reveal Answer. I’d keep those answers hidden from assistive technology until revealed too, so screen-reader users don’t get the dive spoiled.",
+      "topic": "DEEP unrevealed answer accessibility leak",
+      "observation": "Inspected MemorydossierwithoutRevealinteraction. Screenshotshowedblurredanswercards; nativeAXtreeexposedfullCOREFACTanswertext for10questions. Noquizcompletionorunaidedscoreclaim; didnotuseanswersforplay. Evidence deep-unrevealed-dossier-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-077-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:47:57.085Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeee1y/game_title_rift_volley_free_browser_ricochet/19rm1zmdgx8md/",
+      "copy": "The first aim made sense, and I reached wave 3. In the itch embed, though, the score/wave/balls strip overlaps the top row of bricks. I’d put that strip above the playfield so the brick numbers stay completely clear.",
+      "topic": "RIFT VOLLEY HUD and board overlap",
+      "observation": "Playedfirsttwo volleys to wave3score180; screenshotshowsheader y110-169 crossingtopbrickrow y155-181, initialleftbrick partlyunderballspanel. Mouseaimreleaseworked. Evidence rift-volley-hud-overlap-playtest-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-078-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:49:41.769Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedjfz/game_title_rail_mania/19rm22jwr8lyd/",
+      "copy": "Finished the first yard in two moves. The little 1–2 target train below the tracks, together with “1 nearest the engine,” made the objective clear before I moved anything. I’d keep that diagram visible even on the busier layouts.",
+      "topic": "Rail Mania target diagram clarity",
+      "observation": "PlayedEnglishUScampaignFirstDayattheYard, coupled1thenpushedto2anduncoupled. GOLDTrainbuilt2movespar2verified. Target1-2diagram andinstruction1nearestenginehelpedgoal. Evidence rail-mania-first-yard-gold-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-079-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:51:30.970Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedesign/comments/1xd21zw/diplomacy_mechanics_for_my_game/19rm23j6zlhok/",
+      "copy": "That troop commitment is the trade-off I was missing. I’d put “raiding troops can’t join the invasion army” beside the raid order, so players see what they’re giving up before submitting their plans.",
+      "topic": "Diplomacy raid troop cost follow-up",
+      "observation": "Developerreply19rm1zmqjmzep clarified simultaneoussubmittedorders, provincialraiders unavailabletoinvasionarmies andprovincewealth/traderoutesloot. ReadparentcontextandrespondedwithspecificorderUIcostexplanation.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-080-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:52:13.551Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xedzb6/i_built_a_free_daily_puzzle_where_every_move/19rm27lug05yb/",
+      "copy": "The mechanic clicked when the blue piece hit the right edge and the green one kept moving. I’d teach that with one tiny example before the first daily puzzle. “Both boards move” explains the shared input, but not how blocking one piece helps solve the other.",
+      "topic": "Lockstep blocked-piece teaching",
+      "observation": "PlayedOct24daily5movesUpUpUpRightRight, observedbottomblueblockedrightedgewhiletopgreenadvanced; testedoneHintghostpreview. No completionclaim. Existingfeedbackcoveredarrowscrollonly, notblockedpiecefirstlesson.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-081-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:54:39.845Z"
+    }
+  ],
+  "baseline_count": 12,
+  "count": 81
+}

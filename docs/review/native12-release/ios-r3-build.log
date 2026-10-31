@@ -1,0 +1,104 @@
+ios prepare
+{
+  "schema_version": 1,
+  "state": "prepared_unbuilt",
+  "platform": "ios",
+  "app_name": "Waddle Wars",
+  "project_name": "Waddle Wars",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "version": "1.2.0",
+  "build_number": 52,
+  "godot_version": "4.7.1.stable",
+  "source_sha256": "471e4e7af884c9a369ceb78bb6d390e01085c694bd266041062bc01b736bad28",
+  "launch_edition": "free_offline_mvp",
+  "omitted_deferred_sdk_files": {
+    "addons/GodotGooglePlayBilling/BillingClient.gd": "6fd5bf69d8034779201742dec60f4c1331e2c15c783c420739afb6fe90455ddd",
+    "addons/GodotGooglePlayBilling/BillingClient.gd.uid": "5c86e7831537c6f8fecce5edae2f421ef42eb4c2adfecc0a233e39062d66dd07",
+    "addons/GodotGooglePlayBilling/LICENSE": "2a4af9d86d0855f90c3d41d4df3599d1920b52d6f95ed1d87bd9e247e0d5dbd5",
+    "addons/GodotGooglePlayBilling/bin/debug/GodotGooglePlayBilling-debug.aar": "f7f8f3f1c8099e58127332c8c27f353a7eea079e749682d2ebd83d1bd4bd6f3d",
+    "addons/GodotGooglePlayBilling/bin/release/GodotGooglePlayBilling-release.aar": "b667b4ae3ecf91d7dea90bebd4ba5a7aef56cfc2cd7de4787aeb51a1927dcef7",
+    "addons/GodotGooglePlayBilling/export_plugin.gd": "adeb55dc9b0894975f138f26303a5f9447caa92d74aee0afafb479c06e2648ee",
+    "addons/GodotGooglePlayBilling/export_plugin.gd.uid": "c750b56874390b3bf789a667c15779df26f4bd054b0dc572387a32d5af8a03ca",
+    "addons/GodotGooglePlayBilling/plugin.cfg": "dd532c3d60afd05f3701ae035b578ff96a0382056ec1bf7282827cf86501565c",
+    "addons/GodotGooglePlayBilling/waddle_install_receipt.json": "b8d0efc818ebd2b595ca343140ace30c9c12dd55475cb6e05cc43115e84d172a"
+  },
+  "native_accounts_enabled": true,
+  "native_analytics_enabled": true,
+  "leaderboard_environment": "production",
+  "leaderboard_distribution_role": "public_release",
+  "leaderboard_channel_policy": "separate-release-artifacts-v1",
+  "native_clerk_issuer": "https://clerk.waddlewars.io",
+  "ios_custom_template": {
+    "path": "inputs/ios-template.zip",
+    "sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+  },
+  "ios_engine_capability_policy": {
+    "policy": "disk-capacity-disabled-template-v1",
+    "template_sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+  },
+  "android_source_template_sha256": null,
+  "preset_name": "iOS App Store",
+  "store_ready": false,
+  "launch_evidence": {
+    "foreground_browser_performance": null,
+    "native_device_performance_and_lifecycle": null,
+    "portrait_landscape_safe_areas": null,
+    "native_billing_receipt_verification_restore_refund": null,
+    "public_privacy_support_and_deletion_urls": null,
+    "store_data_and_age_rating_disclosures": null,
+    "signed_play_bundle_internal_test": null,
+    "signed_ios_archive_testflight": null,
+    "android_16kb_device_test": null
+  }
+}
+ios export
+{
+  "state": "exported_unverified",
+  "store_ready": false,
+  "artifacts": {
+    "project/build/ios/MoltenVK.xcframework/Info.plist": "7d5e5a8725af23cc88623b74a3dc0c93f9ee7d3d871791b3c5726969a465974b",
+    "project/build/ios/MoltenVK.xcframework/ios-arm64/libMoltenVK.a": "3f0aba9dac0779b09950824b392469b62f8b1621691d646b44ab1c231a88e1fb",
+    "project/build/ios/PrivacyInfo.xcprivacy": "7791930713242732e31075cb01acd7bef66549a1da9b9046ca2fe8c2da061cac",
+    "project/build/ios/waddle_engine_notices/COPYRIGHT.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "project/build/ios/waddle_engine_notices/LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Contents.json": "1b577eabff68aafb3019179eb7607e537fec35c2d76633d324156fbd26cc3040",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-1024.png": "cfdd4bc6ee25b478a36ba82ae5239b717f0302911dafc8592a0a65950c30678a",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-114.png": "69b9ff9a6b994c0390883c5ec6c0962452b8ba6ab3e01136ed76e5b49c6103d6",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-120-1.png": "48a535da97f739eb72a4170c134c12985e69a941dbd4ede2996c5156ff2ee74c",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-120.png": "48a535da97f739eb72a4170c134c12985e69a941dbd4ede2996c5156ff2ee74c",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-128.png": "dbf884c387fb3c259a3bdb1e7d969ccb79e96bdf9412f41900748fbdcd0c39c7",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-136.png": "5fffcaaa8fc4baf270ff3519bb049a80f803b303475b9cc2289fef614e705854",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-152.png": "21d2a48e17c5fa84ebb1c5ae9179b2bd6c9b25ed911af205eee9ca2231c48989",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-167.png": "763cdb7f10206c660f2260be1ee54ab212a07662618a4ae586494de3b63a7d7c",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-180.png": "dd07909e3e5486c37b9ad3c63b4118ca76262f5dc6bb0c0146bdec1f1f7a2ff4",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-192.png": "803f45ccd9c26013b99185fd4a7e3ad3c24b97077fd687180a169af5d942c138",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-40.png": "72eb667c09d196448e5ccf3b377db8a22ec7e828a46adb7ed761586d1a1e7f1b",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-58.png": "bd639f35f7a147c0d7b315ccc742a31cae3e4bb995d70e0bd72376b570776b21",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-60.png": "1628f7c3d82414056d8127e2aa68f4bd21347be5ddf541b82caacbb51940db4a",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-76.png": "d511a2adf38853f36f0eba9638905b80e758cbaaad3f28907b6b75d2a26187a4",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-80.png": "f9fb4f77fe24160e20cd027d63ae9bf8c98d07fab7ae0c11fab6d4b08c641d2a",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-87.png": "b857141ff102a1256d0e0610f8fc443df7d3685d7d19e46e0873877c42427c98",
+    "project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/sizes": "db75cd52b175f141143fec5eaba5f83efd322d91723284a08b8b3cd2797ed9cc",
+    "project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/Contents.json": "e8ea0260d181dd9518055a4de0a3f81d97f2a24d33a97807513973fcce044172",
+    "project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/splash@2x.png": "e6106cd78852b27bad243303da03bdae02a13ec635825e3734bee50084c44390",
+    "project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/splash@3x.png": "e6106cd78852b27bad243303da03bdae02a13ec635825e3734bee50084c44390",
+    "project/build/ios/waddlewars/Launch Screen.storyboard": "cd20bb1fa46a2d639594ef492ea5e26b2b704609e936e7868d8f3c197aaf7854",
+    "project/build/ios/waddlewars/dummy.cpp": "4fff6d75c34573ba4cc575bdf2f341d95e5cc09081525eb9db424a6b4cf09015",
+    "project/build/ios/waddlewars/dummy.h": "0d8a5d8efb0c35c1ccf44769b2dbe081fe05f2443000d75ac5ee1161bf57b4aa",
+    "project/build/ios/waddlewars/dummy.swift": "72847ce157a9d7a94493121fbfe4e520e841421d88e2514d294fe041dbd12550",
+    "project/build/ios/waddlewars/dylibs/empty": "7232fb1dca13c22760a28d6010d54b4726dafc1a3ad66ad45dbea814962245dc",
+    "project/build/ios/waddlewars/en.lproj/InfoPlist.strings": "623d303462a92eac978f506e55443b8546e320d4bdccdd5e946049ff27a86cb6",
+    "project/build/ios/waddlewars/export_options.plist": "43f68215f82ebff1950e9d915d69be7815e68943b9c43d4f38f9b50217e5cc77",
+    "project/build/ios/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b",
+    "project/build/ios/waddlewars/waddlewars-Info.plist": "87c3d7087ff4f0ff00b04377f3e2124a1e421e6d72f64d4462e82f1bf37064d5",
+    "project/build/ios/waddlewars/waddlewars.entitlements": "cdfbe71d09e8cf3817487ea7c4403b82ce24d646ded36924f794e3cd3ff78894",
+    "project/build/ios/waddlewars.pck": "fb4653620fa641360f0b400571d26ce4a05d4b325597459ccc938db0ec1bccd3",
+    "project/build/ios/waddlewars.xcframework/Info.plist": "795fee40440b65ef0af9d8960d9589ffae3162bbb5565ab98fd17058eaa5c11b",
+    "project/build/ios/waddlewars.xcframework/ios-arm64/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a": "f984f822c2f504d347b63452cfff264eb6546a75c564e83eb3bc7eb294265b0e",
+    "project/build/ios/waddlewars.xcodeproj/project.pbxproj": "f62df9024cf575828e8e7d5a888fd0eaf1cbacddabba102f7bc012fd0a62fe6c",
+    "project/build/ios/waddlewars.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "86d26aac535ccc9c9fe228309deff34e8582ec7366fdeec9d553e51c0fcb8583",
+    "project/build/ios/waddlewars.xcodeproj/xcshareddata/xcschemes/waddlewars.xcscheme": "6860aa5166d6253ebd33c6abfcfabe7ff835a73b7645aebfa32f6bd83e908254"
+  }
+}
+ios archive
+build_ios_distribution failed: ValueError; outputs preserved

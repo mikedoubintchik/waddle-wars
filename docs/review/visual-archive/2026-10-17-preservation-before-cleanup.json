@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "preservation_gate_passed",
+  "verified_utc": "2026-10-17T21:55:44.266207+00:00",
+  "folder_id": "19stOMAET2xTRrQk4nXwBIOKycUNFQzYh",
+  "archive_index": {
+    "drive_id": "1C-kOs-u9th5CFgWxud_gZYqMkQEgGI3L",
+    "sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "bytes": 13210772
+  },
+  "sealed_index_receipt": {
+    "drive_id": "1YG6YS-o08YMip88rkXV6i0JaQbssOvUE",
+    "sha256": "3e71c9a1bbc6a6876c077d44bf2f25344a99b65012a0d93129aa30acfcd91975",
+    "bytes": 734
+  },
+  "restore_kit": {
+    "drive_id": "1VYx2u_wYYgA640CTQ4OQrszr4YpwQPz_",
+    "sha256": "30dbd7a6792332e98335cdbc54c2d3ad11255d60396543e498a6fc22debe4cae",
+    "bytes": 26430775
+  },
+  "full_restore": {
+    "status": "restored_and_hash_verified",
+    "manifest_sha256": "ccf5e50002f31710703502572b151f4e86ca20113e546f06d7585ee9aeb578ff",
+    "logical_files": 82853,
+    "unique_objects": 25069,
+    "restored_bytes": 52897769615,
+    "output": "/Users/ninja/Fun/waddle-wars/qa_shots/cleanup-20261017/final/restored",
+    "network_access": false,
+    "new_capture_or_acceptance": false,
+    "archive_index_sha256": "9dd65db02df3fff6a20c3fb61a9dcc7249302f087c838f888fc472d26293cb49",
+    "verified_bundles": 148,
+    "bundled_objects": 24976,
+    "reused_objects": 93,
+    "materialization_method": "APFS clonefile replaces only shutil.copyfile; original hash, ZIP-member, chunk, manifest, path and alias checks unchanged."
+  },
+  "catalogue_validation": {
+    "local_links_checked": 1392,
+    "output_hashes_checked": 2304,
+    "missing": [],
+    "localhost_dependencies": [],
+    "external_historical_links": [
+      "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+      "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+      "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+    ],
+    "live_navigation_links": []
+  },
+  "available_evidence": {
+    "logical_paths": 82853,
+    "new_bundles": 111,
+    "new_object_bytes": 5924936996,
+    "new_objects": 21221,
+    "reused_objects": 3848,
+    "unique_objects": 25069
+  },
+  "new_uploads_verified": 113,
+  "inherited_payloads_freshly_accessible": 138,
+  "inherited_byte_scope": "Prior remote byte readbacks retained; local bytes and reconstructed original parts rehashed against their exact recorded identities. No fresh inherited binary redownload claim.",
+  "local_checks": {
+    "restore_helper_tests_passed": 10,
+    "state_tracker_tests_passed": 7
+  },
+  "limits": [
+    "Canonical old67-page Studio retained unchanged.",
+    "V1/V2 fit evidence remains rejected; V3 accepted only for40 rear-quarter stills.",
+    "No new native acceptance, capture, upload or CURRENT update from combining metadata.",
+    "Original package part087 upload timed out with unknown outcome. Two exact-name/parent searches and direct folder listing found no completed file. It was not retried or marked verified. New immutable recovery087 package preserves the same whole original objects; uncertain attempt state remains in local audit records. Any later orphan is outside the canonical manifest.",
+    "part092 also timed out with unknown outcome and no exact-name/parent search match. Neither uncertain attempt was retried/reset. All remaining whole objects were repackaged into smaller immutable standalone ZIPs; original attempted containers and states remain local for audit."
+  ],
+  "capture_or_acceptance_created": false,
+  "sharing_expanded": false,
+  "media_committed_to_git": false,
+  "CURRENT_predecessor_sha256": "03b516d8c2fb46ff462f00563eeaa6eed7035b9a35d0d4d01aa87598f30b22c0",
+  "CURRENT": {
+    "bytes": 28818,
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "sha256": "6cbec561abe99839f778d4f1f74316025e87007b0d9813e66d3d868f752f84e0",
+    "verified_utc": "2026-10-17T21:57:49.159854+00:00"
+  },
+  "recorded_utc": "2026-10-17T21:57:49.240419+00:00"
+}

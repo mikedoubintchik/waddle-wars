@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "batch_id": "marketing-daily-20261029",
+  "platform": "qa",
+  "recipe": "Bounded authorized promotion/comment proof; reuse approved media; no runtime changes.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots"
+  ],
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261029"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot"
+  ],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/docs/marketing"
+  ],
+  "live_reference_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/marketing/MEDIA_LIBRARY.json"
+  ],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/marketing/daily-runs/2026-10-29-cleanup.json"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "upload_command_succeeded_processing_pending",
+  "artifact": {
+    "bytes": 439189120,
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive/ipa-export/waddlewars.ipa",
+    "sha256": "9f5483a9c0ce9c78c3aee2a67c22725f2658bdbbda04e774eda167e6c25ea2be"
+  }
+}

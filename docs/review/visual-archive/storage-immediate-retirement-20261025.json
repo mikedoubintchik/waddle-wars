@@ -1,0 +1,31 @@
+{
+  "status": "complete_verified_cleanup_pass",
+  "completed_utc": "2026-10-25T16:39:11.990693+00:00",
+  "available_before_bytes": 11526062080,
+  "available_after_bytes": 16613490688,
+  "actual_net_available_change_bytes": 5087428608,
+  "whole_roots_removed": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-final-gallery",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-final",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-small-touch-targets",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export",
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-hanger-reset/export",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/tests"
+  ],
+  "regular_files_deleted": 22725,
+  "logical_deleted_bytes": 5663839098,
+  "new_unique_original_objects": 1747,
+  "new_raw_verified_transports": 43,
+  "remaining_blocker": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261021-b47-r4/project/.godot/imported",
+    "files": 687,
+    "logical_bytes": 369600199,
+    "reason": "No matching archived bytes or complete retained source/import proof; kept intact"
+  },
+  "canonical_signed_releases_signing_material_devices_preserved": true,
+  "target_100_GiB_reached": false,
+  "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/immediate-cleanup-20261025/FINAL-CLEANUP-RECEIPT.json",
+  "human_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/immediate-cleanup-20261025/CLEANUP-RECEIPT.md",
+  "exact_operations": "/Users/ninja/.codex/archive-receipts/waddle-wars/immediate-cleanup-20261025/EXACT-CLEANUP-OPERATIONS.jsonl.gz"
+}

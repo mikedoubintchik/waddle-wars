@@ -1,0 +1,56 @@
+{
+  "scope": "Supplemental2component source approval only, not final canonical gallery",
+  "frames": [
+    {
+      "platform": "desktop",
+      "route": "leaderboard_populated",
+      "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/leaderboard_populated.jpg",
+      "image_sha256": "40178c2b17be4ff539dfc7ce63951c4ac34a150573b45f7a62b8f6f8340deb0e",
+      "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/leaderboard_populated.json",
+      "state_sha256": "ad27cb2954a9f59494d48ccecad8a1390cc77ce59a7f5e2600588e34cdcbeed2",
+      "runtime_audio_driver": "Dummy",
+      "qa_auth_isolation": "offline_visual_qa"
+    },
+    {
+      "platform": "desktop",
+      "route": "achievement_toast",
+      "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/achievement_toast.jpg",
+      "image_sha256": "36d8313545bc44018962d09289aa31e23c34a1a5c6502be77152c7e685cf758f",
+      "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/desktop/achievement_toast.json",
+      "state_sha256": "00d75675d6fcad532cbe810c52a46f865b6bd0162837306c102bf46634e0194a",
+      "runtime_audio_driver": "Dummy",
+      "qa_auth_isolation": "offline_visual_qa"
+    },
+    {
+      "platform": "mobile",
+      "route": "leaderboard_populated",
+      "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/leaderboard_populated.jpg",
+      "image_sha256": "5a77cf4e56e8bd447a11904b0e9ffa35344c7dccfe75df7e9b791be6e2f717aa",
+      "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/leaderboard_populated.json",
+      "state_sha256": "c725c2ab04e10c32a970f5040b8c2741388b81bedd83048934c9b8b1ec5a1ca6",
+      "runtime_audio_driver": "Dummy",
+      "qa_auth_isolation": "offline_visual_qa"
+    },
+    {
+      "platform": "mobile",
+      "route": "achievement_toast",
+      "image": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/achievement_toast.jpg",
+      "image_sha256": "8cedbc4dcd230a5340574950a4f636d89aac1b97cc1c788b540d6ade0015dc3b",
+      "state": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/art-component-visuals/mobile/achievement_toast.json",
+      "state_sha256": "14673af915f562f1856cb4bdb7fb252f130cd4d2c3437b182a2e0fef39664184",
+      "runtime_audio_driver": "Dummy",
+      "qa_auth_isolation": "offline_visual_qa"
+    }
+  ],
+  "attempts": [
+    "Initial phone qa_device=phone corrected to recordediphone15promax before capture.",
+    "Onephone tab.screenshot returned430x274 despiteDOM/canvas430x932; preserved rejected frame. ExplicitCDP fullcanvas capture correct."
+  ],
+  "diagnostics": "Dummy sample playback warnings preserved; no audio acceptance.",
+  "cleanup": "QA stop, blankcontrol, emulationreset and server49999 interrupted aftercompletedreview; no media/source/save deleted.",
+  "assignment": "WW-REL-ART-TWO-STATES",
+  "status": "accepted",
+  "component_review": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/art-component-review.json",
+  "review_sha256": "329b1172619e3389ea89b7f7f9902adb207148d229f51fd1694f66f1e925b273",
+  "runtime_source": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a"
+}

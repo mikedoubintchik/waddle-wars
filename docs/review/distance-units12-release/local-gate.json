@@ -1,0 +1,31 @@
+{
+  "source_fingerprint": "9089eed32a1287b92cf4ec3f47e055aa4946e194eb6a5a11d8903c1a5bba1a6a",
+  "workflows": "No .github/workflows in either checkout; no Git push or remote CI.",
+  "checks": {
+    "hud": {
+      "passed": 531,
+      "failed": 0
+    },
+    "distance": {
+      "passed": 10,
+      "failed": 0,
+      "reused": true
+    }
+  },
+  "fixture_correction": "Original test measured hidden unpopulated challenge panel. Populate3 representative rows, retain nonintersection assertion and additionally assert panel visible.531/531 pass with unchanged runtime.",
+  "applicable_production_gates": [
+    "Source/gallery equality",
+    "Fresh serial import/export, script parse, art scope/actual pack/profile",
+    "JS syntax and synchronized analytics/cache/scheduler",
+    "Production leaderboard channel binding",
+    "Manifest/reassembled pack validation",
+    "Stage all assets byte-verified, Chrome boot, guarded live entrypoint switch/readback"
+  ],
+  "visuals": "10 affected views and2 kilometer fixtures already accepted;124 retained; no new runtime changes",
+  "native": "No native boundary changes; web-only.",
+  "build_id": "web-20261027-b3b378171249",
+  "production_packaging": "PASS: import/export, script parse, release-art scope and pack/profile, JS syntax, production channel, sync and manifest/reassembly checks",
+  "diagnostic": "Known shutdown-only resource retention warning in HUD test; no script/runtime test errors.",
+  "fixture_sha256": "3a247d2d8e99448ef259953e7b4e507ccc236cb0696a50ff99f9a19f1ce122de",
+  "staged_assets": "All31 immutable assets and assembled pack byte-verified"
+}

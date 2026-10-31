@@ -1,0 +1,166 @@
+{
+  "date": "2026-10-26",
+  "timezone": "America/New_York",
+  "checked_at": "2026-10-26T16:04:34.328851+00:00",
+  "status": "complete",
+  "inbox": {
+    "status": "complete",
+    "evidence": "Authenticated NinjaConsultingLLC comments inbox reached prior19rmyrcr8wvfo boundary. Four newer gaming replies opened with parent context.",
+    "actions": "Roman-pilum, cart and Second Tail answers/updates no reply needed; Poudreuse question independently queued. Unrelated account activity excluded. Poudreuse answered:19rotwb0zwvpd.",
+    "next_action": "Poudreuse answered after fresh reproduction; monitor subsequent replies."
+  },
+  "promotion": {
+    "status": "complete",
+    "evidence": [
+      {
+        "community": "iosgaming",
+        "source_urls": [
+          "https://old.reddit.com/r/iosgaming/"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Sidebar requires >250 combined karma and >=2months; developer self-promotion Saturday only and pinned permission. Account2post+33comment=35; age3months. Today Monday. Direct app links required; YouTube prohibited.",
+        "decision": "Skip: karma and weekday gates. No submission or duplicate.",
+        "next_action": "Reconsider only after >250karma and next permitted Saturday."
+      },
+      {
+        "community": "indiegamedev",
+        "source_urls": [
+          "https://old.reddit.com/r/indiegamedev/"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Live sidebar Submissions restricted; most recent visible posts2years old; no approval established. Numeric gate/format unknown; access restriction sufficient to skip.",
+        "decision": "Skip: restricted submissions; no modmail authorized.",
+        "next_action": "Replace with another active gaming candidate."
+      },
+      {
+        "community": "IndieDev",
+        "source_urls": [
+          "https://old.reddit.com/r/IndieDev/wiki/guidelines",
+          "https://old.reddit.com/r/IndieDev/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+          "https://www.reddit.com/r/IndieDev/submit"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Wiki7days+20comment karma; actual33comment,3months. Search no standalone history; existing megathread intro preserved. GIF/image preferred, Video flair/composer supports nativevideo. Only current rule capsulecomparisonsWednesday; unrelated togameplay. Hidden filters cannot be guaranteed.",
+        "decision": "Published M23 native gameplay video; fish-route design angle, three links, creator/BrandAffiliate disclosed.",
+        "next_action": "Monitor genuine replies and moderation; no repost."
+      }
+    ],
+    "actions": [
+      {
+        "id": "M23",
+        "platform_id": "1xg0yss",
+        "date": "2026-10-26",
+        "community": "IndieDev",
+        "url": "https://www.reddit.com/r/IndieDev/comments/1xg0yss/i_put_fish_in_the_worst_places_in_my_penguin/",
+        "title": "I put fish in the worst places in my penguin runner",
+        "status": "published_verified",
+        "media": "qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+        "source_build": "web-20261024-55941c393525",
+        "verification": "Live feed then permalink/reload, no removal notice. Actual gameplay frame then player advanced to0:12/0:12 ended screen. All three links present.",
+        "proof": "docs/marketing/daily-runs/2026-10-26-publication.png"
+      }
+    ],
+    "next_action": "Monitor M23; replace blocked communities next run.",
+    "candidates": [
+      {
+        "community": "iosgaming",
+        "source_urls": [
+          "https://old.reddit.com/r/iosgaming/"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Sidebar requires >250 combined karma and >=2months; developer self-promotion Saturday only and pinned permission. Account2post+33comment=35; age3months. Today Monday. Direct app links required; YouTube prohibited.",
+        "decision": "Skip: karma and weekday gates. No submission or duplicate.",
+        "next_action": "Reconsider only after >250karma and next permitted Saturday."
+      },
+      {
+        "community": "indiegamedev",
+        "source_urls": [
+          "https://old.reddit.com/r/indiegamedev/"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Live sidebar Submissions restricted; most recent visible posts2years old; no approval established. Numeric gate/format unknown; access restriction sufficient to skip.",
+        "decision": "Skip: restricted submissions; no modmail authorized.",
+        "next_action": "Replace with another active gaming candidate."
+      },
+      {
+        "community": "IndieDev",
+        "source_urls": [
+          "https://old.reddit.com/r/IndieDev/wiki/guidelines",
+          "https://old.reddit.com/r/IndieDev/search?q=author%3ANinjaConsultingLLC&restrict_sr=on&sort=new",
+          "https://www.reddit.com/r/IndieDev/submit"
+        ],
+        "checked_at": "2026-10-26T16:04:34.328851+00:00",
+        "eligibility_evidence": "Wiki7days+20comment karma; actual33comment,3months. Search no standalone history; existing megathread intro preserved. GIF/image preferred, Video flair/composer supports nativevideo. Only current rule capsulecomparisonsWednesday; unrelated togameplay. Hidden filters cannot be guaranteed.",
+        "decision": "Published M23 native gameplay video; fish-route design angle, three links, creator/BrandAffiliate disclosed.",
+        "next_action": "Monitor genuine replies and moderation; no repost."
+      }
+    ]
+  },
+  "youtube": {
+    "status": "complete",
+    "evidence": [
+      "docs/marketing/library-accepted-20261026.json",
+      "docs/marketing/youtube-published-20261025.json"
+    ],
+    "actions": "M04 improved to10.37s; two native gameplay excerpts prepared; all three decoded and QuickTime playback checked. No new upload.",
+    "next_action": "M04 remains dueOctober30; recheck latest release relevance and publication ledger."
+  },
+  "participation": {
+    "status": "complete",
+    "evidence": [
+      "docs/marketing/gaming-comments-20261026.json"
+    ],
+    "actions": "Five substantive gaming comments/replies published and permalink/reload verified.",
+    "next_action": "Monitor replies; 15 of 20 daily slots remain, no filler."
+  },
+  "new_nonpromotional_comments": 0,
+  "karma": {
+    "post": 2,
+    "comment": 33,
+    "total": 35,
+    "age": "3months",
+    "source": "https://old.reddit.com/user/NinjaConsultingLLC/",
+    "attribution": "unknown; account used by other out-of-scope activity"
+  },
+  "publications": [
+    {
+      "id": "M23",
+      "platform_id": "1xg0yss",
+      "date": "2026-10-26",
+      "community": "IndieDev",
+      "url": "https://www.reddit.com/r/IndieDev/comments/1xg0yss/i_put_fish_in_the_worst_places_in_my_penguin/",
+      "title": "I put fish in the worst places in my penguin runner",
+      "status": "published_verified",
+      "media": "qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+      "source_build": "web-20261024-55941c393525",
+      "verification": "Live feed then permalink/reload, no removal notice. Actual gameplay frame then player advanced to0:12/0:12 ended screen. All three links present.",
+      "proof": "docs/marketing/daily-runs/2026-10-26-publication.png"
+    }
+  ],
+  "goal": {
+    "checked_at": "2026-10-26T16:25:35.122169+00:00",
+    "prior_turn_classification": "progress: publication lineage repaired and guarded render recipe added; current iteration verified wait on live PIDs29609/29619",
+    "progress_estimate_percent": 100,
+    "completed": [
+      "Five gaming comments/replies verified with exact URLs/text and retained proof",
+      "Poudreuse direct question answered after live reproduction",
+      "Five-file reusable catalog with M17/M23 lineage repaired and M04 excerpt publications recorded",
+      "Guarded reproducible render script added; syntax checked",
+      "Three improved derivatives rendered, decoded, visually inspected and played to completion",
+      "Retention cleanup receipt complete and M04 pointer updated after acceptance"
+    ],
+    "remaining": [],
+    "blocker": null,
+    "native_goal_status": "complete",
+    "no_new_publications_this_iteration": true,
+    "blocked_audit": {
+      "condition": "Shared mandatory production gate held by live web12-publish-20261026 batch",
+      "consecutive_goal_turns_observed": 3,
+      "evidence": "Observed during original goal work, prior goal continuation and current continuation; ps now confirms parent29609 and child29619 live, child parent is29609.",
+      "independent_work_exhausted": "Five comments verified, Poudreuse answered, catalog reconciled and edit script prepared. Remaining render, visual inspection and acceptance depend on gate availability.",
+      "unblock_condition": "Owning release batch reaches terminal cleanup-complete state; then recheck retained outputs and execute scoped media batch.",
+      "no_interference": "No process interruption, state edits, bypass or duplicate batch."
+    },
+    "completion_receipt": "docs/marketing/library-accepted-20261026.json"
+  }
+}

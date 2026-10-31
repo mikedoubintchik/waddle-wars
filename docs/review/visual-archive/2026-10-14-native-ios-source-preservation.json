@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "snapshot_utc": "2026-10-14T15:35:11.419835+00:00",
+  "scope": "Exact current native iOS turn source preservation:6 frozen runtime-plan changes, affected tests/native-only server, and small supporting plugin/build source. Source-only delta, not repository/media/credential backup.",
+  "base_commit": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "branch": "codex/shop-local-purchases",
+  "source_worktree": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "plan_id": "b23604122fa2519e8731c51a8c124c2cd5d8010f142136d1529ef0873bbeb635",
+  "frozen_plan": {
+    "path": "qa_shots/ios-native-coldstart-20261014/gallery-iteration/plans/b23604122fa2519e8731c51a8c124c2cd5d8010f142136d1529ef0873bbeb635/plan.json",
+    "bytes": 88679,
+    "sha256": "b6c75bf116f9a84b6a3b257101b0af9d63931078e9e237afefe064ffbf5a8f3c"
+  },
+  "runtime_source_end": {
+    "path": "qa_shots/ios-native-coldstart-20261014/gallery-iteration/plans/b23604122fa2519e8731c51a8c124c2cd5d8010f142136d1529ef0873bbeb635/source-end.json",
+    "bytes": 171812,
+    "sha256": "a559028be89e395741b8ffbdfb71644e8a6d90cb31615815d8a8e246d9eaf381"
+  },
+  "turn_start": {
+    "path": "qa_shots/ios-native-coldstart-20261014/gallery-iteration/source-start.json",
+    "bytes": 171567,
+    "sha256": "b0c9007a86d8ef12624c39b523d5b1ffeb37ee7f3646333f86ca5c1b25bedce1"
+  },
+  "prior_turn_source_manifest": {
+    "path": "qa_shots/revenuecat-native-ingame-20261013/source-preservation/manifest.json",
+    "bytes": 45605,
+    "sha256": "2d4c4eeb856f4d1e414d7b2be4f38478c80aa098c7d2e3be1d1cecd3b9315606"
+  },
+  "runtime_plan_file_count": 6,
+  "runtime_plan_files": [
+    {
+      "path": "project.godot",
+      "before": "f95f407456316677cee376b6f1614d35ad0eaa48438ac8ac7fec9d440119e426",
+      "after": "5f425fe3c0f61a784992fdf3b371387e582572fd4fa3839bbeb554bb3cde45d9",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/characters/reviewed_penguin_variants.gd.uid",
+      "before": null,
+      "after": "83e265d27807493a2dca3ea6351496e0ce69a358239215405592418a8fcaca81",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "before": "78e1dca8e032b0cc07345c29694ac646c87cefa52dcfd1b9d2ebc1a6bc5ce8b6",
+      "after": "f5ad4bdfac1c04095f04e4e7985b3d482ca906e6ea7d987865bfd73b1170e8d5",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/commerce/revenuecat_adapter.gd.uid",
+      "before": null,
+      "after": "15f8b944ca04168f47ef32a27eb033e7c5a846c4d4948fb6ece32ad825f041d0",
+      "kind": "added"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "before": "c7709a490dc66e31a3aa334df23d0bcb97a49456d1bde527f094c60da9613f7a",
+      "after": "212b3e256366e450226db7522601923ab3ce91bef062012a3eca49a96256f276",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/utilities/initial_visual_warmup.gd",
+      "before": "37ec8d19d5b570cc7ebcfda72d535447a5be10cfba69d69fc27c140f5a02e183",
+      "after": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178",
+      "kind": "modified"
+    }
+  ],
+  "file_count": 27,
+  "source_bytes": 284102,
+  "entries": [
+    {
+      "path": "build/revenuecat-native/ios-device-build-20261014/assemble.py",
+      "bytes": 5078,
+      "sha256": "4b83de76004348c517e75c71be871a2b97bb7c3fa28f9b60636d2b75e366f7f5",
+      "category": "exact_local_device_build_recipe",
+      "snapshot_path": "files/build/revenuecat-native/ios-device-build-20261014/assemble.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "build/revenuecat-native/ios-device-build-20261014/build_one.py",
+      "bytes": 3092,
+      "sha256": "432e84940a0347852f0d8d9be4ca8dfdcb72b828e2135316f5c7ab06fedfe4ed",
+      "category": "exact_local_device_build_recipe",
+      "snapshot_path": "files/build/revenuecat-native/ios-device-build-20261014/build_one.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/REVENUECAT.md",
+      "bytes": 6439,
+      "sha256": "944b24de878cee4de86031c5323d1e22394468033ef0d4b3b32f3aa9e69084a6",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/native/REVENUECAT.md",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/Package.resolved",
+      "bytes": 314,
+      "sha256": "49e0ca63141df139f91fc41ecc20734bb07b4a580b423d2947bd6c38b85f40cb",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/Package.resolved",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/Package.swift",
+      "bytes": 521,
+      "sha256": "2bc3ec68df6c777e07c9708594240577805dd1992843b9ff8823db2aa96f846e",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/Package.swift",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/Sources/WaddleRevenueCatBridge/WWRevenueCatBridge.swift",
+      "bytes": 5844,
+      "sha256": "d2f9068c014f58a48f9ba683e4bfbff21138ff80f27145482d786929fe5dd184",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/Sources/WaddleRevenueCatBridge/WWRevenueCatBridge.swift",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/WaddleRevenueCat.gdip",
+      "bytes": 295,
+      "sha256": "dd62d636bfef7253fbb5fbdc581c82ef1e7d36fac2aa77cee815745711533d1d",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/WaddleRevenueCat.gdip",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/waddle_revenuecat.h",
+      "bytes": 374,
+      "sha256": "6c1d94f4335c7a3b69f80679ab442ece10b02b6ef12560ed5e58fe669ae2d35a",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/waddle_revenuecat.h",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "native/ios/WaddleRevenueCat/waddle_revenuecat.mm",
+      "bytes": 1638,
+      "sha256": "6fd758fb59ffa42d1893360cecc6b91a82d83a7f384ad6a94fbdf524ff22c3a4",
+      "category": "native_plugin_authored_source",
+      "snapshot_path": "files/native/ios/WaddleRevenueCat/waddle_revenuecat.mm",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "project.godot",
+      "bytes": 14234,
+      "sha256": "5f425fe3c0f61a784992fdf3b371387e582572fd4fa3839bbeb554bb3cde45d9",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/project.godot",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "scripts/characters/reviewed_penguin_variants.gd.uid",
+      "bytes": 20,
+      "sha256": "83e265d27807493a2dca3ea6351496e0ce69a358239215405592418a8fcaca81",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/scripts/characters/reviewed_penguin_variants.gd.uid",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "bytes": 34929,
+      "sha256": "f5ad4bdfac1c04095f04e4e7985b3d482ca906e6ea7d987865bfd73b1170e8d5",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/scripts/commerce/premium_cosmetic_shop.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "scripts/commerce/revenuecat_adapter.gd.uid",
+      "bytes": 20,
+      "sha256": "15f8b944ca04168f47ef32a27eb033e7c5a846c4d4948fb6ece32ad825f041d0",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/scripts/commerce/revenuecat_adapter.gd.uid",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "bytes": 73072,
+      "sha256": "212b3e256366e450226db7522601923ab3ce91bef062012a3eca49a96256f276",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/scripts/runner/runner_game.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "scripts/utilities/initial_visual_warmup.gd",
+      "bytes": 10955,
+      "sha256": "d07cada1e266dd163651409c74960dc8027d08d0aa8755448400ccebce2fe178",
+      "category": "frozen_runtime_plan_change",
+      "snapshot_path": "files/scripts/utilities/initial_visual_warmup.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tests/initial_visual_warmup_tests.gd",
+      "bytes": 22477,
+      "sha256": "12ff002c0354fe2d5154d5d85da8b9719abfbaf2e9fa1ea4b0ccd4622a6afd99",
+      "category": "current_turn_test_or_native_server",
+      "snapshot_path": "files/tests/initial_visual_warmup_tests.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tests/shop_reference_bounds_test.gd",
+      "bytes": 8878,
+      "sha256": "38f6fed12105cc39d630d434e4fbb64b0ae2f2111bdab6345b9fb8fd651e023d",
+      "category": "current_turn_test_or_native_server",
+      "snapshot_path": "files/tests/shop_reference_bounds_test.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/native-simulator-notes.md",
+      "bytes": 13603,
+      "sha256": "3dc902c4c620a75d038c1c3d1b93a457faa8588251a8da67812288e275768fef",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/native-simulator-notes.md",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/native_revenuecat_server.py",
+      "bytes": 4770,
+      "sha256": "fc367e90cf0e87f05362ee6a7afcc684a2a98a9764f5840753d4d8cd69527cec",
+      "category": "current_turn_test_or_native_server",
+      "snapshot_path": "files/tools/dev/native_revenuecat_server.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/package_ios_revenuecat_simulator.py",
+      "bytes": 4037,
+      "sha256": "a4ca9b3ed25f920e5e77cb52decfd08fee7d679700c421d848883115ecf2557b",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/package_ios_revenuecat_simulator.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/prepare_revenuecat_native.py",
+      "bytes": 10465,
+      "sha256": "3cbffebc49ae334e630d255b829e464b279fe5c2c0baa76646e23ac07034558c",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/prepare_revenuecat_native.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/revenuecat_backend.py",
+      "bytes": 14198,
+      "sha256": "35522cf7e129e790411e4548588ffbbd754f9a95e9d6c95dc557e98b85bebd0b",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/revenuecat_backend.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/revenuecat_native_context.gd",
+      "bytes": 13259,
+      "sha256": "a0b5c29e5ac70f8fafed348a4d96ef4993fe764c32bf6633b75c402ec72df7ec",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/revenuecat_native_context.gd",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/test_native_revenuecat_server.py",
+      "bytes": 7343,
+      "sha256": "a52e44c18a86464b08fe3cf511cafb5bc12966a6d83a22e589ccafe16b5cee46",
+      "category": "current_turn_test_or_native_server",
+      "snapshot_path": "files/tools/dev/test_native_revenuecat_server.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/test_prepare_revenuecat_native.py",
+      "bytes": 6589,
+      "sha256": "8a3cfe04833f3428a009d58895d9b2d6d20adba8b2f401ca0b6580c2fdb1c2f4",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/test_prepare_revenuecat_native.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/dev/test_revenuecat_backend.py",
+      "bytes": 15861,
+      "sha256": "47f748db8ade2f4ef3b64aee2262c6e9729e5daee7e4eacf714f44d533a2ddcf",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/dev/test_revenuecat_backend.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    },
+    {
+      "path": "tools/release/build_ios_revenuecat.py",
+      "bytes": 5797,
+      "sha256": "38b5c797ca9a7e9971e06b8e328f40b2a849eec3006cb82c3bf1bbd9630e0d36",
+      "category": "supporting_source_or_reproduction_recipe",
+      "snapshot_path": "files/tools/release/build_ios_revenuecat.py",
+      "mode": "0o644",
+      "attribution": "Preserved exact existing workspace bytes; no authorship inferred."
+    }
+  ],
+  "tracked_selected_patch": {
+    "path": "tracked-selected.patch",
+    "bytes": 25941,
+    "sha256": "410689571194a665b1302458680c8d4672d10e3b018682cd9156d1f0a24906eb",
+    "basis": "git diff --binary --full-index --no-ext-diff --no-renames HEAD -- explicitly selected tracked source paths"
+  },
+  "verification": {
+    "every_snapshot_file_matches_source": true,
+    "every_runtime_plan_file_matches_frozen_after_hash": true,
+    "utf8_source_only": true,
+    "private_key_or_long_bearer_pattern_check_passed": true
+  },
+  "excluded": [
+    "RevenueCat API config and persistent identities",
+    "Keychains, tokens, signing profiles and certificates",
+    "App progression/commerce saves and raw SDK logs",
+    "Exported PCK/APK/app/assets, compiler intermediates and third-party checkouts",
+    "Gallery/media originals, preserved separately by archive owner"
+  ],
+  "limitations": [
+    "This supplements prior source preservation; unchanged base repository files require the recorded Git base plus prior snapshot.",
+    "UID text assignments explicitly listed in frozen runtime plan are included.",
+    "Native build recipes retain exact original relative paths; restore under repository root before use. Running them is not authorized or performed by this snapshot.",
+    "Snapshot and patch may include earlier work in selected dirty files; attribution is not inferred."
+  ]
+}

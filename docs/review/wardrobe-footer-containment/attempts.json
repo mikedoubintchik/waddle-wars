@@ -1,0 +1,48 @@
+{
+  "attempts": [
+    {
+      "id": "baseline-regression",
+      "result": "418/420 passed;2expected failures",
+      "evidence": "qa_shots/wardrobe-footer-containment/checks/regression-before",
+      "meaning": "New parent-gutter assertions reproduce owner-reported defect on previous runtime."
+    },
+    {
+      "id": "bottom-padding-only",
+      "result": "419/420 passed;carousel visible failed",
+      "observed_diagnostic": "[menu-composition] clipped: WardrobeGalleryScroll [P: (1068.28, 583.8), S: (695.0, 306.0)] by [P: (967.28, 462.8), S: (897.0, 407.0)]",
+      "evidence_note": "Exact diagnostic retained from tool output; working native log overwritten by corrected candidate. No screenshot captured for failed intermediate.",
+      "correction": "Recover20logicalpx from desktop thumbnail/card budget and matching carousel minimum; retain text/button font size and parent/footer height."
+    },
+    {
+      "id": "category-target-r1",
+      "result": "470/480 passed;10short-phone44px-targetfailures",
+      "evidence": "qa_shots/wardrobe-footer-containment/checks/category-final",
+      "correction": "Explicit44px minimumtargetfloor,withoutgrowingparent."
+    },
+    {
+      "id": "category-r2",
+      "result": "480/480passed",
+      "evidence": "qa_shots/wardrobe-footer-containment/checks/category-r2",
+      "superseded": "Owner added under-tab divider; two desktop captures preserved, not accepted."
+    },
+    {
+      "id": "combined-divider-final",
+      "result": "480/480passed,0failed/skipped",
+      "evidence": "qa_shots/wardrobe-footer-containment/checks/divider-final",
+      "source_runtime": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6"
+    },
+    {
+      "id": "nonsilent-capture-rejected",
+      "result": "66/66 metadata validation failed silent-QA gate; no acceptance",
+      "cause": "Root omitted --silent on build; prepare flag does not carry",
+      "correction": "Rebuild isolated export with --silent; preserve rejected screenshots/sidecars and receipts, recapture only affected66; runtime unchanged.",
+      "evidence": "qa_shots/wardrobe-footer-containment/attempts/nonsilent-rejected"
+    },
+    {
+      "id": "nonsilent-in-place-rebuild-blocked",
+      "result": "Exporter correctly refused reused output: Prepared source changed; no mutation",
+      "correction": "Fresh export-silent prepared with identical runtime/export source fingerprint; explicit --silent on build.",
+      "source_fingerprint": "84db96b5bfc71e5e91738230e46e11242de447ce484f998a2949edef5a73d5dc"
+    }
+  ]
+}

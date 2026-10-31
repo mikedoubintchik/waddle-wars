@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "distance-units12-release-publish",
+  "status": "cleanup_complete",
+  "plan_identity": "4858fabb5b9927696ab31f06f0928221a3ccc3076afa09ef6396cdfd95a28b31",
+  "operations": [],
+  "available_bytes_before": 26227200000,
+  "utc": "2026-10-27T16:57:34.412204+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 26227187712,
+  "actual_available_change_bytes": -12288,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Source-verified approved hazard/seal web release. Reuse reviewed visuals and behavior receipts; fresh production package and browser boot.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

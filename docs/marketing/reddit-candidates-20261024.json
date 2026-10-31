@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-10-25T00:17:05.376703+00:00",
+  "source": "Authenticated Chrome, r/playmygame launch post recommendation module",
+  "recommendation_text": "Not getting comments? Repost to another community",
+  "communities": [
+    {
+      "name": "WebGames",
+      "url": "https://www.reddit.com/r/WebGames/",
+      "rules_observed": [
+        "Webgame",
+        "Wait Three Months to Repost a Game",
+        "Post Titles Must Begin With the Game's Name",
+        "Posts Must be Direct Links to Single WebGames",
+        "Posted Games Must Not Require Signing Up",
+        "No Referral Links",
+        "Compatibility",
+        "Keep Comments Civil"
+      ],
+      "candidate_slot": "M05, October 30",
+      "decision": "Promising fit for direct browser link. Before publication expand all applicable rules, search prior game submissions for three-month duplicate rule, inspect posting eligibility. Do not blindly crosspost the existing text post."
+    },
+    {
+      "name": "freegames",
+      "url": "https://www.reddit.com/r/freegames/",
+      "expanded_rules_observed": [
+        "Free games including F2P welcome",
+        "No warez, trials, collections, blogspam or YouTube channels; link original content",
+        "Own content welcome in submission comments",
+        "Game must stay free; limited acquisition window allowed, trials not allowed"
+      ],
+      "candidate_slot": "M08, November 6",
+      "decision": "Promising fit for free browser game direct link, Browser Game flair. Verify duplicates and account eligibility at publication; do not promise future pricing beyond approved free-game scope."
+    }
+  ],
+  "new_posts": 0,
+  "cadence": "October24 owner override: no weekly restriction. Historical candidate entries below were executed as M05/M08; do not submit again.",
+  "superseded_by": "docs/marketing/reddit-accelerated-20261024.json"
+}

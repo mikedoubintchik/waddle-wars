@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "native12-local-gate-r2",
+  "status": "cleanup_complete",
+  "plan_identity": "32ee3093fcdab0e715a67fda872f1515daadc1bdfe7241e9123e90fa215a91a2",
+  "operations": [],
+  "available_bytes_before": 16226541568,
+  "utc": "2026-10-30T23:40:48.130808+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 16226234368,
+  "actual_available_change_bytes": -307200,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Graphics-only isolated source; restore proven pre-analytics web bytes; targeted fixtures; production export.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

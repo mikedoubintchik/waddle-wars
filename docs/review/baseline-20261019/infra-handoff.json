@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "date": "2026-10-19",
+  "scope": "Read-only Infra baseline reconciliation; optional handoff files only",
+  "source_chat": {
+    "title": "Infra",
+    "thread_id": "01a14111-b362-7991-abf6-d17a34551855"
+  },
+  "coordinator_chat": {
+    "title": "Waddle Wars Orchestrator",
+    "thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772"
+  },
+  "checkouts": {
+    "primary": {
+      "path": "/Users/ninja/Fun/waddle-wars",
+      "head": "737a1c81b45308cd2a57e8063a059bb56ad36f31",
+      "infra_status": [
+        " M tools/deploy_cloudflare.sh",
+        " M web-host/README.md",
+        " M web-host/src/worker.js",
+        " M web-host/wrangler.toml",
+        "?? docs/cloudflare-monitor-fix-2026-10-15.md",
+        "?? docs/cloudflare-monitor-fix-2026-10-15.receipt.json",
+        "?? web-host/MONITORING.md",
+        "?? web-host/src/monitoring.test.mjs",
+        "?? web-host/src/telemetry.test.mjs"
+      ]
+    },
+    "newer_runtime_worktree": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+      "infra_status": []
+    }
+  },
+  "finding": "Accepted October 15 Cloudflare error-1042 monitor fix is absent from newer runtime worktree. Selecting it without reconciliation loses the fix; deploying its existing Worker/config would reintroduce the failed same-account global fetch.",
+  "integration_disposition": {
+    "preserve_from_primary": [
+      "web-host/wrangler.toml",
+      "web-host/src/worker.js",
+      "web-host/src/monitoring.test.mjs",
+      "web-host/src/telemetry.test.mjs",
+      "web-host/MONITORING.md",
+      "docs/cloudflare-monitor-fix-2026-10-15.md",
+      "docs/cloudflare-monitor-fix-2026-10-15.receipt.json"
+    ],
+    "worker_js_full_file_diff": "Only scheduled handler/comments differ between checkouts; HTTP asset/API routing otherwise byte-identical after excluding this hunk.",
+    "wrangler_full_file_diff": "Only missing LEADERBOARD service binding/comment differs; existing configuration otherwise identical.",
+    "other_equal_sources": [
+      "web-host/src/feedback.js",
+      "web-host/src/telemetry.js",
+      "web-host/src/feedback.test.mjs",
+      "web-host/src/worker.test.mjs",
+      "web-host/README.md",
+      "tools/deploy_cloudflare.sh"
+    ],
+    "patch_direction": "newer runtime worktree -> accepted primary Infra state; exact hashes must still match before integration",
+    "patch_path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/infra-handoff.patch",
+    "patch_sha256": "4003e712d8be258a603bb4c7358c0b6dde1b2350d683740968689a2b3f5a8d04",
+    "patch_applied": false,
+    "note": "No broad checkout copy. Preserve newer gameplay/commerce runtime. Any integration requires assigned writer and normal local validation; this handoff does not authorize release."
+  },
+  "files": [
+    {
+      "path": "docs/cloudflare-monitor-fix-2026-10-15.md",
+      "accepted_infra_fix": true,
+      "primary_sha256": "276fd5b66473b8c953cef4a7ac6fa63e0d2aac3057216917b4c8cdc88a7a837f",
+      "worktree_sha256": null,
+      "disposition": "primary_only"
+    },
+    {
+      "path": "docs/cloudflare-monitor-fix-2026-10-15.receipt.json",
+      "accepted_infra_fix": true,
+      "primary_sha256": "78da67e9497b1a32fd8379b8b330b5209a12263860c6fe3b2b0ef2021d715d91",
+      "worktree_sha256": null,
+      "disposition": "primary_only"
+    },
+    {
+      "path": "tools/deploy_cloudflare.sh",
+      "accepted_infra_fix": false,
+      "primary_sha256": "50c5669dd6d7849b2c8f38e9156c25df4c91da606d74ce708790a32408904541",
+      "worktree_sha256": "50c5669dd6d7849b2c8f38e9156c25df4c91da606d74ce708790a32408904541",
+      "disposition": "identical"
+    },
+    {
+      "path": "web-host/MONITORING.md",
+      "accepted_infra_fix": true,
+      "primary_sha256": "389313bdd5ff6ff018cb9b2b0be826cc0b106d14c0e8d4b847a6f54391b0f6c5",
+      "worktree_sha256": "39cb4fb5dac115cf2c86f859206d92cf78647947f5067f2087071d7151b8c048",
+      "disposition": "different"
+    },
+    {
+      "path": "web-host/README.md",
+      "accepted_infra_fix": false,
+      "primary_sha256": "2e8bdc2f65a2620ee620a8c093f4a546fc189b1e3dd2fc8c25821b4fbd3ef362",
+      "worktree_sha256": "2e8bdc2f65a2620ee620a8c093f4a546fc189b1e3dd2fc8c25821b4fbd3ef362",
+      "disposition": "identical"
+    },
+    {
+      "path": "web-host/src/feedback.js",
+      "accepted_infra_fix": false,
+      "primary_sha256": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+      "worktree_sha256": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+      "disposition": "identical",
+      "accepted_deployment_source_sha256": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+      "primary_matches_accepted_deployment": true,
+      "worktree_matches_accepted_deployment": true
+    },
+    {
+      "path": "web-host/src/feedback.test.mjs",
+      "accepted_infra_fix": false,
+      "primary_sha256": "77b5e1e7288903e2f238e01a27660588b8ed3de11d9cdfc1b1619442e5081d50",
+      "worktree_sha256": "77b5e1e7288903e2f238e01a27660588b8ed3de11d9cdfc1b1619442e5081d50",
+      "disposition": "identical"
+    },
+    {
+      "path": "web-host/src/monitoring.test.mjs",
+      "accepted_infra_fix": true,
+      "primary_sha256": "89f920880745d3b37caaa337e11ccb2a89b6480f50ebd31147f26b4c3d935616",
+      "worktree_sha256": null,
+      "disposition": "primary_only"
+    },
+    {
+      "path": "web-host/src/telemetry.js",
+      "accepted_infra_fix": false,
+      "primary_sha256": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "worktree_sha256": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "disposition": "identical",
+      "accepted_deployment_source_sha256": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "primary_matches_accepted_deployment": true,
+      "worktree_matches_accepted_deployment": true
+    },
+    {
+      "path": "web-host/src/telemetry.test.mjs",
+      "accepted_infra_fix": true,
+      "primary_sha256": "c1c3385cbcb620adb224caed2ac110383c0d307e2da50d822792e98b0530fbf7",
+      "worktree_sha256": "bda7cd8826d5930462e3d015aa1089c14d2f604f57f10200ed449bf2160ba10e",
+      "disposition": "different"
+    },
+    {
+      "path": "web-host/src/worker.js",
+      "accepted_infra_fix": true,
+      "primary_sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+      "worktree_sha256": "63c0be33655dca5bf7582d7ea88108d876f7e2dac7384e640ec52fcf17888604",
+      "disposition": "different",
+      "accepted_deployment_source_sha256": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+      "primary_matches_accepted_deployment": true,
+      "worktree_matches_accepted_deployment": false
+    },
+    {
+      "path": "web-host/src/worker.test.mjs",
+      "accepted_infra_fix": false,
+      "primary_sha256": "c997b662c7043311e3eec1dcb955280ffb1fc73401a08e9d8c5be8c7276c2191",
+      "worktree_sha256": "c997b662c7043311e3eec1dcb955280ffb1fc73401a08e9d8c5be8c7276c2191",
+      "disposition": "identical"
+    },
+    {
+      "path": "web-host/wrangler.toml",
+      "accepted_infra_fix": true,
+      "primary_sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+      "worktree_sha256": "66b30e7b2524b1c653b22f39b2f50cb85e698b8b065da24cb76e69ba8dd8023e",
+      "disposition": "different",
+      "accepted_deployment_source_sha256": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+      "primary_matches_accepted_deployment": true,
+      "worktree_matches_accepted_deployment": false
+    }
+  ],
+  "last_accepted_monitor_deployment": {
+    "receipt_path": "/Users/ninja/Fun/waddle-wars/docs/cloudflare-monitor-fix-2026-10-15.receipt.json",
+    "receipt_sha256": "78da67e9497b1a32fd8379b8b330b5209a12263860c6fe3b2b0ef2021d715d91",
+    "incident_notes_path": "/Users/ninja/Fun/waddle-wars/docs/cloudflare-monitor-fix-2026-10-15.md",
+    "deployed_at_utc": "2026-10-15T19:48:48.351144Z",
+    "receipt": {
+      "bundle_sha256": "32c154f97b8401bfd41d942b48141d393bffafd4c2247bb434b68978398362a9",
+      "source_sha256": {
+        "web-host/wrangler.toml": "9d71b27bc3f8e9671d88c20ead19ceba17b847b9c8cbb351c01b4d1b93d2f8ac",
+        "web-host/src/worker.js": "32a8d7633fadeed6c99fc2c6d6a5d21f6b735c79a38c1e50e6bdb1300608498f",
+        "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+        "web-host/src/telemetry.js": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6"
+      },
+      "source_config_fingerprint": "829b763686770bfddd136538c08e33faf02cec0bdbf6161c04903c345a3cb323",
+      "baseline_version": "d6a126d0-d0e9-4212-9d11-1a7033551ef6",
+      "deployed_version": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b",
+      "local_tests": {
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "scheduled_invocations": [
+        {
+          "outcome": "ok",
+          "event": {
+            "cron": "*/5 * * * *",
+            "scheduledTime": 1792093842000
+          },
+          "eventTimestamp": 1792093845015,
+          "logs": [],
+          "exceptions": [],
+          "scriptVersion": {
+            "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
+          },
+          "cpuTime": 1,
+          "wallTime": 665
+        },
+        {
+          "outcome": "ok",
+          "event": {
+            "cron": "*/5 * * * *",
+            "scheduledTime": 1792094142000
+          },
+          "eventTimestamp": 1792094144310,
+          "logs": [],
+          "exceptions": [],
+          "scriptVersion": {
+            "id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b"
+          },
+          "cpuTime": 1,
+          "wallTime": 593
+        }
+      ],
+      "verification_complete": true,
+      "verified_at": "2026-10-15T19:56:10.548026+00:00"
+    },
+    "live_status_rechecked": false,
+    "current_live_claim": "Last accepted monitoring deployment evidenced here; no October 19 production check authorized or performed."
+  },
+  "newer_web_release_record": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive/2026-10-17-web-keyboard-avalanche-leaderboard-hotfix.json",
+    "primary_sha256": "264fc5869db158db33a89b5a5cc59e33c88b5a344afa8b1f466efa1a4a661e8e",
+    "worktree_sha256": "264fc5869db158db33a89b5a5cc59e33c88b5a344afa8b1f466efa1a4a661e8e",
+    "build_id": "web-20261017-30e5770f23ec",
+    "source_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+    "scope": "Web keyboard, running avalanche animation/presence, complete leaderboard score rows",
+    "worker_version_or_source_hash_present": false,
+    "limitation": "October 17 game/R2 release receipt does not establish a superseding Worker deployment or incorporation of Infra fix."
+  },
+  "ownership": {
+    "infra_history_and_handoff": "Infra retains Cloudflare/monitoring incident context; no continuously running monitor or automation was created by Infra.",
+    "integration_and_new_work": "Waddle Wars Orchestrator coordinates baseline selection and assigns any writer; no runtime writer assignment made here.",
+    "existing_launch_review_monitor": "Wadde Wars Work (01a135c6-bb55-70c2-b6eb-68b19bab6966) retains recorded release-monitor ownership; not changed.",
+    "live_cloudflare_alert": "Existing Waddle Wars service failures policy remains recorded as configured; no live policy/monitor changes or fresh status checks in this handoff."
+  },
+  "verification_this_handoff": [
+    "Local file byte reads and SHA256 comparison",
+    "Exact forward diff construction for seven accepted Infra files",
+    "Primary runtime hashes compared with accepted deployment receipt",
+    "Coordination/active-state and October 17 release receipts inspected"
+  ],
+  "not_performed": [
+    "runtime/config edits",
+    "patch application",
+    "browser actions",
+    "network/live checks or mutations",
+    "builds",
+    "tests",
+    "cleanup",
+    "monitoring mutations"
+  ],
+  "gaps": [
+    "No current live Cloudflare state certification; latest monitor deployment evidence is October 15.",
+    "Historical 29-pass local suite and two successful cron events are receipt facts, not tests rerun October 19.",
+    "No full game/runtime reconciliation or whole-project parity claim."
+  ]
+}

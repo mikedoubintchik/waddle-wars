@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "batch_id": "native12-ios-b52-r3",
+  "platform": "ios",
+  "recipe": "Frozen graphics-only1.2.0 build52; existing signing; complete package/verification. Owner one-time retain50/51 exception linked.",
+  "source_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates"
+  ],
+  "current": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate-r3",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/archive"
+  ],
+  "fallback": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate-missing-plugin-r1",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52/candidate"
+  ],
+  "dependency_roots": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/graphics12"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/ios-r3-cleanup.json",
+  "deferred_retirement": [
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "reason": "Owner-approved one-time build52 retention deferral",
+      "authorization": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/retention-exception-r3.json",
+      "authorization_sha256": "396da935077e26f76ad8049de630c4f19db587a041e69498df1c4456bd3a0a4c"
+    }
+  ]
+}

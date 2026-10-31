@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "completed_at": "2026-10-23T16:41:55.344941+00:00",
+  "status": "locally_complete",
+  "progress_percent": 100,
+  "verified_milestones": [
+    "Approved implementation and candidate hashes verified unchanged",
+    "Runtime-bound manifest, reusable kit, instructions and reference brief complete",
+    "Visual guide with equal-scale saved reference/game comparisons independently accepted",
+    "Focused validation, ownership cleanup and durable checkpoint complete"
+  ],
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "owner_request": "looks good, implement it; create a design system for reference images and in game",
+  "scope": "Document and bind existing approved runtime style; reusable reference authoring kit and visual guide. No runtime redesign/refactor or release.",
+  "candidate": {
+    "design_system_diff_fingerprint": "9b58abadc82406fffc951ef501089b40a8ad939a0cabd7e03573d38848dfc338",
+    "files": {
+      "docs/design-system/README.md": "d538a6c9aac8ca7d41e2ee7704f446cdda01d6e3fcc043293c0846dee4078847",
+      "docs/design-system/system.json": "18da705d0043fd1b6a95ea6ba9159e3a4fb6da152b4c2b7f622da8ede739d7fd",
+      "docs/design-system/reference-brief.md": "35df6843537ec3ddee18f78f0076f3cb4a4bedf22abe553b89be558478a3d303",
+      "tools/design_system/kit.py": "ab5f98c650a9886db9815eadf0c4b62d1e13d32c39b0949de152e86d3d62acba",
+      "tools/design_system/test_kit.py": "2802ee13cdf8e59b5f31d7e314e9663a04943778a1471db66e636df939dd9745",
+      "tools/design_system/build_guide.py": "b966bd624884ca211c3959a74ad0f6707313d21ae74c1cb2154dd80ca1cbc68c",
+      ".cursor/rules/design-system.mdc": "5342230fa1b315cb4321438ea27c83dd7dd27720fbb085f49f9a8a2cc392153c",
+      "AGENTS.md": "50e83db48ce001254dcd7f93e1634294fa9a81256f1f01ff3c19ac71fc3b30ea"
+    },
+    "primary_agents_sha256": "f68bf10bef7aa79df6e944b0dc8eab88853829c9cbab6d8e658f8c7e6899e38c",
+    "approved_runtime_export_source": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+    "approved_candidate_fingerprint": "ed3c7edfc8996c415bd37f6cbe8494710891644d6ce703b3b826ac0a9c3dd0d1",
+    "all_four_candidate_files_verified_unchanged": true
+  },
+  "checks": {
+    "kit_unit_tests": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "source": "WW-20261023-DESIGN-KIT r1 worker execution; exact kit/test hashes verified by coordinator"
+    },
+    "manifest": {
+      "status": "pass",
+      "sources": 8,
+      "bindings": 46,
+      "fonts": 2,
+      "assets": 12,
+      "roles": 9,
+      "contrast": {
+        "heading": 5.412146879731218,
+        "value": 14.32251223064724,
+        "body": 14.32251223064724,
+        "instruction": 14.774832857239415,
+        "caption": 5.583068407213712,
+        "progress": 8.646527058695437,
+        "primary_action": 3.283402578895783,
+        "secondary_action": 14.32251223064724,
+        "record": 6.282201489690139
+      },
+      "limitations": "Pillow reference checks; Godot layout, browser/device pixels and interaction acceptance remain separate."
+    },
+    "guide": {
+      "ten_evidence_hashes_verified": true,
+      "html_link_occurrences_resolve": 25,
+      "unique_html_src_href_paths": 12,
+      "css_font_paths_checked_by_worker": 2,
+      "source_pixel_scale_assertion": "pass",
+      "python_compile": "pass",
+      "receipt_and_generator_output_hashes": "pass",
+      "independent_visual_review": "WW-20261023-DESIGN-REVIEW r2 accepted",
+      "browser_render": "not run: Chrome file:// URL policy blocked navigation; no workaround attempted; static source/link review and native PNG inspection used"
+    },
+    "diff_whitespace": "pass",
+    "unchanged_game_checks_reused": {
+      "last_candidate_assertions_passed": 482,
+      "failed": 0,
+      "skipped": 0,
+      "gallery_pages": 67,
+      "gallery_views_accepted": 134,
+      "pending": 0,
+      "limitations": "Prior accepted Chrome simulations, not new device evidence; native fixture shutdown warnings preserved."
+    }
+  },
+  "visual_plan": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-20261023/capture-request.json",
+    "sha256": "20e5b8396c7aa45c3fe0486b1f61acf605c57c56ac94b637304cece95f09e0f1",
+    "plan_id": "2bc05efd927d0bb629ac9941e612346daac90629f227e2541833cda643056815",
+    "start_fingerprint": "92a8f68730d74edf211c95cb954b667db629614c164018072d97b3e015be612c",
+    "end_fingerprint": "92a8f68730d74edf211c95cb954b667db629614c164018072d97b3e015be612c",
+    "changed_runtime_files": 0,
+    "requested_views": 0,
+    "unknown_paths": [],
+    "new_engine_exports_or_game_captures": 0
+  },
+  "guide": {
+    "html": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-20261023/guide/index.html",
+    "specimen": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-20261023/guide/system-specimen.png",
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-20261023/guide/receipt.json",
+    "receipt_sha256": "b7a1a01a972148172c69698ef5f622daeabea99d5aecec9b0e46310486713e8b",
+    "outputs": {
+      "system-specimen.png": {
+        "sha256": "dc1eddcab3e36b6a1634104e2d06f34902ef30149dcae2480e1550c29c571db2",
+        "bytes": 476230
+      },
+      "index.html": {
+        "sha256": "a17abb0630c67d553a947b53f1681fc2141efae67902b12de20d9c4db7f756ec",
+        "bytes": 15756
+      }
+    }
+  },
+  "attempts": [
+    {
+      "revision": 1,
+      "finding": "Comparison image max-height scaled component references differently from full screenshots; receipt typography wording imprecise; fish caption needed centering."
+    },
+    {
+      "revision": 2,
+      "result": "Common430x932 source-pixel stages, explicit component/full-page labels, corrected Lilita receipt wording and centered caption accepted; focused re-review only."
+    }
+  ],
+  "cleanup": {
+    "task_owned_engine_server_browser_processes": 0,
+    "design_workers": "closed",
+    "storage": "No duplicate cleanup dispatch. Existing owner-directed Cleanup chat active; archive lease and protected design/current evidence roots retained in HANDOFFS.json.",
+    "cleanup_thread": "01a14b9c-0389-7471-88ab-66406715dd6b",
+    "last_cursor": "f208c357-947f-4eff-bf69-043d2b3c25c3:14",
+    "new_media": "Retained locally with source recipe/hashes; Drive archival pending. No media deleted."
+  },
+  "process_learning": "Tiny handoff observations only; automatic process review remains deferred while continuation paused.",
+  "next_step": "Use this system as the entrypoint for future approved UI/reference work. No further art/test/rebuild loop queued.",
+  "limits": [
+    "No deployment or remote CI",
+    "No wholesale migration of all older menus",
+    "No full-game accessibility certification",
+    "Physical-device, billing and release gates remain separate",
+    "No Goal; continuation heartbeat remains PAUSED; Apple monitor unchanged"
+  ]
+}

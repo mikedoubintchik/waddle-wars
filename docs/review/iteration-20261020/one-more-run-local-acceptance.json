@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "accepted_at": "2026-10-20T21:14:17.332497+00:00",
+  "status": "complete_locally",
+  "selected_backlog": [
+    "B03",
+    "B02",
+    "B04",
+    "B07"
+  ],
+  "verified_milestones": 6,
+  "total_milestones": 6,
+  "verified_percent": 100,
+  "scope": "Local implementation/checks/reference comparison; no measured retention, physical-device, billing or release claim.",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "runtime_fingerprint": "8c95e136ebf1c958d35b52d860b32c543e484af0eb5cbd4cdfa292ff5e24055e",
+  "source_diff_fingerprint": "3fb5a301e722bff0a82d3ba2a7fcb694a154607d41e5bccc13495c1adcd83abf",
+  "frozen_files_verified": 45,
+  "plan_id": "0c42c8edae3e9065871d094a21b17708928bb64c5b93e1b3410dcc0ec5403d47",
+  "checks": {
+    "suites": 25,
+    "passed": 4565,
+    "failed": 0,
+    "skipped": 0,
+    "full_pre_push_gate": false,
+    "warnings": "Native fixture shutdown-resource warnings and Dummy material warning retained in exact logs."
+  },
+  "visuals": {
+    "catalogue_pages": 67,
+    "accepted_views": 134,
+    "pending_views": 0,
+    "final_r3_views": 66,
+    "unaffected_r1_views": 68,
+    "supplemental_views": 24,
+    "reference_boards": 3,
+    "owner_comparisons": 24,
+    "gallery": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/gallery/index.html",
+    "gallery_manifest_sha256": "48cca1a9d0aea44d5d00c8e282d14820c09f12a8a86399e2575b2d6b3a82b110",
+    "owner_review": "/Users/ninja/Fun/waddle-wars/qa_shots/owner-review-one-more-run-20261020/index.html",
+    "owner_review_sha256": "71501342f144e4d0bd9b1fca468eeaafd4d09081a637a454bf7f6b5678de5956",
+    "owner_evidence_sha256": "f3e3499603fcb9da4c4d0944495ca66da05fc0f4c2f5126634b1570d5eb4167f",
+    "qa_fixture_labels_preserved": true
+  },
+  "receipts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/source-freeze-r3.json",
+      "sha256": "7d4fb73e91a9748c04f210a074334eece58745359c1b3cdcaae4b4b4dfa1124b"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/checks/local-receipt-final-r3.json",
+      "sha256": "7244f81473446e21162b1e6ad6751acadf59484436a8cea722f8243936d4be07"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/reference-receipt.json",
+      "sha256": "098f5370869b5496f4192fea744833125aee53fb3359466c4b0fb4835f4d6152"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/accepted-captures.json",
+      "sha256": "215a2ceaae87e2101acee3366fe45a98c2c271a86a466ec35bede3a5c80fb3a2"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/accepted-unaffected-r1.json",
+      "sha256": "7f0566499983d8d1c970182fd2facda0902a69a9b3b0a54b45449ae08ae20b1a"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/accepted-supplementals.json",
+      "sha256": "2bd608a4da032caaa9f86e7ec132f4e593387ccda2fd877854b29e81752f8ce7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-desktop-review.json",
+      "sha256": "9036b10ac95d8e0553b7be3332a0d3520bebebf45d722e32f964248b25787688"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-phone-new-review.json",
+      "sha256": "768afa83f9bcb71f27831e3da22475e80f06b8624b40de86fe5f3aa32a5d54bc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-phone-catalogue-review.json",
+      "sha256": "7e50a5b5c01c8f899e11f6413a4e00ba3c3d2ab0e2d938dc5fbb59c722b40a71"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-desktop-wardrobe-r2-review.json",
+      "sha256": "68e6cc06d02b5666172d912ab345f649581463277348e0e1d762a9344dbbd2a6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-phone-wardrobe-r2-review.json",
+      "sha256": "d59e49572773d26db6557f98b68c32d94290e40b53cd17adc752bd56566ec6af"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-desktop-currency-r3-review.json",
+      "sha256": "c1974e10282c2cb4806061ad27e7cc8acb57e2658721f30a61db5c93a6266ef4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/visual-phone-currency-r3-review.json",
+      "sha256": "658746dd28ad60341b5436479d9b8805aac824d8c91be64d749ec01c3c7abf8c"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/wardrobe-correction-receipt.json",
+      "sha256": "3fdc7d960e86f8e657b3ce6c1abfc51af810ccce81ddf4787ffff567848d40f1"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/qa-wallet-restore-receipt.json",
+      "sha256": "12b3dfa6d60dee428dba5a4f05d6fe36dad0e86522e292d067921123843510ec"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/cleanup-receipt.json",
+      "sha256": "442a26ec957265acdc89c9b20cc2b99789f77da4206cd76a5debc05378fd0a7f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/one-more-run-20261020/build-receipt.json",
+      "sha256": "db884d0b7f914e4727cbbd5c8d3643712377a3ee23a7c3db402c742adce5be60"
+    }
+  ],
+  "attempts": [
+    "Prior native failures corrected and logs retained; no failed attempt counted as a pass.",
+    "Visual r1: wardrobe goal contrast and desktop price clipping; corrected runtime r2, focused tests and35 views per platform re-reviewed.",
+    "Visual r2: QA-only funded-wallet restore left stale label on reused wardrobe scene; notification fixed with167+425 assertions,66 catalogue captures replaced in r3. Production runtime unchanged fromr2.",
+    "Collector stale orientation closure rejected by existing-file guard before capture/write; dedicated orientation collectors prevented overwrite."
+  ],
+  "cleanup": {
+    "free_bytes": 45972742144,
+    "storage_cleanup": false,
+    "reason": "Above owner15GB threshold; no source/media/device/worktree/chat retirement.",
+    "owned_resources_stopped": true,
+    "active_workers": 0
+  },
+  "archive": {
+    "new_media": "local, Google Drive upload pending",
+    "canonical_CURRENT_changed": false,
+    "no_unique_media_deleted": true
+  },
+  "authorization": {
+    "push_release_paid_activation_privacy_review_queue_changed": false,
+    "apple_launch_monitor_changed": false,
+    "goal_created": false
+  },
+  "remaining_external": [
+    "Human voluntary-retry/stop-reason sessions; re-pin study to this accepted candidate before execution.",
+    "Physical-phone touch, comfort, motion/performance evidence.",
+    "Deferred Founder motion approval and actual Apple/Google billing remain separate."
+  ],
+  "next": "Finite selected queue complete; pause continuation. Next product evidence needs participants/devices or new explicit scope.",
+  "continuation": {
+    "automation_id": "continue-waddle-wars-iteration",
+    "status": "PAUSED",
+    "confirmed_at": "2026-10-20T21:15:03.243033+00:00",
+    "authority": "Owner authorized automatic pause when finite selected queue completes and workers return."
+  }
+}

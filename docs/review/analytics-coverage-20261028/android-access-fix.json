@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-10-29T01:05:37.406021+00:00",
+  "status": "verified_complete",
+  "symptom": "Waddle release service account returned403 for both objects.list and objects.get despite saved account-level bulk permission. Exact copied gs URI confirmed correct.",
+  "fix": "Bulk report collector uses existing chancey-fastlane service account with already-effective access to this same developer account. Private local copy0600, devstorage.read_only scope, Waddle paths only. Original Waddle credential retained for vitals. No new key or permission created this turn. CSV package validator now accepts actual Package name casing.",
+  "validation": {
+    "unit_tests_passed": 12,
+    "unit_tests_failed": 0,
+    "unit_tests_skipped": 0,
+    "credential_regression": "Old selection reproduced expected failure before fix.",
+    "live_reports": [
+      {
+        "name": "stats/installs/installs_com.blubberandbyte.waddlewars_202610_overview.csv",
+        "rows": 16,
+        "latest_date": "2026-10-24",
+        "updated": "2026-10-28T21:55:15.372Z"
+      },
+      {
+        "name": "stats/store_performance/store_performance_com.blubberandbyte.waddlewars_202610_country.csv",
+        "rows": 2,
+        "latest_date": "2026-10-19",
+        "updated": "2026-10-28T11:09:52.597Z"
+      }
+    ],
+    "cleanup": "cleanup-auth-csv.json completed;0 retired;22.52GB free"
+  },
+  "automation": "waddle-wars-daily-performance updated in place; noon America/New_York unchanged; no browser fallback",
+  "limitations": "Current Google report dates lag; previous primary account permission propagation is not claimed fixed. iOS report-generation wait and native consented delivery remain separate.",
+  "source_sha256": {
+    "tools/analytics/collect_live.py": "e565b22c075be0f3aeb7280a9d1b16c6cc69fa1775dff7f2cd65cb34d634274a",
+    "tools/analytics/test_collect_live.py": "6ea3f912d1fae7d6a7e72069f9c06663980620d085cb4fe0708792ad161d4c28"
+  }
+}

@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+
+# A successful build/QA batch must also finish its bounded cleanup.
+WW_BATCH_ROOT="$(cd "$(dirname "$0")/." && pwd -P)" || exit 2
+python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease || exit 2
 # Isolated windowed capture for runner's deterministic 360 m DAY golden slice.
 # Usage: ./run_runner_capture.sh
 #        ./run_runner_capture.sh w=540 h=960 out=/absolute/path/golden_portrait.png
@@ -99,8 +103,12 @@ if ! mkdir -p "$WW_CAPTURE_ROOT/qa_shots/runner"; then
     echo "run_runner_capture.sh: could not create qa_shots/runner" >&2
     exit 2
 fi
+for WW_BATCH_ARG in "out=$WADDLE_BATCH_CURRENT/golden_review.png" "$@"; do
+    case "$WW_BATCH_ARG" in out=*) python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease --output "$(dirname "${WW_BATCH_ARG#out=}")" --platform qa || exit 2 ;; esac
+done
+mkdir -p "$WADDLE_BATCH_CURRENT" || exit 2
 WW_CAPTURE_DEFAULT_ARGS=(
-    "out=$WW_CAPTURE_ROOT/qa_shots/runner/golden_review.png"
+    "out=$WADDLE_BATCH_CURRENT/golden_review.png"
     "w=1600"
     "h=900"
     "touch=1"

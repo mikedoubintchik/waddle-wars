@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "assets": {
+    "faa53b8b34a8ec705455ccceeef876829f6718d0b9b13fd5560b232632f83849": {
+      "sha256": "1b8a48ec66721452a4814628be7ab5d3f3407bbb76cc702803d85b73365f6998",
+      "md5": "2a0fc25ffcd6c38140723c0909574ad5",
+      "bytes": 2724377,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/native12-store-media/phone-gameplay_0.png",
+      "kind": "screenshot",
+      "set_id": "ef2bdb2d-0d3b-4132-8e30-822471cbc705",
+      "remote_name": "phone-gameplay_0-1b8a48ec66721452a4814628be7ab5d3f3407bbb76cc702803d85b73365f6998.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "bebab2c4-15cd-45c5-887b-228291c69eaa",
+        "0addbf72-29c2-49d0-9ac1-07ac0035b469",
+        "5cc3bad8-c00f-4a34-bbc6-b65e71e05ea6",
+        "13601aeb-d71f-4beb-af34-97af80fc3803"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 2724377,
+          "sha256": "1b8a48ec66721452a4814628be7ab5d3f3407bbb76cc702803d85b73365f6998"
+        }
+      ],
+      "id": "f3400019-668c-85b0-8036-d1548897f029",
+      "observation": {
+        "id": "f3400019-668c-85b0-8036-d1548897f029",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1793405360
+      }
+    }
+  },
+  "orders": {}
+}

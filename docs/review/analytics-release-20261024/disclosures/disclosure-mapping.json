@@ -1,0 +1,104 @@
+{
+  "assignment": "WW-ANALYTICS-DISCLOSURES r1",
+  "source_commit": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+  "status": "prepared; current portal state and final integrated binary still require verification",
+  "analytics_delta": [
+    {
+      "apple_type": "Product Interaction",
+      "google_type": "App interactions",
+      "evidence": "launches, sessions, tutorials, runs, replays, scores, fish and shop interactions",
+      "apple_purposes": [
+        "Analytics"
+      ],
+      "apple_linked_to_user": true,
+      "apple_tracking": false,
+      "google_collected": true,
+      "google_optional": true,
+      "google_ephemeral": false,
+      "google_purposes": [
+        "Analytics"
+      ],
+      "google_shared": "No only if confirmed service-provider processing on publisher behalf; verify current provider arrangement"
+    },
+    {
+      "apple_type": "Performance Data",
+      "google_type": "Diagnostics",
+      "evidence": "loading and session/run duration measurements",
+      "apple_purposes": [
+        "Analytics"
+      ],
+      "apple_linked_to_user": true,
+      "apple_tracking": false,
+      "google_collected": true,
+      "google_optional": true,
+      "google_ephemeral": false,
+      "google_purposes": [
+        "Analytics"
+      ],
+      "google_shared": "No only if confirmed service-provider processing on publisher behalf; verify current provider arrangement"
+    },
+    {
+      "apple_type": "Other Diagnostic Data",
+      "google_type": "Diagnostics",
+      "evidence": "fixed loader/network/runtime/payment error categories; no crash stack or free text",
+      "apple_purposes": [
+        "Analytics"
+      ],
+      "apple_linked_to_user": true,
+      "apple_tracking": false,
+      "google_collected": true,
+      "google_optional": true,
+      "google_ephemeral": false,
+      "google_purposes": [
+        "Analytics"
+      ],
+      "google_shared": "No only if confirmed service-provider processing on publisher behalf; verify current provider arrangement"
+    },
+    {
+      "apple_type": "Device ID",
+      "google_type": "Device or other IDs",
+      "evidence": "persistent random installation ID only in explicit return-visit mode",
+      "apple_purposes": [
+        "Analytics"
+      ],
+      "apple_linked_to_user": true,
+      "apple_tracking": false,
+      "google_collected": true,
+      "google_optional": true,
+      "google_ephemeral": false,
+      "google_purposes": [
+        "Analytics"
+      ],
+      "google_shared": "No only if confirmed service-provider processing on publisher behalf; verify current provider arrangement"
+    }
+  ],
+  "linking_reason": "Return-visit mode attaches the same installation identifier to gameplay and diagnostics. Apple definition includes device identity. Do not claim not-linked merely because no real name/account join.",
+  "commerce": "Conditional: Purchase History/Purchase history for verified outcomes and purchase interaction. Include only for enabled purchasing flows; preserve existing transaction/account functionality disclosures. Digest is pseudonymous and reproducible from source transaction, not guaranteed anonymous. Analytics consent does not gate server verified commerce, so do not call that collection optional solely on analytics choice.",
+  "retention": {
+    "events_days": 35,
+    "installation_inactivity_days": 90,
+    "verified_commerce_days": 400
+  },
+  "withdrawal": "Off stops future client analytics and removes local persistent ID. Basic removes persistent ID. Existing database rows expire; no immediate server deletion endpoint implemented. Do not promise immediate deletion or mark all data deletable based on Off.",
+  "existing_disclosures": "Preserve account, cloud save, leaderboard, feedback, provider security/location and SDK disclosures applicable to each shipped platform. This delta is not a full replacement form.",
+  "native_activation_gates": [
+    "Verify current store forms and supported releases, including Android vs iOS account differences",
+    "Publish and read back policy pages and store disclosure changes before enabling native telemetry",
+    "Update final iOS collected-data manifest with the same categories/purposes/linking, preserve required-reason APIs and SDK manifests",
+    "Build/sign current candidates; verify Off/Basic/Return visits on actual final native binaries and network traffic, consent persistence, withdrawal and deletion",
+    "Verify provider sharing treatment and transport/security claims; retain existing audience classification",
+    "Complete full integration gates and platform submission/approval; do not claim an old installed binary acquired new tracking"
+  ],
+  "observations": {
+    "live_policy_read": "2026-10-24 Python HTTPS GET returned403 for both waddlewars.io/native/privacy.html and /oauth-privacy.html; not proof policy unavailable in browser",
+    "public_store_read": "web tool could not access Apple6818416048 or Play com.blubberandbyte.waddlewars; no current form verified",
+    "credentials": "Named environment variables GOOGLE_APPLICATION_CREDENTIALS, ASC_KEY_ID, ASC_ISSUER_ID, APP_STORE_CONNECT_API_KEY, CLOUDFLARE_API_TOKEN absent. No secret/keychain scan performed; other configured credentials may exist.",
+    "browser": "Not opened: coordinator owns serialized browser. Authenticated portal inspection needed; prior Apple login expired is historical only."
+  },
+  "sources": [
+    "https://developer.apple.com/app-store/app-privacy-details/",
+    "https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy",
+    "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "https://developers.google.com/android-publisher/api-ref/rest/v3/applications/dataSafety"
+  ]
+}

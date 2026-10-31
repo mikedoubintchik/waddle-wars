@@ -1,0 +1,247 @@
+--- before/scripts/ui/main_menu_premium.gd
++++ after/scripts/ui/main_menu_premium.gd
+@@ -361,8 +361,13 @@
+ 		shelf_skin = desktop_shelf
+ 	shelf_skin.content_margin_left = _column_width * (0.018 if _profile.is_portrait() else 0.065)
+ 	shelf_skin.content_margin_right = _column_width * (0.018 if _profile.is_portrait() else 0.065)
+-	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040)
+-	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0)
++	# Move the phone destinations down within the original shelf height.
++	# Transfer padding instead of enlarging the backing, and keep every touch
++	# target above the bottom safe inset even on devices with a home indicator.
++	var phone_padding := shelf_height * 0.09
++	var destination_shift := minf(insets.w * 0.65, phone_padding * 0.75) if _profile.is_portrait() else 0.0
++	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040) + destination_shift
++	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0) - destination_shift
+ 	_destination_shelf.add_theme_stylebox_override("panel", shelf_skin)
+ 	(_hub_dock.get_child(0) as VBoxContainer).add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * (0.012 if _profile.is_portrait() else 0.015)))
+ 	_landscape_logo.custom_minimum_size.y = _profile.safe_rect.size.y * (0.24 if _target_card.visible else 0.31)
+--- before/scripts/ui/customize_premium.gd
++++ after/scripts/ui/customize_premium.gd
+@@ -123,9 +123,8 @@
+ 		(_premium_page.get_child(0) as VBoxContainer).add_theme_constant_override(
+ 			"separation", roundi(_profile.safe_rect.size.y * 0.018))
+ 		content.add_theme_constant_override("separation", 0)
+-		# Pagination and Reset are fixed siblings below the choices scroller.
+-		# The shell's width-based desktop gutters would consume their height
+-		# twice, clipping full-size cards on short landscape windows.
++		# Compact page gaps leave room for a fixed footer inside the wardrobe
++		# enclosure, with only the choices using the existing scroller.
+ 		var wardrobe_page := scroll.get_parent() as VBoxContainer
+ 		wardrobe_page.add_theme_constant_override("separation", _gap(8))
+ 	# Preserve scroll reachability at larger accessibility text sizes while
+@@ -155,10 +154,12 @@
+ 	_currency_pill.tooltip_text = "%s fish" % ExpeditionMenuStyle.grouped_amount(Progression.get_fish())
+ 	_currency_pill.accessibility_name = _currency_pill.tooltip_text
+ 	_currency_pill.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+-	_currency_pill.offset_left = -112.0
+-	_currency_pill.offset_top = 8.0
+-	_currency_pill.offset_right = 0.0
+-	_currency_pill.offset_bottom = header_height * 0.82
++	_currency_pill.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
++		header_height * 0.15, header_height * 0.07))
++	_currency_pill.offset_left = -header_height * 2.0
++	_currency_pill.offset_top = header_height * 0.13
++	_currency_pill.offset_right = -header_height * 0.25
++	_currency_pill.offset_bottom = header_height * 0.87
+ 	header.add_child(_currency_pill)
+ 	var header_art := header.find_child("ApprovedTitleArtwork", true, false) as TextureRect
+ 	if header_art != null:
+@@ -195,8 +196,7 @@
+ 	_position_currency_pill.call_deferred()
+ 	var hero_host: VBoxContainer = content
+ 	if portrait:
+-		# Only wardrobe choices scroll on phones. Landscape keeps the whole
+-		# composition scrollable, since its short height cannot hold a fixed hero.
++		# Keep the phone hero fixed; only wardrobe choices use the scroller.
+ 		var page := scroll.get_parent() as VBoxContainer
+ 		page.add_theme_constant_override("separation", 12)
+ 		var fixed := VBoxContainer.new()
+@@ -251,8 +251,10 @@
+ 	_refresh_loadout()
+ 	_update_fish_label(Progression.get_fish())
+ 	_refresh_preview()
+-	UtilityScreenLayout.defer_header_alignment(self, title_row,
+-		shell["back"] as Control, [_currency_pill])
++	# Reapply after containers settle so the balance's real text minimum, not
++	# its initial placeholder width, determines the painted header inset.
++	get_tree().process_frame.connect(func() -> void:
++		_position_currency_pill.call_deferred(), CONNECT_ONE_SHOT)
+ 
+ 
+ func _compact_detail_card(card: Control, portrait: bool) -> void:
+@@ -332,7 +334,7 @@
+ 	for category: String in CosmeticsDB.CATEGORIES:
+ 		changed += int(String(_try_on_loadout.get(category, "")) != Progression.get_equipped(category))
+ 	_try_on_note.text = "EQUIPPED OUTFIT" if changed == 0 else "TRYING ON · %d %s" % [changed, "ITEM" if changed == 1 else "ITEMS"]
+-	_try_on_instruction.text = "Choose an item to try it on" if changed == 0 else "Equip each item to keep it"
++	_try_on_instruction.text = "Choose an item" if changed == 0 else "Equip each item to keep it"
+ 	_try_on_note.tooltip_text = "Your saved outfit." if changed == 0 else "Temporary preview: %d unequipped %s. Use Equip to save each item." % [changed, "item" if changed == 1 else "items"]
+ 	if not _purchase_error.is_empty():
+ 		_try_on_instruction.text = _purchase_error
+@@ -513,30 +515,63 @@
+ 		return str(total)
+ 	if total < 1000000:
+ 		return "%sK" % ("%.1f" % (float(total) / 1000.0)).trim_suffix(".0")
+-	return "%sM" % ("%.1f" % (float(total) / 1000000.0)).trim_suffix(".0")
++	if total < 1000000000:
++		return "%sM" % ("%.1f" % (float(total) / 1000000.0)).trim_suffix(".0")
++	if total < 1000000000000:
++		return "%sB" % ("%.1f" % (float(total) / 1000000000.0)).trim_suffix(".0")
++	if total < 1000000000000000:
++		return "%sT" % ("%.1f" % (float(total) / 1000000000000.0)).trim_suffix(".0")
++	return "%sQ" % ("%.1f" % (float(total) / 1000000000000000.0)).trim_suffix(".0")
+ 
+ 
+ func _position_currency_pill() -> void:
+ 	if _currency_pill == null or not is_instance_valid(_currency_pill):
+ 		return
+-	var width := _currency_pill.get_combined_minimum_size().x
+-	_currency_pill.offset_left = -width
+-	_currency_pill.offset_right = 0.0
++	var header := _currency_pill.get_parent() as Control
++	var title := header.get_node("PenguinsReferenceTitle") as Control
++	var back := header.get_node("Back") as Control
++	var height := header.size.y
++	var inset := height * 0.25
++	var available := header.size.x * 0.5 - title.get_combined_minimum_size().x * 0.5 - inset - height * 0.08
++	# Exact amounts remain in accessibility/tooltip text. Extremely large
++	# balances must not steal the title's space or protrude through the cap.
++	if _currency_pill.get_combined_minimum_size().x > available:
++		_fish_label.text = _compact_fish_amount(Progression.get_fish())
++	var minimum := _currency_pill.get_combined_minimum_size()
++	var pill_height := maxf(minimum.y, height * 0.74)
++	_currency_pill.offset_left = -inset - minimum.x
++	_currency_pill.offset_right = -inset
++	_currency_pill.offset_top = (height - pill_height) * 0.5
++	_currency_pill.offset_bottom = (height + pill_height) * 0.5
++	UtilityScreenLayout.align_header_controls(_profile, title, back, [_currency_pill])
+ 
+ 
+ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+-	var wardrobe_parent: Control = parent
++	var fixed_page := parent.get_parent().get_parent() as VBoxContainer
++	var footer_parent: Control = fixed_page
+ 	if not portrait:
+-		var enclosure := ExpeditionMenuStyle.panel(parent)
++		var choices_scroll := parent.get_parent() as ScrollContainer
++		# The reference's enclosure includes its footer. Keep that same visual
++		# hierarchy while leaving Reset fixed and the choices scrollable.
++		for child: Control in parent.get_children():
++			child.reparent(fixed_page)
++			fixed_page.move_child(child, choices_scroll.get_index())
++		var enclosure := ExpeditionMenuStyle.panel(fixed_page)
+ 		enclosure.name = "WardrobeEnclosure"
++		enclosure.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 		enclosure.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(
+ 			_profile.safe_rect.size.x * 0.009, _profile.safe_rect.size.y * 0.010))
+-		wardrobe_parent = enclosure
++		var enclosure_stack := VBoxContainer.new()
++		enclosure_stack.name = "WardrobeEnclosureContent"
++		enclosure_stack.add_theme_constant_override("separation", _gap(6))
++		enclosure.add_child(enclosure_stack)
++		choices_scroll.reparent(enclosure_stack)
++		footer_parent = enclosure_stack
+ 	var wardrobe := VBoxContainer.new()
+ 	wardrobe.name = "WardrobeChoices"
+ 	wardrobe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	wardrobe.add_theme_constant_override("separation", 10)
+-	wardrobe_parent.add_child(wardrobe)
++	parent.add_child(wardrobe)
+ 	var tab_shelf := ExpeditionMenuStyle.panel(wardrobe)
+ 	tab_shelf.name = "WardrobeCategoryShelf"
+ 	# End-cap selections follow the ivory shelf, with a visible ivory gutter.
+@@ -664,13 +699,11 @@
+ 	_gallery_dots.add_theme_constant_override("separation", _gap(8))
+ 	wardrobe.add_child(_gallery_dots)
+ 	_build_try_on_footer(wardrobe, portrait)
+-	# Keep pagination and Reset outside the clipped choices in both orientations.
+-	# Two-line names increase the card minimum on short landscape windows;
+-	# fixed footer rows stay reachable while the artwork/choices can scroll.
+-	var fixed_page := parent.get_parent().get_parent()
+-	_gallery_dots.reparent(fixed_page)
++	# Both remain outside the choices scroller, but desktop keeps them inside
++	# the same snowy enclosure instead of floating two detached rows below it.
++	_gallery_dots.reparent(footer_parent)
+ 	var footer := wardrobe.get_node("TryOnFooterInset")
+-	footer.reparent(fixed_page)
++	footer.reparent(footer_parent)
+ 	_gallery_scroll.get_h_scroll_bar().value_changed.connect(func(_value: float) -> void:
+ 		_update_gallery_dots())
+ 
+@@ -684,17 +717,32 @@
+ 	parent.add_child(inset)
+ 	var plate := PanelContainer.new()
+ 	plate.name = "TryOnFooter"
++	plate.custom_minimum_size.y = _profile.safe_rect.size.y * (0.065 if portrait else 0.090)
+ 	plate.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
+ 		_profile.safe_rect.size.x * (0.025 if portrait else 0.018), _profile.safe_rect.size.y * (0.009 if portrait else 0.012)))
+ 	inset.add_child(plate)
+ 	var content := VBoxContainer.new()
+ 	content.name = "TryOnFooterContent"
+ 	content.add_theme_constant_override("separation", 3)
++	content.alignment = BoxContainer.ALIGNMENT_CENTER
+ 	plate.add_child(content)
+ 	var row := HBoxContainer.new()
+ 	row.name = "TemporaryTryOnStatus"
+ 	row.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.x * (0.018 if portrait else 0.010)))
+ 	content.add_child(row)
++	var reset_width := _profile.safe_rect.size.x * (0.15 if portrait else 0.065)
++	if not portrait:
++		var balance_space := Control.new()
++		balance_space.name = "TryOnCenteringSpace"
++		balance_space.custom_minimum_size.x = reset_width
++		balance_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		row.add_child(balance_space)
++	var status_group := HBoxContainer.new()
++	status_group.name = "CenteredTryOnStatus"
++	status_group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	status_group.alignment = BoxContainer.ALIGNMENT_CENTER
++	status_group.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.x * (0.012 if portrait else 0.008)))
++	row.add_child(status_group)
+ 	var hanger := TextureRect.new()
+ 	hanger.name = "TryOnHanger"
+ 	hanger.texture = _cached_icon(TRY_ON_ICON_SVG)
+@@ -702,19 +750,21 @@
+ 	hanger.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	hanger.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	hanger.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	row.add_child(hanger)
++	hanger.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++	status_group.add_child(hanger)
+ 	var status_text := VBoxContainer.new()
+ 	status_text.name = "TryingOnText"
+-	status_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	status_text.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+ 	status_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 	status_text.add_theme_constant_override("separation", 4)
+-	row.add_child(status_text)
++	status_group.add_child(status_text)
+ 	var heading_size := maxi(46, roundi(_profile.safe_rect.size.y * 0.026)) if portrait else roundi(_profile.safe_rect.size.y * 0.031)
+ 	_try_on_note = ExpeditionMenuStyle.label("", heading_size)
+ 	_try_on_note.name = "TryingOnHeading"
+ 	_try_on_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	_try_on_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	_try_on_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
++	_try_on_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	_try_on_note.autowrap_mode = TextServer.AUTOWRAP_OFF
+ 	status_text.add_child(_try_on_note)
+ 	_reset_try_on_button = ExpeditionMenuStyle.button("RESET", false,
+@@ -725,7 +775,7 @@
+ 	_reset_try_on_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+ 	_reset_try_on_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 	_reset_try_on_button.custom_minimum_size = Vector2(
+-		_profile.safe_rect.size.x * (0.15 if portrait else 0.065),
++		reset_width,
+ 		44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)))
+ 	_reset_try_on_button.tooltip_text = "Return preview to your equipped outfit. No purchases or equipment changes."
+ 	for state: String in ["normal", "hover", "pressed", "disabled"]:
+@@ -736,7 +786,7 @@
+ 	_try_on_instruction = ExpeditionMenuStyle.label("", maxi(36, roundi(_profile.safe_rect.size.y * 0.020)) if portrait else roundi(_profile.safe_rect.size.y * 0.024), ExpeditionMenuStyle.INK_MUTED)
+ 	_try_on_instruction.name = "TryingOnInstruction"
+ 	_try_on_instruction.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+-	_try_on_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
++	_try_on_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	_try_on_instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ 	status_text.add_child(_try_on_instruction)
+ 

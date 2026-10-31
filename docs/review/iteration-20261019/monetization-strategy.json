@@ -1,0 +1,373 @@
+{
+  "assignment": "WW-MONETIZATION-STRATEGY",
+  "revision": "r1",
+  "status": "research_complete_proposal_not_authorization",
+  "created_at": "2026-10-20T03:47:32.402225+00:00",
+  "base_runtime": "eb7ef4796481701712ccd97885fd009ca1f6cffdc907162134fc1a1e313e1f26",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_identity": {
+    "kind": "sha256 of canonical JSON sorted inspected file-hash mapping",
+    "sha256": "dcfa33acec42f6445a11424f1a3519b2855791a7c1714befb8068514b2701dd0",
+    "files": {
+      "tools/commerce/MONETIZATION_DIRECTION.md": "6cf8eed19168364513e5fc993462dbfa25e9d8852f164288caef594cadfe37a0",
+      "art_src/commerce/founder_pack_asset_brief.md": "3001ea2fa9597b2aefc02d85e4decea6aaa0026a74f638beddc7fc27eccf38ef",
+      "data/commerce/catalog.json": "43f8e00f15cfb80c54ae73a72fc2c56a64f38d99ddcd483716ef2d8682948684",
+      "scripts/progression/cosmetics_db.gd": "6f3684f8fe68113acd2f4719d7864bdbc2ac24011301851caab581aa0889828f",
+      "scripts/progression/progression.gd": "4fdbb0e427376f6734f5d3c7d3f4a08afca810a2a5e59bb5cdcce07384e3aafc",
+      "scripts/runner/runner_missions.gd": "19cfc7233e019fa0035e1cd5cb73c17384c86044b027174b37e7311b96702c65",
+      "scripts/runner/runner_config.gd": "4791109889b69460014c015217c028ea3efae59c5ab510484b4b7888653c2a0e",
+      "scripts/commerce/commerce_catalog.gd": "3691e24e5fd9a4b9aedbef77395012f3b5535417db7b254d1deb6cbff5819497",
+      "scripts/commerce/commerce_client.gd": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+      "scripts/commerce/cosmetic_shop.gd": "19f4eb5988a7c485e2bd3ad40c776ea356a103fae7ebd82753be9548b59ec390",
+      "scripts/commerce/premium_cosmetic_shop.gd": "f5ad4bdfac1c04095f04e4e7985b3d482ca906e6ea7d987865bfd73b1170e8d5",
+      "scripts/utilities/telemetry.gd": "3f23196d465984aa123b5ab7c347f240f44031c5bd2dc5ed77905ed2a9307226",
+      "scripts/utilities/game_config.gd": "9ebea56aae634910644ed242fce8ac1632e4f0bc71347bc902c26efd4a425dea",
+      "tools/qa/founder_candidate.gd": "1d49fe0e18efc336504397bd2321be17387464d6ca2f649a6733bc544c096354",
+      "web-host/src/telemetry.js": "86907e5652dab4f84cc2353ff4b945d51f21df38553ca7e9ac380e49728f49b6",
+      "web/native/privacy.html": "e82cc4a635fb66043584864a249a9dbc9bde75c58d50e6eb836ebb3ab3919cbb"
+    },
+    "note": "Read-only monetization source subset. Concurrent navigation/fish changes excluded; this is not a whole-runtime acceptance fingerprint."
+  },
+  "conclusion": {
+    "plain_language": "The current Founder Pack is another outfit. Its name does not create value. Keep its art as a reusable theme, but stop treating a supporter outfit as the long-term business model.",
+    "recommended_architecture": "Free, satisfying endless runner + optional permanent themed character packs + later finite paid expedition/challenge packs. Use the first character pack to validate real demand and checkout. Earn recurring revenue from delivering new things worth owning, not from a subscription promise before a content pipeline exists.",
+    "founder_decision": "Reframe the customer-facing first offer around a specific fantasy, provisionally Glacier Hero Pack. Founder/supporter recognition can be a secondary badge. Do not add badges or rename the current recolor and declare the value problem solved. If the complete look is not recognizably desirable at real phone size and in motion, hold the offer.",
+    "confidence": "Product recommendation grounded in source and comparable offer structures, not measured Waddle Wars conversion or retention."
+  },
+  "verified_local_facts": [
+    {
+      "fact": "Runner-first MVP: race visibility flag is false; runner track declares four biomes. Existing daily challenge in Game routes to the legacy race path, not proof of a surfaced runner daily/seasonal loop.",
+      "evidence": [
+        "scripts/utilities/game_config.gd:19",
+        "scripts/runner/runner_track.gd:217",
+        "scripts/gameplay/game.gd:66"
+      ]
+    },
+    {
+      "fact": "21 earnable cosmetic entries across five categories: eight penguin bodies, four hats, three neckwear, two eyewear, four trails. Three bodies cost zero; positive prices span 350\u20132600 fish. Cosmetics explicitly do not affect gameplay.",
+      "evidence": [
+        "scripts/progression/cosmetics_db.gd:4",
+        "scripts/progression/cosmetics_db.gd:22"
+      ]
+    },
+    {
+      "fact": "Current catalog contains Cozy Expedition ($2.99), Research Crew ($3.99), Aurora Celebration ($4.99), all composed of fish-earnable items; they are historical test products, not approved launch offers. No Founder product in current catalog.",
+      "evidence": [
+        "data/commerce/catalog.json",
+        "tools/commerce/MONETIZATION_DIRECTION.md:3"
+      ]
+    },
+    {
+      "fact": "Current shop/client copy says every item can be earned with fish. A paid-exclusive pack needs acquisition rules and copy changes, not a new row alone. try_unlock_cosmetic treats cost-zero entries as free via is_cosmetic_unlocked; a zero-cost paid-only item would accidentally unlock.",
+      "evidence": [
+        "scripts/commerce/cosmetic_shop.gd:78",
+        "scripts/commerce/commerce_client.gd:142",
+        "scripts/progression/progression.gd:124"
+      ]
+    },
+    {
+      "fact": "Founder candidate remains isolated QA palette/scarf/trail recipe using real Emperor rig; source marks front fidelity unaccepted and production_ready false. Recent extracted front/catch art is reference-only.",
+      "evidence": [
+        "tools/qa/founder_candidate.gd:1",
+        "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md"
+      ]
+    },
+    {
+      "fact": "Fish bank from collected runner fish; three starter cumulative missions target 8000m, 300 fish, 40 jumps. Cleared board earns 25 + 5 per star fish capped at 120, plus XP. No pacing changes authorized by this research.",
+      "evidence": [
+        "scripts/runner/runner_game.gd:1114",
+        "scripts/runner/runner_missions.gd:46",
+        "scripts/runner/runner_missions.gd:127"
+      ]
+    },
+    {
+      "fact": "Current game telemetry sends only app_open, run_start, run_end and bounded client_error on web, with no persistent/player IDs. Server accepts exactly those events. Native client collection disabled. This cannot calculate unique-user D1/D7 retention or a purchase funnel.",
+      "evidence": [
+        "scripts/utilities/telemetry.gd",
+        "web-host/src/telemetry.js"
+      ]
+    },
+    {
+      "fact": "No ad SDK or rewarded/interstitial implementation found in scoped scripts/data/project.godot/leaderboard source search. Ad-free purchase has no present benefit. Native privacy page promises updated disclosures before purchases/analytics or other data changes.",
+      "evidence": [
+        "web/native/privacy.html:102"
+      ],
+      "search_scope": "scripts, data, project.godot, leaderboard/src; no claim about every dependency or external store configuration"
+    },
+    {
+      "fact": "Commerce backend/client local verification exists; latest canonical checkpoint records backend154 and client209+RevenueCat32. These are prior local receipts, not tests rerun by this assignment, and actual Apple/Google billing remains open.",
+      "evidence": [
+        "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md"
+      ]
+    }
+  ],
+  "offer_design": {
+    "first_offer": {
+      "working_name": "Glacier Hero Pack",
+      "role": "Low-risk first purchase and complete character expression; not main long-term revenue engine",
+      "price_hypothesis_usd": 2.99,
+      "historical_price_usd": 1.99,
+      "price_policy": "Proposal only. Do not change store drafts until offer and price approved. Show actual localized platform price. Do not invent discount anchoring or fake original price.",
+      "contents": [
+        {
+          "item": "Authored Glacier Hero penguin + ice-white/gold scarf",
+          "value": "Recognizable silhouette/face/material quality, matching front/rear/run/jump/slide/catch. Full costume sold as one coherent fantasy; scarf usable on compatible owned penguins.",
+          "missing": "Current extracted reference must become consistent production rig/sprite presentation; fit and performance QA."
+        },
+        {
+          "item": "Gold-and-ice animated trail",
+          "value": "Visible every run from chase camera; strongest repeated paid signal. Broad enough to read, quiet enough to preserve hazard clarity.",
+          "missing": "Promote QA trail to production catalog/equip/save path, reduced-motion version and phone performance acceptance."
+        },
+        {
+          "item": "Signature start salute and results celebration",
+          "value": "Character feels different through behavior, not only color; supports shareable clips. Same gameplay timing/hitboxes.",
+          "missing": "New authored animation/presentation slots and equip ownership; exact rig pipeline must be proven. This is proposed extra work, not implemented."
+        },
+        {
+          "item": "Matching profile/results emblem",
+          "value": "Small supporting identity element; optional Founder label only if honestly explained.",
+          "missing": "Presentation slot and ownership. Do not market this as a substitute for the main art/animation quality."
+        }
+      ],
+      "definition_of_done": "A player can identify at least three visible included benefits after a ten-second real in-run preview, understand one-time permanent ownership, and freely choose to buy or keep playing. Owner approves actual phone-size look. All delivered parts work after equip/restart/restore and revoke without damaging earned items.",
+      "not_included": [
+        "No score/speed/life advantage",
+        "No fish grants or earning multiplier at initial offer",
+        "No promise of all future content",
+        "No claim of ad removal when game has no ads",
+        "No indefinite exclusivity promise or countdown"
+      ]
+    },
+    "purchase_moments": [
+      "Shop and Customize always available voluntarily. Preview selected complete look with a short real run clip and Try look in an isolated preview; no grant and no accidental auto-purchase.",
+      "First contextual invitation only after the player has demonstrated understanding and chosen another run or opened Customize. Test exact timing; do not interrupt the tutorial or first failure.",
+      "After a genuine achievement or new personal best, results can show a small optional style tile. Retry remains primary, one tap, unobstructed. No repeated modal upsell.",
+      "After purchase, show exact unlocked items and explicit Equip complete look. Make owned/available state clear and offer Restore. Return to play immediately."
+    ],
+    "earned_vs_paid": "Existing species, equipment, trails and all current four-biome endless play stay earnable/free. New authored premium themes can be paid-only and explicitly labeled. Fish remain a single earned currency. Mastery rewards remain earned, so buying does not impersonate achievement. Keep paid grants separate from earned ownership.",
+    "shop_architecture": "Two clear destinations: Earn with fish and Premium packs. Show one first premium offer, not three competing test bundles. Product detail needs complete in-run preview, exact inclusions, one-time ownership, actual price, refund/restore/account expectations. No premium-currency exchange obscuring cost."
+  },
+  "future_sequence": [
+    {
+      "stage": "0: Validate fun and offer comprehension",
+      "build": "Finish understandable controls/tutorial, attractive pickup feedback and consistent character pipeline. Observe first sessions and repeat play; test actual offer preview against a meaningful new-content concept.",
+      "exit": "People voluntarily retry, understand fish goals, and can explain what they would buy. Small qualitative study diagnoses value; it does not estimate conversion.",
+      "monetization": "No live changes in this task."
+    },
+    {
+      "stage": "1: One permanent theme pack",
+      "build": "Complete first coherent pack, paid-only catalog and ownership rules, product detail, equip, restore/revoke; real device/store acceptance.",
+      "exit": "Owner art approval; fresh platform price/ID verification; real Apple/Google transactions and negative flows; corresponding privacy/release gates.",
+      "monetization": "Hypothesis $2.99, with historical $1.99 as comparison. No launch price conclusion until real evidence."
+    },
+    {
+      "stage": "2: Repeatable character collections",
+      "build": "One distinct second theme only after first demand is evidenced and art pipeline reusable. A researcher with gadgets or storm explorer with expressive effects differs more than recoloring the same model. Reuse rig/socket/preview tech, not identical personality.",
+      "exit": "Actual sales or repeat preview/equip demand plus measured production/QA/support cost. Keep ongoing free earned rewards.",
+      "monetization": "Permanent $2.99\u2013$4.99 themed packs are price hypotheses. No rotating scarcity store needed."
+    },
+    {
+      "stage": "3: Expedition packs \u2014 stronger functional value",
+      "build": "Prototype a finite authored side adventure using existing runner controls: e.g. rescue at a frozen observatory, three distinct routes, a sequence of 6\u201310 specific challenges and a permanent completion cosmetic. New obstacles/set pieces and objectives must feel like new play, not reskinned endless tiles.",
+      "exit": "One free sample route is fun; full pack finished, not presold; content cost and replay value assessed. Preserve existing free endless biomes and comparable main leaderboards. Use separate challenge scores if rules differ.",
+      "monetization": "Hypothesis $4.99 for a complete pack. Concrete route/challenge counts are proposed prototype scope, not approved backlog or future-delivery promise."
+    },
+    {
+      "stage": "4: Optional pass only if cadence earns it",
+      "build": "If players return regularly and team can deliver a complete reward track plus free events, consider a non-expiring purchasable collection track rather than a daily obligation.",
+      "exit": "Two comparable content releases delivered at sustainable cost, recurring-use evidence and a full finished next track.",
+      "monetization": "No subscription now. No season countdown or perpetual obligations before demonstrated cadence."
+    }
+  ],
+  "ads_and_alternatives": {
+    "recommendation": "No ads for initial paid-offer experiment. Later evaluate opt-in rewarded ads as a separate business/privacy decision if scale and audience make them useful. Never introduce annoyance purely to sell its removal.",
+    "possible_future_test": "Optional post-run fixed fish bonus, capped, independent of score/leaderboard and never placed over Retry. Reward delivered idempotently only after provider confirmation. Determine value from measured fish economy; do not pick an amount now.",
+    "costs": "SDK/runtime size, load/crash and consent flows, ad-content moderation, children/audience suitability, support and reward fraud handling. These are engineering/product costs, not free revenue.",
+    "defer": [
+      "Paid revives and power-ups undermine comparable runner scores and create an unmeasured economy",
+      "Fish packs compete with the earned reward loop before pacing is understood",
+      "Loot boxes and paid random rewards add complexity without a demonstrated player need",
+      "Monthly membership has no current recurring service to justify it",
+      "Permanent ad-free SKU has no benefit until an actual ad experience exists"
+    ],
+    "one_time_premium_alternative": "If tests show players want a complete game rather than collecting cosmetics, a free sample + one-time full expedition-game unlock is a legitimate alternative. It requires enough authored content; do not paywall the current free endless baseline retroactively."
+  },
+  "measurement_and_economics": {
+    "now": "Observe 8\u201312 formative sessions split phone/keyboard; ask what they think the offer includes before asking what they would pay. Compare a real themed-pack preview and an honest unbuilt expedition concept. Record reasons for no purchase and voluntary replay. Stated intent is not conversion.",
+    "after_authorized_instrumentation": "Store view \u2192 product view \u2192 preview start/finish \u2192 purchase start \u2192 cancel/pending/error \u2192 server-verified grant \u2192 equip \u2192 restore/refund. Events need product/revision/platform and bounded failure codes, not credentials. Design identifiers/disclosures deliberately; anonymous aggregate counts cannot be called user conversion or cohort retention.",
+    "retention": "Use available consent-based store analytics for native aggregate retention where provided; report coverage/opt-in limits. No account analytics inspected here. Custom D1/D7 cohorts require a separately approved data design.",
+    "metrics": [
+      "Net proceeds after actual platform fees/taxes/refunds, not list-price gross",
+      "Verified grants per qualified product exposure, with denominator definition and repeated-view handling",
+      "Preview-to-purchase and purchase-failure reasons",
+      "Equip and continued use among buyers where measurement permits",
+      "Voluntary next run, first-session comprehension, cohort retention when measurable",
+      "Cost per complete pack: art/animation, integration, visual/device QA, content design, support and updates"
+    ],
+    "scenario_warning": "Illustrative arithmetic, not forecasts or benchmarks; assumes 1000 distinct qualified offer viewers and one purchase each, quantities current telemetry cannot measure.",
+    "gross_scenarios": [
+      {
+        "price_usd": 1.99,
+        "conversion": 0.01,
+        "buyers": 10,
+        "gross_usd": 19.9
+      },
+      {
+        "price_usd": 1.99,
+        "conversion": 0.03,
+        "buyers": 30,
+        "gross_usd": 59.7
+      },
+      {
+        "price_usd": 1.99,
+        "conversion": 0.05,
+        "buyers": 50,
+        "gross_usd": 99.5
+      },
+      {
+        "price_usd": 2.99,
+        "conversion": 0.01,
+        "buyers": 10,
+        "gross_usd": 29.9
+      },
+      {
+        "price_usd": 2.99,
+        "conversion": 0.03,
+        "buyers": 30,
+        "gross_usd": 89.7
+      },
+      {
+        "price_usd": 2.99,
+        "conversion": 0.05,
+        "buyers": 50,
+        "gross_usd": 149.5
+      },
+      {
+        "price_usd": 4.99,
+        "conversion": 0.01,
+        "buyers": 10,
+        "gross_usd": 49.9
+      },
+      {
+        "price_usd": 4.99,
+        "conversion": 0.03,
+        "buyers": 30,
+        "gross_usd": 149.7
+      },
+      {
+        "price_usd": 4.99,
+        "conversion": 0.05,
+        "buyers": 50,
+        "gross_usd": 249.5
+      }
+    ],
+    "price_tradeoff": "At equal audience and before fees/refunds, $2.99 beats $1.99 only if its purchase rate stays above 66.6% of the $1.99 rate. Higher price is not automatically more revenue.",
+    "cost_gate": "Break-even units = incremental production + QA + ongoing support cost / net proceeds per sale. Fill actual costs and payout terms; do not assume a universal platform fee or project profitability.",
+    "decision_rules": [
+      "Choose test criteria before launch, including minimum denominator/uncertainty tolerance; avoid declaring a winner from a few purchases.",
+      "If value unclear, fix offer/preview; if preview liked but checkout abandoned, investigate price/friction; if purchase succeeds but pack unused/refunded, fix delivery/value.",
+      "Do not optimize purchases by reducing free-game fun or blocking retry.",
+      "Do not scale paid acquisition until measured retained value and net proceeds support its cost. Organic clips and clear store media still require their own publication scope."
+    ]
+  },
+  "local_work_possible_before_devices": [
+    "Finalize one offer brief and production asset acceptance checklist; complete matching in-run/wardrobe/item previews and reduced-motion presentation.",
+    "Implement explicit earned/free/paid-only acquisition model; prevent free unlock from zero fish cost; preserve existing earned grants.",
+    "Add agreed semantic product/entitlement mapping and test stale price, unavailable price, offline/account-switch, partial ownership and already-owned states locally.",
+    "Finish localized-price UI, content checklist, explicit equip, durable ownership, restore/revocation regression cases with mock provider responses clearly labeled.",
+    "Draft event/privacy changes and an owner review receipt without enabling collection. Keep mobile device/performance and real billing as external gates."
+  ],
+  "open_owner_choices": [
+    {
+      "question": "Should the first paid offer be a coherent character experience, with Founder only a small supporter identity?",
+      "recommended": "Yes; test the complete Glacier Hero pack, keep store changes pending.",
+      "not_blocking_now": "Research/art integration can continue; no sale before offer approval."
+    },
+    {
+      "question": "For future revenue, invest in authored expedition/challenge packs or prioritize a growing cosmetic collection?",
+      "recommended": "Expeditions as stronger functional value, cosmetics as smaller optional releases; validate one prototype before committing a schedule."
+    },
+    {
+      "question": "Keep launch ad-free, or explore optional rewarded ads later?",
+      "recommended": "Launch ad-free; revisit only with audience, scale and privacy evidence."
+    },
+    {
+      "question": "Who is the primary audience, especially children/families versus general casual players?",
+      "recommended": "Resolve before any ad SDK or persistent analytics design; current cute art does not establish the audience."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://developer.apple.com/app-store/freemium-games/",
+      "title": "Apple \u2014 Freemium Games",
+      "checked": "2026-10-20",
+      "supported_fact": "Apple emphasizes onboarding, ongoing content, balanced free/paid experience and metrics; defines permanent non-consumables including levels/skins and mentions store retention/sales analytics.",
+      "inference": "Build recurring player value and measurement before more payment types; Apple guidance is not evidence of Waddle Wars demand."
+    },
+    {
+      "url": "https://store.steampowered.com/app/2291670/Deep_Rock_Galactic__Supporter_II_Upgrade/",
+      "title": "Deep Rock Galactic \u2014 Supporter II Upgrade, developer product listing",
+      "checked": "2026-10-20",
+      "supported_fact": "Explicit supporter offer combines coordinated weapon/armor/equipment cosmetics, bar presentation and visible supporter identity.",
+      "inference": "Supporter language works as honest patronage alongside visible benefits; its established community and co-op identity do not transfer automatically to this solo runner."
+    },
+    {
+      "url": "https://www.hipsterwhale.com/crossy-road-support",
+      "title": "Hipster Whale \u2014 Crossy Road Support",
+      "checked": "2026-10-20",
+      "supported_fact": "Regular character purchase removes autoplay ads. A distinct Ad Blocker Pack removes all ads while preserving associated rewards.",
+      "inference": "Specific user benefits can make an arcade purchase easy to explain. Waddle Wars currently cannot sell ad removal honestly because no comparable ad implementation is present."
+    },
+    {
+      "url": "https://store.steampowered.com/app/2230760/Vampire_Survivors_Legacy_of_the_Moonspell/",
+      "title": "Vampire Survivors \u2014 Legacy of the Moonspell, developer product listing",
+      "checked": "2026-10-20",
+      "supported_fact": "Permanent paid DLC adds authored characters, weapons, music and a large stage.",
+      "inference": "A clear package of new play is a stronger non-cosmetic reason to buy; this is offer-structure inspiration, not a pricing or sales benchmark."
+    },
+    {
+      "url": "https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/516-what-is-the-season-pass/",
+      "title": "Sky \u2014 What is the Season Pass?",
+      "checked": "2026-10-20",
+      "supported_fact": "Season pass combines a pendant, seasonal currency and opportunities to unlock seasonal rewards, with time-dependent access and platform details.",
+      "inference": "A pass is a content/progression/operations system, not merely adding a checkout SKU. Waddle Wars lacks this surfaced seasonal loop."
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/12271244?hl=en-GB",
+      "title": "Google Play \u2014 Better ad experiences policy",
+      "checked": "2026-10-20",
+      "supported_fact": "Unexpected interstitials are restricted; explicitly opted-in rewarded ads are distinguished and still must follow other policies. Developers remain responsible for SDK behavior.",
+      "inference": "If ads are ever approved, protect tutorial, gameplay and immediate Retry. This research is not a complete legal or store-compliance audit."
+    }
+  ],
+  "checks": {
+    "json_parse": "passed",
+    "runtime_tests_run": false,
+    "web_research": "Six direct primary sources opened; no sales-volume benchmark or generalized conversion claim used.",
+    "code_scope": "Read-only source audit; source hashes recorded. Some exploratory nonexistent paths returned errors, then resolved to actual files.",
+    "live_store_configuration": "Not inspected or changed."
+  },
+  "blockers": [
+    "Product offer/name/price remain proposals requiring owner direction before new paid scope.",
+    "Actual Founder runtime art fidelity, device performance and real Apple/Google billing remain open.",
+    "Retention, revenue, production cost, purchase conversion and primary audience unknown."
+  ],
+  "cleanup": {
+    "runtime_mutations": 0,
+    "tabs_or_servers_created": 0,
+    "source_or_media_deleted": 0,
+    "artifact": "Only this assignment research JSON written.",
+    "duration_seconds": null,
+    "token_cost": null,
+    "monetary_cost": null
+  },
+  "coordinator_proposal": {
+    "canvas": "/Users/ninja/.cursor/projects/Users-ninja-Fun-waddle-wars/canvases/monetization-strategy.canvas.tsx",
+    "decision": "Proposed; no offer/price/live changes",
+    "research_sha256": "15c44841221e9d600757de66025bac9fd2c47d7a0c600b346da0195f13b2c201",
+    "first_session_study": "Extend existing 6\u20138-player formative study with offer comprehension, rather than duplicate study",
+    "next": "Finish visual correction delivery; owner considers character pack as bounded demand test and permanent adventures as longer-term functional value",
+    "scope_boundary": "Future content count, animations, prices, paid products, telemetry and ads remain proposals, not automatically authorized queue"
+  }
+}

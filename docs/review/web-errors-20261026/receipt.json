@@ -1,0 +1,38 @@
+{
+  "assignment": "WW-WEB-ERRORS-20261026-r1",
+  "status": "partial_local_correction_scene_load_cause_unproven",
+  "verified_progress_percent": 67,
+  "verified_milestones": 2,
+  "total_milestones": 3,
+  "checked_utc": "2026-10-26T14:45:03Z",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "head": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "diff_sha256": "a1cd81dd176766178e019a512788cb97e90fc4f259f0c571898b0adce95efd2a",
+  "changed_files": [
+    "web/analytics.js",
+    "export_presets.cfg",
+    "tools/tests/web_analytics.test.mjs"
+  ],
+  "unchanged_scene_router_sha256": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+  "finding": "Generic JavaScript errors and unhandled rejections before menu_ready were incorrectly classified as loader failures. Only Godot's explicit fatal notice can establish loader failure. The October 25 loader incident's actual cause remains unknown because the event stored no stack or resource detail.",
+  "scene_load": "One October 25 event on older web-20261024-55941c393525 followed menu_ready by about 127 seconds. Router's intentional 120-second total warmup cap is compatible with that timing but does not prove a timeout or its underlying blocker. Current router and recovery fixture match source-bound passing receipt; no speculative timeout change made.",
+  "live_aggregate": {
+    "web_20261024_55941c393525": {"load_start": 16, "menu_ready": 11, "run_start": 19, "scene_load_errors": 1},
+    "web_20261025_94074ceb2eba": {"load_start": 13, "menu_ready": 10, "run_start": 6, "loader_errors": 1},
+    "android": "No recorded analytics events; coverage unavailable, not zero Android players or errors."
+  },
+  "checks": {
+    "analytics_bridge": "node --test tools/tests/web_analytics.test.mjs: 22 passed, 0 failed",
+    "web_shell": "node --test tools/test_web_shell_behaviour.mjs: 110 behavior assertions passed, 0 failed",
+    "embedded_bridge": "python3 tools/sync_web_analytics.py --check: passed",
+    "diff_check": "git diff --check on three changed files: passed",
+    "router_reuse": "docs/review/analytics-release-20261024/final-local-gates.json: unchanged scene_router.gd SHA; scene_router_initial_warmup 8 passed, 0 failed. Historical scene_router_recovery gate referenced by docs/review/web-prod-20261023/game-coverage.json; not rerun."
+  },
+  "attempts": [
+    "Read-only aggregate D1 query, no raw identities printed: two web client_error rows total since October 24, no repeat as of this check.",
+    "One uncached production web root request returned HTTP 403 to CLI; no repeated identical attempt. This does not establish asset availability."
+  ],
+  "blocker": "No route-stage, timeout reason, browser console, or reproducible scene failure from the affected session. Resume scene_load root-cause work only with new route-specific evidence or a local reproduction; do not infer cause from the aggregate event.",
+  "cleanup": "No build, export, browser capture, archive, or storage batch started. Dirty/untracked source and saved QA originals preserved.",
+  "release": "Local-only correction; no web deployment, push, native build, or store change."
+}

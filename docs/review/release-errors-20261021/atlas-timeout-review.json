@@ -1,0 +1,175 @@
+{
+  "assignment": "WW-REL-ATLAS-TIMEOUT-r1",
+  "revision": 1,
+  "reviewer": "/root/release_import",
+  "reviewed_utc": "2026-10-21T16:07:19.153068+00:00",
+  "disposition": "diagnosis_bounded_visibility_correction_ready_not_executed",
+  "runtime_sha256": "e1db90ab3b5260025cd7860448cad217cfb47210446c7171500bbeba5d09f91a",
+  "current_result": {
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-r1/atlas_compatibility.json",
+    "sha256": "9aaaa500f9d102ae2b55e027f0acb7163ebb19a3952f94c3535525da6307b26a",
+    "exit_code": 1,
+    "wrapper_timeout": false,
+    "fixture_timeout_seconds": 20,
+    "passed": 20,
+    "failed": 1,
+    "elapsed_seconds": 23.174,
+    "renderer_verified": true,
+    "diagnostic": [
+      "[hero_v12_atlas_shader] FAIL render_timeout no completed result within 20 seconds"
+    ],
+    "stdout_sha256": "b73ad09a041754d6f926062c87450aafb1e6e575e5a0dd0fc3c83ea6531c8a2b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cleanup_ok": true,
+    "project_restored": true
+  },
+  "prior_result": {
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/renderer-closure-r1/atlas_compatibility.json",
+    "sha256": "5b47bb96712f43baf1afa91e4e461431eadf97ca4c3357e89bc0ff30ba77ac98",
+    "exit_code": 0,
+    "passed": 23,
+    "failed": 0,
+    "elapsed_seconds": 2.936,
+    "stdout_sha256": "26adb4c666e9c1fb0837254b0599eccbdd1066a65d966156dbbb55018d89e8f1",
+    "same_Godot": "4.7.1.stable.official.a13da4feb",
+    "same_actual_renderer": "OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M2",
+    "same_execution_args_except_isolated_paths": true
+  },
+  "comparisons": {
+    "source_pins": {
+      "tests/hero_v12_atlas_shader_test.gd": {
+        "sha256": "e34225c79d9e0f04edd8e4c23376f5f601357eafaa73ea30a2dc20bbde3ac8cf",
+        "current_source_equals_current_fixture_equals_prior_fixture": true
+      },
+      "tests/hero_v12_atlas_shader_test.tscn": {
+        "sha256": "6a211533f7c8cbe8ee500f3a48e6c35dddbe02f6d206f3d404222a29e2927b3c",
+        "current_source_equals_current_fixture_equals_prior_fixture": true
+      },
+      "tests/shaders/hero_v12_atlas_review.gdshader": {
+        "sha256": "31e7fb7359bc17fe590b41692ecd3dd386c712fb8fd2addf9cd3a785e76f654a",
+        "current_source_equals_current_fixture_equals_prior_fixture": true
+      }
+    },
+    "first_20_assertion_lines_byte_identical": true,
+    "remaining_unexecuted_assertions": [
+      "ORM_masks_normal_are_linear_data",
+      "original_lit_shader_draws",
+      "original_lit_flat_normal_matches_disabled"
+    ],
+    "project_configuration_diff": "--- prior/project.godot.before\n+++ current/project.godot.before\n@@ -13,10 +13,11 @@\n deletion_enabled=false\n \n [application]\n+config/use_custom_user_dir=true\n+config/custom_user_dir_name=\"waddle-wars-tests-releaseerrors-current\"\n+qa/release_runner_art_only=true\n \n config/name=\"Waddle Wars\"\n-config/use_custom_user_dir=true\n-config/custom_user_dir_name=\"waddle-wars-tests-23150-4031\"\n config/version=\"1.1.0\"\n run/main_scene=\"res://scenes/ui/main.tscn\"\n config/features=PackedStringArray(\"4.7\")\n",
+    "configuration_assessment": "Only isolated identity placement/value and qa/release_runner_art_only=true differ. No render/window/performance setting difference. Both atlas runs remove autoloads; this fixture does not consume that QA selector.",
+    "current_original_project_sha256": "57df01035edd9924b6d7da9c9ed4a5ba162ac683a4221e9fc8383bc9c61e37e9",
+    "current_derived_project_sha256": "40a6c7588fafd49f91ac1ece8c17062c5f162e8a02ab39aadb7f9c8b33b1a2fd"
+  },
+  "localization": {
+    "last_completed": "hard_eye_A0_unchanged_normalized_overlap",
+    "pending_function": "_test_linear_data_maps",
+    "possible_waits": [
+      "reference-white _draw: two frame_post_draw awaits and viewport readback",
+      "new raw-data-map shader _draw: two frame_post_draw awaits and viewport readback"
+    ],
+    "limits": "No per-stage timing, focus, occlusion or shader compile telemetry in saved logs. Cannot establish exact blocked await, compilation duration, or window state."
+  },
+  "primary_engine_evidence": {
+    "source_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/revenuecat-native/godot-ios-simulator-source",
+    "commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "matches_executed_engine_revision": true,
+    "files_sha256": {
+      "platform/macos/godot_window_delegate.mm": "459bc71933659e3dd32654e53d91ddf290bc081ec6f96061064fd11a8239e675",
+      "platform/macos/display_server_macos.mm": "c5d5187b9e95e46e54dce4d1e01f02802452debb852276924438e00523ab7251",
+      "main/main.cpp": "2fa6ef2736aa28e2feced47ca872bce1a95e3e6c56bb6002a96660a008df8992",
+      "servers/rendering/rendering_server_default.cpp": "60cdf149a4cb8c8c7b49d562edcce2273e028e4a0a6cb067c7c478054a3dc3c9"
+    },
+    "mechanism": [
+      {
+        "file": "platform/macos/godot_window_delegate.mm",
+        "lines": "387-392",
+        "finding": "windowDidChangeOcclusionState derives is_visible from NSWindowOcclusionStateVisible and native isVisible."
+      },
+      {
+        "file": "platform/macos/display_server_macos.mm",
+        "lines": "2709-2723",
+        "finding": "window_can_draw and can_any_window_draw use is_visible."
+      },
+      {
+        "file": "main/main.cpp",
+        "lines": "5054-5096",
+        "finding": "Main-loop process runs before draw. With no visible window/additional output and no pending RenderingDevice resource work, it skips RenderingServer.draw. Compatibility uses the OpenGL path."
+      },
+      {
+        "file": "servers/rendering/rendering_server_default.cpp",
+        "lines": "229",
+        "finding": "frame_post_draw is emitted from the rendering completion path."
+      }
+    ],
+    "implication": "A fully occluded single Compatibility window can leave fixture frame_post_draw awaits pending while _process still reaches its unchanged 20-second watchdog. Foreground request at startup is not persistent visibility; always_on_top=false removes fixture default protection."
+  },
+  "hypotheses": [
+    {
+      "name": "window_occlusion",
+      "status": "supported_mechanism_not_observed_cause",
+      "support": "Exact engine revision implements this mechanism; current caller explicitly disables fixture default always-on-top protection. Partial rendering followed by watchdog is consistent.",
+      "against_or_unknown": "Prior accepted run used same caller flag; no current visibility observation was recorded."
+    },
+    {
+      "name": "cold_shader_compilation",
+      "status": "not_established",
+      "support": "Failure occurs before a comparison involving a newly created raw-data shader.",
+      "against_or_unknown": "Could also be waiting on preceding StandardMaterial frame; no compilation timings or errors. Prior identical fixture completes in 2.936 seconds. Cache state not used as cause evidence."
+    },
+    {
+      "name": "shader_or_fixture_regression",
+      "status": "not_supported_by_comparison",
+      "support": "None found.",
+      "against_or_unknown": "Exact fixture scene, script and shader hashes equal retained accepted run; all first 20 pixel values equal."
+    }
+  ],
+  "recommended_single_controlled_execution": {
+    "change": "Remove only always_on_top=false from atlas argv, restoring test default always_on_top=true. Keep application window visible for this short test; no unrelated UI actions.",
+    "why_materially_different": "Restores persistent visibility requested by this existing fixture and directly addresses the exact engine draw-suppression mechanism; does not prewarm, change shader, widen timeout, disable assertions or alter production graphics.",
+    "argv": [
+      "/Applications/Godot.app/Contents/MacOS/Godot",
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--path",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/perf-r1/project",
+      "--log-file",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/renderer-followups-atlas-visible-r1/atlas_compatibility.log",
+      "res://tests/hero_v12_atlas_shader_test.tscn",
+      "--",
+      "renderer=gl_compatibility"
+    ],
+    "prerequisites": [
+      "Coordinator sole engine ownership, no concurrent engine/import/build/heavy checks.",
+      "Use current frozen fixture pins, existing isolated warm snapshot, a fresh test-only identity and a new output directory.",
+      "Remove all autoloads exactly as existing atlas executor; preserve original project bytes before derivation.",
+      "Retain original failed receipt and logs. This report does not mutate the existing executor or warm project."
+    ],
+    "unchanged_acceptance": [
+      "Actual Compatibility renderer banner.",
+      "All 23 assertions pass, zero FAIL/ERROR/SKIP, exit 0.",
+      "Existing fixture 20-second watchdog remains exact.",
+      "Existing 30-second outer bound, process termination, isolated-identity cleanup and exact project restoration remain."
+    ],
+    "interpretation": "If this passes, close the current atlas gate with actual evidence, recording a successful visibility-controlled execution; prior root cause remains inferred, not proven. If it fails again, retain failure and stop unchanged retries; request scoped stage/visibility diagnostics before further execution.",
+    "mobile": "Same fixture default applies to Mobile, but its distinct actual Mobile renderer run remains required; do not count Compatibility as Mobile evidence.",
+    "execution_performed": false,
+    "outer_timeout_seconds": 30
+  },
+  "cleanup": {
+    "new_processes": 0,
+    "new_devices": 0,
+    "cleanup_actions": 0,
+    "source_or_harness_edits": 0,
+    "only_written": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/atlas-timeout-review.json"
+  },
+  "checks": {
+    "matched_three_source_pins_across_current_source_current_warm_prior_warm": true,
+    "compared_all_20_completed_assertion_lines": true,
+    "receipt_json_parsed": true,
+    "engine_or_UI_executed": false
+  },
+  "next_step": "Coordinator may run the one visibility-controlled variant with unchanged gates. No current atlas pass claimed."
+}

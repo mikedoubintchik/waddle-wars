@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-10-21T16:05:17.439637+00:00",
+  "submission": "64649d84-8de0-468b-ac2f-e67fbef8a0b8",
+  "ios_version": "1.0",
+  "build": 44,
+  "review_state": "WAITING_FOR_REVIEW",
+  "release_type": "AFTER_APPROVAL",
+  "public_us_result_count": 0,
+  "custom_product_pages": {
+    "waddle_run": "PREPARE_FOR_SUBMISSION",
+    "penguin_wardrobe": "PREPARE_FOR_SUBMISSION"
+  },
+  "founder_page_visible": false,
+  "support_case": {
+    "id": "103001910214",
+    "email_search": "Exact case ID plus Apple-sender search since October 19 for app name, case ID, or App Review Status; only known acknowledgement found",
+    "messages_found": 1,
+    "latest_message_id": "1a1557e76725e5f4",
+    "latest_message_date": "2026-10-19T18:48:27+00:00",
+    "latest_message_kind": "Automated receipt acknowledgement only; no substantive response found"
+  },
+  "review_queue_unchanged": true,
+  "external_mutations_performed": false,
+  "additional_support_messages_sent": false,
+  "android_and_testflight46_obligations_already_complete": true,
+  "automation_remains_active": true,
+  "evidence_sha256": "90202734407a4bd636605f871a7de9ef80cfa876d7025d16ab284a940a4d0707"
+}

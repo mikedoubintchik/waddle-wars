@@ -1,0 +1,560 @@
+{
+  "assignment_id": "WW-REL-ART-CONFORMANCE",
+  "revision": 3,
+  "recorded_at_utc": "2026-10-21T14:55:54.188744+00:00",
+  "status": "127_exact_exclusions_implemented_python_verified_strict_two_active_render_proofs_remain",
+  "runtime_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "source_hashes": {
+    "data/art/fragments/README.md": "c017da6155f8043c9c5b194b0088571e2b78c5106c9bcaab7dcdcdfbfcffad21",
+    "data/art/release_scope.json": "3768d364c5062836239b688746bba85bbf4d1d950729136106c61a642fc19d2f",
+    "run_tests.sh": "f68652c5a4f408e4e5fc4f6659dd49a863c8ff476be4979fbe290f86a8cdf02b",
+    "scripts/characters/hero_penguin_rig.gd": "022de8868a38945f0560f90516df8febb8b7a9901dc683996fee9fada88b6a17",
+    "scripts/characters/penguin_visual.gd": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+    "scripts/courses/course_glacier.gd": "60770720b0e95fb065c010e0e67558ef8bfd9efb824467f40e38d7b59774298c",
+    "scripts/gameplay/game.gd": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+    "scripts/gameplay/item_box.gd": "4fef25bd63b2bef9eccf21a59273eef1c8585593257c4879e7487e2f358b3e2f",
+    "scripts/ui/expedition_menu_style.gd": "b17d44932ec6a5f9a5d2c775ad5b73f173fc903217610b7f3f7c8aa30f3e3cf1",
+    "scripts/ui/mode_select.gd": "464167787cb4f02101363ae6e7527fb112295239ba3226dbd8d7c54cfaaaf515",
+    "scripts/ui/results.gd": "80f5da4c82470cd4f87c11bcd5c5df80b59c0bee3b2bf79d3eca75f48219d390",
+    "scripts/ui/runner_hud_art.gd": "833d170a95e96b974244592413a8e8ebe3836311ddb1a8d97e6e0d075438e6eb",
+    "scripts/utilities/game_config.gd": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+    "scripts/utilities/scene_router.gd": "ab53cbf188600be50ab47d7e15c03bddd6dcdf7d34feb93de00576ed988ea69d",
+    "tests/deferred_race_release_scope_test.gd": "b068f2aa7f49c0e70887548e1e724adcd5686dcbc9372bbd395acd1ee9962fcd",
+    "tests/deferred_race_release_scope_test.tscn": "f29129f595f6d9f13b057535ecc7497da7046d963c5e06e316d85a5c30b39b3b",
+    "tests/hero_release_scope_test.gd": "81d22e4e331c63a2ca34be9ca75bef157304ea4d6a3c6522e58015e8a9a89512",
+    "tests/hero_release_scope_test.tscn": "90add3a8f52d0db708debedff2c2384c902af0d50327f3dc5f5afe82c278d575",
+    "tests/test_art_tools.py": "d7cc6d9112ae60bf239999f5932e3f5d213e3f07de12a8f2c447225dfd7c1b7b",
+    "tools/art/merge_art_fragments.py": "49ed577a939fcb5425ca9ea9677d1c9c7b0bedc78669b1a2b8c06860f16fdc7e",
+    "tools/art/release_scope.py": "7fcabd3d2bd2b470f6b9a0aba6a74c7f028fa0dcb7bffbab26a4ca4704d94a26",
+    "tools/art/validate_art.py": "4fa4d17153b7235efedf64ff62adf960766dae92acddaeaf1b3e2a7874b67b0c"
+  },
+  "source_identity": "b5bf5e663a9ba59f4dfc7bd290f85bd8fd8b5c236380d9e1092417f788ffb348",
+  "exact_scope": {
+    "total": 127,
+    "full_families": {
+      "hero_penguin_v1": 7,
+      "runner_day_kit_v1": 20,
+      "glacier_gauntlet_v1": 52,
+      "item_cache_v1": 7
+    },
+    "additional_ui_families": {
+      "legacy_menu_inventory_v11": 29,
+      "menu_alignment_v4": 1,
+      "race_reference_regions_v1": 4,
+      "runner_hud_v1": 1,
+      "runner_inrun_v4": 2,
+      "runner_menu_reference_v3": 2,
+      "runner_painted_v1": 1,
+      "wardrobe_category_icons_v2": 1
+    },
+    "additional_ui_dispositions": {
+      "source_only_legacy": 34,
+      "deferred_hidden_race": 7
+    },
+    "additional_ui_assets": [
+      {
+        "id": "legacy_texture_achievement_fish_badge_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/achievement_fish_badge_exact_v1.webp",
+        "sha256": "842aa302cb95178f948b42f1692ef16d2f391248b7382cdaa93c141a223dc7b3",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_achievement_mountain_badge_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/achievement_mountain_badge_exact_v1.webp",
+        "sha256": "9ad3aed5f8c53e41b61550ac1f9d38046fe96dcd6a7878e0d46c2881734b42bd",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_achievement_penguin_badge_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/achievement_penguin_badge_exact_v1.webp",
+        "sha256": "878e018a8f401c226dfef7840e2d3674690f31f60522b1ea867c53f1d3789b1a",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_adelie_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/adelie_fullbody_v1.webp",
+        "sha256": "412e9e791d42bc729373593150bff8d2bd9d64681b8e4d2901e1c049b2ccd9ac",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_avalanche_front_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/runner/avalanche_front_v1.png",
+        "sha256": "b4e7f671433510a29c990f5958ebbb0a280450acf1a9242b61ce927d20c07265",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_base_achievements_icon_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/base_achievements_icon_exact_v1.webp",
+        "sha256": "a81c1aedd195ab354f97e6c5594508ea96fb54339f5adf09ac8fb48450422fa3",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_base_credits_icon_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/base_credits_icon_exact_v1.webp",
+        "sha256": "2e1cbc6f2d68c731310bcbd90fe87e61fd3cad966b279dec915c23f18dfaf87b",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_base_leaderboard_icon_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/base_leaderboard_icon_exact_v1.webp",
+        "sha256": "0d26403549539e19b88a1c3ebfc87df016ece0e7ae48bd7798b55311e2bc6921",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_base_settings_icon_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/base_settings_icon_exact_v1.webp",
+        "sha256": "24e433241a1489e2bbcd1cf43d82492cd416b4cad128af20e4703def61371449",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_base_shop_icon_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/base_shop_icon_exact_v1.webp",
+        "sha256": "9117ca05fed579d63c756b34f679d1280843ea220e399171661ac11844a88c97",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_chinstrap_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/chinstrap_fullbody_v1.webp",
+        "sha256": "dc89ed785837f5ef3ae79e888679aa8a53c64de79c994f49bd4dfc5ebc61b607",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_coral_cta_blank_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/coral_cta_blank_v1.webp",
+        "sha256": "db9c568afe24c72bf683286e27db1e299d464a99c2bd0d87856b01b41bbf1056",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_coral_shelf_blank_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/coral_shelf_blank_v1.webp",
+        "sha256": "5a79f9935a4153281581ff30f1dc2b87492d32871633ac41759badd0a2aa47ac",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_emperor_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/emperor_fullbody_v1.webp",
+        "sha256": "702d2399c51fc7f3b14ac7204c9b87feb17e11e454f1878f5156c674cf346b3e",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_gentoo_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/gentoo_fullbody_v1.webp",
+        "sha256": "36bfb83b71760660bf6b5b9d1ed2cc1b8e3bcccfb8333f7109798d590b9f330b",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_home_fish_symbol_exact_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/home_fish_symbol_exact_v1.webp",
+        "sha256": "8fd405239d50bff0fb132d0c3e9a6ea4fd5c86cd44fb325af7bb4a48719c412c",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_ivory_snow_panel_blank_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/ivory_snow_panel_blank_v1.webp",
+        "sha256": "61aa0a3a0837e849e5ea43d7ae1f5785d50d6e81cf8108c63de49fd9f5f9e7e2",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_ivory_snow_shelf_blank_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/ivory_snow_shelf_blank_v1.webp",
+        "sha256": "85fb60c0a2d8c50b13fec20d7d7bbf9ea5a7d40642d4ec5546616b17cad05224",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_king_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/king_fullbody_v1.webp",
+        "sha256": "d5f121fa09a6c9c6fa30240dd5b11a84f0a27e9d441a7a6101491241d0a8c3bd",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_little_blue_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/little_blue_fullbody_v1.webp",
+        "sha256": "cf962209600bad1151ed7a9d8955442c584cb8595d35b7ad2076a348be2ccd66",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_macaroni_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/macaroni_fullbody_v1.webp",
+        "sha256": "3d355dedc66551237dd3791ba39ec52f73a22d7145d900bb301ab0e5d3ff7374",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_missions_background_portrait_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/missions_background_portrait_v1.webp",
+        "sha256": "72e08a130f4967e739f4b50a1029a3c4a7e61a63edff877ed3ccf993026b0b44",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_race_complete_wordmark_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/race_complete_wordmark_v1.webp",
+        "sha256": "322ca8962ef46588ed77096ce38263198441c5000a04b54011a28fe879972a9c",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "legacy_texture_race_results_background_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/race_results_background_v1.webp",
+        "sha256": "eb6d51441c068e69b37770b3308c6d140556b5c717ddc5d6cd4602352e75cf47",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "legacy_texture_race_setup_background_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/race_setup_background_v1.webp",
+        "sha256": "d3a2b8447e87c924975e6082c496767272b3b9bf706b45293fcf9cdcbc13c7df",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "legacy_texture_rockhopper_fullbody_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/rockhopper_fullbody_v1.webp",
+        "sha256": "a8f9bb7550c191cd075f1e3f1b4a1fd86fe8c1034c4e984da3db2b831eb43d69",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_runner_results_desktop_background_v2",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/runner_results_desktop_background_v2.webp",
+        "sha256": "373ccce6d763a066d24f701e4f9e38a76dceb42337ce006b584a2df58694c661",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_settings_background_portrait_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/settings_background_portrait_v1.webp",
+        "sha256": "1cb6476fc8976f43d87c37f979143a42c608b83c0c787d8efc5f6fd719752ae7",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "legacy_texture_waddle_race_wordmark_v1",
+        "family": "legacy_menu_inventory_v11",
+        "path": "res://assets/art/ui/menu/waddle_race_wordmark_v1.webp",
+        "sha256": "d853cd9024db6922d2cefe14874b10216a22e6e564a56d9b87c5e0d7269e4423",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "race_wordmark_v4",
+        "family": "menu_alignment_v4",
+        "path": "res://assets/art/ui/menu/race_wordmark_v4.webp",
+        "sha256": "5805ece9e7a91b0789f0a07d97b6813650c2b3bbbcad1941283bd06bceda1dd9",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "missions_background_landscape_v3",
+        "family": "race_reference_regions_v1",
+        "path": "res://assets/art/ui/menu/missions_background_landscape_v3.webp",
+        "sha256": "c499896e0f4e19ca7f8d230d0d203ac8a6109aa3845b6a0a6b9076c90b431df2",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "race_flag_penguin_v1",
+        "family": "race_reference_regions_v1",
+        "path": "res://assets/art/ui/menu/race_flag_penguin_v1.webp",
+        "sha256": "74bd8260102b938391b5713adcec3c9b4d3f3fcd81a2ef3de447f6eae2b5b20f",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "race_mode_reference_v1",
+        "family": "race_reference_regions_v1",
+        "path": "res://assets/art/ui/menu/race_mode_reference_v1.png",
+        "sha256": "613b6ede2fffd8d15d146f2106fa11cf48baeba2074ac02570ebd2375b75ad9e",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "race_setup_background_landscape_v3",
+        "family": "race_reference_regions_v1",
+        "path": "res://assets/art/ui/menu/race_setup_background_landscape_v3.webp",
+        "sha256": "87a65a43ceb03d1ec668de139e13d828b66384a7e0e509dcdaf741524255ff39",
+        "disposition": "deferred_hidden_race_ui_not_approved"
+      },
+      {
+        "id": "runner_hud_icons_v1",
+        "family": "runner_hud_v1",
+        "path": "res://assets/art/ui/runner/runner_hud_icons_v1.webp",
+        "sha256": "5226fbbcce457dd726d6a322d8bdf0fe4c22a4ca25121823bc834b18703d84d8",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "caught_background_desktop_v1",
+        "family": "runner_inrun_v4",
+        "path": "res://assets/art/ui/runner/inrun_v4/caught_background_desktop_v1.webp",
+        "sha256": "7a34f243449ebc82d59552325bd9cb352969fd058749140f73dacde01a83aa6e",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "caught_background_portrait_v1",
+        "family": "runner_inrun_v4",
+        "path": "res://assets/art/ui/runner/inrun_v4/caught_background_portrait_v1.webp",
+        "sha256": "aaf7ee7b8b1cda1240643130d9a1ca6c0b1dfe308243b98e306fac563d42a36d",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "runner_hud_chrome_v2",
+        "family": "runner_menu_reference_v3",
+        "path": "res://assets/art/ui/runner/runner_hud_chrome_v2.webp",
+        "sha256": "27eb96a3af8f09c86dbded371b0b7ee5f2c75bc186070f1d7c2970b8229243be",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "runner_results_portrait_background_v3",
+        "family": "runner_menu_reference_v3",
+        "path": "res://assets/art/ui/menu/runner_results_portrait_background_v3.webp",
+        "sha256": "b287ecf29af4dd7bedf573e3961ba8f28ae794ad8edfbd270f5f3728ffe82c40",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "runner_painted_ice_v1",
+        "family": "runner_painted_v1",
+        "path": "res://assets/art/runner/textures/runner_painted_ice_v1.webp",
+        "sha256": "78ff1c9c65e3e2c12a2402659a0d0086c0fbe7fd36ad826433b9277b997a2b8b",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      },
+      {
+        "id": "wardrobe_category_icons_v2",
+        "family": "wardrobe_category_icons_v2",
+        "path": "res://assets/art/ui/menu/wardrobe_category_icons_v2.webp",
+        "sha256": "ab1be06e3c02c4aeb428cce33915361a32475fff0174739cf6ffbae92c021734",
+        "disposition": "source_only_legacy_candidate_not_approved"
+      }
+    ],
+    "guarded_sources": [
+      "scripts/art/art_catalog.gd",
+      "scripts/characters/hero_penguin_rig.gd",
+      "scripts/characters/penguin_visual.gd",
+      "scripts/courses/course_glacier.gd",
+      "scripts/gameplay/game.gd",
+      "scripts/gameplay/item_box.gd",
+      "scripts/runner/runner_game.gd",
+      "scripts/ui/expedition_menu_style.gd",
+      "scripts/ui/mode_select.gd",
+      "scripts/ui/results.gd",
+      "scripts/ui/runner_hud_art.gd",
+      "scripts/utilities/game_config.gd",
+      "scripts/utilities/scene_router.gd"
+    ],
+    "scope_sha256": "3768d364c5062836239b688746bba85bbf4d1d950729136106c61a642fc19d2f"
+  },
+  "evidence_inputs": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/art-readiness-evidence.json",
+      "sha256": "00a274df4c1fc553e37f36579e5d3202f7bdc7d47df28108c200e912b6b55409"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/art-accepted-index.json",
+      "sha256": "cbfbc749ed2b67e51c4454dd8ce9cbe005a516b8cb724043a4a136b299740364"
+    }
+  ],
+  "checks": {
+    "python_art_tool_full": {
+      "command": "python3 -m unittest discover -s tests -p test_art_tools.py -v",
+      "pass": 29,
+      "fail": 0,
+      "skip": 0,
+      "seconds": 29.945,
+      "session_id": 40559
+    },
+    "python_syntax": {
+      "files": 4,
+      "pass": true
+    },
+    "shell_syntax": {
+      "command": "bash -n run_tests.sh",
+      "pass": true
+    },
+    "scoped_diff_check": {
+      "pass": true
+    },
+    "complete_authoring_inventory": {
+      "assets": 755,
+      "pass": true,
+      "errors": [],
+      "unresolved_false": 129
+    },
+    "strict_source_gate": {
+      "pass": false,
+      "assets": 755,
+      "errors": [
+        "asset legacy_texture_base_guest_icon_exact_v1 must be production_ready=true before registration",
+        "asset runner_surfaces_v4 must be production_ready=true before registration"
+      ],
+      "error_count": 2,
+      "excluded_false": 127,
+      "nonexcluded_false": 2
+    },
+    "preset_audit": {
+      "saved_presets": 5,
+      "generated_native_presets": 2,
+      "errors": []
+    },
+    "dependency_audit": {
+      "guarded_sources": 13,
+      "errors": [],
+      "scope": "Literal edges plus exact reviewed byte-pinned dynamic loaders and activation gates. Not generic arbitrary-program reachability proof."
+    },
+    "engine_runs_by_worker": 0,
+    "actual_new_artifact_gate_pass": false
+  },
+  "implemented_guards": {
+    "hero": "No eager excluded dependency; debug/editor lazy resources only. Existing release_runner_art_only remains Hero/DAY-specific. QA opt-in cannot activate release Hero.",
+    "race": "RACE_VISIBLE_IN_MVP=false fixed contract. Game starts, settlement, rewards and advance deny before context/save mutation. Router direct/history/threaded/immediate/packed entrypoints redirect race, mode_select and race-only results to Home. Glacier and item cache cannot load when denied.",
+    "ui": "Exact41 UI paths blocked before material/trim cache access. Background lookup resolves shipping fallback; obsolete CELLS HUD atlas blocked even if cached. mode_select/results early entry guard. Debug/editor preserved unless dedicated force_release_content_scope=true.",
+    "negative_fixtures": [
+      "tests/hero_release_scope_test.gd",
+      "tests/deferred_race_release_scope_test.gd"
+    ],
+    "engine_fixture_pending": "Both registered in run_tests.sh. Includes complete release/debug policy matrices, state/save immutability, direct/history routing, lazy resources,41path+cache checks,10background fallbacks,6obsolete HUD cache checks, positive current wardrobe. Last test-only edit typed Array[Dictionary] history to match real router field; no runtime change."
+  },
+  "artifact_negative": {
+    "old_pack": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/web-candidate-r3/build/index.pck",
+    "pack_sha256": "27e0e87d85bc0b8244b420f8a573526b160cdac30ab52a28a4e1f46087099776",
+    "expected_rejected": true,
+    "leak_count": 116,
+    "original_or_remap": 55,
+    "imported": 57,
+    "converted_scn_res": 4,
+    "synthetic_negative_cases": "Each of127 paths tested as original/import/remap, Android module-prefixed original/import, platform importer variants, and converted .godot/exported .scn/.res. Empty inventories rejected."
+  },
+  "mandatory_artifact_contract": {
+    "pck": "verify_release_pck(root, actual_pack), or validate_art.py --release-pack PATH repeated for every release PCK",
+    "android": "verify_release_package_entries(root, full actual AAB/APK file inventory excluding directory entries); include every module, do not filter resources first",
+    "api": "release_exclusion_paths(root) returns exact127 res-relative originals. Source-only scope validation is not actual package proof.",
+    "preservation": "Full755 provenance/hash/license/resource-budget/orphan checks remain. Excluded127 remain false and in fragments/source; no media removed or promoted by this assignment."
+  },
+  "strict_remaining": [
+    {
+      "id": "legacy_texture_base_guest_icon_exact_v1",
+      "unblock": "Source-bound rendered remote/simulated leaderboard guest avatar row with reference review; current accepted offline/empty board did not show asset."
+    },
+    {
+      "id": "runner_surfaces_v4",
+      "unblock": "Source-bound visible achievement toast rendering + reference review. Ordinary HUD v5 evidence does not cover old gauge surface used by toast."
+    }
+  ],
+  "pending": [
+    "Root Godot import/parse, two new fixtures, affected regression matrix",
+    "Root actual new Web/iOS PCK and Android AAB/APK exclusion membership proof",
+    "Root rendering/acceptance of two active asset states, then strict source rerun",
+    "Root final release/source/artifact/native functional verification and publication"
+  ],
+  "ownership": "All runtime/tooling/scope/test/README ownership returned; no further edits planned. Central/readiness fragments owned and changed separately by accepted-index reviewer. Export presets/native tool integration owned by root.",
+  "actions_not_taken": [
+    "Godot/engine/export/build",
+    "UI/browser/capture",
+    "remote/deploy",
+    "media editing/deletion",
+    "production_ready promotion",
+    "cleanup"
+  ],
+  "previous_revision": {
+    "report_sha256": "09cadaacddf3740ccea3d03608970e259f9a8d6d0fc65c23bde2afcdb077e0d3",
+    "receipt": {
+      "assignment_id": "WW-REL-ART-CONFORMANCE",
+      "revision": 2,
+      "recorded_at_utc": "2026-10-21T14:48:13.675776+00:00",
+      "status": "86_asset_source_scope_implemented_python_verified_pending_parent_configuration_and_engine_artifact_checks",
+      "runtime_root": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "source_hashes": {
+        "tools/art/release_scope.py": "b9f6a44c1cd0f66dce01a7ca6bc9bc008134004f1c051dd90832735279e1d7d7",
+        "tools/art/validate_art.py": "4fa4d17153b7235efedf64ff62adf960766dae92acddaeaf1b3e2a7874b67b0c",
+        "tools/art/merge_art_fragments.py": "49ed577a939fcb5425ca9ea9677d1c9c7b0bedc78669b1a2b8c06860f16fdc7e",
+        "data/art/release_scope.json": "5316b275d00a63fe6101fe7ada707b26cb046c15a16fa8c11c8fae0ca918ba5f",
+        "data/art/fragments/README.md": "a63edc73d469694381cb6823401c4270a3152801bc856c78241cf6caaf15ec7f",
+        "tests/test_art_tools.py": "98b8a168429997ce5b46cec312671351b3918dd8fb210866750cd4bf03a1426a",
+        "scripts/characters/penguin_visual.gd": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+        "scripts/characters/hero_penguin_rig.gd": "022de8868a38945f0560f90516df8febb8b7a9901dc683996fee9fada88b6a17",
+        "scripts/utilities/game_config.gd": "d8cb32c0c01de4f77009b8025798737926c4dd08a085d36ca852115feea34f05",
+        "scripts/utilities/scene_router.gd": "c6b9a62ffe8230edc7d1ee63deb73d084552ce19d7cc7706fd71868d2697bc73",
+        "scripts/gameplay/game.gd": "691bbc715e85c97284ae625b3227e9781155c1a230a23bd8951f9d0df3604d5e",
+        "scripts/courses/course_glacier.gd": "60770720b0e95fb065c010e0e67558ef8bfd9efb824467f40e38d7b59774298c",
+        "scripts/gameplay/item_box.gd": "4fef25bd63b2bef9eccf21a59273eef1c8585593257c4879e7487e2f358b3e2f",
+        "tests/hero_release_scope_test.gd": "81d22e4e331c63a2ca34be9ca75bef157304ea4d6a3c6522e58015e8a9a89512",
+        "tests/hero_release_scope_test.tscn": "90add3a8f52d0db708debedff2c2384c902af0d50327f3dc5f5afe82c278d575",
+        "tests/deferred_race_release_scope_test.gd": "1cd2a6581fda001d1848a68713ba41b997c59fdfcc0cc4af608cd07d05b54f83",
+        "tests/deferred_race_release_scope_test.tscn": "f29129f595f6d9f13b057535ecc7497da7046d963c5e06e316d85a5c30b39b3b",
+        "run_tests.sh": "f68652c5a4f408e4e5fc4f6659dd49a863c8ff476be4979fbe290f86a8cdf02b"
+      },
+      "source_identity": "9c7725b3f0dbf74fff973c51a97b183bf12e74b53824e728816afc9d6641943e",
+      "families": {
+        "hero_penguin_v1": 7,
+        "runner_day_kit_v1": 20,
+        "glacier_gauntlet_v1": 52,
+        "item_cache_v1": 7
+      },
+      "exclusions": 86,
+      "guarded_sources": [
+        "scripts/characters/penguin_visual.gd",
+        "scripts/characters/hero_penguin_rig.gd",
+        "scripts/runner/runner_game.gd",
+        "scripts/art/art_catalog.gd",
+        "scripts/utilities/game_config.gd",
+        "scripts/utilities/scene_router.gd",
+        "scripts/gameplay/game.gd",
+        "scripts/courses/course_glacier.gd",
+        "scripts/gameplay/item_box.gd"
+      ],
+      "dependency_errors": [],
+      "saved_configuration_pending": "Parent owns all five saved presets, retaining27 until coherent127 successor. Generated native presets consume current86 correctly. No final strict pass claimed.",
+      "checks": {
+        "python_art_tool_full": {
+          "pass": 28,
+          "fail": 0,
+          "skip": 0,
+          "seconds": 20.794
+        },
+        "last_test_only_robustness_correction": {
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "seconds": 4.093
+        },
+        "prior_fixture_failure": "One IndexError in new test selected empty allowed_resources from first of9 guards; corrected fixture to select nonempty guard; full28 rerun passed.",
+        "engine_checks_run": 0
+      },
+      "preservation": {
+        "production_ready_changes": 0,
+        "media_changes": 0,
+        "deleted_sources": 0,
+        "cleanup": false
+      },
+      "reachability_correction": "Supersedes r1 art-conformance ordinary-native characterization: prior evidence established forced scene reachability only. RACE_VISIBLE_IN_MVP=false hides Race/School entrypoints; release guards now deny start/settlement/reward/navigation/authored-load bypass before mutation. Debug/editor retains QA race unless dedicated application/qa/force_release_content_scope=true. Existing release_runner_art_only remains scoped to Hero/DAY.",
+      "artifact_negative": {
+        "old_pack": "build/release-20261021/web-candidate-r3/build/index.pck",
+        "expected_rejected_leaks": 34,
+        "original_or_remap": 14,
+        "imported": 16,
+        "converted_scn_res": 4,
+        "fresh_package_gate_pass": false
+      },
+      "pending": [
+        "Parent saved export preset refresh",
+        "Godot parse/import and two new release-scope fixtures plus affected regression matrix",
+        "Actual new Web PCK, iOS PCK and Android AAB/APK full inventory exclusion proof",
+        "Remaining133 unapproved assets disposition; subsequent41 UI exclusion revision and separately owned90 evidence indexing in progress"
+      ],
+      "ownership": "Retained for revision3 approved41 UI extension; no source promotion ownership."
+    }
+  }
+}

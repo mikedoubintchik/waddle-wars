@@ -1,0 +1,90 @@
+{
+  "at": "2026-10-25T00:36:13.898672+00:00",
+  "publication": {
+    "id": "M11",
+    "platform_id": "19rlvvhoqhuud",
+    "parent_post_id": "1x9fobc",
+    "type": "promotional_megathread_comment",
+    "date": "2026-10-24",
+    "community": "IndieDev",
+    "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlvvhoqhuud/",
+    "status": "published_verified",
+    "title": "Waddle Wars game introduction in weekly new-user megathread",
+    "eligibility": "Wiki requires 7 days and 20 comment karma for standalone posts; pinned thread explicitly invites users below threshold to introduce games in comments. Account age3 months; observed total karma1. Used permitted comment route.",
+    "rules_url": "https://www.reddit.com/r/indiedev/wiki/guidelines",
+    "duplicate_check": "Community search for title/domain, Posts and Comments both no results before publication.",
+    "all_platform_links": true,
+    "creator_disclosed": true,
+    "media": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/Waddle-Wars-gameplay-loop.gif",
+      "sha256": "0a43370533f0752a6b39b7bef863f20e92c84a23c41906b8ce179c1c9e94c961",
+      "bytes": 9743995,
+      "duration_seconds": 8,
+      "frames": 120,
+      "fps": 15,
+      "width": 360,
+      "height": 640,
+      "loop": true,
+      "source_build": "web-20261024-55941c393525",
+      "source": "/Users/ninja/Fun/waddle-wars/qa_shots/marketing-pilot/next-clips/finished/One-more-fish.mp4",
+      "source_sha256": "8710fce58f4c2144a25fd4f58181ffa241b80f5d89935fe99debed5db453fd39",
+      "hosted_url": "https://i.redd.it/bm18ifj1eixh1.gif",
+      "verification": "Reloaded permalink retains GIF. Two screenshots visibly advance from97m to202m; inspected local frames show lane movement. One edited highlight, no speed changes.",
+      "proof": "qa_shots/marketing-pilot/indiedev-gameplay-gif-20261024.png"
+    },
+    "verified_at": "2026-10-25T00:36:13.898672+00:00"
+  },
+  "participation": {
+    "owner_scope": "Gaming communities and game-related discussions only. Owner corrected unrelated SideProject participation.",
+    "karma_before": 1,
+    "karma_after": null,
+    "comments_posted": [
+      {
+        "url": "https://www.reddit.com/r/SideProject/comments/1xenfyt/comment/19rlvselx1yh1/",
+        "topic": "Bookmark sync beta test suggestions"
+      },
+      {
+        "url": "https://www.reddit.com/r/SideProject/comments/1xeo4a9/comment/19rlvstc2zq9x/",
+        "topic": "Business school event calendar suggestion"
+      },
+      {
+        "url": "https://www.reddit.com/r/SideProject/comments/1xenj12/comment/19rlvt3mqolq9/",
+        "topic": "Grading tool test cases"
+      }
+    ],
+    "correction": "Gaming-only scope persisted. No SideProject promotional submission. Three prior unrelated comments preserved honestly; no further unrelated participation.",
+    "no_claimed_karma_gain": true,
+    "gaming_comments": [
+      {
+        "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlvxz6sirmp/",
+        "topic": "Draw Your Way real-time drawing, slow-motion and next-star readability design suggestions",
+        "verified": true,
+        "claimed_play_experience": false
+      }
+    ]
+  },
+  "candidate_checks": {
+    "BrowserGames": "private, excluded",
+    "HTML5games": "request-to-post required, excluded",
+    "DestroyMyGame": "No AI rule, excluded",
+    "MobileGameDiscoveries": "Pinned welcome says no bots, excluded",
+    "IndieGaming": "Heavy GenAI prohibited and actual posting-history required; excluded",
+    "SideProject": "No numeric rule found; not used for promotion, owner rejected unrelated topic scope",
+    "IndieDev": "Numeric requirement verified in wiki; explicitly permitted low-karma megathread route selected"
+  },
+  "automation": {
+    "id": "waddle-wars-marketing-pilot",
+    "status": "ACTIVE",
+    "target": "01a1705d-77f7-71f2-8a6c-4334569bfdf0",
+    "verification": "native update succeeded; persisted ACTIVE and final-cap/gaming/media instructions verified"
+  },
+  "gif_recipe": "ffmpeg -v error -y -i One-more-fish.mp4 -t 8 -filter_complex [0:v]fps=15,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3 -loop 0 Waddle-Wars-gameplay-loop.gif",
+  "preservation": "Source MP4, frame originals, final GIF and screenshots retained. Drive verification pending; no unique evidence deleted.",
+  "cleanup": {
+    "removed_regenerable_review": "/tmp/waddle-gif-review.jpg",
+    "logical_bytes": 52609,
+    "actual_free_delta_bytes": 49152,
+    "retained": "Final GIF, source MP4 and original frames, unique proof screenshots",
+    "scope": "Own GIF batch only"
+  }
+}

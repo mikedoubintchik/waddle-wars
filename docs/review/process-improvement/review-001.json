@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "review-001",
+  "trigger": "Five accepted delivery handoffs",
+  "started_at": "2026-10-19T22:09:06.538654+00:00",
+  "completed_at": "2026-10-19T22:09:31.010541+00:00",
+  "measured_decision_interval_seconds": 24.471887,
+  "total_maintenance_elapsed_seconds": null,
+  "timing_limit": "Policy loading occurred before recorded decision timer; not claimed measured. Conservatively charge full5minute review allowance to weekly budget.",
+  "budget_charged_minutes": 5,
+  "delivery_count": 5,
+  "decision": "No process rule change or experiment",
+  "evidence": [
+    "WW-Q1-BRIEF-r1",
+    "WW-Q1-CORE-r1",
+    "WW-Q1-UI-r1",
+    "WW-Q1-SAVE-r1",
+    "WW-Q2-FOUNDER-DESIGN-r1"
+  ],
+  "findings": [
+    "Two briefs and three implementation classes are not comparable trials; latency/tokens/cost unknown.",
+    "Concrete input-fixture, wallet-isolation and first-show layout defects were corrected and tested in product work; no independent evidence that more coordination rules improve outcomes.",
+    "One gallery assembler route/id normalization error was corrected locally. A new standardized-report policy lacks comparable before/after evidence; do not promote from this isolated event."
+  ],
+  "fixed_cases": {
+    "path": "eval-cases.json",
+    "sha256": "743752c56366b00c92a5fcfcbfd878bcab04a73b217f3297c1cce78dc3a1fd94",
+    "replays_executed": 0,
+    "reason": "No candidate process change; no experiment or improvement claim"
+  },
+  "capability_check": "Not eligible beforeOctober26 absentnewbottleneck/deprecation; no research performed",
+  "active_experiment": null,
+  "authority_gates_changed": false,
+  "next_routine_review_at_delivery_count": 10
+}

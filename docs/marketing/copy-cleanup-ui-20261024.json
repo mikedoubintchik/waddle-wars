@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlvxz6sirmp/",
+      "copy": "Does the hamster keep moving while you draw? A short slow-motion window could make that less fiddly. I’d also mark the next star clearly so players don’t solve the route in the wrong order."
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlw6okzenac/",
+      "copy": "“A zero-gravity platformer set during Chinese New Year” tells me more than the three game comparisons. I’d lead with that and a short clip of a tricky landing."
+    },
+    {
+      "url": "https://www.reddit.com/r/SideProject/comments/1xenfyt/comment/19rlvselx1yh1/",
+      "copy": "A few useful sync tests: edit the same bookmark on two offline devices, import the same file twice, and delete a folder while another device adds to it. Also check that a new shared page stays private until you publish it."
+    },
+    {
+      "url": "https://www.reddit.com/r/SideProject/comments/1xeo4a9/comment/19rlvstc2zq9x/",
+      "copy": "A calendar of public business-school events in New York could fit: founder talks, workshops, pitch nights. Start with one school and see if people come back each week before building much around it."
+    },
+    {
+      "url": "https://www.reddit.com/r/SideProject/comments/1xenj12/comment/19rlvt3mqolq9/",
+      "copy": "Try a small sample class with an absent mark, a zero and two tied scores. If the maximum mark changes between terms, show percentages alongside raw marks. An example graph in the README would make it easier to see what the tool does.",
+      "proof": "grading-copy-cleanup.png"
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeoic1/comment/19rlw8nf0r3kx/",
+      "copy": "I made this. You can play here: [browser/iPhone/iPad/Android links retained]",
+      "verified": true
+    },
+    {
+      "url": "https://www.reddit.com/r/IndieDev/comments/1x9fobc/comment/19rlvvhoqhuud/",
+      "copy": "I made Waddle Wars: Penguin Panic. You’re a penguin collecting fish while an avalanche chases you. Switch lanes, jump the ice, slide under barriers. [all3platformlinks] Curious what catches you out on your first run.",
+      "verifiedAfterReload": true,
+      "retainedGif": "https://i.redd.it/1abiwnt6iixh1.gif"
+    }
+  ],
+  "posts": [
+    {
+      "community": "playmygame",
+      "url": "https://www.reddit.com/r/playmygame/comments/1xdp7yj/waddle_wars_penguin_panic_a_free_browser_runner/",
+      "verified": true,
+      "imagePreserved": true
+    },
+    {
+      "url": "https://www.reddit.com/r/WebGames/comments/1xeo6ny/waddle_wars_penguin_panic_outrun_an_avalanche/",
+      "copy": "I made a runner about a penguin trying to outrun an avalanche. The fish are usually where you shouldn’t be.\n\nSwitch lanes, jump the ice and slide under barriers. Arrow keys on desktop, swipes on touch screens. No account or install needed.\n\niPhone/iPad: https://apps.apple.com/app/id6818416048\n\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+      "community": "WebGames",
+      "verified": true
+    },
+    {
+      "url": "https://www.reddit.com/r/gamedevscreens/comments/1xeoic1/fish_trails_across_three_lanes_in_waddle_wars/",
+      "copy": "Fish on the left, avalanche behind you. This is Waddle Wars: Penguin Panic, the runner I’m making.\n\nI’m still working on how the fish trails lead you between lanes. Too busy, or easy enough to follow?",
+      "community": "gamedevscreens",
+      "verified": true
+    },
+    {
+      "url": "https://www.reddit.com/r/freegames/comments/1xeo7xm/free_browser_waddle_wars_penguin_panic_a_penguin/",
+      "copy": "Waddle Wars: Penguin Panic is a free penguin runner I made. Collect fish, dodge ice and keep ahead of the avalanche. Browser play needs no account or install.\n\niPhone/iPad: https://apps.apple.com/app/id6818416048\n\nAndroid: https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+      "community": "freegames_removed",
+      "verified": true,
+      "status": "remains_removed"
+    }
+  ],
+  "correction": {
+    "accidentalComment": "https://www.reddit.com/r/gamedevscreens/comments/1xeoic1/comment/19rlwx4zifl5w/",
+    "cause": "Legacy media post editor targeted new-comment box while attempting body edit.",
+    "final": "Actual media post body subsequently edited through modern editor and verified. Extra comment revised to brief useful keyboard/swipe controls; retained, not silently deleted."
+  },
+  "titleLimitation": "Existing Reddit submission titles immutable; no deletion/repost. New title is I made a penguin runner."
+}

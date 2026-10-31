@@ -1,0 +1,25 @@
+{
+  "source_fingerprint": "e525eed7bfc41248e36b10458d333bc2ad03f335eec25279b8e8cd13a968fdee",
+  "qa_export_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+  "workflow_inventory": "No .github/workflows in implementation or primary. Direct R2 publication; no remote CI.",
+  "validation": "Exact source/gallery equality; latest changed-file hashes match. Reuse approved local gameplay fixtures and owner-approved desktop/phone views. Production prepare performs script parsing, import/export, texture pack/profile, production channel, web JS syntax and manifest/reassembly checks. Browser boot required before promotion.",
+  "reused_checks": {
+    "avalanche_7_unaffected_fixtures": 810,
+    "latest_2_hud_fixtures": 486,
+    "total_unique_current_avalanche_hud_assertions": 1296,
+    "failed": 0,
+    "skipped": 0
+  },
+  "evidence": [
+    "../avalanche12/receipt.json",
+    "../challenge-style12/receipt.json",
+    "../replay12/behavior-receipt.json",
+    "../web-errors-20261026/run-loading-completion.json"
+  ],
+  "visuals": {
+    "fresh_last_turn": 2,
+    "reused": 132,
+    "pending": 0
+  },
+  "native_rationale": "Web deployment only; no native smoke needed."
+}

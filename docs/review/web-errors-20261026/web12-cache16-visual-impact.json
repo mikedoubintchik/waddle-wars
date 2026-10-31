@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "description": "Exact source reviewed by independent web_release_gate and root: version/cache bridge, active-time watchdog and diagnostic payload only. No renderer/layout/font/asset changes. Reuse dated build51 accepted134views; staged load/refresh verifies new lifecycle behavior separately. Other runtime paths stay unknown and conservative.",
+  "source_pins": {
+    "export_presets.cfg": "c37ce6134b185d01ca5286c4aea8b293eef2da49ec49fba42083847c12e76582",
+    "project.godot": "c32d3643b0abf47562c9ef1fedb456fcd52e9893c87209700b095accf7f34403",
+    "scripts/utilities/scene_router.gd": "a0a46c79223c3e296d2d652e510501be22d098b13facdfcf8a3d8e1e22e7d44a",
+    "scripts/utilities/telemetry.gd": "48c1a985becf9d2acb18dde3e28b1159834b369c92e30ee05d556ee471b50595",
+    "web/analytics.js": "4d571584efb972f1aa287e5e37788612d42651594feab276da038b22e79d22e6",
+    "web/asset_cache.js": "85937d590154eecb58490ff2129ff0ff91bb39b85f4e41456d3eaf0a1c62dd7d",
+    "data/art/release_scope.json": "81f4f192059ebc97e87845dc44fc80f423b2ec7210f04d6f30200745be1418ed"
+  },
+  "rules": [
+    {
+      "paths": [
+        "export_presets.cfg"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "project.godot"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "scripts/utilities/scene_router.gd"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "scripts/utilities/telemetry.gd"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "web/analytics.js"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "web/asset_cache.js"
+      ],
+      "routes": [],
+      "reason": "Exact reviewed nonvisual cache/lifecycle/version/telemetry delta; source hash pinned"
+    },
+    {
+      "paths": [
+        "data/art/release_scope.json"
+      ],
+      "routes": [],
+      "reason": "Only reviewed scene_router guarded source SHA refreshed; exclusions/allowed_resources unchanged; no artwork change"
+    }
+  ]
+}

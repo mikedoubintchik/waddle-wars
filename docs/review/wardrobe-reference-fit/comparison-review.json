@@ -1,0 +1,320 @@
+{
+  "assignment": "WW-WARDROBE-FIT-COMPARISON r4",
+  "status": "accepted",
+  "reviewed_at_utc": "2026-10-24T18:50:05.112122+00:00",
+  "source": {
+    "export_fingerprint": "6a5e9491f499dc218449914868db040d73f7815cc1b770cd286a0ffdb17ee050",
+    "runtime_inventory": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+    "pack_sha256": "2372b7cec360f8390583a294ac1e484adadc1742b7630d95369724ca9740affa"
+  },
+  "comparison_index": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/index.html",
+    "sha256": "f4a04fe4c86efa6f061c01c76cdfbaf5673c67d4d905fe574a1797ecc3cfd695"
+  },
+  "manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/manifest.json",
+    "sha256": "94df16a31d7ec99fda13a9fe93c25e2906de2b440e3a1166b3c178c98c7b6a66"
+  },
+  "builder": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/build_comparison.py",
+    "sha256": "284b79b1decbd8f16216829c352cd7884446934e1484d43330af5aa034221c14",
+    "validation": "Rendered all four cases after final capture-ready; input and output hashes reverified."
+  },
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+    "enclosure_box": [
+      810,
+      354,
+      1578,
+      881
+    ]
+  },
+  "reviewed_cases": [
+    {
+      "route": "customize",
+      "evidence": [
+        {
+          "platform": "desktop",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/customize.jpg",
+          "sha256": "491270f373b64133d92e24130952d0b2568046b88697e62f44b34496b2fc30eb",
+          "sidecar_sha256": "edbf746e7835a6ea29194c295ea1fb11e43f071bbf5cb2219286a76f1924bd4e",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/customize.jpg",
+          "previous_sha256": "f3773f5ba125b67dccab6195f9ecc546a91ab84f5d559883481fb50811c96da0"
+        },
+        {
+          "platform": "mobile",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/customize.jpg",
+          "sha256": "a0ca1fdc5e0e760fa53ee02f34e2e677536b62a2277b72c35d72f3565eace9eb",
+          "sidecar_sha256": "b3c81f624c80448d6612bae615854ca523fb08d10e54a1b04fe50a4d816d6bd9",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/customize.jpg",
+          "previous_sha256": "5f6ab2d2864b9c10b3c623d4ac16e161d95f223b6d6258f890f3c90ec177cd4c"
+        }
+      ],
+      "reference_box": [
+        810,
+        354,
+        1578,
+        881
+      ],
+      "current_desktop_box": [
+        637,
+        285,
+        1253,
+        690
+      ],
+      "box_coordinate_space": "Original image pixels; left/top inclusive, right/bottom exclusive",
+      "normalization": {
+        "output": [
+          768,
+          528
+        ],
+        "aspect_distorted": true,
+        "overlay_alpha": 0.5,
+        "purpose": "Composition comparison only, not pixel-identical validation"
+      },
+      "derivatives": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/customize-desktop-reference-current.jpg",
+          "sha256": "6c80be374e0e2dc2c3c179aef4e01e034a45e9123fe67213f06e64051c9fe0f1"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/customize-desktop-before-current.jpg",
+          "sha256": "2d3ac87d46d055267c3297a97e452086c53e0bb6557080c45aed2f40b836dc95"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/customize-phone-before-current.jpg",
+          "sha256": "5551b2b351bf159203467689944cbf9f4fd15e5de79c02ff0440a408331cf968"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/customize-aspect-normalized-pair.jpg",
+          "sha256": "52d3b6fc00ca8aeb2bd5a5c8ce0f42b1892b21ff3acb54b481df87d66963c10f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/customize-aspect-normalized-overlay.jpg",
+          "sha256": "d2d3f6ab225b72341efe35e2286bf9d5db9aedcf48d2f4c6f518554a53cd0cea"
+        }
+      ]
+    },
+    {
+      "route": "equipment_body_adelie",
+      "evidence": [
+        {
+          "platform": "desktop",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_body_adelie.jpg",
+          "sha256": "361112d48482b32f06c5aadc45f81253062884ede2dd37555046eaa90d58d981",
+          "sidecar_sha256": "6fa6b8e26fbbbe2fa11b6d4bc003c79321eeb5020d4d51899fc837d94f0a172e",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_body_adelie.jpg",
+          "previous_sha256": "f02df8bcd0e304ff49866e4ffd6ab62ca6c80d800ca517602524719b383af2d7"
+        },
+        {
+          "platform": "mobile",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/equipment_body_adelie.jpg",
+          "sha256": "80ff42c5396372f453543c0d77e91bfa20e04f16f814d536cd158676a110d493",
+          "sidecar_sha256": "ea83a88c35b258aacac47769ca5ec7338c6cd34228d5a4085d7d1901cb040cb5",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_body_adelie.jpg",
+          "previous_sha256": "083d6be0c03e71c8df40b646bb3de36b3ca5e93e32d3619ebe178204f2305f8f"
+        }
+      ],
+      "reference_box": [
+        810,
+        354,
+        1578,
+        881
+      ],
+      "current_desktop_box": [
+        637,
+        285,
+        1253,
+        690
+      ],
+      "box_coordinate_space": "Original image pixels; left/top inclusive, right/bottom exclusive",
+      "normalization": {
+        "output": [
+          768,
+          528
+        ],
+        "aspect_distorted": true,
+        "overlay_alpha": 0.5,
+        "purpose": "Composition comparison only, not pixel-identical validation"
+      },
+      "derivatives": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_body_adelie-desktop-reference-current.jpg",
+          "sha256": "4847b09c72943db0cd75a301d84a234a410a116942eabea1ae13e1e3e321a515"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_body_adelie-desktop-before-current.jpg",
+          "sha256": "46047761638e23d53a137c719cdfb7c4d9eebd4892b631c76b5f6f9abd47e45b"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_body_adelie-phone-before-current.jpg",
+          "sha256": "35a955410ab41fc54aa9b3e3872b17e2987dccfd50a5d5184b695b8e28d6d30b"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_body_adelie-aspect-normalized-pair.jpg",
+          "sha256": "a3ce966f52c4cf55ab9b90af8fcd2a1c19ad738af3c1abbae99c609365875bad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_body_adelie-aspect-normalized-overlay.jpg",
+          "sha256": "8f123dd270b1f903b4d74ef0c88b2c00014248fa2268ec74f60f504a113f2f25"
+        }
+      ]
+    },
+    {
+      "route": "equipment_hat_beanie",
+      "evidence": [
+        {
+          "platform": "desktop",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_beanie.jpg",
+          "sha256": "55bf121a143ba3a9e0ebd26ccd6d83394afdf36f37efddf9e246c67740d10aff",
+          "sidecar_sha256": "416870585940d845ef46315ec7b670d3f724d8601f86aec601de27d499062b6b",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+          "previous_sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4"
+        },
+        {
+          "platform": "mobile",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_beanie.jpg",
+          "sha256": "59b23424e847ffe3ceee4e0044ad576f3df561caed506e947018bd7e8eefea68",
+          "sidecar_sha256": "403585cda0aca1833a444204d671d1847f0f95af09daa642291e0bd9d9baf824",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_beanie.jpg",
+          "previous_sha256": "291a57848ad9d99ddca92408bc3230ef674c29c3f936ece43e99a824b5ecabc2"
+        }
+      ],
+      "reference_box": [
+        810,
+        354,
+        1578,
+        881
+      ],
+      "current_desktop_box": [
+        637,
+        312,
+        1253,
+        690
+      ],
+      "box_coordinate_space": "Original image pixels; left/top inclusive, right/bottom exclusive",
+      "normalization": {
+        "output": [
+          768,
+          528
+        ],
+        "aspect_distorted": true,
+        "overlay_alpha": 0.5,
+        "purpose": "Composition comparison only, not pixel-identical validation"
+      },
+      "derivatives": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_beanie-desktop-reference-current.jpg",
+          "sha256": "968ab3e1944dd1f38c206a0a478ae8758e55bcdd5e3e3c36a3a86fdfb79ef645"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_beanie-desktop-before-current.jpg",
+          "sha256": "f73b152e572020232e50ad8e255e38cc77bb7ab3c25a3b271f4704141b493449"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_beanie-phone-before-current.jpg",
+          "sha256": "f0c0279de215e1819c95c2d4c1dc32dc4bf7dd8f425dae82b321f9acf5189dc0"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_beanie-aspect-normalized-pair.jpg",
+          "sha256": "67f82f77e8f4435269816bf026e4066f2582b6222167326b10de5de296c49538"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_beanie-aspect-normalized-overlay.jpg",
+          "sha256": "93b51c89519a27b5dcb0d02c6bc19483376a34e3ee379df3687f88e7bad95348"
+        }
+      ]
+    },
+    {
+      "route": "equipment_hat_headset",
+      "evidence": [
+        {
+          "platform": "desktop",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/desktop/equipment_hat_headset.jpg",
+          "sha256": "5e9e2e245d22ce695dc108a4e150be0d872fb5210f570e076eb59568e8eec73a",
+          "sidecar_sha256": "fd1925b1f25b0bedb34f049ed247c60b1713be009c316a48b7de763e827cf6dc",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_headset.jpg",
+          "previous_sha256": "64b93f57f221ba5ba03deb9aaaf79d813f6e2c0a6a7adc98ee6d8a7d1997279f"
+        },
+        {
+          "platform": "mobile",
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/equipment_hat_headset.jpg",
+          "sha256": "2e10964631606766ddeef742caf34803a8b8b88ccea7db7f593082e044bd738b",
+          "sidecar_sha256": "f3a6f19b91c850ed70028c14fea130c73de11c0d4f77e2441fe4842336e14f5c",
+          "previous_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-footer-containment/originals/mobile/equipment_hat_headset.jpg",
+          "previous_sha256": "7691b753d917011ea5d166b1e6b268e1d73a908b24a79813f1237b6f638cf551"
+        }
+      ],
+      "reference_box": [
+        810,
+        354,
+        1578,
+        881
+      ],
+      "current_desktop_box": [
+        637,
+        312,
+        1253,
+        690
+      ],
+      "box_coordinate_space": "Original image pixels; left/top inclusive, right/bottom exclusive",
+      "normalization": {
+        "output": [
+          768,
+          528
+        ],
+        "aspect_distorted": true,
+        "overlay_alpha": 0.5,
+        "purpose": "Composition comparison only, not pixel-identical validation"
+      },
+      "derivatives": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_headset-desktop-reference-current.jpg",
+          "sha256": "ae88d902aa4e819ce4ef2a85f1ae0d98eddaa7b33051bd3271959bf75b68e0e8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_headset-desktop-before-current.jpg",
+          "sha256": "ac9b5e566227f4db89e76a97ca427f9157032d6905d6d80576538cb01d5ba74c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_headset-phone-before-current.jpg",
+          "sha256": "3df887a7131f76bf9c56c179182c6afd203b588c1847a0b7c6e052d75fa87ea5"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_headset-aspect-normalized-pair.jpg",
+          "sha256": "e97fcd4a06f640bfd892fe8cbfa98c2e061e111ee33c49465a7deea27cc254de"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/comparison/equipment_hat_headset-aspect-normalized-overlay.jpg",
+          "sha256": "58b63aaa1e6ead2e4404bac89fec059a1be4dc5207681f4e141ab6acc7f32774"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "Selected coral category material is inset inside the painted ivory shelf; icons and labels do not cross its top rim.",
+    "Thin warm divider sits below the category row with visible clearance; selected material does not touch it.",
+    "Shared enclosure contains cards and compact footer. Card-to-footer whitespace is reduced and retains pagination room.",
+    "All three fully visible card names and badges fit. Long desktop labels use whole-word lines; no word fragments in active cards.",
+    "Hanger, status text and Reset remain contained; no footer text overlaps.",
+    "Native carousel arrows differ from the reference, which contains none. Their visible buttons and the partially visible next card on middle body pages remain inside the carousel mask/enclosure.",
+    "Reference samples, outfit, inventory prices and hero pose differ. Compact TRYING ON / YOUR OUTFIT plus Reset is the owner-authorized copy deviation.",
+    "Screenshot review establishes visual containment only; hit-target behavior is not inferred from pixels.",
+    "Phone card portraits now fill their larger tiles rather than leaving blue lower blanks. Shared ivory enclosure and label/badge hierarchy are present.",
+    "Phone CROWN and HEADSET labels fit whole words; full hero titles remain unchanged. Previous r2 word-wrap rejection resolved in the four comparison cases.",
+    "Phone customize is a fixture variant with a temporary headset preview: TRYING ON is truthful; EQUIPPED describes the selected Emperor body. Do not label this frame an untouched first-load idle state.",
+    "Current desktop fixture balance is 12 fish while current phone balance is 0 and approved reference shows 1,975; these are sample-state differences, not alignment evidence."
+  ],
+  "normalization_caveat": "Full-page pairs preserve aspect ratio and are primary evidence. Enclosure overlays intentionally stretch to 768x528 and use 50/50 alpha; original-pixel crop boxes are recorded for every case. They compare composition, not pixel identity.",
+  "desktop_review": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-reference-fit/desktop-review.json",
+    "sha256": "4298b400baec565a42082051053e738fb15323b3a86c0db615666e3b7c03c6b1",
+    "accepted_routes": 33,
+    "unique_full_frames": 27
+  },
+  "phone_review_scope": "Four comparison cases reviewed directly here. Coordinator reports separate independent acceptance of all 33 phone browser views; that report is authoritative for remaining phone cases.",
+  "blocking_findings": [],
+  "superseded_attempt": "qa_shots/wardrobe-reference-fit/attempts/word-wrap-r2-rejected",
+  "cleanup": "No originals modified; all derivative outputs remain under assigned comparison path for coordinator preservation and bounded cleanup. No runtime, tests, browser, export or reference generation performed."
+}

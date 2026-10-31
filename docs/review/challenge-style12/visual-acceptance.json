@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "label": "challenge-style12",
+  "accepted": true,
+  "historical": false,
+  "plan_id": "21052d10ba0c191aef580106613b0d92df879f1dbe7c0e790c9db64f1a59bb9d",
+  "export_dir": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/export",
+  "export_manifest_sha256": "b66b712d134ad96f55f85eb3b9fbe707f2068955fe206b64abcfa161bb42a7c8",
+  "export_build_sha256": "e04ef79c0e3b149aec64cea108671f6eade4d168d87251d27685f94630df042a",
+  "build_sha256": "7a111732631b68759d7b456e7289029e21d792a810179a81a5b105e4bf99bbb6",
+  "source_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+  "captures": [
+    {
+      "id": "runner_hud",
+      "orientation": "desktop",
+      "accepted": true,
+      "reviewed_by": "WW Orchestrator",
+      "reviewed_at": "2026-10-26T19:57:13.900245+00:00",
+      "browser": "Chrome",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/originals/desktop/runner_hud.jpg",
+      "sidecar": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/originals/desktop/runner_hud.json",
+      "build_sha256": "7a111732631b68759d7b456e7289029e21d792a810179a81a5b105e4bf99bbb6",
+      "source_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+      "sha256": "458eb73e49f4a570874eb50c16cfe9f87127059b9962e2ab4ec4b16c35d01483",
+      "sidecar_sha256": "aad6d5f09edc49cab0512cd6dc869d8a6dd735bb9aa4e9edbbef88d4329aabd0",
+      "captured_at": "2026-10-26T19:52:50.554Z",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "input_mode": "desktop_input",
+      "capture_scope": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "url": "http://127.0.0.1:54616/index.html?qa_token=c7494faa052f439093c4b4e6a33f6faa&qa_route=main_menu",
+      "validation_errors": [],
+      "review_note": "Full actual desktop/phone inspected. Navy Lilita header, reduced top padding, three unclipped rows, no Across runs. Independent component references reviewed; schematic full-page positions are illustrative, not accepted geometry. Counter differences are QA data."
+    },
+    {
+      "id": "runner_hud",
+      "orientation": "mobile",
+      "accepted": true,
+      "reviewed_by": "WW Orchestrator",
+      "reviewed_at": "2026-10-26T19:57:13.900483+00:00",
+      "browser": "Chrome",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/originals/mobile/runner_hud.jpg",
+      "sidecar": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/challenge-style12/originals/mobile/runner_hud.json",
+      "build_sha256": "7a111732631b68759d7b456e7289029e21d792a810179a81a5b105e4bf99bbb6",
+      "source_fingerprint": "a2c3b205f5a4cbef7eab5c13137ab1a5e1c87852ee4989fd5e7aeb4d57dacdcf",
+      "sha256": "09108a9f94dd75a29cb288d343e333229eaf726feeaf6f7056afb67a081e6b53",
+      "sidecar_sha256": "efff042429fd908f83c1a6c09ba318825519f57808047b22d14fcbbd27ceec72",
+      "captured_at": "2026-10-26T19:53:27.464Z",
+      "dimensions": [
+        430,
+        932
+      ],
+      "input_mode": "touch_emulation",
+      "capture_scope": "Three synthetic power grants; real movement/timers, then tree paused for Chrome still",
+      "url": "http://127.0.0.1:54616/index.html?qa_token=c7494faa052f439093c4b4e6a33f6faa&qa_route=main_menu",
+      "validation_errors": [],
+      "review_note": "Full actual desktop/phone inspected. Navy Lilita header, reduced top padding, three unclipped rows, no Across runs. Independent component references reviewed; schematic full-page positions are illustrative, not accepted geometry. Counter differences are QA data."
+    }
+  ]
+}

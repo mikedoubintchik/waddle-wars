@@ -1,0 +1,180 @@
+{
+  "date": "2026-10-29",
+  "timezone": "America/New_York",
+  "checked_at": "2026-10-29T16:13:32.767719+00:00",
+  "status": "complete",
+  "goal": {
+    "status": "complete",
+    "estimated_completion_percent": 100,
+    "completed_milestones": [
+      "Inbox discovery and triage to prior boundary",
+      "Two fresh community decisions",
+      "YouTube ledger and prepared hash review",
+      "Useful discussion search",
+      "Submitted substantive diagnostic reply; preserved uncertain public visibility as independent scheduled follow-up"
+    ],
+    "remaining_work": [],
+    "blockers": [],
+    "visibility_blocker_consecutive_turns": 3,
+    "completion_basis": "All four daily workstreams checked and actionable work executed; owner explicitly permits carrying isolated external visibility follow-up without blocking the run. This does not certify the reply public."
+  },
+  "inbox": {
+    "status": "complete",
+    "evidence": [
+      {
+        "reply_id": "19rttqs5k5s3k",
+        "parent_id": "19rm0hb192ohw",
+        "url": "https://old.reddit.com/r/playmygame/comments/1xel6mp/fumble_run/19rttqs5k5s3k/?context=3",
+        "checked_at": "2026-10-29T16:03:06.612122+00:00",
+        "status": "no_reply_needed",
+        "context": "Developer answered ball-security reset question: weekly reset.",
+        "reason": "Question answered; no filler acknowledgment."
+      },
+      {
+        "reply_id": "19rtni2ruzkat",
+        "parent_id": "19rotwb0zwvpd",
+        "url": "https://old.reddit.com/r/indieGamefeedback/comments/1xcdpal/poudreuse_is_the_onebutton_jump_clear_enough/19rtni2ruzkat/?context=3",
+        "checked_at": "2026-10-29T16:03:06.612122+00:00",
+        "status": "pending",
+        "context": "Developer requests filenames/statuses for splash.html/css/js after reload. Parent checked; no authored answer exists.",
+        "next_action": "Recheck existing reply visibility; do not repost.",
+        "blocker": "Submission returned authored comment and ID; fresh old-Reddit permalink and reload show no comment. Modern permalink also lacks comment. No repost; recheck visibility later.",
+        "authored_reply": {
+          "reply_id": "19ru6hz5jak5f",
+          "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn\u2019t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can\u2019t tell yet whether the load is stuck or my capture is missing the frame\u2019s requests.",
+          "parent_id": "19rtni2ruzkat",
+          "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+          "checked_at": "2026-10-29T16:08:50.548397+00:00",
+          "status": "submitted_visibility_unverified",
+          "verified": false,
+          "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261029/poudreuse-reply.png",
+          "outcome": "Submission returned authored comment and ID; fresh old-Reddit permalink and reload show no comment. Modern permalink also lacks comment. No repost; recheck visibility later."
+        }
+      },
+      "Authenticated NinjaConsultingLLC inbox reached prior checkpoint19rqq1i5retfp. Unrelated activity excluded.",
+      "Owner October29 explicitly directs that pending visibility must not block other marketing. Triage and submission checks complete; public visibility remains unverified in carried follow-up."
+    ],
+    "actions": [
+      "Recorded acknowledgement and diagnostic follow-up separately; reproduced blank panel without publishing unverified statuses.",
+      {
+        "reply_id": "19ru6hz5jak5f",
+        "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn\u2019t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can\u2019t tell yet whether the load is stuck or my capture is missing the frame\u2019s requests.",
+        "parent_id": "19rtni2ruzkat",
+        "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+        "checked_at": "2026-10-29T16:08:50.548397+00:00",
+        "status": "submitted_visibility_unverified",
+        "verified": false,
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261029/poudreuse-reply.png",
+        "outcome": "Submission returned authored comment and ID; fresh old-Reddit permalink and reload show no comment. Modern permalink also lacks comment. No repost; recheck visibility later."
+      }
+    ],
+    "next_action": "Check existing19ru6hz5jak5f once at next scheduled inbox pass; never repost."
+  },
+  "promotion": {
+    "status": "complete",
+    "evidence": [
+      "Two fresh candidates excluded by live rules; third discovery independentgames returned no community."
+    ],
+    "candidates": [
+      {
+        "community": "casualgaming",
+        "source_urls": [
+          "https://old.reddit.com/r/casualgaming/"
+        ],
+        "checked_at": "2026-10-29T16:03:06.612122+00:00",
+        "eligibility_evidence": "Submissions restricted to approved users; sidebar prohibits self-promotion. Latest visible posts six years old. No numeric karma gate displayed; decisive approval and promotion blockers stop composer/media checks. Account observed2 post/101 comment karma, age3months; campaign ledger has no prior submission here. Hidden filters unknown.",
+        "decision": "Excluded; no submission.",
+        "next_action": "Do not revisit without a relevant rule change."
+      },
+      {
+        "community": "IndieGameDevs",
+        "source_urls": [
+          "https://old.reddit.com/r/IndieGameDevs/",
+          "https://old.reddit.com/r/IndieGameDevs/about/rules/"
+        ],
+        "checked_at": "2026-10-29T16:03:06.612122+00:00",
+        "eligibility_evidence": "Formal rule2 prohibits finished-game promotion; rule4 prohibits AI content in posts/comments. Native videos visible but those rules exclude our contribution. No numeric karma gate displayed. Account observed2 post/101 comment karma, age3months; campaign ledger has no prior submission here. Hidden filters unknown.",
+        "decision": "Excluded; no submission.",
+        "next_action": "Do not revisit without a relevant rule change."
+      }
+    ],
+    "actions": [],
+    "next_action": "Discover other active gaming communities; preserve prior posts."
+  },
+  "youtube": {
+    "status": "not_due",
+    "evidence": [
+      "Live Studio3rows: qKXDosCgcqY public40views; frAdb6St-4E public528views; fz0K3TSrS2A unlisted2views; all0comments.",
+      "M04dueOctober30; current-20261027-seal-catch SHA256 a498093d70c825687a3e40b9614b332dddb3b117c48004a6f7217f7c20ec33d6 verified.2/8publicShorts."
+    ],
+    "actions": [],
+    "next_action": "Recheck current scene fit and publish M04October30; no duplicate M03."
+  },
+  "participation": {
+    "status": "complete",
+    "evidence": [
+      "Read r/gamedesign/new and full11-comment Asymmetric Gods and Mortals Design thread1xihz00: asks for modern examples; no verified new example to add.",
+      "Read full22-comment balance discussion1xiho14: balance vs sameness, counterplay and emergent mechanics already discussed; avoid repeating existing answers."
+    ],
+    "actions": [
+      {
+        "reply_id": "19ru6hz5jak5f",
+        "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn\u2019t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can\u2019t tell yet whether the load is stuck or my capture is missing the frame\u2019s requests.",
+        "parent_id": "19rtni2ruzkat",
+        "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+        "checked_at": "2026-10-29T16:08:50.548397+00:00",
+        "status": "submitted_visibility_unverified",
+        "verified": false,
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261029/poudreuse-reply.png",
+        "outcome": "Submission returned authored comment and ID; fresh old-Reddit permalink and reload show no comment. Modern permalink also lacks comment. No repost; recheck visibility later."
+      }
+    ],
+    "next_action": "Verify existing submitted reply before further outreach.",
+    "count": 1,
+    "ceiling": 20,
+    "verified_count": 0
+  },
+  "verification_attempts": [
+    {
+      "checked_at": "2026-10-29T16:09:58.768383+00:00",
+      "classification": "progress",
+      "evidence": "Exact authored comment19ru6hz5jak5f and text visible in signed-in account comments. Reddit-provided permalink and full parent discussion omit it. Submission persistence confirmed; community visibility still unverified. No duplicate sent.",
+      "next_action": "Recheck existing comment after external visibility changes; do not repost or contact moderators."
+    },
+    {
+      "checked_at": "2026-10-29T16:10:36.198402+00:00",
+      "classification": "no_progress",
+      "evidence": "Third consecutive goal turn: fresh exact Reddit permalink still says there does not seem to be anything here. Prior account-profile check proves submission persisted. No authorized local action can establish public visibility; no duplicate or unsolicited modmail.",
+      "next_action": "Next scheduled run checks existing comment for visibility change."
+    }
+  ],
+  "carried_followups": [
+    {
+      "reply_id": "19rtni2ruzkat",
+      "parent_id": "19rotwb0zwvpd",
+      "status": "pending",
+      "scope": "item_only",
+      "blocks_other_workstreams": false,
+      "authored_reply": {
+        "reply_id": "19ru6hz5jak5f",
+        "text": "Reloaded in Chrome on macOS: I can see a request for splash.html on the 0-0-23 webview, but no response status came through in my capture. I didn\u2019t see splash.css or splash.js requests. The panel still stays blank, and its frame shows about:blank. I can\u2019t tell yet whether the load is stuck or my capture is missing the frame\u2019s requests.",
+        "parent_id": "19rtni2ruzkat",
+        "url": "https://www.reddit.com/r/indieGamefeedback/comments/1xcdpal/comment/19ru6hz5jak5f/",
+        "checked_at": "2026-10-29T16:08:50.548397+00:00",
+        "status": "submitted_visibility_unverified",
+        "verified": false,
+        "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261029/poudreuse-reply.png",
+        "outcome": "Submission returned authored comment and ID; fresh old-Reddit permalink and reload show no comment. Modern permalink also lacks comment. No repost; recheck visibility later."
+      },
+      "next_action": "Check existing19ru6hz5jak5f once at next scheduled inbox pass; never repost.",
+      "checked_at": "2026-10-29T16:13:32.767719+00:00"
+    }
+  ],
+  "owner_correction": {
+    "at": "2026-10-29T16:13:32.767719+00:00",
+    "instruction": "so don't let it block!",
+    "automation": "waddle-wars-marketing-pilot",
+    "prompt_readback_exact": true,
+    "schedule_and_thread_preserved": true
+  }
+}

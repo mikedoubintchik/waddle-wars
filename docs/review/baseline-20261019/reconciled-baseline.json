@@ -1,0 +1,232 @@
+{
+  "accepted_gallery_base": {
+    "accepted_views": 134,
+    "fresh_views": 0,
+    "generated_utc": "2026-10-17T20:44:50.816896+00:00",
+    "interpretation": "Newest accepted source-bound gallery; reused prior accepted captures, no fresh captures. Earlier browser-input gallery remains latest fresh-capture collection.",
+    "local_dependencies_present": 536,
+    "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/android-web-hotfix-parity-20261017/gallery/manifest.json",
+    "manifest_sha256": "8c93da9bfd02acbbd41ffd907c8ae70fe7765e65cfc628c4a2a2adfdf43cb448",
+    "pages": 67,
+    "pending_views": 0,
+    "plan_id": "d20fe87c51a029d86b4b168e142cc524341e928c2f59ddaed2cb6f0003d90a55",
+    "source_end": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/android-web-hotfix-parity-20261017/plans/d20fe87c51a029d86b4b168e142cc524341e928c2f59ddaed2cb6f0003d90a55/source-end.json",
+    "source_end_sha256": "6f2845c6f12215e411aee4c6ebf4954eb48765a6fcaea449258554da63e863cf",
+    "source_fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc"
+  },
+  "checkpoint": "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md",
+  "cleanup": {
+    "available_gib_at_preflight": 60.625518798828125,
+    "deleted_paths": [],
+    "future_retirement_gate": "Fresh Drive byte readback and CURRENT verification, retained source proof, live dependency checks, retained catalogue validation, prescribed retention tool; no deletion clearance from this preflight",
+    "incoming_shared_restore_links": 19609,
+    "observed_utc": "2026-10-19T20:00:20.476442+00:00",
+    "preflight": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/cleanup-preflight.json",
+      "sha256": "9121893f92e1f38d2b637053a9099c39c4f492baaf367e88b225e32da0bfff07"
+    },
+    "preserved": [
+      "Both dirty checkouts",
+      "Shared full QA restore and current working evidence",
+      "Unique historical media and delivery containers",
+      "Warm platform caches",
+      "Active devices and saves",
+      "Signed release artifacts"
+    ],
+    "reclaimed_bytes": 0,
+    "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored"
+  },
+  "completed_utc": "2026-10-19T20:06:37.723356+00:00",
+  "dated_release_context": {
+    "android": "October 17 receipt: 1.1.0 (46), 100% rollout",
+    "fresh_live_check_performed": false,
+    "ios_internal": "1.1.0 (46) TestFlight separate from public queue",
+    "ios_public": "October 19 receipt: 1.0 (44), WAITING_FOR_REVIEW; support 103001910214",
+    "web": "October 17 receipt: web-20261017-30e5770f23ec"
+  },
+  "delegation": {
+    "active_runtime_writer": null,
+    "assignments_complete": true,
+    "bounded_subagents": [
+      "baseline_runtime_audit",
+      "baseline_assets_audit",
+      "baseline_independent_review"
+    ],
+    "coordinator_ownership": [
+      "Source selection and integration",
+      "Shared files and configuration",
+      "Checkpoint",
+      "Browser/export/archive serialization"
+    ],
+    "existing_apple_monitor": "Preserved in Wadde Wars Work",
+    "existing_chat_handoffs": [
+      "Wadde Wars Work",
+      "Waddle Wars Cleanup",
+      "Infra"
+    ]
+  },
+  "local_validation": {
+    "game_source_exact_matches": 1282,
+    "hosting_suite": {
+      "cancelled": 0,
+      "command": "node --test web-host/src/*.test.mjs",
+      "cwd": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+      "failed": 0,
+      "log": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/hosting-tests.log",
+        "sha256": "92c0218cc9567ca5a41f8d530f855d6445a5951b34648f8e3a3b49ca1907be82"
+      },
+      "passed": 29,
+      "skipped": 0
+    },
+    "independent_review_result": "No blocking defects",
+    "native_source_exact_matches": 1968,
+    "recipe_checks": [
+      "Exact copied bytes match retained originals and extractor pins",
+      "Python AST syntax parsed",
+      "Referenced GLB hash verified; embedded textures, no external image URIs"
+    ],
+    "review_reports": [
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/runtime-audit.md",
+        "sha256": "fade65221288c0352b8a22d255a8d0b1bcb5a770c55e09da2959d583541f55d2"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/assets-audit.md",
+        "sha256": "9f2db933feba00afc70339e70233e99e1d52c6b1ebb0129ff4ddc235cad0282c"
+      },
+      {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/independent-review.md",
+        "sha256": "2faa9946bcf099b182d5a0fbcaab1b45452eb10915afe2915c76732021cdd94c"
+      }
+    ]
+  },
+  "not_performed": [
+    "Next-iteration game runtime edits",
+    "Whole-game test rerun or build/export",
+    "Blender regeneration",
+    "New screenshots or visual acceptance",
+    "Physical platform billing verification",
+    "Drive upload/readback/CURRENT mutation",
+    "Push/PR/remote CI/deployment",
+    "Device, cache, or worktree retirement"
+  ],
+  "plan": "/Users/ninja/Fun/waddle-wars/docs/NEXT_ITERATION.md",
+  "primary_checkout": {
+    "path": "/Users/ninja/Fun/waddle-wars",
+    "role": "Canonical coordination documents; older source and unique historical evidence retained; do not overlay runtime"
+  },
+  "purpose": "Selected source baseline before next-iteration runtime implementation; not a release or full rebuild certification",
+  "receipt_mirror": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/baseline-20261019/reconciled-baseline.json",
+  "reconciliation": {
+    "disposition_counts": {
+      "canonical_coordination_document_retained_in_primary_linked_from_selected_AGENTS": 3,
+      "carry_primary_forward_exactly": 9,
+      "retain_both_dated_receipt_variants_only_timestamp_and_free_space_differ": 1,
+      "retain_primary_generated_or_archive_evidence_no_copy_no_delete": 13,
+      "retain_release_rules_add_canonical_coordinator_pointer": 1,
+      "select_released_version_primary_copy_retained": 523
+    },
+    "dispositions": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/source-dispositions.json",
+      "sha256": "3bce686543eaf2ea8d65881df8b51c4566343570fd4a4191b5d33a6bf14833ac"
+    },
+    "infra_handoff": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/infra-handoff.json",
+      "sha256": "5f934d073431ec3b04e5be7b00bd31a433e6591526ff6427865dc5c9b85d2fa6"
+    },
+    "infra_patch": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/infra-handoff.patch",
+      "sha256": "4003e712d8be258a603bb4c7358c0b6dde1b2350d683740968689a2b3f5a8d04"
+    },
+    "infra_patch_applied": true,
+    "integration_delta": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/integration-delta.json",
+      "sha256": "202e68abb05e9c82cf71c1342e021f85327ddf2b0040f2c94513ee87a97da32e"
+    },
+    "integration_path_count": 15,
+    "original_cross_checkout_differences": 550,
+    "preservation_receipt_sync": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/preservation-receipt-sync.json",
+      "sha256": "2564144091a58fc9f2fb76f877e709c0cb86cde31bb542df69433adef836c559"
+    },
+    "source_recipe_preservation": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/recipe-preservation.json",
+      "sha256": "b930dbfa93ce980b00f617595dadfee46628b312c1b50cbe92d7579cd7a4f1e7"
+    },
+    "source_removals": []
+  },
+  "remaining_validation_for_future_work": [
+    "Applicable local game/build tests for actual runtime changes",
+    "Required incremental gallery workflow for visible changes",
+    "Toolchain-dependent clean rebuilds when needed",
+    "Human first-session playtests",
+    "Actual Apple/Google billing and production ownership integration"
+  ],
+  "schema": 1,
+  "selected_checkout": {
+    "branch": "codex/shop-local-purchases",
+    "dirty_source_required": true,
+    "git_head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+    "head_alone_is_baseline": false,
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars"
+  },
+  "source_identity": {
+    "broader_source": {
+      "digest_recipe": "SHA-256 of UTF-8 json.dumps(files, sort_keys=True); file entries include type, size, SHA-256, or symlink target. Full inventory excludes this reconciliation directory to avoid self-reference.",
+      "file_count": 5090,
+      "fingerprint": "6e2fc5067803229329c48ba12fc39ad5574e5ea3d51c7fe235c4b98f9fc8b132",
+      "inventory": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/reconciled-source.json",
+        "sha256": "bc7b6dc4b7328d2558838c5db0fbe786680f6ecd8fb9c67f12d41ef508eb3e4e"
+      },
+      "scope": "Git tracked plus untracked nonignored source; excludes build, qa_shots, .godot, node_modules, __pycache__, reconciliation receipt directory"
+    },
+    "game_gallery_scope": {
+      "changed_by_reconciliation": false,
+      "file_count": 1282,
+      "fingerprint": "ef62fcb531cbc501436bc5b14cedad8ad5ec7924e72f069d4e5979aa046324bc",
+      "inventory": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/reconciled-runtime.json",
+        "sha256": "3079c7cbde1adffce4a41c790ece83c36872e54251326e038d7791ba6e59d4e1"
+      },
+      "scope": {
+        "directories": [
+          "assets",
+          "data",
+          "scenes",
+          "scripts",
+          "shaders",
+          "addons",
+          "native",
+          "web"
+        ],
+        "exclude_parts": [
+          ".godot",
+          "__pycache__"
+        ],
+        "exclude_suffixes": [
+          ".import",
+          ".pyc"
+        ],
+        "files": [
+          "project.godot",
+          "export_presets.cfg"
+        ]
+      }
+    },
+    "native_build_46_inputs": {
+      "checked_files": 1968,
+      "differences": [],
+      "fingerprint": "51135583830cb6065bb74ccf583a75aa3f468c6281b54383fc5a1285954a185e",
+      "release_receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261017-b46/receipt.json",
+      "release_receipt_sha256": "94be12a20e97f68b57e54c73ab9b9c0a1880faa8278d4af05f6a13c41cbd9e60",
+      "verification": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/baseline-20261019/native-release-parity.json",
+        "sha256": "7307c83bc3e3c17fadcecf6af4301acb8a95d5e2788f62b0f8087169d7172d36"
+      }
+    },
+    "scope_warning": "Three intentionally different file sets. Do not interchange hashes. Inventories establish identity, not a backup of dirty source."
+  },
+  "status": "reconciled"
+}

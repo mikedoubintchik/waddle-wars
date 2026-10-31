@@ -1,0 +1,139 @@
+{
+  "assignment_id": "WW-REL-IOS-ARCHIVE-DISPOSITION",
+  "revision": 1,
+  "recorded_at_utc": "2026-10-21T16:54:56.522386+00:00",
+  "decision": "archive_artifact_accepted_for_authoritative_direct_ipa_helper",
+  "source_sha256": "4dbce2aac6c640ce37bf95120142b5564ee0b8ca2404a060b965639df4ddb32c",
+  "candidate_receipt_sha256": "aae24a2b9a513807f13fa0627a04b6e41ed52022912890819b7ca687daf10d12",
+  "archive_receipt": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/archive-verification-receipt.json",
+    "sha256": "3ff71d3584679f47103b1bda72bf28270748af69c123264e7c5aae3c69703707"
+  },
+  "archive_invocation": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/archive-invocation.json",
+    "sha256": "34c5a7eb986c6d91a5f1a95732e2c18aec0f69ee6ae56738fa7532f4af2b2f8c"
+  },
+  "outer_wrapper": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/successor-builds-r1/ios-archive.result.json",
+    "sha256": "987044ba1b055326624d12233675f67cf5b3f7b195db65167d9127dd5c18ea31",
+    "status_retained": "failed_preserved_no_retry",
+    "exit_code": 0,
+    "error_type": "UnfinishedDescendants",
+    "process_cleanup": {
+      "remaining_owned_pids": [],
+      "unexpected_live_descendants": true,
+      "signaled_groups": [
+        {
+          "pgid": 76577,
+          "signal": 15
+        },
+        {
+          "pgid": 76583,
+          "signal": 15
+        }
+      ]
+    },
+    "log_sha256": "ad94771d5ba333df4a3b3093834ca191b2835908f7bb9f1f243e6e61dc93e9bb"
+  },
+  "fresh_verification": {
+    "candidate_source_entries": 1984,
+    "candidate_complete_prepared_and_export_inventory_verified": true,
+    "archive_inventory_entries": 17,
+    "archive_files": 14,
+    "archive_directories": 3,
+    "exact_inventory_file_hashes_sizes_modes_match": true,
+    "archive_root_mode": 493,
+    "archive_info_sha256": "b0934f954770097952cf917fb8057d4888cbc751c8a4f5db3a20d7993070f10b",
+    "pck_sha256": "ec282927927b9b3439116c6ae5761f962c589cf0295036116f7d5eb1871e5201",
+    "pck_matches_frozen_export": true,
+    "invocation_input_hashes_matched": 2038,
+    "verifier_tool_hashes_matched": 10,
+    "retained_verification_log_hashes_matched": 21,
+    "archive_log_success_marker_and_hash_match": true,
+    "actual_codesign_checks": [
+      {
+        "name": "codesign_verify",
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=2",
+          "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app: valid on disk\n/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app: satisfies its Designated Requirement\n"
+      },
+      {
+        "name": "codesign_display",
+        "argv": [
+          "/usr/bin/codesign",
+          "-d",
+          "--verbose=4",
+          "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "Executable=/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app/waddlewars\nIdentifier=com.blubberandbyte.waddlewars\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=489025 flags=0x0(none) hashes=15271+7 location=embedded\nVersionPlatform=2\nVersionMin=983040\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=41159a18f34eb8af45bc0353257fb05eb762e1fa\nCandidateCDHashFull sha256=41159a18f34eb8af45bc0353257fb05eb762e1faf8c2ce0cd74875bab680f640\nHash choices=sha256\nCMSDigest=41159a18f34eb8af45bc0353257fb05eb762e1faf8c2ce0cd74875bab680f640\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=59654144\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=41159a18f34eb8af45bc0353257fb05eb762e1fa\nSignature size=4800\nAuthority=Apple Distribution: Ninja Consulting, LLC (V8MBW2V2C2)\nAuthority=Apple Worldwide Developer Relations Certification Authority\nAuthority=Apple Root CA\nSigned Time=Oct 21, 2026 at 12:47:39\nInfo.plist entries=36\nTeamIdentifier=V8MBW2V2C2\nSealed Resources version=2 rules=10 files=10\nInternal requirements count=1 size=204\n"
+      },
+      {
+        "name": "codesign_entitlements",
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "--xml",
+          "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app"
+        ],
+        "exit_code": 0,
+        "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"https://www.apple.com/DTDs/PropertyList-1.0.dtd\"><plist version=\"1.0\"><dict><key>application-identifier</key><string>V8MBW2V2C2.com.blubberandbyte.waddlewars</string><key>beta-reports-active</key><true/><key>com.apple.developer.team-identifier</key><string>V8MBW2V2C2</string><key>get-task-allow</key><false/></dict></plist>\n",
+        "stderr": "Executable=/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3/WaddleWars-build47.xcarchive/Products/Applications/waddlewars.app/waddlewars\n"
+      }
+    ],
+    "receipt_and_archive_inventory_unchanged_after": true
+  },
+  "disposition_basis": [
+    "Actual archive subprocess completed exit0 with ARCHIVE SUCCEEDED; authoritative helper completed ios_archive_verified_offline and produced independently verified signed_archive_verified receipt.",
+    "Outer failure is retained as process-cleanup UnfinishedDescendants. Two recorded groups received SIGTERM; remaining_owned_pids is empty. No identity or purpose is inferred for those groups.",
+    "Fresh complete frozen candidate, archive inventory/hash/mode, PCK, codesign/entitlement and evidence-input checks passed after cleanup. No corrupted or incomplete archive evidence found.",
+    "This is a focused artifact disposition, not a rewritten wrapper pass or new waiver. No archive rerun needed; direct existing IPA helper retains its own immutable-input/export/IPA verification gates."
+  ],
+  "next_step": {
+    "owner": "coordinator",
+    "argv": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+      "ipa",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261021-b47-r3",
+      "--archive-receipt-sha256",
+      "3ff71d3584679f47103b1bda72bf28270748af69c123264e7c5aae3c69703707",
+      "--cms-helper",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+      "--cms-helper-sha256",
+      "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+      "--xcodebuild",
+      "/usr/bin/xcodebuild"
+    ],
+    "preconditions": [
+      "Wait for other owned build/export work to finish and retain serialized ownership.",
+      "Use exact archive receipt SHA above; preserve existing wrapper failure and original receipts.",
+      "Require fresh IPA destinations; fail closed on changed input, signature or artifact verification."
+    ],
+    "not_executed": true
+  },
+  "limits": [
+    "No IPA export, upload, TestFlight processing, device acceptance or release-complete claim.",
+    "No claim about identities of terminated descendant groups."
+  ],
+  "mutations": {
+    "report_only": true,
+    "original_receipts": false,
+    "driver": false,
+    "candidate_or_archive": false,
+    "engine_or_build_or_export_calls": 0
+  },
+  "cleanup": "No new cleanup; existing two-group cleanup reported without inference.",
+  "ownership": "Returned to coordinator."
+}

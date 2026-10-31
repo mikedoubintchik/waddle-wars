@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-10-25T02:35:23.499083+00:00",
+  "count": 70,
+  "target": 100,
+  "unique_comment_ids": 70,
+  "baseline": 12,
+  "new_comments": 58,
+  "all_new_proofs_present": true,
+  "latest_batch": [
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xei4w1/game_title_fleur_of_a_kind/19rm10yqbfwle/",
+      "copy": "On my last turn the prompt said \u201cDiscard to finish,\u201d but Discard stayed disabled after I selected a card. Salvage did finish the hand. I\u2019d call that button \u201cDiscard and score\u201d or mention Salvage in the prompt; the two different names made me think I\u2019d missed a step.",
+      "topic": "Fleur final-turn action wording",
+      "observation": "Played sharp bot anonymously. Botwentout, drew9spades, selectedQspades. Discarddisabled, Salvageenabled; Salvage discardedQ and scored23leftover. Observed instruction mismatch directly. Screenshot fleur-first-hand-result-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-066-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:28:06.584Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/playmygame/comments/1xeh9uu/pirate_brawl_a_handdrawn_roguelite/19rm15bkh6tog/",
+      "copy": "Clicking Tutorial in the browser build gave me a Unity alert: \u201cTypeError: not granted\u201d. After dismissing it I was still on the main menu. This was Chrome on macOS through the itch page, in case that helps narrow it down.",
+      "topic": "Pirate Brawl tutorial startup bug",
+      "observation": "Loaded Unity browserbuild to menu, clicked visibleTutorial at510,312. Tool and AX recorded exact Unity JavaScriptalert TypeError:notgranted. Dismissedvia getJsDialog.dismiss, observedstillmainmenu. No gameplayclaim. Screenshot piratebrawl-after-tutorial-error-20261024.png; alerttext retainedinreceipt.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-067-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:30:49.878Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xee0ih/world_of_frontiers_showing_extreme_danger_on_the/19rm19snxozc2/",
+      "copy": "The warning beside Jump works best for me, because it\u2019s right at the decision. I\u2019d add \u201cPvP enabled\u201d there too. \u201cLeviathan or group recommended\u201d tells me to expect strong enemies, but not that another player might be the danger.",
+      "topic": "World of Frontiers jump warning clarity",
+      "observation": "Read fullpost and inspectedstar chart, jumpbuttonwarning and persistentHUDstillat0:19. Jumpwarning readsEXTREMEDANGERLeviathanorgrouprecommended; PvPlabelvisibleonsectorHUD butnotjumpwarning. No balance/playtestclaim.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-068-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:33:36.547Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xea00h/tv_writers1st_time_solodevs_adapting_sitcom_dumb/19rm1ba8hjrk2/",
+      "copy": "The green dialogue box blends into the lawn. I\u2019d try a cream box with dark text and put DOG WALKER on its own line above the dialogue. That would make the joke easier to read without changing the park\u2019s colors.",
+      "topic": "Dumb Sherlock dialogue contrast",
+      "observation": "Inspected screenshot parkgreenlawn with translucentgreenbox atbottom, yellowDOGWALKERinlinewhitetext. No existingcomments, concretepopupfeedbackrequested. Evidence dumb-sherlock-dialogue-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-069-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:34:32.127Z"
+    },
+    {
+      "url": "https://old.reddit.com/r/gamedevscreens/comments/1xe995s/question_on_visualizing_effects_and_status/19rm1c5opryn6/",
+      "copy": "The overlapping purple fear effects are hiding the characters more than the labels are. I\u2019d make that a brief burst when fear lands, then leave a small icon above each affected unit. Selecting a unit could show the full status names and durations.",
+      "topic": "Dungeon status effect clutter",
+      "observation": "Inspected screenshot multipleFrighenedlabels with overlappingpurpleauras obscuringcharacters andBurningflames. Suggestedvisualspecific onsetburst/persistenticon/selectiondetails. Evidence dungeon-status-clutter-review-20261024.png.",
+      "proof": "qa_shots/marketing-pilot/goal-comment-070-20261024.png",
+      "verified": true,
+      "promotional": false,
+      "verified_at": "2026-10-25T02:35:09.382Z"
+    }
+  ],
+  "goal_status": "active",
+  "remaining": 30,
+  "reply_monitoring": "Fortigon clarification read/triaged no_reply_needed. No filler response. Inbox checked between batches.",
+  "karma": "Not remeasured; last1post/9comment, attributionunknown.",
+  "observed_startup_alert": "Pirate Brawl Unity browser tutorial click: TypeError: not granted. Alert dismissed; mainmenu remained. No causal claim."
+}

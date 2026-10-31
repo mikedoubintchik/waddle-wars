@@ -1,0 +1,72 @@
+{
+  "status": "locally_complete_owner_review_pending_not_deployed",
+  "verified_progress_percent": 100,
+  "completed_utc": "2026-10-27T03:05:46.539141+00:00",
+  "source_fingerprint": "880c9ac03cbd9a4d654cd6d5e2fd24bf3a7700910746c1023da4ff7bd0b62270",
+  "full_source_fingerprint": "072532a7553a1749cbc3439852d6cf88441d55fbc57077f80fb8bde8380abe47",
+  "pack_sha256": "5e47da65fa224f9003229cfc88dc501948c19b61e25db11555cbe403333fd642",
+  "changes": [
+    {
+      "path": "scripts/runner/runner_player.gd",
+      "before": "9cc933bba8bc4bd5f7f36e9d144c3fbbddd1b049d83c2fecb4c3f5a7494ec341",
+      "after": "db8ea97eecd99658b68adf95fbae8b4618a4dde0adf0c839e2391765e5b0d6f6",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/runner/runner_reference_hazard_art.gd",
+      "before": "4208fdd1d738800387de65d34d010083f512a4b82990ebdcc5a431e5a4600368",
+      "after": "ef5087fbdb74e421109488c5729d7c3107bfbcec75e46c61c1c8d7a89a170c88",
+      "kind": "modified"
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "before": "5ddb5aea18db1328664f683ce795487e670c87f373ded17b3c24f4020186330b",
+      "after": "4566c350099eafa48918907d79eed60ab965ab5daa89669952e4fe74b4f92e82",
+      "kind": "modified"
+    }
+  ],
+  "checks": {
+    "ice": {
+      "passed": 268,
+      "failed": 0
+    },
+    "seal": {
+      "passed": 25,
+      "failed": 0
+    },
+    "stream_staging": {
+      "passed": 140,
+      "failed": 0,
+      "reuse": "export-final; subsequent delta only flat-card cast_shadow assignments; placement/mover/player source unchanged"
+    },
+    "git_diff_check": "passed",
+    "visual": "10 catalogue views refreshed;6 supplemental views;124 reused;0 pending"
+  },
+  "attempts": [
+    "Initial stream phase fixture inserted probe inside newly protected gap; failed rather than counted pass. Moved explicit phase-only probe outside generated bands;140 checks pass.",
+    "Narrow contact patch alone did not remove actual detached shadow. Rejected first close image retained. Actual sun-shadow casting from flat card caused remaining silhouette; disabled and added instantiated-renderer regression.",
+    "Desktop expired-pressure capture exceeded ready polling bound under transient low browser FPS; subsequent read observed already-ready exact route and captured. No reroute, no benchmark claim."
+  ],
+  "seal_contract": {
+    "card_width_m": 6.0,
+    "visible_width_approx_m": 5.6,
+    "collider_width_m": 5.0,
+    "player_radius_m": 0.42,
+    "minimum_outer_lane_clearance_m": 0.18,
+    "sweep_m": 1.55,
+    "longitudinal_hazard_clearance_m": 12.0
+  },
+  "limitations": [
+    "Local browser QA and touch emulation, not native/device evidence",
+    "Artwork remains reference-derived2.5D; no new volumetric model",
+    "No deployment or push; unique evidence local pending verified Drive preservation"
+  ],
+  "cleanup": {
+    "free_gb": 32.62,
+    "retired": 0,
+    "server": "stopped",
+    "owned_tab": "closed",
+    "emulation": "reset",
+    "failed_batch": "resumed and reconciled"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "assignment": "WW-20261022-REJECTED-R4-CLEANUP-r1",
+  "status": "removed_after_preservation",
+  "recorded_at_utc": "2026-10-22T17:18:16.050396+00:00",
+  "initial_free_bytes": 6833709056,
+  "paths": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-ui-challenges-20261022/export-r4",
+      "files": 3659,
+      "logical_bytes": 620444802,
+      "allocated_bytes": 630894592,
+      "type": "rejected_unsigned_QA_export"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-ui-challenges-20261022/chrome-profile-r4",
+      "files": 567,
+      "logical_bytes": 155142388,
+      "allocated_bytes": 147484672,
+      "type": "stopped_isolated_Chrome_profile"
+    }
+  ],
+  "manifest_sha256": "73ce959c2ad07e2cf005934d166b37cb3df8044477bbf9c6873e6e672dac1024",
+  "source_fingerprint": "bbab46e71aa7276bc8ec6bf11c0cbd33f2ae9de1c95209a1e620728f0c4ecb3a",
+  "source_files": 1237,
+  "source_files_retained_in_prior_candidate": 1223,
+  "source_delta_files": [
+    {
+      "path": "data/art/release_scope.json",
+      "sha256": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "bytes": 37745,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/data/art/release_scope.json"
+    },
+    {
+      "path": "project.godot",
+      "sha256": "b2882b2adb4bc3853a24196db164b821d35760c3ffee97323e376a938c453e33",
+      "bytes": 14431,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/project.godot"
+    },
+    {
+      "path": "scripts/runner/runner_config.gd",
+      "sha256": "b82bc91d4665eb0f89e2c886d9952644793959a90a83309eb714ba3ba45a76ae",
+      "bytes": 5411,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_config.gd"
+    },
+    {
+      "path": "scripts/runner/runner_feedback.gd",
+      "sha256": "c363e3b97af27e0d0903564ca2687a2d743aa2bfc71cbdf26a6d3864a522e4c9",
+      "bytes": 6065,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_feedback.gd"
+    },
+    {
+      "path": "scripts/runner/runner_feedback.gd.uid",
+      "sha256": "032aca7d5c8c9f6d522e3d608d35c7b133b5dd5ce4b918cc70dbacc801480fd5",
+      "bytes": 20,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_feedback.gd.uid"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "sha256": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "bytes": 83259,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_game.gd"
+    },
+    {
+      "path": "scripts/runner/runner_guidance.gd",
+      "sha256": "3433af522022713286051478aa9a80c554b5e481e300ae0c1c986b3cd8e64072",
+      "bytes": 3855,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_guidance.gd"
+    },
+    {
+      "path": "scripts/runner/runner_guidance.gd.uid",
+      "sha256": "abb7cd82802228267806838a904a1629f2268466bd4e08851dda94b49cfd70c1",
+      "bytes": 20,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_guidance.gd.uid"
+    },
+    {
+      "path": "scripts/runner/runner_missions.gd",
+      "sha256": "ce0a58666562c3bae82a4e0be7dbe4be8e28ce6d836c657dfbe276cdbef65420",
+      "bytes": 32008,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_missions.gd"
+    },
+    {
+      "path": "scripts/runner/runner_player.gd",
+      "sha256": "9cc933bba8bc4bd5f7f36e9d144c3fbbddd1b049d83c2fecb4c3f5a7494ec341",
+      "bytes": 32180,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/runner/runner_player.gd"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "b563e14171bde6f1b7cc78b3859126b2550bbea98a7fd4b32250bcab9b26d74e",
+      "bytes": 80239,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-ui-challenges-20261022/export-r4/project/scripts/ui/main_menu_premium.gd"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "sha256": "66d093f07c4e8dd2135b04c4ce4f94d7b1951834a7303cc18dd4d91217ebe5cb",
+      "bytes": 156017,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/runner_hud.gd"
+    },
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "sha256": "3be58e1522f264c0643f8216020b3266f5bfe9433cf5e6c98f6a2c01f566a836",
+      "bytes": 48938,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/ui/settings_premium.gd"
+    },
+    {
+      "path": "scripts/utilities/game_config.gd",
+      "sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+      "bytes": 5525,
+      "retained_from": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/scripts/utilities/game_config.gd"
+    }
+  ],
+  "source_delta_archive": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/owner-ui-challenges-20261022/rejected-r4-source-delta.tar.gz",
+    "sha256": "43b94308a6b2991a45563c0b86a83a3accf8b30096e5e2328c7a78e862495532",
+    "bytes": 139264,
+    "objects": 14
+  },
+  "retained_prior_candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release-20261022-b47-r6/project",
+  "copied_evidence": [
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/manifest.json",
+      "sha256": "73ce959c2ad07e2cf005934d166b37cb3df8044477bbf9c6873e6e672dac1024",
+      "bytes": 338550
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/serial-import.json",
+      "sha256": "b5c4e638126d179026728091397ba1b339cac053bd84ce7a4aeae57681e753dd",
+      "bytes": 913
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/source-export-presets.cfg",
+      "sha256": "a401a3f64def6e60c3c8bf9d6f8dac0755100a95f7b295f68221410a375e6521",
+      "bytes": 75422
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/production-head.html",
+      "sha256": "62166c564dfee968a9472dfebb069c6afd7d1164d362493386f4320228172bbd",
+      "bytes": 37213
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/import.log",
+      "sha256": "7f0c68c38bad79a857553261b2fbd1beb9dee64829b627d80ca7c910264855a1",
+      "bytes": 218729
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/export.log",
+      "sha256": "6afcff81d8d1ee449985fb8c2205c2a992570ecd0d475b34810d8a0102df9a51",
+      "bytes": 253130
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/qa-auth-isolation.json",
+      "sha256": "c66c8e790dd6a939c5a0f1e7351dea6b99c13017f80c3e4aac85d857cb95a55a",
+      "bytes": 939
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/server.json",
+      "sha256": "0677bb8f538d4b83a9921dce59822f3ff6684c68ee442e63d806bfdd31a4e2da",
+      "bytes": 177
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/qa-stop.json",
+      "sha256": "aec813dde9289ca00c9fef8e9c3de54dc310e1b60952be43c2f78abdbf2acdf4",
+      "bytes": 16
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/build.json",
+      "sha256": "bf924f7becddf6f9b412c3d3dc22e3a9d0e3885d807be68d8295ec1de786532c",
+      "bytes": 8190
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/web-pack-memory.json",
+      "sha256": "9546577424282962965ab9c910a6ef7606723a8f0bc3bcfdbf31a918a952b984",
+      "bytes": 271
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/web-import-profile-pack.json",
+      "sha256": "f0e4f610cd57f8a706c6acf3e0cbfbc4cffee4ff3c7c0091fd4d9b97caf9deab",
+      "bytes": 2816
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/standard-exported-index.html",
+      "sha256": "b2ccec5ac7e030cdb66b29a2bd2007b79b7c8f7db506e8d6e05d1e47458efc44",
+      "bytes": 42701
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/project/_qa_local/chrome_reference_bridge.gd",
+      "sha256": "ab859bee08af11d8191b6123c6e3d782513820f221024ef980b9b21823c3ebe8",
+      "bytes": 65836
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/project/_qa_local/chrome_reference_bridge.gd.uid",
+      "sha256": "d069f5c7bc6f0a9a18b28564eeed0e5880a10f0817b8925915dc7f1355b38826",
+      "bytes": 20
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/project/_qa_local/chrome_reference_bridge.js",
+      "sha256": "2340755b90a96490b69c0af34af24eab4cb86e92960e1ad6e6b16c2ab1527a54",
+      "bytes": 1931
+    },
+    {
+      "retained": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/rejected-r4-export-evidence/project/export_presets.cfg",
+      "sha256": "cd0c1eb4e09e0618e40487239fe4d14394240b86bdad31f04a366eeb5aeffa8c",
+      "bytes": 45263
+    }
+  ],
+  "generated_pck_sha256": "9f6d137d5bdd9836387afe3b050b672b187d131acd84c600562018a0d402cf8b",
+  "generated_pck_bytes": 184650832,
+  "capture_log": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/capture-r4.log",
+    "sha256": "52ae67504070b5e617846858754e614a73a549e4f67518a1cb5a23c2be6f4840",
+    "bytes": 5186
+  },
+  "qa_originals_before": {
+    "files": 250,
+    "sha256": "07996197e054f68094216baae8425cf2bbf8d1ba62d0edb42f03699928b1fa70"
+  },
+  "qa_originals_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals",
+  "release_files_untouched": [
+    "source checkout",
+    "tests and active isolated test",
+    "signed packages",
+    "other exports",
+    "active devices",
+    "visual archive"
+  ],
+  "qa_originals_after": {
+    "files": 250,
+    "sha256": "07996197e054f68094216baae8425cf2bbf8d1ba62d0edb42f03699928b1fa70"
+  },
+  "final_free_bytes": 7432507392,
+  "free_gain_bytes": 598798336
+}

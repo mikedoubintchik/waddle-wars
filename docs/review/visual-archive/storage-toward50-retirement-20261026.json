@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "status": "five_whole_archived_batches_retired",
+  "date": "2026-10-26",
+  "result": {
+    "status": "complete_five_whole_historical_batches_retired",
+    "utc": "2026-10-26T13:41:46.153401+00:00",
+    "roots": [
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-playtest-fixes-20261023/native-retry-project",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/export",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/repeat-play-20261020/export-r2",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v5-20261007.8mesbcrq",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/runner/chrome-memory-v6-20261007.8azro82s"
+    ],
+    "regular_files_deleted": 16231,
+    "links_unlinked_without_target_traversal": 4,
+    "small_records_moved": 771,
+    "logical_regular_bytes_deleted": 3463431352,
+    "available_bytes_before": 40456331264,
+    "available_bytes_after": 43502981120,
+    "actual_available_change_bytes": 3046649856,
+    "measurement_note": "Actual filesystem availability delta; concurrent unrelated work can affect it. Logical APFS sizes are not physical savings.",
+    "operations": "/Users/ninja/.codex/archive-receipts/waddle-wars/toward-50gb-20261026/five-batch-operations.jsonl",
+    "protected_paths": [
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/.godot",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/gradle-user/caches",
+      "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-current-b51/project/.godot",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/project/.godot",
+      "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-reference-fit/export-r4",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-reference-fit/export-r3",
+      "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023"
+    ],
+    "current_catalogues_after": {
+      "status": "unchanged_identity_and_membership",
+      "nodes_checked": 3423,
+      "catalogues": [
+        "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/gallery",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery"
+      ]
+    },
+    "retained_old_review_gallery_original_nodes": 1129,
+    "source_deletions_after": [
+      {
+        "worktree": "/Users/ninja/Fun/waddle-wars",
+        "new_tracked_deletions": []
+      },
+      {
+        "worktree": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+        "new_tracked_deletions": []
+      },
+      {
+        "worktree": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "new_tracked_deletions": []
+      }
+    ],
+    "index_sha256": "09fcb14d21ccaaac083da60f7c76dd182d67610aa51de97f60d8699415e99e36",
+    "CURRENT_sha256": "8fa095b916a5f5f046a6a46276a061aefd0b8125219afffda2297dbad1dcda34",
+    "internal_link_targets": "All native esbuild targets and QA qa-stop target files are exact archived regular-file rows; no symbolic target traversal or external target deletion."
+  },
+  "archive_index": {
+    "drive_id": "1WQXLCtWeZk7ZGUd8i86fFmeJ01DHYnOs",
+    "bytes": 2388230,
+    "sha256": "9a7decb54afe2f36d980d625c2dd78e4b67b203ce7639cdd37b45c0c7f4a92f1",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T13:36:19.698789+00:00",
+    "metadata": {
+      "id": "1WQXLCtWeZk7ZGUd8i86fFmeJ01DHYnOs",
+      "title": "complete-toward50-index.json.gz",
+      "mime_type": "application/gzip",
+      "size": "2388230",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T13:35:48.935Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    "name": "complete-toward50-index.json.gz",
+    "format": "gzip",
+    "decoded_index": {
+      "name": "complete-toward50-index.json",
+      "bytes": 19779663,
+      "sha256": "09fcb14d21ccaaac083da60f7c76dd182d67610aa51de97f60d8699415e99e36",
+      "local_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/toward-50gb-20261026/complete-toward50-index.json"
+    }
+  },
+  "manifest": {
+    "drive_id": "1OSGdoipZz7T4FDTTjEmlZVqAd7yNR0vj",
+    "bytes": 1698363,
+    "sha256": "2d558020f34a3cff60ccb8eb5f30dfa3f0a745a662bac150e49d462454884369",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T13:36:24.223623+00:00",
+    "metadata": {
+      "id": "1OSGdoipZz7T4FDTTjEmlZVqAd7yNR0vj",
+      "title": "five-old-batches-manifest.json.gz",
+      "mime_type": "application/gzip",
+      "size": "1698363",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T13:35:51.636Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "bytes": 48107,
+    "sha256": "8fa095b916a5f5f046a6a46276a061aefd0b8125219afffda2297dbad1dcda34",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T13:38:33.139056+00:00",
+    "metadata": {
+      "id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+      "title": "CURRENT \u2014 Waddle Wars Comparisons.md",
+      "mime_type": "text/markdown",
+      "size": "48107",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T13:38:30.334Z",
+      "parent_ids": [
+        "1ZA3qt4iYqbsKra5ysViKoqXatZR5NPVv"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "preservation_gate": "/Users/ninja/.codex/archive-receipts/waddle-wars/toward-50gb-20261026/final-preservation-gate.json",
+  "required_provider_checks": "/Users/ninja/.codex/archive-receipts/waddle-wars/toward-50gb-20261026/five-old-batches-provider-checks.json",
+  "human_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/toward-50gb-20261026/CLEANUP-RECEIPT.md",
+  "recipes": {
+    "drive_id": "1tDf_n1OAy6FS-7x2CnSW-7NaKhic4icW",
+    "bytes": 3645,
+    "sha256": "67a9888d4c877f17a042dd1e35662f458410c2dd31a3ba9dd69c9ec24ca2f495",
+    "raw_readback_verified": true,
+    "utc": "2026-10-26T13:37:57.472654+00:00",
+    "metadata": {
+      "id": "1tDf_n1OAy6FS-7x2CnSW-7NaKhic4icW",
+      "title": "RESTORE-TOWARD50.md",
+      "mime_type": "text/markdown",
+      "size": "3645",
+      "url": null,
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": "2026-10-26T13:37:54.779Z",
+      "parent_ids": [
+        "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  },
+  "no_new_app_state_or_full_backups": true,
+  "whole_cleanup_final_receipts": {
+    "status": "final_cleanup_receipts_archived_and_raw_readback_verified",
+    "utc": "2026-10-26T13:54:01.368419+00:00",
+    "human": {
+      "drive_id": "1Q31nA2WBELDa9mNkSRLMuWj0grn6vPwx",
+      "bytes": 5826,
+      "sha256": "5e0548ad7520685582325c36dc5cbb3f1c3427aecc5190cb0476120ad805447c",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T13:52:53.274400+00:00",
+      "metadata": {
+        "id": "1Q31nA2WBELDa9mNkSRLMuWj0grn6vPwx",
+        "title": "toward50-CLEANUP-RECEIPT.md",
+        "mime_type": "text/markdown",
+        "size": "5826",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T13:52:17.096Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    },
+    "json": {
+      "drive_id": "1ajgn_Bx7QvrHQRtF1OnzSy4Ctt0IO9pA",
+      "bytes": 202248,
+      "sha256": "b16d1ee7550e95cccb15dd8a1656ea8f84aac20fe842453a2bab0b4112b2379c",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T13:52:55.525318+00:00",
+      "metadata": {
+        "id": "1ajgn_Bx7QvrHQRtF1OnzSy4Ctt0IO9pA",
+        "title": "toward50-FINAL-CLEANUP-RECEIPT.json",
+        "mime_type": "application/json",
+        "size": "202248",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T13:52:18.954Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    },
+    "exact_operations": {
+      "drive_id": "1wE_1G7d2_0a_lp2EN5wFnxiYlS6yw4RI",
+      "bytes": 16257884,
+      "sha256": "dbfbe1edaa88f635da1cc392942ce9dc867c38d38083926639125b1ef3b97921",
+      "raw_readback_verified": true,
+      "utc": "2026-10-26T13:54:01.294078+00:00",
+      "metadata": {
+        "id": "1wE_1G7d2_0a_lp2EN5wFnxiYlS6yw4RI",
+        "title": "toward50-EXACT-CLEANUP-OPERATIONS.jsonl.gz",
+        "mime_type": "application/gzip",
+        "size": "16257884",
+        "url": null,
+        "file_or_folder": "file",
+        "created_time": null,
+        "modified_time": "2026-10-26T13:53:41.727Z",
+        "parent_ids": [
+          "1HFAjgJHY7FuRXLNHzlHVIOqfBl5s3vir"
+        ],
+        "drive_id": null,
+        "current_user_can_share": null,
+        "has_augmented_permissions": null,
+        "shared": false,
+        "permissions": null,
+        "source_visibility_status": "not_shared"
+      }
+    }
+  }
+}

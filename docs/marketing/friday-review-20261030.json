@@ -1,0 +1,54 @@
+{
+  "task": "M13",
+  "status": "complete",
+  "checked_at": "2026-10-30T23:51:14.987460+00:00",
+  "youtube": {
+    "period": "Oct2–29 last28days",
+    "views": 588,
+    "watch_time_hours": 0.5,
+    "subscribers": 0,
+    "last48h_views": 1,
+    "videos": [
+      {
+        "id": "frAdb6St-4E",
+        "views": 529,
+        "average_view_duration": "0:13",
+        "average_percentage_viewed": 65.2
+      },
+      {
+        "id": "qKXDosCgcqY",
+        "views": 40,
+        "average_view_duration": "0:32",
+        "average_percentage_viewed": 248.7
+      },
+      {
+        "id": "fz0K3TSrS2A",
+        "views": 2,
+        "average_view_duration": "0:16",
+        "average_percentage_viewed": 94.2
+      }
+    ],
+    "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-daily-20261030/friday-youtube.png"
+  },
+  "reddit": {
+    "M25": {
+      "views": 355,
+      "score": 0,
+      "comments": 1,
+      "comment_context": "Previously handled image reaction; no new question."
+    },
+    "account": {
+      "post_karma": 2,
+      "comment_karma": 109,
+      "total": 111,
+      "attribution": "unknown; unrelated account activity exists"
+    }
+  },
+  "limitations": [
+    "Analytics aggregate588 differs from displayed top3sum571; do not force reconciliation or invent missing source.",
+    "Short repeat playback can yield >100% average viewed;40views is too small to crown a winner.",
+    "Engaged views, acquisition clicks and installs not observed; no conversion claim."
+  ],
+  "decision": "Keep Tuesday/Friday cadence and test a clear single-action hook using current gameplay. Today ramp/magnet8.6s; next M06 should show distinct jump/slide choice. No volume increase justified by these results.",
+  "next_review": "2026-11-06"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "verified_complete",
+  "studio": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/index.html",
+  "collection": "marketing-videos",
+  "assets": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/01-Should-have-stayed-right.mp4",
+      "sha256": "c6c191cc69b658b1665d1b11c4630ac9c57bcacc266716755793984e3cf2a8ab",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/01-Should-have-stayed-right.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/02-One-heart-left.mp4",
+      "sha256": "bf2e6f31a85d11a544f172f4b4864ad5da7b0ea1bf1484c0cc7934e92673a837",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/02-One-heart-left.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/03-Left-middle-or-right.mp4",
+      "sha256": "2d9d3f01f8a572efcb498e9d11f75ac39378689461d40e401ae375e55b5b5481",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/03-Left-middle-or-right.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/04-Finally-got-it.mp4",
+      "sha256": "b608a30b6760c5bd3f6c1589ebd55136ee452e40622a41c9646a3521f750ad10",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/04-Finally-got-it.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/05-No-fish-challenge.mp4",
+      "sha256": "7fa5cdc7055978fe84c9a9860be8162fbeeb9a1b72554fed951bc113902a7dfc",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/05-No-fish-challenge.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/06-That-slide.mp4",
+      "sha256": "2d9cc820896fa3b47e559078feebe2865bf823e0e820f1cd4f64760ca278b164",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/06-That-slide.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/07-703-metres.mp4",
+      "sha256": "a30092e07186cceee862b8065f45fd014fb11a81dfcc440a699401f418574e2f",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/07-703-metres.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/08-Getting-ready.mp4",
+      "sha256": "f913f6b806609973713fc301e35b47bb038a57d3cae00175db646dc192e8fb18",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/08-Getting-ready.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/09-One-more-mission.mp4",
+      "sha256": "56dd982c964037c33e0d4ca9b7b3a154080aaefd83579803ba4b8f96b8a34ba2",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/09-One-more-mission.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/10-Todays-trail.mp4",
+      "sha256": "672935ecc196bdf8184a491fd252d8b046fc4ed4e069364d895ed3c6cdae794d",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/10-Todays-trail.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/11-Title-to-trouble.mp4",
+      "sha256": "e40cbc42ec68a4b48a2916afb66946ed50aa6232e25ae2a51230847b3f80f9ed",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/11-Title-to-trouble.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/12-Beat-the-last-run.mp4",
+      "sha256": "afb35d2f3ff7092946ec89ac85e1718bc26cd1fc7da6c10bc34e8b6288abeae4",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/12-Beat-the-last-run.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/Trailer-portrait.mp4",
+      "sha256": "a6df3ce6331cf724c7171a34f679d7c85abbffc028fe4bf899e3f5317ac5b479",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-portrait.mp4"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/delivery-review/gallery/marketing-videos/Trailer-landscape.mp4",
+      "sha256": "ab32962962dfd02a5b5dc2f538533769806fe5d7c429fe0f22c1e203dfa6641c",
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/marketing-video-set/finished/Trailer-landscape.mp4"
+    }
+  ],
+  "unchanged_game_evidence_entries": 134,
+  "before": {
+    "index.html": "450db61b0aa2e987d28995dc69829224c2123008bb227e6c7f7cf76e41432bb8",
+    "gallery.js": "7b6ea2689fb87efa82f06b82b0338aa2f8aed619442bf89821d178505165d7ef"
+  },
+  "after": {
+    "index.html": "9012f3600fdc103a48773294bfc5aed07d443e9c885539a954cb655debe8c32d",
+    "gallery.js": "871200ec6e1d4b230b1cefe89c7fd63ace23734ddf7e51b918c305e6f1f82000"
+  },
+  "packaging": "MP4 hardlinks to identical retained sources; no localhost dependency inside Studio",
+  "browser_verification": {
+    "players": 14,
+    "readyState": 4,
+    "errors": 0,
+    "url": "http://127.0.0.1:8768/#collection=marketing-videos&view=desktop"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "current_output": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/wardrobe-hanger-reset/export",
+  "fallback_web": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/nav-wardrobe-insets-20261023/export-final-r2",
+  "warm_native": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/owner-playtest-fixes-20261023/native-retry-project",
+  "warm_import_seed": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/nav-wardrobe-insets-20261023/export-final-r2",
+  "current_evidence": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset",
+  "shared_restore": "Reuse existing retained QA catalogue; no new full restore",
+  "completion_cleanup_scope": [
+    "build/wardrobe-hanger-reset",
+    "qa_shots/wardrobe-hanger-reset/checks/review-derived"
+  ],
+  "protected": [
+    "all originals/references/receipts/source snapshots",
+    "fallback",
+    "active warm caches",
+    "signed releases/saves"
+  ],
+  "policy": "Bounded batch cleanup at completion regardless of space; broad scans only below15GB; unique evidence remains local pending Drive verification.",
+  "status": "bounded_completion_cleanup_done",
+  "completed_at": "2026-10-24T06:02:38.010240+00:00",
+  "cleanup_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/hanger-batch-cleanup/receipt-r1.json",
+  "current_output_retained": "build/wardrobe-hanger-reset/export",
+  "fallback_and_warm_seed_retained": "build/nav-wardrobe-insets-20261023/export-final-r2",
+  "shared_native_restore_retained": "build/owner-playtest-fixes-20261023/native-retry-project",
+  "review_derivatives": "Retained pending preservation with originals; no unpreserved visual deletion",
+  "available_bytes": 13358317568
+}

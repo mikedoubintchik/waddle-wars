@@ -1,0 +1,38 @@
+{
+  "status": "accepted_locally",
+  "accepted_at": "2026-10-26T19:00:33.946647+00:00",
+  "source_fingerprint": "7ba14dad17a027811edffef4eb865e8e674d304c5d4f181ac4aaae2fc89ee852",
+  "pack_sha256": "aaefd8e718836674fd4e423b4fd5761fc93a2855dd87d62e2ecff20e8c667eed",
+  "runtime_change": "scripts/ui/runner_hud.gd: defer card resize until column minimum size settles",
+  "runtime_sha256": "62f03e2edc751518961ef109e33453feeccb4af79c25e6e729e9a97dcb44c69c",
+  "regression": "runner_inrun_art:377 passed,0 failed",
+  "gallery": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/replay12/final-gallery/gallery/manifest.json",
+  "gallery_sha256": "4ef1300fe8eaa6268a23b04223e9fe4846663f16f76af046f42e4ee41204f969",
+  "pending_views": 0,
+  "scope_proof": "visual-scope.json",
+  "reviewed_catalogue_routes": [
+    "main_menu",
+    "settings_gameplay",
+    "runner_hud",
+    "avalanche_catch",
+    "results",
+    "results_completed"
+  ],
+  "reused_after_correction": 8,
+  "corrected_catalogue_views": 4,
+  "supplemental": [
+    "Daily HUD desktop/phone corrected and accepted",
+    "Daily failed/success desktop/phone accepted: old export; unchanged results implementation/profile",
+    "Same-source tutorial instruction and real-obstacle completion evidence reused; resize correction only applies visible goal card"
+  ],
+  "reference_limit": "Existing design references retain earlier content/layout. Acceptance checks changed components and prior accepted actual frames; not a pixel-identical recreation of obsolete text/states.",
+  "texture": "599 existing entries byte-equivalent;2 caught backgrounds admitted;567 present plus34 proven release exclusions in built pack",
+  "qa_import_reuse": {
+    "elapsed_seconds": 7.195,
+    "reimport_asset_steps": 0
+  },
+  "release": "Not deployed; native unchanged",
+  "human_observation": "External; observation brief prepared, no retention findings claimed",
+  "cleanup": "gallery-close-r2-cleanup.json; temporary tabs/server closed; unique evidence retained locally pending archive publication",
+  "durations_tokens_costs": null
+}

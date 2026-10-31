@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "batch_id": "native12-preview-encode",
+  "status": "cleanup_complete",
+  "plan_identity": "cc35fceb35b3074abbb60feec828df3a81a587378336cfbefad466ad701e34aa",
+  "operations": [],
+  "available_bytes_before": 8088354816,
+  "utc": "2026-10-31T00:12:09.266348+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 8088338432,
+  "actual_available_change_bytes": -16384,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Current frozen game16s actual Godot preview; isolated capture settings restored; H264AAC encode and full decode",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "deferred_retirement": [],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

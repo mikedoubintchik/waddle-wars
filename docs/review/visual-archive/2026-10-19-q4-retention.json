@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "completed_utc": "2026-10-19T23:41:39.511057+00:00",
+  "scope": "Q4 verified staging retention; shared full restore and current working evidence retained",
+  "archive_index": {
+    "drive_id": "10Pccbeu8c40SkHYuXd1i1a2nfdClzto8",
+    "sha256": "71d725b16fe364f387d3f32a9c1a83b7b7575545a4a67abb1f549651efc55746",
+    "bytes": 13794705
+  },
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "sha256": "839c700a38a3cd62ffe67c2b46bd22699c63dccbac1849a6f962a4686bc5e113",
+    "bytes": 33549,
+    "raw_readback_verified": true
+  },
+  "preservation_gate": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/preservation-completed-gate.json",
+    "sha256": "5f6f06622fc4af6c60d70ac044660f9db546a117be515d9839b0c2e983df94d4",
+    "bytes": 3573
+  },
+  "retired_roots": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/base-objects",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/new-objects",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/combined-objects",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/studio/site",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/objects",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/delta/bundles",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/rolling",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/verified-readback-zips",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/q1-accepted-source",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/base-metadata"
+  ],
+  "files_retired": 55516,
+  "logical_bytes_retired": 20515629343,
+  "storage": {
+    "status": "retirement_verified",
+    "files": 55516,
+    "logical_bytes": 20515629343,
+    "free_bytes_before": 48502263808,
+    "free_bytes_after": 54694739968,
+    "observed_free_space_increase": 6192476160,
+    "free_gib_after": 50.938446044921875,
+    "note": "Actual filesystem free space; logical bytes include hardlink/APFS duplicates. Metadata/state receipts, current working evidence and shared restore retained."
+  },
+  "full_deletion_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/retention-root-applied.json",
+    "sha256": "e77f40d0afa6395734f5b6cec2596515aa1d59e992acbd81ad26a475564326fd",
+    "bytes": 18205796
+  },
+  "catalogue_validation_after_cleanup": {
+    "current": {
+      "local_links_checked": 1084,
+      "output_hashes_checked": 2006,
+      "missing": [],
+      "localhost_dependencies": [],
+      "external_historical_links": [
+        "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+        "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+        "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+      ],
+      "live_navigation_links": []
+    },
+    "shared": {
+      "local_links_checked": 1392,
+      "output_hashes_checked": 2304,
+      "missing": [],
+      "localhost_dependencies": [],
+      "external_historical_links": [
+        "https://drive.google.com/drive/folders/1Uba5E7FmVBGzmB3gDxwWVRQMIG8hJXA2",
+        "https://drive.google.com/drive/folders/1dBw-3YBdgjMXWm1I4lXVb62PoDtQ10r5",
+        "https://drive.google.com/drive/folders/1tmiP8apbjyU2uPpcpK1jsT6JvNNpyYDW"
+      ],
+      "live_navigation_links": []
+    }
+  },
+  "kept_roots": [
+    "/Users/ninja/Fun/waddle-wars/qa_shots/drive-native-android-delivery-20261014/restored",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees"
+  ],
+  "kept_metadata": "Index/manifest/plan readbacks, upload state, logs, small receipts and restore scripts retained. Unknown/unverified metadata was not deleted. No second full predecessor restore created.",
+  "helper_change": {
+    "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "sha256": "5a441e4bd71d9c38c6f096a500eb8de742a17c637800094994430a01b58cc3fb",
+    "tests_sha256": "8c186250ce4f7951ef86e1c1eced4c4199142c16ec876527e4d3408218b14163",
+    "pass": 19,
+    "fail": 0,
+    "skip": 0,
+    "guards": "Exact indexed whole ZIP raw-readback proof; original path/dependency/gate/pre-unlink guards unchanged"
+  },
+  "source_identity": {
+    "fingerprint": "5536b109a16f9bd2bfca913ced9fdb7d7599eed92fc625747ed9516c06cf0ccc",
+    "files": 1283,
+    "checked_at": "2026-10-19T23:38:11.821130+00:00",
+    "unchanged_from_final_visual_candidate": true
+  },
+  "no_runtime_edits_this_turn": true,
+  "no_chat_or_worktree_retirement": true,
+  "no_live_game_release": true
+}

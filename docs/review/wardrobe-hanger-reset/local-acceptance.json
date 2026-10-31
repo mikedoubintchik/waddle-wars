@@ -1,0 +1,95 @@
+{
+  "assignment": "WW-HANGER-RESET",
+  "revision": "r1",
+  "status": "complete_local_owner_review_pending",
+  "runtime_inventory": "49c0dd92525e8528e823429ea6a66fb1487ef3ea8f153359544ef95e6cfcb80f",
+  "export_source": "b1780bfa9e04c13116b6b23cd31fa90a3a1c84e818e1d0c441c416b38dd936b6",
+  "pck_sha256": "5e632c319f6272db5ee775e760087d15820c863decf6327e47b5782d35771141",
+  "source_file_sha256": "3d85816129d579248c321344f68471888c78ec88d9670372d03433fa23b1a527",
+  "scoped_diff_sha256": "f80378d24cdcf263b2813e3052d6dc5e507d0f3190037f22a7f21664fd0f5206",
+  "changes": [
+    "Hanger minimum size multiplier phone .030 to .042; desktop .047 to .065",
+    "Hanger SVG stroke4 to5",
+    "One imagegen edit of full reference to include real Trying on copy and Reset; original preserved"
+  ],
+  "unchanged": [
+    "Footer dimensions/padding and Reset logic",
+    "Runtime fonts, header, navigation and equipment semantics"
+  ],
+  "checks": {
+    "menu_composition_fidelity": {
+      "pass": 418,
+      "fail": 0,
+      "skip": 0,
+      "log": "qa_shots/wardrobe-hanger-reset/checks/native"
+    },
+    "whitespace": "passed",
+    "export": "passed;741 verified reused imports,0reimports",
+    "capture_validation": {
+      "valid": 66,
+      "errors": 0
+    },
+    "device_or_billing": false,
+    "full_pre_push_gate": false,
+    "visual_review": {
+      "accepted_new": 66,
+      "reused": 68,
+      "pending": 0,
+      "catalogue_pages": 67,
+      "reviews": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-hanger-reset/visual-review.json",
+          "sha256": "b6d2c9a15ee21d14b227a79c35950542179dd40b553b8a92ea1bffbc74f9f63c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-hanger-reset/desktop-review.json",
+          "sha256": "ddfa334bf2b1ae4fb459a28528922ba43e48763b69a2ebc56f2dab56bddb7ab3"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/wardrobe-hanger-reset/phone-review.json",
+          "sha256": "a3a5309ca68ae3a1bdd026590e468ffce18391c98e9e59ba7f6e4768a1f9d5c3"
+        }
+      ]
+    },
+    "design_system": "passed source/asset/evidence pins"
+  },
+  "attempts": [
+    "One runtime candidate;418 scoped assertions passed first run",
+    "One reference imagegen edit; exterior texture rerender disclosed",
+    "wait_threads tool unavailable; specific missing cleanup status recovered via read_thread; no redispatch"
+  ],
+  "comparison": "qa_shots/wardrobe-hanger-reset/comparison/index.html",
+  "reference": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+  "owner_review_pending": true,
+  "deployed": false,
+  "cleanup": {
+    "owned_browser": "closed; emulation cleared",
+    "owned_server": "stopped",
+    "owned_watch": "observed renderer exit and stopped",
+    "current_output": "build/wardrobe-hanger-reset/export",
+    "fallback_warm_seed": "build/nav-wardrobe-insets-20261023/export-final-r2",
+    "shared_native_restore": "build/owner-playtest-fixes-20261023/native-retry-project",
+    "new_unique_media": "retained pending Drive preservation; CURRENT unchanged",
+    "superseded_build_cleanup": {
+      "status": "bounded_cleanup_complete_unknowns_retained",
+      "receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/hanger-batch-cleanup/receipt-r1.json",
+      "receipt_sha256": "a5de83601f8ff53ce631903e047315855fee26771c32c6462de7097220b0b27a",
+      "files_removed": 3040,
+      "logical_bytes_removed": 541212782,
+      "net_available_gain_bytes": 73887744,
+      "free_after_bytes": 12638167040,
+      "threshold_restored": false
+    },
+    "final_available_bytes": 13358317568
+  },
+  "updated_utc": "2026-10-24T05:59:27.772914+00:00",
+  "progress_percent": 100,
+  "completed_at": "2026-10-24T06:02:38.010240+00:00",
+  "known_limits": [
+    "Reference sample hero/items/values differ from beanie preview; imagegen reference slightly rerenders exterior texture.",
+    "Initial generic customize/trails/insufficient captures retain temporary beanie preview; later category/body frames verify idle outfit. No pristine first-load claim.",
+    "Chrome touch simulation; no physical-device, billing or deployment proof.",
+    "New unique screenshots/references/review sheets retained pending Drive preservation."
+  ],
+  "next": "Owner reviews saved comparisons; no new variants/tests or deployment queued."
+}

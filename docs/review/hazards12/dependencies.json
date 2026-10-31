@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "paths": [
+        "scripts/ui/runner_hud.gd",
+        "scripts/runner/runner_reference_ice.gd",
+        "scripts/runner/runner_reference_seal.gd",
+        "scripts/runner/runner_track.gd",
+        "data/art/release_scope.json"
+      ],
+      "routes": [
+        "runner_hud",
+        "runner_ice",
+        "avalanche_pressure_one",
+        "avalanche_pressure_two",
+        "avalanche_pressure_expired"
+      ],
+      "reason": "Exact reviewed hazard mesh/material changes and danger gauge fill/title only. Representative same shared HUD at safe/closing/critical/recovered; real ice and supplemental seal+orthographic art fixtures. Sea geometry, route/collision/movement, menu/pause/results art unchanged. Release scope change only source guard hashes; excluded resources identical. Unknown paths still full catalogue."
+    }
+  ]
+}

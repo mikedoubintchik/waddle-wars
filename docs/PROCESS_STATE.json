@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "policy_revision": 1,
+  "updated_utc": "2026-10-23T23:32:35.945271+00:00",
+  "status": "Nav/wardrobe correction closed; bounded observations recorded in HANDOFFS. Automatic process maintenance remains deferred while continuation paused.",
+  "policy_path": "PROCESS_IMPROVEMENT.md",
+  "active_experiment": null,
+  "completed_delivery_handoffs_observed": 40,
+  "next_routine_review_at_delivery_count": 15,
+  "max_active_experiments": 1,
+  "automatic_review_limit_minutes": 5,
+  "automatic_maintenance_rolling_seven_day_limit_minutes": 15,
+  "automatic_maintenance_events": [
+    {
+      "id": "review-001",
+      "completed_at": "2026-10-19T22:09:31.010541+00:00",
+      "receipt": "review/process-improvement/review-001.json",
+      "measured_decision_interval_seconds": 24.471887,
+      "total_elapsed_seconds": null,
+      "budget_charged_minutes": 5,
+      "result": "No change; no experiment"
+    },
+    {
+      "id": "review-002",
+      "completed_at": "2026-10-19T22:39:53.415071+00:00",
+      "receipt": "review/process-improvement/review-002.json",
+      "measured_decision_interval_seconds": 42.175079,
+      "total_elapsed_seconds": null,
+      "budget_charged_minutes": 5,
+      "result": "No change; no experiment"
+    }
+  ],
+  "last_official_documentation_check": {
+    "observed_at": "2026-10-19T20:43:40.096111+00:00",
+    "purpose": "Owner-requested initial process setup",
+    "sources": [
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices#design-your-eval-process",
+      "https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality#optimization-knobs",
+      "https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality#optional-judge-customer-answer-completeness-and-grounding"
+    ],
+    "next_routine_check_no_earlier_than": "2026-10-26T20:43:40.096111+00:00"
+  },
+  "fixture_set": "review/process-improvement/eval-cases.json",
+  "fixture_evaluation_status": "not run; seed cases only",
+  "observations": [
+    {
+      "id": "OBS-001",
+      "kind": "owner_correction",
+      "issue": "Daily continuation mismatched expected 5\u201330 minute worker completion",
+      "evidence": "Owner rejected once-daily continuation in coordinator chat on October 19",
+      "action": "Owner-directed five-minute heartbeat plus completion-aware handoffs already applied",
+      "measured_benefit": null,
+      "status": "resolved configuration; outcome unmeasured"
+    },
+    {
+      "id": "OBS-002",
+      "kind": "handoff",
+      "assignment": "WW-Q1-BRIEF-r1",
+      "evidence": "review/iteration-20261019/q1-handoff-acceptance.json",
+      "finding": "Accepted without material worker correction; coordinator corrected swipe-versus-tap duration wording",
+      "action": "Preserve distinctions between proposed tests and execution results; no additional process change justified by one handoff",
+      "measured_benefit": null,
+      "status": "recorded"
+    }
+  ],
+  "experiments": [],
+  "unmeasured_metrics": [
+    "Worker duration",
+    "Completion-to-acceptance latency",
+    "Token usage",
+    "Cost",
+    "Productivity gain"
+  ],
+  "next_action": "Routine review eligible by delivery count; do not run while continuation paused. No new experiment or capability check.",
+  "setup_verification": {
+    "completed_at": "2026-10-19T20:44:47.747716+00:00",
+    "status": "complete",
+    "checks": [
+      "25 documentation links resolved",
+      "Six case records and referenced evidence paths validated",
+      "Accepted Q1 artifact SHA-256 matches handoff and receipt",
+      "Heartbeat readback preserves active five-minute cadence and durable state-driven instructions"
+    ],
+    "case_replays_run": 0,
+    "game_runtime_edits": 0
+  },
+  "delivery_ids_counted_since_navigation_fish": [
+    "WW-FISH-IMPLEMENTATION",
+    "WW-GUIDANCE-FIDELITY",
+    "WW-MONETIZATION-STRATEGY",
+    "WW-NAV-FISH-OWNER-PAGE"
+  ],
+  "last_delivery_checkpoint": {
+    "at": "2026-10-23T20:07:35.035811+00:00",
+    "new_delivery_ids": [
+      "WW-20261023-UI-UTILITY-IMPLEMENT",
+      "WW-20261023-UI-MENU-IMPLEMENT",
+      "WW-20261023-UI-COMPARISON-ASSEMBLY"
+    ],
+    "corrections_and_read_only_reviews_counted_again": false,
+    "receipt": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json"
+  },
+  "rollout_delivery_ids_counted": [
+    "WW-20261023-UI-UTILITY-IMPLEMENT",
+    "WW-20261023-UI-MENU-IMPLEMENT",
+    "WW-20261023-UI-COMPARISON-ASSEMBLY"
+  ],
+  "delivery_ids_counted_owner_playtest": [
+    "WW-20261023-PLAYTEST-CHALLENGES",
+    "WW-20261023-PLAYTEST-HUD",
+    "WW-20261023-PLAYTEST-WARDROBE",
+    "WW-20261023-PLAYTEST-COMPARISON",
+    "WW-20261023-PLAYTEST-VISUAL-WARDROBE"
+  ],
+  "challenge_wardrobe_delivery_ids_counted": [
+    "WW-20261023-CHALLENGE-ROWS",
+    "WW-20261023-WARDROBE-FIDELITY",
+    "WW-20261023-CHALLENGE-EXPORT-REUSE"
+  ]
+}

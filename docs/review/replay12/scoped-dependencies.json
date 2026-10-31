@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "description": "Candidate-specific exact-diff consumer review; bound hashes in visual-scope.json. Unknown paths still full catalogue. Not global policy.",
+  "rules": [
+    {
+      "paths": [
+        "scripts/ui/settings_premium.gd"
+      ],
+      "routes": [
+        "settings_gameplay"
+      ],
+      "reason": "Exact live-source diff only gameplay section Replay Tutorial button and its callback."
+    },
+    {
+      "paths": [
+        "scripts/ui/main_menu_premium.gd"
+      ],
+      "routes": [
+        "main_menu"
+      ],
+      "reason": "Exact live-source diff only _refresh_daily_entry text; overlays/account code unchanged."
+    },
+    {
+      "paths": [
+        "scripts/ui/runner_hud.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_game.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_guidance.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_track.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_daily_challenge.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_mission_pacing.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_missions.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "scripts/runner/runner_route_sequences.gd"
+      ],
+      "routes": [
+        "runner_hud"
+      ],
+      "reason": "Current scoped changes affect focused goal HUD; contextual tutorial and Daily environment covered by supplemental captures plus existing valid phone/desktop preview."
+    },
+    {
+      "paths": [
+        "data/web/ui_import_profile.json"
+      ],
+      "routes": [
+        "avalanche_catch",
+        "results",
+        "results_completed"
+      ],
+      "reason": "Exactly two caught backgrounds;599 old entries unchanged. Sole display consumers catch and shared results; Daily variants supplemental."
+    },
+    {
+      "paths": [
+        "data/art/release_scope.json"
+      ],
+      "routes": [],
+      "reason": "Only guarded source hash refreshed; excluded resource set unchanged and built pack verified."
+    }
+  ]
+}

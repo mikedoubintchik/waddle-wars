@@ -1,0 +1,8 @@
+{
+  "build_id": "web-20261026-973f43e1569e",
+  "accepted": true,
+  "utc": "2026-10-26T20:12:09.353413+00:00",
+  "browser": "Chrome",
+  "result": "Main menu rendered; loader absent; zero console errors observed. Normal release package, muted via sound=off URL only.",
+  "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release-r2/challenge-style12/staged-boot.png"
+}

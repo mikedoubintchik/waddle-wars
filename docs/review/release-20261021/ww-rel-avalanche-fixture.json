@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "assignment": "WW-REL-AVALANCHE-FIXTURE-r1",
+  "revision": 1,
+  "status": "fixture_corrected_pending_root_engine_run",
+  "at_utc": "2026-10-21T05:41:56.384147+00:00",
+  "changed_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_readability_test.gd",
+      "sha256": "d3f617136a5212180ff52d51790396b21ade028c0a56415c971208ca03c3cb04"
+    }
+  ],
+  "unchanged_owned_fixture": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tests/runner_mobile_whiteout_test.gd",
+    "sha256": "9b98a1267b10d8ba1d2e067bb67906cef6540fca33633acdb0190a0bf5de3894"
+  },
+  "runtime_changes": false,
+  "accepted_runtime_continuity": {
+    "scripts/runner/runner_chaser.gd": {
+      "sha256": "06d1da0b19b599c330f98fdba6f2b0044292162b01be65a414db8c2b73326e7d",
+      "matches_accepted_owner_correction": true
+    },
+    "scripts/runner/runner_hit_distortion.gd": {
+      "sha256": "724ddab53dcae0c80664d86d6dd17048242d1500957af00f9641c1f401433e74",
+      "matches_accepted_owner_correction": true
+    }
+  },
+  "owner_acceptance_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261019/owner-polish-local-acceptance.json",
+    "sha256": "41376bf1ec9e762a41e435874bbd46bade3353070249c011d6bf3f2484d47942"
+  },
+  "diagnosis": "Only two running_powder_stays_translucent failures at gap4 (desktop/portrait). Old blanket0.70 bound predates owner explicit denser-snow correction. Current chaser/effect exactly accepted source; computed combined alpha at densest overlapping opaque texel0.732475; this is local bottom-snow maximum, not whole-screen haze.",
+  "reference_and_reviewed_originals": [
+    {
+      "orientation": "desktop",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/runner/inrun_v4/runner_hud_desktop_v5.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958"
+      },
+      "reference_role": "Reference shows the base HUD composition only. Snow pressure and its recovery are new gameplay behavior; no exact reference effect is claimed.",
+      "accepted_original": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/originals/desktop/avalanche_pressure_two.jpg",
+        "sha256": "002ffccf846b0e11c8af03de5f1fe1bd7106772d98239be91eb290e4f34d703b"
+      },
+      "original_acceptance_note": "Two-hit edge and bottom snow visibly denser; center hero, approach lane and fish remain visible. Warning and 7 m gauge legible with no UI obstruction."
+    },
+    {
+      "orientation": "mobile",
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/runner/inrun_v4/runner_hud_portrait_v5.png",
+        "sha256": "fb0240ea710601315a788a319c621c32d36b9ee052be1c352b4ff526db03d460"
+      },
+      "reference_role": "Reference shows the base HUD composition only. Snow pressure and its recovery are new gameplay behavior; no exact reference effect is claimed.",
+      "accepted_original": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-polish-20261019/originals/mobile/avalanche_pressure_two.jpg",
+        "sha256": "4c9eba9306e3b28e7b6d3db5a1ab2665f30b071fa688889917d97616c5d5bda7"
+      },
+      "original_acceptance_note": "Second-hit snow has stronger near-bank presence than first-hit state. Hero, center lane, 1-left warning and 7m gauge remain readable; no rectangular snow edge."
+    }
+  ],
+  "numeric_basis": [
+    {
+      "gap": 34.0,
+      "strength": 0.7,
+      "back": 0.168,
+      "front": 0.52808,
+      "local_two_layer_alpha_upper_bound": 0.60736256,
+      "bounded": true
+    },
+    {
+      "gap": 4.0,
+      "strength": 0.8764705882352941,
+      "back": 0.2103529411764706,
+      "front": 0.6612094117647058,
+      "local_two_layer_alpha_upper_bound": 0.7324750084429066,
+      "bounded": true
+    }
+  ],
+  "correction": [
+    "Retain safe-gap envelope0.40\u20130.70; close-gap envelope0.70\u20130.76 reflects accepted stronger bank without allowing full opacity.",
+    "Require near snow stronger than safe-gap snow.",
+    "Advance running motion0.5s at fixed gap and require front/back combined opacity plus side-bank opacity remain steady; no new opacity pulsing.",
+    "Keep crest82\u201394% viewport lower-frame bound, camera-wall exclusion, fatal overlay hidden, bank0.30\u20130.70 bound, danger edge27% ceiling and reduced-motion steady22% ceiling unchanged.",
+    "No mobile_whiteout edits: actual full-suite128/128 passes. Its first-hit haze0.30\u20130.34, second<0.50,15s duration/fade, no clear-frame flash, HUD layer and reduced-motion checks remain unchanged."
+  ],
+  "validation": {
+    "git_diff_check": "pass",
+    "static_guard_preservation": "pass",
+    "independent_numeric_envelope_check": "2/2 pass; not Godot execution",
+    "existing_fullsuite_evidence": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/full-suite-r2.log",
+      "section_sha256": "17313f2618919baa7cf988d09624973f8337d205c718020d846343b0a47db764",
+      "readability_before_correction": "48pass2fail",
+      "mobile_whiteout": "128/128pass",
+      "rear_pressure": "107/107pass",
+      "note": "Parent fullsuite log still active; pin exact relevant lines rather than mutable entire-file hash.",
+      "relevant_lines": [
+        "[runner_readability] PASS adjacent_lane_is_routine_never_announced_before_clear",
+        "[runner_readability] PASS adjacent_lane_is_routine",
+        "[runner_readability] PASS adjacent_lane_is_routine_consumed_once",
+        "[runner_readability] PASS side_brush_is_close_never_announced_before_clear",
+        "[runner_readability] PASS side_brush_is_close",
+        "[runner_readability] PASS side_brush_is_close_consumed_once",
+        "[runner_readability] PASS clear_jump_is_routine_never_announced_before_clear",
+        "[runner_readability] PASS clear_jump_is_routine",
+        "[runner_readability] PASS clear_jump_is_routine_consumed_once",
+        "[runner_readability] PASS tight_jump_is_close_never_announced_before_clear",
+        "[runner_readability] PASS tight_jump_is_close",
+        "[runner_readability] PASS tight_jump_is_close_consumed_once",
+        "[runner_readability] PASS normal_slide_is_routine_never_announced_before_clear",
+        "[runner_readability] PASS normal_slide_is_routine",
+        "[runner_readability] PASS normal_slide_is_routine_consumed_once",
+        "[runner_readability] PASS tight_slide_is_close_never_announced_before_clear",
+        "[runner_readability] PASS tight_slide_is_close",
+        "[runner_readability] PASS tight_slide_is_close_consumed_once",
+        "[runner_readability] PASS overlapping_geometry_is_not_a_miss_never_announced_before_clear",
+        "[runner_readability] PASS overlapping_geometry_is_not_a_miss",
+        "[runner_readability] PASS overlapping_geometry_is_not_a_miss_consumed_once",
+        "[runner_readability] PASS ramp_is_not_a_near_miss_never_announced_before_clear",
+        "[runner_readability] PASS ramp_is_not_a_near_miss",
+        "[runner_readability] PASS ramp_is_not_a_near_miss_consumed_once",
+        "[runner_readability] PASS real_hit_never_becomes_close",
+        "[runner_readability] PASS shielded_contact_never_becomes_close",
+        "[runner_readability] PASS closely_spaced_hazards_do_not_spam",
+        "[runner_readability] PASS suppressed_pass_does_not_arrive_later",
+        "[runner_readability] PASS spawned_or_teleported_behind_is_not_a_miss",
+        "[runner_readability] PASS distant_wall_cannot_cross_camera_(960, 540)_gap34.0",
+        "[runner_readability] PASS running_has_reference_banks_without_fatal_overlay_(960, 540)_gap34.0",
+        "[runner_readability] PASS powder_crest_stays_below_action_(960, 540)_gap34.0",
+        "[runner_readability] PASS running_powder_stays_translucent_(960, 540)_gap34.0",
+        "[runner_readability] PASS distant_wall_cannot_cross_camera_(960, 540)_gap4.0",
+        "[runner_readability] PASS running_has_reference_banks_without_fatal_overlay_(960, 540)_gap4.0",
+        "[runner_readability] PASS powder_crest_stays_below_action_(960, 540)_gap4.0",
+        "[runner_readability] FAIL running_powder_stays_translucent_(960, 540)_gap4.0",
+        "[runner_readability] PASS catch_uses_timed_snow_not_instant_camera_wall_(960, 540)",
+        "[runner_readability] PASS distant_wall_cannot_cross_camera_(540, 960)_gap34.0",
+        "[runner_readability] PASS running_has_reference_banks_without_fatal_overlay_(540, 960)_gap34.0",
+        "[runner_readability] PASS powder_crest_stays_below_action_(540, 960)_gap34.0",
+        "[runner_readability] PASS running_powder_stays_translucent_(540, 960)_gap34.0",
+        "[runner_readability] PASS distant_wall_cannot_cross_camera_(540, 960)_gap4.0",
+        "[runner_readability] PASS running_has_reference_banks_without_fatal_overlay_(540, 960)_gap4.0",
+        "[runner_readability] PASS powder_crest_stays_below_action_(540, 960)_gap4.0",
+        "[runner_readability] FAIL running_powder_stays_translucent_(540, 960)_gap4.0",
+        "[runner_readability] PASS catch_uses_timed_snow_not_instant_camera_wall_(540, 960)",
+        "[runner_readability] PASS worst_danger_edge_wash_capped_below_27_percent",
+        "[runner_readability] PASS urgent_gap_warning_remains_explicit",
+        "[runner_readability] PASS reduced_motion_danger_is_steady_and_low_opacity",
+        "[runner_readability] DONE: 48 passed, 2 failed",
+        "[runner_rear_pressure] 107/107 passed",
+        "[runner_mobile_whiteout] 128/128 passed"
+      ]
+    },
+    "required_next": "Root run tests/runner_readability_test.tscn on corrected fixture in isolated current source. Reuse unchanged mobile_whiteout/rear_pressure passing results; no new capture for tests-only change.",
+    "engine_browser_runs_by_worker": 0
+  },
+  "cleanup": {
+    "processes_started": false,
+    "source_deleted": false,
+    "media_created": false,
+    "ownership_returned": true
+  }
+}

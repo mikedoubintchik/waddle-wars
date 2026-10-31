@@ -1,0 +1,139 @@
+{
+  "task": "WW-REL-ANDROID-EMBED-r1",
+  "reviewer": "/root/release_import/mobile_equipment_review",
+  "completed_at_utc": "2026-10-21T14:13:16.323187+00:00",
+  "status": "implementation_and_mocked_checks_complete_runtime_confirmation_pending",
+  "scope": "Root-authorized optional launcher embedding flag, tests, README and this receipt. No engine/build/device/UI/ADB operations.",
+  "finding": "Android Studio source discovers same-user external emulator registrations and identifies embedded mode from -qt-hide-window. Existing helper lacked embedding flags; optional --embedded now supplies the documented flags without altering default standalone behavior.",
+  "avd": "WaddleWarsPlayBillingQA_20261011",
+  "sdk_emulator_version_context": "36.5.11, supplied by root; not queried or launched in this task",
+  "launch": {
+    "cwd": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+    "argv": [
+      "python3",
+      "tools/dev/android_emulator_driver/launch.py",
+      "--enable-metal-argument-buffers",
+      "--avd",
+      "WaddleWarsPlayBillingQA_20261011",
+      "--embedded"
+    ],
+    "emulator_argv": [
+      "/Users/ninja/Library/Android/sdk/emulator/emulator",
+      "-avd",
+      "WaddleWarsPlayBillingQA_20261011",
+      "-gpu",
+      "host",
+      "-no-snapshot-load",
+      "-no-snapshot-save",
+      "-no-boot-anim",
+      "-no-audio",
+      "-memory",
+      "2048",
+      "-cores",
+      "4",
+      "-qt-hide-window",
+      "-grpc-use-token",
+      "-idle-grpc-timeout",
+      "300"
+    ],
+    "child_environment_only": {
+      "WW_EMULATOR_METAL_ARGUMENT_BUFFERS": "1",
+      "ANDROID_EMUGL_VERBOSE": "1",
+      "DYLD_INSERT_LIBRARIES": "<verified output / LIBRARY from existing launcher>"
+    },
+    "default_unchanged": true,
+    "preconditions": [
+      "Existing emulator stopped normally; launcher still rejects any running emulator.",
+      "Open Studio Running Devices under same macOS user. Root observed Launch in the Running Devices tool window already enabled.",
+      "Keep existing AVD and configured data paths; no wipe, replacement AVD, snapshot restore or global environment edits."
+    ],
+    "security": "Token-authenticated gRPC remains enabled; no unauthenticated service or manual raw-gRPC automation.",
+    "guards_retained": [
+      "explicit workaround opt-in",
+      "existing AVD validation",
+      "per-user launcher lock",
+      "two existing-emulator checks",
+      "reject inherited DYLD_INSERT_LIBRARIES",
+      "build verification before child launch",
+      "process-group signal forwarding",
+      "child exit status preservation"
+    ]
+  },
+  "primary_evidence": [
+    {
+      "url": "https://developer.android.com/studio/run/emulator-commandline",
+      "finding": "Documents the three embedding flags and startup-only option selection."
+    },
+    {
+      "url": "https://developer.android.com/studio/run/emulator-launch-separate-window",
+      "finding": "Documents Settings > Tools > Emulator and the embedded Running Devices preference."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/tools/adt/idea/+/230c5f73deca7c6a8b637212a0367e5327e0d7de/streaming/src/com/android/tools/idea/streaming/emulator/EmulatorId.kt#37",
+      "commit": "230c5f73deca7c6a8b637212a0367e5327e0d7de",
+      "sha256": "89725a0417f6e60591b8050f08655f4021135414a667ec92baa966d430cc6489",
+      "lines": [
+        37,
+        38
+      ],
+      "finding": "isEmbedded is commandLine.contains(-qt-hide-window)."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/tools/adt/idea/+/230c5f73deca7c6a8b637212a0367e5327e0d7de/streaming/src/com/android/tools/idea/streaming/emulator/RunningEmulatorCatalog.kt#307",
+      "commit": "230c5f73deca7c6a8b637212a0367e5327e0d7de",
+      "sha256": "bb49f9e0e8b58978e0425ab10b4446275c8cb35b21ac8ccd9b6133dc21c3bd2a",
+      "relevant_lines": [
+        [
+          307,
+          334
+        ],
+        [
+          431,
+          494
+        ],
+        [
+          597,
+          600
+        ],
+        [
+          671,
+          671
+        ]
+      ],
+      "finding": "Reads live pid_NNNN.ini registrations, including gRPC endpoint/token, AVD identity and command line; connects embedded emulators. macOS registration directory is HOME/Library/Caches/TemporaryItems/avd/running. No launch-parent restriction on discovery/connect."
+    }
+  ],
+  "implementation": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/launch.py",
+      "sha256": "02ce2600cab179478361363487cebab117a138f8d7290c6a1495be4fd799c03e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/test_launch.py",
+      "sha256": "31e622a52687efb6343b22b0cb572e6d4c7c7c906eaf535796fdf12a2ee9b010"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/dev/android_emulator_driver/README.md",
+      "sha256": "39bcd541bc8442cf436ff00bb55b8ac6f420004db133cffe935ba0a5cff1aa51"
+    }
+  ],
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/dev/android_emulator_driver -p test_*.py -v",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "process_starts": "mocked",
+    "coverage": "Enabled and default exact argv; authenticated embedding flags; unchanged no-wipe/host GPU flags; existing-emulator rejection in both modes; child-only environment; existing guards and exit handling.",
+    "diff_check": "git diff --check -- tools/dev/android_emulator_driver/launch.py tools/dev/android_emulator_driver/test_launch.py tools/dev/android_emulator_driver/README.md: exit 0"
+  },
+  "runtime_acceptance_owned_by_root": [
+    "Actual existing AVD visible and operable in Android Studio Running Devices through CUA.",
+    "Actual MoltenVK log confirms descriptor sets use Metal argument buffers.",
+    "Actual game rendering has no shader/resource errors or missing/corrupt graphics."
+  ],
+  "limitations": [
+    "Pinned upstream Studio source supports the discovery mechanism; installed Studio implementation was not inspected or runtime-tested by this agent.",
+    "Local graphics interposer remains an explicit diagnostic workaround for upstream gfxstream behavior; embedding does not convert it into official driver support.",
+    "Source and mocked checks establish launcher correctness only, not game visual/native release acceptance."
+  ]
+}

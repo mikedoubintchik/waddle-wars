@@ -1,0 +1,96 @@
+{
+  "candidate": "990cc7d8093a809fc47e99f312304c812457adf21897f7aa057512297a7004a6",
+  "source_drift": [],
+  "owner_scope": "Finish remaining visual checks; resolve texture dependency and compare only changed screens.",
+  "source_changes": [
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "before": "3a2fbcb181252d6909b106bc8e3d7897dbb0b2ee7fb623fb2440efedbb189bbf",
+      "after": "d6b8e50e25761c147aeb56c81b0a9e63649b12e4737561375222a31446d16c1a"
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "before": "be1e048376fa188678c0a82900f2b8f8d6823fbee261d98eec5f758e4b1666a9",
+      "after": "30bb676fa054e9977d3f89eb959f0955638b28562314aa7d56b2285f5d37c7c9"
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2",
+      "after": "46df7a1853eff03f5b6ef1787b7a3a3ec579a908fb7218640a87659b4c58ed6f"
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "before": "f5dc593890b5ef32e4cebb30e78547626ba8b097561eefc16a4756e94f2d96a7",
+      "after": "9208b76f1486251064c7df610c7365047b2d76506d6a70fe3c4dccd6f6550155"
+    },
+    {
+      "path": "scripts/runner/runner_guidance.gd",
+      "before": "3433af522022713286051478aa9a80c554b5e481e300ae0c1c986b3cd8e64072",
+      "after": "fa63b203b13c61a598fdbb9f3bcb8229a23042af106bab46f1ffaa957bd2baef"
+    },
+    {
+      "path": "scripts/runner/runner_track.gd",
+      "before": "51eb639ebfc312044a0c12334f9a59a60eadc43175d2a31df1f9b784746dbd75",
+      "after": "159ef75e7892bd866017a996eeafa0847ff862632e5bae2daadb5d7ce509d7f6"
+    },
+    {
+      "path": "scripts/runner/runner_daily_challenge.gd",
+      "before": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "after": "ace49c1f212e9d2d6793201f83873106ded8d3301da38811c69452e1ab8912ca"
+    },
+    {
+      "path": "scripts/runner/runner_mission_pacing.gd",
+      "before": "1c680865d820067cc12f6df389aa296bd026459255a71518d725ab9fcba13fff",
+      "after": "4c3b99ec47b0a81f1e9f0f216b13909d49b4ca41bc2c75c84d6056695d26187b"
+    },
+    {
+      "path": "scripts/runner/runner_missions.gd",
+      "before": "ed43ded5c58a61a7d81df55d3194bb91774e6452bc7be624680c3231f49b6cdb",
+      "after": "6b10866f8f41e8d324e57b1360f1176dd5d19296e4a104f069c167246d4bfdbe"
+    },
+    {
+      "path": "scripts/runner/runner_route_sequences.gd",
+      "before": "8072fa86bcca137c7312a794968d41e8b76a90003b5617105df9fa2d7e95e466",
+      "after": "cfac7a68f681c1697b29e840543a574b0bde97fd1eae6d2dfc48beb7cf6db576"
+    },
+    {
+      "path": "data/web/ui_import_profile.json",
+      "before": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874",
+      "after": "9e16caf718f73df776277728e0522db3e269e92b07e8b2be85727419b2a67c29"
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "before": "9444512fe989771dea1ba8b6297e4002b927f56433556e57e952a8de4837edcb",
+      "after": "8fefecdd020063ae5db87abba038d30b496a20c26018747ff337a961d0649efe"
+    }
+  ],
+  "scope": "Case-specific reviewed dependency map, never a permanent blanket exclusion. No runtime edits, rebuild, or behavior-test rerun.",
+  "texture_proof": {
+    "before_sha256": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874",
+    "after_sha256": "9e16caf718f73df776277728e0522db3e269e92b07e8b2be85727419b2a67c29",
+    "prior_rows_equal": 599,
+    "added_paths": [
+      "assets/art/ui/runner/inrun_v5/caught_background_desktop_v5.webp",
+      "assets/art/ui/runner/inrun_v5/caught_background_portrait_v5.webp"
+    ],
+    "consumers": [
+      "runner_chaser final catch illustration",
+      "runner_hud results creation/rotation"
+    ],
+    "independent_review": "/root/asset_cache_review"
+  },
+  "supplemental": [
+    "runner_daily_hud desktop/mobile",
+    "results_daily_failed desktop/mobile",
+    "results_daily_success desktop/mobile",
+    "prior same-candidate tutorial desktop instruction and phone real completion reused"
+  ],
+  "catalogue_routes": [
+    "avalanche_catch",
+    "main_menu",
+    "results",
+    "results_completed",
+    "runner_hud",
+    "settings_gameplay"
+  ]
+}

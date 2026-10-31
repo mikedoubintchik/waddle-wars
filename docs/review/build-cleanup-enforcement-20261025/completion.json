@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "status": "implemented_and_locally_verified",
+  "completed_utc": "2026-10-25T15:40:51.214763+00:00",
+  "problem": "Rules required cleanup but compiler/export entrypoints returned success without running cleanup; fresh candidate-local caches, immutable snapshots and retained untracked QA temporary projects accumulated.",
+  "implementation": {
+    "wrapper": "/Users/ninja/Fun/waddle-wars/tools/storage/build_batch.py",
+    "guide": "/Users/ninja/Fun/waddle-wars/tools/storage/README.md",
+    "cross_checkout_lock": "/Users/ninja/Library/Application Support/WaddleWarsBuildRetention/batch.lock",
+    "state": "/Users/ninja/Library/Application Support/WaddleWarsBuildRetention/state.json",
+    "registered_existing_outputs": 8,
+    "success_requires_cleanup_receipt": true,
+    "pending_cleanup_blocks_next_batch": true,
+    "exact_destination_and_platform_guard": true,
+    "signed_source_worktree_device_protections": true,
+    "no_payload_rehash_on_unchanged_sealed_duplicate": true,
+    "drive_boundary": "Producer-verified preservation gate and fresh provider identity observation; wrapper itself does not call Drive",
+    "qa_retirement": "Fast apply through retire_visual_cache.apply_sealed_batch"
+  },
+  "validation": {
+    "retention_safety_and_real_cli_tests": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "release_tests": {
+      "main": 616,
+      "shop": 651,
+      "analytics": 710,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa_tests": {
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "python": "bundled Python with Pillow; default host interpreter lacked Pillow"
+    },
+    "python_and_shell_syntax": "passed in all three checkouts",
+    "git_diff_check": "passed for changed paths",
+    "independent_review": "Final bounded safety review passed; no unresolved material flaw",
+    "future_real_build": "Not run; no new package or QA media generated solely to validate cleanup tooling"
+  },
+  "preservation": {
+    "existing_user_build_QA_or_release_files_deleted": [],
+    "signed_packages_source_worktrees_device_state_unchanged": true,
+    "signing_material_unchanged": true,
+    "new_drive_uploads": 0,
+    "current_pointer_unchanged": true,
+    "local_backup_or_restore_created": false,
+    "deleted_own_new_helper_bytecode_only": [
+      "/Users/ninja/Fun/waddle-wars/tools/storage/__pycache__/test_build_batch.cpython-314.pyc",
+      "/Users/ninja/Fun/waddle-wars/tools/storage/__pycache__/build_batch.cpython-314.pyc"
+    ]
+  },
+  "space": {
+    "initial_available_bytes": 10764587008,
+    "final_available_bytes": 11557527552,
+    "net_available_change_bytes": 792940544,
+    "attribution": "No claimed artifact-cleanup gain. Other active disk activity accounts for net change; this task prevents future accumulation."
+  },
+  "changed_files": [
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/AGENTS.md",
+      "sha256": "52c0963aebf63e43888cc05b0565625b2363d9936b47c56218d0125d1f309375",
+      "bytes": 14273
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/storage/test_build_batch.py",
+      "sha256": "0e6cf2178329f758a18d4a0325e9c960cdd6bb830de557ba84067de50ceaa5fb",
+      "bytes": 18321
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/storage/build_batch.py",
+      "sha256": "87bdd94693cd22af377cfb9d71e29c8f78426ec9ff49aca719792f0536892658",
+      "bytes": 32472
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/storage/README.md",
+      "sha256": "2b344d99aa8806aab567dd0e46346eef50a0943db8ff66ab2c4d5c17a186a822",
+      "bytes": 10012
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_android_upload.py",
+      "sha256": "16cc76bb8319ba703f0045023ff1f00b2ce670cb49122a11572357fa2d682522",
+      "bytes": 16310
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/native_release.py",
+      "sha256": "7f34233e408df338b50ddcb9c4e9ae64ea2fe70455e0ebbde969f8a03682bd99",
+      "bytes": 26659
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_ios_distribution.py",
+      "sha256": "cea10b41004d196482e610d553bcfeac6bcd36c746447fcf840a8a44d85e521c",
+      "bytes": 24564
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_web_worker.py",
+      "sha256": "ba2ae919cf08a4e924e1701f91778cc1a926571ab8f4a271663474b93c6d4cb8",
+      "bytes": 22527
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/prepare_web_release.py",
+      "sha256": "a7ee4fd42d80ad60bcc48fabf82b3e9871918f7566c6cc0143ccd7a7cf25684c",
+      "bytes": 7699
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_ios_billing.py",
+      "sha256": "03fbaf6ddb90856f70f3600c46aa5b4fa45a42ed2b8c95c2b4f85e8b2dc76123",
+      "bytes": 7532
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_android_integration_qa.py",
+      "sha256": "6979c964642444b9137f2800027a666441d1d0ff9e24ede95f1e97db3cc9b465",
+      "bytes": 18386
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/android_upload_signing.py",
+      "sha256": "81161c06be397e4a7172869a3417a1b72a636f4f171b940c92d12f3fb90dae46",
+      "bytes": 21279
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_android_debug.py",
+      "sha256": "93c8a48d2fc74dea994e9129e1dc31bd2ed35ca8c0044407e9d09e01f25776e7",
+      "bytes": 31609
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/release/build_native.py",
+      "sha256": "8a189065638ce1b57ed0765f1fc885e4a4ee4054c249e7551ab6a137decf7c71",
+      "bytes": 21959
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/qa/gallery_iteration.py",
+      "sha256": "1d840b032b09a7888a321d4262b5fc879eb7cbc40517a01b257fbc4e6f8e42a1",
+      "bytes": 33127
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/qa/runner_day_browser_export.py",
+      "sha256": "82015126699b91ec209feb7d6e442e307cc2a9d3a029640edb36f3737b516c23",
+      "bytes": 6334
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/qa/retire_visual_cache.py",
+      "sha256": "ef04334a1553bc159c605fc1d6325d9e11ab054678afbe47531f851fef788539",
+      "bytes": 9207
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/qa/chrome_reference_export.py",
+      "sha256": "117cdc2cc9b812692c8f337aa0db6918ca2ca000fcee5c3b40f345f2e95d21d3",
+      "bytes": 12785
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/qa/runner_web_perf.py",
+      "sha256": "bf49c240702b13247e1744e8e1cb36de4f08d37031c4bb19ec0878f54b86e3ce",
+      "bytes": 39505
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_frontend_qa.sh",
+      "sha256": "354749d1bb4abd50ce7124a2c637ded09fe7177729a1e45f585f176ccb9017f3",
+      "bytes": 16017
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_runner_capture.sh",
+      "sha256": "d671307aae32655d235a05452649b7eca296a5cf4ae17dcffd4a16d545640983",
+      "bytes": 4961
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_art_gallery.sh",
+      "sha256": "218f070c253fe780ce02bb24bc72e90c788714e77aa8fc24bd25cc2d873a8940",
+      "bytes": 3647
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_dusk_warmup_raster.sh",
+      "sha256": "262f1efd7d914fa8307632b35936f388120e0eda1ad1f72c3910451520478bc4",
+      "bytes": 3461
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_hero_atlas_capture.sh",
+      "sha256": "d922e58481c57e846226887b82b1f6caa6accddf2649341116608dccaacc22b0",
+      "bytes": 8638
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_hero_capture.sh",
+      "sha256": "f9bbdf990a1fa62b46a5cdce459c2752b88dd87a465d8122346d6ae09023b554",
+      "bytes": 11652
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/run_runner_peak_replay.sh",
+      "sha256": "5edee136a02ce05693dd33e7d970b14e13dd7d8f6a900195759ef3c85ab7f1d8",
+      "bytes": 10103
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/tools/deploy_cloudflare.sh",
+      "sha256": "b09bf9d04f7eb956589e6686eb167682aa05625f7ea092c72cd03d4529b92916",
+      "bytes": 4096
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/AGENTS.md",
+      "sha256": "f5d1b4ce0e465a47591ae542ec1c9f67446e594e97708d40694143910bdcfe00",
+      "bytes": 11140
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/test_build_batch.py",
+      "sha256": "0e6cf2178329f758a18d4a0325e9c960cdd6bb830de557ba84067de50ceaa5fb",
+      "bytes": 18321
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/build_batch.py",
+      "sha256": "87bdd94693cd22af377cfb9d71e29c8f78426ec9ff49aca719792f0536892658",
+      "bytes": 32472
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/storage/README.md",
+      "sha256": "2b344d99aa8806aab567dd0e46346eef50a0943db8ff66ab2c4d5c17a186a822",
+      "bytes": 10012
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_upload.py",
+      "sha256": "62ecbd18ff4189dc84ef54db006dd8b278326f878794cd68254089d692a135b7",
+      "bytes": 16171
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/native_release.py",
+      "sha256": "e5dd32d9a54089a23439209e3d614b37a76afab38f582f95e235882324325dc1",
+      "bytes": 27400
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_distribution.py",
+      "sha256": "cea10b41004d196482e610d553bcfeac6bcd36c746447fcf840a8a44d85e521c",
+      "bytes": 24564
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_web_worker.py",
+      "sha256": "ba2ae919cf08a4e924e1701f91778cc1a926571ab8f4a271663474b93c6d4cb8",
+      "bytes": 22527
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/prepare_web_release.py",
+      "sha256": "0cfca2c41ce3af4aa774a73ed9091798b5d52e535c5a2a1e7b863bc996d4b316",
+      "bytes": 8327
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_ios_billing.py",
+      "sha256": "03fbaf6ddb90856f70f3600c46aa5b4fa45a42ed2b8c95c2b4f85e8b2dc76123",
+      "bytes": 7532
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_integration_qa.py",
+      "sha256": "6979c964642444b9137f2800027a666441d1d0ff9e24ede95f1e97db3cc9b465",
+      "bytes": 18386
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/android_upload_signing.py",
+      "sha256": "a6aba478348df80800ff5610bde4f7d72d6ed3942db924f78abf11601e1f8c8b",
+      "bytes": 21956
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_android_debug.py",
+      "sha256": "93c8a48d2fc74dea994e9129e1dc31bd2ed35ca8c0044407e9d09e01f25776e7",
+      "bytes": 31609
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/build_native.py",
+      "sha256": "4e3c90c9bf74afad6750736fcc135ead5018abf5fdcb7ad37a6c4265c170c51a",
+      "bytes": 21784
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/gallery_iteration.py",
+      "sha256": "d33ffd50604d5b26ef2f53ecc0df3a462a49089819dbbe5d6cc664024d033028",
+      "bytes": 34537
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/runner_day_browser_export.py",
+      "sha256": "82015126699b91ec209feb7d6e442e307cc2a9d3a029640edb36f3737b516c23",
+      "bytes": 6334
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/retire_visual_cache.py",
+      "sha256": "ef04334a1553bc159c605fc1d6325d9e11ab054678afbe47531f851fef788539",
+      "bytes": 9207
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/chrome_reference_export.py",
+      "sha256": "4c2b58b473cba57c516a38dd03783ffb5c247233261987757f9531c5126bb5ce",
+      "bytes": 33120
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/qa/runner_web_perf.py",
+      "sha256": "bf49c240702b13247e1744e8e1cb36de4f08d37031c4bb19ec0878f54b86e3ce",
+      "bytes": 39505
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_frontend_qa.sh",
+      "sha256": "5600f0c4499911443cb2be1ac1eb3a3eadd878a80eedb30c32262fd828fc3b9e",
+      "bytes": 16833
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_capture.sh",
+      "sha256": "d671307aae32655d235a05452649b7eca296a5cf4ae17dcffd4a16d545640983",
+      "bytes": 4961
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_art_gallery.sh",
+      "sha256": "218f070c253fe780ce02bb24bc72e90c788714e77aa8fc24bd25cc2d873a8940",
+      "bytes": 3647
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_dusk_warmup_raster.sh",
+      "sha256": "19aeb6a12b57f49c64f1dc787e03fd7aa990a5cbf3ac3a6744eb1feb51c57532",
+      "bytes": 3647
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_atlas_capture.sh",
+      "sha256": "d922e58481c57e846226887b82b1f6caa6accddf2649341116608dccaacc22b0",
+      "bytes": 8638
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_hero_capture.sh",
+      "sha256": "f9bbdf990a1fa62b46a5cdce459c2752b88dd87a465d8122346d6ae09023b554",
+      "bytes": 11652
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_runner_peak_replay.sh",
+      "sha256": "5edee136a02ce05693dd33e7d970b14e13dd7d8f6a900195759ef3c85ab7f1d8",
+      "bytes": 10103
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/deploy_cloudflare.sh",
+      "sha256": "b09bf9d04f7eb956589e6686eb167682aa05625f7ea092c72cd03d4529b92916",
+      "bytes": 4096
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/AGENTS.md",
+      "sha256": "a100e778adb21d2d86f8fba0e03b5593ede03c8848f49d14ac1187dce266a7d1",
+      "bytes": 13720
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/storage/test_build_batch.py",
+      "sha256": "0e6cf2178329f758a18d4a0325e9c960cdd6bb830de557ba84067de50ceaa5fb",
+      "bytes": 18321
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/storage/build_batch.py",
+      "sha256": "87bdd94693cd22af377cfb9d71e29c8f78426ec9ff49aca719792f0536892658",
+      "bytes": 32472
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/storage/README.md",
+      "sha256": "2b344d99aa8806aab567dd0e46346eef50a0943db8ff66ab2c4d5c17a186a822",
+      "bytes": 10012
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_upload.py",
+      "sha256": "38af4742a0984f60e3687ed4bd1e878f4ed853243b5926e933960e9d8d2bbb39",
+      "bytes": 16840
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py",
+      "sha256": "35d195701d8f96d9ea65959875f0f209ff9ac2e535b6794da27858a8908a25f3",
+      "bytes": 36976
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_distribution.py",
+      "sha256": "cea10b41004d196482e610d553bcfeac6bcd36c746447fcf840a8a44d85e521c",
+      "bytes": 24564
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_web_worker.py",
+      "sha256": "ba2ae919cf08a4e924e1701f91778cc1a926571ab8f4a271663474b93c6d4cb8",
+      "bytes": 22527
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py",
+      "sha256": "30d34f150e9078c6e56a9fde90d3185273fd18b6add493358e7aad14ddec914d",
+      "bytes": 11286
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_billing.py",
+      "sha256": "03fbaf6ddb90856f70f3600c46aa5b4fa45a42ed2b8c95c2b4f85e8b2dc76123",
+      "bytes": 7532
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_integration_qa.py",
+      "sha256": "6979c964642444b9137f2800027a666441d1d0ff9e24ede95f1e97db3cc9b465",
+      "bytes": 18386
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py",
+      "sha256": "9572a65c4886c9012a602f999a7e1459799bdd01fc47a46ea5788f6c6d24fe0c",
+      "bytes": 23251
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_android_debug.py",
+      "sha256": "93c8a48d2fc74dea994e9129e1dc31bd2ed35ca8c0044407e9d09e01f25776e7",
+      "bytes": 31609
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_native.py",
+      "sha256": "d0b88cc0fccc411a2bbbd4fd42aa33fd6571550778b095d6c423d7359eb7f485",
+      "bytes": 22253
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/gallery_iteration.py",
+      "sha256": "d33ffd50604d5b26ef2f53ecc0df3a462a49089819dbbe5d6cc664024d033028",
+      "bytes": 34537
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/runner_day_browser_export.py",
+      "sha256": "82015126699b91ec209feb7d6e442e307cc2a9d3a029640edb36f3737b516c23",
+      "bytes": 6334
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/retire_visual_cache.py",
+      "sha256": "ef04334a1553bc159c605fc1d6325d9e11ab054678afbe47531f851fef788539",
+      "bytes": 9207
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/chrome_reference_export.py",
+      "sha256": "4c2b58b473cba57c516a38dd03783ffb5c247233261987757f9531c5126bb5ce",
+      "bytes": 33120
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/qa/runner_web_perf.py",
+      "sha256": "bf49c240702b13247e1744e8e1cb36de4f08d37031c4bb19ec0878f54b86e3ce",
+      "bytes": 39505
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_frontend_qa.sh",
+      "sha256": "5600f0c4499911443cb2be1ac1eb3a3eadd878a80eedb30c32262fd828fc3b9e",
+      "bytes": 16833
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_runner_capture.sh",
+      "sha256": "d671307aae32655d235a05452649b7eca296a5cf4ae17dcffd4a16d545640983",
+      "bytes": 4961
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_art_gallery.sh",
+      "sha256": "218f070c253fe780ce02bb24bc72e90c788714e77aa8fc24bd25cc2d873a8940",
+      "bytes": 3647
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/run_hero_capture.sh",
+      "sha256": "f9bbdf990a1fa62b46a5cdce459c2752b88dd87a465d8122346d6ae09023b554",
+      "bytes": 11652
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/deploy_cloudflare.sh",
+      "sha256": "a58252919aa5e633787e5b64554c6700ee0cb9e9fc28c5d5c03286c1c976f8ce",
+      "bytes": 4365
+    }
+  ]
+}

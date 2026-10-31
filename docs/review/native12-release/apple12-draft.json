@@ -1,0 +1,586 @@
+{
+  "assignment": "WW12-STORE-PREFLIGHT r2",
+  "checked_utc": "2026-10-30T23:40:49Z",
+  "promo_length": 161,
+  "versions_before": {
+    "data": [
+      {
+        "type": "appStoreVersions",
+        "id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+        "attributes": {
+          "platform": "IOS",
+          "versionString": "1.1.0",
+          "appStoreState": "READY_FOR_SALE",
+          "appVersionState": "READY_FOR_DISTRIBUTION",
+          "copyright": "2026 Ninja Consulting LLC",
+          "reviewType": "APP_STORE",
+          "releaseType": "MANUAL",
+          "earliestReleaseDate": null,
+          "usesIdfa": null,
+          "downloadable": true,
+          "createdDate": "2026-10-24T17:40:40-07:00"
+        },
+        "relationships": {
+          "appStoreVersionLocalizations": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreVersionLocalizations",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionLocalizations"
+            }
+          },
+          "build": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/build",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/build"
+            }
+          },
+          "appStoreVersionPhasedRelease": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreVersionPhasedRelease",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionPhasedRelease"
+            }
+          },
+          "gameCenterAppVersion": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/gameCenterAppVersion",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/gameCenterAppVersion"
+            }
+          },
+          "routingAppCoverage": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/routingAppCoverage",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/routingAppCoverage"
+            }
+          },
+          "appStoreReviewDetail": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreReviewDetail",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreReviewDetail"
+            }
+          },
+          "appStoreVersionSubmission": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreVersionSubmission",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionSubmission"
+            }
+          },
+          "appClipDefaultExperience": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appClipDefaultExperience",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appClipDefaultExperience"
+            }
+          },
+          "appStoreVersionExperiments": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreVersionExperiments",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionExperiments"
+            }
+          },
+          "appStoreVersionExperimentsV2": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/appStoreVersionExperimentsV2",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionExperimentsV2"
+            }
+          },
+          "customerReviews": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/customerReviews",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/customerReviews"
+            }
+          },
+          "alternativeDistributionPackage": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/relationships/alternativeDistributionPackage",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/alternativeDistributionPackage"
+            }
+          }
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff"
+        }
+      },
+      {
+        "type": "appStoreVersions",
+        "id": "a6d22bde-8385-421c-b573-b0c91a898e8e",
+        "attributes": {
+          "platform": "IOS",
+          "versionString": "1.0",
+          "appStoreState": "READY_FOR_SALE",
+          "appVersionState": "READY_FOR_DISTRIBUTION",
+          "copyright": "2026 Ninja Consulting LLC",
+          "reviewType": "APP_STORE",
+          "releaseType": "AFTER_APPROVAL",
+          "earliestReleaseDate": null,
+          "usesIdfa": null,
+          "downloadable": true,
+          "createdDate": "2026-10-01T22:23:14-07:00"
+        },
+        "relationships": {
+          "appStoreVersionLocalizations": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreVersionLocalizations",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreVersionLocalizations"
+            }
+          },
+          "build": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/build",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/build"
+            }
+          },
+          "appStoreVersionPhasedRelease": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreVersionPhasedRelease",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreVersionPhasedRelease"
+            }
+          },
+          "gameCenterAppVersion": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/gameCenterAppVersion",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/gameCenterAppVersion"
+            }
+          },
+          "routingAppCoverage": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/routingAppCoverage",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/routingAppCoverage"
+            }
+          },
+          "appStoreReviewDetail": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreReviewDetail",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreReviewDetail"
+            }
+          },
+          "appStoreVersionSubmission": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreVersionSubmission",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreVersionSubmission"
+            }
+          },
+          "appClipDefaultExperience": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appClipDefaultExperience",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appClipDefaultExperience"
+            }
+          },
+          "appStoreVersionExperiments": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreVersionExperiments",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreVersionExperiments"
+            }
+          },
+          "appStoreVersionExperimentsV2": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/appStoreVersionExperimentsV2",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/appStoreVersionExperimentsV2"
+            }
+          },
+          "customerReviews": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/customerReviews",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/customerReviews"
+            }
+          },
+          "alternativeDistributionPackage": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/relationships/alternativeDistributionPackage",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e/alternativeDistributionPackage"
+            }
+          }
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a6d22bde-8385-421c-b573-b0c91a898e8e"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/apps/6818416048/appStoreVersions?limit=20"
+    },
+    "meta": {
+      "paging": {
+        "total": 2,
+        "limit": 20
+      }
+    }
+  },
+  "create_payload": {
+    "data": {
+      "type": "appStoreVersions",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.2.0",
+        "releaseType": "AFTER_APPROVAL"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "type": "apps",
+            "id": "6818416048"
+          }
+        }
+      }
+    }
+  },
+  "create_response": {
+    "data": {
+      "type": "appStoreVersions",
+      "id": "df4d48d6-e9af-43e5-993a-4dd1f9aa6054",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.2.0",
+        "appStoreState": "PREPARE_FOR_SUBMISSION",
+        "appVersionState": "PREPARE_FOR_SUBMISSION",
+        "copyright": "2026 Ninja Consulting LLC",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-30T16:40:52.092564311-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions"
+    }
+  },
+  "version_id": "df4d48d6-e9af-43e5-993a-4dd1f9aa6054",
+  "localizations_before": {
+    "data": [
+      {
+        "type": "appStoreVersionLocalizations",
+        "id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+        "attributes": {
+          "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+          "locale": "en-US",
+          "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+          "marketingUrl": "https://waddlewars.io/",
+          "promotionalText": null,
+          "supportUrl": "https://waddlewars.io/native/support.html",
+          "whatsNew": null
+        },
+        "relationships": {
+          "appScreenshotSets": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appScreenshotSets",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appScreenshotSets"
+            }
+          },
+          "appPreviewSets": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appPreviewSets",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appPreviewSets"
+            }
+          },
+          "searchKeywords": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/searchKeywords",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/searchKeywords"
+            }
+          },
+          "placements": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/placements",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/placements"
+            }
+          }
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionLocalizations"
+    },
+    "meta": {
+      "paging": {
+        "total": 1,
+        "limit": 50
+      }
+    }
+  },
+  "localization_id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+  "metadata_patch": {
+    "data": {
+      "type": "appStoreVersionLocalizations",
+      "id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+      "attributes": {
+        "whatsNew": "A fresh look for your next run! Explore updated ice, snowy scenery, obstacles and animated power-ups. A clearer Avalanche Danger meter helps you read the chase. Learn lane changes, jumps and slides with contextual practice, and take on refreshed Daily Trail routes and challenge pacing.",
+        "promotionalText": "Outrun the avalanche through refreshed icy scenery. Learn the moves with contextual practice, watch the Avalanche Danger meter, and return for a new Daily Trail."
+      }
+    }
+  },
+  "metadata_patch_response": {
+    "data": {
+      "type": "appStoreVersionLocalizations",
+      "id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+      "attributes": {
+        "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+        "locale": "en-US",
+        "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+        "marketingUrl": "https://waddlewars.io/",
+        "promotionalText": "Outrun the avalanche through refreshed icy scenery. Learn the moves with contextual practice, watch the Avalanche Danger meter, and return for a new Daily Trail.",
+        "supportUrl": "https://waddlewars.io/native/support.html",
+        "whatsNew": "A fresh look for your next run! Explore updated ice, snowy scenery, obstacles and animated power-ups. A clearer Avalanche Danger meter helps you read the chase. Learn lane changes, jumps and slides with contextual practice, and take on refreshed Daily Trail routes and challenge pacing."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f"
+    }
+  },
+  "version_readback": {
+    "data": {
+      "type": "appStoreVersions",
+      "id": "df4d48d6-e9af-43e5-993a-4dd1f9aa6054",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.2.0",
+        "appStoreState": "PREPARE_FOR_SUBMISSION",
+        "appVersionState": "PREPARE_FOR_SUBMISSION",
+        "copyright": "2026 Ninja Consulting LLC",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-30T16:40:52-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/df4d48d6-e9af-43e5-993a-4dd1f9aa6054"
+    }
+  },
+  "localization_readback": {
+    "data": {
+      "type": "appStoreVersionLocalizations",
+      "id": "24508c99-3d35-4362-a5a5-e767c7399d2f",
+      "attributes": {
+        "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+        "locale": "en-US",
+        "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+        "marketingUrl": "https://waddlewars.io/",
+        "promotionalText": "Outrun the avalanche through refreshed icy scenery. Learn the moves with contextual practice, watch the Avalanche Danger meter, and return for a new Daily Trail.",
+        "supportUrl": "https://waddlewars.io/native/support.html",
+        "whatsNew": "A fresh look for your next run! Explore updated ice, snowy scenery, obstacles and animated power-ups. A clearer Avalanche Danger meter helps you read the chase. Learn lane changes, jumps and slides with contextual practice, and take on refreshed Daily Trail routes and challenge pacing."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/24508c99-3d35-4362-a5a5-e767c7399d2f"
+    }
+  },
+  "no_build_attached_or_review_submitted": true,
+  "other_localization_attributes_preserved": true,
+  "verified": true
+}

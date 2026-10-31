@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "batch_id": "native12-ios-b52-archive",
+  "status": "cleanup_complete",
+  "plan_identity": "3e2b480d4f6aa93b8c2e7ebd49a26e1353bb3ba0aea709c94a6c5d455fad83f7",
+  "operations": [],
+  "available_bytes_before": 6952640512,
+  "utc": "2026-10-31T00:06:58.906118+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 6952632320,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Frozen graphics-only1.2.0 build52; existing signing; complete package/verification. Owner one-time retain50/51 exception linked.",
+  "current": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-graphics12-b52"
+  ],
+  "fallback": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51"
+  ],
+  "deferred_retirement": [
+    {
+      "root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+      "reason": "Owner-approved one-time build52 retention deferral",
+      "authorization": "/Users/ninja/Fun/waddle-wars/docs/review/native12-release/retention-exception-archive.json",
+      "authorization_sha256": "5a79dccdba0880efa27ccd1e333e46bb0c33e59d37f4d42bb0e853f7ae684652"
+    }
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

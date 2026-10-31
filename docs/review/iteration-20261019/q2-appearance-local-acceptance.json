@@ -1,0 +1,32 @@
+{
+  "assignment": "WW-Q2-FOUNDER-APPEARANCE-r1",
+  "accepted_at": "2026-10-19T22:35:23.585119+00:00",
+  "status": "local implementation accepted; visual/owner/device gates pending",
+  "source_sha256": {
+    "tools/qa/founder_candidate.gd": "09fc951084258a85bb270debb7a3aa1775514907331306296e14283c1271c651",
+    "art_src/commerce/founder_candidate_v1.json": "bf1cc5c474c03b931534cded3bf43c0775b5995f3b017f06c5a4780a123f52ef",
+    "tests/founder_candidate_test.gd": "e68f22aa276a072f04a4cc87a4ea1aa0562cf5ecfd51f5fd6acbd8e103ec1ebf",
+    "tests/founder_candidate_test.tscn": "56b4d4f1be5bf24aceb0bb89ec546840c3eb65d78d92927bae47f2a0eff77b27"
+  },
+  "checks": {
+    "passed": 83,
+    "failed": 0,
+    "skipped": 0,
+    "engine_errors": 0,
+    "method": "Actual isolated Godot resources/player actions, per-bone gait/physics/save/resource restoration, effective import policy checks"
+  },
+  "log": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/founder-commerce-20261019/founder-contract-attempt-5.log",
+    "sha256": "5bb26bb01d0ccc141c911f4e6f03b2a764fef7163df10b4e754974d08a18c421",
+    "overall_exit": 1,
+    "why": "Separate host preview5fail; own appearance case PASS"
+  },
+  "pending": [
+    "Actual browser stills/motion/wardrobe view",
+    "Owner motion approval",
+    "Front/catch fidelity unresolved",
+    "Physical phone evidence",
+    "Production art/catalog/entitlement integration gated"
+  ],
+  "cleanup": "Lease released, isolated temp project/profiles absent; original logs/source retained"
+}

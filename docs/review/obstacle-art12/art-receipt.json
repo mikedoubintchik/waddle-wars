@@ -1,0 +1,11 @@
+{
+  "reference": "/Users/ninja/Fun/waddle-wars/docs/design-references/world-pickups-20261028/world-reference-v1.png",
+  "generated_original": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-281df624-6f0d-487b-bdb7-c10584c54479.png",
+  "asset": "assets/art/runner/world_pickups/obstacle_objects_v3.png",
+  "sha256": "4e13b3c9bb32ff768c13e5553d9565ec3f1fb2aea2a6672fecae8f67e8a91f79",
+  "method": "Imagegen transparent reference-derived object atlas; original copied unchanged. UV cropping/assembly in renderer. No image-edit postprocessing.",
+  "dimensions": [
+    1774,
+    887
+  ]
+}

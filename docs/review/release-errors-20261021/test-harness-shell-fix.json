@@ -1,0 +1,204 @@
+{
+  "assignment_id": "WW-REL-SHELL-HARNESS",
+  "revision": 1,
+  "status": "minimal_bash3_optional_array_fix_verified_no_engine_runs",
+  "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/run_tests.sh",
+  "bash": "/bin/bash GNU bash3.2.57(1)-release arm64-apple-darwin25",
+  "source_before_sha256": "f68652c5a4f408e4e5fc4f6659dd49a863c8ff476be4979fbe290f86a8cdf02b",
+  "source_after_sha256": "8d051d41e3cded0952151ad987bbda7d36b474115bddced20751d09acbe56052",
+  "diagnosis": "set -u treats empty Bash3.2 arrays as unset. Original WW_GODOT_DIAGNOSTICS expansion aborted before run_test_process; after enabling verbose, empty fixture_args also failed; window mode empty display_mode also failed.",
+  "original_failure_reproductions": [
+    {
+      "case": "headless_no_verbose",
+      "exit": 127,
+      "stderr": "/bin/bash: line 7: WW_GODOT_DIAGNOSTICS[@]: unbound variable",
+      "stdout": ""
+    },
+    {
+      "case": "headless_verbose",
+      "exit": 127,
+      "stderr": "/bin/bash: line 7: fixture_args[@]: unbound variable",
+      "stdout": ""
+    },
+    {
+      "case": "window_verbose",
+      "exit": 127,
+      "stderr": "/bin/bash: line 7: display_mode[@]: unbound variable",
+      "stdout": ""
+    }
+  ],
+  "change": "Only three optional argument-array expansions now use ${array[@]+\"${array[@]}\"}; populated arrays retain exact quoted elements, empty arrays contribute zero arguments. Test bodies, labels, filters, timeout, verbose behavior, logging, pipefail and gate decisions unchanged.",
+  "checks": {
+    "actual_old_reproductions": 3,
+    "expected_old_exit": 127,
+    "new_actual_bash_argument_cases": [
+      {
+        "window": false,
+        "verbose": false,
+        "fixture_args": false,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--headless",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": false,
+        "verbose": false,
+        "fixture_args": true,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--headless",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces",
+          "--",
+          "renderer=mobile with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": false,
+        "verbose": true,
+        "fixture_args": false,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--headless",
+          "--verbose",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": false,
+        "verbose": true,
+        "fixture_args": true,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--headless",
+          "--verbose",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces",
+          "--",
+          "renderer=mobile with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": true,
+        "verbose": false,
+        "fixture_args": false,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": true,
+        "verbose": false,
+        "fixture_args": true,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces",
+          "--",
+          "renderer=mobile with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": true,
+        "verbose": true,
+        "fixture_args": false,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--verbose",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces"
+        ],
+        "pass": true
+      },
+      {
+        "window": true,
+        "verbose": true,
+        "fixture_args": true,
+        "exit": 0,
+        "argv": [
+          "0",
+          "/fake/Godot executable",
+          "--verbose",
+          "--path",
+          "/fake/isolated project",
+          "--log-file",
+          "/fake/case log",
+          "--scene",
+          "res://tests/example scene.tscn",
+          "argument with spaces",
+          "--",
+          "renderer=mobile with spaces"
+        ],
+        "pass": true
+      }
+    ],
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "bash_syntax": true,
+    "engine_executions": 0
+  },
+  "previous_suite_disposition": "Coordinator game-gates-r1: serial import and4host groups passed;148engine cases were not launched due shell failure. These are unverified game checks, not148game failures.",
+  "ownership": "Returned run_tests.sh. Root reruns affected engine union after isolated-project integration; no runtime/import/build/testsource edits, cleanup or remote calls."
+}

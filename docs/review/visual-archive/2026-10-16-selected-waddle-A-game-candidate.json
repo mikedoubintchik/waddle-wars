@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-10-17T01:07:52.826221+00:00",
+  "status": "selected_A_integrated_awaiting_in_game_visual_approval",
+  "user_reference_selection": "A / Draft 3",
+  "selection_quote": "no, B is stuttery. let's just go with A",
+  "reference_user_approved": true,
+  "in_game_user_approved": false,
+  "deployed": false,
+  "runtime_worktree": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "review_url": "http://127.0.0.1:60254/penguin-waddle-a-20261017/index.html",
+  "changes": [
+    "Exact selected Draft 3 sampled poses loaded by shared ReviewedPenguinGait AnimationPlayer path.",
+    "Original Emperor GLB/materials, jump and three-cycle slide legs unchanged.",
+    "Added reproducible small pose resource and bake recipe; no gallery images added to Git."
+  ],
+  "verification": {
+    "checks_passed": 877,
+    "checks_failed": 0,
+    "suites": 6,
+    "reference_frames_verified": 36,
+    "maximum_skin_error_metres": 4.5e-07,
+    "full_render_scale": 1,
+    "desktop_stills": 3,
+    "touch_stills": 3,
+    "touch_logical_viewport": [
+      800,
+      1733
+    ],
+    "valid_gameplay_videos": 3,
+    "browser_playback_speeds_verified": [
+      1,
+      2,
+      3
+    ],
+    "default_review": "Phone viewport waddle, 1x playback, 2x presentation focus",
+    "studio_links_verified": 1412,
+    "studio_hashes_verified": 2346
+  },
+  "source_sha256": {
+    "scripts/characters/reviewed_penguin_gait.gd": "e0987547b982bcea17aac6f7bf893a99895639bf8860d75f10f09b314d690238",
+    "data/art/runner_penguin_waddle_v3.tres": "aea5281e7761173f7bfd3e0808a14b7e73e86a6ca3949bc8b10e9f3fca6d11cc",
+    "tools/art/bake_reviewed_penguin_waddle_v3.py": "21ee5f271a8cd89332c98f785d4205b7a1b90c0bbbcb036122730ddc6e3dcebe",
+    "tests/reviewed_penguin_gait_test.gd": "57f9c95fbc06077613e1f011f9b44e9d35ab3dfa141abed6197cda915e214c72",
+    "tests/fixtures/reviewed_waddle_v3/approved_poses.json": "ce333f0696da195108cec8df8c42abb47a76b17e1476b1b4b1d6f1c98e8ca521",
+    "assets/art/characters/runner_penguin_v1.glb": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2"
+  },
+  "evidence_sha256": {
+    "validation/focused-validation.json": "f07d1ff553344c0b6575bc3ca63cf0c850572d19c8596e34e8634bb8a6c103a1",
+    "final-media-manifest.json": "cc044d72d20df38476f4724297d13ea18f4f0f61567fc6c3f349ac58caa6ee20",
+    "validation/studio-final-validation.json": "8445cc812a0c9b7fda199dffc6285c54da63f3689eeecec080d6bcab791802a9",
+    "evidence/studio-review.jpg": "c6d5747cc9dd0b704dfc41a93081ea63f6bfbde21d48b42559d1dc8d8e09ec3e",
+    "web-export-v2/build.json": "55baccc4525aaef2b4066576238ad65b784bf38f5d53e70f7158ce731076fb9f",
+    "studio/site/provenance/build-receipt.json": "a6f4511e48933880f898f0d4c395b7834a33cc001fabb485d81ed443510858d8"
+  },
+  "limits": [
+    "Desktop waddle motion recording rejected for capture cadence; replacement recorder produced zero video frames. Both preserved; no desktop motion-performance approval claimed.",
+    "Phone viewport in Chrome is not a physical phone or native build test.",
+    "Inherited full 67-page catalogue retains134pending views; full-gallery publication remains blocked.",
+    "New candidate and reference media remain local; not newly uploaded to Google Drive. Keep all originals until verified archive."
+  ],
+  "preservation": "All earlier drafts, rejected captures, source recipes and historical Studio retained. Existing Drive CURRENT unchanged."
+}

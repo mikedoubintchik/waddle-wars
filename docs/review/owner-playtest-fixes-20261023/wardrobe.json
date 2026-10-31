@@ -1,0 +1,165 @@
+{
+  "assignment_id": "WW-20261023-PLAYTEST-WARDROBE",
+  "revision": "r2",
+  "worker": "/root/playtest_wardrobe",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "status": "implemented_pending_coordinator_batch",
+  "recorded_at": "2026-10-23T21:10:45.200212+00:00",
+  "turn_start_runtime_identity": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "owned_file_set_sha256": "2007b739da8451983cf2b32cf86aa380d43574432a13042a801a7fbfd3641ab0",
+  "files": {
+    "scripts/ui/customize_premium.gd": {
+      "before_sha256": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac",
+      "after_sha256": "dbb227d30ce5aeb3e44047d4b23c7baec1821c5eceb7cfef9423cc856e2ce220"
+    },
+    "scripts/characters/penguin_visual.gd": {
+      "before_sha256": "f4868850f614f3ed7c1e46bca256f4869fe57232c517f80e849276c69735c68e",
+      "after_sha256": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca"
+    },
+    "scripts/characters/reviewed_penguin_variants.gd": {
+      "before_sha256": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+      "after_sha256": "8ff3630fd82f1444f1de6ae2975baa74591ce98c2400fd0b4f4ccfb938ecb903"
+    },
+    "tests/wardrobe_preview_flow_test.gd": {
+      "before_sha256": "8a0d19418b4294f7340f4edb8665e400521bcc1670c10fad9804c44195a77ecd",
+      "after_sha256": "4dfd93cc1c839cb614f29a44e1048bd797c84f76de38cfa235bf6f1018e880e1"
+    },
+    "tests/menu_composition_fidelity_test.gd": {
+      "before_sha256": "d911abaee2c15cf155f10e01f3aff507ae17ed934953a9ca699b3148583fe437",
+      "after_sha256": "83599898586e1788240cac24648e21f23ef047b72bb1d4fbf53c461e9008bebc"
+    },
+    "tests/reviewed_penguin_variants_test.gd": {
+      "before_sha256": "8b9cb036c4288e45153e72ad54ef3db5516c8b4604ce887d5b798e45cd1bdd3a",
+      "after_sha256": "950d35aed2b2c70d91d718c9759dc6516c1db4e88271adb8235b3dc476f45e5f"
+    },
+    "tests/reviewed_runner_penguin_test.gd": {
+      "before_sha256": "d28f983c4b6bf0b4fdb41e9af205d75b24ba24b72976ffe7e717eb8697ee7529",
+      "after_sha256": "e7903d9e257299a83d0e14ebff1d57a32a2b4818b189937b74f1b5a00df584a3"
+    }
+  },
+  "issues": {
+    "5": {
+      "cause": "Initial wrapped Label minimum read before column width settled fed back into card custom minimum; centered VBox left giant blank top. Existing composition fixture switched category before inspection, masking fresh-open state.",
+      "change": "Card height measured from assigned width and actual text; portrait starts at top inset; fresh-navigation regression before any category changes; equipping/buying relayout applies same width rules."
+    },
+    "6": {
+      "cause": "Per-item save instruction existed only in tooltip; generic Equip and selected rim could imply outfit-wide save.",
+      "change": "Visible EQUIP EACH ITEM TO KEEP IT footer, named slot action, accurate TRYING ON vs EQUIPPED card state; explicit accessible per-item save explanation. Actual purchase/equip semantics and saved IDs unchanged."
+    },
+    "7": {
+      "cause": "Visible status used TRY-ON.",
+      "change": "Visible status and owned selected badge now TRYING ON; insufficient-fish message also uses trying on."
+    },
+    "8": {
+      "cause": "ReviewedRunnerPenguin only admitted four of eight catalog species; Adelie/Gentoo/Chinstrap/King silently used old procedural gameplay body.",
+      "change": "All eight species admitted. Four missing species use reference-backed plumage on unchanged reviewed body/rig/clips: Adelie dark plumage without gold; Gentoo crown band; Chinstrap face wrap/strap; King orange ear/throat. Original atlas/material/maps unchanged; per-instance albedo override and two-entry new-species texture LRU.",
+      "scope": "Normal rear/rear-quarter runner gameplay. Existing front/catch/race presentation remains unchanged: reviewed GLB has no finished front-face, bill or eyes."
+    }
+  },
+  "reference_assets": {
+    "assets/art/ui/wardrobe_outfits_v1/body_adelie__none__none__none.webp": {
+      "sha256": "790027b8c4eb1c31cdbabab4a28f90a77e4a33570dba1c6f69d33b08257873a7",
+      "bytes": 53918
+    },
+    "assets/art/ui/wardrobe_outfits_v1/body_gentoo__none__none__none.webp": {
+      "sha256": "dfa3df623694c1b4f129ffdb322047c6d4fb05f4ecc8eae5e3fff319d71924d3",
+      "bytes": 53574
+    },
+    "assets/art/ui/wardrobe_outfits_v1/body_chinstrap__none__none__none.webp": {
+      "sha256": "7e30d6c880c883d38ab13b2aa320c09b1ace3147822825ff040c317ee4cf7f01",
+      "bytes": 54916
+    },
+    "assets/art/ui/wardrobe_outfits_v1/body_midnight__none__none__none.webp": {
+      "sha256": "b4ca1faf3b42104ac1b8cd71f5f091184ac585b80f72f60cbc493c6015e66f45",
+      "bytes": 57094
+    }
+  },
+  "species_reference_mapping": {
+    "adelie": "assets/art/ui/wardrobe_outfits_v1/body_adelie__none__none__none.webp",
+    "gentoo": "assets/art/ui/wardrobe_outfits_v1/body_gentoo__none__none__none.webp",
+    "chinstrap": "assets/art/ui/wardrobe_outfits_v1/body_chinstrap__none__none__none.webp",
+    "king": "assets/art/ui/wardrobe_outfits_v1/body_midnight__none__none__none.webp"
+  },
+  "unchanged_model": {
+    "path": "assets/art/characters/runner_penguin_v1.glb",
+    "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+    "expected_sha256_verified": true
+  },
+  "checks_run": [
+    {
+      "name": "git diff --check for seven owned changed files",
+      "exit_code": 0
+    },
+    {
+      "name": "existing reviewed GLB matches pinned immutable SHA256",
+      "passed": true
+    },
+    {
+      "name": "four exact existing species references present and hashed",
+      "passed": true
+    }
+  ],
+  "checks_not_run": [
+    "Worker did not run engine/import/export/browser; coordinator reported r1 cases recorded separately",
+    "r2 focused variants engine retry pending"
+  ],
+  "required_root_suites": [
+    "wardrobe_preview_flow_test",
+    "menu_composition_fidelity_test",
+    "reviewed_penguin_variants_test",
+    "reviewed_runner_penguin_test"
+  ],
+  "required_root_visuals": [
+    "Penguins normal first navigation without _select_category helper; 360x780/430x932/1280x720",
+    "Body and accessory selected: Trying On, named Equip and visible per-item instruction",
+    "Ordinary equip then run each of Adelie/Gentoo/Chinstrap/King; rear/rear-quarter comparison against exact species wardrobe art",
+    "Existing Emperor/LittleBlue/Rockhopper/Macaroni continuity; normal jump/slide still same reviewed rig"
+  ],
+  "limits": [
+    "No engine or visual validation claimed; coordinator owns one final batch.",
+    "Front/catch remains separate existing renderer gap; not hidden or claimed complete.",
+    "Species recipes preserve modern base silhouette and source animation; no new species silhouette, face geometry, or newly generated art.",
+    "New species cache retains at most two 1024px mipmapped albedo textures (~10.7 MiB); active material references can outlive eviction. Existing Little Blue cache unchanged."
+  ],
+  "cleanup": {
+    "created_large_outputs": false,
+    "deleted_paths": [],
+    "preserved": [
+      "dirty source",
+      "all source assets",
+      "existing QA originals",
+      "saved loadouts/ownership"
+    ],
+    "batch_cleanup_owner": "coordinator"
+  },
+  "handoff": "Freeze owned changes; root runs batched validation and final full-page/reference comparisons. No publication.",
+  "previous_owned_file_set_sha256": "a4a1d2d9d4f4dc10675b9f1a9c987dffc5dbec4a73a7723cdb5c0258dd35c34d",
+  "corrections": [
+    {
+      "revision": "r2",
+      "scope": [
+        "tests/reviewed_penguin_variants_test.gd"
+      ],
+      "cause": "Fixture normalized imported Texture.get_image() in place after recording source bytes; dummy rendering may expose shared Image. Protected-region comparison mixed normalized base image with mipmapped variant image. Production implementation already duplicates before edits.",
+      "fix": "Normalize detached Image copies for both pixel operands; separately retain raw source-byte immutability and original variant mipmap assertions. Add explicit fixture-preparation immutability assertion.",
+      "new_checks": "Coordinator focused retry pending; worker ran only git diff --check.",
+      "coordinator_source_correction": "Coordinator separately added missing GuidanceArt preload to customize_premium.gd; final receipt hashes include that correction."
+    }
+  ],
+  "coordinator_reported_validation": {
+    "evidence": "qa_shots/owner-playtest-fixes-20261023/checks/native-r1.log",
+    "wardrobe_preview_flow": {
+      "passed": 167,
+      "total": 167
+    },
+    "reviewed_runner_penguin": {
+      "passed": 333,
+      "failed": 0
+    },
+    "reviewed_penguin_variants_r1": {
+      "passed": 100,
+      "failed": 16
+    },
+    "reviewed_penguin_variants_r2": "pending focused coordinator retry"
+  }
+}

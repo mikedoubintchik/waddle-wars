@@ -1,0 +1,34 @@
+{
+  "assignment": "WW-CATEGORY-DIVIDER-REVIEW r1",
+  "reference": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+    "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  "observed": "Category shelf has a subtle continuous lower bevel and soft warm gray-beige shadow separating tabs from item cards. This is a material edge below the whole tab row, including selected coral. It is not a dark text underline or separate decorative bar.",
+  "placement": {
+    "vertical": "Immediately below category row, above existing breathing space before item cards.",
+    "horizontal": "Follow shelf opaque face, inset from curved ends. Initial target about 8\u201312 physical pixels per side at desktop output; judge final against reference at equal scale.",
+    "scope": "One continuous divider under all categories, separate from existing vertical category dividers."
+  },
+  "material": {
+    "recommendation": "Approximately 1 physical pixel warm taupe edge, reusing existing category-divider color #ded5c5; optional 1\u20132 pixels of faint soft shadow/ivory highlight to suggest the saved shelf bevel.",
+    "avoid": [
+      "Navy/blue high-contrast rule",
+      "Thick flat band",
+      "Underline on individual category labels",
+      "New snow strip or extra container"
+    ]
+  },
+  "constraints": [
+    "Consume existing row-to-gallery spacing; do not increase enclosure or shelf height.",
+    "Keep selected coral, icon ink and labels inside the opaque ivory face above the divider.",
+    "Preserve labels and touch minima.",
+    "Do not extend line into curved transparent ends."
+  ],
+  "acceptance": "Pending final full-frame side-by-side capture. Match subtle shelf separation without increasing visual weight or crowding cards.",
+  "cleanup": "Read-only image inspection; sole write this report. No runtime, browser, engine, capture or new reference art."
+}

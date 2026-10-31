@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "batch_id": "loading-reliability-r2-tests",
+  "status": "cleanup_complete",
+  "plan_identity": "ad5765eb910e94871f30411d715c068f2ab7e32102b59e14a1d5add4ca33e973",
+  "operations": [],
+  "available_bytes_before": 50146959360,
+  "utc": "2026-10-26T15:04:32.005095+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 50146951168,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Run isolated run_tests.sh telemetry scene_router_recovery scene_router_presentation; Node browser-clock/analytics/endpoint suites; temp fixture trap removes regenerable copy, retain compact logs. Source1.2.0; existing QA current/fallback retained.",
+  "current": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024"
+  ],
+  "fallback": [
+    "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit"
+  ],
+  "warm_cache": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}
