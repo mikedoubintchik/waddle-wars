@@ -33,3 +33,13 @@ qa_shots/*
 !/docs/review/visual-archive/*.json
 !/docs/review/visual-archive/*.jsonl
 !/docs/review/visual-archive/*.md
+
+# Regenerable tooling outputs; preserve authored source and archive receipts.
+__pycache__/
+*.py[cod]
+/WaddleStoreKit-*.abi.json
+/WaddleStoreKit-*.swiftdoc
+/WaddleStoreKit-*.swiftmodule
+/WaddleStoreKit-*.swiftsourceinfo
+/art_src/ui/drive_archive_20261007/*.zip
+/web-host/qa_shots/

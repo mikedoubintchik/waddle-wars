@@ -4,7 +4,7 @@ Updated October30,2026. Coordinator: WW Orchestrator.
 
 ## One authoritative checkout
 
-All new work uses `/Users/ninja/Fun/waddle-wars` on `main`. Main now contains the accepted game and completed supporting tools. WW Cleanup is completing consolidation; source/build/archive writers remain paused until its verified completion handoff.
+All new work uses `/Users/ninja/Fun/waddle-wars` on `main`. Main now contains the accepted game and completed supporting tools. Consolidation is complete. Resume approved work here; parked analytics needs a separate integration assignment.
 
 Chats represent roles, not permanent copies of the project. Coordinator assigns one writer per file. Use a temporary worktree only for genuinely overlapping edits, with a named owner and integration target. After integration: validate, preserve required evidence, remove the temporary checkout. Do not restart accepted work or create builds in parked branches.
 
@@ -19,12 +19,12 @@ Unfinished analytics is preserved separately on `codex/parked-analytics-20261030
 
 ## Retention and relocation
 
-Shop checkout retired. Analytics checkout is being retired after source/evidence validation. Its retained build/QA folders moved into the same relative paths under main, preserving original filesystem objects. Historical receipts retain original paths: translate the old analytics checkout prefix to main when locating retained files. Do not edit sealed historical plans; create a new sealed plan for future batches. Shared retention registry and live references are rebound separately.
+Shop checkout retired. Analytics checkout retired after source/evidence validation. Its retained build/QA folders moved into the same relative paths under main, preserving original filesystem objects. Historical receipts retain original paths: translate the old analytics checkout prefix to main when locating retained files. Do not edit sealed historical plans; create a new sealed plan for future batches. Shared retention registry and live references are rebound separately.
 
 Every build/QA batch must finish automatic bounded cleanup before another batch. Preserve current output, one useful fallback, warm cache, shared restore, signed releases, signing material and required evidence. Owner approved obsolete40s/50–51 cleanup; old whole-folder50/51 hold is superseded. Device retirement retains recipes, not old app-state backups.
 
 ## Active scope and next step
 
-Consolidation validation and retirement are in progress. Analytics expansion remains parked; no new release or provider migration is authorized. Daily performance reporting continues from main; Apple monitor unchanged.
+Consolidation validation and retirement are complete. 951 local checks passed (720 release,49 storage,157 browser/backend,4 reporting,21 collector), zero failures/skips; three wrapper synchronization checks passed. Analytics expansion remains parked; no new release or provider migration is authorized. Daily performance reporting continues from main; Apple monitor unchanged.
 
 [Earlier checkpoint and completed history](coordination-history/checkpoint-before-main-consolidation-20261030.md). Detailed consolidation receipt: `/Users/ninja/.codex/archive-receipts/waddle-wars/main-consolidation-20261030/`.

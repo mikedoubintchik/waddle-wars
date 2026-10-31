@@ -1045,5 +1045,6 @@
     "status": "accepted_closed"
   },
   "checkout_policy": "One authoritative main checkout; temporary overlap worktrees integrate/validate/preserve/remove; parked analytics branch only",
-  "consolidation_status": "validation_and_retirement"
+  "consolidation_status": "complete",
+  "consolidation_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/main-consolidation-20261030/receipt.json"
 }
