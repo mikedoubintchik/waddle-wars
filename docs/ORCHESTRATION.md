@@ -1,3 +1,7 @@
+# Authoritative checkout — owner update October30
+
+All current work uses `/Users/ninja/Fun/waddle-wars` on `main`. This supersedes historical analytics-funnel source selection below. Chats are roles; one writer per file. Temporary worktrees require a concrete overlap, named owner and integration target; integrate → validate → preserve evidence → remove. Coordinator owns integration/build/archive operations. Parked analytics lives on `codex/parked-analytics-20261030`, not a permanent checkout. Read ACTIVE_STATE for current release and relocation map.
+
 # Current-state reading — owner update October26
 
 Read ACTIVE_STATE.md and current HANDOFFS.json first. Completed history lives in docs/coordination-history and is loaded only for a named dependency. Update current state in place instead of prepending completed turn narratives. Four repo-local skills supply bounded diagnosis, risk-based TDD, handoff and grill workflows. The owner requested clear concise prose with decisions/evidence/tradeoffs; no forced compressed fragments. This is a packaging/communication simplification, not a waiver of any validation, preservation or authorization gate.

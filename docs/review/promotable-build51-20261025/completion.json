@@ -1,0 +1,48 @@
+{
+  "state": "internal_build51_delivered",
+  "version": "1.1.0",
+  "build_number": 51,
+  "verified_progress_percent": 100,
+  "milestones": [
+    "implementation",
+    "integration_checks",
+    "visual_review",
+    "android51_internal",
+    "testflight51_internal"
+  ],
+  "native_source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "android_aab_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "ios_ipa_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "backend_staging_v2_bundle_sha256": "ca9971fcb309e63ca3f213c614608d3c4bd7b69672b0d38cbe7059685866498c",
+  "checks": {
+    "release_tooling": "710/710 passed",
+    "online_auth": "103/103 passed",
+    "settings_layout": "1493/1493 passed",
+    "staging_live": "7 passed",
+    "gallery": "67 pages/134 views/0 pending; 44 fresh desktop/mobile frames"
+  },
+  "android": {
+    "track": "internal",
+    "version_code": 51,
+    "production_track_unchanged": true,
+    "receipt": "android51-delivery.json"
+  },
+  "apple": {
+    "track": "TestFlight internal",
+    "build_id": "efb353ba-7043-4ed5-9dbb-4b110fb8e639",
+    "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+    "beta_state": "IN_BETA_TESTING",
+    "notes_exact_readback": true,
+    "receipt": "ios51-delivery.json"
+  },
+  "visual_evidence": "../../qa_shots/promotable-build51-20261025/gallery/index.html",
+  "native_screen": "../../qa_shots/promotable-build51-20261025/android51-account-test-access.png",
+  "scope": "No public native promotion, App Review submission, paid activation, or new publication. Browser visual QA is simulated; Android emulator native Settings checked. No fresh iPhone install/playthrough claimed.",
+  "caveats": [
+    "Without activating tester code before play, completed Waddle Runs post to public rankings.",
+    "Cloud-restored historical best manually posted from a different device or Web without the local tester-used marker can post to public rankings. New runs route according to current mode.",
+    "Tester code expires Nov 8, 2026; reissue via owner-only CLI if further internal testing is needed."
+  ],
+  "cleanup": "Signed AAB/IPA, source, QA originals and logs retained; regenerated Android emulator APKS deleted (+479.7 MB observed); generated native intermediates removed (+2.611 GB observed); unique visual media retained locally pending verified Drive archive; emulator stopped without data deletion.",
+  "utc": "2026-10-25T07:07:36.676723+00:00"
+}

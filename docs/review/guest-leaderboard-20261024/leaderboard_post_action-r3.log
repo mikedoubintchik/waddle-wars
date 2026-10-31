@@ -1,0 +1,224 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":1529,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":1529,"phase":"disabled_non_web"}
+[leaderboard-post-action] PASS guest sees automatic posting notice without manual score-post action
+[leaderboard-post-action] PASS guest cannot post historical score implicitly
+[leaderboard-post-action] PASS signed-in player sees explicit Post Local Best
+[leaderboard-post-action] PASS post action describes actual local high score
+[leaderboard-post-action] PASS ready ChallengeFriends stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS ready ChallengeFriends clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS ready BoardRefresh stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS ready BoardRefresh clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS ready BoardPostLocalBest stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS ready BoardPostLocalBest clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS ready BoardPostStatus stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS ready BoardPostStatus clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS ready LocalBestRow stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS ready LocalBestRow clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS ready feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in empty board feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS signed-in unavailable board feedback and post action do not overlap
+[leaderboard-post-action] PASS zero score cannot be posted
+[leaderboard-post-action] PASS double click posts one actual saved score
+[leaderboard-post-action] PASS in-flight post has visible pending state
+[leaderboard-post-action] PASS posting ChallengeFriends stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posting ChallengeFriends clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posting BoardRefresh stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posting BoardRefresh clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posting BoardPostLocalBest stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posting BoardPostLocalBest clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posting BoardPostStatus stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posting BoardPostStatus clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posting LocalBestRow stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posting LocalBestRow clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posting feedback and post action do not overlap
+[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety
+[leaderboard-post-action] PASS network failure cannot alter saved best
+[leaderboard-post-action] PASS resize preserves in-flight post state
+[leaderboard-post-action] PASS late earlier callback cannot complete newer post for same account
+[leaderboard-post-action] PASS successful post refreshes authoritative ranks
+[leaderboard-post-action] PASS successful post shows server rank and suppresses duplicate
+[leaderboard-post-action] PASS duplicate callback cannot overwrite accepted success
+[leaderboard-post-action] PASS already posted best cannot be posted repeatedly
+[leaderboard-post-action] PASS server response supplies pinned rank and score
+[leaderboard-post-action] PASS posted populated board ChallengeFriends stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posted populated board ChallengeFriends clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardRefresh stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardRefresh clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posted populated board LocalBestRow stays inside first view at (800, 1422)
+[leaderboard-post-action] PASS posted populated board LocalBestRow clears every clipping ancestor at (800, 1422)
+[leaderboard-post-action] PASS posted populated board feedback and post action do not overlap
+[leaderboard-post-action] PASS late old-account completion cannot change new account UI
+[leaderboard-post-action] PASS post completion after screen destruction is safely ignored
+[leaderboard-post-action] PASS guest sees automatic posting notice without manual score-post action
+[leaderboard-post-action] PASS guest cannot post historical score implicitly
+[leaderboard-post-action] PASS signed-in player sees explicit Post Local Best
+[leaderboard-post-action] PASS post action describes actual local high score
+[leaderboard-post-action] PASS ready ChallengeFriends stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS ready ChallengeFriends clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS ready BoardRefresh stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS ready BoardRefresh clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS ready BoardPostLocalBest stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS ready BoardPostLocalBest clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS ready BoardPostStatus stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS ready BoardPostStatus clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS ready LocalBestRow stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS ready LocalBestRow clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS ready feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in empty board feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS signed-in unavailable board feedback and post action do not overlap
+[leaderboard-post-action] PASS zero score cannot be posted
+[leaderboard-post-action] PASS double click posts one actual saved score
+[leaderboard-post-action] PASS in-flight post has visible pending state
+[leaderboard-post-action] PASS posting ChallengeFriends stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posting ChallengeFriends clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posting BoardRefresh stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posting BoardRefresh clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posting BoardPostLocalBest stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posting BoardPostLocalBest clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posting BoardPostStatus stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posting BoardPostStatus clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posting LocalBestRow stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posting LocalBestRow clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posting feedback and post action do not overlap
+[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety
+[leaderboard-post-action] PASS network failure cannot alter saved best
+[leaderboard-post-action] PASS resize preserves in-flight post state
+[leaderboard-post-action] PASS late earlier callback cannot complete newer post for same account
+[leaderboard-post-action] PASS successful post refreshes authoritative ranks
+[leaderboard-post-action] PASS successful post shows server rank and suppresses duplicate
+[leaderboard-post-action] PASS duplicate callback cannot overwrite accepted success
+[leaderboard-post-action] PASS already posted best cannot be posted repeatedly
+[leaderboard-post-action] PASS server response supplies pinned rank and score
+[leaderboard-post-action] PASS posted populated board ChallengeFriends stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posted populated board ChallengeFriends clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardRefresh stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardRefresh clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posted populated board LocalBestRow stays inside first view at (1280, 720)
+[leaderboard-post-action] PASS posted populated board LocalBestRow clears every clipping ancestor at (1280, 720)
+[leaderboard-post-action] PASS posted populated board feedback and post action do not overlap
+[leaderboard-post-action] PASS late old-account completion cannot change new account UI
+[leaderboard-post-action] PASS post completion after screen destruction is safely ignored
+[leaderboard-post-action] PASS guest sees automatic posting notice without manual score-post action
+[leaderboard-post-action] PASS guest cannot post historical score implicitly
+[leaderboard-post-action] PASS signed-in player sees explicit Post Local Best
+[leaderboard-post-action] PASS post action describes actual local high score
+[leaderboard-post-action] PASS ready ChallengeFriends stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS ready ChallengeFriends clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardRefresh stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardRefresh clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardPostLocalBest stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardPostLocalBest clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardPostStatus stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS ready BoardPostStatus clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS ready LocalBestRow stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS ready LocalBestRow clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS ready feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board ChallengeFriends clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardRefresh clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardPostLocalBest clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board BoardPostStatus clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board LocalBestRow clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in empty board feedback and post action do not overlap
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board ChallengeFriends clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardRefresh clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostLocalBest clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board BoardPostStatus clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board LocalBestRow clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS signed-in unavailable board feedback and post action do not overlap
+[leaderboard-post-action] PASS zero score cannot be posted
+[leaderboard-post-action] PASS double click posts one actual saved score
+[leaderboard-post-action] PASS in-flight post has visible pending state
+[leaderboard-post-action] PASS posting ChallengeFriends stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posting ChallengeFriends clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardRefresh stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardRefresh clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardPostLocalBest stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardPostLocalBest clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardPostStatus stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posting BoardPostStatus clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posting LocalBestRow stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posting LocalBestRow clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posting feedback and post action do not overlap
+[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety
+[leaderboard-post-action] PASS network failure cannot alter saved best
+[leaderboard-post-action] PASS resize preserves in-flight post state
+[leaderboard-post-action] PASS late earlier callback cannot complete newer post for same account
+[leaderboard-post-action] PASS successful post refreshes authoritative ranks
+[leaderboard-post-action] PASS successful post shows server rank and suppresses duplicate
+[leaderboard-post-action] PASS duplicate callback cannot overwrite accepted success
+[leaderboard-post-action] PASS already posted best cannot be posted repeatedly
+[leaderboard-post-action] PASS server response supplies pinned rank and score
+[leaderboard-post-action] PASS posted populated board ChallengeFriends stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board ChallengeFriends clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardRefresh stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardRefresh clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardPostLocalBest clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board BoardPostStatus clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board LocalBestRow stays inside first view at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board LocalBestRow clears every clipping ancestor at (1920, 1080)
+[leaderboard-post-action] PASS posted populated board feedback and post action do not overlap
+[leaderboard-post-action] PASS late old-account completion cannot change new account UI
+[leaderboard-post-action] PASS post completion after screen destruction is safely ignored
+[leaderboard-post-action] DONE: 219 passed, 0 failed

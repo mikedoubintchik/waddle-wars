@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-MENU-IMPLEMENT",
+  "revision": "r4",
+  "status": "actual_evidence_corrections_frozen_pending_native_and_visual_validation",
+  "source_files": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "d1f1553f0d6bf5ef2e055002662d421b091af5dffffacdbc8ac7eced383f4013"
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "sha256": "921bae41eec556249f1d4112d0e0342c945847c55105b545839a7ee0811ddfd7"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "3abcca236cf52f7468c444f640bbb54ec2a61df747f3ded4ac6c9651b135ee67"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea"
+    },
+    {
+      "path": "tests/menu_fidelity_test.gd",
+      "sha256": "8e4dfc519d96ab3063ae050ba215e8ebd13688feb53837a41d2382284fd9abb0"
+    },
+    {
+      "path": "tests/shop_reference_bounds_test.gd",
+      "sha256": "ad47805a51ae0ef5afd1a726a3047e15c96ffab348cefc2b12a3ccb6ecc64e46"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "sha256": "d911abaee2c15cf155f10e01f3aff507ae17ed934953a9ca699b3148583fe437"
+    },
+    {
+      "path": "tests/runner_repeat_menu_test.gd",
+      "sha256": "b5fb7108887446974ca712e68832f39adb025336fe19b6edbaf4bd390afc5cf4"
+    }
+  ],
+  "scope_fingerprint": "9631587db6670994473f6faad600189cbb29edb2192c1426ae0ca7ff87c70548",
+  "actual_review": {
+    "views": 16,
+    "evidence": [
+      {
+        "route": "missions",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/missions.jpg",
+        "sha256": "ca8031cfb81a7ddceaf509b3bc59a78cf673ad790e39dc9ce279cbfaef691f7b",
+        "sidecar_sha256": "a36e0aa303745794842c57378fb74b2c4c5faba3c230245ce58bc119cf86c36e",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "cosmetic_shop",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/cosmetic_shop.jpg",
+        "sha256": "7de3ecefebff26d1daf06efca41ff6672acd57ca2fc77b02fcc617af96bbf8ba",
+        "sidecar_sha256": "067c7c7f28fcdfb765efd8320387d24c23d1fade1374aeeeae9fd4f55df4b896",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "leaderboard",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/leaderboard.jpg",
+        "sha256": "9abee2d9d362ac94ee721c1af69be0b7aede2088767ed6f7382d18aa81748400",
+        "sidecar_sha256": "cc1fd1af783790a3bfc4f1d2764f8a3cc2825752382b058fb511e820a5eb4eca",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "customize",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize.jpg",
+        "sha256": "289c78e22632d65886e8e3795219bc1afce3f85645d7969e64d0068900fd6551",
+        "sidecar_sha256": "190b16f587e6b8b1e032c24c3a6757955eedcd65b259fa214bbc3098e87bddad",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "achievements",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/achievements.jpg",
+        "sha256": "b3f4642fb59e6696071edfe1bf54018501f0f7fc6fe2be6bff9e8554e72351ef",
+        "sidecar_sha256": "e870796005411ff17c8265ef657fb6281b39908df39a91b5ad234a7297d06c39",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "account",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/account.jpg",
+        "sha256": "445370d7b701b726f70525c52c47a2f3741c3477790d24e6166f3a48a9e1d4ff",
+        "sidecar_sha256": "afe102fcefae1a00acbc51ddedd9ab65fff6498c062a2ec1210d0dda1a1f4dc7",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_classic",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_classic.jpg",
+        "sha256": "289c78e22632d65886e8e3795219bc1afce3f85645d7969e64d0068900fd6551",
+        "sidecar_sha256": "2472550386d1a9a8bc2d38970ca69c7db5931a7da1f7f71db5ab2eaf98b969b4",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_adelie",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_adelie.jpg",
+        "sha256": "c34670cf58fd289f29857aca6bebcee6d9a438f2c6b08643c3978fbfd0452e69",
+        "sidecar_sha256": "668c4b4a5ab95c82f93c7f0be1214f0b4968685b9788453922958f63d9148604",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_gentoo",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_gentoo.jpg",
+        "sha256": "d102727cbd041bee2354348a2d8c0f759cf107467b2b5b3212fc92d8df9976c9",
+        "sidecar_sha256": "9aa327b2b094f9df399d09236b18df7eccdd3be6cebb501aaa25cadd3a7cb6a9",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_chinstrap",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_chinstrap.jpg",
+        "sha256": "c9dc54ec60a5345da9435acb4dd29af2c9c1f8f000665d5e88dca9e0f7a4d024",
+        "sidecar_sha256": "0b60223814f1db15818948e2d5d2cf53a84d9e698715887d48ea0af453694e7f",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_snowy",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_snowy.jpg",
+        "sha256": "4e2b7486af77de86b92bc5581992da142cc524be57427e9473d93b5482074eae",
+        "sidecar_sha256": "634ca812c367ad87a7cca1922f3f9e9e5fe62d8e8de24748167e7082a25ba8b6",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_midnight",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_midnight.jpg",
+        "sha256": "5843e59b56fe6ee5dac5a838d44fd8e40f3ac8a831df77deb319d2d98746d94f",
+        "sidecar_sha256": "4ba28c6f146cd5705733a273cf3166f2f2ab5e1b24a1ac01e8b4fb81fb0c51e2",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_rockhopper",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_rockhopper.jpg",
+        "sha256": "a50ce98645dce422fa1bdae399bae996e77cf665944a6f0860ce724a47ecc574",
+        "sidecar_sha256": "daabd898e84ed2a6938228efe0180b7f2223639969180df017327632f8cd61d1",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "equipment_body_macaroni",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_macaroni.jpg",
+        "sha256": "415c4f8c2256a33e0775dd675c5e4d2d75dbb2a671d0c734595dd3d965327094",
+        "sidecar_sha256": "a2ad1b51e6bc284cf51ccbb7017a9afa53a1061ad302835b23aefb714021db0f",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "customize_insufficient",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_insufficient.jpg",
+        "sha256": "c9dc54ec60a5345da9435acb4dd29af2c9c1f8f000665d5e88dca9e0f7a4d024",
+        "sidecar_sha256": "08c43992106c5ebeab7fcc6af8d5f2a9c006e3d3967ced1522bdb9260a434d0f",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      },
+      {
+        "route": "customize_trails",
+        "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_trails.jpg",
+        "sha256": "2ff8a31f7d607ed327f2dd3439dfbb151af0c8557523eb795dfd94563b1ae463",
+        "sidecar_sha256": "8085958b776f77710caed21b53eb03ecfa807874dbbd85cbd159f1222fd43061",
+        "source_fingerprint": "3f36e15e6a7c22dd823c778a9cb4abee59b884848249e1dc5a0da4dbe60ca128",
+        "logical_viewport": [
+          800,
+          1733
+        ],
+        "output_pixels": [
+          430,
+          932
+        ],
+        "visually_inspected": true
+      }
+    ],
+    "reference_review": "docs/review/design-system-rollout-20261023/menu-reference-review.json",
+    "findings": [
+      {
+        "id": "M1-actual",
+        "evidence": "missions.jpg, count/support around y538-821",
+        "problem": "Correct rounded type remained about15px at430width, visibly below frozen target; inherited shadow muddies small lettering.",
+        "change": "Count/reward have16px floor at360width and clean muted lettering. Narrow-phone decorative icon/gutter now leaves more title width without moving map/plaque or changing vertical snow insets/Run."
+      },
+      {
+        "id": "M2-actual",
+        "evidence": "leaderboard.jpg, recovery at y756",
+        "problem": "Recovery line remains about16.7px at430width versus20px target and shadowed.",
+        "change": "16px-at360 floor, crisp navy recovery text; opaque inset retained."
+      },
+      {
+        "id": "M3-actual",
+        "evidence": "customize and all8bodyvariants, saving strip around y550-604",
+        "problem": "Goal status/action about15px at430width; action expansion needlessly narrows status.",
+        "change": "16px-at360 status/action floor; clean muted text; action uses content width instead of taking half strip."
+      },
+      {
+        "id": "M5-actual",
+        "evidence": "cosmetic_shop.jpg, bundle contents/wallet y648-740",
+        "problem": "Inclusions about17.2px and wallet15px at430width undershoot20px target; inherited shadow.",
+        "change": "Both have16px-at360 floor and clean muted lettering. Products/prices/actions unchanged."
+      },
+      {
+        "id": "M6-actual",
+        "evidence": "achievements.jpg, selected objective/progress y625-681",
+        "problem": "Objective about16.7px at430width and progress much smaller; raising objective also requires heading hierarchy.",
+        "change": "18px-at360 objective,16px progress,20px selected title. Existing wrap/scroll/opaque card retained; all live copy unchanged."
+      }
+    ],
+    "unchanged": "Account retained; existing title/character art, prices, commerce/auth semantics, desktop type sizes and all frozen references preserved."
+  },
+  "mission_width_budget": {
+    "logical_viewport": [
+      720,
+      1560
+    ],
+    "source_font": "assets/fonts/LilitaOne-Regular.ttf",
+    "title": "JUMP OVER 15 OBSTACLES IN TOTAL",
+    "pillow_width_at36": 576.0,
+    "prior_measured_card_width": 690.0,
+    "prior_computed_title_width": 540.9462,
+    "new_computed_title_width": 581.8,
+    "note": "Pillow measurement and source arithmetic support reflow; Godot measured title width and all-card first-view assertion remain final authority. Failure diagnostics now include each title width/line count."
+  },
+  "authored_checks": [
+    "Missions count/reward16px physical floor, crisp lettering, existing complete3-card enclosure retained",
+    "Missions adds recorded430x932iPhone safe-area fixture from actual sidecar",
+    "Shop16px floor evaluated at360width for complete inclusions/wallet plus shadow removal",
+    "Wardrobe16px status/action floors, action leaves text room without overlap",
+    "Achievement18px objective/16px progress floor",
+    "Leaderboard recovery16px and no shadow"
+  ],
+  "verification": {
+    "assigned_diff_whitespace": "pass",
+    "engine_runs": 0,
+    "runtime_layout_status": "pending coordinator native; no visual acceptance claimed",
+    "captures": 0
+  },
+  "required_coordinator_checks": [
+    "runner_repeat_menu_test",
+    "menu_fidelity_test",
+    "shop_reference_bounds_test",
+    "menu_composition_fidelity_test",
+    "home_missions_fidelity_test",
+    "mission_map_progression_test",
+    "cosmetic_target_ui_test",
+    "leaderboard_post_action_test"
+  ],
+  "cleanup": "No engine/browser/import/export/capture/reference edit/cleanup performed."
+}

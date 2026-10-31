@@ -39,7 +39,11 @@ func _ready() -> void:
 
 
 func setup(player: RunnerPlayer, layout_override: LayoutProfile = null) -> void:
+	if is_instance_valid(_player) and _player.input_enabled_changed.is_connected(_on_input_enabled_changed):
+		_player.input_enabled_changed.disconnect(_on_input_enabled_changed)
 	_player = player
+	if is_instance_valid(_player):
+		_player.input_enabled_changed.connect(_on_input_enabled_changed)
 	_layout_override = layout_override
 	_refresh_layout()
 	# Gameplay gestures stop while paused; the pause authority cancels any
@@ -54,8 +58,18 @@ func cancel_gesture() -> void:
 	_fired = false
 
 
+func _on_input_enabled_changed(_enabled: bool) -> void:
+	cancel_gesture()
+
+
+func _can_accept_input() -> bool:
+	return is_instance_valid(_player) and _player.accepts_input() \
+		and (not is_inside_tree() or not get_tree().paused)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _player == null or not is_instance_valid(_player):
+	if not _can_accept_input():
+		cancel_gesture()
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
@@ -69,9 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _begin(at: Vector2) -> void:
-	if not input_zone().has_point(at):
-		_tracking = false
-		_fired = false
+	if not _can_accept_input() or not input_zone().has_point(at):
+		cancel_gesture()
 		return
 	_start = at
 	_start_time = float(Time.get_ticks_msec()) * 0.001
@@ -83,6 +96,9 @@ func _begin(at: Vector2) -> void:
 ## for the finger to lift adds a whole gesture of latency, and at 38 m/s that
 ## is the difference between clearing an obstacle and eating it.
 func _drag(at: Vector2) -> void:
+	if not _can_accept_input():
+		cancel_gesture()
+		return
 	if not _tracking or _fired:
 		return
 	var travel := at - _start
@@ -102,6 +118,9 @@ func _drag(at: Vector2) -> void:
 
 
 func _end(at: Vector2) -> void:
+	if not _can_accept_input():
+		cancel_gesture()
+		return
 	if not _tracking:
 		return
 	_tracking = false

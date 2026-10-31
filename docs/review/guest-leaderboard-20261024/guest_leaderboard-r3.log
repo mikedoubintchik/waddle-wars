@@ -1,0 +1,5 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":1963,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":1964,"phase":"disabled_non_web"}
+[guest-leaderboard] 39 passed, 0 failed

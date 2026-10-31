@@ -1,0 +1,10 @@
+{
+  "candidate": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48",
+  "state": "offline verified; superseded source by challenge correction; not uploaded",
+  "retained": "SignedAAB/source/logs current native proof and reusable cache; no verified successor yet",
+  "eligible_retirements": [],
+  "removed_bytes": 0,
+  "actual_space_gained_bytes": 0,
+  "available_bytes": 22560825344,
+  "whole_batch_retirement_blocker": "No verified corrected successor or Drive preservation for distinct source/package; do not delete signed artifact"
+}

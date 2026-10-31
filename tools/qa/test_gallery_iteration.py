@@ -61,6 +61,35 @@ class IterationTests(unittest.TestCase):
         self.assertEqual(set(impacted),{'runner_hud','equipment_hat_beanie','customize','customize_trails','customize_insufficient'})
         self.assertEqual(unknown,[])
 
+    def test_uid_maps_actual_resource_consumers(self):
+        dependencies=g.read(Path(__file__).with_name('gallery_dependencies.json'))
+        menu=['main_menu','base_camp','missions','account','account_name','signin']
+        pages=[{'id':x,'group':'menu'} for x in menu+['controls','credits']]+[{'id':'runner_hud','group':'run'}]
+        impacted,unknown=g.impacts([{'path':'scripts/ui/guidance_art.gd.uid'}],pages,dependencies)
+        self.assertEqual(set(impacted),set(menu+['controls','runner_hud']));self.assertEqual(unknown,[])
+        impacted,unknown=g.impacts([{'path':'scripts/shaders/runner_powder_flow.gdshader.uid'}],pages,dependencies)
+        self.assertEqual(set(impacted),{'runner_hud'});self.assertEqual(unknown,[])
+        impacted,unknown=g.impacts([{'path':'scripts/shaders/unknown.gdshader.uid'}],pages,dependencies)
+        self.assertEqual(len(impacted),len(pages));self.assertEqual(len(unknown),1)
+
+    def test_guard_only_metadata_requires_exact_contract_and_current_pins(self):
+        source=self.root/'scripts/world.gd'
+        path='data/art/release_scope.json';doc={'exclusions':['keep-excluded'],'guarded_sources':[{'path':'scripts/world.gd','sha256':g.sha(source),'allowed_resources':[]}]}
+        normalized=copy.deepcopy(doc);normalized['guarded_sources'][0]['sha256']='<source-hash>'
+        dep={'rules':[{'paths':[path],'routes':[],'guard_hash_only':g.digest(normalized),'reason':'validated pins'}]}
+        pages=[{'id':'world'},{'id':'shop'}];change=[{'path':path}]
+        g.write(self.root/path,doc)
+        self.assertEqual(g.impacts(change,pages,dep,self.root),({},[]))
+        source.write_text('new source');doc['guarded_sources'][0]['sha256']=g.sha(source);g.write(self.root/path,doc)
+        self.assertEqual(g.impacts(change,pages,dep,self.root),({},[]))
+        source.write_text('stale pin')
+        self.assertEqual(set(g.impacts(change,pages,dep,self.root)[0]),{'world','shop'})
+        doc['guarded_sources'][0]['sha256']=g.sha(source);doc['exclusions']=[];g.write(self.root/path,doc)
+        self.assertEqual(set(g.impacts(change,pages,dep,self.root)[0]),{'world','shop'})
+        self.assertEqual(set(g.impacts(change,pages,dep)[0]),{'world','shop'})
+        (self.root/path).unlink()
+        self.assertEqual(set(g.impacts(change,pages,dep,self.root)[0]),{'world','shop'})
+
     def test_no_change_requests_no_capture_and_preserves_originals_dates(self):
         p=g.get_plan(self.d);self.assertEqual(p['requests'],[])
         g.build(self.d);m=g.read(self.d/'gallery/manifest.json')
@@ -125,6 +154,24 @@ class IterationTests(unittest.TestCase):
         self.changed();out=self.export();a=self.captures(out)
         (out/'web/index.pck').write_bytes(b'new pack')
         with self.assertRaisesRegex(ValueError,'PCK hash'):g.build(self.d,a)
+    def test_candidate_export_cannot_be_promoted_as_shipping(self):
+        self.changed();out=self.export();a=self.captures(out)
+        manifest=g.read(out/'manifest.json');manifest['hero_candidate']={'gallery_eligible':False};g.write(out/'manifest.json',manifest)
+        with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.review(self.d,out)
+        with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.verify_export(out)
+    def test_unrigged_shape_export_cannot_be_promoted_as_shipping(self):
+        self.changed();out=self.export()
+        manifest=g.read(out/'manifest.json')
+        for candidate in ['hero_shape', 'hero_motion', 'runner_color_review', 'founder_candidate']:
+            current={**manifest,candidate:{'gallery_eligible':False}};g.write(out/'manifest.json',current)
+            with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.review(self.d,out)
+            with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.verify_export(out)
+    def test_founder_build_marker_alone_blocks_shipping(self):
+        out=self.export();b=g.read(out/'build.json');b['founder_candidate']={'gallery_eligible':False};g.write(out/'build.json',b)
+        with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.verify_export(out)
+    def test_founder_inputs_without_marker_block_shipping(self):
+        out=self.export();m=g.read(out/'manifest.json');m['export_input_sha256']={'qa_founder/founder_candidate_v1.json':'x'};g.write(out/'manifest.json',m)
+        with self.assertRaisesRegex(ValueError,'Candidate-only export'):g.verify_export(out)
     def test_repeat_plan_retains_first_receipt_and_previous_versions(self):
         before=(self.d/'capture-request.json').read_bytes();g.plan(self.d)
         self.assertEqual(before,(self.d/'capture-request.json').read_bytes())

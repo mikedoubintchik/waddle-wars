@@ -1,0 +1,694 @@
+{
+  "assignment": "WW-GUEST-NATIVE-RESERVE-r4",
+  "scope": "/Users/ninja/.npm/_cacache",
+  "before_free_bytes": 10413391872,
+  "pre_delete_free_bytes": 10413387776,
+  "gap_at_decision_bytes": 324030464,
+  "eligible_bytes": 333536521,
+  "registry_proof": {
+    "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.25.9.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/miniflare/-/miniflare-5.20260730.0-alpha.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.1.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.5.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/miniflare/-/miniflare-4.20260730.0.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.4.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261019.1.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.2.108.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.3.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/playwright": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/wrangler/-/wrangler-4.118.0.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/wrangler": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/vite": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/miniflare": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.18.20.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.32.0.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@cloudflare%2funenv-preset": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-1.0.2.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@types%2fnode": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/zod": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20260730.1.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.4.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.1.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    },
+    "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.3.tgz": {
+      "anonymous_http_status": 200,
+      "final_host": "registry.npmjs.org",
+      "public_source_accessible": true
+    }
+  },
+  "eligible_content_records": [
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/5f/77/66b04e049004819d26c0c5f62164ba57d6cf416d33fc00d338ef17c32ae14c85c66d022953cf93523e26e32300d996997307897277ec076fc84a4f7d1c22",
+      "identity": {
+        "device": 16777234,
+        "inode": 255380965,
+        "bytes": 38999531,
+        "mtime_ns": 1792774282782087394,
+        "ctime_ns": 1792774282783622262
+      },
+      "urls": [
+        "https://registry.npmjs.org/vite"
+      ],
+      "sha512": "5f7766b04e049004819d26c0c5f62164ba57d6cf416d33fc00d338ef17c32ae14c85c66d022953cf93523e26e32300d996997307897277ec076fc84a4f7d1c22"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/73/0c/3601bea554cc694e21048ca98f239f29e44328d2f6136521fedd692a5c975081cdc44bae86b8bdb8efe5360766166a3861bb6b6a8fb8f24ab5e7794ef8f6",
+      "identity": {
+        "device": 16777234,
+        "inode": 256192598,
+        "bytes": 38051198,
+        "mtime_ns": 1792787938888996141,
+        "ctime_ns": 1792787938892064247
+      },
+      "urls": [
+        "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261019.1.tgz"
+      ],
+      "sha512": "730c3601bea554cc694e21048ca98f239f29e44328d2f6136521fedd692a5c975081cdc44bae86b8bdb8efe5360766166a3861bb6b6a8fb8f24ab5e7794ef8f6"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/48/11/ca9ed3e42af34f81a0ab4def7dc42d42025f328090f39587cad0b6ee2759ae29a748c37e569e13b4c2ef3de1f281b6596c55074dcc32de7be726d29a4b49",
+      "identity": {
+        "device": 16777234,
+        "inode": 257692725,
+        "bytes": 32083044,
+        "mtime_ns": 1792878957544099420,
+        "ctime_ns": 1792878957545189928
+      },
+      "urls": [
+        "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20260730.1.tgz"
+      ],
+      "sha512": "4811ca9ed3e42af34f81a0ab4def7dc42d42025f328090f39587cad0b6ee2759ae29a748c37e569e13b4c2ef3de1f281b6596c55074dcc32de7be726d29a4b49"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/c2/07/15a72e72209b8eebde711216edfe138b065a76335e5ead801dfa05c53aff346dfc40494c395aeb6d632f0485886f2b429005bff97e1e93826df33ab5cec0",
+      "identity": {
+        "device": 16777234,
+        "inode": 256191922,
+        "bytes": 29881979,
+        "mtime_ns": 1792787923882796877,
+        "ctime_ns": 1792787923887722939
+      },
+      "urls": [
+        "https://registry.npmjs.org/wrangler"
+      ],
+      "sha512": "c20715a72e72209b8eebde711216edfe138b065a76335e5ead801dfa05c53aff346dfc40494c395aeb6d632f0485886f2b429005bff97e1e93826df33ab5cec0"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/57/bc/1777fc641e3fa905e09f6edfb000b7e80fb0d375cd8dc0418178e466e2e40ee3a1540977e79ea6e1ef1e0009b58448933991dc53566dd607bec99815b544",
+      "identity": {
+        "device": 16777234,
+        "inode": 255380898,
+        "bytes": 16926590,
+        "mtime_ns": 1792774279928649723,
+        "ctime_ns": 1792774279934030261
+      },
+      "urls": [
+        "https://registry.npmjs.org/playwright"
+      ],
+      "sha512": "57bc1777fc641e3fa905e09f6edfb000b7e80fb0d375cd8dc0418178e466e2e40ee3a1540977e79ea6e1ef1e0009b58448933991dc53566dd607bec99815b544"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/c6/99/f3ede49713ead16f2ad7ec4288496052bcb647cb20c782ff4cfcd1553b9d7559660295a61b73f26d66699a1629eeb14fa9624eeab4b4e95ee5759ca795a6",
+      "identity": {
+        "device": 16777234,
+        "inode": 256191913,
+        "bytes": 16329259,
+        "mtime_ns": 1792787920374339537,
+        "ctime_ns": 1792787920382575544
+      },
+      "urls": [
+        "https://registry.npmjs.org/wrangler"
+      ],
+      "sha512": "c699f3ede49713ead16f2ad7ec4288496052bcb647cb20c782ff4cfcd1553b9d7559660295a61b73f26d66699a1629eeb14fa9624eeab4b4e95ee5759ca795a6"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/49/cf/2d3e2e9c17ee65a8ecc208a1402c91e10e2470c8ccd33d89b76db85d5ec3ae9d4d2540ee5fd39b9cc8eccddabe79236dc78396ec8c7eb7b920af5a9dc481",
+      "identity": {
+        "device": 16777234,
+        "inode": 257692233,
+        "bytes": 12362307,
+        "mtime_ns": 1792878956678621050,
+        "ctime_ns": 1792878956681420070
+      },
+      "urls": [
+        "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-1.0.2.tgz"
+      ],
+      "sha512": "49cf2d3e2e9c17ee65a8ecc208a1402c91e10e2470c8ccd33d89b76db85d5ec3ae9d4d2540ee5fd39b9cc8eccddabe79236dc78396ec8c7eb7b920af5a9dc481"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/3c/55/52f271eaf0f83a4e9c3e23ceee990c74874330e1f6e4e7a7bbf64993cb295a68f5a03e35afef6e70808efff33e1a5ab865ffe6ec29de50f331e8cded5736",
+      "identity": {
+        "device": 16777234,
+        "inode": 255380877,
+        "bytes": 11180437,
+        "mtime_ns": 1792774278653715488,
+        "ctime_ns": 1792774278658582223
+      },
+      "urls": [
+        "https://registry.npmjs.org/@types%2fnode"
+      ],
+      "sha512": "3c5552f271eaf0f83a4e9c3e23ceee990c74874330e1f6e4e7a7bbf64993cb295a68f5a03e35afef6e70808efff33e1a5ab865ffe6ec29de50f331e8cded5736"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/82/8c/336abf4cc12fda456a7a7f76b8294ab34630198ceb2618d08ce8b713817ba6f9d05f82c05530df8082f38209b82e5f289c93a2c986906ccf131e6c9f2cc8",
+      "identity": {
+        "device": 16777234,
+        "inode": 254721180,
+        "bytes": 9270373,
+        "mtime_ns": 1792708183096022169,
+        "ctime_ns": 1792708183098489879
+      },
+      "urls": [
+        "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz"
+      ],
+      "sha512": "828c336abf4cc12fda456a7a7f76b8294ab34630198ceb2618d08ce8b713817ba6f9d05f82c05530df8082f38209b82e5f289c93a2c986906ccf131e6c9f2cc8"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/63/11/5bf9241ca1d376ae75fd4e7ddd1d896a7dbecd8e5cf37ce34fa4977e00aa0ab548c475ebd37db0b4edde5371ccf338aeb6eb56ae4643ff33c3811ecf6f15",
+      "identity": {
+        "device": 16777234,
+        "inode": 257695212,
+        "bytes": 8419573,
+        "mtime_ns": 1792878956340149916,
+        "ctime_ns": 1792878956342006096
+      },
+      "urls": [
+        "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.2.108.tgz"
+      ],
+      "sha512": "63115bf9241ca1d376ae75fd4e7ddd1d896a7dbecd8e5cf37ce34fa4977e00aa0ab548c475ebd37db0b4edde5371ccf338aeb6eb56ae4643ff33c3811ecf6f15"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/e5/1f/3d9c162245d5254962713e13be195b5a5f35d2c4a9d1bbfc6a327dca4c0dcbf4407d3b2fcff8d9f67f6be584fb94772fd9bac6f60daadbc93a4609f103bb",
+      "identity": {
+        "device": 16777234,
+        "inode": 256192596,
+        "bytes": 8341921,
+        "mtime_ns": 1792787936939621350,
+        "ctime_ns": 1792787936951361473
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.4.tgz"
+      ],
+      "sha512": "e51f3d9c162245d5254962713e13be195b5a5f35d2c4a9d1bbfc6a327dca4c0dcbf4407d3b2fcff8d9f67f6be584fb94772fd9bac6f60daadbc93a4609f103bb"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/b2/e4/c13d30c6ac8f56a1d71c683770648b5349a0580129419353527c49521eb51fceedeccc6ea5bc8179f3e5a216f9dfcee2bc641152e73134d0fc6ac674623e",
+      "identity": {
+        "device": 16777234,
+        "inode": 257693040,
+        "bytes": 8303731,
+        "mtime_ns": 1792878956195656714,
+        "ctime_ns": 1792878956198231024
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.3.tgz"
+      ],
+      "sha512": "b2e4c13d30c6ac8f56a1d71c683770648b5349a0580129419353527c49521eb51fceedeccc6ea5bc8179f3e5a216f9dfcee2bc641152e73134d0fc6ac674623e"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/f4/9e/b2a591694018f862778f1a8abf4b7f30ea7cfebea8395992eb2c663862e49e99d32ae3b18c2c13cee36333c1d1b0a60fda819ef1cd97051dae3cc65cb07e",
+      "identity": {
+        "device": 16777234,
+        "inode": 254730134,
+        "bytes": 8254556,
+        "mtime_ns": 1792708183804357124,
+        "ctime_ns": 1792708183806636959
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.2.tgz"
+      ],
+      "sha512": "f49eb2a591694018f862778f1a8abf4b7f30ea7cfebea8395992eb2c663862e49e99d32ae3b18c2c13cee36333c1d1b0a60fda819ef1cd97051dae3cc65cb07e"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/e1/5f/ccdeba113136238b0658f4839540e13c3b2782c45024626c990eb665e75b8e2a389b9b7a1e109e160262f1bad01fcc56c2f63a9488fb3681b9c67e51feee",
+      "identity": {
+        "device": 16777234,
+        "inode": 257691632,
+        "bytes": 8253147,
+        "mtime_ns": 1792878956205095073,
+        "ctime_ns": 1792878956207655425
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.1.tgz"
+      ],
+      "sha512": "e15fccdeba113136238b0658f4839540e13c3b2782c45024626c990eb665e75b8e2a389b9b7a1e109e160262f1bad01fcc56c2f63a9488fb3681b9c67e51feee"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/f6/ef/57bfa735009653d057f01f9beb306e498dcc21735325cab3eed177d3aa4cec9aa7e4b3633a5bfa395f000981554dfe31e9aaa9e00b559ebc728a4c852d20",
+      "identity": {
+        "device": 16777234,
+        "inode": 257691346,
+        "bytes": 7227634,
+        "mtime_ns": 1792878953890031354,
+        "ctime_ns": 1792878953893415420
+      },
+      "urls": [
+        "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.2.tgz"
+      ],
+      "sha512": "f6ef57bfa735009653d057f01f9beb306e498dcc21735325cab3eed177d3aa4cec9aa7e4b3633a5bfa395f000981554dfe31e9aaa9e00b559ebc728a4c852d20"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/96/3b/0a8040eaa377c683ac8815d9de8080bbce710c97041b44abbd26cd5d55a06051f8853246afbb2cdf865d8c3cd15bdd119fc5241e2100cd35e08161092d95",
+      "identity": {
+        "device": 16777234,
+        "inode": 256191944,
+        "bytes": 6838649,
+        "mtime_ns": 1792787925321947184,
+        "ctime_ns": 1792787925323564593
+      },
+      "urls": [
+        "https://registry.npmjs.org/miniflare"
+      ],
+      "sha512": "963b0a8040eaa377c683ac8815d9de8080bbce710c97041b44abbd26cd5d55a06051f8853246afbb2cdf865d8c3cd15bdd119fc5241e2100cd35e08161092d95"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/f3/f7/6ca525c3b213fa9d2902a6328eec161cdaa6686125e6ee233e43163ba89c89a40077a279d049a8aed1cbca2657ee306c142e5e79846ebd14909c08c5d4d5",
+      "identity": {
+        "device": 16777234,
+        "inode": 257695357,
+        "bytes": 5521347,
+        "mtime_ns": 1792878956166024960,
+        "ctime_ns": 1792878956173243928
+      },
+      "urls": [
+        "https://registry.npmjs.org/miniflare/-/miniflare-5.20260730.0-alpha.tgz"
+      ],
+      "sha512": "f3f76ca525c3b213fa9d2902a6328eec161cdaa6686125e6ee233e43163ba89c89a40077a279d049a8aed1cbca2657ee306c142e5e79846ebd14909c08c5d4d5"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/d5/9f/5207daffa3fffcd14034d917b7421b5c79c4870320237f911c2817d056542b0a0ecc8b2efd865d8fbed93014b21a279adcace3dd0dc46be7bee893064fb2",
+      "identity": {
+        "device": 16777234,
+        "inode": 257686589,
+        "bytes": 5079193,
+        "mtime_ns": 1792878953223343617,
+        "ctime_ns": 1792878953225031380
+      },
+      "urls": [
+        "https://registry.npmjs.org/miniflare/-/miniflare-4.20260730.0.tgz"
+      ],
+      "sha512": "d59f5207daffa3fffcd14034d917b7421b5c79c4870320237f911c2817d056542b0a0ecc8b2efd865d8fbed93014b21a279adcace3dd0dc46be7bee893064fb2"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/cb/64/efbb14993c3c906a490544f6472859be28a56a222b1d83dfc26709bd7edbca5cb3fc3515a3dfcfce0e335baf8dd2b285ea36e022b047f519d0b1a9671d07",
+      "identity": {
+        "device": 16777234,
+        "inode": 257685149,
+        "bytes": 4515854,
+        "mtime_ns": 1792878953145378267,
+        "ctime_ns": 1792878953147039070
+      },
+      "urls": [
+        "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz"
+      ],
+      "sha512": "cb64efbb14993c3c906a490544f6472859be28a56a222b1d83dfc26709bd7edbca5cb3fc3515a3dfcfce0e335baf8dd2b285ea36e022b047f519d0b1a9671d07"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/9f/82/aa90e42badac4725c82333546fc1b8a07d028828956933bc69f8ab318b2512ad17485e7b7bdd586b3c0c747d5e388607e62152a3c4c37d275b798f249593",
+      "identity": {
+        "device": 16777234,
+        "inode": 256192530,
+        "bytes": 4434422,
+        "mtime_ns": 1792787934875498220,
+        "ctime_ns": 1792787934885240676
+      },
+      "urls": [
+        "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz"
+      ],
+      "sha512": "9f82aa90e42badac4725c82333546fc1b8a07d028828956933bc69f8ab318b2512ad17485e7b7bdd586b3c0c747d5e388607e62152a3c4c37d275b798f249593"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/4d/96/d691063b92f4c05db5d44fbb9500247970c1ec0e24b3f73ed92805ff453abf589124dd0c91af4c19a4d8410d7fbfd02b5da9420994e8a875072d6bab58dd",
+      "identity": {
+        "device": 16777234,
+        "inode": 254736109,
+        "bytes": 4417651,
+        "mtime_ns": 1792708183799200786,
+        "ctime_ns": 1792708183801959288
+      },
+      "urls": [
+        "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.1.tgz"
+      ],
+      "sha512": "4d96d691063b92f4c05db5d44fbb9500247970c1ec0e24b3f73ed92805ff453abf589124dd0c91af4c19a4d8410d7fbfd02b5da9420994e8a875072d6bab58dd"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/57/f9/a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f",
+      "identity": {
+        "device": 16777234,
+        "inode": 257686474,
+        "bytes": 4226739,
+        "mtime_ns": 1792878953767253057,
+        "ctime_ns": 1792878953770080619
+      },
+      "urls": [
+        "https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz"
+      ],
+      "sha512": "57f9a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/bb/dd/52b1573fa01e4e3046c9753e3db575afd41fbcce8cc4be173dc82a2de8c2a4dd8339731b5ec9b7fe881c99743647ee684b317670af238e03e116bc93eaca",
+      "identity": {
+        "device": 16777234,
+        "inode": 256553920,
+        "bytes": 4183125,
+        "mtime_ns": 1792796456120407727,
+        "ctime_ns": 1792796456123310279
+      },
+      "urls": [
+        "https://registry.npmjs.org/zod"
+      ],
+      "sha512": "bbdd52b1573fa01e4e3046c9753e3db575afd41fbcce8cc4be173dc82a2de8c2a4dd8339731b5ec9b7fe881c99743647ee684b317670af238e03e116bc93eaca"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/86/37/12d6685fbb28b8596f085ad8cfedbac3ac6d9cb8366e932ad8ad26aea1718d831d12ef371e3f4eda758909c9c12be7a04e51334fcdb227a2888dddf9f5ab",
+      "identity": {
+        "device": 16777234,
+        "inode": 254701607,
+        "bytes": 4174590,
+        "mtime_ns": 1792708181008327002,
+        "ctime_ns": 1792708181010129254
+      },
+      "urls": [
+        "https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz"
+      ],
+      "sha512": "863712d6685fbb28b8596f085ad8cfedbac3ac6d9cb8366e932ad8ad26aea1718d831d12ef371e3f4eda758909c9c12be7a04e51334fcdb227a2888dddf9f5ab"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/5c/8a/480cc0233842e2ffd3c1df4bc46d532cdc6575bf6ce490f9eec9145445b86a8f2cc820dc23fa76d00138781fd1b15201f5905b04c90331c222c52944ba46",
+      "identity": {
+        "device": 16777234,
+        "inode": 254732626,
+        "bytes": 4172343,
+        "mtime_ns": 1792708183450802418,
+        "ctime_ns": 1792708183454013629
+      },
+      "urls": [
+        "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.25.9.tgz"
+      ],
+      "sha512": "5c8a480cc0233842e2ffd3c1df4bc46d532cdc6575bf6ce490f9eec9145445b86a8f2cc820dc23fa76d00138781fd1b15201f5905b04c90331c222c52944ba46"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/6f/14/475b9907537f334b694f4cf3b2bb24e6f92f9ea1b3d49d336474911f01d758804725978c644fc0c1f5ddb4d3c0ed4db97bb896a0d87b84e4d6406609cd10",
+      "identity": {
+        "device": 16777234,
+        "inode": 254744765,
+        "bytes": 3853796,
+        "mtime_ns": 1792708184249051321,
+        "ctime_ns": 1792708184249947030
+      },
+      "urls": [
+        "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.18.20.tgz"
+      ],
+      "sha512": "6f14475b9907537f334b694f4cf3b2bb24e6f92f9ea1b3d49d336474911f01d758804725978c644fc0c1f5ddb4d3c0ed4db97bb896a0d87b84e4d6406609cd10"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/3e/db/206b5b2ee2d431f8b2c5d44092f54ea7cf9926ad72a8e9755bb51e3c29edd9471c6069606eec80ed11ed6aba8f218aea709ba585ab15655da49fec820d19",
+      "identity": {
+        "device": 16777234,
+        "inode": 256192592,
+        "bytes": 3646133,
+        "mtime_ns": 1792787934868873705,
+        "ctime_ns": 1792787934884305740
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.5.tgz"
+      ],
+      "sha512": "3edb206b5b2ee2d431f8b2c5d44092f54ea7cf9926ad72a8e9755bb51e3c29edd9471c6069606eec80ed11ed6aba8f218aea709ba585ab15655da49fec820d19"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/cd/09/e5e0ac29ed0e8d1ec10db54d93ff4d198bec37010370cf7f94693c95072d85a57af35f31a39dda4aeb5a278598d1b51a505f10937aac35f5b5725ce87b8c",
+      "identity": {
+        "device": 16777234,
+        "inode": 257691310,
+        "bytes": 3616912,
+        "mtime_ns": 1792878952932114238,
+        "ctime_ns": 1792878952935088968
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.4.tgz"
+      ],
+      "sha512": "cd09e5e0ac29ed0e8d1ec10db54d93ff4d198bec37010370cf7f94693c95072d85a57af35f31a39dda4aeb5a278598d1b51a505f10937aac35f5b5725ce87b8c"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/71/9d/1791c606a47664a96ea20a4a93726502d020fd0e10f977fa9e6656647d1067e869c79e26572d4a39fbdc70f08bfbe9813a2d014df5834194a4447021bbeb",
+      "identity": {
+        "device": 16777234,
+        "inode": 254730145,
+        "bytes": 3598442,
+        "mtime_ns": 1792708183097121545,
+        "ctime_ns": 1792708183099454797
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.3.tgz"
+      ],
+      "sha512": "719d1791c606a47664a96ea20a4a93726502d020fd0e10f977fa9e6656647d1067e869c79e26572d4a39fbdc70f08bfbe9813a2d014df5834194a4447021bbeb"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/32/bb/f8250358550f78c47fa3cd9f6bfa0a3095e37c9afd854e0293f8f23a6f1e42d06f1374d62776ed7ad698368bbba8070c72d8898f307ac938cd8b65e7fb07",
+      "identity": {
+        "device": 16777234,
+        "inode": 257697669,
+        "bytes": 3588297,
+        "mtime_ns": 1792878954219231006,
+        "ctime_ns": 1792878954222981783
+      },
+      "urls": [
+        "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.2.tgz"
+      ],
+      "sha512": "32bbf8250358550f78c47fa3cd9f6bfa0a3095e37c9afd854e0293f8f23a6f1e42d06f1374d62776ed7ad698368bbba8070c72d8898f307ac938cd8b65e7fb07"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/f6/99/01c3f6fccd6a86c764bea0b8601cc47533fe15384f12ca75050019c65a24851a570e438c6223f07bd577fae9160fdb1ce7814dfb21014fb54aee8a3de563",
+      "identity": {
+        "device": 16777234,
+        "inode": 257684593,
+        "bytes": 3512968,
+        "mtime_ns": 1792878952975199422,
+        "ctime_ns": 1792878952978434904
+      },
+      "urls": [
+        "https://registry.npmjs.org/wrangler/-/wrangler-4.118.0.tgz"
+      ],
+      "sha512": "f69901c3f6fccd6a86c764bea0b8601cc47533fe15384f12ca75050019c65a24851a570e438c6223f07bd577fae9160fdb1ce7814dfb21014fb54aee8a3de563"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/49/c8/9acfc79e9cd4ca9fd6f7b7bfb1af48a94e9f58c4a418e27a704379ab46e2f404054704bc99c687e168a04056dce6b5167fcd3ca8d3fb68e01d6e586fc38e",
+      "identity": {
+        "device": 16777234,
+        "inode": 257695213,
+        "bytes": 3455710,
+        "mtime_ns": 1792878954047213981,
+        "ctime_ns": 1792878954049950876
+      },
+      "urls": [
+        "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz"
+      ],
+      "sha512": "49c89acfc79e9cd4ca9fd6f7b7bfb1af48a94e9f58c4a418e27a704379ab46e2f404054704bc99c687e168a04056dce6b5167fcd3ca8d3fb68e01d6e586fc38e"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/47/37/86f49bb96da83606fd7f97095526f044deae93b57b247592cb0b27e0e69b7e1cbcfd06a94808eecb64ced51cd4d39ffe4f4611c50528e4e65738726b1c3d",
+      "identity": {
+        "device": 16777234,
+        "inode": 257688296,
+        "bytes": 3452138,
+        "mtime_ns": 1792878952979110700,
+        "ctime_ns": 1792878952982909519
+      },
+      "urls": [
+        "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.32.0.tgz"
+      ],
+      "sha512": "473786f49bb96da83606fd7f97095526f044deae93b57b247592cb0b27e0e69b7e1cbcfd06a94808eecb64ced51cd4d39ffe4f4611c50528e4e65738726b1c3d"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/18/7d/47b34f444466864661dbb46805e45a3d9c07cddf4adb78ece7149ffbf546970fd5a75e16855f418e9ac2f00282c83c65fe8ee599ca96b4ce49f88a577ff8",
+      "identity": {
+        "device": 16777234,
+        "inode": 256191945,
+        "bytes": 3362932,
+        "mtime_ns": 1792787925225938781,
+        "ctime_ns": 1792787925228588712
+      },
+      "urls": [
+        "https://registry.npmjs.org/@cloudflare%2funenv-preset"
+      ],
+      "sha512": "187d47b34f444466864661dbb46805e45a3d9c07cddf4adb78ece7149ffbf546970fd5a75e16855f418e9ac2f00282c83c65fe8ee599ca96b4ce49f88a577ff8"
+    }
+  ],
+  "no_active_cache_consumers": true,
+  "preserved": "All _npx/Wrangler, node_modules, Gradle, Web r2, native49; private/unknown cache content and index records untouched. Cache misses refetch public registry content.",
+  "removed": [
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/5f/77/66b04e049004819d26c0c5f62164ba57d6cf416d33fc00d338ef17c32ae14c85c66d022953cf93523e26e32300d996997307897277ec076fc84a4f7d1c22",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/73/0c/3601bea554cc694e21048ca98f239f29e44328d2f6136521fedd692a5c975081cdc44bae86b8bdb8efe5360766166a3861bb6b6a8fb8f24ab5e7794ef8f6",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/48/11/ca9ed3e42af34f81a0ab4def7dc42d42025f328090f39587cad0b6ee2759ae29a748c37e569e13b4c2ef3de1f281b6596c55074dcc32de7be726d29a4b49",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/c2/07/15a72e72209b8eebde711216edfe138b065a76335e5ead801dfa05c53aff346dfc40494c395aeb6d632f0485886f2b429005bff97e1e93826df33ab5cec0",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/57/bc/1777fc641e3fa905e09f6edfb000b7e80fb0d375cd8dc0418178e466e2e40ee3a1540977e79ea6e1ef1e0009b58448933991dc53566dd607bec99815b544",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/c6/99/f3ede49713ead16f2ad7ec4288496052bcb647cb20c782ff4cfcd1553b9d7559660295a61b73f26d66699a1629eeb14fa9624eeab4b4e95ee5759ca795a6",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/49/cf/2d3e2e9c17ee65a8ecc208a1402c91e10e2470c8ccd33d89b76db85d5ec3ae9d4d2540ee5fd39b9cc8eccddabe79236dc78396ec8c7eb7b920af5a9dc481",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/3c/55/52f271eaf0f83a4e9c3e23ceee990c74874330e1f6e4e7a7bbf64993cb295a68f5a03e35afef6e70808efff33e1a5ab865ffe6ec29de50f331e8cded5736",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/82/8c/336abf4cc12fda456a7a7f76b8294ab34630198ceb2618d08ce8b713817ba6f9d05f82c05530df8082f38209b82e5f289c93a2c986906ccf131e6c9f2cc8",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/63/11/5bf9241ca1d376ae75fd4e7ddd1d896a7dbecd8e5cf37ce34fa4977e00aa0ab548c475ebd37db0b4edde5371ccf338aeb6eb56ae4643ff33c3811ecf6f15",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/e5/1f/3d9c162245d5254962713e13be195b5a5f35d2c4a9d1bbfc6a327dca4c0dcbf4407d3b2fcff8d9f67f6be584fb94772fd9bac6f60daadbc93a4609f103bb",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/b2/e4/c13d30c6ac8f56a1d71c683770648b5349a0580129419353527c49521eb51fceedeccc6ea5bc8179f3e5a216f9dfcee2bc641152e73134d0fc6ac674623e",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/f4/9e/b2a591694018f862778f1a8abf4b7f30ea7cfebea8395992eb2c663862e49e99d32ae3b18c2c13cee36333c1d1b0a60fda819ef1cd97051dae3cc65cb07e",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/e1/5f/ccdeba113136238b0658f4839540e13c3b2782c45024626c990eb665e75b8e2a389b9b7a1e109e160262f1bad01fcc56c2f63a9488fb3681b9c67e51feee",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/f6/ef/57bfa735009653d057f01f9beb306e498dcc21735325cab3eed177d3aa4cec9aa7e4b3633a5bfa395f000981554dfe31e9aaa9e00b559ebc728a4c852d20",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/96/3b/0a8040eaa377c683ac8815d9de8080bbce710c97041b44abbd26cd5d55a06051f8853246afbb2cdf865d8c3cd15bdd119fc5241e2100cd35e08161092d95",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/f3/f7/6ca525c3b213fa9d2902a6328eec161cdaa6686125e6ee233e43163ba89c89a40077a279d049a8aed1cbca2657ee306c142e5e79846ebd14909c08c5d4d5",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/d5/9f/5207daffa3fffcd14034d917b7421b5c79c4870320237f911c2817d056542b0a0ecc8b2efd865d8fbed93014b21a279adcace3dd0dc46be7bee893064fb2",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/cb/64/efbb14993c3c906a490544f6472859be28a56a222b1d83dfc26709bd7edbca5cb3fc3515a3dfcfce0e335baf8dd2b285ea36e022b047f519d0b1a9671d07",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/9f/82/aa90e42badac4725c82333546fc1b8a07d028828956933bc69f8ab318b2512ad17485e7b7bdd586b3c0c747d5e388607e62152a3c4c37d275b798f249593",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/4d/96/d691063b92f4c05db5d44fbb9500247970c1ec0e24b3f73ed92805ff453abf589124dd0c91af4c19a4d8410d7fbfd02b5da9420994e8a875072d6bab58dd",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/57/f9/a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/bb/dd/52b1573fa01e4e3046c9753e3db575afd41fbcce8cc4be173dc82a2de8c2a4dd8339731b5ec9b7fe881c99743647ee684b317670af238e03e116bc93eaca",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/86/37/12d6685fbb28b8596f085ad8cfedbac3ac6d9cb8366e932ad8ad26aea1718d831d12ef371e3f4eda758909c9c12be7a04e51334fcdb227a2888dddf9f5ab",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/5c/8a/480cc0233842e2ffd3c1df4bc46d532cdc6575bf6ce490f9eec9145445b86a8f2cc820dc23fa76d00138781fd1b15201f5905b04c90331c222c52944ba46",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/6f/14/475b9907537f334b694f4cf3b2bb24e6f92f9ea1b3d49d336474911f01d758804725978c644fc0c1f5ddb4d3c0ed4db97bb896a0d87b84e4d6406609cd10",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/3e/db/206b5b2ee2d431f8b2c5d44092f54ea7cf9926ad72a8e9755bb51e3c29edd9471c6069606eec80ed11ed6aba8f218aea709ba585ab15655da49fec820d19",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/cd/09/e5e0ac29ed0e8d1ec10db54d93ff4d198bec37010370cf7f94693c95072d85a57af35f31a39dda4aeb5a278598d1b51a505f10937aac35f5b5725ce87b8c",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/71/9d/1791c606a47664a96ea20a4a93726502d020fd0e10f977fa9e6656647d1067e869c79e26572d4a39fbdc70f08bfbe9813a2d014df5834194a4447021bbeb",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/32/bb/f8250358550f78c47fa3cd9f6bfa0a3095e37c9afd854e0293f8f23a6f1e42d06f1374d62776ed7ad698368bbba8070c72d8898f307ac938cd8b65e7fb07",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/f6/99/01c3f6fccd6a86c764bea0b8601cc47533fe15384f12ca75050019c65a24851a570e438c6223f07bd577fae9160fdb1ce7814dfb21014fb54aee8a3de563",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/49/c8/9acfc79e9cd4ca9fd6f7b7bfb1af48a94e9f58c4a418e27a704379ab46e2f404054704bc99c687e168a04056dce6b5167fcd3ca8d3fb68e01d6e586fc38e"
+  ],
+  "status": "reserve_restored_public_cache_only",
+  "after_free_bytes": 10740375552,
+  "elapsed_check_seconds": 1.5296630859375,
+  "actual_free_gain_bytes": 326983680,
+  "remaining_gap_bytes": 0
+}

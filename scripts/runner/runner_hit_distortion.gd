@@ -82,7 +82,9 @@ func _refresh() -> void:
 	# Partial whiteout now removes roughly a third/half of world contrast after
 	# the first/second loss. HUD remains on its own unaffected CanvasLayer.
 	haze_opacity = strength * 0.48
-	rear_snow_alpha = strength * 0.90
+	# Make the near snow banks denser without adding more whole-screen haze
+	# or changing the transparent center used to read the next lane choice.
+	rear_snow_alpha = strength * 0.98
 	_present_snow()
 	if _effect_material == null:
 		return
@@ -126,7 +128,7 @@ func _present_snow() -> void:
 	_rear_front.size = Vector2(snow_width, snow_height)
 	_rear_front.position = Vector2((view.x - snow_width) * 0.5 - view.x * drift,
 		view.y * rear_crest - snow_height * ART.POWDER_CREST)
-	_rear_front.modulate.a = strength * 0.75
+	_rear_front.modulate.a = strength * 0.90
 
 func reset() -> void:
 	seconds_left = 0.0

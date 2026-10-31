@@ -1,0 +1,12 @@
+{
+  "derived_from_signed_aab": true,
+  "apks_sha256": "00423ea29381d70ae1f343aa8a5506ea4f839219b9a0a2e0ee12731f3a5ca9c6",
+  "apk_sha256": "5a067a165a0c4886e9f933fa529bdbb558897287ee650fa9f92b40cb5f0ee104",
+  "release_mode": true,
+  "debuggable": false,
+  "version": "1.1.0",
+  "build": 49,
+  "signer_matches_installed47": true,
+  "device_companion_only": true,
+  "store_aab_unchanged": true
+}

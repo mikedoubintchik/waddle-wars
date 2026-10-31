@@ -1,0 +1,178 @@
+[
+  {
+    "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-menu.png",
+    "sha256": "3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50",
+    "size": [
+      1206,
+      2622
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/phone-menu.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-customize.png",
+    "sha256": "45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88",
+    "size": [
+      1206,
+      2622
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/phone-customize.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-missions.png",
+    "sha256": "daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7",
+    "size": [
+      1206,
+      2622
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/phone-missions.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-menu.png",
+    "sha256": "4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8",
+    "size": [
+      2048,
+      2732
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/ipad-menu.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-customize.png",
+    "sha256": "d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90",
+    "size": [
+      2048,
+      2732
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/ipad-customize.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-missions.png",
+    "sha256": "0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc",
+    "size": [
+      2048,
+      2732
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/ipad-missions.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-menu.png",
+    "sha256": "15c85e81a82653c1ba96311cf5dbb5f9bbac4b36203ef49371e6214f9edbe850",
+    "size": [
+      1398,
+      2034
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-outer-menu.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-customize.png",
+    "sha256": "49d53213840d9d3a836f4f606740725014149c18b8352a07d5f8ff6d582e3524",
+    "size": [
+      1398,
+      2034
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-outer-customize.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-missions.png",
+    "sha256": "840222bf9a0c838cfdc789b9324dc5226db3dd736a364d5f47721b94358e0587",
+    "size": [
+      1398,
+      2034
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-outer-missions.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-menu.png",
+    "sha256": "5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d",
+    "size": [
+      2007,
+      2853
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-inner-menu.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-customize.png",
+    "sha256": "186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627",
+    "size": [
+      2007,
+      2853
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-inner-customize.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-missions.png",
+    "sha256": "9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94",
+    "size": [
+      2007,
+      2853
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-inner-missions.png",
+    "transform": "remove opaque alpha only; no resizing/cropping"
+  },
+  {
+    "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-gameplay.png",
+    "sha256": "eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7",
+    "size": [
+      1206,
+      2622
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/phone-action_0.png",
+    "transform": "opaqueRGB only; actual engine render"
+  },
+  {
+    "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-gameplay.png",
+    "sha256": "a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1",
+    "size": [
+      2048,
+      2732
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/ipad-action_0.png",
+    "transform": "opaqueRGB only; actual engine render"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-gameplay.png",
+    "sha256": "fe542a651cf0163e087ad5f84d2e5be3c84ba71caba1f1ba5d790c326b85dcde",
+    "size": [
+      1398,
+      2034
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-outer-action_0.png",
+    "transform": "opaqueRGB only; actual engine render"
+  },
+  {
+    "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-gameplay.png",
+    "sha256": "c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7",
+    "size": [
+      2007,
+      2853
+    ],
+    "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/duo-inner-action_0.png",
+    "transform": "opaqueRGB only; actual engine render"
+  }
+]

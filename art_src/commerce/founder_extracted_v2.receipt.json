@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "purpose": "Corrected transparent ImageGen art references; not runtime or motion evidence",
+  "source_inputs": [
+    "art_src/ui/menu/emperor_fullbody_v1.png",
+    "art_src/commerce/founder_penguin_portrait_source_v1.png",
+    "art_src/ui/runner/inrun_v4/avalanche_catch_portrait_v2.png"
+  ],
+  "outputs": {
+    "founder_front_extracted_v2.png": "a1097a7f4c2401c49c201fd5c88c7b61ae7b391cdc501705c65b756919df05a8",
+    "founder_catch_extracted_v2.png": "1737d7d540aaf0dfed9ebaa7cbde49834ea6581f112c70f1a1f477fd4304b166"
+  },
+  "review": "Front expressive face, original body proportions and Founder palette/scarf retained. Catch is derived rear prone pose with feather texture and full feet; new generated extraction, not byte-identical crop. Both alpha cutouts. Old procedural front rejected for current art review.",
+  "integration": "Pending actual QA/shop presentation using these assets; no claim images alone repair runtime model"
+}

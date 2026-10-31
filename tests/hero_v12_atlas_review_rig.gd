@@ -102,9 +102,17 @@ func _apply_materials(mesh_instance: MeshInstance3D, _palette: Dictionary,
 func qa_material_report() -> Dictionary:
 	_ensure_runtime()
 	_check_atlas_binding()
+	var errors := qa_errors.duplicate()
 	var surfaces: Array[Dictionary] = []
 	var unique_pbr: Dictionary = {}
 	for mesh: MeshInstance3D in _meshes:
+		if mesh.mesh == null:
+			errors.append("Atlas candidate mesh disappeared after configuration")
+			continue
+		if mesh.material_override != null:
+			errors.append("Atlas candidate has an unexpected global material override")
+		if mesh.material_overlay != null:
+			errors.append("Unexpected material overlay")
 		for surface: int in mesh.mesh.get_surface_count():
 			var material := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
 			var ids: Dictionary = {}
@@ -117,11 +125,17 @@ func qa_material_report() -> Dictionary:
 						ids[kind] = texture.get_instance_id()
 						unique_pbr[texture.get_instance_id()] = true
 			var override := mesh.get_surface_override_material(surface)
-			if override != _atlas_material:
-				_qa_error("Atlas/imported material selection changed after configuration")
+			var active := mesh.get_active_material(surface)
+			if active != null and active.next_pass != null:
+				errors.append("Unexpected additional material pass")
+			var expected: Material = _atlas_material if _atlas_material != null else material
+			if override != _atlas_material or active != expected or expected == null:
+				errors.append("Atlas/imported material selection changed after configuration")
 			surfaces.append({"surface": surface, "mesh": mesh.name,
 				"material_class": material.get_class() if material != null else "missing",
 				"material_id": material.get_instance_id() if material != null else 0,
+				"active_material_id": active.get_instance_id() if active != null else 0,
+				"global_override_is_null": mesh.material_override == null,
 				"texture_ids": ids, "vertex_color_enabled": material.vertex_color_use_as_albedo if material != null else false,
 				"override_is_null": override == null,
 				"override_id": override.get_instance_id() if override != null else 0})
@@ -134,7 +148,7 @@ func qa_material_report() -> Dictionary:
 		var stored := texture.get_image()
 		if stored == null or not stored.is_compressed() or not stored.has_mipmaps() \
 				or stored.get_width() != stored.get_height() or not stored.get_width() in [512, 1024, 2048]:
-			_qa_error("Expected square compressed mipmapped atlas: " + kind)
+			errors.append("Expected square compressed mipmapped atlas: " + kind)
 			continue
 		total += stored.get_data().size()
 		textures.append({"kind": kind, "resource_path": texture.resource_path,
@@ -147,10 +161,10 @@ func qa_material_report() -> Dictionary:
 		if filename.ends_with(".png"):
 			pngs.append(filename)
 	if pngs.size() != 4 or unique_all.size() != 4 or unique_pbr.size() != 3:
-		_qa_error("Atlas texture residency is not exactly four shared external maps")
+		errors.append("Atlas texture residency is not exactly four shared external maps")
 	if _configured_species != "emperor":
-		_qa_error("This source-pigment review supports emperor only; no species recolor approval")
-	return {"candidate_sha256": FileAccess.get_sha256(QA_CANDIDATE), "binding_matches": qa_errors.is_empty(),
+		errors.append("This source-pigment review supports emperor only; no species recolor approval")
+	return {"candidate_sha256": FileAccess.get_sha256(QA_CANDIDATE), "binding_matches": errors.is_empty(),
 		"candidate_label": _candidate_binding.get("candidate_label", "invalid"),
 		"material_mode": _candidate_binding.get("material_mode", "invalid"),
 		# The source JSON bytes/hash stay unchanged. Emit the already-validated
@@ -164,5 +178,5 @@ func qa_material_report() -> Dictionary:
 		"unique_pbr_texture_instances": unique_pbr.size(), "unique_total_texture_instances": unique_all.size(),
 		"shared_stored_payload_bytes": total, "atlas_png_files": pngs,
 		"driver_vram_measured": false, "performance_measured": false,
-		"production_ready": false, "source_fidelity_approved": false, "errors": Array(qa_errors),
-		"passed": qa_errors.is_empty() and surfaces.size() == 2}
+		"production_ready": false, "source_fidelity_approved": false, "errors": Array(errors),
+		"passed": errors.is_empty() and surfaces.size() == 2}

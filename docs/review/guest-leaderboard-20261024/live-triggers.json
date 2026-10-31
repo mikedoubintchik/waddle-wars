@@ -1,0 +1,19 @@
+{
+  "schedules": {
+    "schedules": [
+      {
+        "cron": "17 * * * *",
+        "created_on": "2026-10-09T15:14:52.692708Z",
+        "modified_on": "2026-10-09T17:21:56.812738Z"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "id": "300c396a02634044a4347a7fe8c94cb3",
+      "pattern": "waddlewars.io/api/commerce/native-auth/*",
+      "script": "waddle-wars-leaderboard",
+      "request_limit_fail_open": false
+    }
+  ]
+}

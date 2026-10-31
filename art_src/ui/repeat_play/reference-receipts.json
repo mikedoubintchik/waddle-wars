@@ -1,0 +1,34 @@
+{
+  "mode": "built-in ImageGen",
+  "references": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+      "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/call_2948b7bd94b64096b7c6cc0baf021771.png",
+      "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+      "role": "Phone tutorial optical padding reference; gameplay details illustrative, native text remains runtime-owned",
+      "prompt_summary": "Current screenshot preserved as foundation. Increase tutorial optical padding inside snowy ivory card; title/Skip header, glove and action middle, progress footer; keep player corridor and avalanche gauge clear. No new features."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_controls_reference_v3.png",
+      "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/call_a68d7ed7cd6e465eadee96d83d1171f4.png",
+      "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4",
+      "role": "Phone Controls hierarchy and painted-interior padding reference",
+      "prompt_summary": "Preserve cabin/penguin artwork and current copy. All three gesture cards visible, clear ivory interior with14px optical insets, separate heading and artwork/action rows, readable pause and footer."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+      "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/call_4f97948a50164720985c75f8745d49b2.png",
+      "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+      "role": "GO/countdown opaque high-contrast plaque reference",
+      "prompt_summary": "Preserve current phonegame scene; replace floating GO andtinyoutlinedsubtitle with opaqueivorysnow plaque/navytext underHUD,36pxprimary18pxsubtitle,clear margins,no hazard occlusion or flashing. Tutorial removed for isolation."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+      "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/call_d454dfc2f6084a7e9cfc92dc6179cafa.png",
+      "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+      "role": "Results hierarchy and repeat-play receipt/next-goal reference; synthetic values, existing scene/art stays runtime",
+      "prompt_summary": "Keep snow/penguin/results art. Readable stat cells, one next goal, banked fish and boardreward receipt; allCTAvisible; generouspadding,no sales.",
+      "implementation_adjustments": "Generated SCORE padding is tighter than target; runtime must keep optical inset. Currency art remains actual shared generated fish; reference legacybluefish is illustrative."
+    }
+  ]
+}

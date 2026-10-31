@@ -1,0 +1,179 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/save/settings_manager.gd:1071)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/save/settings_manager.gd:1089)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/save/settings_manager.gd:1090)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "runner" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/save/settings_manager.gd:1090)
+ERROR: Failed to load script "res://scripts/save/settings_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/save/settings_manager.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4535)
+SCRIPT ERROR: Parse Error: Identifier "RunnerDailyChallenge" not declared in the current scope.
+          at: GDScript::reload (res://scripts/gameplay/game.gd:142)
+ERROR: Failed to load script "res://scripts/gameplay/game.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/gameplay/game.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4535)
+SCRIPT ERROR: Parse Error: Could not find type "FrontEndBackdrop" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:22)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:731)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerHUD" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1133)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:122)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:124)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:129)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:146)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:148)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:174)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:175)
+SCRIPT ERROR: Parse Error: Identifier "FrontEndBackdrop" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:368)
+SCRIPT ERROR: Parse Error: Identifier "FrontEndBackdrop" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:371)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "visual" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:702)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "total" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:707)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "completed" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:708)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:713)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:714)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:718)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:732)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:733)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "found" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:735)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:943)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "safe" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:943)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "center" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:952)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1026)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1026)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1049)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1051)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1051)
+SCRIPT ERROR: Parse Error: Could not find type "InitialVisualWarmup" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1052)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1053)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1054)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerHUD" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1077)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1078)
+SCRIPT ERROR: Parse Error: Could not find type "RunnerGame" in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1079)
+SCRIPT ERROR: Parse Error: Identifier "RunnerHUDArt" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1099)
+SCRIPT ERROR: Parse Error: Identifier "RunnerHUDArt" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1103)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1113)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1115)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1123)
+SCRIPT ERROR: Parse Error: Identifier "ExpeditionMenuStyle" not declared in the current scope.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1125)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "headline" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1155)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "left" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1161)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "right" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/utilities/scene_router.gd:1162)
+ERROR: Failed to load script "res://scripts/utilities/scene_router.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/utilities/scene_router.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4535)
+SCRIPT ERROR: Parse Error: Could not find type "LayoutProfile" in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:158)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:612)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:1114)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "profile" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:1114)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:1116)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:1118)
+SCRIPT ERROR: Parse Error: Identifier "LayoutProfile" not declared in the current scope.
+          at: GDScript::reload (res://scripts/ui/race_hud.gd:1118)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/network/leaderboard_client.gd:0)
+ERROR: Failed to load script "res://scripts/network/leaderboard_client.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not find type "WaddleNativeBilling" in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:26)
+SCRIPT ERROR: Parse Error: Could not find type "WaddleNativeBilling" in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:337)
+SCRIPT ERROR: Parse Error: Could not find type "WaddleNativeBilling" in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:496)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:103)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:119)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:165)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "adapter" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:303)
+SCRIPT ERROR: Parse Error: Identifier "WaddleNativeBilling" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:338)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:398)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:437)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:582)
+SCRIPT ERROR: Parse Error: Identifier "CommerceCatalog" not declared in the current scope.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:609)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "retired_adapter" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/commerce/commerce_client.gd:662)
+ERROR: Failed to load script "res://scripts/commerce/commerce_client.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/commerce/commerce_client.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4535)
+SCRIPT ERROR: Parse Error: The member "Environment" shadows a native class.
+          at: GDScript::reload (res://tests/guest_leaderboard_test.gd:3)
+ERROR: Failed to load script "res://tests/guest_leaderboard_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid access to property or key 'setting_changed' on a base object of type 'Nil'.
+          at: _ready (res://scripts/utilities/telemetry.gd:52)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://scripts/utilities/telemetry.gd:52)
+SCRIPT ERROR: Invalid call. Nonexistent function 'get_setting' in base 'Nil'.
+          at: _ready (res://scripts/utilities/audio_manager.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://scripts/utilities/audio_manager.gd:53)
+SCRIPT ERROR: Invalid call. Nonexistent function 'get_setting' in base 'Nil'.
+          at: leaderboard_enabled (res://scripts/network/leaderboard_client.gd:656)
+          GDScript backtrace (most recent call first):
+              [0] leaderboard_enabled (res://scripts/network/leaderboard_client.gd:656)
+              [1] _automatic_leaderboard_allowed (res://scripts/network/leaderboard_client.gd:671)
+              [2] _guest_allowed (res://scripts/network/leaderboard_client.gd:684)
+              [3] _guest_launch_flush (res://scripts/network/leaderboard_client.gd:716)

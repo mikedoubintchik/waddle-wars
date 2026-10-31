@@ -1,0 +1,35 @@
+{
+  "kind": "androidpublisher#bundlesListResponse",
+  "bundles": [
+    {
+      "versionCode": 40,
+      "sha1": "4e0a7adf50ef609899e36c3da20b65896b0e7887",
+      "sha256": "daccf2e3fb9929a5cdb7dc34981364ee7a470ce70044d486c731c81e18040f04"
+    },
+    {
+      "versionCode": 41,
+      "sha1": "dc5a4b8e52a7ce2a3cbe9a57554f18e5f51af80e",
+      "sha256": "d3eac9310e2b268e07fc55bb54ffa6ab9337bdcf5a2b1b2b3466ab30775616de"
+    },
+    {
+      "versionCode": 45,
+      "sha1": "c7814ec144fdbeff7bc51abd57d6f049295e77ab",
+      "sha256": "944670a578da613e74cc1568a1968687fbc20e4b455116ba08dbe64f16ac80c4"
+    },
+    {
+      "versionCode": 46,
+      "sha1": "ea3a28b80dd4b8a2fbf2c341944d233fcc8facd8",
+      "sha256": "df1895d9f59a7a45c1c2267850d1e8f137dc3f7bc4f12a4075cebee922f1d15e"
+    },
+    {
+      "versionCode": 47,
+      "sha1": "80cbc66e1af73ee89f73e3b4980e6d3efc0781e1",
+      "sha256": "dcde2beaf938610a4ebe53ad542c45b446e97c2e7bae1a1f8d83da2a3a304c8a"
+    },
+    {
+      "versionCode": 49,
+      "sha1": "55a674a470572d340b05bc7e053455db9dfa8441",
+      "sha256": "6ae9de629f664f890663ac75a1cf87df722968489d6013bd398593b874f4e820"
+    }
+  ]
+}

@@ -15,11 +15,11 @@ func _ready() -> void:
 	LeaderboardClient.force_available = false
 	_check_physical_conversion()
 	for fixture: Array in [
-		[Vector2i(800,1734), Vector4(0,59,0,34) * (800.0 / 430.0)],
-		[Vector2i(1734,800), Vector4(59,0,59,21) * (800.0 / 430.0)],
-		[Vector2i(800,1422), Vector4.ZERO],
-		[Vector2i(1280,720), Vector4.ZERO]]:
-		await _check_pages(fixture[0], fixture[1])
+		[Vector2i(800,1734), Vector4(0,59,0,34) * (800.0 / 430.0), Vector2i(430,932)],
+		[Vector2i(1734,800), Vector4(59,0,59,21) * (800.0 / 430.0), Vector2i(932,430)],
+		[Vector2i(800,1422), Vector4.ZERO, Vector2i(540,960)],
+		[Vector2i(1280,720), Vector4.ZERO, Vector2i(1280,720)]]:
+		await _check_pages(fixture[0], fixture[1], fixture[2])
 	LayoutProfile.forced_insets = Vector4(-1,-1,-1,-1)
 	for player: AudioStreamPlayer in AudioManager._sfx_pool + [AudioManager._music_a, AudioManager._music_b]:
 		player.stop()
@@ -41,9 +41,18 @@ func _check_physical_conversion() -> void:
 	_check(landscape.x > 109 and landscape.z > 109 and landscape.w > 39,
 		"landscape left/right island and bottom indicator remain safe")
 
-func _check_pages(shape: Vector2i, insets: Vector4) -> void:
+func _check_pages(shape: Vector2i, insets: Vector4, pixels: Vector2i) -> void:
 	GameConfig.force_touch = insets != Vector4.ZERO or shape.y > shape.x
 	LayoutProfile.forced_insets = insets
+	# Controls convert their touch floors through get_window(). A logical
+	# SubViewport inside the headless default 64px window inflates a 44px
+	# Daily Trail action to 1192 logical pixels on the 800x1734 phone fixture.
+	# Pair the modeled logical canvas with its actual physical/CSS window.
+	get_window().size = pixels
+	get_window().content_scale_size = shape
+	await _settle()
+	_check(get_window().size == pixels and get_window().content_scale_size == shape,
+		"Home fixture models matching physical and logical window geometry " + str(shape))
 	var viewport := SubViewport.new()
 	viewport.size = shape
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -58,6 +67,14 @@ func _check_pages(shape: Vector2i, insets: Vector4) -> void:
 		"Home fish/avatar share center line " + str(shape))
 	_check(safe.grow(1).encloses(fish.get_global_rect()) and safe.grow(1).encloses(account.get_global_rect()),
 		"Home status stays below island and inside safe edges " + str(shape))
+	var daily := menu.find_child("DailyTrailEntry",true,false) as Control
+	_check(daily != null and safe.grow(1).encloses(daily.get_global_rect()),
+		"Home Daily Trail clears camera and indicator " + str(shape))
+	_check(daily != null and daily.size.y * float(pixels.y) / float(shape.y) >= 44.0,
+		"Home Daily Trail retains physical touch height %s: logical=%s minimum=%s physical=%.6f" % [
+			shape, daily.size.y if daily != null else -1,
+			daily.custom_minimum_size.y if daily != null else -1,
+			daily.size.y * float(pixels.y) / float(shape.y) if daily != null else -1])
 	if shape.y > shape.x:
 		var shelf := menu.find_child("IvoryDestinationShelf",true,false) as Control
 		var destinations: Array = menu.get("_buttons").slice(1,4)
@@ -97,6 +114,8 @@ func _check_pages(shape: Vector2i, insets: Vector4) -> void:
 				"Achievements count and title have separate columns " + str(shape))
 		page.free()
 	await _check_wardrobe_names(viewport, shape)
+	if shape.y > shape.x:
+		await _check_runner_results(viewport, shape)
 	var form := preload("res://scripts/ui/feedback_form.gd").new()
 	form.open(viewport)
 	await _settle()
@@ -105,6 +124,34 @@ func _check_pages(shape: Vector2i, insets: Vector4) -> void:
 		_check(absf(form._wordmark.get_global_rect().get_center().y-form._back.get_global_rect().get_center().y)<1,
 			"Feedback back/title share center line")
 	viewport.queue_free()
+	await get_tree().process_frame
+
+func _check_runner_results(viewport: Viewport, shape: Vector2i) -> void:
+	var hud := RunnerHUD.new()
+	viewport.add_child(hud)
+	hud.setup()
+	var safe := LayoutProfile.for_viewport(viewport).safe_rect
+	var goal := {"id":"jump_total", "kind":RunnerMissions.Kind.JUMP_TOTAL,
+		"text":"Jump 5 times in total", "current":2, "target":5, "progress":0.4}
+	for summary: Dictionary in [
+		{"distance":34.0, "score":184, "best":184, "fish":6, "mission_rows":[goal],
+			"board":{"total":3, "fish_reward":25, "xp_reward":120},
+			"feedback":{"cause":{"headline":"Run ended", "instruction":"No obstacle detail recorded."},
+				"distance_text":"Distance best: 187.2 m · 153.2 m short of your best"}},
+		{"distance":363.0, "score":1038, "best":6692, "fish":27,
+			"missions":["Collect 15 fish in one run", "Run 150 m at x2 or better in one run"]}]:
+		hud.show_game_over(summary)
+		await _settle()
+		for child: Node in hud._game_over_buttons.get_children():
+			var button := child as Button
+			var rect := button.get_global_rect()
+			_check(Rect2(Vector2.ZERO, Vector2(shape)).grow(1).encloses(rect)
+				and rect.position.y >= safe.position.y - 1.0 and rect.end.y <= safe.end.y + 1.0,
+				"Runner Results action clears camera and home indicator in first view %s %s: %s safe=%s" %
+				[shape, button.text, rect, safe])
+			_check(button.is_visible_in_tree() and not button.disabled,
+				"Runner Results action remains available " + button.text)
+	hud.free()
 	await get_tree().process_frame
 
 func _check_wardrobe_names(viewport: Viewport, shape: Vector2i) -> void:

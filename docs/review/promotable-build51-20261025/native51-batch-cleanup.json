@@ -1,0 +1,29 @@
+{
+  "batch": "native51 completed package intermediates",
+  "removed": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/android/build/build",
+      "logical_kib": 2111220,
+      "reason": "generated Gradle outputs; source/template, signed AAB and Gradle warm cache retained"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/DerivedData",
+      "logical_kib": 278020,
+      "reason": "generated Xcode objects; signed archive and IPA retained"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/ipa-verification/unpacked",
+      "logical_kib": 468972,
+      "reason": "strict verification extraction; signed IPA, signed archive, receipt and small logs retained"
+    }
+  ],
+  "free_before_bytes": 8282611712,
+  "free_after_bytes": 10893877248,
+  "observed_gain_bytes": 2611265536,
+  "retained_android_aab": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/build/waddle-wars.aab",
+  "retained_android_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "retained_ios_ipa": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/ipa-export/waddlewars.ipa",
+  "retained_ios_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "not_removed": "source snapshots, signed archive, signed AAB/IPA, logs/receipts, warm caches, QA originals, devices, old fallback builds"
+}

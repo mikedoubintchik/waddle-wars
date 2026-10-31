@@ -1,0 +1,23 @@
+{
+  "data": {
+    "type": "appPreviewSets",
+    "id": "eba771e0-3ac0-4c7d-8b49-7118e58fb37f",
+    "attributes": {
+      "previewType": "IPHONE_61"
+    },
+    "relationships": {
+      "appPreviews": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f/relationships/appPreviews",
+          "related": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f/appPreviews"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets"
+  }
+}

@@ -323,6 +323,10 @@ func _play_burst() -> void:
 ## Registering both LOD meshes here also places their shader signatures in the
 ## existing behind-overlay ShaderWarmup pass before countdown.
 static func preload_authored_visual() -> bool:
+	# Deferred race code can remain globally registered without importing the
+	# excluded visual package, even if a caller accidentally asks for it.
+	if not GameConfig.race_content_allowed():
+		return false
 	if _cache_scene == null:
 		if ResourceLoader.exists(CACHE_SCENE_PATH, "PackedScene"):
 			_cache_scene = ResourceLoader.load(

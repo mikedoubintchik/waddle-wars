@@ -70,7 +70,7 @@ func _test_catalog() -> void:
 	_check("catalog_manifest_valid", error == OK,
 		"error=%d details=%s" % [error, str(catalog.manifest_errors())])
 	var frontend_ids := catalog.asset_ids("frontend")
-	_check("catalog_frontend_sources_registered", frontend_ids == PackedStringArray([
+	var required_frontend := PackedStringArray([
 		"frontend_loader_penguin",
 		"frontend_title_landscape",
 		"frontend_title_portrait",
@@ -78,7 +78,16 @@ func _test_catalog() -> void:
 		"frontend_wordmark_v3",
 		"frontend_wordmark_v4",
 		"wardrobe_category_icons_v3",
-	]), "ids=%s" % str(frontend_ids))
+	])
+	_check("catalog_frontend_sources_registered",
+		_all_ids_registered(catalog, required_frontend), "ids=%s" % str(frontend_ids))
+	var declared_frontend := PackedStringArray()
+	for entry: Dictionary in catalog.manifest().assets:
+		if "frontend" in entry.get("groups", []):
+			declared_frontend.append(String(entry.id))
+	declared_frontend.sort()
+	_check("catalog_indexes_expanded_frontend_without_loss_or_duplicates",
+		frontend_ids == declared_frontend and frontend_ids.size() >= required_frontend.size())
 	_check("catalog_frontend_paths_resolve",
 		catalog.asset_path("frontend_loader_penguin") ==
 			"res://assets/art/ui/loader_penguin_expedition_v1.png"
@@ -92,6 +101,18 @@ func _test_catalog() -> void:
 	_check("catalog_character_budget", int(budgets.get("character_lod0_triangles_max", 0)) == 25_000)
 	_check("catalog_draw_budget", int(budgets.get("draw_calls_high_peak_max", 0)) == 300)
 	_check("catalog_primitive_budget", int(budgets.get("visible_primitives_low_max", 0)) == 50_000)
+	var metadata := catalog.load_now("runner_penguin_v1_binding") as JSON
+	_check("catalog_metadata_loads_as_real_json_resource", metadata != null
+		and metadata.data is Dictionary and metadata.data.get("surface_count") == 1
+		and metadata.data.get("glb_sha256", "").length() == 64)
+	_check("catalog_metadata_cache_reuses_resource", metadata != null
+		and catalog.loaded_resource("runner_penguin_v1_binding") == metadata)
+	catalog.clear_runtime_cache()
+	var metadata_error := catalog.begin_preload(PackedStringArray(["runner_penguin_v1_binding"]))
+	if GameConfig.is_headless():
+		_check("catalog_metadata_preload_matches_sync_resource", metadata_error == OK
+			and catalog.loaded_resource("runner_penguin_v1_binding") is JSON)
+	catalog.clear_runtime_cache()
 	var missing_error := catalog.begin_preload(PackedStringArray(["not_registered"]))
 	var status := catalog.preload_status()
 	_check("catalog_unknown_id_fails", missing_error == ERR_DOES_NOT_EXIST,

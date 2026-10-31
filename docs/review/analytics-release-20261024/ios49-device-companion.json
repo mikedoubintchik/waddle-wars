@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0",
+  "build": 49,
+  "configuration": "Release",
+  "distribution_ipa_unchanged": true,
+  "device_companion_only": true,
+  "pck_and_privacy_match_archive": {
+    "waddlewars.pck": "45a5195fd88927f97ed6aa1d566b872d7224284f4d95a1b5cc1a2814c8c47c4a",
+    "PrivacyInfo.xcprivacy": "7791930713242732e31075cb01acd7bef66549a1da9b9046ca2fe8c2da061cac"
+  },
+  "codesign_strict": true
+}

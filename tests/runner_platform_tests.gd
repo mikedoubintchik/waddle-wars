@@ -30,6 +30,7 @@ func _ready() -> void:
 	_test_shader_warmup_contract()
 	await _test_runner_visible_countdown()
 	await _test_runner_touch_pause()
+	await _test_runner_guidance_dispatch()
 	await _test_runner_pause_feedback()
 	_test_runner_tunnel_static_light_contract()
 	_test_runner_stream_trace_contract()
@@ -551,6 +552,7 @@ func _test_runner_visible_countdown() -> void:
 			break
 		await get_tree().process_frame
 	_check("runner_headless_build_ready", game.build_finished)
+	_check("runner_reports_completed_setup_milestones", game.completed_setup_stages == 7)
 	if not game.build_finished:
 		game.free()
 		return
@@ -813,6 +815,118 @@ func _test_runner_touch_pause() -> void:
 	LayoutProfile.forced_insets = saved_insets
 	SettingsManager.settings["accessibility"]["hud_scale"] = saved_hud_scale
 	viewport.free()
+
+
+func _test_runner_guidance_dispatch() -> void:
+	var saved_data := SaveManager.data.duplicate(true)
+	var prompts: Variant = SettingsManager.settings["gameplay"]["tutorial_prompts"]
+	SettingsManager.settings["gameplay"]["tutorial_prompts"] = true
+	SaveManager.data = SaveManager.default_save()
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(540, 960)
+	viewport.handle_input_locally = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(viewport)
+	var game := PauseFixture.new()
+	viewport.add_child(game)
+	game.player = RunnerPlayer.new()
+	game.add_child(game.player)
+	game.player.set_input_enabled(false)
+	game.missions = RunnerMissions.new()
+	game.missions.load_state()
+	game._connect_player()
+	game.hud = RunnerHUD.new()
+	game.add_child(game.hud)
+	game.hud.setup()
+	game.hud.guidance_skipped.connect(game._on_guidance_skipped)
+	game._touch = RunnerTouch.new()
+	game.add_child(game._touch)
+	game._touch.setup(game.player)
+	var at := Vector2(270, 500)
+	await get_tree().process_frame
+	_push_runner_touch(viewport, 2, at, true)
+	_check("countdown_touch_cannot_begin_gesture", not game._touch._tracking)
+	game._enter_running(false)
+	_push_runner_touch(viewport, 2, at, false)
+	_check("countdown_touch_release_at_go_cannot_jump", game.player.state == RunnerPlayer.State.RUN
+		and game._guidance.state["step"] == 0)
+	_push_runner_touch(viewport, 2, at, true)
+	game.player.set_input_enabled(false)
+	game.player.set_input_enabled(true)
+	_push_runner_touch(viewport, 2, at, false)
+	_check("inactive_active_transition_discards_pending_tap", game.player.state == RunnerPlayer.State.RUN
+		and not game._touch._tracking and game._guidance.state["step"] == 0)
+	_push_runner_touch(viewport, 2, at, true)
+	var swipe := InputEventScreenDrag.new()
+	swipe.index = 2
+	swipe.position = at + Vector2(80, 0)
+	viewport.push_input(swipe, true)
+	_push_runner_touch(viewport, 2, swipe.position, false)
+	_check("dispatch_successful_swipe_confirms_lane", game.player.lane == 2 and game._guidance.state["step"] == 1)
+	_push_runner_touch(viewport, 2, at, true)
+	_push_runner_touch(viewport, 2, at, false)
+	# Touch starts the move; guidance now requires the matching obstacle clear.
+	# This input-dispatch fixture supplies that signal at the player boundary,
+	# as runner_guidance_test does; collision fixtures own clear detection.
+	_check("dispatch_successful_tap_jumps_without_confirming", game.player.state == RunnerPlayer.State.JUMP
+		and game._guidance.state["step"] == 1)
+	game.player.obstacle_cleared.emit(&"jump")
+	_check("dispatch_jump_clear_confirms", game._guidance.state["step"] == 2)
+	_push_runner_touch(viewport, 2, at, true)
+	swipe.position = at + Vector2(0, 80)
+	viewport.push_input(swipe, true)
+	_push_runner_touch(viewport, 2, swipe.position, false)
+	_check("dispatch_airborne_swipe_waits_for_landing", game._guidance.state["step"] == 2)
+	game.player._advance_vertical(1.0)
+	_check("dispatch_landed_slide_waits_for_clear", game.player.state == RunnerPlayer.State.SLIDE
+		and game._guidance.state["step"] == 2)
+	game.player.obstacle_cleared.emit(&"slide")
+	_check("dispatch_slide_clear_confirms", game._guidance.state["step"] == 3)
+
+	for step: int in 3:
+		for finger: int in [0, 1]:
+			SaveManager.data["runner_guidance"] = {"started": true, "step": step, "skipped": false}
+			game._guidance.begin(SaveManager.data)
+			game._clear_guidance_confirmation()
+			game.player.state = RunnerPlayer.State.RUN
+			game.player.lane = 1
+			game._refresh_guidance()
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var button := game.hud._guidance_skip
+			var button_at := button.get_global_rect().get_center()
+			game._touch._begin(at)
+			_push_runner_touch(viewport, finger, button_at, true)
+			_check("skip_step%d_finger%d_dispatch_hides_and_cancels" % [step, finger],
+				viewport.is_input_handled() and game._guidance.state["skipped"]
+				and not game.hud._guidance_card.visible and not game._touch._tracking)
+			if finger == 0:
+				_push_runner_emulated_mouse(viewport, button_at, true)
+				_check("skip_step%d_emulated_press_owned_after_hide" % step, viewport.is_input_handled())
+			swipe.index = finger
+			swipe.position = button_at + Vector2(-160, -180)
+			viewport.push_input(swipe, true)
+			_check("skip_step%d_finger%d_drag_owned_after_hide" % [step, finger], viewport.is_input_handled())
+			_push_runner_touch(viewport, finger, swipe.position, false)
+			_check("skip_step%d_finger%d_release_owned_after_hide" % [step, finger], viewport.is_input_handled())
+			if finger == 0:
+				_push_runner_emulated_mouse(viewport, swipe.position, false)
+				_check("skip_step%d_emulated_release_owned_after_hide" % step, viewport.is_input_handled())
+			_check("skip_step%d_finger%d_never_becomes_gameplay" % [step, finger],
+				game.player.state == RunnerPlayer.State.RUN and game.player.lane == 1
+				and game._guidance.state["step"] == step and not button.owns_pointer_input())
+	# Death cancels a pending gesture through the public player transition.
+	# Disconnect the run-end transaction here; its existing isolated test owns it.
+	game.player.died.disconnect(game._on_death)
+	game._touch._begin(at)
+	game.player.kill()
+	_push_runner_touch(viewport, 2, at, false)
+	_check("death_discards_pending_touch_without_resurrection", not game._touch._tracking
+		and game.player.state == RunnerPlayer.State.DEAD)
+	game.running = false
+	viewport.free()
+	SaveManager.data = saved_data
+	SettingsManager.settings["gameplay"]["tutorial_prompts"] = prompts
 
 
 func _test_runner_pause_feedback() -> void:

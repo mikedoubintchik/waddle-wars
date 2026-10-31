@@ -7,6 +7,8 @@ const WALLET_KEY: String = "cloud_wallet_v1"
 const PRIVATE_KEYS: PackedStringArray = ["commerce", "account_deletion", "account_deletion_receipt", "account_deletion_receipts", "account_deletion_recovery_owner", "_cloud_owner"]
 const MAX_COMPONENTS: int = 256
 const MAX_VALUE: int = 9007199254740991
+const MissionPacing = preload("res://scripts/runner/runner_mission_pacing.gd")
+const DailyTrail = preload("res://scripts/runner/runner_daily_challenge.gd")
 
 
 static func progress(value: Dictionary) -> Dictionary:
@@ -31,9 +33,112 @@ static func _dictionary(value: Variant) -> Dictionary:
 	return value if value is Dictionary else {}
 
 
+## Shared by disk/cloud migration and the runner. JSON numbers may be floats;
+## reject nonnumeric/nonfinite steps before converting, and never coerce booleans.
+## Unknown fields survive so a newer client's optional data remains recoverable.
+static func normalize_runner_guidance(value: Variant) -> Dictionary:
+	var result := _dictionary(value).duplicate(true)
+	var raw_step: Variant = result.get("step")
+	var step := 0
+	if raw_step is int or raw_step is float:
+		var number := float(raw_step)
+		if is_finite(number):
+			step = int(clampf(number, 0.0, 3.0))
+	var skipped: bool = result.get("skipped") is bool and result.get("skipped")
+	var started: bool = result.get("started") is bool and result.get("started")
+	result["started"] = started or step > 0 or skipped
+	result["step"] = step
+	result["skipped"] = skipped
+	return result
+
+
+## Known progress only advances. Unknown fields follow normal device preference
+## rules: local wins, and fields absent locally can be recovered from cloud.
+static func merge_runner_guidance(local_value: Variant, cloud_value: Variant) -> Dictionary:
+	var local := normalize_runner_guidance(local_value)
+	var cloud := normalize_runner_guidance(cloud_value)
+	var result := cloud.duplicate(true)
+	result.merge(local, true)
+	result["started"] = local.started or cloud.started
+	result["step"] = maxi(local.step, cloud.step)
+	result["skipped"] = local.skipped or cloud.skipped
+	return result
+
+
 static func _signature(value: Dictionary) -> String:
 	# Normalize integral JSON numbers so disk/Web round trips keep ancestry IDs.
-	return JSON.stringify(JSON.parse_string(JSON.stringify(value))).sha256_text()
+	# Guidance is independent of wallet history. Excluding it preserves hashes
+	# recorded before this optional field existed, including after local migration.
+	var wallet_progress := value.duplicate(true)
+	wallet_progress.erase("runner_guidance")
+	# These optional non-economic fields never establish wallet ancestry. Old
+	# saves without them retain their exact pre-feature signature.
+	wallet_progress.erase("cosmetic_target")
+	wallet_progress.erase("runner_daily_records")
+	return JSON.stringify(JSON.parse_string(JSON.stringify(wallet_progress))).sha256_text()
+
+
+## Keep the raw hash unchanged. Only recognized starter target versions and
+## their known pacing marker may alias; every economic/progress field is hashed.
+static func _known_pacing_marker(value: Dictionary) -> bool:
+	if not value.has("runner_progression_pacing_version"): return true
+	return MissionPacing.known_marker(value["runner_progression_pacing_version"])
+
+
+static func _starter_board(value: Dictionary, canonical: bool = false) -> Array:
+	var board := _array(value.get("runner_missions"))
+	if not _known_pacing_marker(value): return board.duplicate(true)
+	var stars := _integer(value.get("runner_mission_stars"))
+	return MissionPacing.canonical_starter(board, stars) if canonical \
+			else MissionPacing.normalize_starter(board, stars)
+
+
+static func _starter_signature(value: Dictionary, legacy: bool = false) -> String:
+	var board := _array(value.get("runner_missions"))
+	var stars := _integer(value.get("runner_mission_stars"))
+	if MissionPacing.starter_variant(board, stars) == 0 or not _known_pacing_marker(value):
+		return _signature(value)
+	var equivalent := value.duplicate(true)
+	equivalent["runner_missions"] = MissionPacing.starter_alias(board, stars, 1 if legacy else MissionPacing.CURRENT_VERSION, false)
+	# This is a comparison view, never a saved marker or invented discovery.
+	# Canonical insertion order also covers saves predating this optional key.
+	equivalent.erase("runner_progression_pacing_version")
+	equivalent["runner_progression_pacing_version"] = 1 if legacy else MissionPacing.CURRENT_VERSION
+	return _signature(equivalent)
+
+
+static func _starter_signatures(value: Dictionary) -> Array:
+	var signatures: Array = _union([_signature(value)], [_starter_signature(value)])
+	var board := _array(value.get("runner_missions"))
+	var stars := _integer(value.get("runner_mission_stars"))
+	if MissionPacing.starter_variant(board, stars) == 0 or not _known_pacing_marker(value):
+		return signatures
+	for version: int in [1, 2, 3, 4]:
+		if MissionPacing._targets(stars, String(board[2].id), version).is_empty(): continue
+		for preserve_done: bool in [true, false]:
+			for marker: int in [-1, 0, 1, 2, 3, 4]:
+				var equivalent := value.duplicate(true)
+				equivalent["runner_missions"] = MissionPacing.starter_alias(board, stars, version, preserve_done)
+				if marker < 0:
+					equivalent.erase("runner_progression_pacing_version")
+				else:
+					equivalent["runner_progression_pacing_version"] = marker
+				var signature := _signature(equivalent)
+				if signature not in signatures: signatures.append(signature)
+	return signatures
+
+
+static func _known_ancestor(wallet: Dictionary, ancestor: Dictionary) -> bool:
+	var sources: Array = wallet.get("legacy_sources", [])
+	for signature: String in _starter_signatures(ancestor):
+		if signature in sources: return true
+	return false
+
+
+static func _wallet_source_signatures(value: Dictionary) -> Array:
+	# Retain raw ancestry plus one canonical starter comparison. This covers a
+	# new wallet seeded after a partial-board migration without storing30aliases.
+	return _union([_signature(value)], [_starter_signature(value)])
 
 
 static func _array(value: Variant) -> Array:
@@ -125,7 +230,7 @@ static func change_wallet(save: Dictionary, delta: int, replica: String) -> Dict
 		wallet = save[WALLET_KEY].duplicate(true)
 	else:
 		wallet = seed_wallet(_integer(save.get("fish")), (replica + _signature(progress(save))).sha256_text())
-		wallet["legacy_sources"] = [_signature(progress(save))]
+		wallet["legacy_sources"] = _wallet_source_signatures(progress(save))
 	var field := "credits" if delta >= 0 else "debits"
 	var counters: Dictionary = wallet[field]
 	# Never evict a counter: that could replay earnings or erase a spend.
@@ -206,6 +311,7 @@ static func _progress_covers(left: Dictionary, right: Dictionary) -> bool:
 			if key == "unlocked_cosmetics" and value == "body_classic": continue
 			if value not in _array(left.get(key)): return false
 	if bool(right.get("tutorial_complete", false)) and not bool(left.get("tutorial_complete", false)): return false
+	# Guidance joins separately and cannot establish wallet ancestry/dominance.
 	for key: Variant in _dictionary(right.get("best_times")):
 		var rt := _number(right["best_times"][key])
 		var lt := _number(_dictionary(left.get("best_times")).get(key))
@@ -216,8 +322,8 @@ static func _progress_covers(left: Dictionary, right: Dictionary) -> bool:
 		if a.is_empty() or int(a.get("placement", 99)) > int(b.get("placement", 99)): return false
 		if a.get("placement") == b.get("placement") and _number(a.get("points")) < _number(b.get("points")): return false
 	if _integer(left.get("runner_mission_stars")) == _integer(right.get("runner_mission_stars")):
-		var lb := _array(left.get("runner_missions"))
-		var rb := _array(right.get("runner_missions"))
+		var lb := _starter_board(left, true)
+		var rb := _starter_board(right, true)
 		if not rb.is_empty():
 			if _board_identity(lb) != _board_identity(rb): return false
 			for i: int in rb.size():
@@ -240,6 +346,17 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 	for key: String in ["xp", "runner_high_score", "endless_high_score", "runner_mission_stars", "runner_biome_milestone", "runner_progression_pacing_version", "daily_best_streak"]:
 		merged[key] = maxi(_integer(local.get(key)), _integer(cloud.get(key)))
 	merged["tutorial_complete"] = bool(local.get("tutorial_complete", false)) or bool(cloud.get("tutorial_complete", false))
+	merged["runner_guidance"] = merge_runner_guidance(local.get("runner_guidance"), cloud.get("runner_guidance"))
+	merged["runner_daily_records"] = DailyTrail.merge_records(
+		local.get("runner_daily_records"), cloud.get("runner_daily_records"))
+	# Preference follows this device, including an explicit clear. A cloud
+	# choice is recovered only when this device has never stored the field.
+	var target: Variant = local.get("cosmetic_target", cloud.get("cosmetic_target", ""))
+	merged["cosmetic_target"] = target if target is String else ""
+	var target_item := CosmeticsDB.get_item(merged["cosmetic_target"])
+	if target_item.is_empty() or int(target_item.get("cost", 0)) <= 0 \
+			or merged["cosmetic_target"] in merged["unlocked_cosmetics"]:
+		merged["cosmetic_target"] = ""
 	var times := _dictionary(local.get("best_times")).duplicate(true)
 	for key: Variant in _dictionary(cloud.get("best_times")):
 		var other := _number(cloud["best_times"][key])
@@ -260,17 +377,37 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 		if daily.has(key): merged[key] = daily[key]
 	var ls := _integer(local.get("runner_mission_stars"))
 	var cs := _integer(cloud.get("runner_mission_stars"))
-	var lb := _array(local.get("runner_missions"))
-	var cb := _array(cloud.get("runner_missions"))
-	var board_owner := cloud if cs > ls or lb.is_empty() else local
-	merged["runner_missions"] = _array(board_owner.get("runner_missions")).duplicate(true)
+	var lb := _starter_board(local)
+	var cb := _starter_board(cloud)
+	var cloud_owns_board := cs > ls or lb.is_empty()
+	var board_owner := cloud if cloud_owns_board else local
+	merged["runner_missions"] = (cb if cloud_owns_board else lb).duplicate(true)
 	merged["runner_missions_next_run"] = bool(board_owner.get("runner_missions_next_run", false))
-	if ls == cs and not lb.is_empty() and _board_identity(lb) == _board_identity(cb):
+	var calibrated_starter: bool = MissionPacing.starter_variant(lb, ls) > 0 \
+			and MissionPacing.starter_variant(cb, cs) > 0 \
+			and _known_pacing_marker(local) and _known_pacing_marker(cloud)
+	var same_board := _board_identity(lb) == _board_identity(cb)
+	if calibrated_starter:
+		same_board = _board_identity(MissionPacing.canonical_starter(lb, ls)) \
+				== _board_identity(MissionPacing.canonical_starter(cb, cs))
+	if ls == cs and not lb.is_empty() and same_board:
 		var board: Array = merged["runner_missions"]
 		for i: int in board.size():
-			board[i]["progress"] = minf(_number(board[i].get("target")), maxf(_number(lb[i].get("progress")), _number(cb[i].get("progress"))))
+			var recorded := maxf(_number(lb[i].get("progress")), _number(cb[i].get("progress")))
+			# Historical progress above a newly lowered starter target is real;
+			# retain it even though the visible progress bar is capped.
+			var earned_row := bool(lb[i].get("done", false)) or bool(cb[i].get("done", false))
+			board[i]["progress"] = recorded if calibrated_starter or earned_row \
+					else minf(_number(board[i].get("target")), recorded)
 			# Reconciliation never grants rewards; earned completion remains earned.
-			board[i]["done"] = bool(lb[i].get("done", false)) or bool(cb[i].get("done", false))
+			var left_done := bool(lb[i].get("done", false))
+			var cloud_done := bool(cb[i].get("done", false))
+			board[i]["done"] = left_done or cloud_done
+			if calibrated_starter and (left_done or cloud_done):
+				# Keep an actually earned historical target, never replace it with
+				# the new higher requirement. Both earned: retain the earlier goal.
+				board[i]["target"] = minf(_number(lb[i].target), _number(cb[i].target)) \
+						if left_done and cloud_done else (lb[i].target if left_done else cb[i].target)
 		var all_done := board.all(func(row: Dictionary) -> bool: return bool(row.get("done", false)))
 		if all_done and not lb.all(func(row: Dictionary) -> bool: return bool(row.get("done", false))) \
 			and not cb.all(func(row: Dictionary) -> bool: return bool(row.get("done", false))):
@@ -283,10 +420,10 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 	var policy := "legacy_dominant"
 	var local_signature := _signature(local)
 	var cloud_signature := _signature(cloud)
-	if wallet_valid(local) and cloud_signature in local[WALLET_KEY].get("legacy_sources", []):
+	if wallet_valid(local) and _known_ancestor(local[WALLET_KEY], cloud):
 		wallet = local[WALLET_KEY].duplicate(true)
 		policy = "known_legacy_ancestor"
-	elif wallet_valid(cloud) and local_signature in cloud[WALLET_KEY].get("legacy_sources", []):
+	elif wallet_valid(cloud) and _known_ancestor(cloud[WALLET_KEY], local):
 		wallet = cloud[WALLET_KEY].duplicate(true)
 		policy = "known_legacy_ancestor"
 	elif wallet_valid(local) and wallet_valid(cloud) and local[WALLET_KEY]["lineage"] == cloud[WALLET_KEY]["lineage"] and local[WALLET_KEY]["base"] == cloud[WALLET_KEY]["base"]:
@@ -304,7 +441,7 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 		var played := cloud if not _played(local) else local
 		wallet = played[WALLET_KEY].duplicate(true) if wallet_valid(played) else seed_wallet(_integer(played.get("fish")), _signature(played))
 		if not wallet_valid(played):
-			wallet["legacy_sources"] = [_signature(played)]
+			wallet["legacy_sources"] = _wallet_source_signatures(played)
 		policy = "pristine_adopts_played"
 	else:
 		# Deterministic ancestry reset for legacy/unrelated ledgers. Both originals
@@ -313,7 +450,8 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 		signatures.sort()
 		var local_covers := _progress_covers(local, cloud)
 		var cloud_covers := _progress_covers(cloud, local)
-		if local_signature != cloud_signature and local_covers == cloud_covers:
+		var same_calibrated_snapshot := _starter_signature(local) == _starter_signature(cloud)
+		if local_signature != cloud_signature and not same_calibrated_snapshot and local_covers == cloud_covers:
 			return {"ok": false, "error": "ambiguous_legacy_wallet"}
 		var chosen := local if local_covers else cloud
 		wallet = chosen[WALLET_KEY].duplicate(true) if wallet_valid(chosen) else seed_wallet(_integer(chosen.get("fish")), (signatures[0] + signatures[1]).sha256_text())

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "description": "Source-bound owner browser-first budget: reviewed exact changed functions. Same immutable turn-start snapshot; existing signed-in name-editor design unchanged. Unknown changes still request full catalogue. Notice HTML is separate static policy, no game renderer consumer. Config delta only leaderboard/environment; settings delta only online/leaderboard_enabled. Final correction only removes launch historical-best seeding. That path cannot execute under offline QA automatic-network guard; existing rendered page pixels remain applicable.43 guest+80 auth checks verify correction. Existing8 dated full-page captures reused honestly, no recapture.",
+  "source_pins": {
+    "project.godot": "7c4f7f3aeadc1aef31374fbb49dddef468ac4384f532e23461ed8fa5dbb950b5",
+    "scripts/network/guest_leaderboard.gd": "951aec0312079babfa4f8f1f0dd5a0a5661d17ae9f07a2d1f2010253aeee1701",
+    "scripts/network/leaderboard_client.gd": "32a399c43e05307f445baa9010139e72eddfe39b18d65d6dc5c08721ef68ef3a",
+    "scripts/network/leaderboard_environment.gd": "8af3bf036d850c1a3fccfeacc181578fa5b7cbc7f2f3287ff932c4ac223f7ae3",
+    "scripts/save/settings_manager.gd": "8d37ae2596772fc840469f46120bbae2b11fdd4a7f43f83f0136b7115b239bae",
+    "scripts/ui/account_name_prompt.gd": "0ef58c0f9ac4598660774d6af0db7868e52661634289a0bdd96206f88845bf60",
+    "scripts/ui/leaderboard_premium.gd": "adc63c028e05ead30cda86e83f4d19ee4bef153c46a16852ff474c30ff069302",
+    "scripts/ui/main_menu_premium.gd": "be1e048376fa188678c0a82900f2b8f8d6823fbee261d98eec5f758e4b1666a9",
+    "scripts/ui/settings_menu.gd": "aa317bd1b2099b03aeb6a23da7864e46698c19d5482cba5afdeb4c13447e25e1",
+    "scripts/ui/settings_premium.gd": "1297e092a1cdbd491308d7d25dcddf0f1bf32892e1c6c369bdfb1240395f2e0f",
+    "web/native/delete-data.html": "405fb6e2a318f73dfe584c9f97ed8efcbc3b54597f2d0e92b1357137040b2f4d",
+    "web/native/privacy.html": "0c4a341d70a586c909b2cc7cd3a064b29876317fdba013141f4a87c4016d0f25",
+    "web/oauth-privacy.html": "b87d64feff49316240cbfa921757e55299105b71f99695e442568fdb44ffab7b"
+  },
+  "rules": [
+    {
+      "paths": [
+        "project.godot"
+      ],
+      "routes": [
+        "leaderboard"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/network/guest_leaderboard.gd"
+      ],
+      "routes": [
+        "leaderboard",
+        "account"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/network/leaderboard_environment.gd"
+      ],
+      "routes": [
+        "leaderboard"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/network/leaderboard_client.gd"
+      ],
+      "routes": [],
+      "reason": "Final source-bound revision changes only launch outbox behavior; no layout/style and guarded off in recorded QA states."
+    },
+    {
+      "paths": [
+        "scripts/save/settings_manager.gd"
+      ],
+      "routes": [
+        "settings_gameplay"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/ui/account_name_prompt.gd"
+      ],
+      "routes": [
+        "account"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/ui/leaderboard_premium.gd"
+      ],
+      "routes": [
+        "leaderboard"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/ui/main_menu_premium.gd"
+      ],
+      "routes": [
+        "account"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/ui/settings_menu.gd"
+      ],
+      "routes": [
+        "settings_gameplay",
+        "settings_online"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "scripts/ui/settings_premium.gd"
+      ],
+      "routes": [
+        "settings_gameplay",
+        "settings_online"
+      ],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "web/native/delete-data.html"
+      ],
+      "routes": [],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "web/native/privacy.html"
+      ],
+      "routes": [],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    },
+    {
+      "paths": [
+        "web/oauth-privacy.html"
+      ],
+      "routes": [],
+      "reason": "Reviewed guest leaderboard integration exact diff; source pins recorded in this dependency receipt"
+    }
+  ]
+}

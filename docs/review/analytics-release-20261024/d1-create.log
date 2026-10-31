@@ -1,0 +1,16 @@
+
+ ⛅️ wrangler 4.119.0 (update available 4.152.0)
+───────────────────────────────────────────────
+✅ Successfully created DB 'waddle-wars-analytics-v1' in region ENAM
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+{
+  "d1_databases": [
+    {
+      "binding": "waddle_wars_analytics_v1",
+      "database_name": "waddle-wars-analytics-v1",
+      "database_id": "e1a8c064-8970-4691-bba7-6e9345411a38"
+    }
+  ]
+}

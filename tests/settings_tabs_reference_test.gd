@@ -16,6 +16,10 @@ func _ready() -> void:
 		await _check_shape(dimensions, Vector4.ONE * (24.0 if dimensions.x < dimensions.y else 0.0))
 	await _check_shape(Vector2i(800,1422), Vector4.ONE * 24.0)
 	await _check_shape(Vector2i(941,1672), Vector4.ONE * 64.0)
+	# Final browser evidence uses800x1733 logical canvas at430/360 CSS output.
+	await _check_shape(Vector2i(800,1733), Vector4(24,110,24,64))
+	await _check_shape(Vector2i(430,932), Vector4(12,59,12,34))
+	await _check_shape(Vector2i(360,780), Vector4(12,49,12,29))
 	LayoutProfile.forced_insets = Vector4(-1,-1,-1,-1)
 	SettingsManager.settings = saved
 	for player: AudioStreamPlayer in [AudioManager._music_a, AudioManager._music_b] + AudioManager._sfx_pool:
@@ -58,14 +62,61 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 			if dimensions.x < dimensions.y and not titles.is_empty():
 				_check(titles[0].global_position.x >= dimensions.x * 0.19, "%s reference icon-label gutter retained" % category)
 		if category == "online":
-			print("[settings-tabs-reference] Account card=%s scroll=%s panelmin=%s" % [card.get_global_rect(),scroll.get_global_rect(),card.get_combined_minimum_size()])
+			print("[settings-tabs-reference] Account geometry viewport=%s insets=%s card=%s scroll=%s panel_min=%s" % [dimensions, insets, card.get_global_rect(), scroll.get_global_rect(), card.get_combined_minimum_size()])
+			if LeaderboardClient.test_access_ui_available():
+				var access := page.find_child("SettingsTestAccess", true, false) as Control
+				var access_action := page.find_child("SettingsTestAccessAction", true, false) as Button
+				var access_form := page.find_child("SettingsTestAccessForm", true, false) as Control
+				var access_code := page.find_child("SettingsTestAccessCode", true, false) as LineEdit
+				_check(access != null and access_action != null and access_form != null and access_code != null,
+					"native test access row present in Account settings")
+				if access != null and access_action != null and access_form != null and access_code != null:
+					_check(access.global_position.x >= scroll.global_position.x - 1
+						and access.get_global_rect().end.x <= scroll.get_global_rect().end.x + 1,
+						"test access row respects scroll horizontal bounds")
+					_check(access_code.secret and access_code.max_length == 512
+						and not access_form.visible and access_action.custom_minimum_size.y >= page._s(66) - 1,
+						"tester code stays masked and input collapsed until requested")
+			for account_card_name: String in ["SettingsAccountIdentity", "SettingsAccountName", "SettingsAccountPrivacy"]:
+				var account_card := page.find_child(account_card_name, true, false) as Control
+				if account_card == null:
+					print("[settings-tabs-reference] Account geometry missing=%s" % account_card_name)
+					continue
+				var account_rect := account_card.get_global_rect()
+				print("[settings-tabs-reference] Account geometry node=%s rect=%s actual_height=%.3f min_height=%.3f custom_min_height=%.3f overflow_bottom=%.3f" % [account_card_name, account_rect, account_card.size.y, account_card.get_combined_minimum_size().y, account_card.custom_minimum_size.y, account_rect.end.y - scroll.get_global_rect().end.y])
 
 		var note := page.find_child("SettingsSaveNote", true, false) as Label
 		_check(card.get_global_rect().encloses(note.get_global_rect()), "%s autosave note stays visible" % category)
+		if dimensions.x < dimensions.y:
+			var output_scale := 360.0 / float(dimensions.x)
+			_check(note.get_theme_font_size("font_size") * output_scale >= 16.0,
+				"%s phone autosave caption readable at360px output" % category)
+			_check(note.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+				and note.get_theme_color("font_color") == Color("126d9d"),
+				"%s phone autosave uses approved blue display caption" % category)
+			for label: Label in page.find_children("SettingTitle", "Label", true, false):
+				_check(label.get_theme_font_size("font_size") * output_scale >= 16.0
+					and label.get_visible_line_count() == label.get_line_count(),
+					"%s setting label retains readable16px full text" % category)
+			for choice: Button in page.find_children("Choice_*", "Button", true, false):
+				_check(choice.get_theme_font_size("font_size") * output_scale >= 14.0,
+					"%s setting option retains readable14px text" % category)
+			for helper: Label in page.find_children("SettingsHelper*", "Label", true, false):
+				_check(helper.get_theme_font_size("font_size") * output_scale >= 18.0
+					and helper.get_visible_line_count() == helper.get_line_count(),
+					"%s phone control explanation uses full readable wrapped text" % category)
+
 		if category == "accessibility":
 			for key: String in ["camera_shake", "reduced_flashing", "high_contrast_pickups", "colorblind_cues", "audio_visual_cues", "pause_on_disconnect", "hud_scale", "ui_scale"]:
 				var control := page.find_child("Settings_accessibility_" + key,true,false) as Control
 				_check(control != null and scroll.get_global_rect().grow(1).encloses(control.get_global_rect()), "all eight Comfort controls visible: " + key)
+				if key in ["hud_scale", "ui_scale"]:
+					var readout := page.find_child("SettingsValue_accessibility_" + key, true, false) as Label
+					var max_glyph_width := readout.get_theme_font("font").get_string_size("140%", HORIZONTAL_ALIGNMENT_LEFT, -1, readout.get_theme_font_size("font_size")).x
+					_check(readout.get_line_count() == 1 and readout.text.ends_with("%")
+						and readout.size.x >= max_glyph_width
+						and scroll.get_global_rect().grow(1).encloses(readout.get_global_rect()),
+						"Comfort percent stays whole and enclosed through maximum140%: " + key)
 		elif category == "audio":
 			for key: String in ["master_volume", "music_volume", "sfx_volume"]:
 				var slider := page.find_child("Settings_audio_" + key, true, false) as HSlider
@@ -100,15 +151,31 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 			_check(scroll.get_global_rect().grow(1).encloses(toggle.get_global_rect()), "V-Sync fits shared six-row graphics view")
 			_check(scroll.get_global_rect().grow(1).encloses((toggle.get_parent().get_parent() as Control).get_global_rect()), "complete V-Sync card stays above fixed footer")
 		elif category == "gameplay":
-			for key: String in ["steer_sensitivity", "slide_toggle_mode", "tutorial_prompts", "vibration", "touch_controls", "touch_scale", "touch_opacity", "gamepad_deadzone"]:
+			var runner := not GameConfig.RACE_VISIBLE_IN_MVP or Game.mode == Game.Mode.RUNNER
+			var expected_keys := PackedStringArray([
+				"tutorial_prompts", "vibration", "touch_controls", "gamepad_deadzone",
+			])
+			var race_keys := PackedStringArray([
+				"steer_sensitivity", "slide_toggle_mode", "touch_scale", "touch_opacity",
+			])
+			if not runner:
+				expected_keys.append_array(race_keys)
+			for key: String in race_keys:
+				_check((page.find_child("Settings_gameplay_" + key, true, false) != null) == (not runner),
+					"race-only Controls setting visibility follows mode: " + key)
+			for key: String in expected_keys:
 				var control := page.find_child("Settings_gameplay_" + key, true, false) as Control
 				_check(control != null, "real Controls setting retained: " + key)
+				if control == null:
+					continue
 				if dimensions.x > dimensions.y:
 					_check(scroll.get_global_rect().grow(1).encloses(control.get_global_rect()), "desktop Controls fits two-column first view: " + key)
 					if key in ["touch_scale", "touch_opacity", "gamepad_deadzone"]:
 						var caption := control.get_parent().get_node("SettingTitle") as Label
 						_check(caption.get_line_count() == 1, "desktop Controls slider caption remains one line: " + key)
-			_check(page.find_child("Settings_gameplay_tilt_steering", true, false) != null == TiltSteering.supported(), "tilt controls follow genuine platform availability")
+			for key: String in ["tilt_steering", "tilt_sensitivity", "tilt_invert"]:
+				_check((page.find_child("Settings_gameplay_" + key, true, false) != null) == (not runner and TiltSteering.supported()),
+					"tilt controls follow mode and genuine platform availability: " + key)
 			if dimensions.x > dimensions.y:
 				var bindings := page.find_child("SettingsBindingsAction", true, false) as Button
 				_check(scroll.get_global_rect().grow(1).encloses(bindings.get_global_rect().grow(2)), "complete desktop bindings action has clearance above fixed footer")
@@ -118,6 +185,21 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 				var block := page.find_child(element, true, false) as Control
 				_check(block != null and scroll.get_global_rect().grow(1).encloses(block.get_global_rect()), "Account reference card fully visible: " + element)
 			var name_action := page.find_child("SettingsAccountDisplayName", true, false) as Button
+			if dimensions.x < dimensions.y:
+				var output_scale := 360.0 / float(dimensions.x)
+				_check(name_action.get_theme_font_size("font_size") * output_scale >= 20.0
+					and name_action.size.y * output_scale >= 48.0,
+					"Account Change Name keeps20px action text and48px target")
+				var caption := page.find_child("SettingsAccountNameCaption", true, false) as Label
+				var word_width := caption.get_theme_font("font").get_string_size("LEADERBOARD", HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x
+				_check(caption.text == "LEADERBOARD\nNAME" and caption.accessibility_name == "LEADERBOARD NAME"
+					and caption.get_line_count() == 2 and caption.size.x >= word_width
+					and caption.get_global_rect().end.x <= name_action.global_position.x
+					and scroll.get_global_rect().grow(1).encloses(caption.get_global_rect()),
+					"Account name caption keeps whole words clear of Change Name action")
+				var description := page.find_child("SettingsAccountAuthStatus", true, false) as Label
+				_check(description.get_theme_color("font_color") == Color("09213f"),
+					"Account auth body uses readable navy ink")
 			_check(name_action != null and name_action.text == "CHANGE NAME"
 				and scroll.get_global_rect().grow(1).encloses(name_action.get_global_rect()),
 				"Account opens explicit enclosed Change Name action")
@@ -131,19 +213,12 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 			if dimensions.x > dimensions.y:
 				var footer := page.find_child("SettingsFixedFooter", true, false) as Control
 				_check(footer.size.y >= page._s(70) - 1 and note.get_global_rect().end.y < card.get_global_rect().end.y - page._s(25), "desktop Account footer has readable bottom breathing room")
+			var guest_name := LeaderboardClient.player_display_name()
+			_check(name_action.disabled, "Guest generated name does not offer an ineffective rename")
 			name_action.pressed.emit()
 			await _settle()
-			var prompt := page._name_prompt
-			_check(prompt != null and prompt.is_visible_in_tree(), "Change Name opens actual shared editor")
-			var edit := prompt.find_child("PlayerNameInput", true, false) as LineEdit
-			_check(edit != null and edit.size.x > 100 and edit.size.y > 30
-				and edit.get_theme_color("font_color").get_luminance() < 0.35,
-				"explicit name editor has readable dark type and positive input bounds")
-			edit.text = "Test Explorer"
-			edit.text_submitted.emit(edit.text)
-			await _settle()
-			_check(LeaderboardClient.player_display_name() == "Test Explorer"
-				and page._name_prompt == null, "Account name persists through identity-scoped accessor and closes editor")
+			_check(page._name_prompt == null and LeaderboardClient.player_display_name() == guest_name,
+				"Guest rename guard preserves generated public name")
 			var deletion := page._deletion
 			deletion.open_confirmation()
 			page._rebuild()

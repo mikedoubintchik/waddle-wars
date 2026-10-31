@@ -1,0 +1,47 @@
+{
+  "data": {
+    "type": "appStoreVersionLocalizations",
+    "id": "6dd639cc-b592-4f8c-a915-fc2578b7cf2d",
+    "attributes": {
+      "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+      "locale": "en-US",
+      "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+      "marketingUrl": "https://waddlewars.io/",
+      "promotionalText": "Outrun the avalanche, tackle the Daily Trail, and earn your next penguin look. Jump obstacles, time your slides, and chase a better run.",
+      "supportUrl": "https://waddlewars.io/native/support.html",
+      "whatsNew": "New in 1.1:\n\u2022 Daily Trail: a fixed daily course with a 1,200 m finish and unlimited retries.\n\u2022 Rebalanced challenges: jump over obstacles before taking on lane-change and slide goals.\n\u2022 Timed slides and optional opening guidance make the controls clearer.\n\u2022 Refreshed menus, HUD and retry screens, plus clearer outfit previews and Equip states.\n\u2022 Optional gameplay analytics controls in Settings. Core gameplay and local progress still work offline."
+    },
+    "relationships": {
+      "appScreenshotSets": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appScreenshotSets",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appScreenshotSets"
+        }
+      },
+      "appPreviewSets": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appPreviewSets",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appPreviewSets"
+        }
+      },
+      "searchKeywords": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/searchKeywords",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/searchKeywords"
+        }
+      },
+      "placements": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/placements",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/placements"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d"
+  }
+}

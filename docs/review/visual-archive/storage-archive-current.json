@@ -45,14 +45,11 @@
   },
   "CURRENT": {
     "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
-    "bytes": 66029,
-    "sha256": "ca0f46a9fb7682229825ea4a28ecc10512cf924e623174304ca53dc6b41a96f8",
+    "bytes": 67220,
+    "sha256": "d4dcfd725e3c8b45e2738143983a3f403f7a8ec2e39376e183cc7a496ab6c78b",
     "raw_readback_verified": true,
-    "status": "raw_readback_verified",
-    "utc": "2026-10-31T03:11:58.820275+00:00",
-    "readback_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/shop-retirement-20261030/CURRENT-readback.md",
     "remote_publication_verified": true,
-    "archive_index_sha256": "5d519773fa6f69bb10dd08996d765fe57fb709241ccfc27037b40adaa715149d"
+    "readback_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/main-consolidation-20261030/CURRENT-readback.md"
   },
   "receipt": "docs/review/full-cleanup-20261030/receipt.json",
   "human_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/full-cleanup-20261030/CLEANUP-RECEIPT.md",

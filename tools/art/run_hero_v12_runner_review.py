@@ -40,6 +40,12 @@ script = ExtResource("1")
 
 [node name="Model" parent="." instance=ExtResource("2")]
 '''
+RUNTIME_WRAPPER = WRAPPER.replace("hero_v12_review_rig.gd", "hero_runtime_review_rig.gd")
+RUNTIME_RESOURCES = (
+    "assets/art/characters/hero_penguin_v1_material.tres",
+    "scripts/shaders/hero_penguin_v1.gdshader",
+    *(f"assets/art/characters/textures/hero_penguin_v1_{kind}.png" for kind in ("albedo", "normal", "orm")),
+)
 
 
 def sha(path: Path) -> str:
@@ -50,7 +56,7 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def candidate_document(path: Path) -> dict:
+def candidate_document(path: Path, material_mode: str = "literal") -> dict:
     data = path.read_bytes()
     if len(data) < 20 or struct.unpack_from("<4sII", data) != (b"glTF", 2, len(data)):
         raise ValueError("Candidate must be a complete glTF 2 GLB")
@@ -59,7 +65,15 @@ def candidate_document(path: Path) -> dict:
         raise ValueError("Missing GLB JSON chunk")
     document = json.loads(data[20:20 + length])
     primitives = [p for mesh in document.get("meshes", []) for p in mesh["primitives"]]
-    if len(primitives) != 2 or any("COLOR_0" not in p["attributes"] for p in primitives):
+    if material_mode == "runtime":
+        # Existing semantic-color asset is a pipeline fixture, not literal paint.
+        # Keep this intentionally narrow; arbitrary new models need their own
+        # declared contract rather than inheriting palette interpretation.
+        if sha(path) != sha(ROOT / "assets/art/characters/hero_penguin_v1.glb"):
+            raise ValueError("Runtime fixture requires the exact current canonical GLB")
+        if len(primitives) != 1 or document.get("materials") or "COLOR_0" not in primitives[0]["attributes"]:
+            raise ValueError("Canonical runtime fixture requires one semantic-color surface without PBR")
+    elif material_mode != "literal" or len(primitives) != 2 or any("COLOR_0" not in p["attributes"] for p in primitives):
         raise ValueError("This route requires exactly two literal COLOR_0 surfaces; not an atlas GLB")
     return document
 
@@ -81,7 +95,7 @@ def godot_binary() -> str:
 
 
 def run_engine(project: Path, log: Path, args: list[str], timeout: int = 240) -> None:
-    command = [godot_binary(), "--path", str(project), "--rendering-method", "gl_compatibility", *args]
+    command = [godot_binary(), "--path", str(project), "--audio-driver", "Dummy", "--rendering-method", "gl_compatibility", *args]
     write_json(log.with_suffix(".command.json"), {"command": command})
     with log.open("w") as stream:
         result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
@@ -97,9 +111,22 @@ def check_engine_log(log: Path) -> None:
         raise RuntimeError(f"Godot review failed ({result['exit_code']}); inspect {log}")
 
 
-def prepare(candidate: Path, output: Path) -> None:
+def fixture_hashes(project: Path) -> dict[str, str]:
+    """Bind actual imported fixture, including material/import settings and helpers."""
+    return {str(path.relative_to(project)): sha(path) for path in sorted(project.rglob("*"))
+        if path.is_file() and ".godot" not in path.relative_to(project).parts
+        and "__pycache__" not in path.parts and path.suffix != ".pyc"}
+
+
+def verify_fixture(project: Path, state: dict) -> None:
+    expected = state.get("fixture_hashes")
+    if not isinstance(expected, dict) or not expected or fixture_hashes(project) != expected:
+        raise ValueError("Prepared fixture changed or lacks complete binding; prepare a fresh review")
+
+
+def prepare(candidate: Path, output: Path, material_mode: str = "literal") -> None:
     candidate = candidate.resolve(strict=True)
-    document = candidate_document(candidate)
+    document = candidate_document(candidate, material_mode)
     if output.exists():
         raise ValueError("Use a fresh output directory; rejected evidence is retained")
     if not output.is_relative_to(ROOT / "qa_shots" / "hero"):
@@ -108,7 +135,9 @@ def prepare(candidate: Path, output: Path) -> None:
     project = output / "isolated_project"
     project.mkdir()
     before = {name: sha(ROOT / name) for name in LIVE_FILES}
-    for name in ("assets", "data", "scenes", "scripts", "tests"):
+    for name in ("assets", "data", "scenes", "scripts", "tests", "addons"):
+        if not (ROOT / name).exists():
+            continue
         shutil.copytree(ROOT / name, project / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     identity = "waddle-v12-runner-review-" + uuid.uuid4().hex
     config = (ROOT / "project.godot").read_text()
@@ -134,6 +163,11 @@ animation/import=true
 animation/import_rest_as_RESET=false
 skins/use_named_skins=true
 ''')
+    if material_mode == "runtime":
+        canonical_import = (ROOT / "assets/art/characters/hero_penguin_v1.glb.import").read_text()
+        params = canonical_import.split("[params]", 1)[1]
+        (asset / "candidate.glb.import").write_text(
+            '[remap]\nimporter="scene"\ntype="PackedScene"\n\n[params]' + params)
     images = {}
     for image in document.get("images", []):
         if "uri" in image:
@@ -142,10 +176,15 @@ skins/use_named_skins=true
             images[original.name] = sha(original)
     binding = {"schema_version": 1, "glb_sha256": sha(candidate), "source_path": str(candidate),
         "external_images": images, "color_contract": "literal-linear-COLOR_0",
-        "production_ready": False, "source_material_recipe_reproduced": False}
+        "production_ready": False, "source_material_recipe_reproduced": False,
+        "material_mode": material_mode, "candidate_label": "Canonical runtime integration fixture" if material_mode == "runtime" else "Literal paint candidate"}
+    if material_mode == "runtime":
+        binding["color_contract"] = "runtime-semantic-COLOR_0"
+        binding["runtime_resources"] = {name: sha(ROOT / name) for name in RUNTIME_RESOURCES}
+    wrapper = RUNTIME_WRAPPER if material_mode == "runtime" else WRAPPER
     write_json(asset / "candidate_binding.json", binding)
-    (project / "assets/art/characters/hero_penguin_v1.tscn").write_text(WRAPPER)
-    for name in LIVE_FILES[:4]:
+    (project / "assets/art/characters/hero_penguin_v1.tscn").write_text(wrapper)
+    for name in (name for name in LIVE_FILES if name.startswith("scripts/")):
         if sha(project / name) != before[name]:
             raise ValueError(f"Production script changed in snapshot: {name}")
     state = {"schema_version": 1, "project": str(project), "identity": identity,
@@ -154,13 +193,19 @@ skins/use_named_skins=true
     write_json(output / "review_state.json", state)
     run_engine(project, output / "import.log", ["--headless", "--import"])
     run_engine(project, output / "preflight.log", ["--headless", SCENE, "--", f"output={output / 'preflight'}"])
-    if not json.loads((output / "preflight/candidate_review.json").read_text())["passed"]:
+    report = json.loads((output / "preflight/candidate_review.json").read_text())
+    if not report["passed"] or report.get("candidate_sha256") != binding["glb_sha256"]:
         raise RuntimeError("Candidate material/motion preflight rejected")
+    run_engine(project, output / "runner-preflight.log", ["--headless", RUNNER, "--", "mode=preflight", f"output={output / 'runner-preflight'}"])
+    runner = json.loads((output / "runner-preflight/candidate_runner_review.json").read_text())
+    if not runner.get("passed") or not runner.get("actual_runner_started") or runner.get("candidate_sha256") != binding["glb_sha256"]:
+        raise RuntimeError("Actual runner selected a different candidate")
     state["live_files_after_prepare"] = {name: sha(ROOT / name) for name in LIVE_FILES}
     state["live_unchanged"] = state["live_files_before"] == state["live_files_after_prepare"]
     if not state["live_unchanged"]:
         raise ValueError("Live files changed while preparing; inspect concurrent work before continuing")
     state["prepared"] = True
+    state["fixture_hashes"] = fixture_hashes(project)
     write_json(output / "review_state.json", state)
     print(f"PREPARED (no rendered pixels): {output}", flush=True)
 
@@ -172,6 +217,7 @@ def bound_state(output: Path) -> tuple[dict, Path]:
     project = Path(state["project"])
     if project.resolve() != output / "isolated_project" or not state["prepared"]:
         raise ValueError("Review is not a prepared isolated project")
+    verify_fixture(project, state)
     config = (project / "project.godot").read_text()
     if f'config/custom_user_dir_name="{state["identity"]}"' not in config or "config/use_custom_user_dir=true" not in config:
         raise ValueError("Save isolation changed")
@@ -180,10 +226,11 @@ def bound_state(output: Path) -> tuple[dict, Path]:
     for name, digest in state["binding"]["external_images"].items():
         if sha(local_image(project / "qa_hero/candidate.glb", name)) != digest:
             raise ValueError("Bound external image changed")
-    for name in LIVE_FILES[:4]:
+    for name in (name for name in LIVE_FILES if name.startswith("scripts/")):
         if sha(project / name) != state["live_files_before"][name]:
             raise ValueError(f"Snapshot gameplay/controller modified: {name}")
-    if (project / "assets/art/characters/hero_penguin_v1.tscn").read_text() != WRAPPER:
+    wrapper = RUNTIME_WRAPPER if state["binding"].get("material_mode") == "runtime" else WRAPPER
+    if (project / "assets/art/characters/hero_penguin_v1.tscn").read_text() != wrapper:
         raise ValueError("QA wrapper changed")
     return state, project
 
@@ -229,8 +276,9 @@ def capture(output: Path) -> None:
     if not runner["passed"]:
         raise ValueError("Normal runner capture rejected")
     passed = all(row["passed"] for row in parity.values())
+    material_scope = "canonical runtime materials" if state["binding"].get("material_mode") == "runtime" else "literal paint, not final source material"
     state.update(capture_gates_passed=passed, motion_30_60_parity=parity,
-        capture_scope="geometry, literal paint, inherited controller, real runner camera; not final source material or performance")
+        capture_scope=f"geometry, {material_scope}, inherited controller, real runner camera; not performance or visual approval")
     write_json(output / "review_state.json", state)
     if not passed:
         raise ValueError(f"Capture retained; full transition 30/60 parity failed. See {output / 'review_state.json'}")
@@ -253,7 +301,7 @@ def play(output: Path) -> None:
     state, project = bound_state(output)
     if not state["capture_gates_passed"]:
         raise ValueError("Play requires completed capture gates")
-    command = [godot_binary(), "--path", str(project), "--rendering-method", "gl_compatibility", RUNNER, "--", "mode=play"]
+    command = [godot_binary(), "--path", str(project), "--audio-driver", "Dummy", "--rendering-method", "gl_compatibility", RUNNER, "--", "mode=play"]
     with (output / "play.log").open("w") as stream:
         process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
     write_json(output / "play_process.json", {"pid": process.pid, "command": command,
@@ -266,12 +314,13 @@ def main() -> None:
     parser.add_argument("mode", choices=("prepare", "capture", "capture-runner", "play"))
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--candidate-glb", type=Path)
+    parser.add_argument("--material-mode", choices=("literal", "runtime"), default="literal")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     if args.mode == "prepare":
         if args.candidate_glb is None:
             parser.error("prepare requires --candidate-glb")
-        prepare(args.candidate_glb, output)
+        prepare(args.candidate_glb, output, args.material_mode)
     elif args.mode == "capture":
         capture(output)
     elif args.mode == "capture-runner":

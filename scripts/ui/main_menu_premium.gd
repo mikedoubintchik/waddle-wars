@@ -2,8 +2,11 @@ extends "res://scripts/ui/main_menu.gd"
 ## Art-led home. Uses automatic account sync and replaces
 ## its dock hierarchy with one run action and three clear destinations.
 
+const Target = preload("res://scripts/progression/cosmetic_target.gd")
+const DailyTrail = preload("res://scripts/runner/runner_daily_challenge.gd")
 const DestinationArt := preload("res://scripts/ui/menu_destination_art.gd")
 const MissionRoute := preload("res://scripts/ui/mission_route_view.gd")
+const TeachingCard := preload("res://scripts/ui/guidance_art.gd")
 
 var _premium_overlay: Control = null
 var _active_menu_panel := "home"
@@ -16,6 +19,16 @@ var _fish_panel: PanelContainer = null
 var _fish_art: TextureRect = null
 var _destination_shelf: PanelContainer
 var _name_prompt: Control = null
+var _target_card: Button = null
+var _target_picture: TextureRect = null
+var _target_kicker: Label = null
+var _target_name: Label = null
+var _target_progress: Label = null
+var _target_view: Label = null
+var _target_bar: ProgressBar = null
+var _target_preview_key := ""
+var _daily_button: Button = null
+var _daily_copy: Label = null
 
 
 func _ready() -> void:
@@ -26,7 +39,18 @@ func _ready() -> void:
 	_boost = minf(_tall_boost(), 1.85)
 	_column_width = _hub_width()
 	ExpeditionMenuStyle.add_backdrop(self, "home")
+	Target.sanitize()
 	_build_home()
+	_refresh_target_card()
+	_refresh_daily_entry()
+	var daily_clock := Timer.new()
+	daily_clock.name = "HomeDailyDateRefresh"
+	daily_clock.wait_time = 60.0
+	daily_clock.autostart = true
+	daily_clock.timeout.connect(_refresh_daily_entry)
+	add_child(daily_clock)
+	Progression.cosmetics_changed.connect(_refresh_target_card)
+	SaveManager.save_loaded.connect(_refresh_target_card)
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_apply_safe_area()
 	Progression.fish_changed.connect(_on_fish_changed)
@@ -41,6 +65,8 @@ func _ready() -> void:
 	# preparing resources; removing the cover then exposes a second loader.
 	if OS.has_feature("web"):
 		_reveal_web_startup_cover.call_deferred()
+	elif not GameConfig.is_headless():
+		_track_native_menu_ready.call_deferred()
 	if LeaderboardClient.can_sign_in():
 		LeaderboardClient.cloud_sync_changed.connect(_refresh_account_copy)
 		LeaderboardClient.public_name_changed.connect(_refresh_account_copy)
@@ -66,6 +92,17 @@ func _reveal_web_startup_cover() -> void:
 	JavaScriptBridge.eval(
 		"if (typeof window.__wwBootReady === 'function') "
 		+ "window.__wwBootReady();", true)
+	Telemetry.menu_ready()
+
+
+func _track_native_menu_ready() -> void:
+	while SceneRouter.is_presenting() and not SceneRouter.is_loading_recovery_active():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	await RenderingServer.frame_post_draw
+	if is_inside_tree():
+		Telemetry.menu_ready()
 
 
 func _build_home() -> void:
@@ -121,7 +158,8 @@ func _build_home() -> void:
 	var depart := ExpeditionMenuStyle.button("WADDLE RUN", true, _f(40),
 		maxf(_row_size(Vector2(0.0, 128.0)).y, _physical_height_floor(110.0)))
 	depart.name = "RunDeparture"
-	depart.accessibility_name = "Start Waddle Run: outrun the avalanche"
+	depart.accessibility_name = "Start Waddle Run: endless run with no finish line. Outrun the avalanche."
+	depart.tooltip_text = "Endless run · A new route each run"
 	# The approved concept already has the final penguin, wordmark and arrow.
 	# Keep the native Button hit area and accessibility label beneath its art.
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
@@ -133,6 +171,8 @@ func _build_home() -> void:
 	dock_column.add_child(depart)
 	_add_run_button_art(depart)
 	_buttons.append(depart)
+	_build_daily_entry(dock_column)
+	_build_target_card(dock_column)
 
 	var nav_panel := ExpeditionMenuStyle.panel(dock_column)
 	_destination_shelf = nav_panel
@@ -301,8 +341,10 @@ func _apply_safe_area() -> void:
 	_column_width = _hub_width()
 	_composition.vertical = _profile.is_portrait()
 	_composition.custom_minimum_size = Vector2(0.0, _profile.safe_rect.size.y + (insets.w if _profile.is_portrait() else 0.0))
-	_art_space.custom_minimum_size = Vector2(0.0,
-		_profile.safe_rect.size.y * 0.53 if _profile.is_portrait() else 0.0)
+	# Reserve the hero region after measuring the actual action dock below. A
+	# fixed stage fraction can push its final action past a short viewport once
+	# the earned-goal card grows to fit its real text and progress track.
+	_art_space.custom_minimum_size = Vector2.ZERO
 	_hub_dock.custom_minimum_size = Vector2(_column_width, 0.0)
 	var shelf_height := _profile.safe_rect.size.y * (0.150 if _profile.is_portrait() else 0.213)
 	# Expand the desktop shelf downward without pulling the already aligned
@@ -332,11 +374,17 @@ func _apply_safe_area() -> void:
 		shelf_skin = desktop_shelf
 	shelf_skin.content_margin_left = _column_width * (0.018 if _profile.is_portrait() else 0.065)
 	shelf_skin.content_margin_right = _column_width * (0.018 if _profile.is_portrait() else 0.065)
-	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040)
-	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0)
+	# Move the phone destinations down within the original shelf height.
+	# Transfer padding instead of enlarging the backing, and keep every touch
+	# target above the bottom safe inset even on devices with a home indicator.
+	var phone_padding := shelf_height * 0.09
+	var destination_shift := minf(insets.w * 0.65, phone_padding * 0.75) if _profile.is_portrait() else 0.0
+	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040) + destination_shift
+	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0) - destination_shift
 	_destination_shelf.add_theme_stylebox_override("panel", shelf_skin)
-	(_hub_dock.get_child(0) as VBoxContainer).add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * (0.022 if _profile.is_portrait() else 0.030)))
-	_landscape_logo.custom_minimum_size.y = _profile.safe_rect.size.y * 0.40
+	(_hub_dock.get_child(0) as VBoxContainer).add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * (0.012 if _profile.is_portrait() else 0.015)))
+	_landscape_logo.custom_minimum_size.y = _profile.safe_rect.size.y * (0.24 if _target_card.visible else 0.31)
+	_layout_replay_cards()
 	if not _buttons.is_empty():
 		_buttons[0].custom_minimum_size = Vector2(_column_width * (0.88 if _profile.is_portrait() else 0.95), _column_width * (0.225 if _profile.is_portrait() else 0.25))
 		_buttons[0].size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -356,6 +404,12 @@ func _apply_safe_area() -> void:
 			image.custom_minimum_size = Vector2.ZERO
 			caption.add_theme_font_size_override("font_size", roundi(shelf_height * 0.13 if _profile.is_portrait() else _profile.safe_rect.size.y * 0.032))
 			caption.add_theme_color_override("font_color", ExpeditionMenuStyle.INK if _profile.is_portrait() else Color("061833"))
+	var available_height := _profile.safe_rect.size.y
+	if _profile.is_portrait():
+		var desired_hero := available_height * (0.36 if _target_card.visible else 0.44)
+		var dock_height := _hub_dock.get_combined_minimum_size().y
+		_art_space.custom_minimum_size.y = minf(desired_hero,
+			maxf(0.0, available_height - dock_height - 2.0))
 	if _fish_panel != null:
 		var pill_height := _profile.safe_rect.size.y * (0.054 if _profile.is_portrait() else 0.09)
 		_fish_panel.custom_minimum_size = Vector2(0.0, pill_height)
@@ -376,6 +430,11 @@ func _apply_safe_area() -> void:
 		if _profile.is_portrait() else Control.SIZE_SHRINK_CENTER
 	_portrait_logo.visible = _profile.is_portrait()
 	_landscape_logo.visible = not _profile.is_portrait()
+	if not _profile.is_portrait():
+		# Container minimums can still reflect the preceding viewport while
+		# child theme/visibility changes above await their first sort. Measure
+		# the resulting dock once, then reclaim only its optional logo overage.
+		_fit_desktop_home_dock.call_deferred()
 	_top_status.offset_left = insets.x + _u(14.0)
 	_top_status.offset_right = -insets.z - _u(14.0)
 	_top_status.offset_top = insets.y + _u(8.0)
@@ -388,6 +447,16 @@ func _apply_safe_area() -> void:
 		_redraw_active_panel.call_deferred()
 
 
+func _fit_desktop_home_dock() -> void:
+	if not is_inside_tree() or _profile.is_portrait():
+		return
+	var available_height := _profile.safe_rect.size.y
+	var overage := _hub_dock.size.y - available_height + 2.0
+	if overage > 0.0:
+		_landscape_logo.custom_minimum_size.y = maxf(0.0,
+			_landscape_logo.custom_minimum_size.y - overage)
+
+
 func _redraw_active_panel() -> void:
 	# A Back press can arrive before deferred layout work runs.
 	if _active_menu_panel != "home":
@@ -398,6 +467,7 @@ func _on_fish_changed(total: int) -> void:
 	if _fish_label != null:
 		_fish_label.text = _grouped(total)
 	_refresh_account_copy()
+	_refresh_target_card()
 
 
 func _on_back() -> void:
@@ -649,7 +719,8 @@ func _open_missions_reference_overlay() -> void:
 		plaque.add_child(label)
 
 	var missions := RunnerMissions.new()
-	# The first displayed board must be the same board the next run loads.
+	# Persist the chosen/normalized board so the next run loads these goals.
+	# Loading grants no reward; only run activity settles and advances boards.
 	missions.load_state()
 	var badge := PanelContainer.new()
 	badge.name = "MissionStarBalance"
@@ -712,35 +783,54 @@ func _open_missions_reference_overlay() -> void:
 		next_label.tooltip_text = "Reach this distance in one run to discover the region. Selection does not change the start of your run."
 	)
 
-	# Scroll is confined to live mission cards; it cannot move under map labels.
+	# The fixed mission frame retains its historical public name. Only goals
+	# scroll within it; Run Now is a sibling footer, so long boards cannot push
+	# the departure action below the fold or under the home indicator.
+	var mission_frame := VBoxContainer.new()
+	mission_frame.name = "MissionCardsScroll"
+	mission_frame.add_theme_constant_override("separation", roundi(scale * 8.0))
+	content.add_child(mission_frame)
+	# On a narrow phone the full jump goal wraps to two lines. Reclaim the
+	# blank space between the milestone/footer and the board before reducing
+	# its scroll viewport; keep type, painted insets and the action unchanged.
+	var frame_top := h * (0.528 if portrait else 0.20)
+	_mission_place(mission_frame, Rect2(w * (0.015 if portrait else 0.596), frame_top,
+		w * (0.97 if portrait else 0.39), minf(h * (0.458 if portrait else 0.76), bounds.end.y - frame_top)))
 	var scroll := ScrollContainer.new()
-	scroll.name = "MissionCardsScroll"
+	scroll.name = "MissionGoalsScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.follow_focus = true
 	TouchScroll.attach(scroll)
-	content.add_child(scroll)
-	_mission_place(scroll, Rect2(w * (0.015 if portrait else 0.596), h * (0.536 if portrait else 0.267),
-		w * (0.97 if portrait else 0.39), minf(h * (0.442 if portrait else 0.69),bounds.end.y - h * (0.536 if portrait else 0.267))))
+	mission_frame.add_child(scroll)
 	var cards := VBoxContainer.new()
 	cards.name = "MissionCards"
 	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cards.add_theme_constant_override("separation", roundi(h * (0.006 if portrait else 0.018)))
+	# The recorded phone safe area leaves a seven-unit deficit after the
+	# readable count/reward rows. Reclaim eight units between the three cards,
+	# preserving their painted insets and the pinned Run target.
+	cards.add_theme_constant_override("separation", roundi(h * ((0.0025 if h / w < 1.9 else 0.0035) if portrait else 0.012)))
 	scroll.add_child(cards)
+	var compact_goals := portrait and w < 800.0
 	var index := 0
 	for item: Dictionary in missions.rows():
 		var card := PanelContainer.new()
 		card.name = "MissionStrip%d" % index
-		card.custom_minimum_size.y = h * 0.108 if portrait else scale * 141.0
-		var card_skin := ExpeditionMenuStyle.material_card(scale * 20.0, scale * 8.0)
-		card_skin.paint_expand_y = scale * 8.0
+		card.custom_minimum_size.y = h * 0.089 if portrait else scale * 150.0
+		# Snow and bevel are not usable text area. This face reserves both
+		# insets in container measurement, including the progress/count row.
+		# The narrow variant spends less width on its decorative icon/gutter.
+		# This gives the unchanged starter title room without borrowing height
+		# from the readable support rows or reducing top/bottom snow insets.
+		var card_skin := TeachingCard.card_face(scale * (30.0 if compact_goals else 40.0), scale * (36.0 if portrait else 30.0), scale * (26.0 if portrait else 22.0))
 		card.add_theme_stylebox_override("panel", card_skin)
 		cards.add_child(card)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", roundi(scale * 16.0))
+		row.add_theme_constant_override("separation", roundi(scale * (8.0 if compact_goals else 16.0)))
 		card.add_child(row)
 		var icon := TextureRect.new()
 		icon.texture = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/mission_%s_icon_exact_v1.webp" % _mission_icon_name(String(item["text"]), index))
-		var icon_size := h * 0.092 if portrait else scale * 108.0
+		var icon_size := w * (0.078 if compact_goals else 0.105) if portrait else scale * 88.0
 		icon.custom_minimum_size = Vector2.ONE * icon_size
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -749,20 +839,30 @@ func _open_missions_reference_overlay() -> void:
 		var stack := VBoxContainer.new()
 		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		stack.alignment = BoxContainer.ALIGNMENT_CENTER
-		stack.add_theme_constant_override("separation", roundi(scale * 6.0))
+		stack.add_theme_constant_override("separation", roundi(scale * 4.0))
 		row.add_child(stack)
-		var label := _mission_reference_label(String(item["text"]).to_upper(), roundi(scale * (36.0 if portrait else 30.0)))
+		var label := _mission_reference_label(String(item["text"]).to_upper(), maxi(36 if portrait else 12, roundi(scale * (40.0 if portrait else 30.0))))
 		label.name = "MissionDescription"
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.tooltip_text = String(item["text"])
 		stack.add_child(label)
+		var progress_copy := _mission_reference_label("%s / %s · %s" % [
+			RunnerMissions._group(int(item["current"])), RunnerMissions._group(int(item["target"])),
+			"Complete" if item["done"] else String(item["scope"])],
+			maxi(28 if portrait else 12, roundi(scale * (32.0 if portrait else 24.0))))
+		progress_copy.name = "MissionProgressCount"
+		if portrait:
+			progress_copy.add_theme_font_size_override("font_size", maxi(
+				progress_copy.get_theme_font_size("font_size"), ceili(w * 16.0 / 360.0)))
+		preload("res://scripts/ui/menu_detail_style.gd").clean_label(progress_copy, ExpeditionMenuStyle.INK_MUTED)
+		stack.add_child(progress_copy)
 		var bar := ProgressBar.new()
 		bar.name = "MissionProgress"
 		bar.show_percentage = false
 		bar.max_value = 1.0
 		bar.step = 0.0
 		bar.value = float(item["progress"])
-		bar.custom_minimum_size.y = h * 0.026 if portrait else scale * 32.0
+		bar.custom_minimum_size.y = scale * (14.0 if portrait else 16.0)
 		var trough := ExpeditionMenuStyle.surface(Color("c8dce8"), roundi(scale * 20.0), false)
 		trough.border_color = Color("fff9ee")
 		trough.set_border_width_all(maxi(2, roundi(scale * 4.0)))
@@ -786,15 +886,45 @@ func _open_missions_reference_overlay() -> void:
 			bar.add_theme_stylebox_override("fill", fill)
 		stack.add_child(bar)
 		index += 1
-	var run := ExpeditionMenuStyle.button("RUN NOW", true, roundi(scale * 48.0), h * (0.098 if portrait else 0.165))
+	var board := missions.board_summary()
+	var reward_plate := PanelContainer.new()
+	reward_plate.name = "MissionBoardReward"
+	var reward_skin := preload("res://scripts/ui/menu_detail_style.gd").inset(
+		scale * 24.0, scale * 8.0, scale * 16.0)
+	reward_plate.add_theme_stylebox_override("panel", reward_skin)
+	# A reward belongs to the board, not its scrollable goals. Keep both reward
+	# lines visible beside the pinned departure action on short desktop pages.
+	mission_frame.add_child(reward_plate)
+	var board_copy := _mission_reference_label(_mission_board_copy(board), maxi(28 if portrait else 12, roundi(scale * (32.0 if portrait else 25.0))))
+	board_copy.name = "MissionBoardRewardText"
+	board_copy.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if portrait:
+		board_copy.add_theme_font_size_override("font_size", maxi(
+			board_copy.get_theme_font_size("font_size"), ceili(w * 16.0 / 360.0)))
+	preload("res://scripts/ui/menu_detail_style.gd").clean_label(board_copy, ExpeditionMenuStyle.INK_MUTED)
+	reward_plate.add_child(board_copy)
+	var run_height := h * (0.072 if portrait else 0.13)
+	# At 720 logical pixels wide, the third goal needs a second title line.
+	# The footer has 16 units to spare above its full finger target; use that
+	# reserve without tightening the snow insets or the readable goal type.
+	if portrait and w < 800.0:
+		run_height = h * 0.062
+	var run := ExpeditionMenuStyle.button("RUN NOW", true, roundi(scale * 48.0), run_height)
 	run.name = "MissionRunNow"
-	run.custom_minimum_size = Vector2(w * (0.68 if portrait else 0.378), h * (0.098 if portrait else 0.165))
+	run.custom_minimum_size = Vector2(w * (0.68 if portrait else 0.378), maxf(88.0 if portrait else 60.0, run_height))
 	run.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ExpeditionMenuStyle.illustrated_action(run, "RUN NOW", ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/run_action_icon_v5.webp"), roundi(scale * 64.0), run.custom_minimum_size.y)
+	ExpeditionMenuStyle.illustrated_action(run, "RUN NOW", ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/run_action_icon_v5.webp"), roundi(scale * 52.0), run.custom_minimum_size.y)
 	run.pressed.connect(Game.start_runner)
-	cards.add_child(run)
+	mission_frame.add_child(run)
 	if not UITheme.is_touch():
 		back.grab_focus()
+
+
+static func _mission_board_copy(board: Dictionary) -> String:
+	var reward := "+%d fish · +%d XP" % [int(board["fish_reward"]), int(board["xp_reward"])]
+	if bool(board["pending_next_board"]):
+		return "Board complete · Next board on your next run\nNext board reward: " + reward
+	return "%d / %d goals complete · Board reward\n%s" % [int(board["completed"]), int(board["total"]), reward]
 
 
 func _mission_place(control: Control, rect: Rect2) -> void:
@@ -1188,12 +1318,16 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_font_override("font", UITheme.ui_font())
 	stack.add_child(status)
-	var change_name := _account_button("CHANGE NAME", false, 29, 64)
+	var change_name := _account_button("CHANGE NAME", false, 32, 110 if portrait else 80)
+	if portrait:
+		change_name.custom_minimum_size.y = maxf(change_name.custom_minimum_size.y,
+			44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)))
 	change_name.name = "AccountChangeName"
 	change_name.icon = UITheme.make_icon('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path fill="#173c60" d="m9 44 31-31 12 12-31 31-16 4zM44 9l5-5q3-3 6 0l5 5q3 3 0 6l-5 5z"/></svg>')
 	change_name.expand_icon = true
 	change_name.add_theme_constant_override("icon_max_width", roundi(38 * scale))
 	change_name.add_theme_constant_override("h_separation", roundi(14 * scale))
+	_update_account_name_action(change_name)
 	change_name.pressed.connect(_show_name_prompt)
 	stack.add_child(change_name)
 	if LeaderboardClient.can_sign_in():
@@ -1226,7 +1360,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 	_account_metric(metrics, "BEST RUN", _grouped(Progression.runner_high_score()), "mountain")
 	_account_divider(metrics)
 	_account_metric(metrics, "FISH", _grouped(Progression.get_fish()),
-		"res://assets/art/ui/menu/home_fish_symbol_clean_v2.png")
+		RunnerHUDArt.FISH)
 	_account_divider(metrics)
 	_account_metric(metrics, "MISSIONS", str(int(SaveManager.get_value(RunnerMissions.SAVE_KEY_STARS, 0))),
 		"res://assets/art/ui/menu/home_missions_icon_exact_v1.webp")
@@ -1275,11 +1409,19 @@ func _account_metric(parent: HBoxContainer, title: String, value: String, icon_p
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture = SettingsAccountArt.sprite(icon_path) if SettingsAccountArt.REGIONS.has(icon_path) \
 		else ExpeditionMenuStyle._material_texture(icon_path)
+	if icon_path == RunnerHUDArt.FISH:
+		var trimmed := AtlasTexture.new()
+		trimmed.atlas = RunnerHUDArt.sprite("fish")
+		var pixels := trimmed.atlas.get_image()
+		if pixels.is_compressed(): pixels.decompress()
+		trimmed.region = Rect2(pixels.get_used_rect())
+		trimmed.filter_clip = true
+		icon.texture = trimmed
 	icon.custom_minimum_size.y = (138 if _profile.is_portrait() else 106) * scale
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(icon)
 	for text_value: String in [title, value]:
-		var label := _account_label(text_value, 32 if text_value == title else 27)
+		var label := _account_label(text_value, 32 if text_value == title else 44)
 		label.name = "Caption" if text_value == title else "Value"
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_account_single_line(label)
@@ -1361,6 +1503,7 @@ func _refresh_account_copy() -> void:
 	var status := _premium_overlay.find_child("AccountSyncStatus", true, false) as Label
 	if status != null:
 		status.text = _account_sync_copy()
+	_update_account_name_action(_premium_overlay.find_child("AccountChangeName", true, false) as Button)
 	AccountAuthPresentation.update_button(_premium_overlay.find_child("AccountAuthAction", true, false) as Button)
 	var values := {"BESTRUN": _grouped(Progression.runner_high_score()),
 		"FISH": _grouped(Progression.get_fish()),
@@ -1373,8 +1516,15 @@ func _refresh_account_copy() -> void:
 			value.tooltip_text = value.text
 
 
+func _update_account_name_action(button: Button) -> void:
+	if button == null: return
+	button.text = "CHANGE NAME" if LeaderboardClient.signed_in else "GENERATED NAME"
+	button.disabled = not LeaderboardClient.signed_in
+	button.tooltip_text = "Choose your public name" if LeaderboardClient.signed_in else "Sign in to choose your public name."
+
+
 func _show_name_prompt() -> void:
-	if is_instance_valid(_name_prompt):
+	if not LeaderboardClient.signed_in or is_instance_valid(_name_prompt):
 		return
 	_name_prompt = preload("res://scripts/ui/account_name_prompt.gd").new()
 	_name_prompt.dismissed.connect(_dismiss_name_prompt)
@@ -1392,3 +1542,306 @@ func _dismiss_name_prompt() -> void:
 		var action := _premium_overlay.find_child("AccountChangeName", true, false) as Button
 		if action != null and not UITheme.is_touch():
 			action.grab_focus()
+
+
+func _build_daily_entry(parent: Control) -> void:
+	_daily_button = ExpeditionMenuStyle.button("", false, 24, 144)
+	_daily_button.name = "DailyTrailEntry"
+	_daily_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Shipped HUD card art adds only small snow corners; the compact Daily entry
+	# keeps its own native text and inset action, not a stretched capsule.
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var tint := Color.WHITE
+		if state == "hover":
+			tint = Color("eefaff")
+		elif state in ["pressed", "hover_pressed"]:
+			tint = Color("dbeef6")
+		elif state == "disabled":
+			tint = Color("dbe2e5")
+		var face := RunnerHUDArt.hud_panel("card", 28.0, 28.0, 20.0, tint)
+		_daily_button.add_theme_stylebox_override(state, face)
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = ExpeditionMenuStyle.GOLD
+	focus.set_border_width_all(4)
+	focus.set_corner_radius_all(20)
+	_daily_button.add_theme_stylebox_override("focus",
+		StyleBoxEmpty.new() if UITheme.is_touch() else focus)
+	parent.add_child(_daily_button)
+	var content := VBoxContainer.new()
+	content.name = "DailyTrailContent"
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	content.offset_left = 28
+	content.offset_right = -28
+	content.offset_top = 30
+	content.offset_bottom = -24
+	content.add_theme_constant_override("separation", 8)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_daily_button.add_child(content)
+	var row := HBoxContainer.new()
+	row.name = "DailyTrailMainRow"
+	row.add_theme_constant_override("separation", 20)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(row)
+	var copy := VBoxContainer.new()
+	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	copy.alignment = BoxContainer.ALIGNMENT_CENTER
+	copy.add_theme_constant_override("separation", 4)
+	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(copy)
+	var title := ExpeditionMenuStyle.label("DAILY TRAIL", 36)
+	title.name = "DailyTrailTitle"
+	title.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_child(title)
+	_daily_copy = ExpeditionMenuStyle.label("", 32, Color("126d9d"))
+	_daily_copy.name = "DailyTrailSummary"
+	_daily_copy.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_daily_copy.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_daily_copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_child(_daily_copy)
+	var action_face := PanelContainer.new()
+	action_face.name = "DailyTrailCTA"
+	action_face.custom_minimum_size = Vector2(170, 92)
+	action_face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var action_style := ExpeditionMenuStyle.surface(Color("126d9d"), 10, false)
+	action_style.content_margin_left = 18
+	action_style.content_margin_right = 18
+	action_style.content_margin_top = 12
+	action_style.content_margin_bottom = 12
+	action_face.add_theme_stylebox_override("panel", action_style)
+	action_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(action_face)
+	var rule := ExpeditionMenuStyle.label("PLAY", 32, Color.WHITE)
+	rule.name = "DailyTrailRule"
+	rule.autowrap_mode = TextServer.AUTOWRAP_OFF
+	rule.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rule.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	action_face.add_child(rule)
+	var explanation := ExpeditionMenuStyle.label("Daily: fixed course · Run: endless", 30, ExpeditionMenuStyle.INK_MUTED)
+	explanation.name = "DailyTrailExplanation"
+	explanation.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	explanation.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD
+	explanation.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(explanation)
+	_daily_button.pressed.connect(_start_daily_trail)
+
+
+func _refresh_daily_entry() -> void:
+	if _daily_button == null:
+		return
+	var daily := DailyTrail.summary(SaveManager.data)
+	_daily_button.disabled = not bool(daily.get("available", false))
+	var metres := ExpeditionMenuStyle.grouped_amount(int(daily.get("target_distance", 1200)))
+	var state := metres + " m finish"
+	var rule := "PLAY"
+	if _daily_button.disabled:
+		state = "CHECK DATE"
+		rule = "LOCKED"
+	elif bool(daily.get("completed", false)):
+		state = metres + " m · Complete"
+		rule = "AGAIN"
+	elif int(daily.get("attempts", 0)) > 0:
+		rule = "RETRY"
+	_daily_copy.text = state
+	var explanation := _daily_button.find_child("DailyTrailExplanation", true, false) as Label
+	var variant := String(daily.get("variant_name", "Classic Trail"))
+	explanation.text = variant + " · Fixed course"
+	explanation.accessibility_name = variant + ". " + String(daily.get("variant_hint", ""))
+	(_daily_button.find_child("DailyTrailRule", true, false) as Label).text = rule
+	_daily_button.tooltip_text = "Same course for today's date. Reach the finish, then replay to beat your Daily best. %s · %s. Unlimited tries. Waddle Run is endless with a new route each run. %s" % [daily.get("day", ""), String(daily.get("variant_hint", "")) + " · " + String(daily.get("rules_text", "")), daily.get("clock_note", "")]
+	_daily_button.accessibility_name = "Daily Trail. " + state + ". " + rule + ". " + _daily_button.tooltip_text
+
+
+func _start_daily_trail() -> void:
+	# Resolve today again at the click, including a midnight while camp is open.
+	_refresh_daily_entry()
+	if not _daily_button.disabled:
+		Game.start_runner_daily()
+
+
+func _build_target_card(parent: Control) -> void:
+	_target_card = ExpeditionMenuStyle.button("", false, 22, 112)
+	_target_card.name = "HomeSavingFor"
+	_target_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Earned objective has the same small-corner snow language as Daily Trail.
+	# It remains a native Button, including its keyboard focus and full hit area.
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var tint := Color.WHITE
+		if state == "hover":
+			tint = Color("eefaff")
+		elif state in ["pressed", "hover_pressed"]:
+			tint = Color("dbeef6")
+		elif state == "disabled":
+			tint = Color("dbe2e5")
+		_target_card.add_theme_stylebox_override(state,
+			RunnerHUDArt.hud_panel("card", 28.0, 24.0, 20.0, tint))
+	var target_focus := StyleBoxFlat.new()
+	target_focus.draw_center = false
+	target_focus.border_color = ExpeditionMenuStyle.GOLD
+	target_focus.set_border_width_all(4)
+	target_focus.set_corner_radius_all(20)
+	_target_card.add_theme_stylebox_override("focus",
+		StyleBoxEmpty.new() if UITheme.is_touch() else target_focus)
+	_target_card.pressed.connect(func() -> void: SceneRouter.go_to(Game.SCENE_CUSTOMIZE))
+	parent.add_child(_target_card)
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 28
+	row.offset_right = -28
+	row.offset_top = 24
+	row.offset_bottom = -20
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_target_card.add_child(row)
+	_target_picture = TextureRect.new()
+	_target_picture.name = "SavingForPreview"
+	_target_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_target_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_target_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_target_picture)
+	var copy := VBoxContainer.new()
+	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	copy.alignment = BoxContainer.ALIGNMENT_CENTER
+	copy.add_theme_constant_override("separation", 2)
+	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(copy)
+	_target_kicker = ExpeditionMenuStyle.label("NEXT OBJECTIVE", 26, Color("126d9d"))
+	_target_kicker.name = "SavingForKicker"
+	_target_kicker.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_target_kicker.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_target_kicker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_child(_target_kicker)
+	_target_name = ExpeditionMenuStyle.label("", 38)
+	_target_name.name = "SavingForName"
+	_target_name.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_target_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_target_name.max_lines_visible = 2
+	_target_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_target_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_child(_target_name)
+	var detail := HBoxContainer.new()
+	detail.add_theme_constant_override("separation", 8)
+	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_child(detail)
+	_target_progress = ExpeditionMenuStyle.label("", 29, Color("294c65"))
+	_target_progress.name = "SavingForProgress"
+	_target_progress.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_target_progress.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_target_progress.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_target_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_child(_target_progress)
+	_target_view = ExpeditionMenuStyle.label("VIEW ›", 27, Color("126d9d"))
+	_target_view.name = "SavingForView"
+	_target_view.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_target_view.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_target_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_child(_target_view)
+	_target_bar = ProgressBar.new()
+	_target_bar.name = "SavingForBalanceProgress"
+	_target_bar.show_percentage = false
+	_target_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_target_bar.custom_minimum_size.y = 14
+	# The generic card surface reserves 12px above/below its content. A progress
+	# track needs its painted 14px height only; inherited padding made this last
+	# row push through the objective card's lower snow bevel on desktop.
+	var track := ExpeditionMenuStyle.surface(Color("d4d7d7"), 8, false)
+	track.set_content_margin_all(0)
+	var fill := ExpeditionMenuStyle.surface(Color("35b7ef"), 8, false)
+	fill.set_content_margin_all(0)
+	_target_bar.add_theme_stylebox_override("background", track)
+	_target_bar.add_theme_stylebox_override("fill", fill)
+	copy.add_child(_target_bar)
+
+
+func _refresh_target_card() -> void:
+	if _target_card == null:
+		return
+	Target.sanitize()
+	var target := Target.summary()
+	var was_visible := _target_card.visible
+	var previous_name := _target_name.text
+	_target_card.visible = not target.is_empty()
+	if target.is_empty():
+		_target_picture.texture = null
+		_target_preview_key = ""
+	else:
+		_target_name.text = String(target["name"]).to_upper()
+		_target_progress.text = "READY · %s FISH" % ExpeditionMenuStyle.grouped_amount(int(target["cost"])) \
+			if bool(target["affordable"]) else "%s FISH TO GO" % ExpeditionMenuStyle.grouped_amount(int(target["remaining"]))
+		_target_bar.max_value = int(target["cost"])
+		_target_bar.value = mini(int(target["balance"]), int(target["cost"]))
+		_target_card.accessibility_name = "Next objective. " + String(target["name"]) + ". " + \
+			Target.progress_copy(target) + ". View Penguins; no purchase."
+		var preview_key := JSON.stringify(target["preview_look"])
+		if preview_key != _target_preview_key:
+			_target_preview_key = preview_key
+			_target_picture.texture = Target.preview_texture(target)
+	# A different saved item can need two heading lines while the card remains
+	# visible. Recompute its measured-height budget only when the name changes.
+	if _top_status != null and (was_visible != _target_card.visible
+			or previous_name != _target_name.text):
+		_apply_safe_area()
+
+
+func _layout_replay_cards() -> void:
+	var portrait := _profile.is_portrait()
+	var height := _profile.safe_rect.size.y
+	var title_size := roundi(height * (0.021 if portrait else 0.030))
+	var body_size := roundi(height * (0.019 if portrait else 0.024))
+	(_daily_button.find_child("DailyTrailTitle", true, false) as Label).add_theme_font_size_override("font_size", maxi(42 if portrait else 32, title_size))
+	_daily_copy.add_theme_font_size_override("font_size", maxi(36 if portrait else 30, body_size))
+	(_daily_button.find_child("DailyTrailRule", true, false) as Label).add_theme_font_size_override("font_size", maxi(36 if portrait else 32, body_size))
+	var daily_touch_floor := _physical_height_floor(44)
+	# The shared menu floor covers narrow portrait; Daily Trail is also an
+	# action on landscape phones, where safe-area height alone can undersize it.
+	if GameConfig.has_touchscreen() and get_window().size.y > 0:
+		daily_touch_floor = maxf(daily_touch_floor,
+			44.0 * _profile.viewport_size.y / float(get_window().size.y))
+	var explanation := _daily_button.find_child("DailyTrailExplanation", true, false) as Label
+	explanation.add_theme_font_size_override("font_size", 32 if portrait else 28)
+	# Button children do not contribute to its minimum. Measure at the known
+	# ink width before first layout, including the one compact mode explanation.
+	var explanation_width := maxf(1.0, _column_width - 56.0)
+	var explanation_height := TeachingCard.text_height(explanation, explanation_width)
+	var title := _daily_button.find_child("DailyTrailTitle", true, false) as Label
+	var main_height := maxf(92.0, title.get_theme_font("font").get_height(title.get_theme_font_size("font_size"))
+		+ 4.0 + _daily_copy.get_theme_font("font").get_height(_daily_copy.get_theme_font_size("font_size")))
+	_daily_button.custom_minimum_size.y = maxf(daily_touch_floor,
+		54.0 + main_height + 8.0 + explanation_height)
+	# Portrait floors remain readable when an 800-logical-wide game is shown
+	# in a 360px browser/device viewport (~0.45 output scale).
+	_target_kicker.add_theme_font_size_override("font_size", maxi(30 if portrait else 23, roundi(title_size * 0.67)))
+	_target_name.add_theme_font_size_override("font_size", maxi(42 if portrait else 30, title_size))
+	_target_progress.add_theme_font_size_override("font_size", maxi(32 if portrait else 23, body_size))
+	_target_view.add_theme_font_size_override("font_size", maxi(31 if portrait else 23, body_size))
+	# The anchored HBox has no width until the container sorts. Querying its
+	# wrapped Label's intrinsic minimum here makes a short name appear many
+	# lines tall (635px card on desktop). Measure at the known card ink width;
+	# long future names use two bounded lines with an accessible full name.
+	var target_copy := _target_name.get_parent() as VBoxContainer
+	var preview_width := height * (0.070 if portrait else 0.10)
+	var name_width := maxf(1.0, _column_width - 56.0 - preview_width - 12.0)
+	var name_font := _target_name.get_theme_font("font")
+	var name_size := _target_name.get_theme_font_size("font_size")
+	var name_text_width := name_font.get_string_size(_target_name.text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1.0, name_size).x
+	var name_lines := 1 if name_text_width <= name_width else 2
+	var kicker_height := _target_kicker.get_theme_font("font").get_height(
+		_target_kicker.get_theme_font_size("font_size"))
+	var name_height := name_font.get_height(name_size) * name_lines + \
+		_target_name.get_theme_constant("line_spacing") * (name_lines - 1)
+	var detail_height := maxf(
+		_target_progress.get_theme_font("font").get_height(_target_progress.get_theme_font_size("font_size")),
+		_target_view.get_theme_font("font").get_height(_target_view.get_theme_font_size("font_size")))
+	var copy_height := kicker_height + name_height + detail_height + \
+		_target_bar.custom_minimum_size.y + target_copy.get_theme_constant("separation") * 3.0
+	var required_target_height := ceilf(copy_height) + 24.0 + 20.0 + 16.0
+	_target_card.custom_minimum_size.y = maxf(
+		maxf(height * (0.115 if portrait else 0.14), 210.0 if portrait else 168.0),
+		required_target_height)
+	_target_picture.custom_minimum_size = Vector2(preview_width, 0)

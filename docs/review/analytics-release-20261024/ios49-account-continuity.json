@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-IOS49-ACCOUNT-CONTINUITY",
+  "revision": "r1",
+  "status": "continuity_mapping_complete_acceptance_assembly_pending",
+  "candidate": {
+    "version": "1.1.0",
+    "build": 49,
+    "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+    "ipa_sha256": "414b57ff1fec41b75460604bf5939b88eaf9e440a6eddb279bee01e444f69685",
+    "identity_basis": "parent assignment; final artifact linkage owned by coordinator"
+  },
+  "reviewed_utc": "2026-10-25T02:14:01.643955+00:00",
+  "mandatory_policy": {
+    "guide": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/IOS_ACCOUNT_RELEASE.md",
+      "exists": true,
+      "sha256": "fae5fe83da55fc10bd4ea600b2edc5134eb0c35d46b3af583cacc61a39b0c94c"
+    },
+    "template": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/ios_account_acceptance.template.json",
+      "exists": true,
+      "sha256": "046d76215b42dc8999163ad4b422d6431f5f1218586a433b669ad50d897ff954"
+    },
+    "key_requirement": "Native production signin/cancel UI; isolated integration explicitly allowed for refresh/signout/errors, scores/cloud/deletion. All7checkspassed and exact3published policy response bodies before internalTestFlight audit. No blanket rerun."
+  },
+  "source_continuity": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/native_auth_client.gd",
+      "exists": true,
+      "sha256": "a46ec8de7a265710dff4a0891a86fdd92828518c81b002df1195cf86e0601af6",
+      "relative_path": "scripts/commerce/native_auth_client.gd",
+      "historical_sha256": "a46ec8de7a265710dff4a0891a86fdd92828518c81b002df1195cf86e0601af6",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/network/account_lifecycle_client.gd",
+      "exists": true,
+      "sha256": "6c92c3be7d88578ebc91b1f71577de2d28547f760a862087b9a4a4d6312d5ada",
+      "relative_path": "scripts/network/account_lifecycle_client.gd",
+      "historical_sha256": "6c92c3be7d88578ebc91b1f71577de2d28547f760a862087b9a4a4d6312d5ada",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/network/leaderboard_client.gd",
+      "exists": true,
+      "sha256": "278141b35824513000728dfbcbf975094427f91f9e60b7dfe0461d4e81917ad5",
+      "relative_path": "scripts/network/leaderboard_client.gd",
+      "historical_sha256": "278141b35824513000728dfbcbf975094427f91f9e60b7dfe0461d4e81917ad5",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/save/save_manager.gd",
+      "exists": true,
+      "sha256": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+      "relative_path": "scripts/save/save_manager.gd",
+      "historical_sha256": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/save/cloud_save_reconciler.gd",
+      "exists": true,
+      "sha256": "7d603e5eb498daa8db863963acaca2574fdd224dbffa6dde793ea41a73cbb908",
+      "relative_path": "scripts/save/cloud_save_reconciler.gd",
+      "historical_sha256": "fcea1a9738a809d2e780d34e976fbd1e07ae28d8213a2b0d0f483d37f9dd67df",
+      "unchanged": false
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/commerce_client.gd",
+      "exists": true,
+      "sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "relative_path": "scripts/commerce/commerce_client.gd",
+      "historical_sha256": "55022223490c7dffaaa24ba5e445cdbc971535b9c045809cf89ecb561c0e9f87",
+      "unchanged": false
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/premium_cosmetic_shop.gd",
+      "exists": true,
+      "sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "relative_path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "historical_sha256": "2bd2cd4be1d00498b22be591feb1b047d31266f5ae66c67bce813cc4c99a3f57",
+      "unchanged": false
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/utilities/game_config.gd",
+      "exists": true,
+      "sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+      "relative_path": "scripts/utilities/game_config.gd",
+      "historical_sha256": "9ebea56aae634910644ed242fce8ac1632e4f0bc71347bc902c26efd4a425dea",
+      "unchanged": false
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/runner/runner_daily_challenge.gd",
+      "exists": true,
+      "sha256": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "relative_path": "scripts/runner/runner_daily_challenge.gd",
+      "historical_sha256": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/progression/cosmetic_target.gd",
+      "exists": true,
+      "sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803",
+      "relative_path": "scripts/progression/cosmetic_target.gd",
+      "historical_sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803",
+      "unchanged": true
+    }
+  ],
+  "auth_backend_modules": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce_native_auth.mjs",
+      "exists": true,
+      "sha256": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be",
+      "historical_sha256": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/account_lifecycle.mjs",
+      "exists": true,
+      "sha256": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6",
+      "historical_sha256": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce_providers.mjs",
+      "exists": true,
+      "sha256": "9b6d06c26f078b28c91bff1cae0415f97051c6a93d626c8f460ffba670066aa0",
+      "historical_sha256": "9b6d06c26f078b28c91bff1cae0415f97051c6a93d626c8f460ffba670066aa0",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/native_accounts_policy.mjs",
+      "exists": true,
+      "sha256": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad",
+      "historical_sha256": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad",
+      "unchanged": true
+    }
+  ],
+  "native_bridge": {
+    "current": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/ios/plugins/WaddleStoreKit/waddle_build_receipt.json",
+      "exists": true,
+      "sha256": "292849b443a289d2248dd0537ccee323f18ed79f301c1adee9e947c25a6f8943"
+    },
+    "historical_checkout_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/ios/plugins/WaddleStoreKit/waddle_build_receipt.json",
+      "exists": true,
+      "sha256": "292849b443a289d2248dd0537ccee323f18ed79f301c1adee9e947c25a6f8943"
+    },
+    "source_hashes_equal": true,
+    "current_source_hashes": {
+      "WWStoreKitBridge.swift": "bcfc0e40a1a1792099c243935cea992d083ef52c9b5c0a91a709e476e3a196f6",
+      "WWAuthenticationBridge.swift": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86",
+      "WWAuthenticationPolicy.swift": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0",
+      "waddle_storekit.mm": "bbd5f3089b38777bd9929db139fa924a3bc4bec1dcb23b0a4a71ea88a368cc47",
+      "waddle_storekit.h": "99ed46cf9bb17b697584f6a42ff17df849b753487c46093b793ba7afb672d3cd",
+      "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534"
+    },
+    "note": "Historical checkout is a continuity corroboration, not immutable r3 source proof; native observation explicitly used1.2.0 simulator plugin. Coordinator owns final49 template/artifact linkage."
+  },
+  "historical_native_evidence_verified": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+      "exists": true,
+      "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/install-receipt.json",
+      "exists": true,
+      "sha256": "833f32f08b7ec84adbb8ecef3d32919a5f9a2030101d73aa4ac2e8f5a50350e4",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-simulator-static.json",
+      "exists": true,
+      "sha256": "fd2ff90b72b7fa5198c59eae9d18cf7bb105d7ebf5fc2d21d65ef7a6a931282d",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/gameplay-loading-blocked.png",
+      "exists": true,
+      "sha256": "6ab186cdb991496986c56b49b1c7efba2bfa2abdc664e601e56e524e5640ed2b",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/production-signin.png",
+      "exists": true,
+      "sha256": "507c4a74dc78f3e5ae6c23d2461e89fecf9b89ccfbb11ad6b15f9db26dcba906",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/signin-cancel-guest.png",
+      "exists": true,
+      "sha256": "d377abe21796e487195191f745fabf63c518673e4ac835ac70fd7147a3aabf02",
+      "matches_historical_receipt": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/loading-sample.txt",
+      "exists": true,
+      "sha256": "876440a33a7888811ab84d8529dd72dad5ba069572ea320882ef5dddec080fe5",
+      "matches_historical_receipt": true
+    }
+  ],
+  "current_client_log": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+    "exists": true,
+    "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+  },
+  "current_client_result_lines": [
+    {
+      "line": 8422,
+      "text": "[leaderboard-post-action] DONE: 219 passed, 0 failed"
+    },
+    {
+      "line": 11033,
+      "text": "[online_auth_contract] DONE: 79 passed, 0 failed"
+    },
+    {
+      "line": 11065,
+      "text": "[native_accounts_client] 27 passed, 0 failed"
+    },
+    {
+      "line": 11174,
+      "text": "[account-auth-ui] DONE: 104/104 passed"
+    },
+    {
+      "line": 11529,
+      "text": "[account_deletion_cache] DONE: 130 passed, 0 failed"
+    },
+    {
+      "line": 11578,
+      "text": "[account_deletion_client] DONE: 44 passed, 0 failed"
+    },
+    {
+      "line": 11631,
+      "text": "[account_deletion_retry] 48 passed, 0 failed"
+    },
+    {
+      "line": 11707,
+      "text": "[account_deletion_ui] DONE: 46 passed, 0 failed"
+    }
+  ],
+  "checks": {
+    "production_backend": {
+      "disposition": "reuse_historical_account_component_observations_with_current_deployment_receipt",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/web-plan.json",
+          "exists": true,
+          "sha256": "b04f3218339de49b387e06f8bc863245aae50a15396bcc15cedbca93c637d627"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-deployment.json",
+          "exists": true,
+          "sha256": "ea3911638a8fe17d8e8723ee02b3cb6ad0764bd385c59fcdc68d74a9fbbb2c3e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-public-readback.json",
+          "exists": true,
+          "sha256": "6bc88ed1186128b7ade64121a370f2f6268fdace2b94fcc46f27888326f531f3"
+        }
+      ],
+      "scope": "Oct21 production account backend observation plus Oct24 analytics worker deployment/readback; four auth/lifecycle modules byte-identical. Full Worker differs due analytics; do not call whole backend byte-identical or replay old frozen-worker9/9 as current whole-worker proof."
+    },
+    "native_signin_cancel_refresh_signout": {
+      "disposition": "historical_native_sheet_cancel_reusable_by_unchanged_auth_dependency; isolated_refresh_signout_supported",
+      "live_UI": {
+        "date": "2026-10-21T06:26:50.651270+00:00",
+        "environment": "iOS26.5 iPhone15ProMax simulator, Debug derivative with exact47r3 releasePCK",
+        "host": "waddlewars.io",
+        "providers": [
+          "Apple",
+          "Google",
+          "email"
+        ],
+        "cancel": "Guest Explorer; Sign-in cancelled.",
+        "successful_signin": false,
+        "refresh": false,
+        "signed_in_signout": false
+      },
+      "notes": "No full nativeUI rerun required solely because app build number changed. Native_auth_client, lifecycle and leaderboard byte-identical; refresh/signout/error permitted isolated by template. Current49 productionUI observation not claimed. Verify final49bridge/template source linkage in coordinator assembly."
+    },
+    "scores_and_private_alias": {
+      "disposition": "reuse_exact_unchanged_account_modules_D1_plus_current_client_fixtures",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "exists": true,
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "exists": true,
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        }
+      ],
+      "notes": "Historical9/9 isolated real workerd/D1; provider responses simulated. Current leaderboards219/nativeclient27/auth79/UI104 passed. No synthetic production account/score."
+    },
+    "cloud_save_roundtrip": {
+      "disposition": "historical_wire_backend_D1_plus_current_changed_reconciler532",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "exists": true,
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/challenge-calibration-cloud-r2.log",
+          "exists": true,
+          "sha256": "8a09a4032b07c05a7747344623477b0c1e902f38c7756a039be649d58519df62"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "exists": true,
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        }
+      ],
+      "notes": "save_manager and backend account modules unchanged; reconciler changed7d603e5...; final r2 cloud532/532 replaces old262/457 evidence. No production save write."
+    },
+    "account_deletion_and_write_fence": {
+      "disposition": "unchanged_lifecycle_D1_plus_current_native_client_fixtures",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "exists": true,
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "exists": true,
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        }
+      ],
+      "notes": "Current cache130/client44/retry48/UI46 passes; historical real-D1 removal/fence/isolation with simulated provider responses. No live provider cleanup/erasure claim."
+    },
+    "offline_guest_and_no_payments": {
+      "disposition": "coordinator49_device_evidence_assembly_needed",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-device-companion.json",
+          "exists": true,
+          "sha256": "d4aec81c3f63ad45b5a964c52b9799d1ac3ef7ead0927ee288fc520ae7f3cb1c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-basic-observed.json",
+          "exists": true,
+          "sha256": "2bad3e722ea1ac61c172232021cf905d242c2d922164daf7065593d63bc1e900"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-retention-persistence.json",
+          "exists": true,
+          "sha256": "c8bd6c0c86f3587f3e45bf73725759aca18648efdded51a439147f086c00cb1c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-off-restoration.json",
+          "exists": true,
+          "sha256": "da4b0673e7a159f98ba614799041abe40c49faa3ddeaa0ff8b71ecdd9245d849"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-ios-off-verified.json",
+          "exists": true,
+          "sha256": "2b4b80344eb8dfe498f385bc88e1a307a17bd945196a1d43dabb88e15b4c0b11"
+        }
+      ],
+      "notes": "49 physical-device analytics run/relaunch evidence supersedes old simulator loading blocker. Basic3events noID, ReturnVisits12events stableID+two runpairs and Offrestored are coordinator observations. Explicit purchase/restore-entry absence and local earned-save/reopen must be cited from actual49device record/strict configuration, not inferred from event transport alone."
+    },
+    "account_data_inventory": {
+      "disposition": "historical_provider_inventory_plus_current_analytics_delta; fresh_bound_inventory_needed",
+      "evidence": [
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-current-inventory.json",
+          "exists": true,
+          "sha256": "30d87273a091eed7ebb7a0f15b2cbaa90d2cb37d2e28e371149c39f5819cf6b0"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-privacy.json",
+          "exists": true,
+          "sha256": "6a697e43b3af67dab1b05081b4950520a3722a5d1a8a4cf74e91ca9059814141"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/public-static-publication.json",
+          "exists": true,
+          "sha256": "9daedf5599f8624e34ce5de64f335226cd2b4dbd2959a06a56aa6a21ddc25035"
+        }
+      ],
+      "notes": "Keep dated provider scopes/identity data and retention caveats. Current native analytics opt-in categories/ID addendum and approved publicpolicy required; old47inventory cannot be relabeled current unchanged."
+    }
+  },
+  "acceptance_draft": null,
+  "assembly_gaps": [
+    "Bind exact49candidate/archive/IPA and currenttemplate/bridge proof, preserving prior47r3 UI label rather than stale47r4 nested flags.",
+    "Produce current inventory combining unchanged provider/account flows and nativeanalytics opt-in delta; cite current approved public notices.",
+    "Attach untouched publicHTTPS response bodies/status/date for privacy,support,delete-data. Oct24publication summary pins privacy/delete-data hashes but does not itself supply audit-required bodypath/status; unchanged support may reuse verified historical response only after exactsource continuity.",
+    "Cite explicit49guest local-save/reopen and no-payment entry evidence; analytics event counts alone do not prove these UI claims."
+  ],
+  "not_new_product_blocker": "These are exact acceptance-record assembly gaps within coordinator evidence; no automatic demand for new live account, destructive test or wholeUI rerun. Do not set recorded/passed until cited facts satisfy each check.",
+  "prior_receipt_caveat": "Do not copy47acceptance whole: top-level47IPA and nestedr3/r4 identities disagree; historical native evidence is47r3 simulator only. Old guest loading blocker does not describe current49physical device.",
+  "cleanup": "none; only scoped report written",
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

@@ -1,0 +1,1168 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-NATIVE-VISUAL-DESKTOP-OTHER",
+  "revision": "r1",
+  "reviewer": "/root/native_desktop_other",
+  "reviewed_utc": "2026-10-25T01:08:37.094673+00:00",
+  "status": "recommend_accept_with_recorded_limits",
+  "summary": {
+    "assigned": 34,
+    "full_original_triples_inspected": 34,
+    "new_material_visual_blockers": 0,
+    "completion_percent": 100
+  },
+  "source_binding": {
+    "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+    "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+    "all_34_sidecars_match": true,
+    "reference_manifest": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/manifest.json",
+      "sha256": "4da18e26287bba9b71239760eaaca9de1c0bb05e9fb313e53d722ff5104a5c13",
+      "bytes": 504319
+    },
+    "gallery_source_scope_acceptance_owner": "parent coordinator"
+  },
+  "method": "Opened every assigned uncropped current original, pinned full reference and previously accepted original; inspected full viewport and compared layout, bounds, spacing, HUD centering, challenge counts and Results readability. No reference regeneration, browser, engine or runtime edits. Existing accepted style differences not reopened.",
+  "blockers": [],
+  "known_limits": [
+    "Chrome desktop visual simulation with Dummy audio and offline_visual_qa authentication isolation; not native/device, performance, network, billing, telemetry delivery or behavioral test evidence.",
+    "Synthetic fixture balances, progress, empty cause and randomized geometry differ; no save-loss or real challenge completion inference.",
+    "mode_select returns Home as prior accepted actual while pinned reference is old mode picker; inherited route/reference mismatch, no mode-picker visual acceptance.",
+    "Settings Online and scrollable catalogue originals cover captured viewport only, not hidden scroll content.",
+    "Existing accepted reference/current style and responsive differences retained; no pixel-perfect equivalence claim.",
+    "Transient pickup effects and fresh-profile best notifications are state-dependent, not new static bounds regressions."
+  ],
+  "images": [
+    {
+      "route": "main_menu",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/main_menu.jpg",
+        "sha256": "f3c5b3cd8617d233d75868614aea9e441303ece93e2f0730584a498cd608d024",
+        "bytes": 461048
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/main_menu.json",
+        "sha256": "2c82c3b19d8334d76b764a57bbc3f75627062c4cd9032bc45769eafa4358c6e4",
+        "bytes": 2089
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-main_menu.png",
+        "sha256": "e3b416110fa6717274ea3e7a879d53c11b7d99b7288182f4b39c5e9fe27e01bf",
+        "bytes": 2585050
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/main_menu.jpg",
+        "sha256": "01365272ef458dc068217895bf83fd2c62164b87fc62039a0b6779a9689327b9",
+        "bytes": 422202
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Home nav icons, daily card, currency and title remain contained; accepted prior composition retained."
+    },
+    {
+      "route": "base_camp",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/base_camp.jpg",
+        "sha256": "6b6c7591b4da46ff49cc3588827575fb3ba6b6d91610e7ce8a2a28eed7433dea",
+        "bytes": 453446
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/base_camp.json",
+        "sha256": "8f0743c2cfbe14a2b4185019e6f6ed270ed48e9d641f8c510686bd4145d912c0",
+        "bytes": 3352
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-base_camp.png",
+        "sha256": "cfe7b376384799eb12f2c7538d7411c303a2d3806457862981fc5aa49bd6d9e9",
+        "bytes": 2398265
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/base_camp.jpg",
+        "sha256": "8547afce17665cb61e938557431b98994c367190e51c0e320545613e939874f1",
+        "bytes": 416465
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Mission cards and navigation remain contained; synthetic progress differs."
+    },
+    {
+      "route": "missions",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/missions.jpg",
+        "sha256": "32de8a62f57d7f77d2fe23b75cdc49ef66ef8420f303d0da4a975094e38715f7",
+        "bytes": 468848
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/missions.json",
+        "sha256": "dcea6f6b3f8db388f7333d0358e2f60f339f5660560dffbd53afd77a2f9731c8",
+        "bytes": 3353
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-missions.png",
+        "sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+        "bytes": 2431896
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/missions.jpg",
+        "sha256": "b5618be94c93040f7b8b7027f787e30f6641e4a347f39917b58821c9f8ac7695",
+        "bytes": 430414
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "600 m, 80 fish and jump 15 board; count right-aligned, bars below, long jump label contained. Existing scroll track retained."
+    },
+    {
+      "route": "cosmetic_shop",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/cosmetic_shop.jpg",
+        "sha256": "4f99bf74bab7efd90de8d6fa675cef0f226be39af6bcf3b272f51953f4324f0f",
+        "bytes": 443505
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/cosmetic_shop.json",
+        "sha256": "fc83f42c156cc61c09def88b2f968f466a9ca5278e456cffdcc053a77822a60b",
+        "bytes": 3795
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-cosmetic_shop.png",
+        "sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+        "bytes": 2488967
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/cosmetic_shop.jpg",
+        "sha256": "ce20f83ac72e94b79c7fd0593dbd6edaf68109b6b5a022c4b0c34633ee40e093",
+        "bytes": 407651
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Accepted narrow composition retained; small trail art and top artifact also present in prior. No billing claim."
+    },
+    {
+      "route": "account",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/account.jpg",
+        "sha256": "212ae81451df351b28bd80acf15552f7b47f9aa92918af28d955dda7d13b4814",
+        "bytes": 398518
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/account.json",
+        "sha256": "8ce242a897499f4033beef531a3d1bf5ee0ad2c19db0e0bbd0bebddead1f9bba",
+        "bytes": 3357
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-account.png",
+        "sha256": "8d9d19942715447d696b280815983dc8815b9265115b1ce0da62702c52c3bf7a",
+        "bytes": 2323133
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account.jpg",
+        "sha256": "3a7620a9dd68197fe457320c4d346dc59bccc198feb8a3d2389a76e0c35478ac",
+        "bytes": 365466
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Offline sign-in failure and Retry Sign In same as prior; controls contained."
+    },
+    {
+      "route": "achievements",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/achievements.jpg",
+        "sha256": "a549cf7ab104aee8e2dba26a8edb72791261caa1580d12f186d0323ea3376a16",
+        "bytes": 428291
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/achievements.json",
+        "sha256": "7136d50cb78747bca0b3c073b8e1585c035475ee3eb851c917d4137fa4a31fb8",
+        "bytes": 3367
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-achievements.png",
+        "sha256": "e042beadb4e6ab3e324ed2c75b12d96320719fe26d7a4fe1170c0d5bbcd3a794",
+        "bytes": 2426015
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/achievements.jpg",
+        "sha256": "62aa1b5aa21a6a23858a24bcb55ea93a3e0b41b2f60cce56cac400e650cdf05c",
+        "bytes": 393080
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Synthetic 12/750 vs prior 0/750. Detail contained; next-row sliver inherited scroll cue."
+    },
+    {
+      "route": "leaderboard",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/leaderboard.jpg",
+        "sha256": "3c61e7929f2a0488c1c41b58e32842039e8ca5de76cfd5aa6cfe7331e76f8534",
+        "bytes": 437449
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/leaderboard.json",
+        "sha256": "bb3dcbd3a37dbe9a03571b53ac310c6bd123d15df9e363484cf59e55a2089d0f",
+        "bytes": 3363
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-leaderboard.png",
+        "sha256": "5fc4a41d55b4ed3c84f53664721d226ac3975c7cfadea240ec4103372dbd3f5a",
+        "bytes": 2479842
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/leaderboard.jpg",
+        "sha256": "f3eb2822ef3e0cd1b8c03782a70d53a8debbcc7ab25c73d05cb5b8f62fe2fb2c",
+        "bytes": 400838
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Offline sign-in failure same as prior, no transport acceptance."
+    },
+    {
+      "route": "controls",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/controls.jpg",
+        "sha256": "c15c014af4f55099ff5428c30794b850d377896f902e0f453414e5ca93a14d5c",
+        "bytes": 398861
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/controls.json",
+        "sha256": "78e7a66c28bc6ec687c36e8e99f829bf2c2412350ced396958a4ce769f9a3b1b",
+        "bytes": 3360
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-controls.png",
+        "sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+        "bytes": 2139567
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/controls.jpg",
+        "sha256": "2560febf7b2bbe3654cae869c057715861d6799f10520d078af4ea6829cf673b",
+        "bytes": 365908
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Five current action rows contained; legacy seven-row reference is not current behavior."
+    },
+    {
+      "route": "credits",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/credits.jpg",
+        "sha256": "054ddc6bba6dac228d9ee806a2abe929e0ed14d46c6d4cf00e2dbc9db6a29444",
+        "bytes": 439544
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/credits.json",
+        "sha256": "857de249fe1e2c679c096379f16e622af6896198de3c98b5e6df827411121679",
+        "bytes": 3358
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-credits.png",
+        "sha256": "e1f24927fa940828c69ee4feb6f3d5d1ee2c2d912bd057f6b3a8bb0a96304af7",
+        "bytes": 2574483
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/credits.jpg",
+        "sha256": "56c851d2b90c6920ce32810fd792941c52f2e0159e62cf7e26834f681e18f134",
+        "bytes": 403467
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Text and BACK visible; existing right gutter unchanged."
+    },
+    {
+      "route": "mode_select",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/mode_select.jpg",
+        "sha256": "f3c5b3cd8617d233d75868614aea9e441303ece93e2f0730584a498cd608d024",
+        "bytes": 461048
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/mode_select.json",
+        "sha256": "a45f7867f2aabb83897fee9f46c0f66a084bb22589ce68fce7f5f073793d5a88",
+        "bytes": 3639
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-mode_select.png",
+        "sha256": "164a46112ad9b03ba4bb7605760daa700ab5dcb41fcb6530f5773bc969598a70",
+        "bytes": 2381262
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/mode_select.jpg",
+        "sha256": "efa55697c6bce215f9ca6e925c4dd6b35e542ca552d3315279227489721b8d27",
+        "bytes": 422186
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Current route shows Home, as prior accepted actual. Pinned reference shows older mode picker: inherited reference/route coverage mismatch, no mode-picker acceptance."
+    },
+    {
+      "route": "feedback",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/feedback.jpg",
+        "sha256": "c75ecf172eb0834a1edc92e6d51d499d3671b78c058b61348a152d1f53e359c5",
+        "bytes": 387589
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/feedback.json",
+        "sha256": "aa7fd5dd79f3f3a2374b361e9161f37f4ed9d9f0a0b4fc58e28fc38f67ad7611",
+        "bytes": 3365
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-feedback.png",
+        "sha256": "bb26f7ca94794260b4432aae1c0563efbb2b9ee34aa7f60bde804812da136202",
+        "bytes": 2312737
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/feedback.jpg",
+        "sha256": "828b64b286f6096c3856e794ad4d6530e519a08993c30a2959be9e9287ca38dc",
+        "bytes": 355922
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Popup, text and action controls remain in bounds."
+    },
+    {
+      "route": "signin",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/signin.jpg",
+        "sha256": "46df51e44e3c2d8d2f4dfacdd9ed7f3b84ffe2783ea0a178ca47663aea8729a5",
+        "bytes": 295299
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/signin.json",
+        "sha256": "6b3e9159c8e13190ae10ab0354c0f99b1f5513a7659c5eef5ea7d6f1270c9d6b",
+        "bytes": 3429
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-signin.png",
+        "sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+        "bytes": 1895799
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/signin.jpg",
+        "sha256": "fbc390124ca8f9b2492167c49f65c652163c0ce6f154980f1c064c45f9a33887",
+        "bytes": 269420
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Sign-in popup fully contained; no authentication or keyboard behavior claim."
+    },
+    {
+      "route": "account_name",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/account_name.jpg",
+        "sha256": "7b1b0c76a9f5baa02bed941469e3ba1e624166d94e24eb7aff6c6ea7309e43b3",
+        "bytes": 251775
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/account_name.json",
+        "sha256": "001d3e40befe301cba9a09e4a9c2a02fc5f2f29f9e937e28cc8746408ad60bf1",
+        "bytes": 3433
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-account_name.png",
+        "sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+        "bytes": 1797907
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/account_name.jpg",
+        "sha256": "e370cd93471c83684faa4a6baf14646df608556ae53056c5841215ac78292d26",
+        "bytes": 229292
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Input popup contained; name and focus synthetic."
+    },
+    {
+      "route": "settings_accessibility",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_accessibility.jpg",
+        "sha256": "37980ad5d3c8b0ee5397dafcc25bdaba00ececadd0ec3d15d0ae9baa20b74675",
+        "bytes": 350203
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_accessibility.json",
+        "sha256": "34714ac8662b9ced5b1de7cf77af8a3e4569f972fd6bc59db4b8cd1568374869",
+        "bytes": 3380
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-settings_accessibility.png",
+        "sha256": "28a5e66af28ccdf7e2188b584b684e38ff3c99ea29098d189dbecaec705a46cc",
+        "bytes": 2101153
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_accessibility.jpg",
+        "sha256": "2a858fdaee5ae97b6df7d2682b48f7178092be6448a67edda107bb1234ef77bf",
+        "bytes": 321491
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Accepted composition retained, labels and selectors contained."
+    },
+    {
+      "route": "settings_gameplay",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_gameplay.jpg",
+        "sha256": "239fbad048a180c26c455e752660b6c399d60ccd5d745bb0f7d5dc2d16741397",
+        "bytes": 361053
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_gameplay.json",
+        "sha256": "1aef528ca32f8ceeeb4eeb44b6a36ff4ebf341d4eae4f0b18987f4f7cedd0a14",
+        "bytes": 3376
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-settings_gameplay.png",
+        "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+        "bytes": 2060421
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_gameplay.jpg",
+        "sha256": "9916c370bb06c82cb4b5b308ba074b4e9126c4cd9e4f8fde548a763882b274ab",
+        "bytes": 330677
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Timed-slide help contained; accepted prior composition retained."
+    },
+    {
+      "route": "settings_audio",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_audio.jpg",
+        "sha256": "6f7c6e6243120c7a1111f704b0f18e90d854027048583a35d5399c8d851ddaeb",
+        "bytes": 338431
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_audio.json",
+        "sha256": "4f5b0be9d1c7bc5ccf489352eb33c846822c79b2f931c1e8afa1deb5cee258c7",
+        "bytes": 3371
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-settings_audio.png",
+        "sha256": "b3efadad302186ff9fcfd1a018690c0b7610852f5d7ea41e611ddac44f00f205",
+        "bytes": 2058285
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_audio.jpg",
+        "sha256": "c5f10e6ee0a18d13f8c3d92fea7e85276a7b01a58e960cc55a64edff68a93a2e",
+        "bytes": 310808
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Accepted composition retained, labels and selectors contained."
+    },
+    {
+      "route": "settings_display",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_display.jpg",
+        "sha256": "3f233d4f6d380d96bf09f40c439c9c534c5b36caa4885b067bfdd8a046c1b9f2",
+        "bytes": 355460
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_display.json",
+        "sha256": "739b5e4036f6ac54a645179dd82b835fad20ec689439d5608a77029b0983208e",
+        "bytes": 3373
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-settings_display.png",
+        "sha256": "35b391bdfd2b0c0ddb3dbafca4ce280280d7bf74d34577605c1a446a67c25f68",
+        "bytes": 2046735
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_display.jpg",
+        "sha256": "086c154c27284793f619ca84b19da42668759abe28213ef887322b2cfe7c1f93",
+        "bytes": 326332
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Accepted composition retained, labels and selectors contained."
+    },
+    {
+      "route": "settings_online",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_online.jpg",
+        "sha256": "56420b30333af24503dd39719704f772ba2fca11d6494cc426e8b54debd8549b",
+        "bytes": 351208
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/settings_online.json",
+        "sha256": "29150c5e2665c9dbb99b06003e8f940dd554c798f7fa88a4bb4ce3cb85bec85a",
+        "bytes": 3373
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-settings_online.png",
+        "sha256": "59e55c407f3f8f1eb4c8754161cd75be976addadb9b8795ad27d556eeb76d0d5",
+        "bytes": 2031302
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/settings_online.jpg",
+        "sha256": "a3be49c204a8c6e0af9ad8fe541ad20fed96e0d3f08a84594bf6d48c2c1e959b",
+        "bytes": 322336
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Analytics Off/Basic/Return Visits and disclosure fit captured viewport; lower privacy links require existing scroll, not inspected beyond original viewport."
+    },
+    {
+      "route": "loader",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/loader.jpg",
+        "sha256": "506b767ad52dd84a4e492066abd622cf88407c9b59548970c6fde4751cbc7e59",
+        "bytes": 338044
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/loader.json",
+        "sha256": "4a43b61956d4ac61fe82a49682246e2c4258c5b34fddffa9978bd0ba499e6b1f",
+        "bytes": 3459
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-loader.png",
+        "sha256": "050cfc0db512e710a4562be2896433186a08d9b00515b32b56a2c99f216c2011",
+        "bytes": 2159980
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/loader.jpg",
+        "sha256": "08256e095bd7a9f5b50406134bac19093fc1b682013705a5042743f26bdae085",
+        "bytes": 310379
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Centered logo, penguin and loading bar; held fixture progress differs from art reference."
+    },
+    {
+      "route": "runner_hud",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_hud.jpg",
+        "sha256": "6293ec8eadfdbd3d733af6d815d66e67f152219e4dc9cc3242dc8236023e1054",
+        "bytes": 339933
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_hud.json",
+        "sha256": "35ba442807614f58f7a44cb9660f7d5135e3164773317d50300d00736fa73333",
+        "bytes": 8307
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_hud.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_hud.jpg",
+        "sha256": "65bd08ca6d80064f19a473a231a706ed0707ac2233d3b2c2c8d342d186c8e362",
+        "bytes": 310481
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Distance/score centered within ivory header; challenge counts aligned and bars contained; tutorial in bounds. Synthetic values differ."
+    },
+    {
+      "route": "runner_jump",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_jump.jpg",
+        "sha256": "1603864dd8ce546b127a6570e88f9b2c5b2a6904fddda9f80acd8bbc012394eb",
+        "bytes": 348961
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_jump.json",
+        "sha256": "3129b86931af6cfa543e32025a709abab8a8c0108ea5778542cec78aa7a314bc",
+        "bytes": 9879
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_jump.png",
+        "sha256": "aeeadf234f068ee2d7437378cd6186839ecf67ecb58fa0e5b00e8b30a17f6787",
+        "bytes": 2023889
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_jump.jpg",
+        "sha256": "663432ca8d35a353e9dfaa1d3834f583e0275369f2d78cf874748fece42d9b6a",
+        "bytes": 306805
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "HUD contained; transient New distance best notification from fresh profile visible in center without HUD collision. Pose visible, no obstacle-clearance behavioral claim."
+    },
+    {
+      "route": "runner_slide",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_slide.jpg",
+        "sha256": "02524a05da7386e2ecc55d949abb8dc91bc7b16b0ae331ad4d1f0c2c81ea71ce",
+        "bytes": 343774
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_slide.json",
+        "sha256": "f74ec7fce2c23b6f0892e1fa4d47748f68d00069f2f5dfc9e033b8137c80b82e",
+        "bytes": 9855
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_slide.png",
+        "sha256": "5013bf3959ca90c469d7e5e51afcdb5109829a2b2677525288c7fdf16c9540bd",
+        "bytes": 2025436
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_slide.jpg",
+        "sha256": "0679b73240faea83be8bc0fa275d43f03cc2426f6175c024b094dea96244365b",
+        "bytes": 307213
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "HUD contained; transient New distance best notification from fresh profile visible without HUD collision. Pose visible, no timed-slide behavioral claim; absent barrier also prior."
+    },
+    {
+      "route": "pause",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/pause.jpg",
+        "sha256": "482b9f355f70b736432dad70e24093e096c43247a0bb74801b93369a4e75b63e",
+        "bytes": 368630
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/pause.json",
+        "sha256": "8e5fe22a059167c256a34d45e0e53dc5e61bde19eb7a02c60793aa2606a70548",
+        "bytes": 9728
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-pause.png",
+        "sha256": "61fa2e2240ede58d0db4c6ca7f12be2e527ca790e24374c69302102b02a271cf",
+        "bytes": 2132643
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/pause.jpg",
+        "sha256": "9f916c7f0af69ce863833e6e311aa74a05787fd6db608c3cb9bb3c9a41b7842a",
+        "bytes": 337640
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Pause panel and controls contained; accepted prior layout retained."
+    },
+    {
+      "route": "avalanche_catch",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_catch.jpg",
+        "sha256": "25d1cb7ab3d4f3d2342a8a2e547860d43d6d10d96935e7446cec5aad73fbf2f0",
+        "bytes": 314916
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_catch.json",
+        "sha256": "b28c0e7ac44a4c850aa6588f29d5774faac5eb23541ead651e910cb3ceb3d4b3",
+        "bytes": 9635
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-avalanche_catch.png",
+        "sha256": "09c24e4c39d90fd5eed3dc0d8617e0e1c1ab04ef836adbb768d66152426e01b7",
+        "bytes": 1952721
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_catch.jpg",
+        "sha256": "3b4733c35e320964de4c149dc22b249e03ca1f2ab92391b1f2c66da0b5469acf",
+        "bytes": 283483
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Dense edge snow, catch title, empty hearts and 0 m gap contained; scene composition matches prior. Small BEST marker can be snow-overlaid as prior."
+    },
+    {
+      "route": "results",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/results.jpg",
+        "sha256": "dc641d2dbcb979fa1b89f366694793a987fd77c68b8f1ac12f3ad3e377385dd5",
+        "bytes": 357363
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/results.json",
+        "sha256": "358a38478058c3e999669fdc4c5297e221f3819d6d8cff7d02ea0e8f46b05d21",
+        "bytes": 8079
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-results.png",
+        "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "bytes": 2343535
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results.jpg",
+        "sha256": "7cf68ad662bc48e3404a1b6bfc69183d9c56cdd4cd5268401ae0c68a63dbeaa9",
+        "bytes": 328419
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "All Results, Run Again/Base Camp actions, stats, banked fish and next-goal contents fit desktop without scroll. Synthetic empty cause same prior."
+    },
+    {
+      "route": "runner_ice",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_ice.jpg",
+        "sha256": "e1311bfd367f5c1c358228f0fd3cfb8be4933dab85affc883d84e88efa47799e",
+        "bytes": 340191
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_ice.json",
+        "sha256": "a8f75e3726254d1d1761962c87a47bcca24ae5b8d1b6523acaa4376dc754b0c8",
+        "bytes": 11425
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_ice.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_ice.jpg",
+        "sha256": "1fd4fcfb14a26ae49bba62775ef22268557d190d97f031c706c209ee42b99aaa",
+        "bytes": 307805
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "HUD and tutorial contained; transient pickup fish overlap counter as prior; no timing/performance acceptance."
+    },
+    {
+      "route": "avalanche_pressure_one",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_one.jpg",
+        "sha256": "7d25320876e901bdb97e3e78fc9725a85d4da32c542e7e26386ce3b9d2aa3218",
+        "bytes": 285312
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_one.json",
+        "sha256": "5f91abcfd937c526554627f2c54de42b1fad274e7960d52a367a4b0138824072",
+        "bytes": 9933
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-avalanche_pressure_one.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_one.jpg",
+        "sha256": "7a4dd2f81b8543003e72372170bd09bd7c7c3ab386065e6a8f1a8b4ba6ed483b",
+        "bytes": 257627
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Two-heart state, 2 left and 18 m gap labels contained; prior layout retained, synthetic counts and geometry differ."
+    },
+    {
+      "route": "avalanche_pressure_two",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_two.jpg",
+        "sha256": "92c6e5d85fdd368a578d82db0e27d97138d38284dbde52c5dee354572590190e",
+        "bytes": 274211
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_two.json",
+        "sha256": "4db84eac8d1fb335f50fbafc3853d8bfa3ec0c20d7f45950c7354b8792ea9ddd",
+        "bytes": 9939
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-avalanche_pressure_two.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_two.jpg",
+        "sha256": "7c146c65168dc27dd6fadde2b92bfffd1ba9dc40cb0539b5d0064d0130865a7d",
+        "bytes": 249531
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "One-heart state, 1 left and 7 m gap contained; 80 fish completed reflects cumulative synthetic profile, not current-run seven fish."
+    },
+    {
+      "route": "avalanche_pressure_expired",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_expired.jpg",
+        "sha256": "2cb124fe84b8e664ed333876168073178433507954b72ef4095eec82eaa0fcf2",
+        "bytes": 315086
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/avalanche_pressure_expired.json",
+        "sha256": "cfc587a79a6dbabd901530486ba4438f9b9553442f3e38c622f2b65c474f0184",
+        "bytes": 11357
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-avalanche_pressure_expired.png",
+        "sha256": "f571f630b3f7a0cfcccb68ca6cbbd56385b0ba345b1c6274832f4be58a658958",
+        "bytes": 1996413
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/avalanche_pressure_expired.jpg",
+        "sha256": "c76032f61f5f60b7cc6a052dff767d58cfb547c4c55e633d990458916c3a2ddf",
+        "bytes": 286252
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "187 m, score 1,131, 2 m gap; fresh-profile best notification visible and contained. Prior geometry/counts differ, same layout."
+    },
+    {
+      "route": "results_completed",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/results_completed.jpg",
+        "sha256": "fa1ccd65707f14d4f76726c4aaa0bf6d8e19539c9348ee55e1fc7fd13b88afa1",
+        "bytes": 367187
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/results_completed.json",
+        "sha256": "a4838927c7059fb34bde9a07ed0ab93e60b50edb386cc97efbf0e13e783f51b7",
+        "bytes": 8196
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-results.png",
+        "sha256": "d1b1e86ca77cbe1c88fb9845d8166d07abcc83fa3b1fb9ff541456ea210e0183",
+        "bytes": 2343535
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/results_completed.jpg",
+        "sha256": "77ab245a38106505efd9e5746a9a11cc917b5cb801feb277d414e44b36f0a451",
+        "bytes": 331079
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Run Again and Base Camp near top, stats and banked fish fully visible without scroll. Prior goals-cleared strip absent because newly calibrated board not cleared by this synthetic 34 m run; no clipping."
+    },
+    {
+      "route": "runner_outfit_cozy",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_cozy.jpg",
+        "sha256": "865c22a5c3caff25dca56492981e09ab33a3d9bc3b3c39b039cb513f1a75b81f",
+        "bytes": 319729
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_cozy.json",
+        "sha256": "9d92a7d84684c5571f66d76b7a4ef94da9150e296de76c2ba88356b12ce1fe08",
+        "bytes": 10861
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_outfit_cozy.png",
+        "sha256": "9bbe0b6275f9e83f5018c311fdb534b5f94396211a6b43aa1028656775a48def",
+        "bytes": 2042602
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_cozy.jpg",
+        "sha256": "ba15aebc49a4d2aba7f120e52ebf555626bccdfce8b131282b3724ee1a69afbb",
+        "bytes": 294073
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Red hat/scarf and snowflake trail visible, as accepted prior. HUD/tutorial/gap contained."
+    },
+    {
+      "route": "runner_outfit_explorer",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_explorer.jpg",
+        "sha256": "6db33f6674fd258a598452a7f2c43e36b2c6abe51e6807f7c3d65f4917582909",
+        "bytes": 335845
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_explorer.json",
+        "sha256": "92566ab4b7b9f66a198eebc50a64ae7d491168958ff2bc22f29ef7fd5fa1944a",
+        "bytes": 10894
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_outfit_explorer.png",
+        "sha256": "bea037a8ca46a9898dd4689fb4cfecb76a7d9c9a3a8f82b57594abbb351cc333",
+        "bytes": 2008979
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_explorer.jpg",
+        "sha256": "6e3f8c0a49c9aa0122ad861b157dccb967e029e2869f709a4302bac08acac1c2",
+        "bytes": 296107
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Goggles/rainbow scarf and fish trail visible, as accepted prior. HUD/tutorial/gap contained."
+    },
+    {
+      "route": "runner_outfit_research",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_research.jpg",
+        "sha256": "caae85e774798f23d7a5134758d5d09e38f7573f182351802fb9de4a01377352",
+        "bytes": 327971
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_research.json",
+        "sha256": "097b7e2d5946e57aee6a5223e4379d6271c157bd4f57d026445475498763f27b",
+        "bytes": 10877
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_outfit_research.png",
+        "sha256": "62e5f3a3d782ea97b4e101cf76f29e87b824a248118897e8b45670b7ae99e9ea",
+        "bytes": 2024198
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_research.jpg",
+        "sha256": "04f60c1ddd03ccb490116743a35f72ee02b057a67ea092b27a0b036f1987989c",
+        "bytes": 297498
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Headphones and aurora trail visible, as accepted prior. HUD/tutorial/gap contained."
+    },
+    {
+      "route": "runner_outfit_royal",
+      "current": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_royal.jpg",
+        "sha256": "7bc4ba7d278c237e1d4c0420fc1787d286b2539427397c373fafdebacb89f427",
+        "bytes": 324558
+      },
+      "sidecar": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/runner_outfit_royal.json",
+        "sha256": "87f72760ea11cb534f778dc488a3e994e0485ff7e257dc94f07869b165befb30",
+        "bytes": 10886
+      },
+      "pinned_reference": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-runner_outfit_royal.png",
+        "sha256": "fab680e5080d88a2f4dcbc14b754da6fab7918114a4954b92f243702f8a9d125",
+        "bytes": 2040168
+      },
+      "previously_accepted_actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/runner_outfit_royal.jpg",
+        "sha256": "676b14c5507bc05c244eea625b1151246aaa971a3e9d5f6fbf2e95282ea11c42",
+        "bytes": 289281
+      },
+      "full_uncropped_current_reference_and_prior_inspected": true,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "capture_ready": "ready",
+      "capture_error": "",
+      "frozen_export_binding_valid": true,
+      "result": "no_new_material_visual_regression",
+      "inspection": "Crown/rainbow scarf and rainbow trail visible, as accepted prior. HUD/tutorial/gap contained."
+    }
+  ],
+  "actions_and_cleanup": {
+    "runtime_changes": [],
+    "created_processes": [],
+    "cleanup": "none; read-only image review plus this scoped report",
+    "duration_seconds": null,
+    "tokens": null,
+    "cost": null
+  },
+  "next_step": "Coordinator disposition and source/gallery acceptance; no worker action pending."
+}

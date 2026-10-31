@@ -1,0 +1,9 @@
+{
+  "state": "applied",
+  "database_id": "e85dfb21-319f-4daf-be7a-a2e4b3deb159",
+  "sql_sha256": "4ef1482312df6464518f763aa4322e58cff4fd37fcfe01b8ba4bba9e70431009",
+  "statements": 7,
+  "all_success": true,
+  "synthetic_score_writes": 0,
+  "production_mutations": false
+}

@@ -1,0 +1,24 @@
+{
+  "candidate": "build/analytics-production-candidate",
+  "build_id": "web-20261024-55941c393525",
+  "status": "built_local_not_published",
+  "checks": {
+    "serial_import": 0,
+    "export": 0,
+    "actual_pck_release_scope": true,
+    "pack_bytes": 186887620,
+    "pack_budget": 220000000,
+    "excluded_unapproved_assets": 127,
+    "excluded_asset_leaks": 0,
+    "design_system_tests": 20
+  },
+  "cleanup": {
+    "retained_current": "build/analytics-production-candidate",
+    "retained_fallback": "shop-local-purchases/build/wardrobe-reference-fit/export-r3",
+    "retained_warm_cache": "current candidate project import cache",
+    "eligible_superseded_outputs": [],
+    "deleted_bytes": 0,
+    "reason": "First production candidate in this bounded batch. Current source/project/artifacts needed for publication and rollback; no proven superseded output.",
+    "free_bytes": 17176731648
+  }
+}

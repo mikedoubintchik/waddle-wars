@@ -293,7 +293,7 @@ func _test_mover_reservation_phase() -> void:
 	var sync_chunk := sync.get_node("Chunk%d" % index)
 	sync.set("_air_from_z", 1.0e9)
 	sync.set("_air_to_z", 1.0e9)
-	sync._add_seal(sync_chunk, -11.0, 0.47, 5.2)
+	_check(sync._add_seal(sync_chunk, -144.0, 0.47, 5.2), "sync phase probe admitted outside generated bands")
 	var sync_probe := sync_chunk.get_child(sync_chunk.get_child_count() - 1)
 	sync_probe.name = "PhaseProbe"
 	staged.update_stream(-RunnerConfig.CHUNK_LENGTH - 0.1, DIFFICULTY)
@@ -301,7 +301,7 @@ func _test_mover_reservation_phase() -> void:
 	var detached: Node = job.get("chunk")
 	staged.set("_air_from_z", 1.0e9)
 	staged.set("_air_to_z", 1.0e9)
-	staged._add_seal(detached, -11.0, 0.47, 5.2)
+	_check(staged._add_seal(detached, -144.0, 0.47, 5.2), "staged phase probe admitted outside generated bands")
 	var staged_probe := detached.get_child(detached.get_child_count() - 1)
 	staged_probe.name = "PhaseProbe"
 	var guard := 0

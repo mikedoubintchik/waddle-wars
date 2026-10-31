@@ -1,0 +1,79 @@
+{
+  "started_at": "2026-10-24T23:52:31.875939+00:00",
+  "state": "verified",
+  "action": "activate",
+  "collection_enabled": true,
+  "before": {
+    "version": "51cecd6b-e7c9-4f5b-a8ae-13af5a99c065",
+    "settings_sha256": "eebb3b0b7bece8c2e9658f9906d630abe2da42a3057ef296122ad10e938469c0",
+    "schedules_sha256": "7151fb07b4fd9fd5f884869d809c77c71767a8f72061f2a6d4401fc5ec46b25a",
+    "bundle_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+    "source_map": {
+      "uploaded_sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+      "api_sha256": "5e7ab79a4eb1127dcb648f49ef63c91b2432ef3ff067529e1a10f716affb2d89",
+      "source_and_mappings_equal": true
+    },
+    "leaderboard_settings_sha256": "ddbdac4c41ddd4bbac87c79833fc2694d8a38ecaef1da086d59e6d74bea3de72",
+    "leaderboard_schedules_sha256": "2b05444c89560dfefba37ce9aa091ae5a73679cd8bd3434bf4f86e6f07266fe4"
+  },
+  "metadata_sha256": "4fe0f997d3361ff3a0e5fd393c45a02628641eae1e288d662f0b61fb8b547ef8",
+  "disabled_receipt_sha256": "ea3911638a8fe17d8e8723ee02b3cb6ad0764bd385c59fcdc68d74a9fbbb2c3e",
+  "input_hashes": {
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-deployment.json": "ea3911638a8fe17d8e8723ee02b3cb6ad0764bd385c59fcdc68d74a9fbbb2c3e",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py": "b04ed2ab5deacf813c197d24ee8d29c4d1c8ebb18d224fdacea11be744f0c3af",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/owner-notice-approval.json": "e7fd110879cc43e9cdf14107a520a466db7d16a8274252b8d19087950932f367",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/public-static-publication.json": "9daedf5599f8624e34ce5de64f335226cd2b4dbd2959a06a56aa6a21ddc25035",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/candidate-artifacts.json": "4a789e18ce7e7a6c5d24bb1167ba6f50803fa27cac8b255f5d22a6c8814d3636",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/deployment/verified.json": "d3cdd52a88a5d138830c3afc95cac2d384233001a3f5540f83b46fc7db0896c5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/deployment/promoted.json": "69092605c2e1413e94e3b9d93a522f33e567687a7da63e0971939cdb26549582",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/production-browser-acceptance.json": "844eba0940167041367a56eaf29bac70d8dab65762dd6ed2ed7d0f31d81a5570",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/materialized-web-metadata.json": "b9c59491a4254668726b0c6a4da4da991205b7abb053cbc368c08a0af411ffa9",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-upload-request.json": "134c8ab297d2763302defb129b05708895547fc971cb7315e2c0882b708f5129",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js.map": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d"
+  },
+  "publication": {
+    "build_id": "web-20261024-55941c393525",
+    "manifest_sha256": "4a789e18ce7e7a6c5d24bb1167ba6f50803fa27cac8b255f5d22a6c8814d3636",
+    "root_sha256": "e039f7fe4594f4bedce034e34749aba71437ecdd0b64067623537bf8ec4cf2b7",
+    "public_static": [
+      {
+        "key": "analytics.js",
+        "sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85"
+      },
+      {
+        "key": "native/delete-data.html",
+        "sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9"
+      },
+      {
+        "key": "native/privacy.html",
+        "sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2"
+      },
+      {
+        "key": "oauth-home.html",
+        "sha256": "e86da27803bd5fa9cfa0f52075695d908ad88f8177445e9a05382551de6d6c1f"
+      },
+      {
+        "key": "oauth-privacy.html",
+        "sha256": "d043811ab05ec84b49866734cd4cd7f48bdf93b5951ebd8d965a6d7a45d6e411"
+      }
+    ]
+  },
+  "automatic_retry_allowed": false,
+  "after": {
+    "version": "cf5785cb-a2be-4795-9f83-dc7adfab8fdf",
+    "settings_sha256": "be837384a0917ac6563d79a35e344fccd8b0644e030a9ae22101607ae775cfa2",
+    "schedules_sha256": "7151fb07b4fd9fd5f884869d809c77c71767a8f72061f2a6d4401fc5ec46b25a",
+    "bundle_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+    "source_map": {
+      "uploaded_sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+      "api_sha256": "5e7ab79a4eb1127dcb648f49ef63c91b2432ef3ff067529e1a10f716affb2d89",
+      "source_and_mappings_equal": true
+    },
+    "leaderboard_settings_sha256": "ddbdac4c41ddd4bbac87c79833fc2694d8a38ecaef1da086d59e6d74bea3de72",
+    "leaderboard_schedules_sha256": "2b05444c89560dfefba37ce9aa091ae5a73679cd8bd3434bf4f86e6f07266fe4"
+  },
+  "finished_at": "2026-10-24T23:52:35.081420+00:00",
+  "only_binding_changed": "ANALYTICS_ENABLED",
+  "leaderboard_untouched": true
+}

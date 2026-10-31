@@ -55,7 +55,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/settings_account_reference_atlas_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "41a5b5610d87f34fbdf975bdd2516b1c83ee7f7ded71a196a14322f272bbbbb6",
       "source_export_id": "imagegen_settings_account_reference_atlas_v2"
     },
@@ -69,7 +69,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/settings_cabin_blank_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "c8f4eddb205b19dfb7f9fa539847b70f381dccc41c919aaeb2c64d3b1efe3b7f",
       "source_export_id": "imagegen_settings_cabin_blank_v2"
     },
@@ -83,7 +83,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/account_background_landscape_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "80d1203fdc7df1ce78fd4020398e0fcba945ae2e9d15737508f9d859870a30f3",
       "source_export_id": "imagegen_account_background_landscape_v2"
     }

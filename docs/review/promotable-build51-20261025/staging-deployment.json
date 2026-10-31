@@ -1,0 +1,19 @@
+{
+  "assignment": "WW51-SERVER-r1",
+  "state": "new_staging_v2_live_and_verified",
+  "worker": "waddle-wars-leaderboard-staging-v2",
+  "url": "https://waddle-wars-leaderboard-staging-v2.ninjaconsultingllc.workers.dev",
+  "bundle_sha256": "ca9971fcb309e63ca3f213c614608d3c4bd7b69672b0d38cbe7059685866498c",
+  "upload_version_id": "ae410db6-c8f2-46cf-91f5-771365aa1211",
+  "active_version_after_secret": "95c56ecb-4032-4636-ad08-832bcbe21b7b",
+  "database_id": "e85dfb21-319f-4daf-be7a-a2e4b3deb159",
+  "secret_binding_name": "STAGING_TEST_ACCESS_SECRET",
+  "secret_value_recorded": false,
+  "owner_code_file": "/Users/ninja/Library/Application Support/WaddleWarsSecrets/release/staging-v2-owner-code.txt",
+  "code_value_recorded": false,
+  "live_check_receipt": "docs/review/promotable-build51-20261025/staging-live-check.json",
+  "live_checks_passed": 7,
+  "synthetic_guest_deleted": true,
+  "production_worker_mutations": 0,
+  "legacy_staging_worker_mutations": 0
+}

@@ -3,6 +3,94 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
+    "authored_packages": {
+      "description": "Prepared custom-builder runner package. Separate from full shared-character export contract; front/podium art remains incomplete.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_class": {
+            "const": "runner_character"
+          },
+          "binding": {
+            "pattern": "^assets/art/(?!.*\\.\\.).+\\.json$",
+            "type": "string"
+          },
+          "binding_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "builder": {
+            "pattern": "^tools/art/(?!.*\\.\\.).+\\.py$",
+            "type": "string"
+          },
+          "builder_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "expected": {
+            "const": {
+              "deform_bones_max": 15,
+              "required_animations": [
+                "jump",
+                "slide",
+                "waddle"
+              ],
+              "skin_influences_max": 4,
+              "surfaces_max": 1,
+              "triangles_max": 15000
+            }
+          },
+          "front_ready": {
+            "const": false
+          },
+          "id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "license_id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "output": {
+            "pattern": "^assets/art/(?!.*\\.\\.).+\\.glb$",
+            "type": "string"
+          },
+          "output_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "scope": {
+            "const": "rear_runner_only"
+          },
+          "source": {
+            "pattern": "^art_src/(?!.*\\.\\.).+\\.blend$",
+            "type": "string"
+          },
+          "source_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_class",
+          "binding",
+          "binding_sha256",
+          "builder",
+          "builder_sha256",
+          "expected",
+          "front_ready",
+          "id",
+          "license_id",
+          "output",
+          "output_sha256",
+          "scope",
+          "source",
+          "source_sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
     "blender_version": {
       "const": "5.2.0"
     },
@@ -540,11 +628,11 @@
             "type": "string"
           },
           "path": {
-            "pattern": "^art_src/(?:ui|runner/painted)/",
+            "pattern": "^art_src/(?:ui|runner/(?:painted|fish))/",
             "type": "string"
           },
           "prompt_path": {
-            "pattern": "^art_src/(?:ui|runner/painted)/",
+            "pattern": "^art_src/(?:ui|runner/(?:painted|fish))/",
             "type": "string"
           },
           "sha256": {
@@ -572,6 +660,49 @@
     },
     "schema_version": {
       "const": 1
+    },
+    "study_sources": {
+      "description": "Source-only Blender research and archived iterations; no runtime export or visual approval implied.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "license_id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "path": {
+            "pattern": "^art_src/(?!.*\\.\\.).+\\.blend$",
+            "type": "string"
+          },
+          "production_ready": {
+            "const": false
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "source_study",
+              "archived_study"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "license_id",
+          "path",
+          "production_ready",
+          "sha256",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
     }
   },
   "required": [

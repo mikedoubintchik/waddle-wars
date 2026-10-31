@@ -92,7 +92,9 @@ func _ready() -> void:
 	_report["environment_scope"] = "Production DAY profile/environment and light creation, " \
 			+ "with startup rim at its original zero position. Actual imported hero supplies " \
 			+ "startup camera fit; player hidden, weather/shafts omitted. No gameplay/countdown."
-	if _report.renderer != "gl_compatibility" or _camera.fov != 74.0 \
+	# Current rear reference uses 54 degrees plus the 8-degree countdown
+	# establishing lift. The former high-angle camera started at 74 degrees.
+	if _report.renderer != "gl_compatibility" or _camera.fov != 62.0 \
 			or get_viewport().msaa_3d != effective_msaa:
 		_fail("renderer/FOV/MSAA contract mismatch")
 		return
@@ -201,7 +203,7 @@ func _build_actual_state() -> bool:
 			"res://scripts/runner/runner_game.gd", "res://scripts/runner/runner_camera_composition.gd",
 			"res://scripts/save/settings_manager.gd",
 			"res://assets/shaders/ice.gdshader", "res://assets/shaders/snow.gdshader",
-			"res://assets/art/characters/hero_penguin_v1.glb", "res://tests/dusk_warmup_raster_test.gd"]:
+			"res://assets/art/characters/runner_penguin_v1.glb", "res://tests/dusk_warmup_raster_test.gd"]:
 		_report.source_sha256[path] = FileAccess.get_sha256(path)
 	_report["probe_resources"] = []
 	for index: int in _probes.size():

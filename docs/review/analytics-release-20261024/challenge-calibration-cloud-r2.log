@@ -1,0 +1,15 @@
+Using Godot binary: godot
+Case filter: cloud_save_reconcile
+Isolated test project: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.xurQiM
+Test evidence: /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/tests/waddle-wars-tests-32631-22771
+
+=== cloud_save_reconcile ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[cloud-reconcile] slide calibration reverse=false target=6 progress=9.0 done=false stars=1 fish=125 xp=120 credit_type=3 expected_credit_type=2 raw_wallet_equal=false semantic_wallet_equal=true
+[cloud-reconcile] slide calibration reverse=true target=6 progress=9.0 done=false stars=1 fish=125 xp=120 credit_type=3 expected_credit_type=2 raw_wallet_equal=false semantic_wallet_equal=true
+[cloud-reconcile] 532/532 passed
+
+=== SUMMARY ===
+PASS  cloud_save_reconcile
+RESULT: ALL PASSED

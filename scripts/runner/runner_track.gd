@@ -18,7 +18,7 @@ extends Node3D
 ## THE WORLD HAS TO MOVE. A runner whose only moving parts are the ones the
 ## player dodges reads as a corridor with props in it, however good the props
 ## are. So: seals slide across the lanes, banners flap on the kerb, ice shards
-## tumble past the verge, gulls drift overhead, the fish bob and spin, powerups
+## tumble past the verge, gulls drift overhead, the fish bob and sway, powerups
 ## turn on two axes, and the whole look changes every BIOME_LENGTH metres. All
 ## of it is instance-transform writes into MultiMeshes that already exist -- no
 ## extra nodes, no extra draw calls, and the entire animated set for a chunk is
@@ -55,8 +55,14 @@ const SHADER_WARMUP_SCOPE: StringName = &"runner"
 const PAINTED_SURFACE_SHADER: Shader = preload("res://assets/art/runner/materials/runner_painted_surface_v1.gdshader")
 const PAINTED_ICE_TEXTURE: String = "res://assets/art/runner/textures/runner_crystal_ice_v2.webp"
 const PAINTED_SNOW_TEXTURE: String = "res://assets/art/runner/textures/runner_painted_snow_v1.webp"
+const FISH_TEXTURE: String = "res://assets/art/runner/collectible_fish_v1.png"
 const ReferenceIce = preload("res://scripts/runner/runner_reference_ice.gd")
+const ExpeditionObstacles = preload("res://scripts/runner/runner_expedition_obstacles.gd")
+const PickupReference = preload("res://scripts/runner/runner_pickup_reference_art.gd")
+const ReferenceSeal = preload("res://scripts/runner/runner_reference_seal.gd")
 const ReferenceWalls = preload("res://scripts/runner/runner_reference_walls.gd")
+const RouteSequences = preload("res://scripts/runner/runner_route_sequences.gd")
+const DailyChallenge = preload("res://scripts/runner/runner_daily_challenge.gd")
 
 ## --- Corridor geometry ------------------------------------------------------
 ## Low kerb walls rather than a tunnel: they have to say "the deck ends here"
@@ -82,6 +88,10 @@ const BLOCK_DEPTH: float = 1.5
 ## accident -- and a ridge that low is invisible against snow at 50 m anyway.
 const LOW_HEIGHT: float = 0.80
 const LOW_DEPTH: float = 1.15
+## Visual floor/grounding contract. Contact decals must clear the authored
+## ice skin; y=0.020 was hidden beneath its y=0.022 opaque surface.
+const GLACIAL_ICE_SURFACE_Y: float = 0.022
+const CONTACT_PATCH_Y: float = GLACIAL_ICE_SURFACE_Y + 0.008
 ## Overhead bar clearance: the midpoint between the sliding and standing probe
 ## heights. Derived from the config rather than typed as a number so the bar
 ## keeps its meaning if the movement tuning moves -- it must always sit above
@@ -102,13 +112,15 @@ const RAMP_DEPTH: float = 4.0
 ## Sliding seal. Its long axis lies along X because it travels along X: a seal
 ## that crosses the deck nose-first is the only version that reads as an animal
 ## going somewhere rather than a log being dragged sideways.
-const SEAL_LENGTH: float = 2.25
+const SEAL_LENGTH: float = 3.0
+const SEAL_COLLISION_WIDTH: float = 2.6
+const SEAL_CLEARANCE_Z: float = 12.0
 const SEAL_GIRTH: float = 0.46
-const SEAL_HEIGHT: float = 0.92
+const SEAL_HEIGHT: float = 1.25
 ## How far across the deck one seal travels, and how long a full there-and-back
-## takes. Just past the outer lane centres, so a seal always has somewhere to
-## be that is not on top of the player.
-const SEAL_SWEEP: float = RunnerConfig.LANE_WIDTH * 1.08
+## takes. Half a lane either side lets the compact body straddle adjacent
+## lanes while leaving an obvious outer escape lane. Normal jumps clear it.
+const SEAL_SWEEP: float = RunnerConfig.LANE_WIDTH * 0.5
 const SEAL_PERIOD_EASY: float = 6.8
 const SEAL_PERIOD_HARD: float = 4.2
 ## Ice arch tunnel. The apex clears a ramp launch (3.38 m of air plus a 1.35 m
@@ -129,8 +141,8 @@ const TUNNEL_LIGHT_CUES_PER_CHUNK: int = 2
 const FISH_Y: float = 1.08
 const FISH_RADIUS: float = 0.62
 const FISH_SPACING: float = 3.6
-## Nose-to-tail length of the fish art. Roughly a real Antarctic silverfish
-## against a 1.1 m penguin, which is the whole reason the pickup reads as food.
+## Nose-to-tail width of the painted collectible. Its transparent image and
+## camera-facing presentation fit the existing pickup envelope.
 const FISH_LENGTH: float = 0.62
 ## Apex of a fish arc laid over a jumpable obstacle -- inside the 1.64 m jump
 ## so the arc is collectable, above the 0.80 m obstacle so it is not free.
@@ -296,6 +308,8 @@ enum Pattern {
 	SEAL_SLIDE,     ## Seals crossing the lanes, singly and in diagonal trains.
 	TUNNEL,         ## Ice arch tunnel: enclosed, dim, slide bars inside.
 	RAMP_RUN,       ## Launch ramp with its fish arc hanging in the air over it.
+	AUTHORED_ROUTE, ## An optional richer branch beside a clear three-fish lane.
+	GUIDED_OPENING, ## Optional single-hazard practice with two clear bypass lanes.
 }
 
 ## Biome bands. Purely a LOOK: the same patterns run in all four, because a
@@ -311,6 +325,7 @@ enum Biome {
 const PERF_PATTERN_NAMES: PackedStringArray = [
 	"open", "lane_weave", "slide_gallery", "jump_stutter", "fish_arc",
 	"mixed_gauntlet", "pinch", "seal_slide", "tunnel", "ramp_run",
+	"authored_route", "guided_opening",
 ]
 const PERF_BIOME_NAMES: PackedStringArray = ["day", "dusk", "cave", "night"]
 ## Opt-in diagnostics only. Census enables this before runner construction;
@@ -328,7 +343,6 @@ static var _low_mesh_cache: ArrayMesh = null
 static var _arch_mesh_cache: ArrayMesh = null
 static var _fish_mesh_cache: ArrayMesh = null
 static var _ramp_mesh_cache: ArrayMesh = null
-static var _seal_mesh_cache: ArrayMesh = null
 static var _tunnel_mesh_cache: ArrayMesh = null
 static var _tunnel_light_cue_mesh_cache: ArrayMesh = null
 static var _mark_mesh_cache: ArrayMesh = null
@@ -352,6 +366,8 @@ static var _box_shapes: Dictionary = {}
 static var _sphere_shapes: Dictionary = {}
 
 var _seed: int = 0
+var _daily_context: Dictionary = {}
+var _guided_opening: bool = false
 var _headless: bool = false
 ## Live chunks, oldest first. Contiguous, so the index of _chunks[0] is enough
 ## to know every chunk's index.
@@ -372,6 +388,8 @@ var _lane_slide_z: PackedFloat32Array = PackedFloat32Array()
 ## (_air_from_z is the ramp, _air_to_z the far end of the arc). Nothing is built
 ## inside it: mid-flight the player has no jump, no slide and no lane change
 ## worth the name, so anything in there is a hit they could not have avoided.
+var _seal_bands: Array[float] = []
+var _hazard_bands: Array[float] = []
 var _air_from_z: float = 1.0e9
 var _air_to_z: float = 1.0e9
 ## World z at which the next power-up crate is due.
@@ -460,12 +478,16 @@ func _notification(what: int) -> void:
 ## the static mesh cache, so the first STREAMED chunk of a run never pays for
 ## mesh construction mid-frame -- the whole cost lands here, during the load.
 func setup(seed_value: int, dressing_density: float = 1.0,
-		visuals_override: int = -1) -> void:
+		visuals_override: int = -1, daily_context: Dictionary = {}, guided_opening: bool = false) -> void:
+	assert(daily_context.is_empty() or DailyChallenge.is_valid_context(daily_context))
+	_daily_context = daily_context.duplicate(true) \
+			if DailyChallenge.is_valid_context(daily_context) else {}
+	_guided_opening = guided_opening and _daily_context.is_empty()
 	if perf_trace_enabled:
 		_perf_trace_events.clear()
 		_perf_last_tunnel_lights = -1
 	_headless = GameConfig.is_headless() if visuals_override < 0 else visuals_override == 0
-	_seed = seed_value
+	_seed = seed_value if _daily_context.is_empty() else int(_daily_context["seed"])
 	_golden_slice = false
 	_dressing_density = clampf(dressing_density, 0.0, 1.0)
 	_dressing_range_scale = VisualLibrary.dressing_range_scale()
@@ -483,8 +505,10 @@ func setup(seed_value: int, dressing_density: float = 1.0,
 
 ## Frees every live chunk and rebuilds from z = 0. Used by "retry" so a restart
 ## costs a couple of milliseconds instead of a scene reload.
-func reset(seed_value: int, dressing_density: float = -1.0) -> void:
-	setup(seed_value, _dressing_density if dressing_density < 0.0 else dressing_density)
+func reset(seed_value: int, dressing_density: float = -1.0,
+		daily_context: Dictionary = {}, guided_opening: bool = false) -> void:
+	setup(seed_value, _dressing_density if dressing_density < 0.0 else dressing_density,
+			-1, daily_context, guided_opening)
 
 
 ## A quality change affects the current run without rebuilding any gameplay.
@@ -520,6 +544,8 @@ func configure_art(art_set: RunnerArtSet, catalog: ArtCatalog) -> void:
 ## `visuals_override`: -1 follows runtime, 0 logic-only, 1 builds rendered art.
 ## Separate test/art RNGs guarantee dressing can never perturb gameplay layout.
 func setup_golden_slice(seed_value: int = 20260818, visuals_override: int = -1) -> void:
+	_daily_context = {}
+	_guided_opening = false
 	_headless = GameConfig.is_headless() if visuals_override < 0 else visuals_override == 0
 	_seed = seed_value
 	_golden_slice = true
@@ -749,12 +775,12 @@ static func biome_environment(biome: int) -> Dictionary:
 			}
 		_:
 			return {
-				"sky_top": Color(0.035, 0.46, 0.95),
-				"sky_horizon": Color(0.34, 0.76, 1.0),
+				"sky_top": Color(0.02, 0.42, 1.0),
+				"sky_horizon": Color(0.18, 0.70, 1.0),
 				"ground_horizon": Color(0.10, 0.43, 0.72),
 				"ground_bottom": Color(0.025, 0.22, 0.47),
 				"sun": Color(1.0, 0.98, 0.92),
-				"sun_energy": 1.24,
+				"sun_energy": 0.25,
 				"fog": Color(0.34, 0.72, 0.96),
 				"fog_density": 0.0020,
 				"ambient": 0.56,
@@ -872,6 +898,8 @@ func _chunk_index_at(z: float) -> int:
 
 
 func _biome_for(index: int) -> int:
+	if int(_daily_context.get("rules_version", 0)) >= 2:
+		return DailyChallenge.starting_biome(_daily_context)
 	var band := int(floor(float(index) * RunnerConfig.CHUNK_LENGTH / BIOME_LENGTH))
 	return posmod(band, BIOME_COUNT)
 
@@ -894,6 +922,8 @@ func _clear() -> void:
 	_tunnel_left = 0
 	_powerup_cursor = 0
 	_next_powerup_z = -POWERUP_FIRST
+	_seal_bands.clear()
+	_hazard_bands.clear()
 	_air_from_z = 1.0e9
 	_air_to_z = 1.0e9
 	# Positive infinity-ish sentinel: the run only ever moves to negative z, so
@@ -993,6 +1023,7 @@ func _cancel_stream_chunk() -> void:
 func _reserve_stream_chunk(index: int, difficulty: float) -> void:
 	assert(_stream_job == null)
 	assert(index == _next_index)
+	difficulty = _generation_difficulty(index, difficulty)
 	var job := StreamBuildJob.new()
 	job.started_usec = Time.get_ticks_usec()
 	job.index = index
@@ -1104,7 +1135,7 @@ func _advance_stream_unit(job: StreamBuildJob) -> Dictionary:
 				job.phase = StreamBuildPhase.POWERUP
 			return _stream_unit("pattern_%s" % action_name, "pattern_us")
 		StreamBuildPhase.POWERUP:
-			if job.index >= WARMUP_CHUNKS:
+			if job.index >= WARMUP_CHUNKS and job.pattern != Pattern.GUIDED_OPENING:
 				_maybe_add_powerup(job.chunk, job.rng)
 			job.phase = StreamBuildPhase.FINISH
 			return _stream_unit("powerup", "powerup_us")
@@ -1168,6 +1199,7 @@ func _prime_staged_movers(node: Node, elapsed: float) -> void:
 
 
 func _spawn_chunk(index: int, difficulty: float) -> void:
+	difficulty = _generation_difficulty(index, difficulty)
 	var trace := perf_trace_enabled
 	var total_started := Time.get_ticks_usec() if trace else 0
 	var select_started := total_started
@@ -1211,7 +1243,7 @@ func _spawn_chunk(index: int, difficulty: float) -> void:
 	# Crates go in last, so the placement can see every obstacle the pattern
 	# actually managed to build rather than the ones it asked for.
 	var powerup_started := Time.get_ticks_usec() if trace else 0
-	if index >= WARMUP_CHUNKS:
+	if index >= WARMUP_CHUNKS and pattern != Pattern.GUIDED_OPENING:
 		_maybe_add_powerup(chunk, rng)
 	var powerup_us := Time.get_ticks_usec() - powerup_started if trace else 0
 	var finish_started := Time.get_ticks_usec() if trace else 0
@@ -1298,7 +1330,22 @@ func _add_golden_powerup(chunk: RunnerChunk, id: StringName) -> void:
 
 ## --- Patterns ---------------------------------------------------------------
 
+## Daily layout depends on course position, never the frame on which a chunk
+## happens to reserve/commit. Normal endless retains its existing pacing input.
+func _generation_difficulty(index: int, live_difficulty: float) -> float:
+	if _daily_context.is_empty():
+		return live_difficulty
+	return clampf(float(index) * RunnerConfig.CHUNK_LENGTH / DIFFICULTY_DISTANCE, 0.0, 1.0)
+
+
+func _daily_finish_chunk(index: int) -> bool:
+	return not _daily_context.is_empty() and index >= int(
+			floorf(DailyChallenge.TARGET_DISTANCE / RunnerConfig.CHUNK_LENGTH - 1.0))
+
+
 func _pick_pattern(rng: RandomNumberGenerator, difficulty: float, index: int) -> int:
+	if _guided_opening and index < INTRO_CHUNKS:
+		return Pattern.GUIDED_OPENING
 	if index < WARMUP_CHUNKS:
 		return Pattern.OPEN
 	if index < INTRO_CHUNKS:
@@ -1307,6 +1354,14 @@ func _pick_pattern(rng: RandomNumberGenerator, difficulty: float, index: int) ->
 		var introductory: Array[int] = [Pattern.FISH_ARC, Pattern.LANE_WEAVE,
 			Pattern.OPEN, Pattern.RAMP_RUN]
 		return introductory[rng.randi_range(0, introductory.size() - 1)]
+	# A quiet last 48 metres leaves the finite daily finish readable. Static
+	# hazards throughout this ruleset remove spawn-time moving-seal phase drift.
+	if _daily_finish_chunk(index):
+		_tunnel_left = 0
+		return Pattern.FISH_ARC
+	if not RouteSequences.for_chunk(_seed, index, String(_daily_context.get("variant_id", ""))).is_empty():
+		_tunnel_left = 0
+		return Pattern.AUTHORED_ROUTE
 	# A tunnel that owes another chunk takes it before anything is rolled.
 	if _tunnel_left > 0:
 		_tunnel_left -= 1
@@ -1325,6 +1380,8 @@ func _pick_pattern(rng: RandomNumberGenerator, difficulty: float, index: int) ->
 	weights.append(lerpf(1.0, 2.2, difficulty))             # SEAL_SLIDE
 	weights.append(lerpf(0.6, 1.6, difficulty))             # TUNNEL
 	weights.append(lerpf(1.3, 1.4, difficulty))             # RAMP_RUN
+	if not _daily_context.is_empty():
+		weights[Pattern.SEAL_SLIDE] = 0.0
 	# The ice cave is where overhead architecture belongs and the aurora night
 	# is where the sky is the show, so the tunnel weight follows the biome.
 	# Same patterns everywhere, different mix -- the run stays learnable while
@@ -1367,6 +1424,12 @@ func _run_pattern(pattern: int, chunk: RunnerChunk, rng: RandomNumberGenerator, 
 ## did. Node-producing actions add one obstacle/seal/fish at most.
 func _create_pattern_work(pattern: int, chunk: RunnerChunk,
 		rng: RandomNumberGenerator, difficulty: float) -> Dictionary:
+	if pattern == Pattern.GUIDED_OPENING:
+		return {"chunk": chunk, "rng": rng, "difficulty": difficulty,
+			"actions": _guided_opening_actions(chunk), "cursor": 0}
+	if pattern == Pattern.AUTHORED_ROUTE:
+		return {"chunk": chunk, "rng": rng, "difficulty": difficulty,
+			"actions": _authored_route_actions(chunk), "cursor": 0}
 	var op := "open_init"
 	match pattern:
 		Pattern.LANE_WEAVE: op = "lane_weave_init"
@@ -1385,6 +1448,55 @@ func _create_pattern_work(pattern: int, chunk: RunnerChunk,
 		"actions": [{"op": op}],
 		"cursor": 0,
 	}
+
+
+## Fixed short practice prefix. The first four chunks have no hazards; fish
+## invite one lane change. Each later practice hazard occupies only the middle
+## lane, with 72m between hazards and both side lanes clear. Missed actions can
+## be tried again; jumping/sliding elsewhere never completes the lesson.
+## Daily and completed/skipped profiles never select this pattern.
+func _guided_opening_actions(chunk: RunnerChunk) -> Array:
+	chunk.set_meta("guided_opening", true)
+	var index := chunk.index
+	if index < WARMUP_CHUNKS:
+		return [_fish_sweep_action(1, 0 if index % 2 == 0 else 1,
+				-8.0, -26.0, 5, FISH_Y)]
+	if index in [4, 8]:
+		return [_fish_line_action(1, -3.0, -11.0, FISH_Y),
+			_obstacle_action(Kind.LOW, 1, 1, -18.0, [_fish_arc_action(1, -18.0, 5.0)])]
+	if index in [6, 10]:
+		return [_fish_line_action(1, -3.0, -11.0, FISH_Y),
+			_obstacle_action(Kind.BAR, 1, 1, -18.0,
+				[_fish_point_action(Vector3(RunnerConfig.lane_x(1), FISH_Y, -18.0))])]
+	return [_fish_line_action(1, -3.0, -RunnerConfig.CHUNK_LENGTH + 3.0, FISH_Y)]
+
+
+## Existing actions preserve one-node work units and the same seam refusal
+## helpers as every random pattern. Reward fish appear only on accepted hazards.
+func _authored_route_actions(chunk: RunnerChunk) -> Array:
+	var plan := RouteSequences.for_chunk(_seed, chunk.index, String(_daily_context.get("variant_id", "")))
+	chunk.set_meta("route_sequence", plan.duplicate(true))
+	var actions: Array = []
+	var safe_lane := int(plan["safe_lane"])
+	for z: float in plan["safe_fish_z"]:
+		actions.append(_fish_point_action(Vector3(RunnerConfig.lane_x(safe_lane), FISH_Y, z)))
+	var reward_lane := int(plan["reward_lane"])
+	match String(plan["id"]):
+		"ridge_cache":
+			actions.append(_obstacle_action(Kind.LOW, reward_lane, 1, -18.0,
+					[_fish_arc_action(reward_lane, -18.0, 5.0)]))
+		"switchback_cache":
+			var fish: Array = []
+			for point: Dictionary in plan["reward_fish"]:
+				fish.append(_fish_point_action(Vector3(
+						RunnerConfig.lane_x(int(point["lane"])), FISH_Y, float(point["z"]))))
+			actions.append(_obstacle_action(Kind.BLOCK, 1, 1, -12.0, fish))
+			actions.append(_obstacle_action(Kind.BLOCK, reward_lane, 1, -26.0))
+		"ramp_cache":
+			actions.append(_obstacle_action(Kind.RAMP, reward_lane, 1, -12.0,
+					[{"op": "ramp_fish", "lane": reward_lane,
+						"lip_z": -12.0 - RAMP_DEPTH * 0.5, "i": 0}]))
+	return actions
 
 
 func _pattern_work_unit_name(work: Dictionary) -> String:
@@ -1658,7 +1770,7 @@ func _execute_pattern_action(work: Dictionary, action: Dictionary) -> bool:
 				_fish_line_action(fish_lane_b, mid - 7.0,
 						-RunnerConfig.CHUNK_LENGTH + 3.0, FISH_Y),
 			]
-			if difficulty > 0.15:
+			if difficulty > 0.15 and not _daily_finish_chunk(chunk.index):
 				var low_z := mid - 10.0
 				reward_actions.append(_obstacle_action(Kind.LOW, fish_lane_b, 1,
 						low_z, [_fish_arc_action(fish_lane_b, low_z, 5.5)]))
@@ -2010,8 +2122,8 @@ func _pattern_pinch(chunk: RunnerChunk, rng: RandomNumberGenerator, difficulty: 
 ## the whole way in.
 ##
 ## Fair by construction rather than by check: one seal owns one Z band, and a
-## band is one seal wide, so however the sweeps line up there are always two
-## clear lanes at any point on the track. A "train" is a diagonal of two or
+## band is one seal wide; the5m collision body leaves at least one
+## clear lane at any point on the track. A "train" is a diagonal of two or
 ## three seals in consecutive bands with a phase step, which reads as a line of
 ## animals following each other and asks the player to keep moving one way.
 func _pattern_seal_slide(chunk: RunnerChunk, rng: RandomNumberGenerator, difficulty: float) -> void:
@@ -2092,6 +2204,8 @@ func _pattern_ramp_run(chunk: RunnerChunk, rng: RandomNumberGenerator, difficult
 ## the other one arriving too soon is unsurvivable however well the player
 ## plays, so the placement is refused instead.
 func _can_place(kind: int, lane: int, span: int, world_z: float, difficulty: float) -> bool:
+	for seal_z: float in _seal_bands:
+		if absf(world_z - seal_z) < SEAL_CLEARANCE_Z: return false
 	if kind == Kind.RAMP:
 		# Two ramps whose arcs overlap means being launched out of a launch.
 		return world_z > _air_from_z or world_z < _air_to_z
@@ -2117,6 +2231,8 @@ func _in_air_corridor(world_z: float) -> bool:
 
 
 func _note_placement(kind: int, lane: int, span: int, world_z: float) -> void:
+	_hazard_bands.append(world_z)
+	if _hazard_bands.size() > 64: _hazard_bands.pop_front()
 	for i: int in span:
 		var l := lane + i
 		if l < 0 or l >= RunnerConfig.LANE_COUNT:
@@ -2170,12 +2286,15 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 			size = Vector3(RAMP_WIDTH, RAMP_HEIGHT + 0.8, RAMP_DEPTH)
 			centre_y = (RAMP_HEIGHT + 0.8) * 0.5
 		_:
-			# The arch always spans the whole deck. A partial bar reads as an
-			# arch from 60 m out and only resolves into "slide here, not there"
-			# far too late, so the mode never builds one.
-			area.position.x = 0.0
-			centre_x = 0.0
-			size = Vector3(RunnerConfig.DECK_HALF_WIDTH * 2.0, BAR_THICKNESS, BAR_DEPTH)
+			# Ordinary arches retain their full-deck contract. The explicitly
+			# guided opening uses one marked middle-lane practice arch so novice
+			# players can bypass it; its mesh/collider/contact patches scale together.
+			if chunk.pattern == Pattern.GUIDED_OPENING:
+				size = Vector3(RunnerConfig.LANE_WIDTH - 0.6, BAR_THICKNESS, BAR_DEPTH)
+			else:
+				area.position.x = 0.0
+				centre_x = 0.0
+				size = Vector3(RunnerConfig.DECK_HALF_WIDTH * 2.0, BAR_THICKNESS, BAR_DEPTH)
 			centre_y = BAR_CLEARANCE + BAR_THICKNESS * 0.5
 	var shape := CollisionShape3D.new()
 	shape.shape = _box_shape(size)
@@ -2191,8 +2310,7 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 		# set lands instead of inheriting a research-port prop by accident.
 		# Full-height dodge hazards are ice boulders in every biome. Retain the
 		# imported service arch; block, jump and ramp use shared reference meshes.
-		var authored_mesh := _authored_day_mesh(authored_asset_id) \
-			if chunk.biome == Biome.DAY and kind == Kind.BAR else null
+		var authored_mesh: Mesh = null # Shared expedition kit replaces the old service gantry.
 		if authored_mesh != null:
 			visual.mesh = authored_mesh
 			visual.set_meta("authored_asset_id", authored_asset_id)
@@ -2230,16 +2348,32 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 					# Keep the silhouette aligned with the unchanged collision box.
 				Kind.LOW:
 					visual.mesh = _low_mesh()
-					visual.scale.x = size.x
+					# Keep each reference ridge aspect-correct. Wider jump hazards
+					# use overlapping copies rather than stretching the artwork.
+					var cards := ceili(size.x / 1.0)
+					if cards % 2 == 0:
+						cards += 1
+					for slot: int in cards:
+						if slot == cards / 2:
+							continue
+						var part := MeshInstance3D.new()
+						part.mesh = visual.mesh
+						part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+						part.material_override = ReferenceIce.obstacle_material(true)
+						part.position.x = lerpf(-(size.x - 1.0) * 0.5, (size.x - 1.0) * 0.5,
+							float(slot) / float(cards - 1))
+						visual.add_child(part)
 				Kind.RAMP:
 					visual.mesh = _ramp_mesh()
 					visual.set_meta("ice_ramp", true)
 				_:
-					visual.mesh = _arch_mesh()
+					visual.mesh = ExpeditionObstacles.barrier_mesh(size.x, BAR_CLEARANCE, BAR_THICKNESS, BAR_DEPTH)
 			if kind == Kind.LOW or kind == Kind.BLOCK:
-				visual.material_override = ReferenceIce.material()
+				visual.material_override = ReferenceIce.obstacle_material(kind == Kind.LOW)
+				visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			else:
-				visual.material_override = _prop_material()
+				visual.material_override = ExpeditionObstacles.ramp_material() if kind == Kind.RAMP else ExpeditionObstacles.material()
+				visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		area.add_child(visual)
 		# Grounding is not left to the scene's light rig: with no SSAO on
 		# gl_compatibility, and no guarantee the runner's sun casts shadows at
@@ -2251,13 +2385,19 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 			# per-chunk MultiMesh as every other obstacle contact patch.
 			for side: float in [-1.0, 1.0]:
 				chunk.contact_patches.append(Transform3D(
-						Basis().scaled(Vector3(1.55, 1.0, size.z * 1.45)),
-						Vector3(side * (RunnerConfig.DECK_HALF_WIDTH - 0.42),
-								0.02, local_z)))
+						Basis().scaled(Vector3(1.55 * size.x / (RunnerConfig.DECK_HALF_WIDTH * 2.0), 1.0, size.z * 1.45)),
+						Vector3(centre_x + side * (RunnerConfig.DECK_HALF_WIDTH - 0.42) * size.x / (RunnerConfig.DECK_HALF_WIDTH * 2.0),
+								CONTACT_PATCH_Y, local_z)))
+		elif kind == Kind.BLOCK or kind == Kind.LOW:
+			# Artwork is a vertical card, not a box with collider-depth footprint.
+			# A narrow band touches its base; a large ellipse reads as airborne.
+			chunk.contact_patches.append(Transform3D(
+					Basis().scaled(Vector3(size.x * 0.94, 1.0, 0.18)),
+					Vector3(centre_x, CONTACT_PATCH_Y, local_z - 0.03)))
 		else:
 			chunk.contact_patches.append(Transform3D(
 					Basis().scaled(Vector3(size.x * 1.6, 1.0, size.z * 2.2)),
-					Vector3(centre_x, 0.02, local_z)))
+					Vector3(centre_x, CONTACT_PATCH_Y, local_z)))
 		_add_deck_marks(chunk, kind, centre_x, size.x, local_z)
 	chunk.add_child(area)
 	chunk.note_row(local_z, kind == Kind.BLOCK, span)
@@ -2318,6 +2458,9 @@ func _add_deck_marks(chunk: RunnerChunk, kind: int, centre_x: float, width: floa
 ## because it has to keep moving after the chunk is built -- and moving is the
 ## entire reason it exists.
 func _add_seal(chunk: RunnerChunk, local_z: float, phase: float, period: float) -> bool:
+	var world_z := chunk.position.z + local_z
+	for other_z: float in _hazard_bands:
+		if absf(world_z - other_z) < SEAL_CLEARANCE_Z: return false
 	if _in_air_corridor(chunk.position.z + local_z):
 		return false
 	var seal := RunnerMover.new()
@@ -2339,13 +2482,15 @@ func _add_seal(chunk: RunnerChunk, local_z: float, phase: float, period: float) 
 	var shape := CollisionShape3D.new()
 	# Long in X because it travels in X. A seal presented side-on would be a
 	# 1 m obstacle sweeping 6 m, which is unreadable at speed.
-	shape.shape = _box_shape(Vector3(SEAL_LENGTH * 0.86, SEAL_HEIGHT, SEAL_GIRTH * 2.1))
+	shape.shape = _box_shape(Vector3(SEAL_COLLISION_WIDTH, SEAL_HEIGHT, SEAL_GIRTH * 2.1))
 	shape.position.y = SEAL_HEIGHT * 0.5
 	seal.add_child(shape)
 	if not _headless:
 		var visual := MeshInstance3D.new()
 		visual.mesh = _seal_mesh()
-		visual.material_override = _prop_material()
+		visual.material_override = ReferenceSeal.material()
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		visual.set_meta("reference_seal", true)
 		seal.add_child(visual)
 		seal.body = visual
 		# Its own contact blob: the chunk's shadow MultiMesh is baked at build
@@ -2353,8 +2498,8 @@ func _add_seal(chunk: RunnerChunk, local_z: float, phase: float, period: float) 
 		var blob := MeshInstance3D.new()
 		blob.mesh = VisualLibrary.contact_patch_mesh()
 		blob.material_override = VisualLibrary.contact_shadow_material(0.34)
-		blob.scale = Vector3(SEAL_LENGTH * 1.25, 1.0, SEAL_GIRTH * 2.6)
-		blob.position.y = 0.03
+		blob.scale = Vector3(SEAL_LENGTH * 0.9, 1.0, 0.22)
+		blob.position.y = CONTACT_PATCH_Y
 		blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		seal.add_child(blob)
 		# The chevrons span the deck rather than the seal: the warning is
@@ -2362,6 +2507,10 @@ func _add_seal(chunk: RunnerChunk, local_z: float, phase: float, period: float) 
 		_add_deck_marks(chunk, Kind.SEAL, 0.0, RunnerConfig.DECK_HALF_WIDTH * 1.5, local_z)
 	chunk.add_child(seal)
 	chunk.note_obstacle(local_z, 0, RunnerConfig.LANE_COUNT)
+	_seal_bands.append(world_z)
+	if _seal_bands.size() > 32: _seal_bands.pop_front()
+	_hazard_bands.append(world_z)
+	if _hazard_bands.size() > 64: _hazard_bands.pop_front()
 	return true
 
 
@@ -2510,19 +2659,30 @@ func _add_powerup(chunk: RunnerChunk, lane: int, local_z: float, id: StringName)
 		body.name = "Presentation"
 		crate.add_child(body)
 		var visual := MeshInstance3D.new()
-		visual.mesh = _crate_mesh(id)
-		# Vertex colour carries the dark edge and icon. The old full-emissive
-		# override discarded that data and collapsed the magnet into a pink cube.
-		visual.material_override = _powerup_shell_material(id)
+		visual.mesh = PickupReference.mesh(id)
+		# Keep the reference face opaque; additive aura sits behind it.
+		visual.material_override = PickupReference.material(id)
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(visual)
-		var halo := MeshInstance3D.new()
-		halo.name = "Halo"
-		halo.mesh = _powerup_ring_mesh()
-		var tint := _powerup_colour(id)
-		halo.material_override = VisualLibrary.emissive_material(tint * 0.42, tint, 1.8, 0.2)
-		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		body.add_child(halo)
+		var aura := MeshInstance3D.new()
+		aura.name = "Aura"
+		crate.face = visual
+		aura.mesh = PickupReference.aura_mesh()
+		aura.material_override = PickupReference.aura_material(id)
+		aura.position.z = -0.60
+		aura.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		body.add_child(aura)
+		crate.aura = aura
+		for i: int in 3:
+			var glint := MeshInstance3D.new()
+			glint.name = "Glint%d" % i
+			glint.mesh = PickupReference.glint_mesh()
+			glint.material_override = PickupReference.glint_material()
+			glint.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			body.add_child(glint)
+			crate.glints.append(glint)
 		crate.body = body
+		crate._process(0.0)
 		var blob := MeshInstance3D.new()
 		blob.mesh = VisualLibrary.contact_patch_mesh()
 		blob.material_override = VisualLibrary.contact_shadow_material(0.3)
@@ -2534,10 +2694,7 @@ func _add_powerup(chunk: RunnerChunk, lane: int, local_z: float, id: StringName)
 
 
 static func _powerup_colour(_id: StringName) -> Color:
-	# Violet is the mode-wide power-up envelope. Identity comes from the three
-	# silhouettes (horseshoe / gem / hex drum), never from stealing cyan's
-	# "duck" meaning or gold's "collect" meaning at gameplay distance.
-	return Color(0.70, 0.24, 0.92)
+	return {&"magnet": Color("f15b4a"), &"shield": Color("269ee6"), &"double": Color("f6bc28")}.get(_id, Color.WHITE)
 
 
 ## Lit vertex-colour shell plus a restrained emissive lift. A dedicated cached
@@ -2669,7 +2826,7 @@ func _build_deck_stage(chunk: RunnerChunk, pattern: int, stage: int) -> void:
 		# Authored hatches and repair plates peak at y=0.018 after cassette
 		# placement. At 0.015 they poked through as square steel patches;
 		# 0.022 covers them while keeping gameplay decals at y=0.024/0.030.
-		ice_skin.position = Vector3(0.0, 0.022, -RunnerConfig.CHUNK_LENGTH * 0.5)
+		ice_skin.position = Vector3(0.0, GLACIAL_ICE_SURFACE_Y, -RunnerConfig.CHUNK_LENGTH * 0.5)
 		ice_skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		chunk.add_child(ice_skin)
 		# Authored cassettes include their own rounded kerb. Keep only snow shelf
@@ -2756,8 +2913,9 @@ static func _painted_surface_material(biome: int, tunnel: bool, snow: bool) -> S
 	mat.set_shader_parameter("paint_reference", Color(0.8957, 0.9330, 0.9884) if snow else Color(0.381, 0.775, 0.946))
 	mat.set_shader_parameter("tile_metres", 7.0 if snow else 10.0)
 	mat.set_shader_parameter("paint_strength", 0.78 if snow else 1.0)
-	mat.set_shader_parameter("roughness_base", 0.86 if snow else 0.44)
-	mat.set_shader_parameter("specular_amount", 0.15 if snow else 0.26)
+	mat.set_shader_parameter("roughness_base", 0.86 if snow else 0.30)
+	mat.set_shader_parameter("roughness_variation", 0.0 if snow else 0.18)
+	mat.set_shader_parameter("specular_amount", 0.15 if snow else 0.35)
 	mat.set_shader_parameter("emission_lift", 0.085 if biome == Biome.CAVE or biome == Biome.NIGHT else 0.055)
 	# Headless logic tests retain palette/material identity without loading GPU
 	# textures. Missing optional paint keeps a readable solid-colour fallback.
@@ -2854,7 +3012,7 @@ static func _biome_deck_tint(biome: int) -> Color:
 		_:
 			# Day is glacial ice, not painted steel. Keep enough blue value
 			# separation for orange hazards and gold fish above the floor.
-			return Color(0.34, 0.53, 0.69)
+			return Color(0.15, 0.57, 0.84)
 
 
 ## The snow shelf beyond the drop-off: BRIGHT tier, and deliberately NOT
@@ -3182,15 +3340,27 @@ func _build_bergs(chunk: RunnerChunk, rng: RandomNumberGenerator, biome: int) ->
 		var variant: int = [101, 211, 331, 449][rng.randi_range(0, 3)]
 		if not _supporting_family_enabled(chunk.index, 1, chunk.dressing_density):
 			return
-		var berg_mesh: Mesh = ReferenceIce.sea_mesh(authored) if authored != null \
-				else VisualLibrary.berg_mesh(variant)
-		var berg_material: Material = ReferenceIce.material() if authored != null \
-				else VisualLibrary.rock_material(_biome_far_tint(biome), 0.72)
-		var instance := _add_multimesh(chunk, berg_mesh, bergs, berg_material,
-				"AuthoredIcebergClusters" if authored != null else "Bergs", 900.0)
-		if instance != null and authored != null:
-			instance.set_meta("authored_asset_id", DAY_ICEBERG_ASSET)
-			instance.set_meta("reference_ice_derivative", true)
+		var large: Array[Transform3D] = []
+		var small: Array[Transform3D] = []
+		for i: int in bergs.size():
+			var transform := bergs[i]
+			var scale_factor := transform.basis.get_scale().x
+			if authored == null:
+				scale_factor /= 12.0
+			transform.basis = Basis.IDENTITY.scaled(Vector3.ONE * scale_factor)
+			transform.origin.y = RunnerPaintedSea.SEA_HEIGHT + 0.035
+			large.append(transform)
+			var floe := transform
+			floe.origin.x += 11.0 * signf(transform.origin.x)
+			floe.origin.z += 7.0
+			small.append(floe)
+		for row: Array in [[&"sea_large", large], [&"sea_small", small]]:
+			var instance := _add_multimesh(chunk, PickupReference.mesh(row[0]), row[1],
+				PickupReference.material(row[0]), "ReferenceSeaIce_" + String(row[0]), 900.0)
+			if instance != null:
+				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				instance.set_meta("reference_sea_ice", true)
+
 
 
 ## DAY is an active polar research port, staged in three depth bands: sensor
@@ -3616,6 +3786,10 @@ func _prime_art_cache() -> void:
 	_fish_mesh()
 	_ramp_mesh()
 	_seal_mesh()
+	ReferenceSeal.material()
+	ReferenceSeal.material(true)
+	ReferenceIce.obstacle_material()
+	ReferenceIce.obstacle_material(true)
 	_tunnel_mesh()
 	_tunnel_light_cue_mesh()
 	_mark_mesh()
@@ -3658,11 +3832,12 @@ func _register_shader_warmup_probes() -> void:
 		_kerb_body_material(Biome.DUSK), _kerb_crown_material(Biome.DUSK),
 		_kerb_deep_material(Biome.DUSK), _verge_snow_material(Biome.DUSK, false),
 	])
-	_register_runner_warmup_probe(_block_mesh(), ReferenceIce.material())
-	_register_runner_warmup_probe(_low_mesh(), ReferenceIce.material())
-	_register_runner_warmup_probe(_arch_mesh(), prop)
-	_register_runner_warmup_probe(_ramp_mesh(), prop)
-	_register_runner_warmup_probe(_seal_mesh(), prop)
+	_register_runner_warmup_probe(_block_mesh(), ReferenceIce.obstacle_material())
+	_register_runner_warmup_probe(_low_mesh(), ReferenceIce.obstacle_material(true))
+	_register_runner_warmup_probe(ExpeditionObstacles.barrier_mesh(RunnerConfig.DECK_HALF_WIDTH * 2.0, BAR_CLEARANCE, BAR_THICKNESS, BAR_DEPTH), ExpeditionObstacles.material())
+	_register_runner_warmup_probe(_ramp_mesh(), ExpeditionObstacles.ramp_material())
+	_register_runner_warmup_probe(_seal_mesh(), ReferenceSeal.material())
+	_register_runner_warmup_probe(_seal_mesh(), ReferenceSeal.material(true))
 	# Procedural tunnel faces are wound inward, so the shared prop material is
 	# sufficient from inside and avoids a late cull-disabled shader signature.
 	_register_runner_warmup_probe(_tunnel_mesh(), _prop_material())
@@ -3670,10 +3845,7 @@ func _register_shader_warmup_probes() -> void:
 	_register_runner_warmup_probe(_fish_mesh(), _fish_material())
 	_register_runner_warmup_probe(_mark_mesh(), _mark_material())
 	for id: StringName in RunnerConfig.POWERUP_IDS:
-		_register_runner_warmup_probe(_crate_mesh(id), _powerup_shell_material(id))
-	var powerup_tint := _powerup_colour(RunnerConfig.POWERUP_MAGNET)
-	_register_runner_warmup_probe(_powerup_ring_mesh(),
-			VisualLibrary.emissive_material(powerup_tint * 0.42, powerup_tint, 1.8, 0.2))
+		_register_runner_warmup_probe(PickupReference.mesh(id), PickupReference.material(id))
 	_register_runner_warmup_probe(_curtain_mesh(), _aurora_material())
 	# DAY GLBs use one external atlas material family. Draw exact imported
 	# buffers behind loading overlay; no first-sight upload during capture/run.
@@ -3681,7 +3853,8 @@ func _register_shader_warmup_probes() -> void:
 		var mesh := _authored_day_mesh(asset_id)
 		if mesh != null:
 			if asset_id == DAY_ICEBERG_ASSET:
-				_register_runner_warmup_probe(ReferenceIce.sea_mesh(mesh), ReferenceIce.material())
+				_register_runner_warmup_probe(PickupReference.mesh(&"sea_large"), PickupReference.material(&"sea_large"))
+				_register_runner_warmup_probe(PickupReference.mesh(&"sea_small"), PickupReference.material(&"sea_small"))
 			else:
 				_register_runner_warmup_probe(mesh, _authored_day_draw_material(asset_id))
 
@@ -3735,7 +3908,7 @@ func _prime_dressing_cache() -> void:
 		VisualLibrary.emissive_material(tint * 0.42, tint, 1.8, 0.2)
 
 
-## Shared vertex-colour material for obstacles, fish and props. rock_material
+## Shared vertex-colour material for obstacles and props. rock_material
 ## multiplies baked vertex colours into the tint, which is how one material can
 ## carry a dark ice block, a hot-orange fin and a pale ice ridge at once.
 static func _prop_material() -> StandardMaterial3D:
@@ -3743,21 +3916,20 @@ static func _prop_material() -> StandardMaterial3D:
 	return VisualLibrary.rock_material(Color(1.0, 0.985, 0.965), 0.62)
 
 
-## Collectibles share one glossy material distinct from matte scenery. Vertex
-## colours carry the blue counter-shading, so every fish in a chunk remains one
-## MultiMesh draw while catching a clean highlight at speed.
+## One shared painted cutout preserves the authored fish's actual silhouette,
+## shading and eye. Alpha scissor writes depth like the old opaque fish, so ice
+## and obstacles occlude pickups correctly without transparent sorting halos.
 static func _fish_material() -> StandardMaterial3D:
 	if _fish_material_cache == null:
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = Color.WHITE
-		mat.vertex_color_use_as_albedo = true
-		mat.roughness = 0.24
-		mat.metallic = 0.12
-		# Low lift keeps the shared blue fish cue visible in shadow without turning
-		# each MultiMesh fish into an unshaded lamp.
-		mat.emission_enabled = true
-		mat.emission = Color(0.03, 0.42, 0.80)
-		mat.emission_energy_multiplier = 0.16
+		mat.albedo_texture = load(FISH_TEXTURE) as Texture2D
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.18
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		mat.texture_repeat = false
 		_fish_material_cache = mat
 	return _fish_material_cache
 
@@ -3978,13 +4150,13 @@ static func _verge_mesh() -> ArrayMesh:
 
 ## Full-height snow-crowned ice boulder. Uses the same lane-blocking envelope
 ## as before; mesh/material changes never consume pattern RNG or affect pickups.
-static func _block_mesh() -> ArrayMesh:
+static func _block_mesh() -> Mesh:
 	return ReferenceIce.block_mesh()
 
 
 ## Jumpable snow-crowned ridge. Keep the exact original collider envelope;
 ## the taller reference chunks use BLOCK collision and their own cached mesh.
-static func _low_mesh() -> ArrayMesh:
+static func _low_mesh() -> Mesh:
 	return ReferenceIce.ridge_mesh()
 
 
@@ -4047,65 +4219,7 @@ static func _arch_mesh() -> ArrayMesh:
 ## Curved ice launch: continuous pale run-up, carved side facets and one small
 ## green takeoff mark. No dark metal rails or big painted chevrons.
 static func _ramp_mesh() -> ArrayMesh:
-	if _ramp_mesh_cache != null:
-		return _ramp_mesh_cache
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var hx := RAMP_WIDTH * 0.5
-	var z_near := RAMP_DEPTH * 0.5
-	var z_far := -RAMP_DEPTH * 0.5
-	var flank := _vc(Color(0.12, 0.34, 0.49))
-	var foot := Color(0.38, 0.66, 0.78)
-	var crown := Color(0.78, 0.94, 0.98)
-	var ice_edge := _vc(Color(0.91, 0.98, 1.0))
-	var go := _vc(Color(0.22, 0.94, 0.47))
-	var strips := 12
-	var profile: PackedFloat32Array = PackedFloat32Array()
-	for i: int in strips + 1:
-		var u := float(i) / float(strips)
-		# Slightly concave, so the take-off is steeper than the run-on: a
-		# straight wedge reads as a doorstop, this reads as a kicker.
-		profile.append(RAMP_HEIGHT * pow(u, 1.35))
-	for i: int in strips:
-		var u0 := float(i) / float(strips)
-		var u1 := float(i + 1) / float(strips)
-		var z0 := lerpf(z_near, z_far, u0)
-		var z1 := lerpf(z_near, z_far, u1)
-		var y0 := profile[i]
-		var y1 := profile[i + 1]
-		var top_n := Vector3(0.0, z0 - z1, y1 - y0).normalized()
-		var c0 := _vc(foot.lerp(crown, u0))
-		var c1 := _vc(foot.lerp(crown, u1))
-		_quad_out(st, Vector3(-hx, y0, z0), Vector3(hx, y0, z0),
-				Vector3(hx, y1, z1), Vector3(-hx, y1, z1), top_n, c0, c0, c1, c1)
-		# Thin ice lips catch light without changing the collider silhouette.
-		for side: float in [-1.0, 1.0]:
-			var edge_x := side * (hx - 0.10)
-			_quad_out(st, Vector3(edge_x - 0.04, y0 + 0.013, z0),
-					Vector3(edge_x + 0.04, y0 + 0.013, z0),
-					Vector3(edge_x + 0.04, y1 + 0.013, z1),
-					Vector3(edge_x - 0.04, y1 + 0.013, z1),
-					top_n, ice_edge, ice_edge, ice_edge, ice_edge)
-		if i == 8:
-			_tri_out(st, Vector3(-0.28, y0 + 0.018, z0),
-					Vector3(0.28, y0 + 0.018, z0),
-					Vector3(0.0, y1 + 0.018, z1), top_n, go, go, go)
-		for s: int in 2:
-			var sx := -hx if s == 0 else hx
-			var facing := Vector3(-1.0 if s == 0 else 1.0, 0.0, 0.0)
-			_quad_out(st, Vector3(sx, 0.0, z0), Vector3(sx, 0.0, z1),
-					Vector3(sx, y1, z1), Vector3(sx, y0, z0), facing, flank, flank, flank, flank)
-	# Small luminous inlay at the takeoff edge; blue ice remains dominant.
-	_quad_out(st, Vector3(-hx, RAMP_HEIGHT, z_far), Vector3(hx, RAMP_HEIGHT, z_far),
-			Vector3(hx, 0.0, z_far), Vector3(-hx, 0.0, z_far), Vector3.FORWARD,
-			ice_edge, ice_edge, flank, flank)
-	_box_faces(st, Vector3(-hx, RAMP_HEIGHT - 0.02, z_far - 0.06),
-			Vector3(hx, RAMP_HEIGHT + 0.08, z_far + 0.13), flank, ice_edge)
-	_box_faces(st, Vector3(-0.31, RAMP_HEIGHT + 0.08, z_far - 0.035),
-			Vector3(0.31, RAMP_HEIGHT + 0.095, z_far + 0.10), go, go)
-	st.generate_normals()
-	_ramp_mesh_cache = st.commit()
-	return _ramp_mesh_cache
+	return ExpeditionObstacles.ramp_mesh(RAMP_WIDTH, RAMP_HEIGHT, RAMP_DEPTH)
 
 
 ## Sliding seal, laid along X because it travels along X.
@@ -4118,85 +4232,8 @@ static func _ramp_mesh() -> ArrayMesh:
 ## fusiform spindle, blunt muzzle, swept front flippers, rear fan -- folded into
 ## ONE vertex-coloured surface on the shared prop material, so a deck full of
 ## seals costs a handful of draws and no new program links.
-static func _seal_mesh() -> ArrayMesh:
-	if _seal_mesh_cache != null:
-		return _seal_mesh_cache
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var dorsal := Color(0.15, 0.16, 0.20)
-	var belly := Color(0.78, 0.79, 0.82)
-	# Same linear-space caveat as the ridge: authored warm, this arrives on
-	# screen as gold. Pushed red so the shoulder band reads as the hazard
-	# marking it is rather than as a highlight.
-	var band := Color(0.96, 0.20, 0.006)
-	var rings := 11
-	var segs := 8
-	var centre_y := SEAL_GIRTH * 0.86
-	var ring_pts: Array[PackedVector3Array] = []
-	var ring_cols: Array[PackedColorArray] = []
-	for i: int in rings + 1:
-		var t := float(i) / float(rings)
-		var x := lerpf(-SEAL_LENGTH * 0.5, SEAL_LENGTH * 0.5, t)
-		# Fusiform: widest a third back from the muzzle, tapering to a blunt
-		# nose and a thin tail stock.
-		var r := maxf(SEAL_GIRTH * pow(maxf(sin(PI * pow(t, 0.74)), 0.0), 0.52), 0.035)
-		var pts := PackedVector3Array()
-		var cols := PackedColorArray()
-		for j: int in segs:
-			var a := TAU * float(j) / float(segs)
-			var up := cos(a)
-			# Squashed vertically and lifted, so the belly lies flat on the ice
-			# the way a hauled-out seal actually does.
-			pts.append(Vector3(x, centre_y + up * r * 0.82, sin(a) * r * 1.06))
-			var tone := belly.lerp(dorsal, smoothstep(0.1, 0.85, (up + 1.0) * 0.5))
-			# Hazard band over the shoulders: the one loud thing on an animal
-			# that is otherwise a dark shape on white.
-			if up > 0.55 and absf(t - 0.42) < 0.075:
-				tone = band
-			if t < 0.1:
-				tone = tone.lerp(Color(0.07, 0.07, 0.09), 0.7)
-			cols.append(tone)
-		ring_pts.append(pts)
-		ring_cols.append(cols)
-	for i: int in rings:
-		for j: int in segs:
-			var jn := (j + 1) % segs
-			var a := ring_pts[i][j]
-			var b := ring_pts[i][jn]
-			var c := ring_pts[i + 1][jn]
-			var d := ring_pts[i + 1][j]
-			var n := (a + b + c + d) * 0.25 - Vector3(0.0, centre_y, 0.0)
-			n.x = 0.0
-			if n.length_squared() < 0.0001:
-				n = Vector3.UP
-			_quad_out(st, a, b, c, d, n.normalized(),
-					ring_cols[i][j], ring_cols[i][jn], ring_cols[i + 1][jn], ring_cols[i + 1][j])
-	# Front flippers, swept back along the body.
-	for s: int in 2:
-		var sz := -1.0 if s == 0 else 1.0
-		_flat_fin(st,
-				Vector3(-SEAL_LENGTH * 0.16, centre_y * 0.5, sz * SEAL_GIRTH * 0.7),
-				Vector3(SEAL_LENGTH * 0.12, centre_y * 0.18, sz * SEAL_GIRTH * 1.9),
-				Vector3(SEAL_LENGTH * 0.02, centre_y * 0.6, sz * SEAL_GIRTH * 1.5),
-				dorsal)
-	# Rear fan, both blades.
-	_flat_fin(st, Vector3(SEAL_LENGTH * 0.44, centre_y * 0.7, 0.0),
-			Vector3(SEAL_LENGTH * 0.66, centre_y * 1.2, -SEAL_GIRTH * 0.95),
-			Vector3(SEAL_LENGTH * 0.66, centre_y * 0.25, -SEAL_GIRTH * 0.5), dorsal)
-	_flat_fin(st, Vector3(SEAL_LENGTH * 0.44, centre_y * 0.7, 0.0),
-			Vector3(SEAL_LENGTH * 0.66, centre_y * 0.25, SEAL_GIRTH * 0.5),
-			Vector3(SEAL_LENGTH * 0.66, centre_y * 1.2, SEAL_GIRTH * 0.95), dorsal)
-	# Eyes: two pale glints on a dark head, and the thing that turns a spindle
-	# into an animal at the distance the player reads it.
-	for s: int in 2:
-		var sz := -1.0 if s == 0 else 1.0
-		var eye := Vector3(-SEAL_LENGTH * 0.32, centre_y + SEAL_GIRTH * 0.32, sz * SEAL_GIRTH * 0.38)
-		_flat_fin(st, eye + Vector3(-0.07, 0.05, 0.0), eye + Vector3(0.07, 0.05, 0.02),
-				eye + Vector3(0.0, -0.05, 0.01), Color(0.92, 0.94, 1.0))
-	st.generate_normals()
-	_seal_mesh_cache = st.commit()
-	return _seal_mesh_cache
-
+static func _seal_mesh() -> Mesh:
+	return ReferenceSeal.mesh()
 
 ## One 6 m bay of ice-arch tunnel: the vault seen from underneath, a rib at the
 ## mouth and a light rail down each springing line. Every face points INWARD,
@@ -4704,96 +4741,28 @@ static func _crate_mesh(id: StringName) -> ArrayMesh:
 	return mesh
 
 
-## Runner fish. The racing game's FishPickup is not instanced here on purpose:
-## it types a Racer member, wires itself onto the racing collision layers and
-## reads the racing accessibility settings, and it draws three surfaces (body,
-## fin and eye shaders) per fish -- three draw calls each, where a run can have
-## eighty fish in view at once. This is the same silhouette (fusiform body,
-## navy dorsal over luminous blue belly, oversized blue tail and fin)
-## folded into ONE vertex-coloured surface, so a whole chunk's fish are a
-## single MultiMesh draw. Saturated blue matches the menu/HUD currency icon;
-## a dark dorsal and bright lateral flash keep it readable against the ice.
-##
-## Sized against FISH_LENGTH rather than authored in absolute units: the first
-## pass drew a 0.8 m fish inside a 1.9 m grab sphere, and the result read as a
-## salmon lying across the lane.
+## The collectible uses the same painted source as its saved reference/HUD.
+## A shared two-triangle cutout replaces the procedural surrogate: no per-fish
+## materials or nodes, and still one MultiMesh draw for the entire chunk.
 static func _fish_mesh() -> ArrayMesh:
 	if _fish_mesh_cache != null:
 		return _fish_mesh_cache
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var dorsal := _vc(Color("1265bb"))
-	var gold := _vc(Color("65cfff"))
-	var fin := _vc(Color("248cdf"))
-	var glint := _vc(Color("d4f6ff"))
-	var eye := _vc(Color(0.025, 0.028, 0.035))
-	# The proportions below are authored in units of the original 0.82 m fish;
-	# k rescales the whole thing to FISH_LENGTH nose-to-tail in one place.
-	var k := FISH_LENGTH / 0.82
-	var rings := 7
-	var segs := 12
-	var ring_pts: Array[PackedVector3Array] = []
-	for i: int in rings + 1:
-		var t := float(i) / float(rings)
-		var x := lerpf(-0.30, 0.26, t) * k
-		var r := maxf(0.215 * pow(maxf(sin(PI * pow(t, 0.72)), 0.0), 0.85), 0.005) * k
-		var pts := PackedVector3Array()
-		for j: int in segs:
-			var a := TAU * float(j) / float(segs)
-			pts.append(Vector3(x, cos(a) * r, sin(a) * r * 0.72))
-		ring_pts.append(pts)
-	for i: int in rings:
-		for j: int in segs:
-			var jn := (j + 1) % segs
-			var a := ring_pts[i][j]
-			var b := ring_pts[i][jn]
-			var c := ring_pts[i + 1][jn]
-			var d := ring_pts[i + 1][j]
-			# Countershading baked per vertex: the chase camera looks DOWN on a
-			# fish lying over white snow, so the dorsal surface is nearly all
-			# the player ever sees and it has to be the dark one.
-			_quad_out(st, a, b, c, d, ((a + b + c + d) * 0.25 * Vector3(0.0, 1.0, 1.0)).normalized(),
-					_fish_tone(a / k, dorsal, gold), _fish_tone(b / k, dorsal, gold),
-					_fish_tone(c / k, dorsal, gold), _fish_tone(d / k, dorsal, gold))
-	# Forked tail and dorsal fin, emitted both ways round so a flat blade still
-	# shows under a single-sided material.
-	_flat_fin(st, Vector3(0.22, 0.0, 0.0) * k, Vector3(0.52, 0.26, 0.0) * k,
-			Vector3(0.36, 0.04, 0.0) * k, fin)
-	_flat_fin(st, Vector3(0.22, 0.0, 0.0) * k, Vector3(0.36, -0.04, 0.0) * k,
-			Vector3(0.52, -0.26, 0.0) * k, fin)
-	_flat_fin(st, Vector3(-0.08, 0.09, 0.0) * k, Vector3(0.04, 0.34, 0.0) * k,
-			Vector3(0.15, 0.09, 0.0) * k, fin)
-	# Broad lateral flash and eye: tiny geometry up close, one decisive bright
-	# mark in motion. Emit both sides because fish alternate their facing.
-	for side: int in 2:
-		var z := (-0.092 if side == 0 else 0.092) * k
-		var facing := Vector3.FORWARD if side == 0 else Vector3.BACK
-		_quad_out(st, Vector3(-0.23, -0.015, z), Vector3(0.15, -0.015, z),
-				Vector3(0.12, 0.045, z), Vector3(-0.20, 0.045, z), facing,
-				glint, gold, gold, glint)
-		# Round ivory eye, navy pupil and one catchlight match the HUD fish.
-		var eye_z := facing.z * 0.143 * k
-		var eye_centre := Vector3(-0.175 * k, 0.058 * k, eye_z)
-		for ring: int in 3:
-			var radius: float = [0.057, 0.036, 0.011][ring] * k
-			var centre := eye_centre + facing * float(ring) * 0.001
-			if ring == 2:
-				centre += Vector3(-0.014, 0.017, 0.0) * k
-			var color := glint if ring != 1 else eye
-			for edge: int in 12:
-				var a := TAU * float(edge) / 12.0
-				var b := TAU * float(edge + 1) / 12.0
-				_tri_out(st, centre,
-					centre + Vector3(cos(a), sin(a), 0.0) * radius,
-					centre + Vector3(cos(b), sin(b), 0.0) * radius,
-					facing, color, color, color)
-	st.generate_normals()
-	_fish_mesh_cache = st.commit()
+	var texture := _fish_material().albedo_texture
+	var aspect := float(texture.get_height()) / float(texture.get_width()) if texture != null else 0.65
+	var half_width := FISH_LENGTH * 0.5
+	var half_height := half_width * aspect
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([
+		Vector3(-half_width, half_height, 0.0), Vector3(-half_width, -half_height, 0.0),
+		Vector3(half_width, -half_height, 0.0), Vector3(half_width, half_height, 0.0),
+	])
+	arrays[Mesh.ARRAY_NORMAL] = PackedVector3Array([Vector3.BACK, Vector3.BACK, Vector3.BACK, Vector3.BACK])
+	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([Vector2.ZERO, Vector2(0.0, 1.0), Vector2.ONE, Vector2(1.0, 0.0)])
+	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
+	_fish_mesh_cache = ArrayMesh.new()
+	_fish_mesh_cache.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return _fish_mesh_cache
-
-
-static func _fish_tone(v: Vector3, dorsal: Color, silver: Color) -> Color:
-	return silver.lerp(dorsal, smoothstep(-0.06, 0.05, v.y))
 
 
 ## Faceted cylinder along X, folded into the caller's vertex-colour surface.
@@ -4981,10 +4950,8 @@ class RunnerChunk:
 	## instance has to follow it, or the fish flies away from its own picture.
 	func reserve_fish_slot(node: Node3D, pos: Vector3) -> int:
 		var slot := fish_base.size()
-		# Keep the collectible broadside to the chase camera. Full Y rotation made
-		# it periodically collapse to a sliver, then loom end-on in the foreground.
-		var yaw := (PI if slot % 2 == 1 else 0.0) + sin(float(slot) * 1.31) * 0.16
-		fish_base.append(Transform3D(Basis(Vector3.UP, yaw), pos))
+		# Geometry is a painted cutout; animation aligns it to the actual camera.
+		fish_base.append(Transform3D(Basis.IDENTITY, pos))
 		fish_nodes.append(node)
 		fish_alive.append(1)
 		return slot
@@ -5090,6 +5057,8 @@ class RunnerChunk:
 		mmi.material_override = RunnerTrack._fish_material()
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
+		# Newly streamed chunks must face the camera on their very first frame.
+		_animate_fish(get_viewport().get_camera_3d() if is_inside_tree() else null)
 
 	func _flush_patches() -> void:
 		if contact_patches.is_empty():
@@ -5141,7 +5110,7 @@ class RunnerChunk:
 			fish_mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO),
 					fish_base[i].origin))
 
-	## Bobs and spins the fish, sways the banners, tumbles the shards and flaps
+	## Bobs and sways the fish, sways the banners, tumbles the shards and flaps
 	## the gulls -- for the whole chunk at once. A few dozen instance-transform
 	## writes per chunk per frame is far cheaper than a node and a script
 	## callback per prop, and a world that sits perfectly still is the fastest
@@ -5200,6 +5169,11 @@ class RunnerChunk:
 										flap * 0.28, 0.0)))
 
 	func _animate_fish(camera: Camera3D) -> void:
+		# Compute once per chunk, not per pickup. Roll remains in the image plane;
+		# no yaw can turn the authored silhouette edge-on at the chase angle.
+		var camera_basis := Basis.IDENTITY
+		if camera != null:
+			camera_basis = global_basis.inverse() * camera.global_basis.orthonormalized()
 		for i: int in fish_base.size():
 			if fish_alive[i] == 0:
 				continue
@@ -5210,10 +5184,11 @@ class RunnerChunk:
 			var node := fish_nodes[i]
 			if node != null and is_instance_valid(node):
 				origin = node.position
-			var facing := PI if i % 2 == 1 else 0.0
-			var yaw := facing + sin(_anim_time * 1.7 + phase) * 0.16
 			var roll := sin(_anim_time * 2.4 + phase) * 0.10
-			var basis := Basis(Vector3.UP, yaw).rotated(Vector3.RIGHT, roll)
+			var basis := camera_basis * Basis(Vector3.BACK, roll)
+			# Mirror alternate pickups without changing their facing or draw count.
+			if i % 2 == 1:
+				basis.x = -basis.x
 			# A missed pickup can pass between player and chase camera. Shrink only
 			# that presentation inside the near plane instead of letting a 62 cm
 			# fish become a screen-filling foreground wipe; collider stays untouched.
@@ -5282,10 +5257,9 @@ class RunnerMover:
 		position.x = sin(a) * sweep
 		if body != null:
 			var heading := cos(a)
-			body.rotation.y = 0.0 if heading < 0.0 else PI
-			body.rotation.z = -heading * 0.22
-			body.rotation.x = sin(a * 2.0) * 0.07
-			body.position.y = absf(sin(a)) * 0.05
+			body.rotation = Vector3.ZERO
+			(body as MeshInstance3D).material_override = ReferenceSeal.material(heading >= 0.0)
+			body.position.y = 0.0
 
 	func _process(delta: float) -> void:
 		_time += delta
@@ -5294,14 +5268,11 @@ class RunnerMover:
 		if body == null:
 			return
 		var heading := cos(a)
-		# Face travel: the mesh is built nose-toward -X, so a seal going +X has
-		# to turn about. Eased rather than snapped, so the turn at the end of a
-		# sweep is a visible manoeuvre instead of a pop.
-		body.rotation.y = lerp_angle(body.rotation.y, 0.0 if heading < 0.0 else PI,
-				minf(1.0, delta * 6.0))
-		body.rotation.z = -heading * 0.22
-		body.rotation.x = sin(a * 2.0) * 0.07
-		body.position.y = absf(sin(a)) * 0.05
+		# Flip the atlas horizontally with travel; rotating a billboard would
+		# make the animal disappear edge-on or reverse its camera facing.
+		body.rotation = Vector3.ZERO
+		(body as MeshInstance3D).material_override = ReferenceSeal.material(heading >= 0.0)
+		body.position.y = 0.0
 		# Once a missed crossing seal slips between player and chase camera it
 		# has finished communicating gameplay. Ease its visual into the near
 		# plane so the 2.8 m body cannot wipe the next decision from the screen.
@@ -5344,6 +5315,9 @@ class RunnerPowerup:
 
 	var id: StringName = &""
 	var body: Node3D = null
+	var aura: MeshInstance3D = null
+	var face: MeshInstance3D = null
+	var glints: Array[MeshInstance3D] = []
 	var _taken: bool = false
 	var _time: float = 0.0
 
@@ -5364,10 +5338,20 @@ class RunnerPowerup:
 	func _process(delta: float) -> void:
 		if body == null:
 			return
-		_time += delta
-		# Tumbling on two axes, not one: a crate spinning about Y alone reads as
-		# scenery on a turntable, and a power-up should be the most alive thing
-		# on the deck.
-		body.rotation.y = _time * 1.9
-		body.rotation.x = sin(_time * 1.3) * 0.45
-		body.position.y = sin(_time * 2.6) * 0.16
+		var reduced := UITheme.reduced_motion()
+		if not reduced:
+			_time += delta
+		# Face always readable. Accessibility preference stops bob/pulse/orbit.
+		var t := 0.0 if reduced else _time
+		body.rotation = Vector3.ZERO
+		body.position.y = sin(t * 2.6) * 0.22
+		if face != null:
+			face.rotation = Vector3(sin(t * 1.6) * 0.24,
+				sin(t * 1.2) * 0.38, sin(t * 1.9) * 0.15)
+		if aura != null:
+			aura.scale = Vector3.ONE * (1.0 + 0.20 * sin(t * 2.6))
+			aura.rotation.z = 0.10 * sin(t * 0.7)
+		for i: int in glints.size():
+			var angle := t * 1.4 + float(i) * TAU / 3.0
+			glints[i].position = Vector3(cos(angle) * 0.98, sin(angle) * 0.78, 0.06)
+			glints[i].scale = Vector3.ONE * (0.75 + 0.25 * sin(t * 3.0 + float(i) * 2.0))

@@ -3,7 +3,7 @@ extends CanvasLayer
 
 const Client := preload("res://scripts/network/feedback_client.gd")
 const ART := "res://assets/art/ui/menu/feedback_penguin_v1.png"
-const MUTED_INK := Color("50627e")
+const MUTED_INK := Color("126d9d")
 
 var _root: Control
 var _background: TextureRect
@@ -158,7 +158,7 @@ func _ready() -> void:
 	_message.text_changed.connect(_text_changed)
 	_style_input(_message)
 	_form.add_child(_message)
-	_count = ExpeditionMenuStyle.label("0 / 2,000", UITheme.scaled_font(17), ExpeditionMenuStyle.INK_MUTED)
+	_count = ExpeditionMenuStyle.label("0 / 2,000", UITheme.scaled_font(17), MUTED_INK)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_form.add_child(_count)
 	_email_label = _field_label("EMAIL (OPTIONAL)")
@@ -178,7 +178,7 @@ func _ready() -> void:
 	_email_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_email_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_email.add_child(_email_picture)
-	_status = ExpeditionMenuStyle.label("Your message will include the game version and platform.", UITheme.scaled_font(18), ExpeditionMenuStyle.INK_MUTED)
+	_status = ExpeditionMenuStyle.label("Your message will include the game version and platform.", UITheme.scaled_font(18), MUTED_INK)
 	_status.name = "FeedbackStatus"
 	_form.add_child(_status)
 	_send_gap = Control.new()
@@ -220,7 +220,7 @@ func _style_input(control: Control) -> void:
 	control.add_theme_font_override("font", UITheme.ui_font())
 	control.add_theme_font_size_override("font_size", UITheme.scaled_font(23))
 	control.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
-	control.add_theme_color_override("font_placeholder_color", Color("697c91"))
+	control.add_theme_color_override("font_placeholder_color", ExpeditionMenuStyle.INK)
 	control.add_theme_color_override("caret_color", ExpeditionMenuStyle.INK)
 	var normal := ExpeditionMenuStyle.surface(Color("fffdf5"), 18, false)
 	normal.border_color = Color("c6d2da")
@@ -266,6 +266,12 @@ func _layout() -> void:
 	var outer := Vector4(w * (0.020 if portrait else 0.518),
 		h * (0.358 if portrait else 0.182), w * (0.020 if portrait else 0.035),
 		h * (0.014 if portrait else 0.055))
+	if portrait:
+		# Reserve readable live-form space first on short phones; the illustration
+		# yields height rather than shrinking input text or hiding Send Feedback.
+		var phone_unit := w / 360.0
+		outer.y = maxf(profile.safe_insets.y + 70.0 * phone_unit,
+			minf(h * 0.285, h - 520.0 * phone_unit - maxf(outer.w, profile.safe_insets.w)))
 	_page.add_theme_constant_override("margin_left", roundi(outer.x))
 	_page.add_theme_constant_override("margin_right", roundi(outer.z))
 	_page.add_theme_constant_override("margin_top", roundi(outer.y))
@@ -277,7 +283,7 @@ func _layout() -> void:
 	_back.size = _back.custom_minimum_size
 	_back.add_theme_constant_override("icon_max_width", roundi(_back.size.x))
 	_wordmark.position = Vector2(w * (0.205 if portrait else 0.295), h * (0.015 if portrait else -0.010))
-	_wordmark.size = Vector2(w * (0.60 if portrait else 0.404), h * (0.125 if portrait else 0.195))
+	_wordmark.size = Vector2(w * (0.60 if portrait else 0.404), minf(h * 0.125, 60.0 * w / 360.0) if portrait else h * 0.195)
 	UtilityScreenLayout.align_header_controls(profile, _wordmark, _back)
 	_header.position = _wordmark.position
 	_header.size = _wordmark.size
@@ -288,6 +294,7 @@ func _layout() -> void:
 	card_skin.content_margin_bottom = maxf((32.0 if portrait else 26.0) * base, profile.safe_insets.w - outer.w)
 	_card.add_theme_stylebox_override("panel", card_skin)
 	_form.add_theme_constant_override("separation", roundi((11.0 if portrait else 4.0) * base))
+	_welcome.text = "HELP MAKE WADDLE\nWARS BETTER" if portrait else "HELP MAKE WADDLE WARS BETTER"
 	_welcome.add_theme_font_size_override("font_size", roundi((51.0 if portrait else 41.0) * base))
 	_intro.add_theme_font_size_override("font_size", roundi((37.0 if portrait else 26.0) * base))
 	_message_gap.visible = portrait and not _sent
@@ -301,9 +308,10 @@ func _layout() -> void:
 			if label == _status or label == _count: size = 25.0 if portrait else 20.0
 			label.add_theme_font_size_override("font_size", maxi(12, roundi(size * base)))
 			if label == _status or label == _count:
-				label.add_theme_font_override("font", UITheme.ui_font())
+				label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 			else:
 				label.add_theme_stylebox_override("normal", _field_label_inset(10.0 * base))
+				label.add_theme_color_override("font_color", MUTED_INK)
 			preload("res://scripts/ui/menu_detail_style.gd").clean_label(label, label.get_theme_color("font_color"))
 	_form.get_node("FeedbackCategories").add_theme_constant_override("separation", roundi(14.0 * base))
 	for i: int in _types.size():
@@ -348,6 +356,35 @@ func _layout() -> void:
 	_send.add_theme_constant_override("icon_max_width", roundi((86.0 if portrait else 62.0) * base))
 	_send_caption.add_theme_font_size_override("font_size", roundi((50.0 if portrait else 38.0) * base))
 	_send_picture.custom_minimum_size = Vector2.ONE * (86.0 if portrait else 62.0) * base
+	if portrait:
+		var phone_unit := w / 360.0
+		card_skin.content_margin_top = 18.0 * phone_unit
+		card_skin.content_margin_bottom = maxf(12.0 * phone_unit, profile.safe_insets.w - outer.w)
+		_form.add_theme_constant_override("separation", roundi(2.0 * phone_unit))
+		for index: int in _types.size():
+			_types[index].custom_minimum_size.y = 44.0 * phone_unit
+			_types[index].add_theme_font_size_override("font_size", ceili(16.0 * phone_unit))
+			_type_captions[index].add_theme_font_size_override("font_size", ceili(16.0 * phone_unit))
+		_send.custom_minimum_size.y = 52.0 * phone_unit
+		_send.add_theme_font_size_override("font_size", ceili(24.0 * phone_unit))
+		_send_caption.add_theme_font_size_override("font_size", ceili(24.0 * phone_unit))
+		_welcome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_welcome.add_theme_font_size_override("font_size", ceili(20 * phone_unit))
+		_intro.add_theme_font_size_override("font_size", ceili(18 * phone_unit))
+		_intro.add_theme_font_override("font", UITheme.ui_font())
+		for label: Node in _form.get_children():
+			if label is Label:
+				label.add_theme_font_size_override("font_size", ceili(16 * phone_unit))
+		_message.add_theme_font_size_override("font_size", ceili(18 * phone_unit))
+		_email.add_theme_font_size_override("font_size", ceili(18 * phone_unit))
+		_email.custom_minimum_size.y = maxf(_email.custom_minimum_size.y, 48 * phone_unit)
+		_message.custom_minimum_size.y = 64.0 * phone_unit
+	else:
+		_welcome.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_intro.autowrap_mode = TextServer.AUTOWRAP_OFF
+
 	var send_row := _send.get_node("IllustratedAction") as HBoxContainer
 	send_row.add_theme_constant_override("separation", roundi(30.0 * base))
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if portrait else HORIZONTAL_ALIGNMENT_CENTER
@@ -412,7 +449,7 @@ func _submit() -> void:
 		return
 	_set_busy(true)
 	_status.text = "Sending your message…"
-	_status.add_theme_color_override("font_color", ExpeditionMenuStyle.INK_MUTED)
+	_status.add_theme_color_override("font_color", MUTED_INK)
 	_client.submit(_selected, _message.text, _email.text)
 
 

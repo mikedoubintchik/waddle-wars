@@ -1,0 +1,52 @@
+
+ ⛅️ wrangler 4.119.0 (update available 4.152.0)
+───────────────────────────────────────────────
+Resource location: remote 
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1m⚠️ This process may take some time, during which your D1 database will be unavailable to serve queries.[0m
+
+
+🌀 Executing on remote database ANALYTICS_DB (e1a8c064-8970-4691-bba7-6e9345411a38):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+Note: if the execution fails to complete, your DB will return to its original state and you can safely retry.
+├ Checking if file needs uploading
+│
+├ 🌀 Uploading e1a8c064-8970-4691-bba7-6e9345411a38.5d5232bff18fc715.sql
+│ 🌀 Uploading complete.
+│
+🌀 Starting import...
+🌀 Processed 8 queries.
+🚣 Executed 8 queries in 3.29ms (13 rows read, 14 rows written)
+   Database is currently at bookmark 00000000-0000000c-0000510e-6c3076da3e9cb4bef7664481bed598e8.
+[
+  {
+    "results": [
+      {
+        "Total queries executed": 8,
+        "Rows read": 13,
+        "Rows written": 14,
+        "Database size (MB)": "0.06"
+      }
+    ],
+    "success": true,
+    "finalBookmark": "00000000-0000000c-0000510e-6c3076da3e9cb4bef7664481bed598e8",
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "MIA",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 3.2918
+      },
+      "duration": 3.2918,
+      "changes": 1,
+      "last_row_id": 0,
+      "changed_db": true,
+      "size_after": 57344,
+      "rows_read": 13,
+      "rows_written": 14,
+      "num_tables": 3,
+      "total_attempts": 1
+    }
+  }
+]

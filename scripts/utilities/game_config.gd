@@ -3,7 +3,7 @@ extends Node
 ## renamed in one place.
 
 const GAME_NAME: String = "Waddle Wars"
-const GAME_VERSION: String = "1.0.0"
+const GAME_VERSION: String = "1.1.0"
 ## Short git hash of the build, stamped by tools/deploy_cloudflare.sh at export
 ## time. "dev" in a working tree.
 ##
@@ -17,6 +17,27 @@ const SAVE_VERSION: int = 1
 ## Keep race code/saves intact, but do not advertise unfinished race content in
 ## the runner-first MVP. Flip only after race QA and store assets are ready.
 const RACE_VISIBLE_IN_MVP: bool = false
+
+
+## Deferred race assets are preserved for local QA, excluded from release.
+## A dedicated negative-test flag exercises this boundary without changing the
+## separate runner-art QA profile used by the existing full gallery.
+static func race_content_allowed_for_build(race_visible: bool, debug_build: bool,
+		editor: bool, force_release_content_scope: bool) -> bool:
+	return race_visible or ((debug_build or editor) and not force_release_content_scope)
+
+
+static func race_content_allowed() -> bool:
+	return race_content_allowed_for_build(RACE_VISIBLE_IN_MVP, OS.is_debug_build(),
+			OS.has_feature("editor"),
+			bool(ProjectSettings.get_setting("application/qa/force_release_content_scope", false)))
+
+
+static func preserved_qa_art_allowed() -> bool:
+	return (OS.is_debug_build() or OS.has_feature("editor")) and not bool(
+			ProjectSettings.get_setting("application/qa/force_release_content_scope", false))
+
+
 ## Published free-mobile-edition help pages. Open only from explicit user input.
 const NATIVE_PRIVACY_URL: String = "https://waddlewars.io/native/privacy.html"
 const NATIVE_SUPPORT_URL: String = "https://waddlewars.io/native/support.html"

@@ -1,10 +1,12 @@
 """Synthetic continuity tests. Fixture bytes are never real signed artifacts."""
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
 
-from ios_account_release_audit import CHECKS, POLICIES, ISSUER, CLOUDFLARE_POLICY_BEACON, audit
+from ios_account_release_audit import (CHECKS, POLICIES, ISSUER, CLOUDFLARE_POLICY_BEACON,
+                                     CLOUDFLARE_POLICY_BEACON_20261021, audit)
 from native_release import sha256
 from release_audit import audit as offline_audit, source_snapshot
 
@@ -175,23 +177,40 @@ class AccountReleaseAuditTests(unittest.TestCase):
         self.assertNotEqual(compared["raw_https_sha256"], compared["source_sha256"])
         self.assertEqual((self.base / "privacy.html").read_bytes(), raw)
 
+    def test_current_known_edge_beacon_accepted_with_distinct_pin(self):
+        source = (self.root / "web/native/privacy.html").read_bytes()
+        raw = source.replace(b"</body>", CLOUDFLARE_POLICY_BEACON_20261021 + b"</body>")
+        self.set_public_policy_body(raw)
+        result = self.check()
+        self.assertTrue(result["ready_for_internal_testflight_upload"], result["errors"])
+        compared = result["published_policy_comparisons"]["privacy.html"]
+        self.assertEqual(compared["method"], "exact_source_with_pinned_cloudflare_beacon")
+        self.assertEqual(compared["permitted_edge_script_sha256"],
+                         hashlib.sha256(CLOUDFLARE_POLICY_BEACON_20261021).hexdigest())
+        self.assertNotEqual(compared["permitted_edge_script_sha256"],
+                            hashlib.sha256(CLOUDFLARE_POLICY_BEACON).hexdigest())
+        self.assertEqual((self.base / "privacy.html").read_bytes(), raw)
+
     def test_unknown_edge_changes_fail_even_with_known_beacon(self):
         source = (self.root / "web/native/privacy.html").read_bytes()
-        raw = source.replace(b"</body>", CLOUDFLARE_POLICY_BEACON + b"</body>")
-        cases = {
-            "policy text": raw.replace(b">Policy<", b">Changed policy<"),
-            "script source": raw.replace(b"static.cloudflareinsights.com", b"example.com"),
-            "site token": raw.replace(b"b5f02d80056544669aeda735a930efbe", b"a5f02d80056544669aeda735a930efbe"),
-            "SRI": raw.replace(b"L0ha0OX", b"L1ha0OX"),
-            "extra script": raw.replace(b"</body>", b"<script>alert(1)</script></body>"),
-            "duplicate beacon": raw.replace(b"</body>", CLOUDFLARE_POLICY_BEACON + b"</body>"),
-            "moved beacon": CLOUDFLARE_POLICY_BEACON + source,
-            "whitespace": raw + b" ",
-        }
-        for name, body in cases.items():
-            with self.subTest(change=name):
-                self.set_public_policy_body(body)
-                self.rejected("Published policy differs")
+        for beacon in (CLOUDFLARE_POLICY_BEACON, CLOUDFLARE_POLICY_BEACON_20261021):
+            raw = source.replace(b"</body>", beacon + b"</body>")
+            cases = {
+                "policy text": raw.replace(b">Policy<", b">Changed policy<"),
+                "script source": raw.replace(b"static.cloudflareinsights.com", b"example.com"),
+                "site token": raw.replace(b"b5f02d80056544669aeda735a930efbe", b"a5f02d80056544669aeda735a930efbe"),
+                "SRI": raw.replace(b"sha512-", b"sha512-X"),
+                "vendor version": raw.replace(b"beacon.min.js/v", b"beacon.min.js/vunknown"),
+                "data version": raw.replace(b"2024.11.0", b"2024.11.1"),
+                "extra script": raw.replace(b"</body>", b"<script>alert(1)</script></body>"),
+                "duplicate beacon": raw.replace(b"</body>", beacon + b"</body>"),
+                "moved beacon": beacon + source,
+                "whitespace": raw + b" ",
+            }
+            for name, body in cases.items():
+                with self.subTest(beacon=hashlib.sha256(beacon).hexdigest(), change=name):
+                    self.set_public_policy_body(body)
+                    self.rejected("Published policy differs")
 
     def test_known_beacon_does_not_allow_stale_raw_body_pin(self):
         source = (self.root / "web/native/privacy.html").read_bytes()

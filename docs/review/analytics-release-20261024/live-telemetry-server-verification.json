@@ -1,0 +1,61 @@
+{
+  "utc": "2026-10-24T23:55:55.684596+00:00",
+  "build_id": "web-20261024-55941c393525",
+  "matched_event_count": 7,
+  "basic_without_install_id": 4,
+  "retention_with_install_id": 3,
+  "query_scope": "Only seven browser verification event IDs; read-only SELECT",
+  "server_rows": [
+    {
+      "event_id": "24f4d156-08ef-47df-a9ef-5b3cd5e5f185",
+      "event": "app_open",
+      "consent": "retention",
+      "has_install_id": 1,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "4c0ca5b7-32e8-4862-b6bd-bfe5a6fd237f",
+      "event": "session_start",
+      "consent": "anonymous",
+      "has_install_id": 0,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "70aca744-0227-418e-bca8-0a20b0be1058",
+      "event": "session_start",
+      "consent": "retention",
+      "has_install_id": 1,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "8ca182eb-f6c5-4b08-8e20-8e75ebae123b",
+      "event": "menu_ready",
+      "consent": "retention",
+      "has_install_id": 1,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "adf95fd0-f735-4148-b174-70b775fc647e",
+      "event": "menu_ready",
+      "consent": "anonymous",
+      "has_install_id": 0,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "c9ea64c8-0409-42ea-a76f-352c7aecf617",
+      "event": "app_open",
+      "consent": "anonymous",
+      "has_install_id": 0,
+      "build": "web-20261024-55941c393525"
+    },
+    {
+      "event_id": "fc8cee08-95f1-4a7e-af6d-f1b3ad6ba792",
+      "event": "load_start",
+      "consent": "anonymous",
+      "has_install_id": 0,
+      "build": "web-20261024-55941c393525"
+    }
+  ],
+  "status": "verified",
+  "test_events": "Real browser QA interactions retained under normal expiry; exclude these event IDs from product analysis."
+}

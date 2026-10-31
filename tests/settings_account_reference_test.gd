@@ -4,6 +4,9 @@ extends Node
 
 class SettingsFixture:
 	extends "res://scripts/ui/settings_premium.gd"
+	var analytics_available := true
+	func _analytics_available() -> bool:
+		return analytics_available
 	func _ready() -> void:
 		_build()
 
@@ -18,6 +21,9 @@ var _failures := 0
 
 
 func _ready() -> void:
+	var actual_settings := preload("res://scenes/menus/settings.tscn").instantiate()
+	_check(actual_settings.get_script() == preload("res://scripts/ui/settings_premium.gd"), "production settings scene uses tested premium implementation")
+	actual_settings.free()
 	LeaderboardClient.force_available = true
 	LeaderboardClient.set_process(false)
 	var saved := SaveManager.data.duplicate(true)
@@ -67,6 +73,24 @@ func _check_pages(dimensions: Vector2i) -> void:
 		_check(settings.find_child("SettingsSection_%s" % id, true, false) != null, "category %s reachable" % id)
 	settings._active = "online"
 	settings._rebuild()
+	await _settle()
+	var analytics := settings.find_child("Settings_online_analytics", true, false) as BoxContainer
+	_check(analytics != null and analytics.get_child_count() == 3, "actual premium Account exposes three analytics choices")
+	var analytics_scroll := settings.find_child("SettingsContentScroll", true, false) as ScrollContainer
+	_check(analytics_scroll.is_ancestor_of(analytics) and analytics_scroll.follow_focus, "analytics choices stay in focus-following scroll")
+	for choice: String in ["off", "anonymous", "retention"]:
+		var button := analytics.get_node("AnalyticsChoice_" + choice) as Button
+		button.pressed.emit()
+		_check(SettingsManager.get_setting("online", "analytics") == choice and button.button_pressed, "analytics choice writes and selects " + choice)
+		var minimum_height := float(settings._phone_font(48)) if dimensions.y > dimensions.x else 44.0
+		_check(button.size.y >= minimum_height and button.get_global_rect().position.x >= analytics_scroll.get_global_rect().position.x - 1.0 and button.get_global_rect().end.x <= analytics_scroll.get_global_rect().end.x + 1.0, "analytics touch target fits content width " + choice)
+	SettingsManager.set_setting("online", "analytics", "off")
+	_check((analytics.get_node("AnalyticsChoice_off") as Button).button_pressed, "external consent change updates visible premium choice")
+	settings.analytics_available = false
+	settings._rebuild()
+	_check(settings.find_child("SettingsAnalyticsCard", true, false) == null, "unavailable native analytics choice stays hidden")
+	settings.analytics_available = true
+	settings._rebuild()
 	var deletion := settings._deletion
 	deletion.open_confirmation()
 	settings._rebuild()
@@ -102,6 +126,25 @@ func _check_pages(dimensions: Vector2i) -> void:
 				var glyph_width := item.get_theme_font("font").get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, item.get_theme_font_size("font_size")).x
 				_check(glyph_width <= item.size.x + 1, "complete statistic caption/value " + item.text)
 	var before_name := LeaderboardClient.player_display_name()
+	var name_action := menu.find_child("AccountChangeName", true, false) as Button
+	_check(name_action.disabled and name_action.text == "GENERATED NAME" and name_action.tooltip_text.contains("Sign in"), "guest name action honestly describes generated identity")
+	menu._show_name_prompt()
+	_check(menu._name_prompt == null, "programmatic guest editor open refused")
+	var guest_prompt := preload("res://scripts/ui/account_name_prompt.gd").new()
+	viewport.add_child(guest_prompt)
+	await _settle()
+	var guest_saved: Array[bool] = []
+	guest_prompt.name_saved.connect(func() -> void: guest_saved.append(true))
+	guest_prompt._edit.text = "Ignored Guest Alias"
+	guest_prompt._submit()
+	_check(guest_saved.is_empty() and guest_prompt._save.disabled and not guest_prompt._edit.editable and guest_prompt._error.text.contains("generated automatically"), "shared prompt refuses guest submission without false success")
+	_check(LeaderboardClient.player_display_name() == before_name, "guest refusal preserves generated identity")
+	guest_prompt.free()
+	LeaderboardClient.signed_in = true
+	LeaderboardClient._auth_owner_id = "fixture-name-editor"
+	menu._refresh_account_copy()
+	_check(not name_action.disabled and name_action.text == "CHANGE NAME", "signed-in name action retained")
+	before_name = LeaderboardClient.player_display_name()
 	(menu.find_child("AccountChangeName", true, false) as Button).pressed.emit()
 	await _settle()
 	var prompt := menu._name_prompt
@@ -109,6 +152,8 @@ func _check_pages(dimensions: Vector2i) -> void:
 	var edit := prompt.find_child("PlayerNameInput", true, false) as LineEdit
 	var save := prompt.find_child("SavePlayerName", true, false) as Button
 	_check(edit.max_length == 20 and edit.text == before_name, "name editor starts from chosen handle")
+	_check(edit.virtual_keyboard_enabled and edit.virtual_keyboard_type == LineEdit.KEYBOARD_TYPE_DEFAULT,
+		"name field requests standard touchscreen keyboard")
 	edit.text = "!"
 	save.pressed.emit()
 	_check(not prompt._busy and LeaderboardClient.player_display_name() == before_name, "invalid name cannot mutate profile")
@@ -121,6 +166,10 @@ func _check_pages(dimensions: Vector2i) -> void:
 	await _settle()
 	_check(menu._name_prompt == null and menu._premium_overlay != null, "back dismisses editor without leaving account")
 	_check(LeaderboardClient.player_display_name() == before_name, "cancel leaves name unchanged")
+	LeaderboardClient.signed_in = false
+	LeaderboardClient._auth_owner_id = ""
+	menu._refresh_account_copy()
+	_check(name_action.disabled and name_action.text == "GENERATED NAME", "signout restores generated-name action")
 	if dimensions.x < dimensions.y:
 		var journal := menu.find_child("AccountJournalStats",true,false) as PanelContainer
 		for cell: Node in journal.get_child(0).get_children():

@@ -1,0 +1,15 @@
+{
+  "commit": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "runtime": "1981bc85b58a0c14c433ac1997fa6ea2689992048b7eaea4cb0a97909700382f",
+  "workflows": [],
+  "required_remote_ci": false,
+  "hook": "git lfs pre-push remains enabled",
+  "local_checks": "Full required runtime groups closed across retained full-suite, remaining-gate and final13 receipts; backend171/localD152/web21, helper679 with affected rechecks, design20, strict actual-PCK art, production import/export,134acceptedframes, whitespace pass.",
+  "unverified_release_gates": [
+    "Rendered privacy notices owner review",
+    "Normal production-browser smoke after immutable staging",
+    "Public disclosures and analytics activation",
+    "Native signed artifacts/device/store review"
+  ],
+  "scope": "Source fast-forward only; separate pending release gates do not claim live client acceptance."
+}

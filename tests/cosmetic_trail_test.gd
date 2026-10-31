@@ -15,7 +15,7 @@ class RetryGame:
 
 class RetryTrack:
 	extends RunnerTrack
-	func reset(_seed: int, _density: float = -1.0) -> void: pass
+	func reset(_seed: int, _density: float = -1.0, _daily_context: Dictionary = {}) -> void: pass
 
 class RetryMissions:
 	extends RunnerMissions
@@ -111,6 +111,8 @@ func _movement_case(id: String, quality: String) -> void:
 		and player.distance > 20000.0 and trail.global_position.z < -19999.0 and trail.emitting,
 		label + "emitter follows real player after long-distance world translation")
 	var ground_y := trail.global_position.y
+	# Real action checks begin after the disabled-input/countdown segment.
+	player.set_input_enabled(true)
 	player.jump()
 	for frame: int in 18:
 		player.tick(1.0 / 60.0, RunnerConfig.MAX_SPEED)
@@ -119,7 +121,6 @@ func _movement_case(id: String, quality: String) -> void:
 		label + "accepted jump lifts source while previous particles remain world-space")
 	for frame: int in 60:
 		player.tick(1.0 / 60.0, RunnerConfig.MAX_SPEED)
-	player.set_input_enabled(true)
 	player.slide()
 	player.tick(1.0 / 60.0, RunnerConfig.START_SPEED)
 	_check(player.state == RunnerPlayer.State.SLIDE and trail.emitting,

@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "assets": {
+    "03d79052d2217d174c6c6e6f7aa73784b043acb55a69e85b576adbad438d2198": {
+      "sha256": "3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50",
+      "md5": "0244a200f432d8ecb1909332182ebf92",
+      "bytes": 3485931,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-menu.png",
+      "kind": "screenshot",
+      "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+      "remote_name": "phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "ad837742-2273-4758-aa01-61a1a4e62339",
+        "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+        "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+        "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+        "363ab071-d270-4102-a205-1aa5f1efc973"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 3485931,
+          "sha256": "3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50"
+        }
+      ],
+      "id": "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+      "observation": {
+        "id": "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+        "state": "COMPLETE",
+        "source_md5": "0244a200f432d8ecb1909332182ebf92",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896916
+      }
+    },
+    "aad8012e48bce19acc92d2cd93a0f3dd246350638c581baee1a9a1d77065861e": {
+      "sha256": "45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88",
+      "md5": "d4d851dc5097a6e7e3b39534f9cbddea",
+      "bytes": 3048463,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-customize.png",
+      "kind": "screenshot",
+      "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+      "remote_name": "phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "ad837742-2273-4758-aa01-61a1a4e62339",
+        "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+        "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+        "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+        "363ab071-d270-4102-a205-1aa5f1efc973",
+        "6dc00019-668c-85b0-8009-6e4bc934b4c8"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 3048463,
+          "sha256": "45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88"
+        }
+      ],
+      "id": "c0c00019-668c-85b0-8004-094589fcc871",
+      "observation": {
+        "id": "c0c00019-668c-85b0-8004-094589fcc871",
+        "state": "COMPLETE",
+        "source_md5": "d4d851dc5097a6e7e3b39534f9cbddea",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896917
+      }
+    },
+    "b2784166d91dde382dd2a1ba62fabe96ee3db39e0ad6f5745b51ebae5cb1c50d": {
+      "sha256": "daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7",
+      "md5": "0c36ea1607c83679c4497a5a06e401ee",
+      "bytes": 3478335,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-missions.png",
+      "kind": "screenshot",
+      "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+      "remote_name": "phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "ad837742-2273-4758-aa01-61a1a4e62339",
+        "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+        "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+        "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+        "363ab071-d270-4102-a205-1aa5f1efc973",
+        "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+        "c0c00019-668c-85b0-8004-094589fcc871"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 3478335,
+          "sha256": "daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7"
+        }
+      ],
+      "id": "87800019-668c-85b0-802d-0c9de1b1003c",
+      "observation": {
+        "id": "87800019-668c-85b0-802d-0c9de1b1003c",
+        "state": "COMPLETE",
+        "source_md5": "0c36ea1607c83679c4497a5a06e401ee",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896917
+      }
+    },
+    "0443bdb18456b6ae8a0850ffc18a643bfe7f68ba94c609e101fdf5def4e18b00": {
+      "sha256": "4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8",
+      "md5": "8e5ad85277732a18afb1320cea4f478e",
+      "bytes": 5140163,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-menu.png",
+      "kind": "screenshot",
+      "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+      "remote_name": "ipad-menu-4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "892406e3-9687-4c6d-b958-955b274fa0cc",
+        "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+        "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+        "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+        "a747d7a2-8b57-4df0-bebd-b345d9be3aab"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 5140163,
+          "sha256": "4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8"
+        }
+      ],
+      "id": "e8800019-668c-85b0-8012-34888614d008",
+      "observation": {
+        "id": "e8800019-668c-85b0-8012-34888614d008",
+        "state": "COMPLETE",
+        "source_md5": "8e5ad85277732a18afb1320cea4f478e",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896917
+      }
+    },
+    "5fd4721ac5203238b3bfac80f14e78bf32857fb6d5706f7749382146675443a0": {
+      "sha256": "d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90",
+      "md5": "d94ed6be686f34a80d42e9fe965a19a9",
+      "bytes": 4218881,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-customize.png",
+      "kind": "screenshot",
+      "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+      "remote_name": "ipad-customize-d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "892406e3-9687-4c6d-b958-955b274fa0cc",
+        "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+        "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+        "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+        "a747d7a2-8b57-4df0-bebd-b345d9be3aab",
+        "e8800019-668c-85b0-8012-34888614d008"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4218881,
+          "sha256": "d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90"
+        }
+      ],
+      "id": "66c00019-668c-85b0-8030-6c843d858619",
+      "observation": {
+        "id": "66c00019-668c-85b0-8030-6c843d858619",
+        "state": "COMPLETE",
+        "source_md5": "d94ed6be686f34a80d42e9fe965a19a9",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896918
+      }
+    },
+    "ce46321fe3084a200cb499a07a74077deb436f991ae365f1cc5ee8ded477ec64": {
+      "sha256": "0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc",
+      "md5": "587bfb6a4a25ea2cef010bb780cb780f",
+      "bytes": 4975140,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-missions.png",
+      "kind": "screenshot",
+      "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+      "remote_name": "ipad-missions-0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "892406e3-9687-4c6d-b958-955b274fa0cc",
+        "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+        "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+        "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+        "a747d7a2-8b57-4df0-bebd-b345d9be3aab",
+        "e8800019-668c-85b0-8012-34888614d008",
+        "66c00019-668c-85b0-8030-6c843d858619"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4975140,
+          "sha256": "0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc"
+        }
+      ],
+      "id": "ea800019-668c-85b0-8014-2f446885c0d4",
+      "observation": {
+        "id": "ea800019-668c-85b0-8014-2f446885c0d4",
+        "state": "COMPLETE",
+        "source_md5": "587bfb6a4a25ea2cef010bb780cb780f",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896918
+      }
+    },
+    "043b6d0c67d707d1407bd6566defe1f5fe3898b95d03358a97daa34349f9c272": {
+      "sha256": "15c85e81a82653c1ba96311cf5dbb5f9bbac4b36203ef49371e6214f9edbe850",
+      "md5": "199873fc520ab184c8704e1ab8131da7",
+      "bytes": 3106421,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-menu.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-outer-menu-15c85e81a82653c1ba96311cf5dbb5f9bbac4b36203ef49371e6214f9edbe850.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 3106421,
+          "sha256": "15c85e81a82653c1ba96311cf5dbb5f9bbac4b36203ef49371e6214f9edbe850"
+        }
+      ],
+      "id": "93400019-668c-85b0-8007-c67bc83cd667",
+      "observation": {
+        "id": "93400019-668c-85b0-8007-c67bc83cd667",
+        "state": "COMPLETE",
+        "source_md5": "199873fc520ab184c8704e1ab8131da7",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896918
+      }
+    },
+    "2159a08bbbfc7f0821f841bd509b0426405115d441efa3e66e33f93e2e1748d6": {
+      "sha256": "49d53213840d9d3a836f4f606740725014149c18b8352a07d5f8ff6d582e3524",
+      "md5": "a690cf0a2bc0a09b70e45701c402e83a",
+      "bytes": 2648725,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-customize.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-outer-customize-49d53213840d9d3a836f4f606740725014149c18b8352a07d5f8ff6d582e3524.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 2648725,
+          "sha256": "49d53213840d9d3a836f4f606740725014149c18b8352a07d5f8ff6d582e3524"
+        }
+      ],
+      "id": "c7000019-668c-85b0-8018-062c7a292079",
+      "observation": {
+        "id": "c7000019-668c-85b0-8018-062c7a292079",
+        "state": "COMPLETE",
+        "source_md5": "a690cf0a2bc0a09b70e45701c402e83a",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896919
+      }
+    },
+    "a59e2092ca8656b7d9114c6f9d73042dc371423d6920c02384a74fcd171061db": {
+      "sha256": "840222bf9a0c838cfdc789b9324dc5226db3dd736a364d5f47721b94358e0587",
+      "md5": "1ada785a8a62a7260af38fa94ea861c1",
+      "bytes": 3052472,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-missions.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-outer-missions-840222bf9a0c838cfdc789b9324dc5226db3dd736a364d5f47721b94358e0587.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 3052472,
+          "sha256": "840222bf9a0c838cfdc789b9324dc5226db3dd736a364d5f47721b94358e0587"
+        }
+      ],
+      "id": "9e800019-668c-85b0-8013-4d537c43121e",
+      "observation": {
+        "id": "9e800019-668c-85b0-8013-4d537c43121e",
+        "state": "COMPLETE",
+        "source_md5": "1ada785a8a62a7260af38fa94ea861c1",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896919
+      }
+    },
+    "0fce6757c6e7ef667ef77487e7d02ebb297968b03d49dca93d894fa061213c38": {
+      "sha256": "5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d",
+      "md5": "d786ddb3adcc32e8300898a96fe3d1d8",
+      "bytes": 5284324,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-menu.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-inner-menu-5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079",
+        "9e800019-668c-85b0-8013-4d537c43121e"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 5242880,
+          "sha256": "b46918edcbf1d2f6d44c3d766dde80d9088d721e195cfab3029e3134b160c85b"
+        },
+        {
+          "offset": 5242880,
+          "length": 41444,
+          "sha256": "5edb5dd1760f2b8975354b9dce260c7ec0f63987567ce2447052083b06d93697"
+        }
+      ],
+      "id": "f8000019-668c-85b0-8030-77912c7304c8",
+      "observation": {
+        "id": "f8000019-668c-85b0-8030-77912c7304c8",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896919
+      }
+    },
+    "203c819111e2c87e5d1697b7fcf5cea06ad52e95dd04e3e893706bf76dbee606": {
+      "sha256": "186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627",
+      "md5": "792b6a523b52571011316d4ef9ae3396",
+      "bytes": 4356539,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-customize.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-inner-customize-186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079",
+        "9e800019-668c-85b0-8013-4d537c43121e",
+        "f8000019-668c-85b0-8030-77912c7304c8"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4356539,
+          "sha256": "186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627"
+        }
+      ],
+      "id": "d8c00019-668c-85b0-8019-834988754ccb",
+      "observation": {
+        "id": "d8c00019-668c-85b0-8019-834988754ccb",
+        "state": "COMPLETE",
+        "source_md5": "792b6a523b52571011316d4ef9ae3396",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896920
+      }
+    },
+    "0d71b0ca8bd14810156a3429b37e0f8c0727e68a46153a5eb87ceedc61d146a7": {
+      "sha256": "9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94",
+      "md5": "074a17d639738b1c7591c0227ea960de",
+      "bytes": 5169720,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-missions.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-inner-missions-9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079",
+        "9e800019-668c-85b0-8013-4d537c43121e",
+        "f8000019-668c-85b0-8030-77912c7304c8",
+        "d8c00019-668c-85b0-8019-834988754ccb"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 5169720,
+          "sha256": "9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94"
+        }
+      ],
+      "id": "46000019-668c-85b0-8001-5e643fa842fc",
+      "observation": {
+        "id": "46000019-668c-85b0-8001-5e643fa842fc",
+        "state": "COMPLETE",
+        "source_md5": "074a17d639738b1c7591c0227ea960de",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896920
+      }
+    },
+    "37718169e176aa43a0e1b0e4e7bcab511feb92798b0ca6c29dd66a4eb695f64d": {
+      "sha256": "eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7",
+      "md5": "80d342e8eeb180fea918df4b04d29884",
+      "bytes": 2868436,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-gameplay.png",
+      "kind": "screenshot",
+      "set_id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+      "remote_name": "phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "ad837742-2273-4758-aa01-61a1a4e62339",
+        "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+        "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+        "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+        "363ab071-d270-4102-a205-1aa5f1efc973",
+        "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+        "c0c00019-668c-85b0-8004-094589fcc871",
+        "87800019-668c-85b0-802d-0c9de1b1003c"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 2868436,
+          "sha256": "eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7"
+        }
+      ],
+      "id": "63800019-668c-85b0-8010-cfd6694165f4",
+      "observation": {
+        "id": "63800019-668c-85b0-8010-cfd6694165f4",
+        "state": "COMPLETE",
+        "source_md5": "80d342e8eeb180fea918df4b04d29884",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896920
+      }
+    },
+    "c9b5fe1ef46e77d654808c955c555714a088ebdf790675211c9dfb16b564910e": {
+      "sha256": "a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1",
+      "md5": "9adabcbf84d04dc34048e722369d3d6d",
+      "bytes": 4672973,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-gameplay.png",
+      "kind": "screenshot",
+      "set_id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+      "remote_name": "ipad-gameplay-a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "892406e3-9687-4c6d-b958-955b274fa0cc",
+        "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+        "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+        "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+        "a747d7a2-8b57-4df0-bebd-b345d9be3aab",
+        "e8800019-668c-85b0-8012-34888614d008",
+        "66c00019-668c-85b0-8030-6c843d858619",
+        "ea800019-668c-85b0-8014-2f446885c0d4"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4672973,
+          "sha256": "a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1"
+        }
+      ],
+      "id": "78000019-668c-85b0-8006-d326c1ee0349",
+      "observation": {
+        "id": "78000019-668c-85b0-8006-d326c1ee0349",
+        "state": "COMPLETE",
+        "source_md5": "9adabcbf84d04dc34048e722369d3d6d",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896921
+      }
+    },
+    "a0e2fbfca4fd316c53f4a7309122dbe954e2d60d45bdba9b5c88981957cedd3c": {
+      "sha256": "fe542a651cf0163e087ad5f84d2e5be3c84ba71caba1f1ba5d790c326b85dcde",
+      "md5": "679929260df90861e7d0c06124783fe8",
+      "bytes": 2641056,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-gameplay.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-outer-gameplay-fe542a651cf0163e087ad5f84d2e5be3c84ba71caba1f1ba5d790c326b85dcde.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079",
+        "9e800019-668c-85b0-8013-4d537c43121e",
+        "f8000019-668c-85b0-8030-77912c7304c8",
+        "d8c00019-668c-85b0-8019-834988754ccb",
+        "46000019-668c-85b0-8001-5e643fa842fc"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 2641056,
+          "sha256": "fe542a651cf0163e087ad5f84d2e5be3c84ba71caba1f1ba5d790c326b85dcde"
+        }
+      ],
+      "id": "74c00019-668c-85b0-8009-4e0a71d4251b",
+      "observation": {
+        "id": "74c00019-668c-85b0-8009-4e0a71d4251b",
+        "state": "COMPLETE",
+        "source_md5": "679929260df90861e7d0c06124783fe8",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896921
+      }
+    },
+    "93922bc51e6d5c2b3f73c00f8689e7424d499a89d385b35c8aef7ad700f395ae": {
+      "sha256": "c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7",
+      "md5": "c7398fecc8fa4ac7456e76a75deca2dd",
+      "bytes": 4785097,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-gameplay.png",
+      "kind": "screenshot",
+      "set_id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+      "remote_name": "duo-inner-gameplay-c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7.png",
+      "mime_type": "image/png",
+      "preview_frame_time_code": null,
+      "resource": "appScreenshots",
+      "phase": "committed",
+      "before_ids": [
+        "93400019-668c-85b0-8007-c67bc83cd667",
+        "c7000019-668c-85b0-8018-062c7a292079",
+        "9e800019-668c-85b0-8013-4d537c43121e",
+        "f8000019-668c-85b0-8030-77912c7304c8",
+        "d8c00019-668c-85b0-8019-834988754ccb",
+        "46000019-668c-85b0-8001-5e643fa842fc",
+        "74c00019-668c-85b0-8009-4e0a71d4251b"
+      ],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 4785097,
+          "sha256": "c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7"
+        }
+      ],
+      "id": "c5000019-668c-85b0-802a-997e970a249a",
+      "observation": {
+        "id": "c5000019-668c-85b0-802a-997e970a249a",
+        "state": "COMPLETE",
+        "source_md5": "c7398fecc8fa4ac7456e76a75deca2dd",
+        "video_state": null,
+        "error_codes": [],
+        "observed_at": 1792896921
+      }
+    }
+  },
+  "orders": {}
+}

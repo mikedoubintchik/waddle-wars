@@ -64,7 +64,17 @@ func _ready() -> void:
 			check(form._message.get_global_rect().position.x <= maxf(dimensions.x * 0.058, safe.position.x) + 1.0,
 				"phone input uses larger of reference padding and safe inset, never their sum")
 		check(form._send.get_global_rect().grow(1.0).encloses(form._send_caption.get_global_rect()) and form._send.get_global_rect().grow(1.0).encloses(form._send_picture.get_global_rect()), "enlarged send icon and caption fit the native action")
-		check(form._count.get_theme_font("font") == UITheme.ui_font(), "character count uses quiet body typography")
+		# Approved rollout reference uses the same blue Lilita caption role as
+		# the field labels; Atkinson remains the entered-text/body role.
+		check(form._count.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+			and form._count.get_theme_color("font_color") == Color("126d9d"),
+			"character count uses approved blue display caption")
+		var count_output_scale := (360.0 if dimensions.y > dimensions.x else 1280.0) / dimensions.x
+		check(form._count.get_theme_font_size("font_size") * count_output_scale >= (16.0 if dimensions.y > dimensions.x else 14.0),
+			"character count remains readable at phone/desktop reference output")
+		check(visible_form.get_global_rect().grow(1.0).encloses(form._count.get_global_rect())
+			and form._count.get_visible_line_count() == form._count.get_line_count(),
+			"complete character count stays inside visible form")
 		for i in form._types.size():
 			var button: Button = form._types[i]
 			var picture: TextureRect = form._type_pictures[i]

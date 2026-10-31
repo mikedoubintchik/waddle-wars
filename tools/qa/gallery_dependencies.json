@@ -214,6 +214,42 @@
         "*"
       ],
       "reason": "Shared styling, layout, persisted state, routing or exported runtime configuration"
+    },
+    {
+      "paths": [
+        "scripts/ui/guidance_art.gd",
+        "assets/art/ui/guidance/*",
+        "scripts/ui/guidance_art.gd.uid"
+      ],
+      "routes": [
+        "controls",
+        "group:run",
+        "main_menu",
+        "base_camp",
+        "missions",
+        "account",
+        "account_name",
+        "signin"
+      ],
+      "reason": "Authored gestures consumed by controls_menu.gd, runner_hud.gd and main_menu_premium.gd; UID follows same resource consumers (2026-10-22)"
+    },
+    {
+      "paths": [
+        "scripts/shaders/runner_powder_flow.gdshader",
+        "scripts/shaders/runner_powder_flow.gdshader.uid"
+      ],
+      "routes": [
+        "group:run"
+      ],
+      "reason": "Only consumer runner_chaser.gd uses avalanche powder shader by resource path (2026-10-22)"
+    },
+    {
+      "paths": [
+        "data/art/release_scope.json"
+      ],
+      "routes": [],
+      "guard_hash_only": "d997a9a63b1e13fa2347c6e850a56f547f219329b5d41966bd924494a6676ced",
+      "reason": "Reviewed export-only exclusion contract: only valid source-hash pin refreshes are nonvisual; any structural/exclusion change or stale source pin remains full-catalogue fallback. Pack/release validation remains mandatory."
     }
   ]
 }

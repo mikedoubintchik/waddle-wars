@@ -1,0 +1,14 @@
+{
+  "state": "passed",
+  "checks": [
+    "guest registration201",
+    "authenticated best-score200",
+    "public ranking +ownrank200",
+    "guest removal200",
+    "empty board restored200"
+  ],
+  "synthetic_data_environment": "staging only",
+  "synthetic_guest_removed": true,
+  "production_test_writes": false,
+  "no_credentials_logged": true
+}

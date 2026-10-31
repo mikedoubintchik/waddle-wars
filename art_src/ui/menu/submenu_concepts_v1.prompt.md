@@ -146,4 +146,3 @@ Constraints: no fabricated person names or affiliations, no dark glass panel, no
 - Account image shows guest state only; signed-in and error states need separate live UI.
 - Credits image contains placeholder bars, not actual people or license text.
 - Generate separated clean background and icon assets before integration; build buttons, labels and scrolling with real UI nodes.
-

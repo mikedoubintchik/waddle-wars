@@ -1,0 +1,30 @@
+{
+  "status": "local_complete_publication_pending",
+  "build_id": "web-20261024-55941c393525",
+  "runtime_fingerprint": "1981bc85b58a0c14c433ac1997fa6ea2689992048b7eaea4cb0a97909700382f",
+  "production_pck_sha256": "99d68f95095f92fb17241c68b16fbe70c4384973b93da810e591bdd4ce35ec29",
+  "gallery": {
+    "pages": 67,
+    "accepted_fresh_frames": 134,
+    "pending": 0,
+    "qa_export_source_fingerprint": "580eacd8b0085424e69939d508fd3ef54a075ffce3e23377dfeae923493dba91",
+    "metadata_validated": true
+  },
+  "checks": {
+    "final_runtime_fixtures": 13,
+    "explicit_final_assertions": 2554,
+    "skips": 0,
+    "strict_actual_pck_art": true,
+    "design_system_tests": 20,
+    "whitespace": true
+  },
+  "prior_passing_checks": "See release-helper-receipt.json, backend-local-tests.json, local-d1.json and final-local-gates.json; unaffected passing checks not repeated.",
+  "limitations": [
+    "Browser simulation only; native binary/device/store gates separate.",
+    "Dusk diagnostic retains existing incomplete coverage; no hitch claim.",
+    "Small Credits gutter and partial next-card sliver retained as nonblocking.",
+    "Privacy rendered appearance awaiting owner review after browser file-protocol policy block.",
+    "No client publication, analytics activation or remote source merge yet."
+  ],
+  "remote_ci": "No active workflow or required main protection rule; no remote CI requested."
+}

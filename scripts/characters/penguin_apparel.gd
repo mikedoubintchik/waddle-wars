@@ -5,8 +5,10 @@ extends RefCounted
 
 const IDS := ["hat_beanie", "hat_earwarmers", "hat_headset", "hat_crown", "scarf_red", "scarf_rainbow", "scarf_bowtie", "goggles_ski", "goggles_aviator"]
 static var _recipes: Dictionary = {}
+static var _reviewed_recipes: Dictionary = {}
 static var _materials: Dictionary = {}
 static var _moving_tail_meshes: Dictionary = {}
+static var _knit_texture: ImageTexture
 
 class ScarfTail:
 	extends MeshInstance3D
@@ -19,7 +21,7 @@ class ScarfTail:
 		if not moving:
 			if mesh != rest_mesh:
 				mesh = rest_mesh
-				transform = rest_transform
+			transform = rest_transform
 			return
 		if mesh != moving_mesh:
 			mesh = moving_mesh
@@ -29,16 +31,15 @@ class ScarfTail:
 		rotation = Vector3(0.0, sin(clock*7.5+flutter_phase)*0.018*minf(speed,1.0),
 			sin(clock*6.0+flutter_phase)*0.015*minf(speed,1.0))
 
-static func attach(id: String, head: Node3D, face: Node3D, neck: Node3D) -> Array:
+static func attach(id: String, head: Node3D, face: Node3D, neck: Node3D, reviewed: bool = false) -> Array:
 	var tails: Array = []
 	if not id in IDS: return tails
-	if not _recipes.has(id): _recipes[id] = _build(id)
 	var socket := head if id.begins_with("hat_") else (neck if id.begins_with("scarf_") else face)
 	var root := Node3D.new()
 	root.name = id
 	root.set_meta("apparel_id", id)
 	socket.add_child(root)
-	for part: Dictionary in _recipes[id]:
+	for part: Dictionary in recipe(id, reviewed):
 		var instance := ScarfTail.new() if part.has("moving_mesh") else MeshInstance3D.new()
 		instance.name = part.name
 		instance.set_meta("apparel_no_shadow", true)
@@ -55,6 +56,13 @@ static func attach(id: String, head: Node3D, face: Node3D, neck: Node3D) -> Arra
 			tails.append(instance)
 	return tails
 
+static func recipe(id: String, reviewed: bool = false) -> Array[Dictionary]:
+	if not id in IDS: return []
+	if not _recipes.has(id): _recipes[id] = _build(id)
+	if not reviewed: return _recipes[id]
+	if not _reviewed_recipes.has(id): _reviewed_recipes[id] = _fit_reviewed(id)
+	return _reviewed_recipes[id]
+
 static func _part(name: String, mesh: Mesh, material: Material, position: Vector3 = Vector3.ZERO, scale: Vector3 = Vector3.ONE, rotation: Vector3 = Vector3.ZERO) -> Dictionary:
 	return {"name": name, "mesh": mesh, "material": material,
 		"transform": Transform3D(Basis.from_euler(rotation).scaled(scale), position)}
@@ -68,32 +76,54 @@ static func _mat(key: String, color: Color, metal: float = 0.0, roughness: float
 	_materials[key] = material
 	return material
 
+static func _knit_shade(x: int, y: int) -> float:
+	# Small interlocking chevrons, periodic at every edge. Mipmaps collapse
+	# this restrained weave to a stable fabric tone at runner distance.
+	var row := y % 8
+	var stitch := (x + (2 if (y / 8) % 2 else 0)) % 4
+	var distance := absf(float(stitch - 2)) - float(row % 4) * 0.45
+	return 0.97 + 0.03 * smoothstep(0.0, 0.7, absf(distance))
+
+static func _fabric(material: StandardMaterial3D) -> StandardMaterial3D:
+	material.metallic_specular = 0.12
+	material.roughness = 0.96
+	if _knit_texture == null:
+		var image := Image.create(512, 512, false, Image.FORMAT_RGB8)
+		for y: int in 512:
+			for x: int in 512:
+				var shade := _knit_shade(x, y)
+				image.set_pixel(x, y, Color(shade, shade, shade))
+		image.generate_mipmaps()
+		_knit_texture = ImageTexture.create_from_image(image)
+	material.albedo_texture = _knit_texture
+	return material
+
 static func _rainbow(neck: bool) -> StandardMaterial3D:
 	var key := "rainbow_neck" if neck else "rainbow_tail"
 	if _materials.has(key): return _materials[key]
-	var material := _mat(key, Color.WHITE)
-	var gradient := Gradient.new()
-	gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-	gradient.offsets = PackedFloat32Array([0.0, 0.1667, 0.3333, 0.5, 0.6667, 0.8333])
-	gradient.colors = PackedColorArray([Color("eb4447"), Color("f49334"), Color("f6cc45"), Color("60ad63"), Color("4d8bd2"), Color("9363bc")])
-	var texture := GradientTexture2D.new()
-	texture.width = 64 if neck else 1
-	texture.height = 1 if neck else 64
-	texture.gradient = gradient
-	texture.fill_to = Vector2.RIGHT if neck else Vector2.DOWN
-	material.albedo_texture = texture
+	var material := _fabric(_mat(key, Color.WHITE))
+	var colors := [Color("eb4447"), Color("f49334"), Color("f6cc45"), Color("60ad63"), Color("4d8bd2"), Color("9363bc")]
+	var image := Image.create(512, 512, false, Image.FORMAT_RGB8)
+	for y: int in 512:
+		for x: int in 512:
+			var color: Color = colors[mini(5, (x if neck else y) * 6 / 512)]
+			image.set_pixel(x, y, color * _knit_shade(x, y))
+	image.generate_mipmaps()
+	material.albedo_texture = ImageTexture.create_from_image(image)
 	return material
 
 static func _build(id: String) -> Array[Dictionary]:
 	var parts: Array[Dictionary] = []
 	var color: Color = CosmeticsDB.get_item(id).get("color", Color.WHITE)
 	var cloth := _mat(id, color)
+	if id in ["hat_beanie", "hat_earwarmers", "scarf_red", "scarf_rainbow", "scarf_bowtie"]:
+		cloth = _fabric(cloth)
 	var dark := _mat("padding", Color("202c3a"), 0.0, 0.94)
 	match id:
 		"hat_beanie":
 			parts.append(_part("BeanieDome", _lathe([Vector2(-0.045, 0.207), Vector2(0.0, 0.219), Vector2(0.05, 0.208), Vector2(0.115, 0.172), Vector2(0.17, 0.116), Vector2(0.20, 0.05), Vector2(0.207, 0.0)], 64, 0.002), cloth, Vector3(0, 0, -0.023)))
-			parts.append(_part("BeanieFoldedCuff", _lathe([Vector2(-0.062, 0.193), Vector2(-0.055, 0.223), Vector2(-0.043, 0.233), Vector2(-0.003, 0.233), Vector2(0.011, 0.221), Vector2(0.013, 0.207)], 96, 0.003), _mat("beanie_cuff", color.lightened(0.12)), Vector3(0, 0, -0.023)))
-			parts.append(_part("BeaniePom", _sphere(0.067), _mat("beanie_pom", color.lightened(0.08)), Vector3(0, 0.232, -0.023)))
+			parts.append(_part("BeanieFoldedCuff", _lathe([Vector2(-0.062, 0.193), Vector2(-0.055, 0.223), Vector2(-0.043, 0.233), Vector2(-0.003, 0.233), Vector2(0.011, 0.221), Vector2(0.013, 0.207)], 96, 0.003), _fabric(_mat("beanie_cuff", color.lightened(0.12))), Vector3(0, 0, -0.023)))
+			parts.append(_part("BeaniePom", _sphere(0.067), _fabric(_mat("beanie_pom", color.lightened(0.08))), Vector3(0, 0.232, -0.023)))
 		"hat_earwarmers", "hat_headset":
 			var headset := id == "hat_headset"
 			var arch := PackedVector3Array()
@@ -147,7 +177,7 @@ static func _build(id: String) -> Array[Dictionary]:
 				var outline := PackedVector2Array([Vector2(0.017,0.017),Vector2(0.12,0.068),Vector2(0.158,0.052),Vector2(0.153,-0.054),Vector2(0.12,-0.069),Vector2(0.017,-0.019)])
 				wings.append(_part("", _padded_shape(_mirror(outline,side), 0.026, 0.08), cloth, Vector3(0,-0.018,-0.267)))
 			parts.append(_part("BowtieFabricWings", _merge(wings), cloth))
-			parts.append(_part("BowtieKnot", _sphere(0.041), _mat("bowtie_knot",color.lightened(0.09)), Vector3(0,-0.018,-0.296), Vector3(0.72,1,0.55)))
+			parts.append(_part("BowtieKnot", _sphere(0.041), _fabric(_mat("bowtie_knot",color.lightened(0.09))), Vector3(0,-0.018,-0.296), Vector3(0.72,1,0.55)))
 		"goggles_ski":
 			var strap_path := PackedVector3Array()
 			# Face origin is 0.20m in front of head; band circles the head, not face.
@@ -178,6 +208,79 @@ static func _build(id: String) -> Array[Dictionary]:
 			parts.append(_part("AviatorGoldFrames",_merge(rims),gold))
 			parts.append(_part("AviatorTempleArms",_merge(arms),gold))
 	return parts
+
+static func _fit_reviewed(id: String) -> Array[Dictionary]:
+	# The legacy front-facing renderer keeps its measured recipes. Only this
+	# cached profile fits the reviewed, shallower head and narrower shoulders.
+	var parts: Array[Dictionary] = []
+	for original: Dictionary in _recipes[id]:
+		var part := original.duplicate()
+		var frame: Transform3D = part.transform
+		if id == "hat_beanie":
+			frame.origin.z = 0.005
+			frame.basis = frame.basis.scaled(Vector3(1.0, 1.0, 1.18))
+			if part.name == "BeanieDome":
+				part.mesh = _lathe([Vector2(-0.098,0.217),Vector2(-0.045,0.230),Vector2(0.015,0.218),Vector2(0.08,0.19),Vector2(0.15,0.13),Vector2(0.20,0.05),Vector2(0.207,0.0)],64,0.002)
+			elif part.name == "BeanieFoldedCuff":
+				part.mesh = _lathe([Vector2(-0.106,0.211),Vector2(-0.099,0.237),Vector2(-0.087,0.243),Vector2(-0.035,0.241),Vector2(-0.022,0.227),Vector2(-0.02,0.213)],96,0.003)
+		elif id == "hat_crown":
+			# At the .135 outer rim, the CPU-skinned scalp starts at y=.0498
+			# in this socket. A .046 lower edge seats the full circumference.
+			frame.origin.y += 0.070
+		elif id == "hat_headset":
+			var shell := _mat("reviewed_headset_shell", Color("ee861e"), 0.0, 0.58)
+			var cushion := _mat("reviewed_headset_cushion", Color("151c24"), 0.0, 0.92)
+			cushion.metallic_specular = 0.12
+			if part.name in ["Headband", "EarCups"]:
+				part.material = shell
+			if part.name == "EarCups":
+				var cups: Array[Dictionary] = []
+				for side: int in [-1, 1]:
+					cups.append(_part("", _sphere(0.09), shell, Vector3(side*0.235,-0.104,0.015), Vector3(0.55,0.84,0.80)))
+				part.mesh = _merge(cups)
+			elif part.name == "EarCushions":
+				# The pad extends beyond the smaller orange shell in the cup plane.
+				# Its outer inset shares this mesh, retaining the five-part budget.
+				var pads: Array[Dictionary] = []
+				for side: int in [-1, 1]:
+					pads.append(_part("", _sphere(0.09), cushion, Vector3(side*0.228,-0.104,0.015), Vector3(0.48,1.0,0.94)))
+					pads.append(_part("", _sphere(0.05), cushion, Vector3(side*0.282,-0.104,0.015), Vector3(0.12,1.0,0.95)))
+				part.mesh = _merge(pads)
+				part.material = cushion
+		elif id == "goggles_ski" and part.name == "GoggleFabricStrap":
+			# CPU-skinned source head reaches radius .2165 in this face frame.
+			# A .242 centreline minus .012 thickness leaves >=9mm in game space.
+			var strap_path := PackedVector3Array()
+			for i: int in 65:
+				var angle := TAU * float(i) / 64.0
+				strap_path.append(Vector3(sin(angle)*0.242,0.035,0.175+cos(angle)*0.242))
+			part.mesh = _tube(strap_path,0.012,0.025,8,Vector3.UP)
+			part.material = _fabric(_mat("reviewed_goggle_strap", Color("2b69c9")))
+		elif id in ["scarf_red", "scarf_rainbow"]:
+			if part.name == "ScarfCollar":
+				var collar := TorusMesh.new()
+				collar.inner_radius = 0.187
+				collar.outer_radius = 0.267
+				collar.rings = 48
+				collar.ring_segments = 16
+				part.mesh = collar
+				frame = Transform3D(Basis.from_scale(Vector3(0.92,1.6,1.05)),Vector3(0,0.004,-0.009))
+			else:
+				var side := -1 if part.name == "ScarfTailLeft" else 1
+				part.mesh = _reviewed_scarf_tail(side)
+				part.moving_mesh = part.mesh
+				frame = Transform3D.IDENTITY
+		part.transform = frame
+		parts.append(part)
+	return parts
+
+static func _reviewed_scarf_tail(side: int) -> ArrayMesh:
+	# Ends descend over the back, inside the flipper silhouette. The root meets
+	# the collar; rear clearance follows the unchanged body's measured profile.
+	var path := PackedVector3Array([Vector3(0.15,-0.005,0.244),Vector3(0.164,-0.065,0.325),
+		Vector3(0.182,-0.15,0.40),Vector3(0.191,-0.22,0.431),Vector3(0.20,-0.28,0.446)])
+	for i: int in path.size(): path[i].x *= side
+	return _fringed_tail(path,0.038,0.012)
 
 static func _sphere(radius: float) -> SphereMesh:
 	var mesh := SphereMesh.new()
@@ -213,7 +316,9 @@ static func _lathe(profile: Array[Vector2], segments: int, rib: float = 0.0) -> 
 				var theta := TAU*float(rc.y)/segments
 				var radius := maxf(0.0,profile[rc.x].y + rib*cos(theta*32.0))
 				points.append(Vector3(sin(theta)*radius,profile[rc.x].x,cos(theta)*radius))
-			_quad(surface,points[0],points[1],points[2],points[3],Vector2(float(i)/segments,float(row)/(profile.size()-1)),Vector2(float(i+1)/segments,float(row)/(profile.size()-1)),Vector2(float(i+1)/segments,float(row+1)/(profile.size()-1)),Vector2(float(i)/segments,float(row+1)/(profile.size()-1)))
+			# Godot fronts are clockwise. Outer lathe walls must face away from
+			# the axis; reversed winding previously exposed the scalp through hats.
+			_quad(surface,points[3],points[2],points[1],points[0],Vector2(float(i)/segments,float(row+1)/(profile.size()-1)),Vector2(float(i+1)/segments,float(row+1)/(profile.size()-1)),Vector2(float(i+1)/segments,float(row)/(profile.size()-1)),Vector2(float(i)/segments,float(row)/(profile.size()-1)))
 	return _finish(surface)
 
 static func _tube(path: PackedVector3Array, radius: float, depth: float, segments: int, fixed_axis: Vector3 = Vector3.ZERO) -> ArrayMesh:
@@ -233,12 +338,12 @@ static func _tube(path: PackedVector3Array, radius: float, depth: float, segment
 	for row: int in path.size()-1:
 		for j: int in segments:
 			var next := (j+1)%segments
-			_quad(surface,rings[row][j],rings[row][next],rings[row+1][next],rings[row+1][j],Vector2(float(j)/segments,float(row)/(path.size()-1)),Vector2(float(j+1)/segments,float(row)/(path.size()-1)),Vector2(float(j+1)/segments,float(row+1)/(path.size()-1)),Vector2(float(j)/segments,float(row+1)/(path.size()-1)))
+			_quad(surface,rings[row+1][j],rings[row+1][next],rings[row][next],rings[row][j],Vector2(float(j)/segments,float(row+1)/(path.size()-1)),Vector2(float(j+1)/segments,float(row+1)/(path.size()-1)),Vector2(float(j+1)/segments,float(row)/(path.size()-1)),Vector2(float(j)/segments,float(row)/(path.size()-1)))
 	if not path[0].is_equal_approx(path[path.size()-1]):
 		for end: int in [0,path.size()-1]:
 			for j: int in segments:
 				var next := (j+1)%segments
-				var points: Array = [path[end],rings[end][next],rings[end][j]] if end == 0 else [path[end],rings[end][j],rings[end][next]]
+				var points: Array = [path[end],rings[end][j],rings[end][next]] if end == 0 else [path[end],rings[end][next],rings[end][j]]
 				for point: Vector3 in points:
 					surface.set_uv(Vector2(0.5,float(end)/(path.size()-1)))
 					surface.add_vertex(point)
@@ -306,7 +411,12 @@ static func _moving_scarf_tail(side: int) -> Mesh:
 		Vector3(0.317,-0.084,0.252),Vector3(0.319,-0.157,0.343),
 		Vector3(0.307,-0.211,0.414),Vector3(0.285,-0.260,0.461)])
 	for i: int in path.size(): path[i].x *= side
-	var cloth := _tube(path,0.038,0.009,12,Vector3.UP)
+	var combined := _fringed_tail(path,0.038,0.009)
+	_moving_tail_meshes[side] = combined
+	return combined
+
+static func _fringed_tail(path: PackedVector3Array, width: float, thickness: float) -> ArrayMesh:
+	var cloth := _tube(path,width,thickness,12,Vector3.UP)
 	var pieces: Array[Dictionary] = [_part("",cloth,null)]
 	var end := path[path.size()-1]
 	var tangent := (end-path[path.size()-2]).normalized()
@@ -322,9 +432,7 @@ static func _moving_scarf_tail(side: int) -> Mesh:
 		var capped := ArrayMesh.new()
 		capped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		pieces.append(_part("",capped,null))
-	var combined := _merge(pieces)
-	_moving_tail_meshes[side] = combined
-	return combined
+	return _merge(pieces)
 
 static func _crown() -> ArrayMesh:
 	var surface := SurfaceTool.new()
@@ -338,5 +446,5 @@ static func _crown() -> ArrayMesh:
 				corners.append(Vector3(sin(theta)*yr.y,yr.x,cos(theta)*yr.y))
 		for band: int in 4:
 			var next := (band+1)%4
-			_quad(surface,corners[band],corners[4+band],corners[4+next],corners[next],Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN)
+			_quad(surface,corners[next],corners[4+next],corners[4+band],corners[band],Vector2.DOWN,Vector2.ONE,Vector2.RIGHT,Vector2.ZERO)
 	return _finish(surface)

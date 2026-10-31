@@ -1,0 +1,20 @@
+{
+  "state": "four_unique_scenes_verified",
+  "count": 4,
+  "display": "Duo inner2007x2853",
+  "order": [
+    "gameplay",
+    "menu",
+    "customize",
+    "missions"
+  ],
+  "removed_repeated_outer_scene_ids": [
+    "93400019-668c-85b0-8007-c67bc83cd667",
+    "74c00019-668c-85b0-8009-4e0a71d4251b",
+    "c7000019-668c-85b0-8018-062c7a292079",
+    "9e800019-668c-85b0-8013-4d537c43121e"
+  ],
+  "local_outer_originals": "preserved",
+  "reason": "Owner correction: repeating four scenes at two display sizes appears duplicated in sharedDuo slot",
+  "readback_verified": true
+}

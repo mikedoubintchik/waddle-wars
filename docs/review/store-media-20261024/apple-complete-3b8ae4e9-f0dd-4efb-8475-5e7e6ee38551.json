@@ -1,0 +1,238 @@
+{
+  "data": [
+    {
+      "type": "appScreenshots",
+      "id": "892406e3-9687-4c6d-b958-955b274fa0cc",
+      "attributes": {
+        "fileSize": 4516377,
+        "fileName": "apple-ipad-runner_0.png",
+        "sourceFileChecksum": "a707e528e0df1d9e777aa01fb97c78c3",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/B6Kw2B9WI8MetCbB3pZr9g/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource211/v4/3f/5e/49/3f5e4949-2b10-657f-249a-452493b41407/apple-ipad-runner_0.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/892406e3-9687-4c6d-b958-955b274fa0cc"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+      "attributes": {
+        "fileSize": 5483616,
+        "fileName": "apple-ipad-store_menu-2048x2732.png",
+        "sourceFileChecksum": "c96a31f6751119a32e4d3b116176d554",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/VWZw3XJa-wTDzA6RbpdEjg/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource211/v4/25/2d/ef/252def09-a10d-cfcd-2318-ebfdb5723ddd/apple-ipad-store_menu-2048x2732.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/9dfd1267-14ab-4276-a659-fa5fa2a4bdc2"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+      "attributes": {
+        "fileSize": 5353095,
+        "fileName": "apple-ipad-customize-2048x2732.png",
+        "sourceFileChecksum": "24d650147579391053a091970159ebf1",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/J8YKMtg4WvvSsCTrP3Wucw/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/b4/33/64/b433649d-4f74-6a70-39a0-38ec33f2c33e/apple-ipad-customize-2048x2732.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/cae5c6c4-69f0-4d9f-97df-27a70c20e555"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+      "attributes": {
+        "fileSize": 4465954,
+        "fileName": "apple-ipad-results-2048x2732.png",
+        "sourceFileChecksum": "c7df3cb625e7e2dfe578d24545f47589",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Z-N-MJbfVDyC_YzHMq4x1Q/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/a0/d2/a3/a0d2a3b8-d4fa-4de0-8b09-178a9743e7da/apple-ipad-results-2048x2732.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/1fd4118f-9768-440f-b6e9-17c2ce0222ce"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "a747d7a2-8b57-4df0-bebd-b345d9be3aab",
+      "attributes": {
+        "fileSize": 4153299,
+        "fileName": "apple-ipad-achievements-2048x2732.png",
+        "sourceFileChecksum": "5ca8f416507a92cbc3b2e45fe7f75553",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/WEaPuIcwB39C99mBKrvO3A/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource211/v4/a9/f3/a3/a9f3a319-ea16-7f73-28c0-239b9683563b/apple-ipad-achievements-2048x2732.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/a747d7a2-8b57-4df0-bebd-b345d9be3aab"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "e8800019-668c-85b0-8012-34888614d008",
+      "attributes": {
+        "fileSize": 5140163,
+        "fileName": "ipad-menu-4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8.png",
+        "sourceFileChecksum": "8e5ad85277732a18afb1320cea4f478e",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/EwMfkbH5E92_v8Vz9-eCeQ/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/57/b3/6d/57b36d11-6b4f-3d17-311e-cc0e0d67356f/ipad-menu-4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/e8800019-668c-85b0-8012-34888614d008"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "66c00019-668c-85b0-8030-6c843d858619",
+      "attributes": {
+        "fileSize": 4218881,
+        "fileName": "ipad-customize-d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90.png",
+        "sourceFileChecksum": "d94ed6be686f34a80d42e9fe965a19a9",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/LYO07Hh7W2pCBM6bdEeG9g/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/d3/ba/dc/d3badc00-7acd-e56d-10d9-d9540a086667/ipad-customize-d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/66c00019-668c-85b0-8030-6c843d858619"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "ea800019-668c-85b0-8014-2f446885c0d4",
+      "attributes": {
+        "fileSize": 4975140,
+        "fileName": "ipad-missions-0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc.png",
+        "sourceFileChecksum": "587bfb6a4a25ea2cef010bb780cb780f",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/vo96Z-atNLJnngR4iRIaVQ/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource211/v4/ce/cb/9c/cecb9c72-7245-8d97-8ed8-1dba4cff6938/ipad-missions-0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/ea800019-668c-85b0-8014-2f446885c0d4"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "78000019-668c-85b0-8006-d326c1ee0349",
+      "attributes": {
+        "fileSize": 4672973,
+        "fileName": "ipad-gameplay-a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1.png",
+        "sourceFileChecksum": "9adabcbf84d04dc34048e722369d3d6d",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/2iWz7wYAS69p3j6Bp7j5Qw/{w}x{h}bb.{f}",
+          "width": 2048,
+          "height": 2732
+        },
+        "assetToken": "PurpleSource221/v4/6f/b4/50/6fb45001-c8b8-dcdf-06cf-1ecb095638eb/ipad-gameplay-a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1.png",
+        "assetType": "SortedJ320ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/78000019-668c-85b0-8006-d326c1ee0349"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551/appScreenshots"
+  },
+  "meta": {
+    "paging": {
+      "total": 9,
+      "limit": 50
+    }
+  }
+}

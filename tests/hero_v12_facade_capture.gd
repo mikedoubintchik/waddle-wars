@@ -2,6 +2,9 @@ extends "res://tests/hero_penguin_capture.gd"
 ## Reuse the exact existing facade capture, adding bound candidate diagnostics.
 
 var _qa_samples: Array[Dictionary] = []
+const CandidateSession := preload("res://tests/hero_candidate_session.gd")
+var _candidate_session := CandidateSession.new()
+var _candidate_selected := false
 
 
 func _ready() -> void:
@@ -15,6 +18,9 @@ func _ready() -> void:
 	_motion_name = "run"
 	_capture_fps = 60
 	_build_stage()
+	if not _candidate_selected:
+		get_tree().quit(2)
+		return
 	_configure_camera()
 	if not _prepare_motion_clock():
 		get_tree().quit(2)
@@ -26,18 +32,54 @@ func _ready() -> void:
 	get_tree().quit(0 if passed else 1)
 
 
+func _build_stage() -> void:
+	if not _candidate_session.begin():
+		_capture_failed = true
+		return
+	# Candidate stills must use the same facade as motion and actual gameplay.
+	if _motion_name.is_empty() and _cosmetic_config.is_empty():
+		_cosmetic_config["species"] = "emperor"
+	super._build_stage()
+	_candidate_session.restore()
+	var report := _candidate_session.inspect(_facade, _hero)
+	_candidate_selected = report.get("passed", false) == true
+	_capture_failed = not _candidate_selected
+	if not _candidate_selected:
+		get_tree().quit(2)
+
+
+func _exit_tree() -> void:
+	_candidate_session.restore()
+
+
+func _configure_camera() -> void:
+	if _candidate_selected:
+		super._configure_camera()
+
+
+func _capture_pose(output_dir: String, label: String, pose: int,
+		clip: StringName, settle_seconds: float) -> void:
+	if not _candidate_selected or not _candidate_session.inspect(_facade, _hero).get("passed", false):
+		_capture_failed = true
+		return
+	await super._capture_pose(output_dir, label, pose, clip, settle_seconds)
+
+
 func _prepare_motion_clock() -> bool:
 	_qa_samples.clear()
-	return super._prepare_motion_clock()
+	return _candidate_selected and super._prepare_motion_clock()
 
 
 func _step_motion(delta: float) -> void:
 	super._step_motion(delta)
-	if _hero.has_method("qa_motion_snapshot"):
+	if _hero != null and _hero.has_method("qa_motion_snapshot"):
 		_qa_samples.append(_hero.call("qa_motion_snapshot"))
 
 
 func _capture_motion(output_dir: String) -> void:
+	if not _candidate_selected or not _candidate_session.inspect(_facade, _hero).get("passed", false):
+		_capture_failed = true
+		return
 	await super._capture_motion(output_dir)
 	var sequence := output_dir.path_join("hero_penguin_%s_%s_%s%s_%dfps" % [
 		_motion_name, _view_name, _orientation_name, _capture_suffix(), _capture_fps])
@@ -56,7 +98,7 @@ func _capture_motion(output_dir: String) -> void:
 
 
 func _write_qa_report(output: String) -> bool:
-	var report: Dictionary = _hero.call("qa_material_report")
+	var report: Dictionary = _candidate_session.inspect(_facade, _hero)
 	var attached := true
 	var root_identity := true
 	var minimum := INF

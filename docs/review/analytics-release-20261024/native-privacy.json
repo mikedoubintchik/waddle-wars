@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-ANALYTICS-NATIVE-PRIVACY-GATE",
+  "revision": "r1",
+  "status": "implemented_local_helper_checks_pass_native_release_pending",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "base_sha": "572d0702cd7945b8c77d5b6b70cb42219d2cfa6d",
+  "scoped_files_were_clean_at_start": true,
+  "scoped_diff_sha256": "87776156b483e0787fb99b8280e40dc7632fc9f0e36a2b6d40cf9bdaab745966",
+  "files": {
+    "tools/release/native_release.py": "0103df41bbddc8d3be3dd01d1bcf598a07515992eab5d5617b8ae28e8610eb59",
+    "tools/release/verify_ios_artifact.py": "0b8aff4e4d89277518a77e4ea90b9e5eda60985b77c0700a5c6c060b78e96ddc",
+    "tools/release/test_native_release.py": "9fbe7ba09ad946885e9d67de8f2f1821f39aa62c0900b40bf6c484ff6dadaf78",
+    "tools/release/test_ios_artifact.py": "7932f5ad025f53f620bde02924b2a2c319333c6c90bec6372a53202e68fd7513"
+  },
+  "runtime_state": {
+    "project_godot_sha256": "6b8cb7ba12ee7ebedfc3d0619167352275dd23d3a77cac3f61e8dec21d653ad4",
+    "native_analytics_setting_present": false,
+    "native_analytics_enabled": false,
+    "project_settings_changed": false,
+    "engine_build_signing_upload_or_store_actions": false
+  },
+  "changes": [
+    "Read analytics/native_enabled from source project.godot, default false; reject nonliteral booleans, duplicate values and feature-specific overrides.",
+    "When iOS analytics is enabled, generate exactly four collected-data categories with collected=true, linked_to_user=true, used_for_tracking=false, collection_purposes=1.",
+    "Bind prepared receipt native_analytics_enabled to the frozen project setting and exact iOS collected-data preset; preserve absent false legacy receipts.",
+    "Validate the frozen exported app PrivacyInfo.xcprivacy beside the PCK before accepting an archive; require exact category set, Analytics-only purpose, linked true, tracking false, and no tracking domains.",
+    "Require archived privacy-manifest bytes to match frozen export, repeat semantic verification on archive and IPA, and carry the manifest hash plus enabled boolean through signed receipts.",
+    "Existing required-reason API preset masks and actual disk-capacity import/symbol policy remain unchanged; combined enabled-analytics fixture exercises that existing gate.",
+    "Update existing privacy-policy date assertion from October 11 to October 24 to match the coordinator's current source policy."
+  ],
+  "policy": {
+    "native_flag": "analytics/native_enabled",
+    "default": false,
+    "categories": [
+      "NSPrivacyCollectedDataTypeProductInteraction",
+      "NSPrivacyCollectedDataTypeDeviceID",
+      "NSPrivacyCollectedDataTypePerformanceData",
+      "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+    ],
+    "purpose": "NSPrivacyCollectedDataTypePurposeAnalytics",
+    "godot_collection_purposes_mask": 1,
+    "linked": true,
+    "tracking": false,
+    "required_reason_api_policy_changed": false
+  },
+  "primary_source": {
+    "url": "https://github.com/godotengine/godot/blob/a13da4feb/editor/export/editor_export_platform_apple_embedded.cpp",
+    "inspected_via": "Official pinned raw source; no dependencies installed.",
+    "relevant_lines": [
+      "146-153: category spellings",
+      "160-166: Analytics first in purpose array",
+      "361-367: bit mask and preset option names",
+      "658 onward: exported collection plist"
+    ],
+    "observation": "Analytics is purpose index zero, therefore 1 << 0 = 1."
+  },
+  "checks": {
+    "initial_combined_run": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_native_release test_ios_artifact",
+      "run": 105,
+      "success": false,
+      "failed_test_methods": 4,
+      "assertion_failures": 8,
+      "error_subtests": 2,
+      "causes": [
+        "Absent ignored store-media fixtures in three test methods",
+        "One stale mobile privacy-policy date assertion, corrected afterward"
+      ]
+    },
+    "final_available_helper_run": {
+      "command_description": "unittest loader for test_native_release and test_ios_artifact; select every discovered test except the three named unavailable-media checks below",
+      "discovered": 106,
+      "run": 103,
+      "passed": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 2.518,
+      "by_module": {
+        "test_native_release": 37,
+        "test_ios_artifact": 66
+      }
+    },
+    "final_revision_not_run": [
+      "test_native_store_icons_have_platform_specific_png_formats",
+      "test_play_feature_graphic_is_source_bound_rgb_and_unsubmitted",
+      "test_play_screenshot_draft_matches_saved_listing_receipt"
+    ],
+    "unavailable_files": [
+      "tools/release/store_assets/icon-512-v4.png",
+      "tools/release/store_assets/icon-1024-v4.png",
+      "tools/release/store_assets/desktop-phone-current-20261008/avalanche-catch-chrome-941x1672.jpg",
+      "tools/release/store_assets/desktop-phone-current-20261008/menu.png",
+      "tools/release/store_assets/desktop-phone-current-20261008/missions.png",
+      "tools/release/store_assets/desktop-phone-current-20261008/customize.png",
+      "tools/release/store_assets/desktop-phone-current-20261008/play-phone-results-1080x1920.png",
+      "tools/release/store_assets/desktop-phone-current-20261008/play-phone-achievements-1080x1920.png",
+      "tools/release/store_assets/feature_graphic.template.svg",
+      "tools/release/store_assets/feature-graphic-1024x500.png",
+      "tools/release/store_assets/feature-graphic-1024x500-v2.png"
+    ],
+    "new_test_methods": 7,
+    "git_diff_check": {
+      "result": "passed",
+      "scope": "four owned release/test files"
+    },
+    "fixture_limits": "All archive/IPA files and host signing/inspection command results are synthetic fixtures; no real export, signature or native device evidence was produced.",
+    "missing_fixture_dependencies": [
+      {
+        "destination_relative": "tools/release/store_assets/icon-512-v4.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/icon-512-v4.png",
+        "receipt_expected_sha256": "435a6332710feb402164fbefa41ce7e468e810b8a17c2e6c471ca32cba3b5dcf",
+        "exists": true,
+        "retained_source_sha256": "435a6332710feb402164fbefa41ce7e468e810b8a17c2e6c471ca32cba3b5dcf",
+        "bytes": 504267,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/icon-1024-v4.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/icon-1024-v4.png",
+        "receipt_expected_sha256": "cfdd4bc6ee25b478a36ba82ae5239b717f0302911dafc8592a0a65950c30678a",
+        "exists": true,
+        "retained_source_sha256": "cfdd4bc6ee25b478a36ba82ae5239b717f0302911dafc8592a0a65950c30678a",
+        "bytes": 1651906,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/avalanche-catch-chrome-941x1672.jpg",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/avalanche-catch-chrome-941x1672.jpg",
+        "receipt_expected_sha256": "ba085c86a3431968389c35342753615e9cfd34653781dfc3d382cac2dea78119",
+        "exists": true,
+        "retained_source_sha256": "ba085c86a3431968389c35342753615e9cfd34653781dfc3d382cac2dea78119",
+        "bytes": 179176,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/menu.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/menu.png",
+        "receipt_expected_sha256": "06802e9f5ad60082ba7505b1329103072f3a21a4fe70e5a13eb8b16264b56b34",
+        "exists": true,
+        "retained_source_sha256": "06802e9f5ad60082ba7505b1329103072f3a21a4fe70e5a13eb8b16264b56b34",
+        "bytes": 3062441,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/missions.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/missions.png",
+        "receipt_expected_sha256": "15ebba913a10fdf9bbdca34a8fe562f11d37c36156945bca64c5c305fcb412ac",
+        "exists": true,
+        "retained_source_sha256": "15ebba913a10fdf9bbdca34a8fe562f11d37c36156945bca64c5c305fcb412ac",
+        "bytes": 2711847,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/customize.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/customize.png",
+        "receipt_expected_sha256": "9fde166f2563165360d70a47ee65f136e1754e7e5f0f59f72d2f56b1d8362408",
+        "exists": true,
+        "retained_source_sha256": "9fde166f2563165360d70a47ee65f136e1754e7e5f0f59f72d2f56b1d8362408",
+        "bytes": 2920363,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/play-phone-results-1080x1920.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/play-phone-results-1080x1920.png",
+        "receipt_expected_sha256": "4efec7c8afabb8022f83e1f14de934fc1fd9ae7b8ba54051f0e1b1ba5a36ec34",
+        "exists": true,
+        "retained_source_sha256": "4efec7c8afabb8022f83e1f14de934fc1fd9ae7b8ba54051f0e1b1ba5a36ec34",
+        "bytes": 2370867,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/desktop-phone-current-20261008/play-phone-achievements-1080x1920.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/desktop-phone-current-20261008/play-phone-achievements-1080x1920.png",
+        "receipt_expected_sha256": "aed46ce64f3bfbfdbabb821076f146b0ab924eac8c34b4d638d6b8711e0b597f",
+        "exists": true,
+        "retained_source_sha256": "aed46ce64f3bfbfdbabb821076f146b0ab924eac8c34b4d638d6b8711e0b597f",
+        "bytes": 1913327,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/feature_graphic.template.svg",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/feature_graphic.template.svg",
+        "receipt_expected_sha256": "43b339396aba6064c3450433cd876610fa5646d0d1f6ce44747fad5be3114c0a",
+        "exists": true,
+        "retained_source_sha256": "43b339396aba6064c3450433cd876610fa5646d0d1f6ce44747fad5be3114c0a",
+        "bytes": 1477,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/feature-graphic-1024x500.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/feature-graphic-1024x500.png",
+        "receipt_expected_sha256": "5eb7a134fe669e597917d3bd2891d863b00fa478cd6364af79c9f2c19df3bf01",
+        "exists": true,
+        "retained_source_sha256": "5eb7a134fe669e597917d3bd2891d863b00fa478cd6364af79c9f2c19df3bf01",
+        "bytes": 80995,
+        "matches_existing_receipt": true
+      },
+      {
+        "destination_relative": "tools/release/store_assets/feature-graphic-1024x500-v2.png",
+        "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/store_assets/feature-graphic-1024x500-v2.png",
+        "receipt_expected_sha256": null,
+        "exists": true,
+        "retained_source_sha256": "d8c754a6fd566276cb78ff158685682c8bd9687eec204514ec0d7ee27bc2d61a",
+        "bytes": 910757,
+        "matches_existing_receipt": null
+      }
+    ],
+    "complete_helper_gate": "103 passed; 3 pending verified fixture materialization and rerun by coordinator"
+  },
+  "native_gaps": [
+    "Full selected modules are not green because three unchanged store-media tests require retained fixtures unavailable in this checkout; do not use this result as a full pre-push or release gate.",
+    "Real enabled-analytics Godot export must produce this exact manifest, then pass real archive/IPA artifact verification; no export, native compilation or signing was authorized or run here.",
+    "Native analytics remains disabled; native activation, current store disclosures/labels, consent UX and device network behavior need their separately authorized release checks.",
+    "This data-collection declaration change does not approve or weaken required-reason API, signing, store review, physical-device or billing gates."
+  ],
+  "cleanup": {
+    "temporary_test_fixtures": "TemporaryDirectory fixtures removed by unittest cleanup; no owned test process remains.",
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1; no new test bytecode caches requested.",
+    "new_build_outputs": false,
+    "source_and_existing_media_preserved": true,
+    "available_bytes_after": 18793353216,
+    "broad_cleanup": false
+  },
+  "next_step": "Coordinator reviews scoped patch, restores/references required store-media fixtures for the full native suite when appropriate, and keeps real native export/activation as an explicit later gate."
+}

@@ -1,0 +1,16 @@
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "ok": true
+    }
+  },
+  "game_root_sha256": "51539b7bfa8d6a80b3db4912f32dfe9b07e80568fdfcb05b50bc29333175c88c",
+  "client_root_unchanged": true,
+  "attempts": [
+    "urllib publicread403; curl publicread200; no server change required"
+  ],
+  "collection_enabled": false,
+  "telemetry_disabled_http_status": 503,
+  "probe": "Empty JSON, rejected before parsing/storage; no analytics event inserted"
+}

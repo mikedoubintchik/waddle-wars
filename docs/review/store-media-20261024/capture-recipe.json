@@ -1,0 +1,61 @@
+{
+  "source": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "warm_isolated_project": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project",
+  "baseline": "native49 acceptedruntime; nonshipping localQAidentity; production source untouched",
+  "original_harnesses": "tests/frontend_shot.gd, runner_shot.gd, offscreen_frontend_shot.gd from selectedcheckout",
+  "capture_only_changes": [
+    "RenderingServer.force_draw() replaces await frame_post_draw to avoid occluded-window hang",
+    "runner_shot sets gameplay/tutorial_prompts=false using existing player setting",
+    "Movie viewport override886x1920 before startup; no runtime art/physics changes"
+  ],
+  "movie_override_cfg": "[display]\nwindow/size/viewport_width=886\nwindow/size/viewport_height=1920\nwindow/size/window_width_override=886\nwindow/size/window_height_override=1920\n",
+  "video": {
+    "source": "qa_shots/store-media-20261024/portrait-gameplay-source.avi",
+    "recipe": "ffmpeg -ss 15 -i SOURCE -t 16 -vf setsar=1 -c:v libx264 -profile:v high -level 4.0 -pix_fmt yuv420p -crf19 -r30 -c:a aac -b:a192k -ar48000 -ac2 -movflags +faststart OUTPUT",
+    "final_sha256": "572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2",
+    "capture": "ActualGodotgameplay with autopilot supplying input; notphysicaliOS/Android footage",
+    "rejected_attempt": "gameplay-source.avi1600x900 initial viewport; retained, notuploaded"
+  },
+  "harness_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/store_results_shot.tscn",
+      "sha256": "012c54234463c3c251a9318e824288ff966761cd3edfe2666f3527011c66f1cb",
+      "bytes": 181
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/offscreen_frontend_shot.gd",
+      "sha256": "ac8c92fe42d6a9d25b7f0cfbea28175e6ab378ff4483f0bc17d465646d19a1ec",
+      "bytes": 1039
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/offscreen_frontend_shot.tscn",
+      "sha256": "89f5ff28cb42d0f6c796e46edc869c6483cc800200e1f228ab5f04ba67aedabe",
+      "bytes": 191
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/frontend_shot.tscn",
+      "sha256": "0ccb7d6dcdd3135948788c289432f645fdc43701ba60b2a667eff1e301ba7037",
+      "bytes": 172
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/frontend_shot.gd",
+      "sha256": "fad529ced9847e666cefc6e7dca91d85750a0ae3749e6cf2bfeff57b62d4260a",
+      "bytes": 8590
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/store_results_shot.gd",
+      "sha256": "8f51182ebd21ef5fae01ff90dcc876be7e17b5e5f902dbacbd8c739ab1d96769",
+      "bytes": 1175
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/runner_shot.gd",
+      "sha256": "9dd8a59b4f74007ba497e9fdfb7f8aef409577d222f8104dc174bada9bf6284e",
+      "bytes": 3004
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests/runner_shot.tscn",
+      "sha256": "7c2b811482feea76e7d4edec5ffa1f51d58c2dfe30d2600cbf2065d8e818e99f",
+      "bytes": 168
+    }
+  ]
+}

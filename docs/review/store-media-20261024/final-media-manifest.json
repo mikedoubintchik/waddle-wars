@@ -1,0 +1,235 @@
+{
+  "source_runtime": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "capture": "ActualGodot currentgame, exacttargetscreen sizes; notphysicaldevice screenshots",
+  "screenshots": [
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-customize.png",
+      "sha256": "186ae86f906db85ed861d06c00f16995e02e3f36365ac83e7c1172e009390627",
+      "dimensions": [
+        2007,
+        2853
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-gameplay.png",
+      "sha256": "c85baacafece9354bf445a0bde13ade4657fe2657f817dce029e7bc237fabdc7",
+      "dimensions": [
+        2007,
+        2853
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-menu.png",
+      "sha256": "5f81a4ba547fdb37dc05ae069c0060c4f73740b2291f35329c40bb22cc4de67d",
+      "dimensions": [
+        2007,
+        2853
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-inner-missions.png",
+      "sha256": "9c124c4390cbe0f6067d8c490173548ca540faf9e3e1ac91c0844aa95de91f94",
+      "dimensions": [
+        2007,
+        2853
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-customize.png",
+      "sha256": "49d53213840d9d3a836f4f606740725014149c18b8352a07d5f8ff6d582e3524",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "mode": "RGB",
+      "active_store_placement": false
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-gameplay.png",
+      "sha256": "fe542a651cf0163e087ad5f84d2e5be3c84ba71caba1f1ba5d790c326b85dcde",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "mode": "RGB",
+      "active_store_placement": false
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-menu.png",
+      "sha256": "15c85e81a82653c1ba96311cf5dbb5f9bbac4b36203ef49371e6214f9edbe850",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "mode": "RGB",
+      "active_store_placement": false
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/duo-outer-missions.png",
+      "sha256": "840222bf9a0c838cfdc789b9324dc5226db3dd736a364d5f47721b94358e0587",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "mode": "RGB",
+      "active_store_placement": false
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-customize.png",
+      "sha256": "200c1f1119447e9bdbbd143be6e8a03950ab4f28a47c220e20c23feaaac9186a",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-gameplay.png",
+      "sha256": "59bed5c1d08ef51fbe326b483809304ad5260d24effd6aeb83b5183aa9f4b89e",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-menu.png",
+      "sha256": "05aaab58848b83f3428e8cbe694ea3897bc127565c5d9dc117abbf52d66471fd",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-missions.png",
+      "sha256": "2d59c0297e6823ebb6ca6ecb62f87773fd3834ee21689b290a6272787b5d41e0",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-customize.png",
+      "sha256": "d3ddabfcb0d1cc298c447c07056913b177666a797102c7e6a3ec74d48d411e90",
+      "dimensions": [
+        2048,
+        2732
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-gameplay.png",
+      "sha256": "a11638dd7f287bed0bf8aec1579614554842b8f248ec3c144e55bcd0b2ae04c1",
+      "dimensions": [
+        2048,
+        2732
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-menu.png",
+      "sha256": "4fa1699d9059c0e1ee258b3f8b665816f418548325fb2ece1d62c074e3a7a9e8",
+      "dimensions": [
+        2048,
+        2732
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/ipad-missions.png",
+      "sha256": "0e455eb783eeb7f80ef1a873d7fb47d1cfefaf3b6962775dfc00f16d20223bcc",
+      "dimensions": [
+        2048,
+        2732
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-customize.png",
+      "sha256": "45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-gameplay.png",
+      "sha256": "eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-menu.png",
+      "sha256": "3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    },
+    {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/phone-missions.png",
+      "sha256": "daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "mode": "RGB",
+      "active_store_placement": true
+    }
+  ],
+  "preview": {
+    "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/waddle-wars-app-preview49.mp4",
+    "sha256": "572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2",
+    "duration_seconds": 16,
+    "dimensions": [
+      886,
+      1920
+    ],
+    "fps": 30,
+    "video": "H264",
+    "audio": "AAC stereo48kHz",
+    "decode": "fullfile decoded without errors",
+    "youtube": "https://www.youtube.com/watch?v=fz0K3TSrS2A",
+    "visibility": "unlisted"
+  },
+  "comparison": "side-by-side.jpg; fullactual original contact-sheet.jpg; focused action-review.jpg",
+  "attempts": [
+    "Oneoccludedstillcapture timeout; capture-only force_draw correction",
+    "Initialmovie viewport1600x900 rejected; exactportrait886x1920 successor",
+    "Firstuploader discardedPOST-only operations; exactzero-byte placeholder retired; r3sidecars protect operations",
+    "Initialpreview intro trimmed; final16sactualgameplay clip"
+  ],
+  "active_store_counts": {
+    "apple_regular_iphone": 4,
+    "apple_ipad": 4,
+    "apple_duo": 4,
+    "google_phone": 4
+  },
+  "duo_correction": "One sharedDuo slot: removed repeatedoutervariants, retained4uniqueinnerscenes; localoriginals preserved."
+}

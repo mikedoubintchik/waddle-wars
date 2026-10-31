@@ -36,7 +36,7 @@ func _ready() -> void:
 	_body.name = "SaveProgressDescription"
 	_note = _copy("Clearing browser data can remove local saves.", false)
 	_note.name = "SaveProgressNotice"
-	DetailStyle.clean_label(_note, ExpeditionMenuStyle.INK_MUTED)
+	DetailStyle.clean_label(_note, Color("126d9d"))
 	_sign_in = ExpeditionMenuStyle.button("SIGN IN TO SAVE", true)
 	_sign_in.name = "SaveProgressSignIn"
 	_sign_in.pressed.connect(func() -> void: sign_in_requested.emit())
@@ -45,7 +45,8 @@ func _ready() -> void:
 	_later.name = "SaveProgressDismiss"
 	_later.pressed.connect(func() -> void: dismissed.emit())
 	add_child(_later)
-	resized.connect(_layout)
+	# Defer until viewport size and safe-area policy settle together on rotation.
+	resized.connect(func() -> void: _layout.call_deferred())
 	_layout()
 	_sign_in.grab_focus()
 
@@ -73,6 +74,14 @@ func _layout() -> void:
 	var profile := LayoutProfile.for_viewport(get_viewport())
 	var safe := profile.safe_rect
 	var portrait := profile.is_portrait()
+	# Reset content and wrapping before measuring/placing any control. Otherwise
+	# the prior portrait four-line minimum leaks into the desktop rectangle.
+	_body.text = "Save your fish, outfits\nand achievements.\nSign in to back up your\nprogress online." if portrait else "Save your fish, outfits and achievements.\nSign in to back up your progress online."
+	_note.text = "Clearing browser data can\nremove local saves." if portrait else "Clearing browser data can remove local saves."
+	for label: Label in [_body, _note]:
+		label.add_theme_font_override("font", UITheme.ui_font() if portrait else UITheme.bold_font())
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if portrait else TextServer.AUTOWRAP_OFF
+	_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	var unit := minf(safe.size.x / (941.0 if portrait else 1672.0), safe.size.y / (1672.0 if portrait else 941.0))
 	var width := (770.0 if portrait else 808.0) * unit
 	var height := (800.0 if portrait else 640.0) * unit
@@ -92,6 +101,36 @@ func _layout() -> void:
 	_place(_note, Rect2(origin + Vector2(40, 417 if portrait else 311) * unit, Vector2(width - 80 * unit, 52 * unit)))
 	_place(_sign_in, Rect2(origin + Vector2(width * 0.10, (482 if portrait else 375) * unit), Vector2(width * 0.80, (144 if portrait else 132) * unit)))
 	_place(_later, Rect2(origin + Vector2(width * 0.20, (644 if portrait else 516) * unit), Vector2(width * 0.60, (110 if portrait else 92) * unit)))
+	if portrait:
+		_body.text = "Save your fish, outfits\nand achievements.\nSign in to back up your\nprogress online."
+		_note.text = "Clearing browser data can\nremove local saves."
+		var phone_unit := get_viewport_rect().size.x / 360.0
+		width = safe.size.x - 24.0 * phone_unit
+		height = 442.0 * phone_unit
+		origin = safe.position + Vector2((safe.size.x - width) * 0.5, maxf(48.0 * phone_unit, (safe.size.y - height) * 0.5))
+		_place(_panel, Rect2(origin, Vector2(width, height)))
+		_place(_avatar, Rect2(origin + Vector2(width * 0.5 - 42.0 * phone_unit, -44.0 * phone_unit), Vector2.ONE * 84.0 * phone_unit))
+		_title.add_theme_font_size_override("font_size", ceili(28.0 * phone_unit))
+		_body.add_theme_font_size_override("font_size", ceili(18.0 * phone_unit))
+		_note.add_theme_font_size_override("font_size", ceili(16.0 * phone_unit))
+		for label: Label in [_body, _note]:
+			label.add_theme_font_override("font", UITheme.ui_font())
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+		_place(_title, Rect2(origin + Vector2(18, 54) * phone_unit, Vector2(width - 36 * phone_unit, 72 * phone_unit)))
+		_place(_body, Rect2(origin + Vector2(18, 134) * phone_unit, Vector2(width - 36 * phone_unit, 104 * phone_unit)))
+		_place(_note, Rect2(origin + Vector2(18, 242) * phone_unit, Vector2(width - 36 * phone_unit, 48 * phone_unit)))
+		_sign_in.add_theme_font_size_override("font_size", ceili(24.0 * phone_unit))
+		_later.add_theme_font_size_override("font_size", ceili(22.0 * phone_unit))
+		_place(_sign_in, Rect2(origin + Vector2(18, 308) * phone_unit, Vector2(width - 36 * phone_unit, 56 * phone_unit)))
+		_place(_later, Rect2(origin + Vector2(38, 380) * phone_unit, Vector2(width - 76 * phone_unit, 48 * phone_unit)))
+	else:
+		_body.text = "Save your fish, outfits and achievements.\nSign in to back up your progress online."
+		_note.text = "Clearing browser data can remove local saves."
+		_body.add_theme_font_override("font", UITheme.bold_font())
+		_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+		_body.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_note.autowrap_mode = TextServer.AUTOWRAP_OFF
 	for button: Button in [_sign_in, _later]:
 		var focus := StyleBoxFlat.new()
 		focus.draw_center = false

@@ -1,0 +1,620 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":2240,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":2240,"phase":"disabled_non_web"}
+[settings-account-reference] PASS production settings scene uses tested premium implementation
+[settings-account-reference] PASS comfort illustration mounted
+[settings-account-reference] PASS three native camera choices
+[settings-account-reference] PASS camera choice writes existing setting key
+[settings-account-reference] PASS native switch writes setting
+[settings-account-reference] PASS complete comfort setting available without a disclosure: colorblind_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: audio_visual_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: pause_on_disconnect
+[settings-account-reference] PASS complete comfort setting available without a disclosure: hud_scale
+[settings-account-reference] PASS complete comfort setting available without a disclosure: ui_scale
+[settings-account-reference] PASS reset first press only arms
+[settings-account-reference] PASS second reset restores original section defaults
+[settings-account-reference] PASS category gameplay reachable
+[settings-account-reference] PASS category audio reachable
+[settings-account-reference] PASS category online reachable
+[settings-account-reference] PASS category display reachable
+[settings-account-reference] PASS actual premium Account exposes three analytics choices
+[settings-account-reference] PASS analytics choices stay in focus-following scroll
+[settings-account-reference] PASS analytics choice writes and selects off
+[settings-account-reference] PASS analytics touch target fits content width off
+[settings-account-reference] PASS analytics choice writes and selects anonymous
+[settings-account-reference] PASS analytics touch target fits content width anonymous
+[settings-account-reference] PASS analytics choice writes and selects retention
+[settings-account-reference] PASS analytics touch target fits content width retention
+[settings-account-reference] PASS external consent change updates visible premium choice
+[settings-account-reference] PASS unavailable native analytics choice stays hidden
+[settings-account-reference] PASS rebuild preserves confirmation identity
+[settings-account-reference] PASS back dismisses confirmation first
+[settings-account-reference] PASS account AccountExplorerPortrait mounted
+[settings-account-reference] PASS account AccountJournalStats mounted
+[settings-account-reference] PASS account AccountPrivacyCard mounted
+[settings-account-reference] PASS account OpenAccountDeletion mounted
+[settings-account-reference] PASS account AccountAuthAction mounted
+[settings-account-reference] PASS account AccountChangeName mounted
+[settings-account-reference] PASS nonempty account text display name
+[settings-account-reference] PASS visible account text display name
+[settings-account-reference] PASS noncollapsed account text rect display name
+[settings-account-reference] PASS explicit account line height survives web shaping display name
+[settings-account-reference] PASS single-line account truncation display name
+[settings-account-reference] PASS display name is current chosen handle
+[settings-account-reference] PASS default account name has room for actual glyphs
+[settings-account-reference] PASS removed guest footer stays absent
+[settings-account-reference] PASS three statistic columns
+[settings-account-reference] PASS equal statistic widths AccountMetricBESTRUN
+[settings-account-reference] PASS centered statistic @TextureRect@356
+[settings-account-reference] PASS statistic stays in its column @TextureRect@356
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS complete statistic caption/value BEST RUN
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricFISH
+[settings-account-reference] PASS centered statistic @TextureRect@358
+[settings-account-reference] PASS statistic stays in its column @TextureRect@358
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Caption
+[settings-account-reference] PASS visible account text AccountMetricFISH/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Caption
+[settings-account-reference] PASS complete statistic caption/value FISH
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Value
+[settings-account-reference] PASS visible account text AccountMetricFISH/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricMISSIONS
+[settings-account-reference] PASS centered statistic @TextureRect@360
+[settings-account-reference] PASS statistic stays in its column @TextureRect@360
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS complete statistic caption/value MISSIONS
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS guest name action honestly describes generated identity
+[settings-account-reference] PASS programmatic guest editor open refused
+[settings-account-reference] PASS shared prompt refuses guest submission without false success
+[settings-account-reference] PASS guest refusal preserves generated identity
+[settings-account-reference] PASS signed-in name action retained
+[settings-account-reference] PASS account opens name editor
+[settings-account-reference] PASS name editor starts from chosen handle
+[settings-account-reference] PASS name field requests standard touchscreen keyboard
+[settings-account-reference] PASS invalid name cannot mutate profile
+[settings-account-reference] PASS name modal fits viewport
+[settings-account-reference] PASS name field enclosed PlayerNameInput
+[settings-account-reference] PASS name field enclosed SavePlayerName
+[settings-account-reference] PASS name field enclosed CancelPlayerName
+[settings-account-reference] PASS name field enclosed NameDescription
+[settings-account-reference] PASS name field enclosed NameStatus
+[settings-account-reference] PASS back dismisses editor without leaving account
+[settings-account-reference] PASS cancel leaves name unchanged
+[settings-account-reference] PASS signout restores generated-name action
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS account Back keeps page when dismissing deletion confirmation
+[settings-account-reference] PASS comfort illustration mounted
+[settings-account-reference] PASS three native camera choices
+[settings-account-reference] PASS camera choice writes existing setting key
+[settings-account-reference] PASS native switch writes setting
+[settings-account-reference] PASS complete comfort setting available without a disclosure: colorblind_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: audio_visual_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: pause_on_disconnect
+[settings-account-reference] PASS complete comfort setting available without a disclosure: hud_scale
+[settings-account-reference] PASS complete comfort setting available without a disclosure: ui_scale
+[settings-account-reference] PASS reset first press only arms
+[settings-account-reference] PASS second reset restores original section defaults
+[settings-account-reference] PASS category gameplay reachable
+[settings-account-reference] PASS category audio reachable
+[settings-account-reference] PASS category online reachable
+[settings-account-reference] PASS category display reachable
+[settings-account-reference] PASS actual premium Account exposes three analytics choices
+[settings-account-reference] PASS analytics choices stay in focus-following scroll
+[settings-account-reference] PASS analytics choice writes and selects off
+[settings-account-reference] PASS analytics touch target fits content width off
+[settings-account-reference] PASS analytics choice writes and selects anonymous
+[settings-account-reference] PASS analytics touch target fits content width anonymous
+[settings-account-reference] PASS analytics choice writes and selects retention
+[settings-account-reference] PASS analytics touch target fits content width retention
+[settings-account-reference] PASS external consent change updates visible premium choice
+[settings-account-reference] PASS unavailable native analytics choice stays hidden
+[settings-account-reference] PASS rebuild preserves confirmation identity
+[settings-account-reference] PASS back dismisses confirmation first
+[settings-account-reference] PASS account AccountExplorerPortrait mounted
+[settings-account-reference] PASS account AccountJournalStats mounted
+[settings-account-reference] PASS account AccountPrivacyCard mounted
+[settings-account-reference] PASS account OpenAccountDeletion mounted
+[settings-account-reference] PASS account AccountAuthAction mounted
+[settings-account-reference] PASS account AccountChangeName mounted
+[settings-account-reference] PASS nonempty account text display name
+[settings-account-reference] PASS visible account text display name
+[settings-account-reference] PASS noncollapsed account text rect display name
+[settings-account-reference] PASS explicit account line height survives web shaping display name
+[settings-account-reference] PASS single-line account truncation display name
+[settings-account-reference] PASS display name is current chosen handle
+[settings-account-reference] PASS default account name has room for actual glyphs
+[settings-account-reference] PASS removed guest footer stays absent
+[settings-account-reference] PASS three statistic columns
+[settings-account-reference] PASS equal statistic widths AccountMetricBESTRUN
+[settings-account-reference] PASS centered statistic @TextureRect@770
+[settings-account-reference] PASS statistic stays in its column @TextureRect@770
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS complete statistic caption/value BEST RUN
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricFISH
+[settings-account-reference] PASS centered statistic @TextureRect@772
+[settings-account-reference] PASS statistic stays in its column @TextureRect@772
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Caption
+[settings-account-reference] PASS visible account text AccountMetricFISH/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Caption
+[settings-account-reference] PASS complete statistic caption/value FISH
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Value
+[settings-account-reference] PASS visible account text AccountMetricFISH/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricMISSIONS
+[settings-account-reference] PASS centered statistic @TextureRect@774
+[settings-account-reference] PASS statistic stays in its column @TextureRect@774
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS complete statistic caption/value MISSIONS
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS guest name action honestly describes generated identity
+[settings-account-reference] PASS programmatic guest editor open refused
+[settings-account-reference] PASS shared prompt refuses guest submission without false success
+[settings-account-reference] PASS guest refusal preserves generated identity
+[settings-account-reference] PASS signed-in name action retained
+[settings-account-reference] PASS account opens name editor
+[settings-account-reference] PASS name editor starts from chosen handle
+[settings-account-reference] PASS name field requests standard touchscreen keyboard
+[settings-account-reference] PASS invalid name cannot mutate profile
+[settings-account-reference] PASS name modal fits viewport
+[settings-account-reference] PASS name field enclosed PlayerNameInput
+[settings-account-reference] PASS name field enclosed SavePlayerName
+[settings-account-reference] PASS name field enclosed CancelPlayerName
+[settings-account-reference] PASS name field enclosed NameDescription
+[settings-account-reference] PASS name field enclosed NameStatus
+[settings-account-reference] PASS back dismisses editor without leaving account
+[settings-account-reference] PASS cancel leaves name unchanged
+[settings-account-reference] PASS signout restores generated-name action
+[settings-account-reference] PASS desktop account column preserves reference right inset
+[settings-account-reference] PASS desktop journal has room for enlarged metrics
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop guest action has centered person icon and label
+[settings-account-reference] PASS account Back keeps page when dismissing deletion confirmation
+[settings-account-reference] PASS comfort illustration mounted
+[settings-account-reference] PASS three native camera choices
+[settings-account-reference] PASS camera choice writes existing setting key
+[settings-account-reference] PASS native switch writes setting
+[settings-account-reference] PASS complete comfort setting available without a disclosure: colorblind_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: audio_visual_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: pause_on_disconnect
+[settings-account-reference] PASS complete comfort setting available without a disclosure: hud_scale
+[settings-account-reference] PASS complete comfort setting available without a disclosure: ui_scale
+[settings-account-reference] PASS reset first press only arms
+[settings-account-reference] PASS second reset restores original section defaults
+[settings-account-reference] PASS category gameplay reachable
+[settings-account-reference] PASS category audio reachable
+[settings-account-reference] PASS category online reachable
+[settings-account-reference] PASS category display reachable
+[settings-account-reference] PASS actual premium Account exposes three analytics choices
+[settings-account-reference] PASS analytics choices stay in focus-following scroll
+[settings-account-reference] PASS analytics choice writes and selects off
+[settings-account-reference] PASS analytics touch target fits content width off
+[settings-account-reference] PASS analytics choice writes and selects anonymous
+[settings-account-reference] PASS analytics touch target fits content width anonymous
+[settings-account-reference] PASS analytics choice writes and selects retention
+[settings-account-reference] PASS analytics touch target fits content width retention
+[settings-account-reference] PASS external consent change updates visible premium choice
+[settings-account-reference] PASS unavailable native analytics choice stays hidden
+[settings-account-reference] PASS rebuild preserves confirmation identity
+[settings-account-reference] PASS back dismisses confirmation first
+[settings-account-reference] PASS account AccountExplorerPortrait mounted
+[settings-account-reference] PASS account AccountJournalStats mounted
+[settings-account-reference] PASS account AccountPrivacyCard mounted
+[settings-account-reference] PASS account OpenAccountDeletion mounted
+[settings-account-reference] PASS account AccountAuthAction mounted
+[settings-account-reference] PASS account AccountChangeName mounted
+[settings-account-reference] PASS nonempty account text display name
+[settings-account-reference] PASS visible account text display name
+[settings-account-reference] PASS noncollapsed account text rect display name
+[settings-account-reference] PASS explicit account line height survives web shaping display name
+[settings-account-reference] PASS single-line account truncation display name
+[settings-account-reference] PASS display name is current chosen handle
+[settings-account-reference] PASS default account name has room for actual glyphs
+[settings-account-reference] PASS removed guest footer stays absent
+[settings-account-reference] PASS three statistic columns
+[settings-account-reference] PASS equal statistic widths AccountMetricBESTRUN
+[settings-account-reference] PASS centered statistic @TextureRect@1129
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1129
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS complete statistic caption/value BEST RUN
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricFISH
+[settings-account-reference] PASS centered statistic @TextureRect@1131
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1131
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Caption
+[settings-account-reference] PASS visible account text AccountMetricFISH/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Caption
+[settings-account-reference] PASS complete statistic caption/value FISH
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Value
+[settings-account-reference] PASS visible account text AccountMetricFISH/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricMISSIONS
+[settings-account-reference] PASS centered statistic @TextureRect@1133
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1133
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS complete statistic caption/value MISSIONS
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS guest name action honestly describes generated identity
+[settings-account-reference] PASS programmatic guest editor open refused
+[settings-account-reference] PASS shared prompt refuses guest submission without false success
+[settings-account-reference] PASS guest refusal preserves generated identity
+[settings-account-reference] PASS signed-in name action retained
+[settings-account-reference] PASS account opens name editor
+[settings-account-reference] PASS name editor starts from chosen handle
+[settings-account-reference] PASS name field requests standard touchscreen keyboard
+[settings-account-reference] PASS invalid name cannot mutate profile
+[settings-account-reference] PASS name modal fits viewport
+[settings-account-reference] PASS name field enclosed PlayerNameInput
+[settings-account-reference] PASS name field enclosed SavePlayerName
+[settings-account-reference] PASS name field enclosed CancelPlayerName
+[settings-account-reference] PASS name field enclosed NameDescription
+[settings-account-reference] PASS name field enclosed NameStatus
+[settings-account-reference] PASS back dismisses editor without leaving account
+[settings-account-reference] PASS cancel leaves name unchanged
+[settings-account-reference] PASS signout restores generated-name action
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS phone journal values clear illustrated binding
+[settings-account-reference] PASS account Back keeps page when dismissing deletion confirmation
+[settings-account-reference] PASS comfort illustration mounted
+[settings-account-reference] PASS three native camera choices
+[settings-account-reference] PASS camera choice writes existing setting key
+[settings-account-reference] PASS native switch writes setting
+[settings-account-reference] PASS complete comfort setting available without a disclosure: colorblind_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: audio_visual_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: pause_on_disconnect
+[settings-account-reference] PASS complete comfort setting available without a disclosure: hud_scale
+[settings-account-reference] PASS complete comfort setting available without a disclosure: ui_scale
+[settings-account-reference] PASS reset first press only arms
+[settings-account-reference] PASS second reset restores original section defaults
+[settings-account-reference] PASS category gameplay reachable
+[settings-account-reference] PASS category audio reachable
+[settings-account-reference] PASS category online reachable
+[settings-account-reference] PASS category display reachable
+[settings-account-reference] PASS actual premium Account exposes three analytics choices
+[settings-account-reference] PASS analytics choices stay in focus-following scroll
+[settings-account-reference] PASS analytics choice writes and selects off
+[settings-account-reference] PASS analytics touch target fits content width off
+[settings-account-reference] PASS analytics choice writes and selects anonymous
+[settings-account-reference] PASS analytics touch target fits content width anonymous
+[settings-account-reference] PASS analytics choice writes and selects retention
+[settings-account-reference] PASS analytics touch target fits content width retention
+[settings-account-reference] PASS external consent change updates visible premium choice
+[settings-account-reference] PASS unavailable native analytics choice stays hidden
+[settings-account-reference] PASS rebuild preserves confirmation identity
+[settings-account-reference] PASS back dismisses confirmation first
+[settings-account-reference] PASS account AccountExplorerPortrait mounted
+[settings-account-reference] PASS account AccountJournalStats mounted
+[settings-account-reference] PASS account AccountPrivacyCard mounted
+[settings-account-reference] PASS account OpenAccountDeletion mounted
+[settings-account-reference] PASS account AccountAuthAction mounted
+[settings-account-reference] PASS account AccountChangeName mounted
+[settings-account-reference] PASS nonempty account text display name
+[settings-account-reference] PASS visible account text display name
+[settings-account-reference] PASS noncollapsed account text rect display name
+[settings-account-reference] PASS explicit account line height survives web shaping display name
+[settings-account-reference] PASS single-line account truncation display name
+[settings-account-reference] PASS display name is current chosen handle
+[settings-account-reference] PASS default account name has room for actual glyphs
+[settings-account-reference] PASS removed guest footer stays absent
+[settings-account-reference] PASS three statistic columns
+[settings-account-reference] PASS equal statistic widths AccountMetricBESTRUN
+[settings-account-reference] PASS centered statistic @TextureRect@1543
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1543
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS complete statistic caption/value BEST RUN
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricFISH
+[settings-account-reference] PASS centered statistic @TextureRect@1545
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1545
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Caption
+[settings-account-reference] PASS visible account text AccountMetricFISH/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Caption
+[settings-account-reference] PASS complete statistic caption/value FISH
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Value
+[settings-account-reference] PASS visible account text AccountMetricFISH/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricMISSIONS
+[settings-account-reference] PASS centered statistic @TextureRect@1547
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1547
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS complete statistic caption/value MISSIONS
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS guest name action honestly describes generated identity
+[settings-account-reference] PASS programmatic guest editor open refused
+[settings-account-reference] PASS shared prompt refuses guest submission without false success
+[settings-account-reference] PASS guest refusal preserves generated identity
+[settings-account-reference] PASS signed-in name action retained
+[settings-account-reference] PASS account opens name editor
+[settings-account-reference] PASS name editor starts from chosen handle
+[settings-account-reference] PASS name field requests standard touchscreen keyboard
+[settings-account-reference] PASS invalid name cannot mutate profile
+[settings-account-reference] PASS name modal fits viewport
+[settings-account-reference] PASS name field enclosed PlayerNameInput
+[settings-account-reference] PASS name field enclosed SavePlayerName
+[settings-account-reference] PASS name field enclosed CancelPlayerName
+[settings-account-reference] PASS name field enclosed NameDescription
+[settings-account-reference] PASS name field enclosed NameStatus
+[settings-account-reference] PASS back dismisses editor without leaving account
+[settings-account-reference] PASS cancel leaves name unchanged
+[settings-account-reference] PASS signout restores generated-name action
+[settings-account-reference] PASS desktop account column preserves reference right inset
+[settings-account-reference] PASS desktop journal has room for enlarged metrics
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop guest action has centered person icon and label
+[settings-account-reference] PASS account Back keeps page when dismissing deletion confirmation
+[settings-account-reference] PASS comfort illustration mounted
+[settings-account-reference] PASS three native camera choices
+[settings-account-reference] PASS camera choice writes existing setting key
+[settings-account-reference] PASS native switch writes setting
+[settings-account-reference] PASS complete comfort setting available without a disclosure: colorblind_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: audio_visual_cues
+[settings-account-reference] PASS complete comfort setting available without a disclosure: pause_on_disconnect
+[settings-account-reference] PASS complete comfort setting available without a disclosure: hud_scale
+[settings-account-reference] PASS complete comfort setting available without a disclosure: ui_scale
+[settings-account-reference] PASS reset first press only arms
+[settings-account-reference] PASS second reset restores original section defaults
+[settings-account-reference] PASS category gameplay reachable
+[settings-account-reference] PASS category audio reachable
+[settings-account-reference] PASS category online reachable
+[settings-account-reference] PASS category display reachable
+[settings-account-reference] PASS actual premium Account exposes three analytics choices
+[settings-account-reference] PASS analytics choices stay in focus-following scroll
+[settings-account-reference] PASS analytics choice writes and selects off
+[settings-account-reference] PASS analytics touch target fits content width off
+[settings-account-reference] PASS analytics choice writes and selects anonymous
+[settings-account-reference] PASS analytics touch target fits content width anonymous
+[settings-account-reference] PASS analytics choice writes and selects retention
+[settings-account-reference] PASS analytics touch target fits content width retention
+[settings-account-reference] PASS external consent change updates visible premium choice
+[settings-account-reference] PASS unavailable native analytics choice stays hidden
+[settings-account-reference] PASS rebuild preserves confirmation identity
+[settings-account-reference] PASS back dismisses confirmation first
+[settings-account-reference] PASS account AccountExplorerPortrait mounted
+[settings-account-reference] PASS account AccountJournalStats mounted
+[settings-account-reference] PASS account AccountPrivacyCard mounted
+[settings-account-reference] PASS account OpenAccountDeletion mounted
+[settings-account-reference] PASS account AccountAuthAction mounted
+[settings-account-reference] PASS account AccountChangeName mounted
+[settings-account-reference] PASS nonempty account text display name
+[settings-account-reference] PASS visible account text display name
+[settings-account-reference] PASS noncollapsed account text rect display name
+[settings-account-reference] PASS explicit account line height survives web shaping display name
+[settings-account-reference] PASS single-line account truncation display name
+[settings-account-reference] PASS display name is current chosen handle
+[settings-account-reference] PASS default account name has room for actual glyphs
+[settings-account-reference] PASS removed guest footer stays absent
+[settings-account-reference] PASS three statistic columns
+[settings-account-reference] PASS equal statistic widths AccountMetricBESTRUN
+[settings-account-reference] PASS centered statistic @TextureRect@1957
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1957
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Caption
+[settings-account-reference] PASS complete statistic caption/value BEST RUN
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS visible account text AccountMetricBESTRUN/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricBESTRUN/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricBESTRUN/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricBESTRUN/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricFISH
+[settings-account-reference] PASS centered statistic @TextureRect@1959
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1959
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Caption
+[settings-account-reference] PASS visible account text AccountMetricFISH/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Caption
+[settings-account-reference] PASS complete statistic caption/value FISH
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricFISH/Value
+[settings-account-reference] PASS visible account text AccountMetricFISH/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricFISH/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricFISH/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricFISH/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS equal statistic widths AccountMetricMISSIONS
+[settings-account-reference] PASS centered statistic @TextureRect@1961
+[settings-account-reference] PASS statistic stays in its column @TextureRect@1961
+[settings-account-reference] PASS centered statistic Caption
+[settings-account-reference] PASS statistic stays in its column Caption
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Caption
+[settings-account-reference] PASS complete statistic caption/value MISSIONS
+[settings-account-reference] PASS centered statistic Value
+[settings-account-reference] PASS statistic stays in its column Value
+[settings-account-reference] PASS nonempty account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS visible account text AccountMetricMISSIONS/Value
+[settings-account-reference] PASS noncollapsed account text rect AccountMetricMISSIONS/Value
+[settings-account-reference] PASS explicit account line height survives web shaping AccountMetricMISSIONS/Value
+[settings-account-reference] PASS single-line account truncation AccountMetricMISSIONS/Value
+[settings-account-reference] PASS complete statistic caption/value 0
+[settings-account-reference] PASS guest name action honestly describes generated identity
+[settings-account-reference] PASS programmatic guest editor open refused
+[settings-account-reference] PASS shared prompt refuses guest submission without false success
+[settings-account-reference] PASS guest refusal preserves generated identity
+[settings-account-reference] PASS signed-in name action retained
+[settings-account-reference] PASS account opens name editor
+[settings-account-reference] PASS name editor starts from chosen handle
+[settings-account-reference] PASS name field requests standard touchscreen keyboard
+[settings-account-reference] PASS invalid name cannot mutate profile
+[settings-account-reference] PASS name modal fits viewport
+[settings-account-reference] PASS name field enclosed PlayerNameInput
+[settings-account-reference] PASS name field enclosed SavePlayerName
+[settings-account-reference] PASS name field enclosed CancelPlayerName
+[settings-account-reference] PASS name field enclosed NameDescription
+[settings-account-reference] PASS name field enclosed NameStatus
+[settings-account-reference] PASS back dismisses editor without leaving account
+[settings-account-reference] PASS cancel leaves name unchanged
+[settings-account-reference] PASS signout restores generated-name action
+[settings-account-reference] PASS desktop account column preserves reference right inset
+[settings-account-reference] PASS desktop journal has room for enlarged metrics
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop journal value stays above illustrated leather binding
+[settings-account-reference] PASS desktop guest action has centered person icon and label
+[settings-account-reference] PASS account Back keeps page when dismissing deletion confirmation
+[settings-account-reference] DONE: 615/615 passed

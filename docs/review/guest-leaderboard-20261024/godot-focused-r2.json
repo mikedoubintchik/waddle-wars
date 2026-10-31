@@ -1,0 +1,15 @@
+{
+  "state": "failed",
+  "cases": [
+    {
+      "case": "guest_leaderboard",
+      "exit": 124,
+      "error": true,
+      "seconds": 25
+    }
+  ],
+  "seconds": 25.042,
+  "cache_proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/export/warm-cache-proof.json",
+  "method": "Current real Godot scenes in isolated prepared QA project; verified unchanged accepted assets/imports; refreshed editor class cache; no owner userdata",
+  "temporary_tests_removed": true
+}

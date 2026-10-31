@@ -1,0 +1,72 @@
+{
+  "observed_utc": "2026-10-25T03:16:18.226367+00:00",
+  "database_binding": {
+    "database_id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+    "id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+    "name": "DB",
+    "type": "d1"
+  },
+  "queries": {
+    "boards": [
+      {
+        "results": [
+          {
+            "mode": "runner",
+            "course": "runner",
+            "score_rows": 3,
+            "ranked_accounts": 3,
+            "latest_first_score": "2026-10-25 03:13:58"
+          }
+        ],
+        "success": true,
+        "meta": {
+          "served_by": "v3-prod",
+          "served_by_region": "ENAM",
+          "served_by_colo": "IAD",
+          "served_by_primary": true,
+          "timings": {
+            "sql_duration_ms": 0.2077
+          },
+          "duration": 0.2077,
+          "changes": 0,
+          "last_row_id": 0,
+          "changed_db": false,
+          "size_after": 98304,
+          "rows_read": 3,
+          "rows_written": 0,
+          "total_attempts": 1
+        }
+      }
+    ],
+    "counts": [
+      {
+        "results": [
+          {
+            "score_rows": 3,
+            "ranked_accounts": 3,
+            "named_profiles": 2,
+            "cloud_saves": 2
+          }
+        ],
+        "success": true,
+        "meta": {
+          "served_by": "v3-prod",
+          "served_by_region": "ENAM",
+          "served_by_colo": "IAD",
+          "served_by_primary": true,
+          "timings": {
+            "sql_duration_ms": 0.6474
+          },
+          "duration": 0.6474,
+          "changes": 0,
+          "last_row_id": 0,
+          "changed_db": false,
+          "size_after": 98304,
+          "rows_read": 10,
+          "rows_written": 0,
+          "total_attempts": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "track": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+        "versionCodes": [
+          "46"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "utc": "2026-10-25T14:19:32.614068+00:00",
+  "read_only_edit_removed": true
+}

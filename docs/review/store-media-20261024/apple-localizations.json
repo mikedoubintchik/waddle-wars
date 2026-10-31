@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "6dd639cc-b592-4f8c-a915-fc2578b7cf2d",
+      "attributes": {
+        "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+        "locale": "en-US",
+        "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+        "marketingUrl": "https://waddlewars.io/",
+        "promotionalText": null,
+        "supportUrl": "https://waddlewars.io/native/support.html",
+        "whatsNew": null
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/575d6565-0248-4f0a-8e24-b2fc622940ff/appStoreVersionLocalizations"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 50
+    }
+  }
+}

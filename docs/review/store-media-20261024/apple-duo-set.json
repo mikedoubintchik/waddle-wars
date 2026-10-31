@@ -1,0 +1,23 @@
+{
+  "data": {
+    "type": "appScreenshotSets",
+    "id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+    "attributes": {
+      "screenshotDisplayType": "APP_IPHONE_DUO"
+    },
+    "relationships": {
+      "appScreenshots": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025/relationships/appScreenshots",
+          "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025/appScreenshots"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets"
+  }
+}

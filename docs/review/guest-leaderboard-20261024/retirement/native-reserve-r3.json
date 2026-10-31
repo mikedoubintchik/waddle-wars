@@ -1,0 +1,95 @@
+{
+  "assignment": "WW-GUEST-NATIVE-RESERVE-r3",
+  "started_epoch": 1792903204.774667,
+  "started_utc": "2026-10-25T04:40:05Z",
+  "status": "named_proven_cache_candidates_exhausted_reserve_short",
+  "before_free_bytes": 9371123712,
+  "intermediary": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab",
+    "proof": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/b48-intermediary-payload-proof.json",
+    "proof_sha256": "6c7a7dae51c7bd2cdb1c8fafa5bfab54bc1ceaaa52d1f64075fa24aa95c899ae",
+    "identity": {
+      "device": 16777234,
+      "inode": 257989142,
+      "bytes": 483169575,
+      "allocated_blocks_bytes": 483172352,
+      "mtime_ns": 1792887621262826794,
+      "ctime_ns": 1792887621264163552
+    },
+    "retained_package_identities_rechecked": true,
+    "lsof_open_files": 0,
+    "removed": true,
+    "free_before": 9371123712,
+    "free_after": 9854365696,
+    "actual_free_gain_bytes": 483241984
+  },
+  "cache_passes": [
+    {
+      "scope": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/guest-leaderboard-release/project/.godot",
+      "status": "retired_proven_subset",
+      "removed_file_count": 1530,
+      "removed_logical_bytes": 222148461,
+      "free_before": 9852657664,
+      "free_after": 10077622272,
+      "actual_free_gain_bytes": 224964608,
+      "unremoved_proven_files": 0,
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/native-reserve-r3-cache-1.json",
+      "receipt_sha256": "af2a73c49a73c7c71a677655d0d8a643ae26564893cdb7991bfc014496bab0fb",
+      "preserved_file_count": 114
+    },
+    {
+      "scope": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/export-final/project/.godot",
+      "status": "retired_proven_subset",
+      "removed_file_count": 1530,
+      "removed_logical_bytes": 222148475,
+      "free_before": 10077913088,
+      "free_after": 10303090688,
+      "actual_free_gain_bytes": 225177600,
+      "unremoved_proven_files": 0,
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/native-reserve-r3-cache-2.json",
+      "receipt_sha256": "590ff7f52c3e1c8b8de65a1a13b7deed824b20c7dc45f6ebce7374919c6bee93",
+      "preserved_file_count": 114
+    },
+    {
+      "scope": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported",
+      "status": "retired_proven_subset",
+      "removed_file_count": 62,
+      "removed_logical_bytes": 2392316,
+      "free_before": 10303234048,
+      "free_after": 10305708032,
+      "actual_free_gain_bytes": 2473984,
+      "unremoved_proven_files": 0,
+      "receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/native-reserve-r3-cache-3.json",
+      "receipt_sha256": "fb84c459bfa9dee84c335e1176750d73cad08a0ad920e70c8c3acb5d18fd65d0",
+      "preserved_file_count": 0
+    }
+  ],
+  "protected": [
+    "build/guest-leaderboard-release-r2/project/.godot",
+    "native49",
+    "source",
+    "PCK",
+    "logs",
+    "signing",
+    "devices"
+  ],
+  "threshold_bytes": 10737418240,
+  "after_free_bytes": 10305695744,
+  "actual_free_gain_bytes": 934572032,
+  "reserve_met": false,
+  "elapsed_seconds": 73.40652704238892,
+  "whole_batches_still_protected": [
+    "android-analytics-current-b48",
+    "build/guest-leaderboard-release",
+    "qa_shots/guest-leaderboard-20261024/export-final"
+  ],
+  "whole_batch_blocker": "Distinct source/package/QA evidence not wholly bound to verified Drive readback/CURRENT proof; only proven redundant intermediary and regenerable cache files retired.",
+  "post_delete_verification": {
+    "removed_cache_paths_absent": 3122,
+    "retained_source_records_present": 1577,
+    "protected_web_r2_cache_present": true,
+    "intermediary_absent": true,
+    "native49_touched": false
+  },
+  "remaining_reserve_gap_bytes": 431722496
+}

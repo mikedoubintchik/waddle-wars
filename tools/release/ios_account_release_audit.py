@@ -41,22 +41,36 @@ CLOUDFLARE_POLICY_BEACON = (
     b'data-cf-beacon=\'{"version":"2024.11.0","token":"b5f02d80056544669aeda735a930efbe","r":1,"spa":2}\' '
     b'crossorigin="anonymous"></script>\n'
 )
+# Exact successor observed in retained HTTPS response bodies for all three
+# policy pages on 2026-10-21. Only vendor version/SRI changed; site configuration
+# is identical. Keep the historical constant/pin for earlier retained receipts.
+CLOUDFLARE_POLICY_BEACON_20261021 = (
+    b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/'
+    b'vce701823e78c4301a35b7e07294d87301792088814092" '
+    b'integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" '
+    b'data-cf-beacon=\'{"version":"2024.11.0","token":"b5f02d80056544669aeda735a930efbe","r":1,"spa":2}\' '
+    b'crossorigin="anonymous"></script>\n'
+)
+CLOUDFLARE_POLICY_BEACONS = (CLOUDFLARE_POLICY_BEACON, CLOUDFLARE_POLICY_BEACON_20261021)
 
 
 def policy_body_comparison(source: bytes, raw_https_body: bytes) -> dict:
-    """Compare retained raw HTTPS bytes; permit only the pinned edge insertion."""
+    """Compare retained raw HTTPS bytes; permit only an exact pinned insertion."""
     method = "mismatch"
+    permitted_beacon = CLOUDFLARE_POLICY_BEACON
     if raw_https_body == source:
         method = "exact_bytes"
     elif (source.count(b"</body>") == 1
-          and b"static.cloudflareinsights.com" not in source
-          and raw_https_body == source.replace(
-              b"</body>", CLOUDFLARE_POLICY_BEACON + b"</body>", 1)):
-        method = "exact_source_with_pinned_cloudflare_beacon"
+          and b"static.cloudflareinsights.com" not in source):
+        for beacon in CLOUDFLARE_POLICY_BEACONS:
+            if raw_https_body == source.replace(b"</body>", beacon + b"</body>", 1):
+                method = "exact_source_with_pinned_cloudflare_beacon"
+                permitted_beacon = beacon
+                break
     return {"matches": method != "mismatch", "method": method,
             "source_sha256": hashlib.sha256(source).hexdigest(),
             "raw_https_sha256": hashlib.sha256(raw_https_body).hexdigest(),
-            "permitted_edge_script_sha256": hashlib.sha256(CLOUDFLARE_POLICY_BEACON).hexdigest()}
+            "permitted_edge_script_sha256": hashlib.sha256(permitted_beacon).hexdigest()}
 
 
 AFTER_UPLOAD = [

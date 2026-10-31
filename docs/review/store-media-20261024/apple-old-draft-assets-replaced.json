@@ -1,0 +1,66 @@
+{
+  "old_assets_removed_from_1_1_draft": [
+    {
+      "id": "ad837742-2273-4758-aa01-61a1a4e62339",
+      "old_source_md5": "253296de4f309b85480178208d38694b",
+      "http": 204,
+      "set": "ea3eaeac-cc51-412d-82aa-a54266c12662"
+    },
+    {
+      "id": "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+      "old_source_md5": "523fc45955d086e5fe6303cacf3ba27e",
+      "http": 204,
+      "set": "ea3eaeac-cc51-412d-82aa-a54266c12662"
+    },
+    {
+      "id": "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+      "old_source_md5": "07f328c87be88376edf7f68d221f8734",
+      "http": 204,
+      "set": "ea3eaeac-cc51-412d-82aa-a54266c12662"
+    },
+    {
+      "id": "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+      "old_source_md5": "a40d33656283fd4eb17480019b9a9037",
+      "http": 204,
+      "set": "ea3eaeac-cc51-412d-82aa-a54266c12662"
+    },
+    {
+      "id": "363ab071-d270-4102-a205-1aa5f1efc973",
+      "old_source_md5": "018df5b8ff4030569aa2f7132da02d48",
+      "http": 204,
+      "set": "ea3eaeac-cc51-412d-82aa-a54266c12662"
+    },
+    {
+      "id": "892406e3-9687-4c6d-b958-955b274fa0cc",
+      "old_source_md5": "a707e528e0df1d9e777aa01fb97c78c3",
+      "http": 204,
+      "set": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+    },
+    {
+      "id": "9dfd1267-14ab-4276-a659-fa5fa2a4bdc2",
+      "old_source_md5": "c96a31f6751119a32e4d3b116176d554",
+      "http": 204,
+      "set": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+    },
+    {
+      "id": "cae5c6c4-69f0-4d9f-97df-27a70c20e555",
+      "old_source_md5": "24d650147579391053a091970159ebf1",
+      "http": 204,
+      "set": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+    },
+    {
+      "id": "1fd4118f-9768-440f-b6e9-17c2ce0222ce",
+      "old_source_md5": "c7df3cb625e7e2dfe578d24545f47589",
+      "http": 204,
+      "set": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+    },
+    {
+      "id": "a747d7a2-8b57-4df0-bebd-b345d9be3aab",
+      "old_source_md5": "5ca8f416507a92cbc3b2e45fe7f75553",
+      "http": 204,
+      "set": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+    }
+  ],
+  "existing_live_1_0_listing": "notmodified",
+  "basis": "Owner requested current screenshots; replacements complete+exactMD5 before old draftremoval"
+}

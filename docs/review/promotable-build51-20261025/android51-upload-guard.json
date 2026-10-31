@@ -1,0 +1,9 @@
+{
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "artifact_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "environment": "production",
+  "candidate_role": "public_release",
+  "target": "Google internal only",
+  "version": "1.1.0",
+  "build": 51
+}

@@ -1,0 +1,2046 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1c1ce9a..a1345b9 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -42,6 +42,8 @@ Before archiving a chat with an attached worktree, archiving/removing a worktree
+ 
+ # Build storage hygiene
+ 
++Owner clarification, 2026-10-24: **retire whole superseded batch folders, not just their import caches.** Preserve distinct historical source snapshots, unsigned packages and QA originals in the verified Drive archive, reuse already verified objects, then retire the complete inactive folder once its dependencies and replacement are checked. Move useful small logs, receipts and recipes outside retired folders. A cache-only pass is partial cleanup: name any remaining whole batches and the exact preservation blocker. Do not leave archive-ready batches indefinitely pending or create replacement local backups. Report actual free space gained in human-readable GB/MB, separately from logical file sizes.
++
+ Owner update, 2026-10-23: **finish every successful build or QA batch with a bounded cleanup of that batch and its verified superseded outputs, regardless of free space.** Before creating files, identify the current output, one useful fallback per platform, reusable warm cache and shared QA restore. Reuse stable working locations; do not create dated duplicate restores or archive staging sets. After the replacement passes its applicable checks, inspect only those known batch paths for running builds, open files, release references and cross-worktree dependencies. Remove inactive, proven regenerable intermediates and exact duplicates with verified retained sources. Never remove active outputs, worktrees, uncommitted work, signing material, canonical signed releases, or unpreserved source/evidence. Preserve exact paths and recipes in a small receipt; measure actual available space before and after.
+ 
+ Do the cheap cleanup first. Reuse content hashes, prior successful raw-readback receipts and fresh provider identity/size/change checks for unchanged archived payloads; upload/read back only new unique evidence. Publish and verify `CURRENT` last before retiring archived QA copies. Do not delay already-verified duplicate retirement while preparing unrelated unique archives, and do not create replacement full backups, restores or downloads for cleanup. Changed or unproven content stays local with an explicit pending reason.
+@@ -54,6 +56,6 @@ Preserve source snapshots/recipes, save data (except retired test-device state g
+ 
+ # QA restore and test-device retention
+ 
+-Keep one shared full local QA restore plus current working evidence and any still-unpreserved unique files. After a successor QA batch is validated and its new originals, final evidence and recipes are verified in Drive, promptly retire superseded duplicate restore/object/download/readback/staging sets; do not wait for low disk space. Reuse the shared restore and archive inventory rather than rematerializing historical copies. Complete the preservation gate, verify `CURRENT`, check live dependencies and validate the retained catalogue before deletion. Use `tools/qa/retire_visual_cache.py`; follow the [batch-completion retention workflow](tools/qa/visual_archive.md#local-retention-space-triggered-cleanup). Never delete pending/unknown uploads or unpreserved unique files.
++Keep one shared full local QA restore plus current working evidence and any still-unpreserved unique files. After a successor QA batch is validated and its new originals, final evidence and recipes are verified in Drive, promptly retire superseded duplicate restore/object/download/readback/staging sets; do not wait for low disk space. Reuse the shared restore and archive inventory rather than rematerializing historical copies. Complete the preservation gate, verify `CURRENT`, check live dependencies and validate the retained catalogue before deletion. Use `tools/qa/retire_visual_cache.py`; follow the [batch-completion retention workflow](tools/qa/visual_archive.md#local-retention-cleanup-after-completed-batches). Never delete pending/unknown uploads or unpreserved unique files.
+ 
+ Reuse current QA emulators/simulators instead of creating dated duplicates. Retire replaced devices only when the cleanup trigger is met or the owner explicitly requests retirement, after replacement testing; retain active test configurations and required runtimes. Keep recreation recipes (device type, OS/system image, configuration and creation commands). Do not create or retain old app-state backups, saves, userdata images or snapshots unless the user explicitly asks; otherwise discard that state during authorized device retirement. Preserve current active-device data and required QA evidence. See [test device retention](tools/qa/visual_archive.md#test-device-retention).
+diff --git a/docs/design-system/system.json b/docs/design-system/system.json
+index 43ff52b..d7ec66a 100644
+--- a/docs/design-system/system.json
++++ b/docs/design-system/system.json
+@@ -1,9 +1,9 @@
+ {
+   "schema_version": 1,
+   "name": "Waddle Wars Expedition UI",
+-  "version": "1.1.0",
++  "version": "1.1.1",
+   "approved_date": "2026-10-23",
+-  "runtime_baseline": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
++  "runtime_baseline": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+   "sources": {
+     "expedition": {
+       "path": "scripts/ui/expedition_menu_style.gd",
+@@ -19,7 +19,7 @@
+     },
+     "results": {
+       "path": "scripts/ui/runner_hud.gd",
+-      "sha256": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3"
++      "sha256": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef"
+     },
+     "guidance": {
+       "path": "scripts/ui/guidance_art.gd",
+@@ -35,7 +35,7 @@
+     },
+     "home": {
+       "path": "scripts/ui/main_menu_premium.gd",
+-      "sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
++      "sha256": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830"
+     }
+   },
+   "bindings": {
+@@ -591,6 +591,26 @@
+       "path": "qa_shots/design-system-rollout-20261023/originals/mobile/runner_hud.jpg",
+       "sha256": "a346678b60a7647dc816eea687300e0f7e0f1ae6931543ef5f8ee260135f5399",
+       "kind": "actual_browser_simulation"
++    },
++    "wardrobe_reset_reference": {
++      "path": "qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
++      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
++      "kind": "revised_full_reference_owner_review_pending"
++    },
++    "wardrobe_trying_on_actual": {
++      "path": "qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
++      "sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
++      "kind": "actual_browser_qa"
++    },
++    "wardrobe_hanger_comparison": {
++      "path": "qa_shots/wardrobe-hanger-reset/comparison/hanger-reference-current.png",
++      "sha256": "ce179606f92f111e18056a2eba7a4323ec06789d2be4644bc18b9c6242467e21",
++      "kind": "derived_reference_actual_comparison"
++    },
++    "wardrobe_containment_comparison": {
++      "path": "qa_shots/wardrobe-footer-containment/comparison/desktop-parent-before-current.jpg",
++      "sha256": "25ed0861c1747500853f5ee7995ac84c1e5d7059fc3cd07f8b6b9ad05aa72eb5",
++      "kind": "derived_actual_before_current_comparison"
+     }
+   },
+   "notes": [
+@@ -599,6 +619,6 @@
+     "Main-menu, results and HUD material families are deliberate variants. Legacy UITheme dark palette is not the painted-menu default.",
+     "New guide/compositions are reference specimens; existing originals remain actual game evidence. No pixel-identical Godot rendering or full accessibility certification claimed."
+   ],
+-  "runtime_inventory": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
+-  "runtime_baseline_status": "Local native and rendered visual acceptance complete; owner review pending; not deployed"
++  "runtime_inventory": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
++  "runtime_baseline_status": "Wardrobe category/footer containment and lower category divider accepted locally; owner review pending; not deployed"
+ }
+diff --git a/docs/review/owner-playtest-fixes-20261023/hud.json b/docs/review/owner-playtest-fixes-20261023/hud.json
+index fbf7a71..d392eb4 100644
+--- a/docs/review/owner-playtest-fixes-20261023/hud.json
++++ b/docs/review/owner-playtest-fixes-20261023/hud.json
+@@ -1,6 +1,6 @@
+ {
+   "assignment": "WW-20261023-PLAYTEST-HUD",
+-  "revision": "r1-copy-correction",
++  "revision": "r2",
+   "worker": "/root/playtest_hud",
+   "status": "implementation_ready_for_coordinator_validation",
+   "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+@@ -9,8 +9,8 @@
+   "changed_files": [
+     {
+       "path": "scripts/ui/runner_hud.gd",
+-      "sha256": "e09ee5a42c380e4ac0077d975ba5967715e803652fc897c9c7441c3d574f1bab",
+-      "bytes": 165093
++      "sha256": "e09ce44957343a0311c1a9b934056af5d380963bc0a6dc0e23088d112986cb0d",
++      "bytes": 165199
+     },
+     {
+       "path": "scripts/ui/main_menu_premium.gd",
+@@ -19,8 +19,8 @@
+     },
+     {
+       "path": "tests/runner_feedback_hud_test.gd",
+-      "sha256": "1301605dac1ca77ee86dc25b2e071e18086ce1ee7a20041f09daf761936e0054",
+-      "bytes": 22781
++      "sha256": "6bbc3ddfb8d314685c4f824cb4e3b7011f1ac93694152015aecfd5b6ace5e5c5",
++      "bytes": 22985
+     },
+     {
+       "path": "tests/runner_end_fidelity_test.gd",
+@@ -34,11 +34,16 @@
+     },
+     {
+       "path": "tests/runner_inrun_art_test.gd",
+-      "sha256": "ea720ce6a56a8122913d5dbc82020260b10336bb25689497f15818ee57144be5",
+-      "bytes": 19651
++      "sha256": "942e0124306a70201bee406d57265b9ded81af043890a9a06310fa3a2fe8bad9",
++      "bytes": 19635
++    },
++    {
++      "path": "tests/runner_repeat_play_ui_test.gd",
++      "sha256": "8f834faba1d55e1f5629115856b08b558001184d0ba6e3facd355def191d5f3a",
++      "bytes": 8597
+     }
+   ],
+-  "file_set_identity_sha256": "0a5e5c04aad3d20c6ab32d2113259d2816f12ba3f969615eb39024b631a500db",
++  "file_set_identity_sha256": "570ced3c95864c9c303f6487281c750cf3e4206c24723f68d7f630b7f25b70c4",
+   "root_causes": [
+     "Daily caption inserted an oversized second caption line into otherwise top-aligned value/caption pairs; fixed margins were too shallow for the enlarged capsule. Score stayed at top and labels intruded into snow/rim.",
+     "Headline label intrinsic widths grew with extreme values and could enlarge the shared stat panel beyond its planned lane.",
+@@ -49,7 +54,7 @@
+     "Kept original gauge material and total width; shifted margins inward, centered each stat pair and used same display font/caption size. Daily finish is a single-line caption.",
+     "Bounded headline value columns retain reference font size; oversized values use floored K/M/B/T or km labels, exact values remain in accessible description/tooltips.",
+     "Home daily action visibly explains 1,200 m finish and Daily: fixed course \u00b7 Run: endless. Existing card grows only by measured compact explanation; no new container surface. Tooltip explains unlimited retries and daily best.",
+-    "Fish titles now distinguish TOTAL versus THIS RUN, including completed rows/chips. Existing active-goal Across runs footer remains intact. No reward/progress semantics changed."
++    "Typed fish titles now read 150 fish total / 90 fish this run, keeping scope visible while dropping redundant Collect so real1,000-fish totals fit two readable lines. Completed chips also retain TOTAL / THIS RUN. Active Across runs footer and authoritative full accessible instructions remain intact. No reward/progress semantics changed."
+   ],
+   "references_inspected": [
+     "qa_shots/design-system-rollout-20261023/gallery/references/mobile-runner_hud.png",
+@@ -72,13 +77,23 @@
+     {
+       "check": "source and approved-reference inspection",
+       "result": "completed; no final visual-acceptance claim"
++    },
++    {
++      "check": "r2 shipped font static measurement via Pillow; no Godot/test/browser",
++      "result": "LilitaOne-Regular.ttf66px: 999 km210px; allocated212px."
++    },
++    {
++      "check": "r2 git diff --check on owned files",
++      "result": "PASS",
++      "exit_code": 0
+     }
+   ],
+   "prepared_test_suites": [
+     "runner_feedback_hud",
+     "runner_end_fidelity",
+     "runner_repeat_menu",
+-    "runner_inrun_art"
++    "runner_inrun_art",
++    "runner_repeat_play_ui"
+   ],
+   "added_regressions": [
+     "Daily owner values60m/433 and long live values including1,000,000,000 at native landscape/portrait and360/430 phone mappings: glyph width, ivory content margins, stat vertical centers, exact accessible amounts, no font reduction.",
+@@ -86,7 +101,7 @@
+     "Daily menu definition, first-load measured enclosure/readability and read-only refresh across existing phone/desktop/safe-area fixtures."
+   ],
+   "gaps": [
+-    "Engine/import/export/browser/tests intentionally not run: coordinator serializes one final batch.",
++    "Coordinator native-r1 evidence inspected and focused r2 corrections prepared; no engine/import/export/browser/tests run by worker. Focused native retry and final visual comparison remain pending.",
+     "Final full reference/current visual comparison pending.",
+     "Root must review/update relevant design-system source bindings after acceptance.",
+     "No release/publication performed."
+@@ -97,6 +112,12 @@
+     "needed": false,
+     "note": "Source-only bounded task; parent owns successful QA/build batch cleanup."
+   },
+-  "updated_at": "2026-10-23T20:58:12.970614+00:00",
+-  "correction": "Coordinator requested explicit mode labels to avoid reading Daily as endless. Changed explanation to Daily: fixed course \u00b7 Run: endless; no other runtime edits."
++  "updated_at": "2026-10-23T21:13:15.933206+00:00",
++  "correction": "Coordinator requested explicit mode labels to avoid reading Daily as endless. Changed explanation to Daily: fixed course \u00b7 Run: endless; no other runtime edits.",
++  "r2_corrections": [
++    "Native-r1 feedback HUD518pass/6fail: five999km clipping cases fixed by212px stat columns. Shipped LilitaOne66px advance for999km with space is210px; total portrait card529px remains below reserved540px. Normal type unchanged.",
++    "Native-r1 Daily941px exact transformed parent/child enclosure assertion now uses same local coordinate space, avoiding independent fractional-transform endpoint roundoff; exact enclosure requirement remains. Existing glyph-width and painted-content assertions retained.",
++    "Native-r1 inrun290pass/2fail: cumulative1,000-fish title had three lines. Dropping redundant Collect retains explicit total scope and full accessible instruction while keeping two-line contract.",
++    "Native-r1 repeat-play UI41pass/2fail: geometry fixture resized SubViewport without physical host, while runtime applies output-pixel font floors from host window. Synchronize1:1 host dimensions and assert mapping, preserving first-view bounds and adding failure diagnostics. No Results runtime styles changed."
++  ]
+ }
+diff --git a/run_tests.sh b/run_tests.sh
+index 937f5a4..a606775 100755
+--- a/run_tests.sh
++++ b/run_tests.sh
+@@ -607,6 +607,7 @@ run_case "threaded_resource_lifetime" res://tests/threaded_resource_lifetime_tes
+ run_case "wardrobe_outfit_catalog" res://tests/wardrobe_outfit_catalog_test.tscn
+ run_case "wardrobe_preview_flow" res://tests/wardrobe_preview_flow_test.tscn
+ run_case "reviewed_runner_penguin" res://tests/reviewed_runner_penguin_test.tscn
++run_case "reviewed_penguin_variants" res://tests/reviewed_penguin_variants_test.tscn
+ run_case "revenuecat_contract" res://tests/revenuecat_contract_test.tscn
+ run_case "founder_candidate" res://tests/founder_candidate_test.tscn
+ run_case "founder_candidate_browser" res://tests/founder_candidate_browser_test.tscn
+diff --git a/scripts/shaders/wardrobe_card_portrait.gdshader b/scripts/shaders/wardrobe_card_portrait.gdshader
+index faff8a8..4c5c251 100644
+--- a/scripts/shaders/wardrobe_card_portrait.gdshader
++++ b/scripts/shaders/wardrobe_card_portrait.gdshader
+@@ -17,12 +17,11 @@ void fragment() {
+ 	vec2 edge = abs(card_position - half_size) - (half_size - vec2(radius));
+ 	float distance_to_edge = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0) - radius;
+ 	float coverage = 1.0 - smoothstep(-0.75, 0.75, distance_to_edge);
+-	// Fill the card's width, keeping the source top and entire head visible.
+-	// Centered cover cropped the crown whenever the image area was landscape.
+-	// Small side/headroom insets also keep crests clear of the rounded mask.
+-	float image_width = card_size.x * 0.95;
++	// Fill the available portrait area in both orientations. Keep crown at
++	// the top; cover tall slots instead of adding an empty blue lower half.
++	float image_width = max(card_size.x * 0.98, card_size.y * source_size.x / max(source_size.y, 1.0));
+ 	float image_height = image_width * source_size.y / max(source_size.x, 1.0);
+-	vec2 image_origin = vec2(card_size.x * 0.025, card_size.x * 0.012);
++	vec2 image_origin = vec2((card_size.x - image_width) * 0.5, 0.0);
+ 	vec2 source_uv = (card_position - image_origin) / max(vec2(image_width, image_height), vec2(1.0));
+ 	vec4 portrait = texture(TEXTURE, clamp(source_uv, vec2(0.0), vec2(1.0)));
+ 	if (any(lessThan(source_uv, vec2(0.0))) || any(greaterThan(source_uv, vec2(1.0)))) {
+diff --git a/scripts/ui/customize_premium.gd b/scripts/ui/customize_premium.gd
+index 4703067..cc75033 100644
+--- a/scripts/ui/customize_premium.gd
++++ b/scripts/ui/customize_premium.gd
+@@ -11,7 +11,8 @@ const SELECTION_SURFACE := preload("res://scripts/ui/wardrobe_selection_surface.
+ const CATEGORY_SURFACE := preload("res://scripts/ui/wardrobe_category_surface.gd")
+ const PORTRAIT_MASK := preload("res://scripts/shaders/wardrobe_card_portrait.gdshader")
+ const CATEGORY_ATLAS := "res://assets/art/ui/menu/wardrobe_category_icons_v3.png"
+-const TRY_ON_ICON_SVG := '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M27 17c0-9 14-9 14-1 0 6-9 6-9 13v3L8 47c-3 2-2 6 2 6h44c4 0 5-4 2-6L32 32" fill="none" stroke="#10264a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
++const TRY_ON_ICON_SVG := '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M27 17c0-9 14-9 14-1 0 6-9 6-9 13v3L8 47c-3 2-2 6 2 6h44c4 0 5-4 2-6L32 32" fill="none" stroke="#10264a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
++const OWNED_CHECK_SVG := '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M12 32l13 13 27-29" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ # Tight alpha bounds retain the approved simple painted silhouettes. The
+ # generated atlas remains intact; AtlasTexture supplies runtime regions.
+ const CATEGORY_REGIONS := {
+@@ -25,6 +26,7 @@ var _outfit_stage: OUTFIT_PREVIEW = null
+ var _outfit_library: OUTFIT_LIBRARY = null
+ var _try_on_loadout: Dictionary = {}
+ var _try_on_note: Label = null
++var _try_on_instruction: Label = null
+ const EQUIP_SLOT_NAMES := {"body": "PENGUIN", "hat": "HAT", "goggles": "EYEWEAR", "scarf": "NECKWEAR", "trail": "TRAIL"}
+ var _purchase_error := ""
+ var _reset_try_on_button: Button = null
+@@ -96,6 +98,7 @@ func _build_page() -> void:
+ 	_detail_action = null
+ 	_outfit_stage = null
+ 	_try_on_note = null
++	_try_on_instruction = null
+ 	_reset_try_on_button = null
+ 	_currency_pill = null
+ 	_saving_button = null
+@@ -118,26 +121,32 @@ func _build_page() -> void:
+ 		_premium_page.add_theme_constant_override("margin_bottom", 8)
+ 	else:
+ 		_premium_page.add_theme_constant_override("margin_top", 12)
++		(_premium_page.get_child(0) as VBoxContainer).add_theme_constant_override(
++			"separation", roundi(_profile.safe_rect.size.y * 0.018))
+ 		content.add_theme_constant_override("separation", 0)
+-		# Pagination and Reset are fixed siblings below the choices scroller.
+-		# The shell's width-based desktop gutters would consume their height
+-		# twice, clipping full-size cards on short landscape windows.
++		# Compact page gaps leave room for a fixed footer inside the wardrobe
++		# enclosure, with only the choices using the existing scroller.
+ 		var wardrobe_page := scroll.get_parent() as VBoxContainer
+ 		wardrobe_page.add_theme_constant_override("separation", _gap(8))
+ 	# Preserve scroll reachability at larger accessibility text sizes while
+ 	# keeping the reference's clean edge instead of a permanent gray rail.
+ 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+ 	var header := _premium_page.find_child("ExpeditionHeader", true, false) as Control
++	# The approved Penguins header is a generous ivory capsule, with a navy
++	# live title and portrait roundel; it is not the floating ice-title family.
++	header.custom_minimum_size.y = _profile.safe_rect.size.x * 0.145 if portrait \
++		else _profile.safe_rect.size.y * 0.13
++	var header_surface := header.get_node("SharedSnowHeader") as Panel
++	header_surface.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false, 0.0, 0.0))
+ 	_currency_pill = ExpeditionMenuStyle.currency_pill(Progression.get_fish(), false)
+-	if portrait:
+-		header.custom_minimum_size.y = _profile.safe_rect.size.x * 0.125
+-		var back := shell["back"] as Button
+-		back.custom_minimum_size = Vector2.ONE * header.custom_minimum_size.y
+-		back.offset_right = header.custom_minimum_size.y
+-		back.offset_bottom = header.custom_minimum_size.y
++	var back := shell["back"] as Button
++	var back_extent := header.custom_minimum_size.y * 0.86
++	back.custom_minimum_size = Vector2.ONE * back_extent
++	back.position = Vector2.ONE * header.custom_minimum_size.y * 0.06
++	back.size = Vector2.ONE * back_extent
+ 	var header_height := header.custom_minimum_size.y
+ 	var fish_icon := _currency_pill.find_child("FishSymbol", true, false) as TextureRect
+-	fish_icon.custom_minimum_size = Vector2(header_height * (0.40 if portrait else 0.60), header_height * (0.36 if portrait else 0.48))
++	fish_icon.custom_minimum_size = Vector2(header_height * (0.48 if portrait else 0.72), header_height * (0.40 if portrait else 0.56))
+ 	var balance := _currency_pill.find_child("FishAmount", true, false) as Label
+ 	balance.add_theme_font_size_override("font_size", roundi(header_height * (0.28 if portrait else 0.35)))
+ 	# The phone cap includes a compact spendable balance; its accessible name
+@@ -146,10 +155,12 @@ func _build_page() -> void:
+ 	_currency_pill.tooltip_text = "%s fish" % ExpeditionMenuStyle.grouped_amount(Progression.get_fish())
+ 	_currency_pill.accessibility_name = _currency_pill.tooltip_text
+ 	_currency_pill.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+-	_currency_pill.offset_left = -112.0
+-	_currency_pill.offset_top = 8.0
+-	_currency_pill.offset_right = 0.0
+-	_currency_pill.offset_bottom = header_height * 0.82
++	_currency_pill.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
++		header_height * 0.15, header_height * 0.07))
++	_currency_pill.offset_left = -header_height * 2.0
++	_currency_pill.offset_top = header_height * 0.13
++	_currency_pill.offset_right = -header_height * 0.25
++	_currency_pill.offset_bottom = header_height * 0.87
+ 	header.add_child(_currency_pill)
+ 	var header_art := header.find_child("ApprovedTitleArtwork", true, false) as TextureRect
+ 	if header_art != null:
+@@ -157,30 +168,36 @@ func _build_page() -> void:
+ 	var title_row := HBoxContainer.new()
+ 	title_row.name = "PenguinsReferenceTitle"
+ 	title_row.set_anchors_preset(Control.PRESET_CENTER_TOP)
+-	var title_width := _profile.safe_rect.size.x * (0.53 if portrait else 0.32)
++	var title_width := _profile.safe_rect.size.x * (0.57 if portrait else 0.36)
+ 	title_row.offset_left = -title_width * 0.5
+ 	title_row.offset_right = title_width * 0.5
+ 	title_row.offset_bottom = header_height
+ 	title_row.alignment = BoxContainer.ALIGNMENT_CENTER
+-	title_row.add_theme_constant_override("separation", 5)
++	title_row.add_theme_constant_override("separation", roundi(header_height * 0.10))
+ 	header.add_child(title_row)
+ 	var title_icon := TextureRect.new()
++	title_icon.name = "PenguinsTitlePortrait"
+ 	title_icon.texture = ExpeditionMenuStyle._material_texture(
+ 		"res://assets/art/ui/menu/home_profile_icon_exact_v1.webp")
+-	title_icon.custom_minimum_size = Vector2.ONE * header_height * 0.88
++	title_icon.custom_minimum_size = Vector2.ONE * header_height * 0.82
+ 	title_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	title_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	title_row.add_child(title_icon)
+-	var title_text := ExpeditionMenuStyle.label("PENGUINS", roundi(header_height * (0.50 if portrait else 0.70)))
++	var title_text := ExpeditionMenuStyle.label("PENGUINS", roundi(header_height * (0.49 if portrait else 0.60)))
++	title_text.name = "PenguinsTitleText"
+ 	title_text.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
++	title_text.add_theme_color_override("font_shadow_color", Color("06152e"))
++	title_text.add_theme_constant_override("shadow_offset_y", 3)
++	title_text.add_theme_constant_override("shadow_offset_x", 0)
++	title_text.add_theme_color_override("font_outline_color", Color("a8c5df"))
++	title_text.add_theme_constant_override("outline_size", 1)
+ 	title_text.autowrap_mode = TextServer.AUTOWRAP_OFF
+ 	title_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+ 	title_row.add_child(title_text)
+ 	_position_currency_pill.call_deferred()
+ 	var hero_host: VBoxContainer = content
+ 	if portrait:
+-		# Only wardrobe choices scroll on phones. Landscape keeps the whole
+-		# composition scrollable, since its short height cannot hold a fixed hero.
++		# Keep the phone hero fixed; only wardrobe choices use the scroller.
+ 		var page := scroll.get_parent() as VBoxContainer
+ 		page.add_theme_constant_override("separation", 12)
+ 		var fixed := VBoxContainer.new()
+@@ -194,8 +211,13 @@ func _build_page() -> void:
+ 	_outfit_stage.library = _outfit_library
+ 	# Reserve card minima and their selection halo, including layout rounding
+ 	# at the 800x1422 phone canvas, before the fixed dots and try-on footer.
++	# The fuller reference footer needs 20 more logical pixels at 800x1422.
++	# Recover that space from the hero reserve, preserving card/type minima.
+ 	# Larger accessibility text can still use the wardrobe scroller.
+-	_outfit_stage.custom_minimum_size.y = _profile.safe_rect.size.y * (0.38 if portrait else 0.435)
++	_outfit_stage.custom_minimum_size.y = _profile.safe_rect.size.y * 0.435
++	if portrait:
++		# Taller phones give extra scene height to the hero, not blue card padding.
++		_outfit_stage.custom_minimum_size.y = minf(_profile.safe_rect.size.y, 1422.0) * 0.29 + maxf(0.0, _profile.safe_rect.size.y - 1422.0) * 0.70
+ 	_outfit_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	if portrait:
+ 		hero_host.add_child(_outfit_stage)
+@@ -233,8 +255,10 @@ func _build_page() -> void:
+ 	_refresh_loadout()
+ 	_update_fish_label(Progression.get_fish())
+ 	_refresh_preview()
+-	UtilityScreenLayout.defer_header_alignment(self, title_row,
+-		shell["back"] as Control, [_currency_pill])
++	# Reapply after containers settle so the balance's real text minimum, not
++	# its initial placeholder width, determines the painted header inset.
++	get_tree().process_frame.connect(func() -> void:
++		_position_currency_pill.call_deferred(), CONNECT_ONE_SHOT)
+ 
+ 
+ func _compact_detail_card(card: Control, portrait: bool) -> void:
+@@ -247,7 +271,7 @@ func _compact_detail_card(card: Control, portrait: bool) -> void:
+ 	# row and complete item cards. Spend height on their prices/status rather
+ 	# than an oversized heading; short windows retain a full-size action and
+ 	# the existing outer scroller. Phone composition remains unchanged.
+-	var height := _profile.safe_rect.size.y * (0.105 if portrait else 0.115)
++	var height := _profile.safe_rect.size.y * (0.105 if portrait else 0.155)
+ 	if not portrait:
+ 		var action_floor := 44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y))
+ 		height = maxf(height, action_floor / 0.44)
+@@ -270,6 +294,10 @@ func _compact_detail_card(card: Control, portrait: bool) -> void:
+ 	_detail_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+ 	_detail_name.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 	_detail_name.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
++	# This inherited Label bypasses ExpeditionMenuStyle.label; retain that
++	# helper's dimensional navy treatment, matching the page title above.
++	_detail_name.add_theme_color_override("font_shadow_color", Color(0.02, 0.08, 0.16, 0.22))
++	_detail_name.add_theme_constant_override("shadow_offset_y", 2)
+ 	_detail_name.add_theme_font_size_override("font_size", roundi(_profile.safe_rect.size.y * (0.030 if portrait else 0.074)))
+ 	_detail_name.resized.connect(_fit_detail_name)
+ 	name_plate.resized.connect(_fit_detail_name)
+@@ -309,13 +337,16 @@ func _update_try_on_note() -> void:
+ 	var changed := 0
+ 	for category: String in CosmeticsDB.CATEGORIES:
+ 		changed += int(String(_try_on_loadout.get(category, "")) != Progression.get_equipped(category))
+-	_try_on_note.text = "EQUIPPED OUTFIT" if changed == 0 else "TRYING ON · %d %s\nEQUIP EACH ITEM TO KEEP IT" % [changed, "ITEM" if changed == 1 else "ITEMS"]
++	_try_on_note.text = "YOUR OUTFIT" if changed == 0 else "TRYING ON"
++	_try_on_instruction.text = ""
++	_try_on_instruction.visible = not _purchase_error.is_empty()
+ 	_try_on_note.tooltip_text = "Your saved outfit." if changed == 0 else "Temporary preview: %d unequipped %s. Use Equip to save each item." % [changed, "item" if changed == 1 else "items"]
+ 	if not _purchase_error.is_empty():
+-		_try_on_note.text = _purchase_error
++		_try_on_instruction.text = _purchase_error
+ 		_try_on_note.tooltip_text = _purchase_error
+ 	_try_on_note.accessibility_name = _try_on_note.tooltip_text
+-	_try_on_note.add_theme_color_override("font_color", ExpeditionMenuStyle.INK if _purchase_error.is_empty() else Color("962d2d"))
++	_try_on_instruction.accessibility_name = _try_on_instruction.text
++	_try_on_instruction.add_theme_color_override("font_color", ExpeditionMenuStyle.INK_MUTED if _purchase_error.is_empty() else Color("962d2d"))
+ 	_reset_try_on_button.disabled = changed == 0
+ 
+ 
+@@ -489,43 +520,84 @@ static func _compact_fish_amount(total: int) -> String:
+ 		return str(total)
+ 	if total < 1000000:
+ 		return "%sK" % ("%.1f" % (float(total) / 1000.0)).trim_suffix(".0")
+-	return "%sM" % ("%.1f" % (float(total) / 1000000.0)).trim_suffix(".0")
++	if total < 1000000000:
++		return "%sM" % ("%.1f" % (float(total) / 1000000.0)).trim_suffix(".0")
++	if total < 1000000000000:
++		return "%sB" % ("%.1f" % (float(total) / 1000000000.0)).trim_suffix(".0")
++	if total < 1000000000000000:
++		return "%sT" % ("%.1f" % (float(total) / 1000000000000.0)).trim_suffix(".0")
++	return "%sQ" % ("%.1f" % (float(total) / 1000000000000000.0)).trim_suffix(".0")
+ 
+ 
+ func _position_currency_pill() -> void:
+ 	if _currency_pill == null or not is_instance_valid(_currency_pill):
+ 		return
+-	var width := _currency_pill.get_combined_minimum_size().x
+-	_currency_pill.offset_left = -width
+-	_currency_pill.offset_right = 0.0
++	var header := _currency_pill.get_parent() as Control
++	var title := header.get_node("PenguinsReferenceTitle") as Control
++	var back := header.get_node("Back") as Control
++	var height := header.size.y
++	var inset := height * 0.25
++	var available := header.size.x * 0.5 - title.get_combined_minimum_size().x * 0.5 - inset - height * 0.08
++	# Exact amounts remain in accessibility/tooltip text. Extremely large
++	# balances must not steal the title's space or protrude through the cap.
++	if _currency_pill.get_combined_minimum_size().x > available:
++		_fish_label.text = _compact_fish_amount(Progression.get_fish())
++	var minimum := _currency_pill.get_combined_minimum_size()
++	var pill_height := maxf(minimum.y, height * 0.74)
++	_currency_pill.offset_left = -inset - minimum.x
++	_currency_pill.offset_right = -inset
++	_currency_pill.offset_top = (height - pill_height) * 0.5
++	_currency_pill.offset_bottom = (height + pill_height) * 0.5
++	UtilityScreenLayout.align_header_controls(_profile, title, back, [_currency_pill])
+ 
+ 
+ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+-	var wardrobe_parent: Control = parent
++	var choices_scroll := parent.get_parent() as ScrollContainer
++	var fixed_page := choices_scroll.get_parent() as VBoxContainer
+ 	if not portrait:
+-		var enclosure := ExpeditionMenuStyle.panel(parent)
+-		enclosure.name = "WardrobeEnclosure"
+-		enclosure.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(
+-			_profile.safe_rect.size.x * 0.009, _profile.safe_rect.size.y * 0.025))
+-		wardrobe_parent = enclosure
++		for child: Control in parent.get_children():
++			child.reparent(fixed_page)
++			fixed_page.move_child(child, choices_scroll.get_index())
++	# Both orientations share the reference's ivory enclosure. The expanding
++	# carousel spends available height on portraits, never an empty spacer.
++	var enclosure := ExpeditionMenuStyle.panel(fixed_page)
++	enclosure.name = "WardrobeEnclosure"
++	enclosure.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	var enclosure_face := ExpeditionMenuStyle.material_card(
++		_profile.safe_rect.size.x * (0.018 if portrait else 0.014), 0.0)
++	enclosure_face.content_margin_top = _profile.safe_rect.size.y * (0.026 if portrait else 0.042)
++	enclosure_face.content_margin_bottom = _profile.safe_rect.size.y * (0.020 if portrait else 0.030)
++	enclosure.add_theme_stylebox_override("panel", enclosure_face)
++	var enclosure_stack := VBoxContainer.new()
++	enclosure_stack.name = "WardrobeEnclosureContent"
++	# Dimensions already use the responsive viewport. Legacy touch helpers
++	# would scale these gaps twice and differ from headless geometry checks.
++	enclosure_stack.add_theme_constant_override("separation", 0)
++	enclosure.add_child(enclosure_stack)
++	choices_scroll.reparent(enclosure_stack)
++	choices_scroll.resized.connect(_layout_gallery_tiles)
++	parent.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	var footer_parent: Control = enclosure_stack
+ 	var wardrobe := VBoxContainer.new()
+ 	wardrobe.name = "WardrobeChoices"
+ 	wardrobe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	wardrobe.add_theme_constant_override("separation", 10)
+-	wardrobe_parent.add_child(wardrobe)
++	wardrobe.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	wardrobe.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * 0.005))
++	parent.add_child(wardrobe)
+ 	var tab_shelf := ExpeditionMenuStyle.panel(wardrobe)
+ 	tab_shelf.name = "WardrobeCategoryShelf"
+-	# End-cap selections follow the ivory shelf, with a visible ivory gutter.
+-	tab_shelf.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
+-		_profile.safe_rect.size.x * 0.016, _profile.safe_rect.size.y * 0.007) if portrait else StyleBoxEmpty.new())
++	tab_shelf.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
++	var tab_stack := VBoxContainer.new()
++	tab_stack.add_theme_constant_override("separation", 0)
++	tab_shelf.add_child(tab_stack)
+ 	var tab_row := HBoxContainer.new()
+ 	tab_row.add_theme_constant_override("separation", _gap(4))
+-	tab_shelf.add_child(tab_row)
++	tab_stack.add_child(tab_row)
+ 	var category_scroll := ScrollContainer.new()
+ 	category_scroll.name = "WardrobeCategoryScroll"
+ 	category_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+ 	category_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+-	category_scroll.custom_minimum_size.y = _v(66.0) if portrait else _v(54.0)
++	category_scroll.custom_minimum_size.y = 0.0
+ 	category_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	TouchScroll.attach(category_scroll)
+ 	tab_row.add_child(category_scroll)
+@@ -537,7 +609,7 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 	for category: String in ["body", "hat", "goggles", "scarf", "trail"]:
+ 		var tab := Button.new()
+ 		tab.name = "Category_%s" % category
+-		tab.custom_minimum_size.x = _profile.safe_rect.size.x * (0.18 if portrait else 0.075)
++		tab.custom_minimum_size.x = _profile.safe_rect.size.x * (0.17 if portrait else 0.075)
+ 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 		tab.toggle_mode = true
+ 		tab.add_theme_font_override("font", UITheme.bold_font())
+@@ -546,7 +618,7 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 		tabs.add_child(tab)
+ 		var tab_content := VBoxContainer.new()
+ 		tab_content.set_anchors_preset(Control.PRESET_FULL_RECT)
+-		var tab_inset := _profile.safe_rect.size.y * (0.006 if portrait else 0.007)
++		var tab_inset := _profile.safe_rect.size.y * 0.004
+ 		tab_content.offset_top = tab_inset
+ 		tab_content.offset_bottom = -tab_inset
+ 		tab_content.alignment = BoxContainer.ALIGNMENT_CENTER
+@@ -556,7 +628,7 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 		var category_icon := TextureRect.new()
+ 		category_icon.name = "CategoryIcon"
+ 		category_icon.texture = _category_icon(category)
+-		category_icon.custom_minimum_size.y = _profile.safe_rect.size.y * (0.033 if portrait else 0.050)
++		category_icon.custom_minimum_size.y = _profile.safe_rect.size.y * (0.028 if portrait else 0.040)
+ 		category_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		category_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		category_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+@@ -586,12 +658,26 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 			divider.anchor_bottom = 0.88
+ 			divider.offset_right = 1.0
+ 			divider_host.add_child(divider)
++	# The reference shelf has a quiet warm edge below every category, including
++	# the selected one. Keep it inside the ivory face and out of the card budget.
++	var divider_inset := MarginContainer.new()
++	divider_inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	for side: String in ["left", "right"]:
++		divider_inset.add_theme_constant_override("margin_%s" % side, roundi(_profile.safe_rect.size.x * 0.012))
++	divider_inset.add_theme_constant_override("margin_top", roundi(_profile.safe_rect.size.y * (0.007 if portrait else 0.009)))
++	tab_stack.add_child(divider_inset)
++	var shelf_divider := ColorRect.new()
++	shelf_divider.name = "WardrobeCategoryUnderline"
++	shelf_divider.color = Color("ded5c5")
++	shelf_divider.custom_minimum_size.y = 2.0
++	shelf_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	divider_inset.add_child(shelf_divider)
+ 	var gallery := HBoxContainer.new()
+ 	gallery.name = "WardrobeCarousel"
+-	gallery.add_theme_constant_override("separation", _gap(5))
++	gallery.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	gallery.add_theme_constant_override("separation", 5)
+ 	wardrobe.add_child(gallery)
+-	var arrow_extent := maxf(_profile.safe_rect.size.x * (0.065 if portrait else 0.025),
+-		48.0 * _profile.viewport_size.x / maxf(1.0, float(get_window().size.x)))
++	var arrow_extent := 44.0 * _profile.viewport_size.x / maxf(1.0, float(get_window().size.x)) if portrait else _profile.viewport_size.x * 34.0 / 1280.0
+ 	for direction: int in [-1, 1]:
+ 		if direction == 1:
+ 			_gallery_scroll = ScrollContainer.new()
+@@ -604,23 +690,27 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 				_gallery_reveal_revision += 1)
+ 			_gallery_scroll.resized.connect(_layout_gallery_tiles)
+ 			_gallery_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-			_gallery_scroll.custom_minimum_size.y = _profile.safe_rect.size.y * (0.155 if portrait else 0.30)
++			_gallery_scroll.custom_minimum_size.y = 0.0
++			_gallery_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 			TouchScroll.attach(_gallery_scroll)
+ 			gallery.add_child(_gallery_scroll)
+ 			_gallery_inset = MarginContainer.new()
+ 			_gallery_inset.name = "WardrobeSelectionHaloSpace"
++			_gallery_inset.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 			for side: String in ["left", "right", "top", "bottom"]:
+ 				_gallery_inset.add_theme_constant_override("margin_%s" % side, 10)
+ 			_gallery_scroll.add_child(_gallery_inset)
+ 			_item_grid = GridContainer.new()
+ 			_item_grid.name = "WardrobeItems"
+ 			_item_grid.columns = 99
+-			_item_grid.add_theme_constant_override("h_separation", _gap(8))
++			_item_grid.add_theme_constant_override("h_separation", 8)
+ 			_gallery_inset.add_child(_item_grid)
+ 		var arrow := ExpeditionMenuStyle.back_button(arrow_extent)
+ 		arrow.name = "PreviousPenguins" if direction < 0 else "NextPenguins"
+ 		arrow.accessibility_name = "Previous wardrobe choices" if direction < 0 else "Next wardrobe choices"
+-		arrow.custom_minimum_size = Vector2(arrow_extent, maxf(arrow_extent, _profile.safe_rect.size.y * 0.07))
++		arrow.custom_minimum_size = Vector2.ONE * arrow_extent
++		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
++			arrow.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+ 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 		arrow.icon = null
+ 		var arrow_art := TextureRect.new()
+@@ -630,23 +720,42 @@ func _build_wardrobe(parent: BoxContainer, portrait: bool) -> void:
+ 		arrow_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		arrow_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		arrow_art.set_anchors_preset(Control.PRESET_FULL_RECT)
++		var arrow_inset := arrow_extent * (0.16 if portrait else -0.14)
++		arrow_art.offset_left = arrow_inset
++		arrow_art.offset_right = -arrow_inset
++		arrow_art.offset_top = arrow_inset
++		arrow_art.offset_bottom = -arrow_inset
+ 		arrow_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		arrow.add_child(arrow_art)
+ 		arrow.pressed.connect(_page_gallery.bind(direction))
+-		gallery.add_child(arrow)
++		if portrait:
++			# Full touch target, smaller layout gutter: three reference-sized cards
++			# should not lose their width to two oversized arrow columns.
++			var arrow_host := Control.new()
++			arrow_host.name = "GalleryArrowGutter"
++			arrow_host.custom_minimum_size = Vector2(_profile.viewport_size.x * 30.0 / 430.0, arrow_extent)
++			arrow_host.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++			gallery.add_child(arrow_host)
++			arrow_host.add_child(arrow)
++			arrow.set_anchors_preset(Control.PRESET_CENTER)
++			var inward := -float(direction) * (arrow_extent - arrow_host.custom_minimum_size.x) / 2.0
++			arrow.offset_left = -arrow_extent / 2.0 + inward
++			arrow.offset_right = arrow_extent / 2.0 + inward
++			arrow.offset_top = -arrow_extent / 2.0
++			arrow.offset_bottom = arrow_extent / 2.0
++		else:
++			gallery.add_child(arrow)
+ 	_gallery_dots = HBoxContainer.new()
+ 	_gallery_dots.name = "WardrobePages"
+ 	_gallery_dots.alignment = BoxContainer.ALIGNMENT_CENTER
+-	_gallery_dots.add_theme_constant_override("separation", _gap(8))
++	_gallery_dots.add_theme_constant_override("separation", 8)
+ 	wardrobe.add_child(_gallery_dots)
+ 	_build_try_on_footer(wardrobe, portrait)
+-	# Keep pagination and Reset outside the clipped choices in both orientations.
+-	# Two-line names increase the card minimum on short landscape windows;
+-	# fixed footer rows stay reachable while the artwork/choices can scroll.
+-	var fixed_page := parent.get_parent().get_parent()
+-	_gallery_dots.reparent(fixed_page)
++	# Both remain outside the choices scroller, but desktop keeps them inside
++	# the same snowy enclosure instead of floating two detached rows below it.
++	_gallery_dots.reparent(footer_parent)
+ 	var footer := wardrobe.get_node("TryOnFooterInset")
+-	footer.reparent(fixed_page)
++	footer.reparent(footer_parent)
+ 	_gallery_scroll.get_h_scroll_bar().value_changed.connect(func(_value: float) -> void:
+ 		_update_gallery_dots())
+ 
+@@ -656,59 +765,106 @@ func _build_try_on_footer(parent: Control, portrait: bool) -> void:
+ 	inset.name = "TryOnFooterInset"
+ 	for side: String in ["left", "right"]:
+ 		inset.add_theme_constant_override("margin_%s" % side,
+-			roundi(_profile.safe_rect.size.x * (0.04 if portrait else 0.004)))
++			roundi(_profile.safe_rect.size.x * 0.004))
+ 	parent.add_child(inset)
+ 	var plate := PanelContainer.new()
+ 	plate.name = "TryOnFooter"
++	plate.custom_minimum_size.y = _profile.safe_rect.size.y * (0.058 if portrait else 0.075)
+ 	plate.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_box(false,
+-		_profile.safe_rect.size.x * (0.025 if portrait else 0.012), _profile.safe_rect.size.y * 0.008))
++		_profile.safe_rect.size.x * (0.025 if portrait else 0.018), _profile.safe_rect.size.y * (0.009 if portrait else 0.012)))
+ 	inset.add_child(plate)
++	var content := VBoxContainer.new()
++	content.name = "TryOnFooterContent"
++	content.add_theme_constant_override("separation", 3)
++	content.alignment = BoxContainer.ALIGNMENT_CENTER
++	plate.add_child(content)
+ 	var row := HBoxContainer.new()
+ 	row.name = "TemporaryTryOnStatus"
+ 	row.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.x * (0.018 if portrait else 0.010)))
+-	plate.add_child(row)
++	content.add_child(row)
++	var reset_width := _profile.safe_rect.size.x * (0.15 if portrait else 0.065)
++	if not portrait:
++		var balance_space := Control.new()
++		balance_space.name = "TryOnCenteringSpace"
++		balance_space.custom_minimum_size.x = reset_width
++		balance_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		row.add_child(balance_space)
++	var status_group := HBoxContainer.new()
++	status_group.name = "CenteredTryOnStatus"
++	status_group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	status_group.alignment = BoxContainer.ALIGNMENT_CENTER
++	status_group.add_theme_constant_override("separation", roundi(_profile.safe_rect.size.x * (0.012 if portrait else 0.008)))
++	row.add_child(status_group)
+ 	var hanger := TextureRect.new()
+ 	hanger.name = "TryOnHanger"
+ 	hanger.texture = _cached_icon(TRY_ON_ICON_SVG)
+-	hanger.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.023 if portrait else 0.045)
++	hanger.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.036 if portrait else 0.050)
+ 	hanger.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	hanger.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	hanger.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	row.add_child(hanger)
+-	_try_on_note = ExpeditionMenuStyle.label("", roundi(_profile.safe_rect.size.y * (0.0145 if portrait else 0.022)))
++	hanger.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++	status_group.add_child(hanger)
++	var status_text := VBoxContainer.new()
++	status_text.name = "TryingOnText"
++	status_text.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
++	status_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++	status_text.add_theme_constant_override("separation", 4)
++	status_group.add_child(status_text)
++	var heading_size := maxi(42, roundi(_profile.safe_rect.size.y * 0.025)) if portrait else roundi(_profile.safe_rect.size.y * 0.032)
++	_try_on_note = ExpeditionMenuStyle.label("", heading_size)
++	_try_on_note.name = "TryingOnHeading"
+ 	_try_on_note.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	_try_on_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	_try_on_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+-	_try_on_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+-	_try_on_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+-	_try_on_note.custom_minimum_size.y = _profile.safe_rect.size.y * (0.032 if portrait else 0.050)
+-	row.add_child(_try_on_note)
+-	var divider := VSeparator.new()
+-	divider.name = "TryOnResetDivider"
+-	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	row.add_child(divider)
+-	_reset_try_on_button = ExpeditionMenuStyle.button("RESET", false, roundi(_profile.safe_rect.size.y * (0.0145 if portrait else 0.022)), 0.0)
+-	_reset_try_on_button.custom_minimum_size.y = maxf(44.0,
+-		_profile.safe_rect.size.y * (0.032 if portrait else 0.050))
++	_try_on_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++	_try_on_note.autowrap_mode = TextServer.AUTOWRAP_OFF
++	status_text.add_child(_try_on_note)
++	_reset_try_on_button = ExpeditionMenuStyle.button("RESET", false,
++		maxi(36, roundi(_profile.safe_rect.size.y * 0.021)) if portrait else roundi(_profile.safe_rect.size.y * 0.025), 0.0)
+ 	_reset_try_on_button.name = "ResetTryOn"
+-	_reset_try_on_button.custom_minimum_size.x = _profile.safe_rect.size.x * (0.13 if portrait else 0.065)
++	# The old expanding Reset button took half the strip and squeezed both
++	# status lines into tiny type. Keep one compact trailing action instead.
++	_reset_try_on_button.size_flags_horizontal = Control.SIZE_SHRINK_END
++	_reset_try_on_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++	_reset_try_on_button.custom_minimum_size = Vector2(
++		reset_width,
++		44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)) if portrait else 32.0 * _profile.viewport_size.x / 1280.0)
+ 	_reset_try_on_button.tooltip_text = "Return preview to your equipped outfit. No purchases or equipment changes."
+ 	for state: String in ["normal", "hover", "pressed", "disabled"]:
+ 		_reset_try_on_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+ 	_reset_try_on_button.add_theme_color_override("font_disabled_color", ExpeditionMenuStyle.INK_MUTED)
+ 	_reset_try_on_button.pressed.connect(_reset_try_on)
+ 	row.add_child(_reset_try_on_button)
++	_try_on_instruction = ExpeditionMenuStyle.label("", maxi(36, roundi(_profile.safe_rect.size.y * 0.020)) if portrait else roundi(_profile.safe_rect.size.y * 0.024), ExpeditionMenuStyle.INK_MUTED)
++	_try_on_instruction.name = "TryingOnInstruction"
++	_try_on_instruction.hide()
++	_try_on_instruction.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
++	_try_on_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++	_try_on_instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	status_text.add_child(_try_on_instruction)
+ 
+ 
+ func _layout_gallery_tiles() -> void:
+ 	if _gallery_scroll == null or _item_grid == null or _gallery_inset == null:
+ 		return
+ 	var pad := ceili(_gallery_scroll.size.x / 3.0 * 0.055)
+-	for side: String in ["left", "right", "top", "bottom"]:
++	var tile_width := maxf(1.0, (_gallery_scroll.size.x - float(pad * 2 + 8 * 2)) / 3.0)
++	var vertical_pad := ceili(tile_width * 0.045) + 1
++	for side: String in ["left", "right"]:
+ 		_gallery_inset.add_theme_constant_override("margin_%s" % side, pad)
+-	var tile_width := maxf(1.0, (_gallery_scroll.size.x - float(pad * 2 + _gap(8) * 2)) / 3.0)
++	for side: String in ["top", "bottom"]:
++		_gallery_inset.add_theme_constant_override("margin_%s" % side, vertical_pad)
++	var choices := find_child("WardrobeChoices", true, false) as VBoxContainer
++	var choices_scroll := find_child("ExpeditionContentScroll", true, false) as ScrollContainer
++	var shelf := find_child("WardrobeCategoryShelf", true, false) as Control
++	var available := choices_scroll.size.y - shelf.size.y - choices.get_theme_constant("separation") - vertical_pad * 2
++	var preferred := _profile.safe_rect.size.y * (0.165 if _profile.is_portrait() else 0.275)
++	var minimum := _profile.safe_rect.size.y * (0.140 if _profile.is_portrait() else 0.20)
++	var card_height := clampf(available, minimum, preferred)
+ 	for tile: Control in _item_grid.get_children():
+ 		tile.custom_minimum_size.x = tile_width
++		tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
++		tile.set_meta("reference_card_height", card_height)
+ 		_fit_item_contents(tile)
+ 
+ 
+@@ -732,6 +888,10 @@ func _fit_item_contents(tile: Control) -> void:
+ 	stack.offset_bottom = -inset
+ 	var card := tile.get_theme_stylebox("normal") as StyleBoxFlat
+ 	card.set_corner_radius_all(roundi(short_side * (0.18 if _profile.is_portrait() else 0.13)))
++	var portrait := tile.find_child("ItemPortrait", true, false) as TextureRect
++	var reference_height := float(tile.get_meta("reference_card_height"))
++	if portrait != null:
++		portrait.custom_minimum_size.y = reference_height * 0.50
+ 	var content_height := 0.0
+ 	var visible_children := 0
+ 	for child: Control in stack.get_children():
+@@ -740,12 +900,35 @@ func _fit_item_contents(tile: Control) -> void:
+ 		visible_children += 1
+ 		if child is Label:
+ 			content_height += maxf(child.custom_minimum_size.y,
+-				GuidanceArt.text_height(child as Label, width - inset * 2.0))
++				_item_name_height(child as Label, width - inset * 2.0))
+ 		else:
+ 			content_height += child.get_combined_minimum_size().y
+ 	content_height += maxf(0.0, visible_children - 1) * stack.get_theme_constant("separation")
+-	tile.custom_minimum_size.y = maxf(float(tile.get_meta("reference_card_height")),
+-		content_height + inset * 2.0)
++	# Reserve real wrapped names and badge height inside the card budget.
++	# A long name borrows portrait space rather than pushing the whole gallery
++	# below the first-view viewport. Keep labels and ownership actions full size.
++	if portrait != null:
++		var overflow := maxf(0.0, content_height + inset * 2.0 - reference_height)
++		var old_height := portrait.custom_minimum_size.y
++		var art_floor := ceilf(40.0 * _profile.viewport_size.x / (430.0 if _profile.is_portrait() else 1280.0))
++		portrait.custom_minimum_size.y = maxf(art_floor, old_height - overflow)
++		content_height -= old_height - portrait.custom_minimum_size.y
++	tile.custom_minimum_size.y = maxf(reference_height, content_height + inset * 2.0)
++
++
++static func _item_name_height(label: Label, width: float) -> float:
++	if label.text.is_empty():
++		return 0.0
++	var font: Font = label.get_theme_font("font")
++	var points: int = label.get_theme_font_size("font_size")
++	# Match whole-word card wrapping. Width checks preserve species names
++	# without splitting the final letter onto its own line.
++	var measured: Vector2 = font.get_multiline_string_size(label.text,
++		HORIZONTAL_ALIGNMENT_LEFT, maxf(floorf(width), 1.0), points, -1,
++		TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND)
++	var line_height: float = maxf(font.get_height(points), 1.0)
++	var lines: float = maxf(ceilf(measured.y / line_height), 1.0)
++	return ceilf(measured.y + (lines - 1.0) * label.get_theme_constant("line_spacing") + 2.0)
+ 
+ 
+ func _update_portrait_mask(icon_id: int, tile_id: int, portrait: bool) -> void:
+@@ -833,7 +1016,10 @@ func _select_category(category: String) -> void:
+ func _style_category_tab(tab: Button, selected: bool) -> void:
+ 	var portrait := _profile != null and _profile.is_portrait()
+ 	var size := maxi(_f(18), 15 if portrait else 18)
+-	var height := _profile.safe_rect.size.y * (0.071 if portrait else 0.102)
++	var height := _profile.safe_rect.size.y * (0.050 if portrait else 0.084)
++	if portrait:
++		# Preserve a 44 px target even on the narrowest supported phone.
++		height = maxf(height, 44.0 * _profile.viewport_size.x / 360.0)
+ 	tab.custom_minimum_size.y = maxf(height, tab.custom_minimum_size.y)
+ 	tab.add_theme_font_size_override("font_size", size)
+ 	for state: String in ["normal", "pressed", "hover_pressed", "hover"]:
+@@ -881,7 +1067,9 @@ func _make_item_tile(id: String) -> Button:
+ 	var equipped := Progression.get_equipped(_current_category) == id
+ 	var portrait := _profile.is_portrait()
+ 	var tile_width := _profile.safe_rect.size.x * (0.243 if portrait else 0.122)
+-	var tile_height := _profile.safe_rect.size.y * (0.145 if portrait else 0.28)
++	# Reserve the lower painted gutter from thumbnail height, preserving
++	# readable item labels/badges and the fixed enclosure/footer sizes.
++	var tile_height := _profile.safe_rect.size.y * (0.165 if portrait else 0.275)
+ 	var tile := ExpeditionMenuStyle.button("", false, _f(18), tile_height)
+ 	tile.custom_minimum_size.x = tile_width
+ 	var card := StyleBoxFlat.new()
+@@ -913,7 +1101,7 @@ func _make_item_tile(id: String) -> Button:
+ 	stack.offset_right = -_u(5.0)
+ 	stack.offset_top = _v(6.0)
+ 	stack.offset_bottom = -_v(6.0)
+-	stack.add_theme_constant_override("separation", _gap(6))
++	stack.add_theme_constant_override("separation", 3 if portrait else 6)
+ 	stack.alignment = BoxContainer.ALIGNMENT_BEGIN
+ 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	tile.add_child(stack)
+@@ -927,10 +1115,8 @@ func _make_item_tile(id: String) -> Button:
+ 		icon.texture = TrailEffect._particle_texture(id)
+ 	if icon.texture == null:
+ 		icon.texture = _cached_icon(_swatch_svg(id))
+-	icon.custom_minimum_size = Vector2(0.0, tile_height * (0.86 if portrait else 0.46))
+-	if portrait:
+-		icon.custom_minimum_size.y = 0.0
+-		icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	icon.custom_minimum_size = Vector2(0.0, tile_height * 0.50)
++	icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
+ 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 	icon.stretch_mode = TextureRect.STRETCH_SCALE if PORTRAIT_BY_BODY.has(id) else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 	icon.clip_contents = true
+@@ -956,55 +1142,71 @@ func _make_item_tile(id: String) -> Button:
+ 		icon.add_child(sky)
+ 	else:
+ 		sky.free()
+-	var name := ExpeditionMenuStyle.label("None" if none else String(info.get(
+-		"name", id)), roundi(_profile.safe_rect.size.y * 0.032), ExpeditionMenuStyle.INK)
++	var name := ExpeditionMenuStyle.label("NONE" if none else String(info.get(
++		"name", id)).to_upper(), roundi(_profile.safe_rect.size.y * 0.030), ExpeditionMenuStyle.INK)
+ 	name.name = "ItemName"
+-	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	# Card copy is a short label; full catalog name remains in the hero detail.
++	if portrait:
++		if id == "hat_crown": name.text = "CROWN"
++		elif id == "hat_headset": name.text = "HEADSET"
++		elif String(info.get("category", "")) == "trail": name.text = name.text.trim_suffix(" TRAIL")
++	name.autowrap_mode = TextServer.AUTOWRAP_WORD
+ 	name.clip_text = false
+ 	name.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+-	name.visible = not portrait
++	name.visible = true
++	if portrait:
++		name.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 12.0 / 360.0))
+ 	name.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+-	# Reserve the same two-line name band for short and long names. Art gives
+-	# up a small amount of height; item text never shrinks into an ellipsis.
+-	name.custom_minimum_size.y = ceilf(name.get_theme_font("font").get_height(
+-		name.get_theme_font_size("font_size"))) * 2.0 + name.get_theme_constant("line_spacing")
++	# The measured-width fitter reserves real wrapped lines. Do not reserve a
++	# blank second line for short names: the reference spends it on the badge.
+ 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	stack.add_child(name)
+ 	var state := "EQUIPPED" if equipped else (
+ 		"OWNED" if owned else ExpeditionMenuStyle.grouped_amount(int(info.get("cost", 0))))
+ 	var badge := PanelContainer.new()
+ 	badge.name = "ItemStatusBadge"
+-	badge.visible = not portrait
+-	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
++	badge.visible = true
++	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	badge.custom_minimum_size.y = _profile.safe_rect.size.y * (0.028 if portrait else 0.052)
+ 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	var badge_style := ExpeditionMenuStyle.surface(
+-		Color("278859") if owned else Color("267dc2"), 18, false)
+-	badge_style.content_margin_left = _u(12.0)
+-	badge_style.content_margin_right = _u(12.0)
+-	badge_style.content_margin_top = _v(5.0)
+-	badge_style.content_margin_bottom = _v(5.0)
+-	badge.add_theme_stylebox_override("panel", badge_style)
++	badge.add_theme_stylebox_override("panel", _item_status_face(owned))
+ 	stack.add_child(badge)
+ 	var status_row := HBoxContainer.new()
+ 	status_row.alignment = BoxContainer.ALIGNMENT_CENTER
+-	status_row.add_theme_constant_override("separation", _gap(6))
++	status_row.add_theme_constant_override("separation", 2 if portrait else 6)
+ 	status_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	badge.add_child(status_row)
+-	if not owned:
++	if owned:
++		var check := TextureRect.new()
++		check.name = "ItemOwnedCheck"
++		check.texture = _cached_icon(OWNED_CHECK_SVG)
++		check.custom_minimum_size = Vector2.ONE * _profile.safe_rect.size.y * (0.012 if portrait else 0.028)
++		check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
++		check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
++		check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
++		check.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		status_row.add_child(check)
++	else:
+ 		var fish := TextureRect.new()
+ 		fish.name = "ItemPriceFish"
+ 		fish.texture = _price_fish()
+-		fish.custom_minimum_size = Vector2(0.047, 0.028) * _profile.safe_rect.size.y
++		fish.custom_minimum_size = Vector2(0.025, 0.015) * _profile.safe_rect.size.y if portrait else Vector2(0.047, 0.028) * _profile.safe_rect.size.y
+ 		fish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		fish.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ 		fish.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+ 		fish.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		status_row.add_child(fish)
+-	var caption := ExpeditionMenuStyle.label(state, roundi(_profile.safe_rect.size.y * 0.025),
++	var caption := ExpeditionMenuStyle.label(state, roundi(_profile.safe_rect.size.y * (0.031 if state == "OWNED" else 0.0265)),
+ 		Color.WHITE)
+ 	caption.name = "ItemPriceOrState"
++	if portrait:
++		caption.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 10.0 / 360.0))
++	caption.add_theme_color_override("font_outline_color", Color("075026") if owned else Color("125079"))
++	caption.add_theme_constant_override("outline_size", 2)
++	caption.add_theme_color_override("font_shadow_color", Color("075026") if owned else Color("125079"))
++	caption.add_theme_constant_override("shadow_offset_y", 2)
+ 	caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+ 	caption.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+ 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+@@ -1025,6 +1227,13 @@ func _make_item_tile(id: String) -> Button:
+ 	return tile
+ 
+ 
++func _item_status_face(owned: bool) -> StyleBox:
++	# Reuse the authored rounded material so ownership has the reference's
++	# highlight, texture and lower bevel instead of a flat CSS-like pill.
++	return ExpeditionMenuStyle.material_box(false, 6.0, 3.0,
++		Color("30c860") if owned else Color("3cb1f3"))
++
++
+ func _update_item_status(tile: Button, selected_id: String) -> void:
+ 	var id := String(tile.get_meta("cosmetic_id", ""))
+ 	var owned := id.is_empty() or Progression.is_cosmetic_unlocked(id)
+@@ -1036,8 +1245,7 @@ func _update_item_status(tile: Button, selected_id: String) -> void:
+ 		return
+ 	var equipped := Progression.get_equipped(_current_category) == id
+ 	caption.text = "EQUIPPED" if equipped else ("TRYING ON" if id == selected_id else "OWNED")
+-	var face := badge.get_theme_stylebox("panel") as StyleBoxFlat
+-	face.bg_color = Color("278859") if equipped else ExpeditionMenuStyle.INK_MUTED
++	caption.add_theme_font_size_override("font_size", roundi(_profile.viewport_size.x * 10.0 / 360.0) if _profile.is_portrait() else roundi(_profile.safe_rect.size.y * (0.031 if caption.text == "OWNED" else 0.0265)))
+ 
+ 
+ func _rebuild_items() -> void:
+@@ -1094,7 +1302,7 @@ func _build_target_choice(parent: Control, portrait: bool) -> void:
+ 	row.add_child(_saving_status)
+ 	_saving_button = ExpeditionMenuStyle.button("SAVE FOR", false,
+ 		support_size,
+-		maxf(44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)), _profile.safe_rect.size.y * 0.060))
++		maxf(44.0 * _profile.viewport_size.y / maxf(1.0, float(get_window().size.y)), _profile.safe_rect.size.y * 0.060) if portrait else _profile.safe_rect.size.y * 0.045)
+ 	_saving_button.name = "SavingForAction"
+ 	_saving_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+ 	_saving_button.custom_minimum_size.x = _profile.safe_rect.size.x * (0.27 if portrait else 0.13)
+diff --git a/scripts/ui/main_menu_premium.gd b/scripts/ui/main_menu_premium.gd
+index c2241b7..e80f9c6 100644
+--- a/scripts/ui/main_menu_premium.gd
++++ b/scripts/ui/main_menu_premium.gd
+@@ -374,8 +374,13 @@ func _apply_safe_area() -> void:
+ 		shelf_skin = desktop_shelf
+ 	shelf_skin.content_margin_left = _column_width * (0.018 if _profile.is_portrait() else 0.065)
+ 	shelf_skin.content_margin_right = _column_width * (0.018 if _profile.is_portrait() else 0.065)
+-	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040)
+-	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0)
++	# Move the phone destinations down within the original shelf height.
++	# Transfer padding instead of enlarging the backing, and keep every touch
++	# target above the bottom safe inset even on devices with a home indicator.
++	var phone_padding := shelf_height * 0.09
++	var destination_shift := minf(insets.w * 0.65, phone_padding * 0.75) if _profile.is_portrait() else 0.0
++	shelf_skin.content_margin_top = shelf_height * (0.09 if _profile.is_portrait() else 0.040) + destination_shift
++	shelf_skin.content_margin_bottom = shelf_height * (0.09 if _profile.is_portrait() else 0.170) + (insets.w if _profile.is_portrait() else 0.0) - destination_shift
+ 	_destination_shelf.add_theme_stylebox_override("panel", shelf_skin)
+ 	(_hub_dock.get_child(0) as VBoxContainer).add_theme_constant_override("separation", roundi(_profile.safe_rect.size.y * (0.012 if _profile.is_portrait() else 0.015)))
+ 	_landscape_logo.custom_minimum_size.y = _profile.safe_rect.size.y * (0.24 if _target_card.visible else 0.31)
+diff --git a/scripts/ui/runner_hud.gd b/scripts/ui/runner_hud.gd
+index 25b04cd..4e972d9 100644
+--- a/scripts/ui/runner_hud.gd
++++ b/scripts/ui/runner_hud.gd
+@@ -312,6 +312,7 @@ var _guidance_skip: GuidanceSkipButton = null
+ var _guidance_model: Dictionary = {}
+ var _guidance_layout_queued: bool = false
+ var _mission_next_labels: Array[Label] = []
++var _mission_footers: Array[BoxContainer] = []
+ var _mission_scopes := PackedStringArray()
+ var _next_mission_index: int = -1
+ 
+@@ -856,6 +857,7 @@ func _update_next_objective() -> void:
+ 		if marker.visible:
+ 			marker.text = _mission_scopes[index]
+ 			marker.accessibility_name = _mission_scopes[index]
++		_fit_mission_row(index)
+ 
+ 
+ ## Card face for a HUD panel. Uses the game's shared baked card texture, so a
+@@ -919,7 +921,9 @@ func _build_headline() -> void:
+ 	card.add_child(_top_box)
+ 
+ 	var view := _hud_design_rect()
+-	var stat_width := (200.0 if view.x < NARROW_WIDTH * s else (196.0 if view.y > view.x else 218.0)) * s
++	# 212px fits the full “999 km” extreme in the reference66px type; the
++	# complete portrait card stays within the reserved540px headline width.
++	var stat_width := (212.0 if view.x < NARROW_WIDTH * s or view.y > view.x else 218.0) * s
+ 	_distance_label = _stat_pair(_top_box, "Distance", 66.0 * s, "0 m", stat_width)
+ 	_distance_caption = _distance_label.get_parent().get_child(1) as Label
+ 	_distance_caption.name = "RunnerDistanceCaption"
+@@ -1224,7 +1228,7 @@ func _build_missions() -> void:
+ 	_root.add_child(_mission_panel)
+ 
+ 	var column := VBoxContainer.new()
+-	column.add_theme_constant_override("separation", int(maxf(GAP_S * s, 4.0)))
++	column.add_theme_constant_override("separation", int(maxf(16.0 * s, 8.0)))
+ 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	_mission_panel.add_child(column)
+ 
+@@ -1302,6 +1306,7 @@ func _build_missions() -> void:
+ 		next_label.hide()
+ 		footer.add_child(next_label)
+ 		footer.add_child(pct)
++		_mission_footers.append(footer)
+ 		_mission_next_labels.append(next_label)
+ 		_mission_scopes.append("")
+ 
+@@ -1322,25 +1327,45 @@ func _build_missions() -> void:
+ 		_mission_done.append(false)
+ 
+ 
+-## Large real totals must not squeeze an indivisible distance/unit into the
+-## counter. Keep the normal reference row, moving its count below only when
+-## the longest intact title word cannot fit beside that exact count.
++## Fit whole title and exact count beside each other when desktop has room.
++## Phones and long values retain a readable second line; never squeeze a word
++## or shrink type to force the compact shape. Scope precedes inline rows so
++## their progress bar sits directly beneath title/count without a blank footer.
+ func _fit_mission_row(index: int) -> void:
+ 	if index >= _mission_labels.size(): return
+ 	var title := _mission_labels[index]
+ 	var head := title.get_parent() as BoxContainer
+ 	if head.size.x <= 0.0: return
++	var row := _mission_rows[index] as VBoxContainer
++	var counter := _mission_pcts[index]
++	var marker := _mission_next_labels[index]
++	var footer := _mission_footers[index]
++	var portrait := _layout != null and _layout.is_portrait()
++	var separation := float(head.get_theme_constant("separation"))
+ 	var check_width := _mission_marks[index].get_combined_minimum_size().x if _mission_marks[index].visible else 0.0
+-	var available := maxf(head.size.x - check_width - head.get_theme_constant("separation"), 1.0)
+-	var height := GuidanceArt.text_height(title, available)
++	var count_width := counter.get_combined_minimum_size().x if counter.visible else 0.0
++	var title_width := title.get_theme_font("font").get_string_size(title.text,
++		HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x
++	var needed := title_width + (count_width + separation if counter.visible else 0.0) \
++		+ (check_width + separation if _mission_marks[index].visible else 0.0)
++	var inline_count := not portrait and needed <= head.size.x
++	var destination: BoxContainer = head if inline_count else footer
++	if counter.get_parent() != destination:
++		counter.reparent(destination, false)
++		if inline_count: head.move_child(counter, 1)
++	counter.size_flags_horizontal = Control.SIZE_SHRINK_END
++	counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER if inline_count else Control.SIZE_SHRINK_END
++	footer.vertical = portrait
++	footer.alignment = BoxContainer.ALIGNMENT_END
++	footer.add_theme_constant_override("separation", roundi((2.0 if portrait else 10.0) * _hud_scale))
++	footer.visible = marker.visible or (counter.visible and not inline_count)
++	var footer_index := 0 if inline_count else 1
++	if footer.get_index() != footer_index: row.move_child(footer, footer_index)
++	var available := head.size.x - (check_width + separation if _mission_marks[index].visible else 0.0)
++	if inline_count and counter.visible: available -= count_width + separation
++	var height := GuidanceArt.text_height(title, maxf(available, 1.0))
+ 	if not is_equal_approx(title.custom_minimum_size.y, height):
+ 		title.custom_minimum_size.y = height
+-	# Phone scope gets the full ink width. Counts on their own row cannot
+-	# turn ACROSS RUNS into a tiny two-line stub as actual totals grow.
+-	var footer := _mission_pcts[index].get_parent() as BoxContainer
+-	footer.vertical = _layout != null and _layout.is_portrait()
+-	footer.add_theme_constant_override("separation", roundi((2.0 if footer.vertical else 10.0) * _hud_scale))
+-	_mission_pcts[index].size_flags_horizontal = Control.SIZE_SHRINK_END
+ 
+ 
+ ## Recessed thin channel with a progress fill inside it, the same material as
+@@ -1704,7 +1729,7 @@ func _relayout() -> void:
+ 	var safe_bottom := _layout.safe_insets.w
+ 	var narrow := width < NARROW_WIDTH * s
+ 	if _distance_label != null:
+-		var stat_width := (200.0 if narrow else (196.0 if _layout.is_portrait() else 218.0)) * s
++		var stat_width := (212.0 if narrow or _layout.is_portrait() else 218.0) * s
+ 		_distance_label.custom_minimum_size.x = stat_width
+ 		_score_label.custom_minimum_size.x = stat_width
+ 		_set_headline_value(_distance_label, maxi(_shown_distance, 0), true)
+@@ -2530,9 +2555,9 @@ static func compact_mission_title(entry: Dictionary) -> String:
+ 		RunnerMissions.Kind.MULTIPLIER_RUN:
+ 			return "RUN %s m AT x%d+" % [target, int(entry.get("mult", 2))]
+ 		RunnerMissions.Kind.FISH_TOTAL:
+-			return "COLLECT %s FISH TOTAL" % target
++			return "%s FISH TOTAL" % target
+ 		RunnerMissions.Kind.FISH_RUN:
+-			return "COLLECT %s FISH THIS RUN" % target
++			return "%s FISH THIS RUN" % target
+ 		RunnerMissions.Kind.JUMP_TOTAL, RunnerMissions.Kind.JUMP_RUN:
+ 			return "JUMP OVER %s OBSTACLES" % target
+ 		RunnerMissions.Kind.SLIDE_TOTAL, RunnerMissions.Kind.SLIDE_RUN:
+diff --git a/scripts/ui/wardrobe_category_surface.gd b/scripts/ui/wardrobe_category_surface.gd
+index ee96650..0a80c1d 100644
+--- a/scripts/ui/wardrobe_category_surface.gd
++++ b/scripts/ui/wardrobe_category_surface.gd
+@@ -40,6 +40,10 @@ func _get_minimum_size() -> Vector2:
+ func _draw(canvas: RID, rect: Rect2) -> void:
+ 	if not rect.has_area():
+ 		return
++
++	# Keep the coral face smaller than the touch target, with an ivory seam.
++	rect = rect.grow_individual(-rect.size.x * 0.025, -rect.size.y * 0.035,
++		-rect.size.x * 0.025, -rect.size.y * 0.035)
+ 	var radii := _radii(rect.size)
+ 	_set_radii(_base, radii)
+ 	_base.draw(canvas, rect)
+diff --git a/tests/chrome_reference_bridge_test.gd b/tests/chrome_reference_bridge_test.gd
+index cfb2382..4a8514d 100644
+--- a/tests/chrome_reference_bridge_test.gd
++++ b/tests/chrome_reference_bridge_test.gd
+@@ -363,7 +363,10 @@ func _test_outfit_fixtures() -> void:
+ 		game.add_child(game.chaser)
+ 		game.player = RunnerPlayer.new()
+ 		game.add_child(game.player)
+-		game.player.setup(game._player_visual_config())
++		# Every outfit stage enters the real RunnerGame.restart path below.
++		# Keep only its required old-player placeholder: constructing a renderer
++		# here immediately destroys it before its first frame and can leave a dummy
++		# renderer material update targeting the discarded per-instance material.
+ 		game.camera = Camera3D.new()
+ 		game.add_child(game.camera)
+ 		game.camera.position = Vector3(0.5, 3.5, 6.0)
+@@ -376,6 +379,9 @@ func _test_outfit_fixtures() -> void:
+ 		var previous_scene := get_tree().current_scene
+ 		get_tree().current_scene = game
+ 		await fixture._stage_runner(game, route, Time.get_ticks_msec() + 7000, 7)
++		_check(game.player._visual != null and game.player._visual.has_reviewed_runner_backend()
++			and game.player._visual.is_reviewed_runner_visible(),
++			route + ": real restart initializes the visible reviewed gameplay renderer")
+ 		var original_camera := game.camera_at_restart
+ 		_check(get_tree().paused and game.elapsed >= 2.25 and game.player.distance >= 33.75
+ 			and game.player.powerups.is_empty() and not game._dead,
+diff --git a/tests/menu_composition_fidelity_test.gd b/tests/menu_composition_fidelity_test.gd
+index 5341323..947f5bb 100644
+--- a/tests/menu_composition_fidelity_test.gd
++++ b/tests/menu_composition_fidelity_test.gd
+@@ -5,6 +5,8 @@ var _checks := 0
+ var _failures: Array[String] = []
+ var _frames: Array[Dictionary] = []
+ var _out := ""
++var _wardrobe_only := false
++var _require_touch_scaling := false
+ 
+ func _ready() -> void:
+ 	if not String(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("waddle-wars-wardrobe-"):
+@@ -13,6 +15,15 @@ func _ready() -> void:
+ 		return
+ 	for arg: String in OS.get_cmdline_user_args():
+ 		if arg.begins_with("out="): _out = arg.trim_prefix("out=")
++		if arg == "wardrobe_only=1": _wardrobe_only = true
++		if arg == "require_touch_scaling=1": _require_touch_scaling = true
++	# UITheme deliberately suppresses touch metrics on the headless renderer.
++	# A real-window run is required to cover the badge overflow and inflated
++	# spacing that the portrait-only headless fixture previously missed.
++	if _require_touch_scaling and GameConfig.is_headless():
++		push_error("Touch-scaling composition requires a windowed renderer; force_touch alone is insufficient")
++		get_tree().quit(2)
++		return
+ 	LeaderboardClient.set_process(false)
+ 	CommerceClient.set_process(false)
+ 	NativeAuthClient.set_process(false)
+@@ -20,7 +31,7 @@ func _ready() -> void:
+ 	SaveManager.data = SaveManager.default_save()
+ 	SaveManager.set_value("fish", 5000)
+ 	SaveManager.set_value("stats", {"runner_fish_collected": 37})
+-	for shape: Vector2i in [Vector2i(540,960),Vector2i(960,540)]:
++	for shape: Vector2i in [Vector2i(540,960),Vector2i(430,932),Vector2i(960,540)]:
+ 		GameConfig.force_touch = shape.y > shape.x
+ 		SettingsManager.settings["display"]["window_mode"] = "windowed"
+ 		SettingsManager.settings["display"]["resolution"] = "%dx%d" % [shape.x,shape.y]
+@@ -28,14 +39,27 @@ func _ready() -> void:
+ 		SettingsManager.apply_all()
+ 		if GameConfig.is_headless():
+ 			get_window().size = shape
+-			get_window().content_scale_size = Vector2i(800,1422) if shape.y > shape.x else Vector2i(1920,1080)
++			get_window().content_scale_size = Vector2i(800, roundi(800.0 * shape.y / shape.x)) if shape.y > shape.x else Vector2i(1920,1080)
+ 		await _settle()
++		if _require_touch_scaling:
++			var portrait := shape.y > shape.x
++			_check(UITheme.is_touch() == portrait,
++				"%s: fixture exercises actual touch classification for orientation" % shape)
++			_check(UITheme.menu_scale() > 1.0 if portrait else is_equal_approx(UITheme.menu_scale(), 1.0),
++				"%s: live theme enlargement active only for forced phone input" % shape)
++			var logical_size := get_viewport().get_visible_rect().size
++			print("[wardrobe-touch-fixture] " + JSON.stringify({"shape":[shape.x,shape.y],
++				"logical_size":[logical_size.x,logical_size.y],
++				"display_server":DisplayServer.get_name(),"touch":UITheme.is_touch(),
++				"menu_scale":UITheme.menu_scale()}))
+ 		var menu := load("res://scenes/menus/customize.tscn").instantiate() as Control
+ 		add_child(menu)
+ 		await _settle()
+ 		# Inspect pristine navigation before _select_category can replace the
+ 		# first-built cards. The former fixture accidentally masked this bug.
+ 		_check_first_open_cards(menu, shape)
++		_check_wardrobe_reference_chrome(menu, shape)
++		await _check_wardrobe_header_balances(menu, shape)
+ 		var before := SaveManager.data.duplicate(true)
+ 		menu.call("_select_category","scarf")
+ 		menu.call("_select_item","scarf_red")
+@@ -45,18 +69,19 @@ func _ready() -> void:
+ 		_check(SaveManager.data == before,"multi-slot preview leaves actual save unchanged")
+ 		_check(_visible(menu._detail_action),"wardrobe action visible")
+ 		_check(_visible(menu._try_on_note) and _visible(menu._reset_try_on_button),"try-on status and Reset visible inside footer")
+-		_check(menu._try_on_note.get_parent().get_parent().name == "TryOnFooter","temporary state integrated into wardrobe footer")
++		_check(menu.find_child("TryOnFooter",true,false).is_ancestor_of(menu._try_on_note),"temporary state integrated into wardrobe footer")
+ 		_check(_visible(menu.find_child("WardrobeCategories",true,false)),"all five categories visible")
+ 		_check(_visible(menu._gallery_scroll),"carousel visible")
+ 		_check(_feet_on_baseline(menu._outfit_stage),"transparent margins do not lift preview feet")
+-		if shape.x > shape.y:
+-			_check(menu.find_child("WardrobeEnclosure",true,false) != null,"desktop wardrobe has enclosing choice panel")
++		_check(menu.find_child("WardrobeEnclosure",true,false) != null,
++			"both orientations use the same enclosing wardrobe panel")
+ 		await _capture(menu,"wardrobe-body",shape)
+ 		menu.call("_select_category","hat")
+ 		menu.call("_select_item","hat_beanie")
+ 		await _ready_preview(menu)
+ 		_check(SaveManager.data == before,"hat preview neither purchases nor equips")
+ 		_check(_visible(menu._try_on_note),"multi-slot draft state visible")
++		_check_wardrobe_reference_chrome(menu, shape)
+ 		_check(_feet_on_baseline(menu._outfit_stage),"hat variation keeps same grounded baseline")
+ 		var saving := menu.find_child("SavingForCard",true,false) as PanelContainer
+ 		var saving_copy := menu.find_child("SavingForStatus",true,false) as Label
+@@ -86,6 +111,8 @@ func _ready() -> void:
+ 		await _capture(menu,"wardrobe-hat",shape)
+ 		menu.queue_free()
+ 		await _settle()
++		if _wardrobe_only:
++			continue
+ 		var host := load("res://scenes/menus/cosmetic_shop.tscn").instantiate() as Control
+ 		add_child(host)
+ 		await _settle()
+@@ -161,11 +188,13 @@ func _ready() -> void:
+ 		player.stream = null
+ 	await get_tree().create_timer(0.25).timeout
+ 	var receipt := {"checks":_checks,"passed":_checks-_failures.size(),"failures":_failures,"frames":_frames,"limits":"Isolated real menu controls and local state. No purchases/auth/restore dispatched. Native visual evidence valid only for listed focused frames."}
++	receipt["scope"] = "wardrobe-only" if _wardrobe_only else "all-menus"
++	receipt["touch_scaling_required"] = _require_touch_scaling
+ 	if not _out.is_empty():
+ 		DirAccess.make_dir_recursive_absolute(_out)
+ 		var report := FileAccess.open(_out.path_join("composition.json"),FileAccess.WRITE)
+ 		report.store_string(JSON.stringify(receipt,"\t"))
+-	print("[menu-composition] %d/%d passed; %d frames" % [receipt.passed,_checks,_frames.size()])
++	print("[menu-composition] %d/%d passed; %d frames; scope=%s; touch_scaling_required=%s" % [receipt.passed,_checks,_frames.size(),receipt.scope,_require_touch_scaling])
+ 	get_tree().quit(0 if _failures.is_empty() else 1)
+ 
+ func _check_first_open_cards(menu: Control, shape: Vector2i) -> void:
+@@ -181,6 +210,244 @@ func _check_first_open_cards(menu: Control, shape: Vector2i) -> void:
+ 			"%s: first-open portrait remains inside card" % shape)
+ 
+ 
++func _check_wardrobe_header_balances(menu: Control, shape: Vector2i) -> void:
++	# Inspect first navigation before refreshing the balance: a later update
++	# must not hide a bad initial header layout. Preserve the full fixture,
++	# including wallet counters, for the purchase/preview checks that follow.
++	var saved := SaveManager.data.duplicate(true)
++	_check_wardrobe_header_balance(menu, shape, 5000, "first open")
++	var maximum: int = CloudSaveReconciler.MAX_VALUE
++	_check(SaveManager.set_value("fish", maximum, false)
++		and Progression.get_fish() == maximum, "header fixture reaches supported wallet maximum")
++	Progression.fish_changed.emit(maximum)
++	await _settle()
++	_check_wardrobe_header_balance(menu, shape, maximum, "maximum balance")
++	SaveManager.data = saved
++	Progression.fish_changed.emit(Progression.get_fish())
++	await _settle()
++	_check(SaveManager.data == saved, "header stress case restores original save and wallet")
++	_check_wardrobe_header_balance(menu, shape, 5000, "restored balance")
++
++
++func _check_wardrobe_header_balance(menu: Control, shape: Vector2i, expected: int,
++		state: String) -> void:
++	var header := menu.find_child("ExpeditionHeader", true, false) as Control
++	var title := menu.find_child("PenguinsReferenceTitle", true, false) as Control
++	var pill := menu.find_child("FishBalance", true, false) as PanelContainer
++	var fish := pill.find_child("FishSymbol", true, false) as TextureRect
++	var amount := pill.find_child("FishAmount", true, false) as Label
++	var scale := (360.0 if shape.y > shape.x else 1280.0) / get_viewport().get_visible_rect().size.x
++	var header_rect := header.get_global_rect()
++	var pill_rect := pill.get_global_rect()
++	var context := "%s %s" % [shape, state]
++	# Eight output pixels of visible ivory beside the cap is a minimum visual
++	# gutter, not a copy of the runtime's proportional positioning formula.
++	var gutter := 8.0 / scale
++	_check(_visible(pill) and header_rect.encloses(pill_rect)
++		and pill_rect.position.x >= header_rect.position.x + gutter
++		and pill_rect.end.x <= header_rect.end.x - gutter,
++		context + ": fish balance has visible inner header margins")
++	_check(absf(pill_rect.get_center().y - header_rect.get_center().y) * scale <= 1.0,
++		context + ": fish balance vertically centered on header")
++	_check(title.get_global_rect().end.x + 4.0 / scale <= pill_rect.position.x,
++		context + ": balance leaves clear space beside full Penguins title")
++	var inside := pill_rect.grow(-1.0 / scale)
++	_check(inside.encloses(fish.get_global_rect()) and inside.encloses(amount.get_global_rect()),
++		context + ": fish and amount stay inside their painted currency cap")
++	var text_width := amount.get_theme_font("font").get_string_size(amount.text,
++		HORIZONTAL_ALIGNMENT_LEFT, -1, amount.get_theme_font_size("font_size")).x
++	_check(not amount.text.is_empty() and not amount.text.contains("%")
++		and amount.get_line_count() == 1 and text_width <= amount.size.x + 0.5,
++		context + ": complete valid balance label fits without clipping")
++	var exact := "%s fish" % ExpeditionMenuStyle.grouped_amount(expected)
++	_check(pill.tooltip_text == exact and pill.accessibility_name == exact,
++		context + ": abbreviated balance retains exact accessible amount")
++
++
++func _check_wardrobe_reference_chrome(menu: Control, shape: Vector2i) -> void:
++	var footer := menu.find_child("TryOnFooter", true, false) as PanelContainer
++	var title := menu.find_child("PenguinsTitleText", true, false) as Label
++	var header := menu.find_child("ExpeditionHeader", true, false) as Control
++	var header_face: StyleBox = (menu.find_child("SharedSnowHeader", true, false) as Control).get_theme_stylebox("panel")
++	var note: Label = menu._try_on_note
++	var instruction: Label = menu._try_on_instruction
++	var reset: Button = menu._reset_try_on_button
++	_check(header_face.get("capsule") == true and header.get_global_rect().grow(1.0).encloses(title.get_global_rect()),
++		"Penguins uses approved ivory capsule header with enclosed navy title")
++	_check(title.get_theme_font("font") == ExpeditionMenuStyle.display_font()
++		and title.get_theme_color("font_color") == ExpeditionMenuStyle.INK,
++		"Penguins live heading retains existing navy display family")
++	_check(_visible(footer) and not instruction.is_visible_in_tree(),
++		"normal outfit status uses one line; support line reserved for a purchase error")
++	_check(note.text in ["YOUR OUTFIT", "TRYING ON"] and note.get_line_count() == 1
++		and not note.text.contains("\n")
++		and footer.get_global_rect().encloses(note.get_global_rect())
++		and footer.get_global_rect().encloses(reset.get_global_rect())
++		and note.get_global_rect().end.x <= reset.get_global_rect().position.x
++		and reset.size.x < footer.size.x * 0.30,
++		"one clear outfit status and compact Reset fit inside footer")
++	if note.text == "TRYING ON":
++		_check("unequipped" in note.accessibility_name and "Equip" in note.accessibility_name
++			and "each item" in note.accessibility_name,
++			"compact trying-on status retains per-item saving detail for accessibility")
++	# Review at the actual target output widths, independently of the logical
++	# canvas. These are visible spacing constraints, not runtime multipliers.
++	var output_scale := (430.0 if shape.y > shape.x else 1280.0) / get_viewport().get_visible_rect().size.x
++	_check(note.get_theme_font_size("font_size") * output_scale >= 20.0,
++		"single footer heading retains readable reference scale")
++	var enclosures := menu.find_children("WardrobeEnclosure", "PanelContainer", true, false)
++	_check(enclosures.size() == 1, "one shared ivory wardrobe enclosure in either orientation")
++	if enclosures.size() != 1:
++		return
++	var enclosure := enclosures[0] as PanelContainer
++	var face := enclosure.get_theme_stylebox("panel") as ExpeditionMenuStyle.PaintedSurface
++	var categories := menu.find_child("WardrobeCategories", true, false) as Control
++	var underline := menu.find_child("WardrobeCategoryUnderline", true, false) as Control
++	var gallery: ScrollContainer = menu._gallery_scroll
++	var dots: Control = menu._gallery_dots
++	var choices := menu.find_child("WardrobeChoices", true, false) as Control
++	var choices_parent := choices.get_parent() as Control
++	var choices_scroll := choices_parent.get_parent() as Control
++	var first_cards: Array[Dictionary] = []
++	for index: int in mini(3, menu._item_grid.get_child_count()):
++		var tile := menu._item_grid.get_child(index) as Control
++		var tile_geometry := _wardrobe_geometry(tile)
++		tile_geometry["item"] = String(tile.get_meta("cosmetic_id"))
++		tile_geometry["content"] = _wardrobe_geometry(tile.find_child("ItemContent", true, false) as Control)
++		tile_geometry["portrait"] = _wardrobe_geometry(tile.find_child("ItemPortrait", true, false) as Control)
++		first_cards.append(tile_geometry)
++	print("[wardrobe-geometry] ", JSON.stringify({
++		"shape": [shape.x, shape.y], "output_scale": output_scale,
++		"enclosure": _wardrobe_geometry(enclosure),
++		"choices_scroll": _wardrobe_geometry(choices_scroll),
++		"choices_parent": _wardrobe_geometry(choices_parent),
++		"wardrobe": _wardrobe_geometry(choices),
++		"carousel": _wardrobe_geometry(menu.find_child("WardrobeCarousel", true, false) as Control),
++		"gallery": _wardrobe_geometry(gallery),
++		"first_cards": first_cards,
++		"dots": _wardrobe_geometry(dots), "footer": _wardrobe_geometry(footer),
++		"underline": _wardrobe_geometry(underline)}))
++	_check(face != null and face.texture != null and not face.capsule,
++		"phone and desktop choices retain the approved painted panel material")
++	_check(_visible(enclosure) and enclosure.is_ancestor_of(categories)
++		and enclosure.is_ancestor_of(gallery) and enclosure.is_ancestor_of(footer)
++		and enclosure.get_global_rect().encloses(gallery.get_global_rect())
++		and enclosure.get_global_rect().encloses(footer.get_global_rect()),
++		"tabs, cards and footer share one fully visible enclosing background")
++	_check(underline != null and _visible(underline)
++		and enclosure.get_global_rect().encloses(underline.get_global_rect()),
++		"full-row divider stays within the shared panel")
++	if underline == null:
++		return
++	var last_tab_bottom := 0.0
++	for tab: Button in menu._tab_buttons.values():
++		var upper_gutter := (tab.get_global_rect().position.y - enclosure.get_global_rect().position.y) * output_scale
++		_check(upper_gutter >= (10.0 if shape.y > shape.x else 12.0),
++			"category face has upper panel gutter: " + tab.name)
++		var icon := tab.find_child("CategoryIcon", true, false) as Control
++		var caption := tab.find_child("CategoryLabel", true, false) as Control
++		_check(_visible(tab) and tab.get_global_rect().encloses(icon.get_global_rect())
++			and tab.get_global_rect().encloses(caption.get_global_rect()),
++			"category icon and complete label stay inside visible target: " + tab.name)
++		_check(tab.size.y * output_scale >= 44.0, "category retains touch-sized target: " + tab.name)
++		last_tab_bottom = maxf(last_tab_bottom, tab.get_global_rect().end.y)
++	var tab_gap := (underline.get_global_rect().position.y - last_tab_bottom) * output_scale
++	_check(tab_gap >= 4.0 and tab_gap <= 7.0,
++		"category faces leave a small visible gap above underline (4–6px plus rounding)")
++	var lower_gutter := (enclosure.get_global_rect().end.y - footer.get_global_rect().end.y) * output_scale
++	_check(lower_gutter >= (8.0 if shape.y > shape.x else 12.0),
++		"footer leaves visible ivory beneath its full capsule in either orientation")
++	var card_top := INF
++	var card_bottom := 0.0
++	var complete_cards := 0
++	for tile: Control in menu._item_grid.get_children():
++		_check_wardrobe_card_contents(tile, shape, output_scale)
++		if gallery.get_global_rect().grow(1.0).encloses(tile.get_global_rect()):
++			complete_cards += 1
++			_check(_visible(tile) and enclosure.get_global_rect().encloses(tile.get_global_rect()),
++				"every complete visible choice stays inside shared panel")
++			card_top = minf(card_top, tile.get_global_rect().position.y)
++			card_bottom = maxf(card_bottom, tile.get_global_rect().end.y)
++	_check(complete_cards >= mini(3, menu._item_grid.get_child_count()),
++		"first carousel page shows three complete composed choices")
++	if complete_cards > 0:
++		var card_gap := (card_top - underline.get_global_rect().end.y) * output_scale
++		var footer_gap := (footer.get_global_rect().position.y - card_bottom) * output_scale
++		_check(card_gap >= 8.0 and card_gap <= 13.0,
++			"cards begin close to divider (8–12px plus rounding)")
++		_check(footer_gap >= 0.0 and footer_gap <= 25.0,
++			"pagination and footer follow cards without a large flexible blank area")
++		_check(_visible(dots) and dots.get_global_rect().position.y >= card_bottom - 1.0
++			and dots.get_global_rect().end.y <= footer.get_global_rect().position.y + 1.0,
++			"pagination fits between cards and footer")
++	# Paint transparency/curved corners still require final full-frame visual
++	# comparison; geometry alone does not establish opaque ivory clearance.
++
++
++func _wardrobe_geometry(control: Control) -> Dictionary:
++	if control == null:
++		return {"missing": true}
++	var rect := control.get_global_rect()
++	var minimum := control.get_combined_minimum_size()
++	var result := {"name": String(control.name), "class": control.get_class(),
++		"rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
++		"minimum": [minimum.x, minimum.y],
++		"custom_minimum": [control.custom_minimum_size.x, control.custom_minimum_size.y],
++		"size_flags": [control.size_flags_horizontal, control.size_flags_vertical],
++		"stretch_ratio": control.size_flags_stretch_ratio,
++		"visible": control.is_visible_in_tree(), "clip_contents": control.clip_contents}
++	if control is ScrollContainer:
++		result["scroll"] = [control.scroll_horizontal, control.scroll_vertical]
++	return result
++
++
++func _check_wardrobe_card_contents(tile: Control, shape: Vector2i, output_scale: float) -> void:
++	var portrait := tile.find_child("ItemPortrait", true, false) as TextureRect
++	var name_label := tile.find_child("ItemName", true, false) as Label
++	var badge := tile.find_child("ItemStatusBadge", true, false) as PanelContainer
++	var caption := tile.find_child("ItemPriceOrState", true, false) as Label
++	var context := "%s %s" % [shape, tile.get_meta("cosmetic_id")]
++	_check(portrait != null and name_label != null and badge != null and caption != null,
++		context + ": every card has artwork, name and ownership/price")
++	if portrait == null or name_label == null or badge == null or caption == null:
++		return
++	var inner := tile.get_global_rect().grow(1.0)
++	_check(portrait.is_visible_in_tree() and portrait.texture != null
++		and name_label.is_visible_in_tree() and not name_label.text.is_empty()
++		and badge.is_visible_in_tree() and not caption.text.is_empty()
++		and inner.encloses(portrait.get_global_rect())
++		and inner.encloses(name_label.get_global_rect())
++		and inner.encloses(badge.get_global_rect()),
++		context + ": complete card composition remains visible and contained on phone and desktop")
++	_check(portrait.get_global_rect().end.y <= name_label.get_global_rect().position.y + 1.0
++		and name_label.get_global_rect().end.y <= badge.get_global_rect().position.y + 1.0
++		and name_label.get_visible_line_count() == name_label.get_line_count(),
++		context + ": artwork, full name and badge occupy separate rows without overlap")
++	_check(portrait.size.y * output_scale >= 40.0
++		and portrait.size.y <= portrait.size.x * 1.35,
++		context + ": thumbnail is useful art size without a tall empty blue field")
++	var widest_word := 0.0
++	for word: String in name_label.text.replace("\n", " ").split(" ", false):
++		widest_word = maxf(widest_word, name_label.get_theme_font("font").get_string_size(
++			word, HORIZONTAL_ALIGNMENT_LEFT, -1, name_label.get_theme_font_size("font_size")).x)
++	_check(widest_word <= name_label.size.x + 0.5,
++		context + ": whole words fit without clipped or orphaned final letters")
++	var caption_width := caption.get_theme_font("font").get_string_size(caption.text,
++		HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x
++	_check(badge.get_global_rect().grow(1.0).encloses(caption.get_global_rect())
++		and caption_width <= caption.size.x + 0.5
++		and caption.get_theme_font_size("font_size") * output_scale >= (11.5 if shape.y > shape.x else 16.0)
++		and name_label.get_theme_font_size("font_size") * output_scale >= 14.0,
++		context + ": complete ownership/price badge and name stay readable")
++	var check := tile.find_child("ItemOwnedCheck", true, false) as TextureRect
++	if check != null:
++		var badge_face := badge.get_theme_stylebox("panel") as ExpeditionMenuStyle.PaintedSurface
++		_check(badge_face != null and badge_face.texture != null
++			and badge_face.modulate_color.g > badge_face.modulate_color.r * 2.0
++			and badge.get_global_rect().encloses(check.get_global_rect()),
++			context + ": owned item retains green dimensional check badge")
++
++
+ func _settle() -> void:
+ 	for i in 8: await get_tree().process_frame
+ 
+diff --git a/tests/reviewed_penguin_variants_test.gd b/tests/reviewed_penguin_variants_test.gd
+index 9b7251b..b39f80d 100644
+--- a/tests/reviewed_penguin_variants_test.gd
++++ b/tests/reviewed_penguin_variants_test.gd
+@@ -223,16 +223,28 @@ func _body_color(image: Image, uv: Vector2) -> Color:
+ 	return _uv_pixel(image, Vector2i(8 + roundi(uv.x * 624.0), 8 + roundi(uv.y * 1008.0)))
+ 
+ 
++func _detached_base_pixels(image: Image) -> Image:
++	# The headless renderer may return its stored Image directly. Test-side
++	# format conversion must never modify the source we are testing. Compare
++	# identical RGBA8 base-pixel encodings, while separately checking raw source
++	# bytes and variant mipmaps below.
++	var pixels := image.duplicate() as Image
++	if pixels.is_compressed():
++		_check(pixels.decompress() == OK, "species pixel fixture decompresses copied image")
++	pixels.clear_mipmaps()
++	pixels.convert(Image.FORMAT_RGBA8)
++	return pixels
++
++
+ func _test_reference_species_markings() -> void:
+ 	var model := (load("res://assets/art/characters/runner_penguin_v1.glb") as PackedScene).instantiate() as Node3D
+ 	var body := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+ 	var original := body.get_active_material(0) as StandardMaterial3D
+-	var source := original.albedo_texture.get_image()
+-	var source_bytes := source.get_data()
+-	if source.is_compressed():
+-		source.decompress()
+-	source.clear_mipmaps()
+-	source.convert(Image.FORMAT_RGBA8)
++	var source_image := original.albedo_texture.get_image()
++	var source_bytes := source_image.get_data()
++	var source := _detached_base_pixels(source_image)
++	_check(original.albedo_texture.get_image().get_data() == source_bytes,
++		"pixel fixture preparation preserves original imported texture bytes")
+ 	var mesh := body.mesh
+ 	var head := Node3D.new()
+ 	model.add_child(head)
+@@ -240,7 +252,8 @@ func _test_reference_species_markings() -> void:
+ 	for species: String in ["adelie", "gentoo", "chinstrap", "king"]:
+ 		var state := Variants.apply(_look(species), model, head)
+ 		var material := body.get_active_material(0) as StandardMaterial3D
+-		var image := material.albedo_texture.get_image()
++		var variant_image := material.albedo_texture.get_image()
++		var image := _detached_base_pixels(variant_image)
+ 		_check(state.ok and state.recolored and state.reference == Variants.SPECIES_REFERENCES[species]
+ 			and ResourceLoader.exists(state.reference), species + " uses existing approved wardrobe reference")
+ 		_check(body.mesh == mesh and material.normal_texture == original.normal_texture
+@@ -248,7 +261,7 @@ func _test_reference_species_markings() -> void:
+ 			and material.metallic_texture == original.metallic_texture
+ 			and original.albedo_texture.get_image().get_data() == source_bytes,
+ 			species + " leaves source geometry and PBR maps immutable")
+-		_check(image.has_mipmaps() and Variants._species_textures.size() <= Variants.SPECIES_CACHE_LIMIT,
++		_check(variant_image.has_mipmaps() and Variants._species_textures.size() <= Variants.SPECIES_CACHE_LIMIT,
+ 			species + " has mipmapped pigment within two-texture LRU")
+ 		for rectangle: Rect2i in [Rect2i(648, 520, 168, 240), Rect2i(832, 520, 168, 240), Rect2i(0, 0, 8, 1024)]:
+ 			_check(image.get_region(rectangle).get_data() == source.get_region(rectangle).get_data(),
+diff --git a/tests/runner_feedback_hud_test.gd b/tests/runner_feedback_hud_test.gd
+index a83ab27..36d55b4 100644
+--- a/tests/runner_feedback_hud_test.gd
++++ b/tests/runner_feedback_hud_test.gd
+@@ -40,7 +40,10 @@ func _ready() -> void:
+ 		_check(daily_caption.text == "DAILY · 1,200 m" and hud._distance_label.text == "340 m",
+ 			"daily caption gives finish while current distance remains live")
+ 		_check(daily_caption.get_visible_line_count() == 1 and daily_caption.get_line_count() == 1
+-			and daily_caption.get_parent().get_global_rect().encloses(daily_caption.get_global_rect()),
++			# Compare parent/child in the same local coordinate space. A941px
++			# portrait root introduces fractional scaling, whose separately
++			# transformed endpoints can differ by a subpixel roundoff.
++			and Rect2(Vector2.ZERO, (daily_caption.get_parent() as Control).size).encloses(daily_caption.get_rect()),
+ 			"daily target caption fully readable inside existing headline")
+ 		_check(not hud._headline_column.get_global_rect().intersects(hud._mission_panel.get_global_rect()),
+ 			"daily target does not overlap mission panel")
+@@ -287,8 +290,11 @@ func _check_headline_values(hud: RunnerHUD, tag: String) -> void:
+ 	var rows := [{"id":"fish_total","kind":RunnerMissions.Kind.FISH_TOTAL,
+ 		"text":"Collect 150 fish in total","target":150,"current":150,"progress":1.0,"done":true,"scope":"Across runs"}]
+ 	hud.set_missions(rows)
+-	_check(hud._mission_labels[0].text == "Collect 150 fish total" and hud._mission_marks[0].visible,
++	_check(hud._mission_labels[0].text == "150 fish total" and hud._mission_marks[0].visible,
+ 		tag + " completed cumulative fish row cannot be mistaken for current-run count")
++	for frame: int in 4: await get_tree().process_frame
++	_check(not hud._mission_footers[0].visible,
++		tag + " completed challenge removes empty scope and count footer")
+ 	hud.set_missions([])
+ 
+ func _check_daily_ice_heading(hud: RunnerHUD, output_ratio: float, tag: String) -> void:
+diff --git a/tests/runner_inrun_art_test.gd b/tests/runner_inrun_art_test.gd
+index 219ae0a..7e70597 100644
+--- a/tests/runner_inrun_art_test.gd
++++ b/tests/runner_inrun_art_test.gd
+@@ -47,6 +47,7 @@ func _ready() -> void:
+ 		var hud := RunnerHUD.new()
+ 		viewport.add_child(hud)
+ 		hud.setup()
++		await _check_compact_challenge_rows(hud, shape)
+ 		var typed_rows := [
+ 			{"id":"x2","kind":RunnerMissions.Kind.MULTIPLIER_RUN,"mult":4,"text":"Run 650 m at x4 or better in one run","current":0,"target":650},
+ 			{"id":"fish","kind":RunnerMissions.Kind.FISH_TOTAL,"text":"Collect 400 fish","current":13,"target":400},
+@@ -241,6 +242,55 @@ func _ready() -> void:
+ 	get_tree().quit(1 if _failed > 0 else 0)
+ 
+ 
++func _check_compact_challenge_rows(hud: RunnerHUD, shape: Vector2i) -> void:
++	var rows := [
++		{"id":"owner_distance", "kind":RunnerMissions.Kind.DISTANCE_TOTAL,
++			"text":"Run 600 m in total", "current":37, "target":600, "scope":"Across runs"},
++		{"id":"owner_fish", "kind":RunnerMissions.Kind.FISH_TOTAL,
++			"text":"Collect 80 fish in total", "current":9, "target":80, "scope":"Across runs"},
++		{"id":"owner_jump", "kind":RunnerMissions.Kind.JUMP_TOTAL,
++			"text":"Jump over 15 obstacles in total", "current":0, "target":15, "scope":"Across runs"}]
++	hud.set_missions(rows)
++	for frame: int in 6: await get_tree().process_frame
++	var portrait := shape.y > shape.x
++	var inner := hud._mission_panel.get_global_rect().grow(-18.0 * hud._hud_scale)
++	for index: int in (1 if portrait else 3):
++		var title := hud._mission_labels[index]
++		var count := hud._mission_pcts[index]
++		var head := title.get_parent() as Control
++		var row := hud._mission_rows[index]
++		var groove := hud._mission_bars[index].get_parent() as Control
++		_check(inner.encloses(title.get_global_rect()) and inner.encloses(count.get_global_rect())
++			and title.get_visible_line_count() == title.get_line_count()
++			and not title.get_global_rect().intersects(count.get_global_rect()),
++			"owner challenge title and count stay complete and enclosed " + str(shape) + " row" + str(index))
++		if portrait:
++			_check(count.get_global_rect().position.y >= title.get_global_rect().end.y
++				and hud._mission_next_labels[index].is_visible_in_tree()
++				and hud._mission_next_labels[index].get_global_rect().end.y <= count.get_global_rect().position.y,
++				"phone preserves readable scope and count fallback " + str(shape))
++		else:
++			# This owner's short fish row must fit inline; long goal fixtures below
++			# retain the full-width fallback without shrinking accepted type.
++			if index == 1:
++				_check(title.text == "80 fish total" and count.text == "9 / 80"
++					and count.get_parent() == head and title.get_line_count() == 1
++					and count.get_global_rect().position.x >= title.get_global_rect().end.x
++					and absf(count.get_global_rect().get_center().y - title.get_global_rect().get_center().y) <= 1.0,
++					"desktop places exact9/80 beside80 fish total " + str(shape))
++			if count.get_parent() == head:
++				_check(absf(groove.get_global_rect().position.y - head.get_global_rect().end.y
++					- row.get_theme_constant("separation")) <= 1.0,
++					"inline challenge bar directly follows title and count " + str(shape) + " row" + str(index))
++				_check(hud._mission_footers[index].visible == (index == 0),
++					"only focused inline row reserves scope space " + str(shape) + " row" + str(index))
++			if index > 0:
++				var previous := hud._mission_rows[index - 1]
++				_check(row.get_global_rect().position.y - previous.get_global_rect().end.y
++					>= floorf(16.0 * hud._hud_scale) - 1.0,
++					"three challenge groups retain clear vertical margins " + str(shape) + " row" + str(index))
++
++
+ func _present_goal(hud: RunnerHUD, rows: Array, index: int) -> void:
+ 	# The accepted phone HUD displays the first unfinished goal, while desktop
+ 	# displays the board. Advance real completion state so every row is measured
+@@ -277,7 +327,7 @@ func _present_goal(hud: RunnerHUD, rows: Array, index: int) -> void:
+ func _test_compact_mission_titles() -> void:
+ 	var expected := {
+ 		"dist_run":"RUN 2,200 m", "dist_total":"RUN 10,000 m", "clean_run":"DODGE 1,400 m",
+-		"multi_run":"RUN 650 m AT x4+", "fish_total":"COLLECT 400 FISH TOTAL", "fish_run":"COLLECT 90 FISH THIS RUN",
++		"multi_run":"RUN 650 m AT x4+", "fish_total":"400 FISH TOTAL", "fish_run":"90 FISH THIS RUN",
+ 		"jump_total":"JUMP OVER 100 OBSTACLES", "jump_run":"JUMP OVER 14 OBSTACLES", "slide_total":"SLIDE UNDER 80 BARRIERS",
+ 		"slide_run":"SLIDE UNDER 10 BARRIERS", "lane_total":"220 LANE CHANGES", "lane_run":"40 LANE CHANGES",
+ 		"near_total":"25 NEAR MISSES", "near_run":"3 NEAR MISSES", "power_total":"USE 30 POWER-UPS",
+diff --git a/tests/runner_repeat_play_ui_test.gd b/tests/runner_repeat_play_ui_test.gd
+index a386e45..e3e21c8 100644
+--- a/tests/runner_repeat_play_ui_test.gd
++++ b/tests/runner_repeat_play_ui_test.gd
+@@ -22,6 +22,9 @@ func luminance(color: Color) -> float:
+ 	return linear.r * 0.2126 + linear.g * 0.7152 + linear.b * 0.0722
+ 
+ func _ready() -> void:
++	var original_window_size := get_window().size
++	get_window().size = Vector2i(800, 1733)
++	await get_tree().process_frame
+ 	var viewport := SubViewport.new()
+ 	viewport.size = Vector2i(800, 1733)
+ 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+@@ -88,10 +91,20 @@ func _ready() -> void:
+ 	check("results and retry promote same first unfinished goal", hud._results_mission_labels[1].text == String(rows[1].text).trim_suffix(" in total")
+ 		and hud._results_mission_labels[1].accessibility_name == rows[1].text)
+ 	for shape: Vector2i in [Vector2i(800,1733), Vector2i(1920,1200), Vector2i(1920,1080)]:
++		# A SubViewport has no physical window. Synchronize its1:1 geometry
++		# fixture so output-font floors never use the unrelated launcher size.
++		get_window().size = shape
++		await get_tree().process_frame
++		check("receipt fixture physical window matches canvas %s" % shape, get_window().size == shape)
+ 		viewport.size = shape
+ 		hud._relayout()
+ 		await settle()
+ 		for child: Button in hud._game_over_buttons.get_children():
++			if not Rect2(Vector2.ZERO,Vector2(shape)).encloses(child.get_global_rect()):
++				print("[repeat-play-ui] receipt_geometry ", JSON.stringify({"window":str(get_window().size),
++					"canvas":str(shape), "card":str(hud._results_card.get_global_rect()),
++					"action":child.accessibility_name, "action_rect":str(child.get_global_rect()),
++					"output_scale":hud._results_output_scale()}))
+ 			check("dense receipt action stays firstview %s %s" % [shape,child.text], Rect2(Vector2.ZERO,Vector2(shape)).encloses(child.get_global_rect()))
+ 	var per_run := [{"id":"fish_run","text":"Collect 30 fish in one run","current":25,"target":30,"progress":25.0/30.0,"done":false,"per_run":true}]
+ 	hud.show_game_over({"score":10,"fish":0,"missions":[],"mission_rows":per_run})
+@@ -128,5 +141,6 @@ func _ready() -> void:
+ 	game.queue_free()
+ 	viewport.queue_free()
+ 	await settle()
++	get_window().size = original_window_size
+ 	print("[repeat-play-ui] %d passed, %d failed" % [passed, failed])
+ 	get_tree().quit(1 if failed else 0)
+diff --git a/tests/test_chrome_reference_export.py b/tests/test_chrome_reference_export.py
+index 2cd90ff..537be61 100644
+--- a/tests/test_chrome_reference_export.py
++++ b/tests/test_chrome_reference_export.py
+@@ -16,6 +16,20 @@ spec=importlib.util.spec_from_file_location('qa_export',ROOT/'tools/qa/chrome_re
+ qa=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa)
+ 
+ 
++def add_release_scope_fixture(source):
++    """Keep the real scope helper's identity in each isolated source fixture."""
++    target=source/'tools/art/release_scope.py'
++    target.parent.mkdir(parents=True,exist_ok=True)
++    shutil.copy2(ROOT/'tools/art/release_scope.py',target)
++
++
++def tool_contract(source):
++    return {
++        'serial_import_tool_sha256':qa.sha(qa.serial_import_path),
++        'release_scope_tool_sha256':qa.sha(source/'tools/art/release_scope.py'),
++    }
++
++
+ def add_import_profile_fixture(source):
+     """One audited UI asset exercises the real isolated import transform."""
+     image=source/'assets/art/ui/menu/fixture.webp'
+@@ -48,6 +62,7 @@ class ExportPreparationTest(unittest.TestCase):
+             for suffix in ('gd','js'):
+                 shutil.copy2(ROOT/f'tools/qa/chrome_reference_bridge.{suffix}',source/f'tools/qa/chrome_reference_bridge.{suffix}')
+             for name in ('project.godot','export_presets.cfg'):shutil.copy2(ROOT/name,source/name)
++            add_release_scope_fixture(source)
+             image,sidecar=add_import_profile_fixture(source)
+             original_image=image.read_bytes();original_import=sidecar.read_bytes()
+             original_project=(source/'project.godot').read_bytes()
+@@ -74,6 +89,8 @@ class ExportPreparationTest(unittest.TestCase):
+             manifest=json.loads((out/'manifest.json').read_text())
+             self.assertEqual(len(manifest['qa_token']),32)
+             self.assertEqual(manifest['web_import_profile']['profiled_textures'],1)
++            for key,value in tool_contract(source).items():self.assertEqual(manifest[key],value)
++            self.assertEqual(manifest['prepared_import_sha256'],qa.import_settings(out/'project'))
+             self.assertEqual(qa.inventory(out/'project'),manifest['export_input_sha256'])
+             self.assertFalse((out/'build.json').exists())
+             with self.assertRaises(FileExistsError):qa.prepare(out)
+@@ -87,6 +104,10 @@ class ExportAudioModeTest(unittest.TestCase):
+             with self.subTest(silent=silent), tempfile.TemporaryDirectory() as temp:
+                 root=Path(temp); out=root/'output'; project=out/'project'; web=out/'web'
+                 project.mkdir(parents=True); web.mkdir()
++                add_release_scope_fixture(root)
++                for target in (root/'project.godot',project/'project.godot'):
++                    shutil.copy2(ROOT/'project.godot',target)
++                original_project=(project/'project.godot').read_bytes()
+                 scalar=root/'tools/qa/memory_scalar_helper.js'
+                 scalar.parent.mkdir(parents=True); scalar.write_text('// scalar fixture')
+                 head='<script>/* production head */</script>'
+@@ -95,24 +116,30 @@ class ExportAudioModeTest(unittest.TestCase):
+                 import_receipt={'profile_sha256':'profile','profiled_textures':1}
+                 pack_receipt={'pack_sha256':'pack','verified_textures':1}
+                 memory_receipt={'input_sha256':'before','output_sha256':'after'}
+-                qa.write(out/'manifest.json', {'export_input_sha256':{}, 'source_fingerprint':'source', 'production_head_sha256':'head',
+-                    'web_import_profile':import_receipt})
++                engine_receipt={'version':'host-only engine fixture','executable_sha256':'e'*64}
++                qa.write(out/'manifest.json', {'export_input_sha256':qa.inventory(project), 'source_fingerprint':'source', 'production_head_sha256':'head',
++                    'web_import_profile':import_receipt,'prepared_import_sha256':qa.import_settings(project),**tool_contract(root)})
+                 calls=[]
+                 def engine_stub(command, **kwargs):
+                     calls.append(command)
++                    if '--import' in command:
++                        self.assertIn(b'import/use_multiple_threads=false',(project/'project.godot').read_bytes())
+                     if '--export-release' in command:
++                        self.assertEqual((project/'project.godot').read_bytes(),original_project)
+                         (web/'index.html').write_text(standard)
+                         for name in ('index.pck','index.wasm','index.js'):
+                             (web/name).write_text('fixture '+name)
+                     return SimpleNamespace(returncode=0)
+                 with patch.object(qa,'ROOT',root), patch.object(qa.subprocess,'run',side_effect=engine_stub), \
++                        patch.object(qa,'engine_identity',return_value=engine_receipt) as identify_engine, \
+                         patch.object(qa.import_profile,'apply_to_project',return_value=import_receipt) as apply_profile, \
+                         patch.object(qa.import_profile,'verify_pack',return_value=pack_receipt) as verify_pack, \
+                         patch.object(qa.pack_memory,'apply',return_value=memory_receipt) as pack_memory, \
+                         patch.object(qa.offline,'install',side_effect=lambda html:(html,{'mode':'offline_visual_qa'})), contextlib.redirect_stdout(io.StringIO()):
+                     qa.build(out,'unused-godot',silent=silent)
+                 apply_profile.assert_called_once_with(project,project/'data/web/ui_import_profile.json')
+-                verify_pack.assert_called_once_with(web/'index.pck',project/'data/web/ui_import_profile.json')
++                identify_engine.assert_called_once_with('unused-godot')
++                verify_pack.assert_called_once_with(web/'index.pck',project/'data/web/ui_import_profile.json',release_scope_root=root)
+                 pack_memory.assert_called_once_with(web/'index.js')
+                 actual=(web/'index.html').read_text()
+                 injection='GODOT_CONFIG.args = [...(GODOT_CONFIG.args || []), "--audio-driver", "Dummy"];'
+@@ -129,17 +156,79 @@ class ExportAudioModeTest(unittest.TestCase):
+                 self.assertTrue(build['no_final_browser_acceptance'])
+                 self.assertEqual(build['web_import_profile'],pack_receipt)
+                 self.assertEqual(build['web_pack_memory'],memory_receipt)
++                self.assertEqual(build['engine'],engine_receipt)
++                self.assertTrue(build['serial_import']['restored'])
++                self.assertEqual(build['serial_import']['exit_code'],0)
++                self.assertEqual(build['serial_import']['tool_sha256'],tool_contract(root)['serial_import_tool_sha256'])
++                self.assertEqual((project/'project.godot').read_bytes(),original_project)
+                 self.assertEqual(len(calls),2)
+                 self.assertTrue(all(c[c.index('--audio-driver')+1]=='Dummy' for c in calls))
+ 
+     def test_changed_import_profile_stops_before_engine_dispatch(self):
+         with tempfile.TemporaryDirectory() as temp:
+             out=Path(temp);project=out/'project';project.mkdir()
+-            qa.write(out/'manifest.json',{'export_input_sha256':{},'web_import_profile':{'profile_sha256':'prepared'}})
++            qa.write(out/'manifest.json',{'export_input_sha256':{},'web_import_profile':{'profile_sha256':'prepared'},
++                'prepared_import_sha256':{},**tool_contract(ROOT)})
+             with patch.object(qa.import_profile,'apply_to_project',return_value={'profile_sha256':'changed'}), \
++                    patch.object(qa,'engine_identity') as identify_engine, \
+                     patch.object(qa.subprocess,'run') as engine:
+                 with self.assertRaisesRegex(AssertionError,'Prepared Web import profile changed'):
+                     qa.build(out,'unused-godot')
+                 engine.assert_not_called()
++                identify_engine.assert_not_called()
++
++class WardrobeImportReuseTest(unittest.TestCase):
++    def setUp(self):
++        # Reuse the existing proven-import fixture; all files stay temporary.
++        spec=importlib.util.spec_from_file_location('qa_import_reuse_fixture',ROOT/'tools/qa/test_chrome_reference_export.py')
++        fixture=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixture)
++        self.case=fixture.ImportReuseTests()
++        self.case.setUp();self.addCleanup(self.case.doCleanups)
++
++    def update_source(self,path,content):
++        self.case.put(self.case.out/'project'/path,content)
++        self.case.refresh_manifest()
++
++    def test_reviewed_wardrobe_scripts_remain_eligible_with_hud_changes(self):
++        files=('scripts/ui/customize_premium.gd','scripts/ui/wardrobe_selection_surface.gd')
++        self.update_source('scripts/ui/runner_hud.gd',b'changed HUD')
++        for path in files:
++            with self.subTest(path=path):
++                self.update_source(path,b'changed wardrobe UI')
++                plan=qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)
++                self.assertIn(path,plan['changed_ui_sources'])
++                self.assertIn('scripts/ui/runner_hud.gd',plan['changed_ui_sources'])
++                self.assertEqual(plan['asset_count'],1)
++                self.assertEqual(set(plan['files']),{Path(self.case.payload).name,Path(self.case.md5).name})
++                self.assertFalse((self.case.out/'project/.godot').exists())
++
++    def test_wardrobe_edits_do_not_allow_changed_importable_resources(self):
++        self.update_source('scripts/ui/customize_premium.gd',b'changed wardrobe UI')
++        for path in (self.case.asset,'scenes/menus/customize.tscn','assets/wardrobe.tres'):
++            with self.subTest(path=path):
++                target=self.case.out/'project'/path
++                before=target.read_bytes() if target.exists() else None
++                self.update_source(path,b'changed resource')
++                with self.assertRaisesRegex(ValueError,'outside reviewed UI-only'):
++                    qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)
++                if before is None:target.unlink()
++                else:target.write_bytes(before)
++                self.case.refresh_manifest()
++
++    def test_wardrobe_edits_do_not_allow_unreviewed_scripts(self):
++        self.update_source('scripts/ui/wardrobe_selection_surface.gd',b'changed wardrobe UI')
++        for path in ('scripts/characters/post_import.gd','scripts/ui/settings_premium.gd'):
++            with self.subTest(path=path):
++                self.update_source(path,b'changed unreviewed script')
++                with self.assertRaisesRegex(ValueError,'outside reviewed UI-only'):
++                    qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)
++                (self.case.out/'project'/path).unlink();self.case.refresh_manifest()
++
++    def test_wardrobe_edits_do_not_allow_import_settings_changes(self):
++        self.update_source('scripts/ui/customize_premium.gd',b'changed wardrobe UI')
++        sidecar=self.case.out/'project'/(self.case.asset+'.import')
++        sidecar.write_text(sidecar.read_text()+'mipmaps/generate=true\n')
++        with self.assertRaisesRegex(ValueError,'Asset import settings changed'):
++            qa.import_seed_plan(self.case.out,self.case.seed,self.case.engine)
+ 
+ if __name__=='__main__':unittest.main()
+diff --git a/tests/wardrobe_preview_flow_test.gd b/tests/wardrobe_preview_flow_test.gd
+index 3db66d3..b11283e 100644
+--- a/tests/wardrobe_preview_flow_test.gd
++++ b/tests/wardrobe_preview_flow_test.gd
+@@ -50,12 +50,18 @@ func _run_wardrobe() -> void:
+ 	await _wait_preview()
+ 	_assert(_menu.get("_previewed_equipped") == {"body":"body_classic","hat":"hat_beanie","goggles":"goggles_ski","scarf":"scarf_red","trail":""}, "three draft accessories persist across tabs")
+ 	_assert(_menu.get("_outfit_stage").displayed_key == "body_classic__hat_beanie__goggles_ski__scarf_red", "complete image exactly matches temporary multi-slot outfit")
+-	_assert("TRYING ON · 3 ITEMS\nEQUIP EACH ITEM TO KEEP IT" == _menu.get("_try_on_note").text
++	_assert("TRYING ON" == _menu.get("_try_on_note").text
++		and not _menu.get("_try_on_instruction").is_visible_in_tree()
++		and "Use Equip to save each item" in _menu.get("_try_on_note").accessibility_name
+ 		and "3 unequipped items" in _menu.get("_try_on_note").accessibility_name
+-		and SaveManager.data == before, "compact draft status explicitly distinguished from save")
++		and SaveManager.data == before, "compact draft status preserves changed count and per-item Equip semantics accessibly")
+ 	(_menu.get("_reset_try_on_button") as Button).pressed.emit()
+ 	await _wait_preview()
+ 	_assert(_menu.get("_try_on_loadout") == Progression.equipped() and SaveManager.data == before, "Reset restores equipped preview without writing save")
++	_assert(_menu.get("_try_on_note").text == "YOUR OUTFIT"
++		and not _menu.get("_try_on_instruction").is_visible_in_tree()
++		and (_menu.get("_reset_try_on_button") as Button).disabled,
++		"Reset returns to simple saved-outfit status without an extra support line")
+ 	_select("body", "body_adelie")
+ 	await _wait_preview()
+ 	_assert((_menu.get("_detail_action") as Button).text == "EQUIP PENGUIN"
+@@ -64,6 +70,12 @@ func _run_wardrobe() -> void:
+ 	var selected_tile := _menu.call("_tile_for_id", "body_adelie") as Button
+ 	_assert((selected_tile.find_child("ItemPriceOrState", true, false) as Label).text == "TRYING ON",
+ 		"owned selected card distinguishes trying on from equipped")
++	var owned_badge := selected_tile.find_child("ItemStatusBadge", true, false) as PanelContainer
++	var owned_face := owned_badge.get_theme_stylebox("panel") as ExpeditionMenuStyle.PaintedSurface
++	_assert(selected_tile.find_child("ItemOwnedCheck", true, false) != null
++		and owned_face.modulate_color.g > owned_face.modulate_color.r * 2.0
++		and owned_face.texture != null,
++		"owned preview retains checked green dimensional badge instead of gray ownership")
+ 	(_menu.get("_detail_action") as Button).pressed.emit()
+ 	_assert(Progression.get_equipped("body") == "body_adelie", "explicit Equip commits owned species")
+ 	_select("body", "body_classic")
+@@ -80,9 +92,12 @@ func _run_wardrobe() -> void:
+ 	SaveManager.data["fish"] = 0
+ 	_menu.call("_commit_buy", "hat_beanie", "hat")
+ 	_assert(not Progression.is_cosmetic_unlocked("hat_beanie") and Progression.get_fish() == 0, "changed balance rejects confirmation without granting item")
+-	_assert(_menu.get("_try_on_note").is_visible_in_tree() and "Not enough fish" in _menu.get("_try_on_note").text, "failed purchase displayed in visible try-on status")
++	_assert(_menu.get("_try_on_instruction").is_visible_in_tree() and "Not enough fish" in _menu.get("_try_on_instruction").text, "failed purchase displayed in visible footer support line")
+ 	_assert(_menu.get("_try_on_loadout") == draft_before_failure and Progression.get_equipped("hat") == "", "failed purchase preserves draft and saved equipment")
+ 	await _settle(3)
++	var error_footer := _menu.find_child("TryOnFooter", true, false) as Control
++	_assert(error_footer.get_global_rect().encloses((_menu.get("_try_on_instruction") as Control).get_global_rect()),
++		"exceptional purchase failure remains fully inside the footer")
+ 	var insufficient_action := _menu.get("_detail_action") as Button
+ 	var action_font := insufficient_action.get_theme_font("font")
+ 	var action_font_size := insufficient_action.get_theme_font_size("font_size")
+@@ -109,7 +124,10 @@ func _run_wardrobe() -> void:
+ 	(_menu.get("_detail_action") as Button).pressed.emit()
+ 	_assert(Progression.get_equipped("hat") == "hat_beanie", "explicit Equip applies purchased hat")
+ 	_assert(Progression.get_equipped("goggles") == "" and Progression.get_equipped("scarf") == ""
+-		and _menu.get("_try_on_note").text == "TRYING ON · 2 ITEMS\nEQUIP EACH ITEM TO KEEP IT",
++		and _menu.get("_try_on_note").text == "TRYING ON"
++		and "2 unequipped items" in _menu.get("_try_on_note").accessibility_name
++		and "Use Equip to save each item" in _menu.get("_try_on_note").accessibility_name
++		and not _menu.get("_try_on_instruction").is_visible_in_tree(),
+ 		"equipping one item preserves other drafts and explicitly leaves two items to equip")
+ 	_select("hat", "")
+ 	await _wait_preview()
+diff --git a/tools/qa/chrome_reference_export.py b/tools/qa/chrome_reference_export.py
+index 904fca3..40d4b30 100644
+--- a/tools/qa/chrome_reference_export.py
++++ b/tools/qa/chrome_reference_export.py
+@@ -57,7 +57,7 @@ def engine_identity(godot):
+ def import_seed_plan(out, seed, engine):
+     """Read-only proof for the deliberately narrow UI-only warm-cache case.
+ 
+-    Everything except the two reviewed UI scripts must have identical source
++    Everything except the explicitly reviewed UI scripts must have identical source
+     bytes. This includes custom import scripts and their dependencies. Unknown
+     engine/importer/settings/source changes take the normal fresh-import path.
+     """
+@@ -88,7 +88,8 @@ def import_seed_plan(out, seed, engine):
+         check('.official.' in engine['version'], 'Legacy seed requires exact official engine build')
+     check(manifest['web_import_profile'] == previous['web_import_profile'], 'Web import profile changed')
+     check(manifest['source_preset_sha256'] == previous['source_preset_sha256'], 'Export preset changed')
+-    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd'}
++    allowed = {'scripts/ui/main_menu_premium.gd', 'scripts/ui/runner_hud.gd',
++               'scripts/ui/customize_premium.gd', 'scripts/ui/wardrobe_selection_surface.gd'}
+     current_inputs, old_inputs = manifest['source_sha256'], previous['source_sha256']
+     changes = sorted(p for p in current_inputs.keys() | old_inputs.keys() if current_inputs.get(p) != old_inputs.get(p))
+     check(set(changes) <= allowed, 'Changed input outside reviewed UI-only cache scope: '+', '.join(set(changes)-allowed))
+diff --git a/tools/qa/visual_archive.md b/tools/qa/visual_archive.md
+index f8400e6..d737e8c 100644
+--- a/tools/qa/visual_archive.md
++++ b/tools/qa/visual_archive.md
+@@ -48,6 +48,8 @@ The final verified Drive destination and file IDs come from the actual upload/re
+ 
+ ## Local retention: cleanup after completed batches
+ 
++Owner clarification, 2026-10-24: close the **whole superseded batch**, including historical project copies, unsigned packages and QA folders. Cache-only deletion is partial work. The producer identifies current/fallback outputs and seals the retirement inventory; the archive writer preserves new unique bytes, reuses prior proof for unchanged bytes, publishes/verifies `CURRENT` last and retires eligible complete folders. Move useful small logs, receipts and recipes outside retired roots. Record a specific blocker for each remaining batch; do not treat missing preservation as a permanent exemption or make another local backup. Report measured available-space changes in GB/MB; logical removed bytes are a separate metric. Active work, signed releases and device state retain their existing protections.
++
+ Keep **one shared, usable full local restore**, plus the current request's working evidence. Dated history belongs in Drive. Do not create another complete local restore just to increment an iteration or republish unchanged evidence. Reuse the shared restore and content-addressed archived objects.
+ 
+ Owner update, 2026-10-23: **successful build/QA batch completion triggers bounded cleanup of known outputs and their verified predecessors, regardless of free space.** Identify retained current outputs, one useful fallback per platform, one warm cache per platform and the shared full restore before creating a successor. Reuse stable locations; do not make dated duplicate full restores. Once replacement checks pass, retire inactive regenerable intermediates and byte-proven duplicates from those explicit paths. Clean already-preserved duplicates first; do not hold that work behind archiving unrelated unique files. Preserve active worktrees, uncommitted work, current test outputs, signing material, canonical signed releases, source snapshots/recipes, saves outside retired test devices and unique unpreserved evidence.

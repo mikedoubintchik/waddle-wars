@@ -1,0 +1,105 @@
+{
+  "state": "requested_delivery_complete",
+  "verified_progress_percent": 100,
+  "milestones_verified": 6,
+  "milestones_total": 6,
+  "source_fingerprint": "486d7310807e0f8e20f938b62ec15e1c5ddc65d3671868ba9a08ecb49019fbb6",
+  "native_source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "web": {
+    "build_id": "web-20261025-94074ceb2eba",
+    "manifest_sha256": "44aa90632d45a97d0731018af1b816e42d70d1a3d0f406e301f3b071cba92622",
+    "root_sha256": "01a2e701faa300946d6362b4fa8c7dabd64832dee1ee16a753f137077be53a13",
+    "rollback_sha256": "e039f7fe4594f4bedce034e34749aba71437ecdd0b64067623537bf8ec4cf2b7",
+    "utc": "2026-10-25T04:46:00.040300+00:00"
+  },
+  "android": {
+    "state": "internal_delivered_readback_verified",
+    "version_code": 50,
+    "artifact_sha256": "f3ced0ef09f3e645967a9691dd41b33040bc19b59e08268cb6df0021fe02a536",
+    "environment": "staging",
+    "validation_status": 200,
+    "commit_status": 200,
+    "internal": {
+      "track": "internal",
+      "releases": [
+        {
+          "name": "1.1.0 (50) \u2014 Staging guest leaderboard",
+          "versionCodes": [
+            "50"
+          ],
+          "releaseNotes": [
+            {
+              "language": "en-US",
+              "text": "Waddle Run scores now post automatically with generated guest names. Internal builds use a separate test leaderboard. Daily Trail stays unranked. Turn leaderboard uploads off in Settings. Existing progress stays on device."
+            }
+          ],
+          "status": "completed"
+        }
+      ]
+    },
+    "production_unchanged": true,
+    "production": {
+      "track": "production",
+      "releases": [
+        {
+          "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+          "versionCodes": [
+            "46"
+          ],
+          "releaseNotes": [
+            {
+              "language": "en-US",
+              "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+            }
+          ],
+          "status": "completed"
+        }
+      ]
+    },
+    "utc": "2026-10-25T05:15:17.288453+00:00"
+  },
+  "ios": {
+    "state": "internal_testflight_delivered_readback_verified",
+    "build_id": "b28efc69-7e8b-48d4-8fec-574e84bc42be",
+    "version": "1.1.0",
+    "build_number": 50,
+    "environment": "staging",
+    "distribution_role": "internal_testing",
+    "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+    "assignment_status": 204,
+    "beta_state": {
+      "autoNotifyEnabled": true,
+      "internalBuildState": "IN_BETA_TESTING",
+      "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+    },
+    "ipa_sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+    "test_notes": "STAGING leaderboard: complete a Waddle Run while signed out. A generated guest name and best score should appear automatically. Reopening preserves the name and retries pending uploads. Settings \u2192 Controls \u2192 Leaderboard stops future uploads. Daily Trail stays unranked. TestFlight and local builds use a separate board from public Web. Existing progress remains on device. No purchases enabled.",
+    "test_notes_exact_readback": true,
+    "app_review_submitted": false,
+    "utc": "2026-10-25T05:27:17.560934+00:00"
+  },
+  "verification": {
+    "source_bound_godot_assertions": 2557,
+    "final_affected_guest_auth_assertions": 123,
+    "final_affected_seconds": 11.214,
+    "release_tooling_checks": 100,
+    "snapshot_module_checks": 50,
+    "fresh_ui_frames": 8,
+    "catalogue_views_retained": 134,
+    "pending_views": 0,
+    "staging_live_checks": 5,
+    "no_production_synthetic_scores": true,
+    "fresh_native_device_replay": false
+  },
+  "external_or_separate_scope": [
+    "Google Data Safety public approval/publication pending",
+    "Public native release requires separate production artifact; staging50 not promoted",
+    "Human playtests, Founder motion approval and actual Apple/Google billing remain existing separate gates"
+  ],
+  "cleanup": {
+    "free_bytes_now": 6539763712,
+    "unique_source_signed_packages_and_visuals_retained": true,
+    "whole_superseded_batches_pending_drive_preservation": true
+  },
+  "utc": "2026-10-25T05:32:52.652352+00:00"
+}

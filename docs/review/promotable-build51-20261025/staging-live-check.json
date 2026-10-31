@@ -1,0 +1,18 @@
+{
+  "service": "https://waddle-wars-leaderboard-staging-v2.ninjaconsultingllc.workers.dev",
+  "checks": [
+    "health200",
+    "missing_code401",
+    "code_valid200",
+    "guest201",
+    "score200",
+    "rank200",
+    "guest_deleted200"
+  ],
+  "all_passed": true,
+  "synthetic_guest_deleted": true,
+  "production_writes": 0,
+  "code_file": "/Users/ninja/Library/Application Support/WaddleWarsSecrets/release/staging-v2-owner-code.txt",
+  "token_value_recorded": false,
+  "utc": "2026-10-25T05:50:19Z"
+}

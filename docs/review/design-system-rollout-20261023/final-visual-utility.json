@@ -1,0 +1,920 @@
+{
+  "assignment": "WW-20261023-FINAL-VISUAL-UTILITY-r3",
+  "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+  "status": "accepted",
+  "views": [
+    {
+      "route": "settings_accessibility",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/settings_accessibility.jpg",
+      "sha256": "f1fc39f664c6347d40b5454c3f46d1a18ccaedcb91fcfcceb0ec7806ad187d91",
+      "sidecar_sha256": "675f4d711ef6fe378b325bc0320165a40337f0f64a2eae4e0a39e566896b50f0",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-430.png",
+          "sha256": "3576da8316a36645ca6e41a29a927f2d5dc7d2d9e88f70976fa9e33769194246"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted_focused_correction"
+    },
+    {
+      "route": "settings_audio",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/settings_audio.jpg",
+      "sha256": "d41b32518c45e6394a4292a0c2c82ade387af81ac0649fb1efd4a9f2f2eb88eb",
+      "sidecar_sha256": "fd5ed80071b2d096af9661ada871c3c11c80be1568e25d7488a2624db83a8674",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-430.png",
+          "sha256": "706f46520f2587d91c5396d64ac088b88e470b2623c120852a468ea07ca72186"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "settings_display",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/settings_display.jpg",
+      "sha256": "830ec0b6df51a14770763662c319df693f84446f0a02f7924d118cca9730f614",
+      "sidecar_sha256": "f3e95695c30da0abbb8b4d0acd30ea8d11a9670389b2a0445f736bd334d7561a",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_display-430.png",
+          "sha256": "1fba8c05ddafe55640a11d4088ee2ad761f9c49f889f77fe2e7991b74c6020ea"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "settings_gameplay",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/settings_gameplay.jpg",
+      "sha256": "9c4a86f0cecef4e289393363815fb89871830ef84d6e708dbe98863f1f415a30",
+      "sidecar_sha256": "e99b8358438896c52925c64a11a91a7faf00ac3c6e60de5a9c79b824e17ac2b4",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-430.png",
+          "sha256": "cb62a7408245dadff83bee0b7f2f1ab5432c31bcb598952b8e12371c51e38c18"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "settings_online",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/settings_online.jpg",
+      "sha256": "663b84ea0b84521ad6eca485631cbf143c5e7d3291cc9137b5417e342dd7628a",
+      "sidecar_sha256": "7c555d9c242ea7619b9cafc34d45f9b0ee37a7ee4270258513724cdca1c258c3",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_online-430.png",
+          "sha256": "f3182a1ce328f5486f5ed3a4ba75960fc8db8486a1966a1b004e25b1853ef448"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted_focused_correction"
+    },
+    {
+      "route": "signin",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/signin.jpg",
+      "sha256": "d5b4b51db50b32be96179e78c438d7a404436a9def684f00b5b2a2a64e3d8ac6",
+      "sidecar_sha256": "d371f9bbdbc993462c8b8ab39c67304a03a36f654f237c5504b12ac07f0a9214",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/signin-430.png",
+          "sha256": "88bcc0e4fab5acde9ee84d993b49413aaafe97c3bfdf6b2eae5c49a7a6e3ff43"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "account_name",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/account_name.jpg",
+      "sha256": "d575ac69832d21b7d99482eeda5a8b35b62bb39c092e0ea2a1d308bf2365d2da",
+      "sidecar_sha256": "4a2673e376af4403e528021a1adb4996a2800815472acb8f16abf61e8c61a4e5",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/account_name-430.png",
+          "sha256": "98c5d80ea3515e35e21b46a64cd4665baeba34c04e54b06415d74851b6c27e5f"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "feedback",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/feedback.jpg",
+      "sha256": "95b5b0b034a878f6a637a4941753d2a31fa54e92ec53f25218ab87c5eecbaf16",
+      "sidecar_sha256": "a28de068980961f50ab5627d35014a285800f2b2a611461dee8a72c698693328",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/feedback-430.png",
+          "sha256": "7b6409d2a0c89f3d676d0259d4a66ef149215b21902573ccb2b4745421be9b2c"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "credits",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/credits.jpg",
+      "sha256": "5c43df06b45cf27c5f19d74a3a950be026c0ed5f88569e649a036b8c2e4710bf",
+      "sidecar_sha256": "24855fdbd051a40930cb4f4d2c45f7098cd50f4b1e792cd0cbb38775d68ab7e1",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/credits-430.png",
+          "sha256": "7ff57e910bb5d9591efce65244e94656e9b30b18beb1e19d1ffcbe60e2225f0c"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "controls",
+      "viewport": "mobile430",
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/controls.jpg",
+      "sha256": "d793b334436f3274bf9157e0292e30c10aa44e87f1d2bc232f796b0e4f34dfd4",
+      "sidecar_sha256": "6c963ebe757dcdb784663bdd370cc023715f9a21f026ba7591b8ba9d4e69754c",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/menu-controls-slide-copy-desktop.png",
+          "sha256": "d0f9ab7de8e3ba42e9a6c3d90469dce1744a98a76b1ea308b130eb64e133fe5b"
+        }
+      ],
+      "inspected_original": false,
+      "status": "accepted_carried_forward_source_checked"
+    },
+    {
+      "route": "settings_accessibility",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/settings_accessibility.jpg",
+      "sha256": "e99792201215477d7ea465b9b73c58c6f82bde6c5f9ad9d0cc88a443b1ff1dff",
+      "sidecar_sha256": "68f12e060692730a73fea436c42a48eeec5ba5620df9575dd991c5847ae9a604",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-360.png",
+          "sha256": "5bff4259cf3f9a2acf519123cdf935a4ea0b64dbf47657fad147e8b2c3fc018f"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "settings_audio",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/settings_audio.jpg",
+      "sha256": "bc61512596e49085276ce47fe041916fc245c1a1298a2322e7d381af82f56d39",
+      "sidecar_sha256": "a790c9ad0e39df934c4b76063b2eb35ef54bfa2c2e97cb4c98e00f53776e2d9f",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-360.png",
+          "sha256": "ae65527c97c5f3ba631e4b08e08ebf936b23fc917b0951cdb468ef22d931c1e7"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "settings_display",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/settings_display.jpg",
+      "sha256": "86e53304edf5fd684f12cc03bc02a130c97ffbaa99586cc75d48f5f44745c2a1",
+      "sidecar_sha256": "033e2f9f70941b7c8de814fe988bb4c32b5cda6d5436c2898d000ea193711604",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_display-360.png",
+          "sha256": "3c4424d4af88179409da101bd1c361a42bdebf4647a2de2563eca85f307bd098"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "settings_gameplay",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/settings_gameplay.jpg",
+      "sha256": "80bdb9d55ce70cbc74be5eb41f79140785a264cb51734c3e31e2b2de97857279",
+      "sidecar_sha256": "3091580d072804c78c236c7ce652dac91f7ac0e48955c3ed63f4fa15f8dcdc4d",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-360.png",
+          "sha256": "9abefd61c0b66de7623ea5ed1d2a5dd6a985182e1f9edb94ea4e0d2fc8b57b8a"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "settings_online",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/settings_online.jpg",
+      "sha256": "8b76e22866945951cb28176b57504511e40e8a22099b4d87ee100085ba5f861d",
+      "sidecar_sha256": "d9ecfe42b3be16226212efd8bced7469e496042aeda7f45971b8d6328490bb64",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_online-360.png",
+          "sha256": "cfc5b0b62ee7305c764f5fa5a97b60a1afb2978e4a32d21416a72791f202ad5c"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "signin",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/signin.jpg",
+      "sha256": "df7b5b3b55f3c3f45d045c2ef3b822051836edb88a70d2dd1490f027a3096fb2",
+      "sidecar_sha256": "0548e528690b3157d725ffcf29ad1cf45e6718b9ca719e1adbceaa11265f0fac",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/signin-360.png",
+          "sha256": "9463f1b8f5a8633695022293609ad1f9c5d298f0dbba719407ecdf1c983e8096"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "account_name",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/account_name.jpg",
+      "sha256": "f17602b3e24705f5accdc87dca801d407b06c93cdf7ceec39e8dd85d6029a48f",
+      "sidecar_sha256": "7e1c8c7043eee5383b8c2eb37763fbdf8420a6160566c41a3adfce9f6138b771",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/account_name-360.png",
+          "sha256": "127d72738666ad98df6539267fa1d12904cb887e60916462ad5675d3056135ab"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "feedback",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/feedback.jpg",
+      "sha256": "25f6edd9501902b4917f4a1bd35a8d4b54d1fcb28651a77e51406b72583bde2e",
+      "sidecar_sha256": "ed411729e548ff701020b7499ef0a72751523e4f5eaee2d9964073c0338a1679",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/feedback-360.png",
+          "sha256": "25d99fb99405ba6d9b6ea7842afdcd797163c2c1b6fabe55210f28512c07c302"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "credits",
+      "viewport": "phone360",
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/credits.jpg",
+      "sha256": "9ddcce6fa918f2ffce83793496f170ac506178ea3466fa9958fdfcffe264a967",
+      "sidecar_sha256": "6d6dc34825369ee37d5760758fc459f7a0cf8bb73cb03c68b5120db625344468",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "references": [
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/credits-360.png",
+          "sha256": "807c3ff83dc8c51b964bbcda19dd0e49cb96cd3dfccb74ea4fdb3325b40f494d"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted"
+    },
+    {
+      "route": "settings_accessibility",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/settings_accessibility.jpg",
+      "sha256": "68a76f5f131b8adf6a7bf9feec7a10caff698a08af4a798048b02d705afc4d9f",
+      "sidecar_sha256": "af50f2ef7a1b6716ff5891553274dbfbc88abd9c3117c67877e4fbf10f4eb7ad",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_accessibility.png",
+          "sha256": "28a5e66af28ccdf7e2188b584b684e38ff3c99ea29098d189dbecaec705a46cc",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-430.png",
+          "sha256": "3576da8316a36645ca6e41a29a927f2d5dc7d2d9e88f70976fa9e33769194246",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "All eight controls visible; percent readouts single-line; settings, helper and footer contained."
+    },
+    {
+      "route": "settings_audio",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/settings_audio.jpg",
+      "sha256": "af468e75acda4c48e165fd22558e6c02582630e2c7358b07efae3e676162f68a",
+      "sidecar_sha256": "a538e06ea850467a4a19a665bc95e660e8e6d8ea8e5f3d85fe2bcea28211bc8c",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_audio.png",
+          "sha256": "b3efadad302186ff9fcfd1a018690c0b7610852f5d7ea41e611ddac44f00f205",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-430.png",
+          "sha256": "706f46520f2587d91c5396d64ac088b88e470b2623c120852a468ea07ca72186",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Five rows enclosed; percentage readouts single-line; labels and slider/toggle targets clear."
+    },
+    {
+      "route": "settings_display",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/settings_display.jpg",
+      "sha256": "6ba3027bc975ebdd6880e9d98dc7b1dc2ec52d84d76adbb98a7d1fe3d640a64b",
+      "sidecar_sha256": "d2f26dde0f1b1919b7e705121f89e4fb026072c9c953e171f0ce04d8b7f20e78",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_display.png",
+          "sha256": "35b391bdfd2b0c0ddb3dbafca4ce280280d7bf74d34577605c1a446a67c25f68",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_display-430.png",
+          "sha256": "1fba8c05ddafe55640a11d4088ee2ad761f9c49f889f77fe2e7991b74c6020ea",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "All six graphics rows and V-Sync visible above footer; segment labels contained."
+    },
+    {
+      "route": "settings_gameplay",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/settings_gameplay.jpg",
+      "sha256": "ac7b6fcf3ac2194febe639850151e67a5916ba2ad02bf71d044572349d1e6180",
+      "sidecar_sha256": "9eea711147131c5744095d35e7e827a389fcf38662fd8e3857e57951d7c85003",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_gameplay.png",
+          "sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-430.png",
+          "sha256": "cb62a7408245dadff83bee0b7f2f1ab5432c31bcb598952b8e12371c51e38c18",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Timed slide guidance, touch/deadzone controls and complete key/gamepad bindings visible with coherent hierarchy."
+    },
+    {
+      "route": "settings_online",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/settings_online.jpg",
+      "sha256": "982d5df52c816ee4e043c88d3660dd889d3f13f2c1fc109bfb5e28743daad3b0",
+      "sidecar_sha256": "3af08fcd6e300f5f7bf88524549c43df947f905cf45fb828c044cc00d83fc113",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_online.png",
+          "sha256": "59e55c407f3f8f1eb4c8754161cd75be976addadb9b8795ad27d556eeb76d0d5",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/settings_online-430.png",
+          "sha256": "f3182a1ce328f5486f5ed3a4ba75960fc8db8486a1966a1b004e25b1853ef448",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Identity, leaderboard-name and privacy cards enclosed; complete captions, auth copy and actions readable."
+    },
+    {
+      "route": "controls",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/controls.jpg",
+      "sha256": "81510a133c6d817c750ee0deb2708cb997fb9e61dbe22fead6ca99a8cd52a112",
+      "sidecar_sha256": "0c971a3c614ed2881dff4352b8c20e84b4232366c97906608583522a79371f78",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-controls.png",
+          "sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/menu-controls-slide-copy-desktop.png",
+          "sha256": "d0f9ab7de8e3ba42e9a6c3d90469dce1744a98a76b1ea308b130eb64e133fe5b",
+          "role": "Exact timed-slide copy target"
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Full desktop composition retained; timed-slide copy matches corrected specimen and clears key/gamepad columns."
+    },
+    {
+      "route": "signin",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/signin.jpg",
+      "sha256": "71cab42ea9538c32311630b95f0870dba9acff2555d5df2a69974c82b5840c4b",
+      "sidecar_sha256": "bf5dbdda744830cc700678777ce3e0c79f17be8e41ed5e92d8dacccf82cdedb8",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-signin.png",
+          "sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/signin-430.png",
+          "sha256": "88bcc0e4fab5acde9ee84d993b49413aaafe97c3bfdf6b2eae5c49a7a6e3ff43",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Title, full save/disclosure text and both actions fit cream interior; blue support line matches target hierarchy."
+    },
+    {
+      "route": "account_name",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/account_name.jpg",
+      "sha256": "630217eb4457e8d7cce70b528042b47ae67fa88be3cbca535544249acd3966ad",
+      "sidecar_sha256": "463a3a1dea1349b1b93d305060f8b2851732cdeae98485a486470fc03043541f",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-account_name.png",
+          "sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/account_name-430.png",
+          "sha256": "98c5d80ea3515e35e21b46a64cd4665baeba34c04e54b06415d74851b6c27e5f",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Explanation, full validation rule, field and actions enclosed with distinct hierarchy and adequate spacing."
+    },
+    {
+      "route": "feedback",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/feedback.jpg",
+      "sha256": "2db4f259160a05ae44bb5357c0c60b3543c507d78865b9fae7b977ba94395079",
+      "sidecar_sha256": "8451d5904ce22475e97c0fc5c102cc1af0e65b0dbaa47edb1cca7fa0a433e594",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-feedback.png",
+          "sha256": "bb26f7ca94794260b4432aae1c0563efbb2b9ee34aa7f60bde804812da136202",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/feedback-430.png",
+          "sha256": "7b6409d2a0c89f3d676d0259d4a66ef149215b21902573ccb2b4745421be9b2c",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Heading, category controls, inputs, counter, metadata disclosure and Send action fit painted interior; no text overlap."
+    },
+    {
+      "route": "credits",
+      "viewport": "desktop",
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/credits.jpg",
+      "sha256": "75b1de50eb7edc15757b9c2148349a6f4426eb0ac26d2a34e8b6cb041d93aa37",
+      "sidecar_sha256": "c54805c1eef4701ffd136c5b415d151581007cae237b2328068efb02211b3a43",
+      "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "references": [
+        {
+          "path": "qa_shots/daily-ice-heading-20261022/gallery/references/desktop-credits.png",
+          "sha256": "e1f24927fa940828c69ee4feb6f3d5d1ee2c2d912bd057f6b3a8bb0a96304af7",
+          "role": "Existing desktop composition/material reference; retained layout, not new phone typography target."
+        },
+        {
+          "path": "qa_shots/design-system-rollout-20261023/references/credits-430.png",
+          "sha256": "7ff57e910bb5d9591efce65244e94656e9b30b18beb1e19d1ffcbe60e2225f0c",
+          "role": "Approved typography/material hierarchy target; phone geometry is not imposed on desktop."
+        }
+      ],
+      "inspected_original": true,
+      "status": "accepted",
+      "finding": "Attribution text remains within parchment; intentional content scrolling retained; Licenses, Privacy and Back clearly reachable."
+    }
+  ],
+  "closed_defects": [
+    {
+      "id": "V1",
+      "evidence": "Both100% readouts now single-line, fully inside right-side cream, clear of slider; actual430 original viewed."
+    },
+    {
+      "id": "V2",
+      "evidence": "LEADERBOARD and NAME each intact on intended two lines, clear of Change Name; actual430 original viewed."
+    }
+  ],
+  "carried_forward": "Eight previously accepted430 routes retain acceptance; new sidecars/source identities checked without repeated full critique.",
+  "historical_review_r2": {
+    "assignment": "WW-20261023-FINAL-VISUAL-UTILITY-r1",
+    "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+    "status": "corrections_required_mobile; desktop360_pending",
+    "views": [
+      {
+        "route": "settings_accessibility",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/settings_accessibility.jpg",
+        "sha256": "dfb71b09fd229c9515085c439575e0a46bb4cf44ff05a4a9c765e1d923d3f0dc",
+        "sidecar_sha256": "576c5fee84cf5b653a471446fd053680af2453647bd222643fcd1fff33721887",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-430.png",
+            "sha256": "3576da8316a36645ca6e41a29a927f2d5dc7d2d9e88f70976fa9e33769194246"
+          }
+        ],
+        "inspected_original": true,
+        "status": "correction_required"
+      },
+      {
+        "route": "settings_audio",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/settings_audio.jpg",
+        "sha256": "87f6e74dec56b32af491a48cd575269454df4e7765f91bbcc94c03020641a8a9",
+        "sidecar_sha256": "092965ff57f4876faa11df0fe7300ff93d9136d13225d382e5a3f6829bbfa97f",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-430.png",
+            "sha256": "706f46520f2587d91c5396d64ac088b88e470b2623c120852a468ea07ca72186"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "settings_display",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/settings_display.jpg",
+        "sha256": "830ec0b6df51a14770763662c319df693f84446f0a02f7924d118cca9730f614",
+        "sidecar_sha256": "6b8452b3b3d263741d2df27ec1e615a0a81d8cc9bcc8b8ee6a6c387f2f3dd7c7",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/settings_display-430.png",
+            "sha256": "1fba8c05ddafe55640a11d4088ee2ad761f9c49f889f77fe2e7991b74c6020ea"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "settings_gameplay",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/settings_gameplay.jpg",
+        "sha256": "d24cdf64b42c4aecd923c963879d8fe6d8d3cd2d87e984d550129b5cc39b8b26",
+        "sidecar_sha256": "2f2fef71977d2af65698a5a6c4dfce21f2c6947e8250623ba34fc7f151a0fb66",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-430.png",
+            "sha256": "cb62a7408245dadff83bee0b7f2f1ab5432c31bcb598952b8e12371c51e38c18"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "settings_online",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/settings_online.jpg",
+        "sha256": "6907b02b3c0dc116a7c59aa2cfdcb4a9ebd4e6d1211b9d44a0de8a4fe8aaf995",
+        "sidecar_sha256": "a0be9a536a5c3a26022c3f4b43dcf0a8c502554fe036dc0c3d1ce6f77fc04f4e",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/settings_online-430.png",
+            "sha256": "f3182a1ce328f5486f5ed3a4ba75960fc8db8486a1966a1b004e25b1853ef448"
+          }
+        ],
+        "inspected_original": true,
+        "status": "correction_required"
+      },
+      {
+        "route": "signin",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/signin.jpg",
+        "sha256": "d5b4b51db50b32be96179e78c438d7a404436a9def684f00b5b2a2a64e3d8ac6",
+        "sidecar_sha256": "ab12bccbedbedeb78689c74a1a22b57ff60cd78e346472c314bd0be9eae3ea78",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/signin-430.png",
+            "sha256": "88bcc0e4fab5acde9ee84d993b49413aaafe97c3bfdf6b2eae5c49a7a6e3ff43"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "account_name",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/account_name.jpg",
+        "sha256": "ea737caff45a7a5cb6ce5f602f636466f267cb56c80221e571029032ca4e5b09",
+        "sidecar_sha256": "bdccf615ced2ae1b85e69fdbfd7fb23a422654b65c7990829095ab15ecd6e3d4",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/account_name-430.png",
+            "sha256": "98c5d80ea3515e35e21b46a64cd4665baeba34c04e54b06415d74851b6c27e5f"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "feedback",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/feedback.jpg",
+        "sha256": "95b5b0b034a878f6a637a4941753d2a31fa54e92ec53f25218ab87c5eecbaf16",
+        "sidecar_sha256": "b727a5bb40e2b37b454406a35bf4868886e7126e78a6ba990765cab4ab1e6a42",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/feedback-430.png",
+            "sha256": "7b6409d2a0c89f3d676d0259d4a66ef149215b21902573ccb2b4745421be9b2c"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "credits",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/credits.jpg",
+        "sha256": "0ad41b9f6b84317b2b3de854e776ae345c230c4410fc636239221564d83c05d7",
+        "sidecar_sha256": "b07d792dd76bf1e7d251dcd8fdd1ca66ec01256af8a7eee7ee471999e69408f9",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/credits-430.png",
+            "sha256": "7ff57e910bb5d9591efce65244e94656e9b30b18beb1e19d1ffcbe60e2225f0c"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      },
+      {
+        "route": "controls",
+        "viewport": "mobile430",
+        "path": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/originals/mobile/controls.jpg",
+        "sha256": "d793b334436f3274bf9157e0292e30c10aa44e87f1d2bc232f796b0e4f34dfd4",
+        "sidecar_sha256": "6ff371dd415b2b2f8eef53e8adfc24c43fca23f79b5b2ef351efdd289d6a17cf",
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "references": [
+          {
+            "path": "qa_shots/design-system-rollout-20261023/references/menu-controls-slide-copy-desktop.png",
+            "sha256": "d0f9ab7de8e3ba42e9a6c3d90469dce1744a98a76b1ea308b130eb64e133fe5b"
+          }
+        ],
+        "inspected_original": true,
+        "status": "accepted"
+      }
+    ],
+    "defects": [
+      {
+        "id": "V1",
+        "route": "settings_accessibility",
+        "issue": "Both HUD SCALE and UI SCALE numeric readouts split100 and% over two lines.",
+        "required_correction": "Reserve full glyph width for maximum140% readout and disable wrapping; preserve14px role and all settings geometry."
+      },
+      {
+        "id": "V2",
+        "route": "settings_online",
+        "issue": "LEADERBOARD NAME caption breaks inside first word as LEADERBOAR / D NAME.",
+        "required_correction": "Use whole-word two-line caption and sufficient measured LEADERBOARD width; preserve16px caption,20px/48px Change Name action and disclosure fit."
+      }
+    ],
+    "accepted_findings": [
+      "Graphics all choices and V-Sync readable and inside card; hierarchy matches reference roles.",
+      "Controls helper/action hierarchy improved; no visible overflow.",
+      "Signin notice/Name status now match blue display role; titles/actions/body enclosed.",
+      "Feedback title safe and balanced, blue field/count/disclosure roles correct; all form/actions visible.",
+      "Credits actual copy inside parchment; readable attribution retained with existing scroll.",
+      "Touch Controls existing gestures/action navigation preserved, no new defect in unchanged composition."
+    ],
+    "limits": [
+      "Reference images are code-native hierarchy targets, not full Godot pixel-parity.",
+      "Browser simulation430 evidence only; desktop and360 pending parent notification.",
+      "Native suite pass does not close these actual visual wrapping defects."
+    ],
+    "writes": "Only this receipt; no runtime/test/reference edits, engine, browser or captures."
+  },
+  "preservation_manifest": "qa_shots/design-system-rollout-20261023/rejected-capture-r2/preservation.json",
+  "preservation_manifest_sha256": "d26eda1df862d1275e2f295373b40496704914a61717c8c33e3f8f881d42c5c9",
+  "limits": [
+    "Browser QA captures and native local checks are not physical-device or real authentication/billing evidence.",
+    "Eight unchanged 430px views retain the earlier visual disposition with current-source sidecar verification; all nine 360px and ten desktop originals inspected in full.",
+    "Controls desktop target is a focused copy specimen, not a replacement full-page composition."
+  ],
+  "phone360_findings": [
+    "All nine360x780 originals reviewed at native output size against frozen references.",
+    "Comfort100% readouts stay whole and clear; Account LEADERBOARD/NAME words intact beside action.",
+    "All five Settings controls/actions/footer copy remain readable and inside painted panels; no fresh clipping.",
+    "Signin and Name title/body/caption/action hierarchy remains readable and enclosed.",
+    "Feedback heading/inputs/disclosure/send fit first view; Credits attribution stays inside parchment with existing scroll continuation."
+  ],
+  "accepted_counts": {
+    "total": 29,
+    "desktop": 10,
+    "mobile430": 10,
+    "phone360": 9
+  },
+  "desktop_findings": "Ten native-size desktop originals inspected. No material reference mismatch, clipping, caption midword break or action overlap found. Existing full desktop layout preserved; new phone targets supply typography/material authority only."
+}

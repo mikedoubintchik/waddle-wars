@@ -1,0 +1,6 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+Metal 4.0 - Forward Mobile - Using Device #0: Apple - Apple M2 (Apple8)
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":7664,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":7664,"phase":"disabled_non_web"}
+[frontend-shot] /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/google-phone-customize.png 1080x1920 err=0

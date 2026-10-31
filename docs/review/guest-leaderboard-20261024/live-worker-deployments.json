@@ -1,0 +1,146 @@
+{
+  "result": {
+    "deployments": [
+      {
+        "id": "4f6ada5b-5368-4927-85fa-5ae7183c5f94",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "245c2505-dd75-43a5-9568-7ae2303dc321",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-09T17:21:54.820408Z"
+      },
+      {
+        "id": "ca4f9012-b378-4827-bda2-c0bb70ce0122",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "b908aa76-104a-472c-8e02-7fcdc2750727",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-09T15:14:50.586185Z"
+      },
+      {
+        "id": "94c5adc7-76b8-4763-a98b-d9582af317a1",
+        "source": "dash",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/message": "Deployed version f55fa3b0",
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "f55fa3b0-bcce-4c6f-b930-ffcbfbec73ed",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-09T15:12:34.217743Z"
+      },
+      {
+        "id": "d37b7a17-690f-4a8f-b2e4-c7830d88c4d8",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "1ea99c29-fc08-4ccf-a170-a250372bbb74",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-09T12:33:36.731771Z"
+      },
+      {
+        "id": "d77b9d03-b30a-421b-865d-c3bde2d54e6e",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "e4e238cf-81ed-46aa-b0d9-549a980c6763",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-08-06T04:13:06.744146Z"
+      },
+      {
+        "id": "977ead15-5924-4922-86a0-8444749cedf4",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "2e3bab3e-fe01-40d0-b914-0c1835100031",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-08-06T02:57:23.784485Z"
+      },
+      {
+        "id": "55f23eee-a670-4c3e-8291-9d00db3a2a09",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "secret"
+        },
+        "versions": [
+          {
+            "version_id": "313690c8-a550-41ad-bdb9-d0e4f3b5f056",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-08-06T02:57:20.878731Z"
+      },
+      {
+        "id": "56845398-bf71-4bb6-b4ec-11ae8a9b6874",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/message": "Automatic deployment on upload.",
+          "workers/triggered_by": "upload"
+        },
+        "versions": [
+          {
+            "version_id": "a0102d83-4cbf-49e7-962e-c5dee90a93cc",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-08-06T02:57:20.127539Z"
+      }
+    ]
+  },
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result_info": {
+    "page": 1,
+    "per_page": 10,
+    "count": 8,
+    "total_count": 8,
+    "total_pages": 1
+  }
+}

@@ -1,0 +1,1763 @@
+{
+  "data": [
+    {
+      "type": "territoryAgeRatings",
+      "id": "21dfd2cd-9e07-3316-b25e-26804b552f4a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/21dfd2cd-9e07-3316-b25e-26804b552f4a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "2002e0d5-631b-39eb-b844-38e7d68ffc2e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/2002e0d5-631b-39eb-b844-38e7d68ffc2e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c5180981-7267-37b1-8c54-16e21f38a447",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c5180981-7267-37b1-8c54-16e21f38a447"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "0b92dd5f-9907-3f4d-9eab-deae95c99e5d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/0b92dd5f-9907-3f4d-9eab-deae95c99e5d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "23e00786-6030-3693-b240-7bb12735bcaa",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/23e00786-6030-3693-b240-7bb12735bcaa"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "1b76217a-965e-3ee1-a0f3-0429a24d83cd",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/1b76217a-965e-3ee1-a0f3-0429a24d83cd"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fecb347d-a4e3-37a9-bda9-829e1728d393",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fecb347d-a4e3-37a9-bda9-829e1728d393"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ac6f811c-12a0-3ecc-8f89-2f0b1843abf2",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ac6f811c-12a0-3ecc-8f89-2f0b1843abf2"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "d8e64ace-66fa-3996-b5c1-34203a1095a4",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/d8e64ace-66fa-3996-b5c1-34203a1095a4"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "10458d9e-3244-38a0-a926-38d0d8cff061",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/10458d9e-3244-38a0-a926-38d0d8cff061"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "5138b01d-a096-305a-ab4a-a2cca9b6f9fc",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/5138b01d-a096-305a-ab4a-a2cca9b6f9fc"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "d0e077b5-4df9-3ac5-b403-1315793e3021",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/d0e077b5-4df9-3ac5-b403-1315793e3021"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ee7bda63-b238-3ecd-9a5a-df88d043fe39",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ee7bda63-b238-3ecd-9a5a-df88d043fe39"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bb727699-650a-3b2c-ba07-cf21f7659fc8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bb727699-650a-3b2c-ba07-cf21f7659fc8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "33a62798-5bc8-32b4-8b6b-9b13f9eb133a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/33a62798-5bc8-32b4-8b6b-9b13f9eb133a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "5fe37afa-a52e-3e72-aea7-8b29daa88012",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/5fe37afa-a52e-3e72-aea7-8b29daa88012"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "01f43f50-2cf6-35d8-b229-2d0a44ce662d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/01f43f50-2cf6-35d8-b229-2d0a44ce662d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "64112fa0-04d7-32f6-9024-cf2703addd40",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/64112fa0-04d7-32f6-9024-cf2703addd40"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fb5291d4-988c-3297-9eb4-c455f811739d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fb5291d4-988c-3297-9eb4-c455f811739d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "261edaa0-451c-3d04-b697-cf56651406ba",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/261edaa0-451c-3d04-b697-cf56651406ba"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "384ac818-b7cd-3143-9753-79b47a3e353d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/384ac818-b7cd-3143-9753-79b47a3e353d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "cd17e6cd-0077-3ded-8828-6757dafd7932",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/cd17e6cd-0077-3ded-8828-6757dafd7932"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "a7346bd3-fdf6-3b9a-ba03-12fb00e920e2",
+      "attributes": {
+        "appStoreAgeRating": "TEN_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/a7346bd3-fdf6-3b9a-ba03-12fb00e920e2"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ff1bf036-9caa-3c40-b85e-beb79a08d667",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ff1bf036-9caa-3c40-b85e-beb79a08d667"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ac44dc2d-8b44-3568-b6a7-9ab332259746",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ac44dc2d-8b44-3568-b6a7-9ab332259746"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c67c3618-3182-3b9c-b1f7-f1628bbde35e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c67c3618-3182-3b9c-b1f7-f1628bbde35e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "49f719bb-76e2-3ea4-9129-5669f061ce2c",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/49f719bb-76e2-3ea4-9129-5669f061ce2c"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "a250ee55-5c11-35ab-b259-b774e1b05d49",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/a250ee55-5c11-35ab-b259-b774e1b05d49"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "2c3909ae-f7e6-338b-a389-7acb3f8c7f1e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/2c3909ae-f7e6-338b-a389-7acb3f8c7f1e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "611a3b4e-f9b6-31e0-8017-ecc09d077d90",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/611a3b4e-f9b6-31e0-8017-ecc09d077d90"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e25781e2-1397-33c0-a1e3-2679a51a5cf9",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e25781e2-1397-33c0-a1e3-2679a51a5cf9"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "02a16653-1903-34a8-a7fd-ae614aaa19c8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/02a16653-1903-34a8-a7fd-ae614aaa19c8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ff7be098-4918-3050-a48a-460c3763e06e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ff7be098-4918-3050-a48a-460c3763e06e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "28cb6ed2-aa21-3bf4-882f-a3ccb25ce0c0",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/28cb6ed2-aa21-3bf4-882f-a3ccb25ce0c0"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "cd861169-97f0-3cae-9709-b85cf1ffb117",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/cd861169-97f0-3cae-9709-b85cf1ffb117"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b9fbf323-5928-3ba6-8528-e27c53eb2c06",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b9fbf323-5928-3ba6-8528-e27c53eb2c06"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e0bf64cc-22d2-3499-bac2-f6b031c9e16b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e0bf64cc-22d2-3499-bac2-f6b031c9e16b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bcb205ab-1f72-3e0e-a7e0-bbd4522b5c4f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bcb205ab-1f72-3e0e-a7e0-bbd4522b5c4f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "1ad76d62-a42d-3cea-8c7a-41a6afae2f4c",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/1ad76d62-a42d-3cea-8c7a-41a6afae2f4c"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "1c203aa8-897c-3588-bab4-60b225f29064",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/1c203aa8-897c-3588-bab4-60b225f29064"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "62e966d3-c220-313a-9119-2e9bed4f18cb",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/62e966d3-c220-313a-9119-2e9bed4f18cb"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "19a1f885-601d-38f6-a111-74073e96a957",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/19a1f885-601d-38f6-a111-74073e96a957"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ef00a39d-3aeb-3b67-9a0a-db9235128ed2",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ef00a39d-3aeb-3b67-9a0a-db9235128ed2"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "76836d52-2227-3fd6-9cf8-194506f12086",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/76836d52-2227-3fd6-9cf8-194506f12086"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9796b788-5131-3ea0-b46b-07ccb7f81b7e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9796b788-5131-3ea0-b46b-07ccb7f81b7e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "73f707e0-fc10-3844-8cb9-e90e87ef3626",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/73f707e0-fc10-3844-8cb9-e90e87ef3626"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "5a98f341-1d75-3ff2-baea-9e98e171b403",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/5a98f341-1d75-3ff2-baea-9e98e171b403"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "82eb745b-a3e1-3a5c-82c6-d3fe814e7312",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/82eb745b-a3e1-3a5c-82c6-d3fe814e7312"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "932968d9-2766-3eb4-8cfe-65343eae0e3e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/932968d9-2766-3eb4-8cfe-65343eae0e3e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "21f94fb8-f851-389d-8e0b-b108105ff474",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/21f94fb8-f851-389d-8e0b-b108105ff474"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c3349add-7516-379a-8607-888f59dbdd5a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c3349add-7516-379a-8607-888f59dbdd5a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c8dba8a7-312f-3a59-a34b-d4929839d652",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c8dba8a7-312f-3a59-a34b-d4929839d652"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fa5baa7e-549f-339e-800a-56d0fa071e6e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fa5baa7e-549f-339e-800a-56d0fa071e6e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7d4a1212-32ca-3bcf-87a9-d21ecec0bab6",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7d4a1212-32ca-3bcf-87a9-d21ecec0bab6"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b893c5c1-1e58-3a41-9483-9745f64fc70e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b893c5c1-1e58-3a41-9483-9745f64fc70e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "1414ca00-6ba7-3ce6-981e-d08f83565fc1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/1414ca00-6ba7-3ce6-981e-d08f83565fc1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "d30b27ab-a601-32d8-b6cd-2cefd0edcc33",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/d30b27ab-a601-32d8-b6cd-2cefd0edcc33"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "a8ed0b2d-e9db-315d-b83e-4c16b912971e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/a8ed0b2d-e9db-315d-b83e-4c16b912971e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "edb23b20-aba6-3512-be3a-a04720746faf",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/edb23b20-aba6-3512-be3a-a04720746faf"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ed138261-5032-345f-8cdd-9458555fb5c7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ed138261-5032-345f-8cdd-9458555fb5c7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ba554d27-11b3-38da-af14-9424c826d747",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ba554d27-11b3-38da-af14-9424c826d747"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "5e369ca8-9ae8-376f-9655-a44cd860c9d8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/5e369ca8-9ae8-376f-9655-a44cd860c9d8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "2c54a437-a10c-3130-88b8-a597f708d62b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/2c54a437-a10c-3130-88b8-a597f708d62b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fe65be57-c8c9-35fc-8607-3a0866a5e3cb",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fe65be57-c8c9-35fc-8607-3a0866a5e3cb"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c9d8419c-7587-3243-b639-6da529e54bca",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c9d8419c-7587-3243-b639-6da529e54bca"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9c16a611-777d-3ffc-939f-154d269d8cd1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9c16a611-777d-3ffc-939f-154d269d8cd1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "d4b2b944-7f38-3f39-a2c6-915c63c0cc22",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/d4b2b944-7f38-3f39-a2c6-915c63c0cc22"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4ab7c357-99ed-3a54-9e0b-4d315dffe75c",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4ab7c357-99ed-3a54-9e0b-4d315dffe75c"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fefce8f5-b1ad-37c1-b24a-bf5bf454b935",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fefce8f5-b1ad-37c1-b24a-bf5bf454b935"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7081b2bd-5647-3b31-8699-e83eb1bb18cd",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7081b2bd-5647-3b31-8699-e83eb1bb18cd"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "27888d3e-6e90-378e-adb9-d3d0d368bd93",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/27888d3e-6e90-378e-adb9-d3d0d368bd93"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "0a96b66d-5e4f-3068-8d99-b4a9de888e14",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/0a96b66d-5e4f-3068-8d99-b4a9de888e14"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7888d43e-f703-39bd-b554-c773dddb1519",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7888d43e-f703-39bd-b554-c773dddb1519"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "805cb4e6-9c26-320f-a82d-754730a735d4",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/805cb4e6-9c26-320f-a82d-754730a735d4"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "6d2d88f8-3562-377a-9b94-dd1f8cc9dc0e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/6d2d88f8-3562-377a-9b94-dd1f8cc9dc0e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "73790062-1b07-3ccb-a493-65e3d89f2cac",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/73790062-1b07-3ccb-a493-65e3d89f2cac"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "af13923e-b3d2-36f9-bbc5-c790ea509456",
+      "attributes": {
+        "appStoreAgeRating": "ALL"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/af13923e-b3d2-36f9-bbc5-c790ea509456"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "16029556-433b-3d76-93d8-074ef82afb87",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/16029556-433b-3d76-93d8-074ef82afb87"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "2e242707-8985-3f13-aba7-7b6950c82ad1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/2e242707-8985-3f13-aba7-7b6950c82ad1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f4d4c04a-bb49-3bc1-8825-cedd6000dc8f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f4d4c04a-bb49-3bc1-8825-cedd6000dc8f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "91c6d58a-c94f-35ee-b3fa-5da04dad98bb",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/91c6d58a-c94f-35ee-b3fa-5da04dad98bb"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4a2052dc-3706-37fa-a18a-3d82fe7b1e96",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4a2052dc-3706-37fa-a18a-3d82fe7b1e96"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "223ea910-7ed4-31ed-8c6a-818a6044c7e8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/223ea910-7ed4-31ed-8c6a-818a6044c7e8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "365c51f9-ece3-3267-8ef8-a4fe833530d9",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/365c51f9-ece3-3267-8ef8-a4fe833530d9"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "8b0cd9e0-39c6-3144-959e-323074c2f971",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/8b0cd9e0-39c6-3144-959e-323074c2f971"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "22dde231-0d69-3033-80ce-03f1eaac83ff",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/22dde231-0d69-3033-80ce-03f1eaac83ff"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "25cbca18-fe26-37d8-94ab-8b71c8f65d69",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/25cbca18-fe26-37d8-94ab-8b71c8f65d69"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9f28acba-185e-3a8a-a42f-6b52d2da7d7c",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9f28acba-185e-3a8a-a42f-6b52d2da7d7c"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4d8748d6-62c3-356b-9c35-db86fbc130e8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4d8748d6-62c3-356b-9c35-db86fbc130e8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "faa10218-413e-3ecb-920a-99f0e00fbd00",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/faa10218-413e-3ecb-920a-99f0e00fbd00"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c1489b11-a929-35a4-ab96-01f534c7ae18",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c1489b11-a929-35a4-ab96-01f534c7ae18"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "0aabb461-a52f-3e7b-9baa-ef432bc7641f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/0aabb461-a52f-3e7b-9baa-ef432bc7641f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "055a874d-d8e6-3ae1-a985-d1525c3c1210",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/055a874d-d8e6-3ae1-a985-d1525c3c1210"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "091d1cc6-f9de-39f0-b284-e56e85534254",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/091d1cc6-f9de-39f0-b284-e56e85534254"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "33c551cc-3f20-31c9-be89-6e3cff9ef028",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/33c551cc-3f20-31c9-be89-6e3cff9ef028"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9cdd6a6d-2f26-3679-b826-740040ca90a8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9cdd6a6d-2f26-3679-b826-740040ca90a8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f626b17c-25fc-3e8a-8dfd-beac82f2d0cb",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f626b17c-25fc-3e8a-8dfd-beac82f2d0cb"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "de02302e-99d3-3c92-bfe7-ad81a553b85a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/de02302e-99d3-3c92-bfe7-ad81a553b85a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "eeeb35f5-5944-30e0-986e-77c3131ada03",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/eeeb35f5-5944-30e0-986e-77c3131ada03"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "90dadfcb-5c83-370a-a464-b1c8180ce685",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/90dadfcb-5c83-370a-a464-b1c8180ce685"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "01f479de-db92-38c1-af42-5aa8142f0ba3",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/01f479de-db92-38c1-af42-5aa8142f0ba3"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "279e17ec-e5d4-3408-a46f-e0e87598fcf1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/279e17ec-e5d4-3408-a46f-e0e87598fcf1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c90dbe9e-fadd-3282-b2ea-1d8bd0fe3a56",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c90dbe9e-fadd-3282-b2ea-1d8bd0fe3a56"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "042d3095-00d1-3e43-b378-a98b91adf446",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/042d3095-00d1-3e43-b378-a98b91adf446"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "0a103698-70f7-3395-be71-55b9be6b096c",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/0a103698-70f7-3395-be71-55b9be6b096c"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4e17e72d-7cea-383c-88e7-0fe8bcca237d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4e17e72d-7cea-383c-88e7-0fe8bcca237d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7f8e7540-56a4-3fa5-998c-9b9b386f86f7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7f8e7540-56a4-3fa5-998c-9b9b386f86f7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e7ad331b-c625-38c9-96f9-450936574f3e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e7ad331b-c625-38c9-96f9-450936574f3e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7a77c783-fc76-3ca1-8d5f-3c654057c82d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7a77c783-fc76-3ca1-8d5f-3c654057c82d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "97c92380-1c36-3487-9dfe-d2388821dea3",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/97c92380-1c36-3487-9dfe-d2388821dea3"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "3a4fa1a3-e161-349b-944a-c989bc55446f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/3a4fa1a3-e161-349b-944a-c989bc55446f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e1b1dadf-92ab-322c-91eb-8e35c9bb62f5",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e1b1dadf-92ab-322c-91eb-8e35c9bb62f5"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "3345e627-f2dc-3abc-89a5-feb34ad4b378",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/3345e627-f2dc-3abc-89a5-feb34ad4b378"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ba8b5038-7141-3471-af53-aa3e2703cdc2",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ba8b5038-7141-3471-af53-aa3e2703cdc2"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "725478cb-d9ac-30e2-aa08-f3136281294f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/725478cb-d9ac-30e2-aa08-f3136281294f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f7d690e9-559d-3adb-aefe-aa2fe4fae761",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f7d690e9-559d-3adb-aefe-aa2fe4fae761"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "cc644800-6cec-3660-b2a7-bbc835238370",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/cc644800-6cec-3660-b2a7-bbc835238370"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e3330052-4dc0-333a-869f-a197fd1a3e19",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e3330052-4dc0-333a-869f-a197fd1a3e19"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9a5f916d-8f02-3f3f-9601-f11037588f7f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9a5f916d-8f02-3f3f-9601-f11037588f7f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c81d79d4-8608-3f58-a8b3-1173249bc7eb",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c81d79d4-8608-3f58-a8b3-1173249bc7eb"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "0a5a4632-6e4a-343c-b1f1-d5f1df68f75e",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/0a5a4632-6e4a-343c-b1f1-d5f1df68f75e"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "8d97e9d0-6deb-31fb-99d8-8e32a0e61ee1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/8d97e9d0-6deb-31fb-99d8-8e32a0e61ee1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "049a8c94-060b-3c30-9305-78bc354e2f40",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/049a8c94-060b-3c30-9305-78bc354e2f40"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "848ac433-ea1c-3bf4-a5a3-8a4e69f51d26",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/848ac433-ea1c-3bf4-a5a3-8a4e69f51d26"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f2180e32-091c-3e83-816b-72e272351491",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f2180e32-091c-3e83-816b-72e272351491"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b5c18c8b-dce8-36f2-87a4-dbdf550d5468",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b5c18c8b-dce8-36f2-87a4-dbdf550d5468"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c962e07a-5017-3e42-9fb0-763c25256cb7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c962e07a-5017-3e42-9fb0-763c25256cb7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f59f1f3b-137f-36ee-87da-86e292744064",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f59f1f3b-137f-36ee-87da-86e292744064"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "3f085f44-6ab0-30ae-ad8a-d064c1715d61",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/3f085f44-6ab0-30ae-ad8a-d064c1715d61"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4eb2abbf-ef8c-390a-a155-f3ea9059e131",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4eb2abbf-ef8c-390a-a155-f3ea9059e131"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bff4f1a3-397b-3d83-a90d-532e1483d31a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bff4f1a3-397b-3d83-a90d-532e1483d31a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "53f37307-83a0-39e8-8675-0d437a619bdc",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/53f37307-83a0-39e8-8675-0d437a619bdc"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "6a4668b9-8e52-3c90-8168-e707c10de5cf",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/6a4668b9-8e52-3c90-8168-e707c10de5cf"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "02cf4dce-c3ab-392e-a532-e0190f44b08d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/02cf4dce-c3ab-392e-a532-e0190f44b08d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f8356fad-f394-3567-a138-7695fd8e860d",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f8356fad-f394-3567-a138-7695fd8e860d"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e809d7dd-37e4-3f3e-93a9-33a133e08e74",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e809d7dd-37e4-3f3e-93a9-33a133e08e74"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "c22c261f-cfad-3c1d-989d-3725ac7ca8b7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/c22c261f-cfad-3c1d-989d-3725ac7ca8b7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "6117760e-ec52-3533-9d24-8705289de7ec",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/6117760e-ec52-3533-9d24-8705289de7ec"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "3b0667dd-c725-3a8d-b138-cacf37d4ce3a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/3b0667dd-c725-3a8d-b138-cacf37d4ce3a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e34a13fa-3bc1-3974-94a4-fc72f888fe88",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e34a13fa-3bc1-3974-94a4-fc72f888fe88"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "11da3884-85fc-31d4-b7ff-0730aa689bef",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/11da3884-85fc-31d4-b7ff-0730aa689bef"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b2f25ee3-cdae-3e22-a7c0-743fb5c6f085",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b2f25ee3-cdae-3e22-a7c0-743fb5c6f085"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b6dfadb6-b050-3a2e-9293-5e1cd4cd7d69",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b6dfadb6-b050-3a2e-9293-5e1cd4cd7d69"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "84650253-29d3-3ccc-9657-ade60ef5808a",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/84650253-29d3-3ccc-9657-ade60ef5808a"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "64fde815-c7f6-35b0-b4da-8deb9c2a81f1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/64fde815-c7f6-35b0-b4da-8deb9c2a81f1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "a82288be-0a8b-3c5a-9533-cda84a89a2cd",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/a82288be-0a8b-3c5a-9533-cda84a89a2cd"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "a9f89a53-4b87-3fb6-a852-d8593021457f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/a9f89a53-4b87-3fb6-a852-d8593021457f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bfbfe332-6523-324c-ba30-9f1a149ad4b7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bfbfe332-6523-324c-ba30-9f1a149ad4b7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9f980154-b770-3a61-8eed-296b513c1063",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9f980154-b770-3a61-8eed-296b513c1063"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "8aec3e1f-3486-3a10-9bc3-f55c829b3a35",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/8aec3e1f-3486-3a10-9bc3-f55c829b3a35"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "b63a1c21-670b-3f09-80b7-0b9cb145fa91",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/b63a1c21-670b-3f09-80b7-0b9cb145fa91"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ca215155-4409-32ab-a029-896eca94701b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ca215155-4409-32ab-a029-896eca94701b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "e33d54b9-36a1-3f85-8d9c-b205f39be06b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/e33d54b9-36a1-3f85-8d9c-b205f39be06b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "39f9cc74-d4d2-3785-bce8-c44a2032c9aa",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/39f9cc74-d4d2-3785-bce8-c44a2032c9aa"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "dbc9c970-3077-3c12-96f9-01e3e239194b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/dbc9c970-3077-3c12-96f9-01e3e239194b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "32a14691-59aa-3d89-b2d5-25accc19e0c4",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/32a14691-59aa-3d89-b2d5-25accc19e0c4"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "86ca9a26-c56c-35f6-9986-9311f45e7c32",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/86ca9a26-c56c-35f6-9986-9311f45e7c32"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "141c736e-c15c-368e-82df-d6d9a849f2a9",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/141c736e-c15c-368e-82df-d6d9a849f2a9"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "9eda62de-1902-3a9b-9580-dee7762fac1b",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/9eda62de-1902-3a9b-9580-dee7762fac1b"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4e6ff9da-5a8f-3888-b739-8f7a896334b9",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4e6ff9da-5a8f-3888-b739-8f7a896334b9"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "676f87a1-6edf-3a8e-ab91-d41bf1c2bf41",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/676f87a1-6edf-3a8e-ab91-d41bf1c2bf41"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "cb416956-3144-3757-8cfe-a36a0ddf5ce0",
+      "attributes": {
+        "appStoreAgeRating": "TWELVE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/cb416956-3144-3757-8cfe-a36a0ddf5ce0"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "f94371eb-34aa-3f0b-9aec-a5d03b3a9df2",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/f94371eb-34aa-3f0b-9aec-a5d03b3a9df2"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "76e0636d-b0f7-3783-a65e-740197e352a1",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/76e0636d-b0f7-3783-a65e-740197e352a1"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bf5d8684-2e7f-3a81-815e-48b9e850d6d6",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bf5d8684-2e7f-3a81-815e-48b9e850d6d6"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bf17d6ae-f88f-3042-953e-1a378c8f11e8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bf17d6ae-f88f-3042-953e-1a378c8f11e8"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "af321cc6-c651-381b-ac34-04c2647f4253",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/af321cc6-c651-381b-ac34-04c2647f4253"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "7360800a-b411-3c4e-975f-2dfe48c8ffca",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/7360800a-b411-3c4e-975f-2dfe48c8ffca"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "92fd9bda-b888-3be4-9df3-9607361e00b4",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/92fd9bda-b888-3be4-9df3-9607361e00b4"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "4843caee-1ecb-37bb-95ed-bcc239f5d62f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/4843caee-1ecb-37bb-95ed-bcc239f5d62f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "26722209-a0e6-3290-a43e-0fc70b483104",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/26722209-a0e6-3290-a43e-0fc70b483104"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "66593124-5914-3235-95b5-08787b3b50c7",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/66593124-5914-3235-95b5-08787b3b50c7"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "fff19be7-ba4d-3ba1-8377-bba468766c38",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/fff19be7-ba4d-3ba1-8377-bba468766c38"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "ed485b17-cdec-3806-8d0d-af26c6e0d56f",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/ed485b17-cdec-3806-8d0d-af26c6e0d56f"
+      }
+    },
+    {
+      "type": "territoryAgeRatings",
+      "id": "bc7865c5-222b-3986-b311-93c5c417c4c8",
+      "attributes": {
+        "appStoreAgeRating": "NINE_PLUS"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territoryAgeRatings/bc7865c5-222b-3986-b311-93c5c417c4c8"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appInfos/7bd783d0-d44a-4505-b2d0-ed06375789cb/territoryAgeRatings?limit=200"
+  },
+  "meta": {
+    "paging": {
+      "total": 175,
+      "limit": 200
+    }
+  }
+}

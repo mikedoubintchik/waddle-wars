@@ -1,0 +1,10 @@
+{
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "ipa_sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+  "leaderboard_environment": "staging",
+  "distribution_role": "internal_testing",
+  "target": "Existing internal TestFlight group only",
+  "account_audit_ready": true,
+  "version": "1.1.0",
+  "build_number": 50
+}

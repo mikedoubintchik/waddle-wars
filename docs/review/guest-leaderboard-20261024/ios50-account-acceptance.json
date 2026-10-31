@@ -1,0 +1,960 @@
+{
+  "schema_version": 1,
+  "state": "ios_account_acceptance_recorded",
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "version": "1.1.0",
+  "build_number": 50,
+  "ipa_sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+  "native_clerk_issuer": "https://clerk.waddlewars.io",
+  "native_runtime_environment": "ios_simulator",
+  "observed_at_utc": "2026-10-25T05:19:52.609245+00:00",
+  "checks": {
+    "production_backend": {
+      "status": "passed",
+      "notes": "Current production/staging guest backend receipts supplement prior49 account component evidence. Exact module continuity recorded individually; whole Worker is not claimed unchanged. No production synthetic score/account writes.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-evidence-preparation.json",
+          "sha256": "34da3e7b1238fb0591b4a8871bc63bc3f513e66ab914fb9eb7a5d81450c38b81"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-deployment.json",
+          "sha256": "ea3911638a8fe17d8e8723ee02b3cb6ad0764bd385c59fcdc68d74a9fbbb2c3e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-public-readback.json",
+          "sha256": "6bc88ed1186128b7ade64121a370f2f6268fdace2b94fcc46f27888326f531f3"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/backend-local-tests.json",
+          "sha256": "a0559dd56ad029d0035698c6036b5f905bd753a44c3e91fe3ee8dc977080d339"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/local-d1.json",
+          "sha256": "6f0089f1bbb37186f4467c0f0a9aa9911b61b370ab4e1b1e0098999ba7ec3485"
+        }
+      ]
+    },
+    "native_signin_cancel_refresh_signout": {
+      "status": "passed",
+      "notes": "Reuse dated historical simulator secure Clerk sheet/cancel only for exact unchanged native SDK/auth components. Current native27/accountUI104 and auth80 fixtures supply isolated integration; guest43 covers changed leaderboard client methods. No build50 live provider login/refresh/signout or fresh phone observation claimed.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-evidence-preparation.json",
+          "sha256": "34da3e7b1238fb0591b4a8871bc63bc3f513e66ab914fb9eb7a5d81450c38b81"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+          "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/production-signin.png",
+          "sha256": "507c4a74dc78f3e5ae6c23d2461e89fecf9b89ccfbb11ad6b15f9db26dcba906"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/signin-cancel-guest.png",
+          "sha256": "d377abe21796e487195191f745fabf63c518673e4ac835ac70fd7147a3aabf02"
+        }
+      ]
+    },
+    "scores_and_private_alias": {
+      "status": "passed",
+      "notes": "Current guest43/auth80 fixtures and staging live roundtrip cover guest score/name/channel additions. Prior49 isolated authenticated alias/account evidence retained only within unchanged component scope. No production test score writes.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/backend-local-tests.json",
+          "sha256": "a0559dd56ad029d0035698c6036b5f905bd753a44c3e91fe3ee8dc977080d339"
+        }
+      ]
+    },
+    "cloud_save_roundtrip": {
+      "status": "passed",
+      "notes": "Reuse prior49 source-bound cloud/save evidence only for unchanged save/reconciler components recorded in continuity; current guest path does not claim account/cloud credentials. No fresh physical cloud roundtrip.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/challenge-calibration-cloud-r2.log",
+          "sha256": "8a09a4032b07c05a7747344623477b0c1e902f38c7756a039be649d58519df62"
+        }
+      ]
+    },
+    "account_deletion_and_write_fence": {
+      "status": "passed",
+      "notes": "Reuse prior49 exact unchanged lifecycle/client and source-bound deletion fixtures; guest notice states guest opt-out semantics separately. No live production deletion performed.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/tests/phone-signin-20261009/workerd-v2-final-receipt.json",
+          "sha256": "05f7e932f91863e72683d44d00dc39e5553632359d60066233efb7a0a22671aa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        }
+      ]
+    },
+    "offline_guest_and_no_payments": {
+      "status": "passed",
+      "notes": "Reuse accepted browser/shared Godot and prior49 unchanged offline/purchase-gating component evidence. Verified50 IPA provides package/template linkage; no50 phone gameplay replay claimed. Guest online score change covered current fixtures and staging roundtrip.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-device-companion.json",
+          "sha256": "d4aec81c3f63ad45b5a964c52b9799d1ac3ef7ead0927ee288fc520ae7f3cb1c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-basic-observed.json",
+          "sha256": "2bad3e722ea1ac61c172232021cf905d242c2d922164daf7065593d63bc1e900"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-retention-observed.json",
+          "sha256": "3b14d4a3289a336b84be5f7db644ec197e1a05a973f2568d6a75a86ed2e034c8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-retention-persistence.json",
+          "sha256": "c8bd6c0c86f3587f3e45bf73725759aca18648efdded51a439147f086c00cb1c"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-ios-off-verified.json",
+          "sha256": "2b4b80344eb8dfe498f385bc88e1a307a17bd945196a1d43dabb88e15b4c0b11"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/full-native-tests.log",
+          "sha256": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-mobile-other-review.json",
+          "sha256": "85b5e0f547067cc4674273a18276dd4a1cac931ef774d826c2788f5728cc26ad"
+        }
+      ]
+    },
+    "account_data_inventory": {
+      "status": "passed",
+      "notes": "Current published guest privacy/deletion notices plus unchanged support and prior49 authenticated inventory; guest identity/channel behavior covered current fixtures. Store privacy review remains separate from this internal TestFlight metadata gate.",
+      "evidence": [
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-account-continuity.json",
+          "sha256": "fafe942568c2a5ebd29984a5a3c0302f86c23b35feda93932ee82fa9e550bec0"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50/receipt.json",
+          "sha256": "5e1d31d5aded7afd0dd5d1b54ee0de5c6f29bba99fcffc0ad6fab699a9c8d3d8"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-invocation.json",
+          "sha256": "4bdfeef9c6bae73098ace08a07b0764f56a5d869b4e8a122ebac8861a7b1af66"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-verification-receipt.json",
+          "sha256": "9cb31227c9825e66ea55079837c972d4d169d735147f873ab2261f7a3b5bcf75"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+          "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+          "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+          "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+          "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+          "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+          "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+          "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+          "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+          "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+          "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+          "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-continuity.json",
+          "sha256": "f78da156f6c487f0a4b5823935bfc1388755f60e45dcd45cfee0d19bf8cab217"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+          "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-invocation.json",
+          "sha256": "176d6a68a7b87c7ba1a9668f3b16d6260f1e4f25ee85de6f06dce507f8b399bf"
+        },
+        {
+          "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+          "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+        },
+        {
+          "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-current-inventory.json",
+          "sha256": "30d87273a091eed7ebb7a0f15b2cbaa90d2cb37d2e28e371149c39f5819cf6b0"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-privacy.json",
+          "sha256": "6a697e43b3af67dab1b05081b4950520a3722a5d1a8a4cf74e91ca9059814141"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/public-static-publication.json",
+          "sha256": "9daedf5599f8624e34ce5de64f335226cd2b4dbd2959a06a56aa6a21ddc25035"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-policy-receipt.json",
+          "sha256": "7f29c7a58a6d11b2707f9640a2f682c034bfa3752e23b56a3f43a586b080780e"
+        },
+        {
+          "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native49-ios-off-verified.json",
+          "sha256": "2b4b80344eb8dfe498f385bc88e1a307a17bd945196a1d43dabb88e15b4c0b11"
+        }
+      ]
+    }
+  },
+  "published_policies": {
+    "privacy.html": {
+      "url": "https://waddlewars.io/native/privacy.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-25T04:27:04.340786+00:00",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-policy-privacy.html",
+        "sha256": "0c4a341d70a586c909b2cc7cd3a064b29876317fdba013141f4a87c4016d0f25"
+      },
+      "reused_publication_receipt": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/policy-publication/receipt.json",
+        "sha256": "4da628fb689ff71a7f97f2d53cd56125540d2ee88ac53f8bcb11402f5a01cce8"
+      }
+    },
+    "support.html": {
+      "url": "https://waddlewars.io/native/support.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-25T02:18:45.045790+00:00",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-policy-support.html",
+        "sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef"
+      },
+      "curl_exit": 0,
+      "error": ""
+    },
+    "delete-data.html": {
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "status": 200,
+      "observed_at_utc": "2026-10-25T04:27:04.340786+00:00",
+      "body": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/ios50-policy-delete-data.html",
+        "sha256": "405fb6e2a318f73dfe584c9f97ed8efcbc3b54597f2d0e92b1357137040b2f4d"
+      },
+      "reused_publication_receipt": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/policy-publication/receipt.json",
+        "sha256": "4da628fb689ff71a7f97f2d53cd56125540d2ee88ac53f8bcb11402f5a01cce8"
+      }
+    }
+  },
+  "validation_scope": {
+    "production": "Native production sign-in/cancel UI plus read-only deployment/configuration observations. No synthetic production accounts, scores, saves, or destructive account tests.",
+    "account_behavior": "Exact frozen Worker/modules/schema in isolated real D1, paired with native-client integration. Provider deletion responses are simulated and clearly labelled.",
+    "limits": "This acceptance does not observe live production deletion or prove complete provider/retained-record erasure. Permanent deletion of a real account requires explicit user action and confirmation."
+  },
+  "inventory": {
+    "state": "build49_current_account_inventory_with_dated_provider_evidence",
+    "provider_observations": {
+      "issuer": "https://clerk.waddlewars.io",
+      "google": {
+        "last_observed": "2026-10-06 UTC",
+        "scope": [
+          "openid",
+          "userinfo.email",
+          "userinfo.profile"
+        ],
+        "identity_fields": [
+          "provider account identifier",
+          "email",
+          "name and profile picture when supplied"
+        ],
+        "evidence": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/clerk_google_production_20261005.md",
+          "sha256": "a64cb066001595dc34f144463c141b93686cad8f492d271f1fdcb326baa78433"
+        },
+        "limitation": "Dated production configuration/hosted-login evidence; scope consent not replayed for build47."
+      },
+      "apple": {
+        "last_observed": "2026-10-09",
+        "scope": [
+          "name",
+          "email"
+        ],
+        "provider_enabled_and_hosted_web_authorization_observed": true,
+        "evidence": {
+          "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/tools/release/clerk_apple_production_20261009.md",
+          "sha256": "633f898f3ac8281875da9449f02003b3a53128b6e4fce0d5fbcccad1d7c596ab"
+        },
+        "limitation": "Historical production web authorization is not current native-game sign-in or physical-iPhone acceptance."
+      },
+      "email": {
+        "last_observed": "2026-10-09",
+        "fact": "Historical native sheet exposed email input; email-code enabled noted in release guide. No fresh email submission or verification.",
+        "evidence": {
+          "path": "/Users/ninja/Fun/waddle-wars/qa_shots/native/ios-account-acceptance-20261009-b41-v3/account-data-inventory.json",
+          "sha256": "d60f74fc8130113dca3fdca9fc2d980f3ff43bbfce9a02372191de63cd2299ca"
+        }
+      },
+      "current_configuration_changes_performed": false,
+      "prior47r3_native_UI_reused": {
+        "status": "prior_r3_observed_reused_by_unchanged_account_dependencies",
+        "observed_at_utc": "2026-10-21T06:26:50.651270+00:00",
+        "environment": "ios_simulator",
+        "device_udid": "D31BEB5F-DB36-4AA4-9609-A7365C078E57",
+        "visible_providers": [
+          "Apple",
+          "Google",
+          "email"
+        ],
+        "host": "waddlewars.io",
+        "secure_Clerk_sheet": true,
+        "successful_signin_claimed": false,
+        "scope_consent_replayed": false,
+        "evidence": [
+          {
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/native-observations.json",
+            "sha256": "446f6721127df0b0771932fd40cb4e8fa9d9b3f66d1706d395b7834b82bdbb33"
+          },
+          {
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/production-signin.png",
+            "sha256": "507c4a74dc78f3e5ae6c23d2461e89fecf9b89ccfbb11ad6b15f9db26dcba906"
+          },
+          {
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/signin-cancel-guest.png",
+            "sha256": "d377abe21796e487195191f745fabf63c518673e4ac835ac70fd7147a3aabf02"
+          },
+          {
+            "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-20261021/ios-simulator-static.json",
+            "sha256": "fd2ff90b72b7fa5198c59eae9d18cf7bb105d7ebf5fc2d21d65ef7a6a931282d"
+          },
+          {
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-20261021/ios-smoke-r1/install-receipt.json",
+            "sha256": "833f32f08b7ec84adbb8ecef3d32919a5f9a2030101d73aa4ac2e8f5a50350e4"
+          }
+        ],
+        "observed_source_sha256": "dc0199b4be9f58cb01e5e3f438b1c1461468253b704b762444dd928915a10e48",
+        "current_r4_native_observation": false,
+        "reuse_scope": "Prior build47r3 simulator production Clerk sheet/provider visibility and Cancel-to-guest observation reused only by unchanged account/provider dependencies. Final build47r4 was not executed natively; no current-r4 gameplay, retry, local-save/reopen or payment-entry observation is claimed."
+      }
+    },
+    "account_data_flows": [
+      {
+        "surface": "Clerk and chosen provider authentication",
+        "fields": [
+          "provider identifier",
+          "email",
+          "provider-supplied name/profile image",
+          "provider cookies",
+          "network/security information"
+        ],
+        "purpose": "Optional sign-in; private identity never automatically becomes public alias.",
+        "retention": "Clerk/provider practices apply; identity-removal request does not promise fixed provider security/backup erasure."
+      },
+      {
+        "surface": "Native auth memory and backend session records",
+        "fields": [
+          "short-lived JWT",
+          "PKCE verifier in memory",
+          "request/session identifier",
+          "server verifier hash and expiry"
+        ],
+        "purpose": "Production-only secure session exchange/refresh; backend owner namespace clerk_live: separates development issuer.",
+        "retention": "Credentials omitted from save/feedback; cancellation invalidates game capability. System authentication cookies remain provider-managed."
+      },
+      {
+        "surface": "Public leaderboard/profile",
+        "fields": [
+          "chosen public alias or Penguin default",
+          "mode/course",
+          "best result",
+          "rank"
+        ],
+        "purpose": "Signed-in completed-run scores or explicit Post Local Best; no private social-name/email copy.",
+        "retention": "Active profile/scores removed through deletion; retirement fence retained."
+      },
+      {
+        "surface": "Cloud progress",
+        "fields": [
+          "earned fish and wallet reconciliation state",
+          "unlocked/equipped cosmetics",
+          "achievements",
+          "mission/run/tutorial progress",
+          "best results and gameplay statistics",
+          "revision/replica state",
+          "runner_daily_records",
+          "cosmetic_target"
+        ],
+        "new_optional_fields": {
+          "runner_daily_records": "Finite daily-course progress/results, normalized and merged by independent maxima/finish OR; bounded to latest14 dates.",
+          "cosmetic_target": "Preferred earned cosmetic target; local choice including explicit clear wins, cloud restores absent choice; invalid/already-owned target cleared."
+        },
+        "purpose": "Explicit account-associated gameplay save/restore/reconciliation; no new economic entitlement or backend schema.",
+        "privacy_boundary": "Reconciler strips commerce, account_deletion, account_deletion_receipt, account_deletion_receipts, account_deletion_recovery_owner, _cloud_owner. Game settings and time-trial ghost files remain separate local files.",
+        "retention": "Active cloud save removed by deletion; earned local progress preserved. Optional gameplay fields excluded from wallet ancestry signature."
+      },
+      {
+        "surface": "Deletion/recovery",
+        "fields": [
+          "minimal retirement marker",
+          "hashed server recovery receipt",
+          "identity/game deletion status",
+          "retry timing",
+          "local recovery receipt"
+        ],
+        "purpose": "Fence stale writes and recover interrupted requests.",
+        "retention": "Retained security/status/receipt records remain; provider cleanup and retained-record review separate. No total-erasure claim."
+      },
+      {
+        "surface": "Public information websites and optional support",
+        "fields": [
+          "Cloudflare network/security records",
+          "website beacon visit/performance information",
+          "user-entered feedback/category/optional reply email",
+          "version/platform"
+        ],
+        "purpose": "Hosting, website measurement and requested support; website beacon separate from native gameplay.",
+        "retention": "Published policy discloses Cloudflare, Clerk/chosen provider, SES and Gmail where applicable; routine support mailbox90days after resolution with disclosed exceptions. Provider records follow provider practices."
+      }
+    ],
+    "analytics_delta": {
+      "enabled_in_native_binary": true,
+      "default_consent": "Off",
+      "Basic": "Gameplay counts, random per-session IDs; no install ID",
+      "Return Visits": "Optional random device/install ID stable across relaunch; gameplay counts and session/run correlation",
+      "Off": "Stops collection and removes local analytics ID; current49device restoredOff and zero additional delivery verified",
+      "identity_separation": "No name/email in analytics payload; optional account/private-provider identity remains separate from public chosenalias",
+      "categories": [
+        "Product Interaction",
+        "Device ID",
+        "Performance Data",
+        "Other Diagnostic Data"
+      ],
+      "purpose": "Analytics only",
+      "tracking": false,
+      "retention": "Current published privacy/delete-data policy applies; no total provider/security-record erasure claim"
+    },
+    "source_scope": "Account modules unchanged; analytics change and privacy manifest audited by current native receipts. Dated provider scopes not replayed."
+  },
+  "continuity_limits": [
+    "Historical47r3simulator native authentication UI evidence only; do not import stale47r4IPA/nativeflags.",
+    "Current49phone observations limited to existing startup/gameplay/analytics/relaunch; local-save/account mechanisms supplemented by isolated/browser evidence under owner validation policy.",
+    "No physical Android phone,production account mutations,paid billing,AppReview or live provider deletion acceptance."
+  ],
+  "final_artifact": {
+    "candidate": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+      "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f"
+    },
+    "ipa": {
+      "bytes": 432968926,
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-export/waddlewars.ipa",
+      "sha256": "414b57ff1fec41b75460604bf5939b88eaf9e440a6eddb279bee01e444f69685"
+    },
+    "verification": {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+      "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3"
+    },
+    "template": {
+      "path": "inputs/ios-template.zip",
+      "sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+    },
+    "store_ready": false
+  },
+  "observation_scope": "Assembly timestamp, not new native observation. Historical iOS simulator signin/cancel plus exact unchanged SDK/auth continuity and current shared-client fixtures. No fresh build50 native runtime claimed."
+}

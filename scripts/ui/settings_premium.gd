@@ -1,6 +1,7 @@
 extends Control
 
 const DetailStyle := preload("res://scripts/ui/menu_detail_style.gd")
+const ROLE_BLUE := Color("126d9d")
 const UtilityArt := preload("res://scripts/ui/utility_reference_art.gd")
 ## Five clear settings destinations. Reads/writes the existing save schema.
 
@@ -61,6 +62,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_rebuild)
 	UITheme.attach_swipe_back(self, _back)
 	LeaderboardClient.auth_changed.connect(_refresh_account_auth)
+	LeaderboardClient.test_access_changed.connect(_refresh_test_access_controls)
 
 
 func _rebuild() -> void:
@@ -142,7 +144,7 @@ func _build() -> void:
 	_page.add_child(panel)
 	var section := VBoxContainer.new()
 	section.name = "SettingsSection_%s" % _active
-	section.add_theme_constant_override("separation", roundi(_s(7)))
+	section.add_theme_constant_override("separation", 0 if _compact_touch_rows() and _scale < 0.65 else roundi(_s(7)))
 	panel.add_child(section)
 	_build_section_header(section)
 	var scroll := ScrollContainer.new()
@@ -154,7 +156,7 @@ func _build() -> void:
 	section.add_child(scroll)
 	var rows := VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rows.add_theme_constant_override("separation", 1 if _compact_touch_rows() else roundi(_s(6)))
+	rows.add_theme_constant_override("separation", 0 if _compact_touch_rows() else roundi(_s(6)))
 	scroll.add_child(rows)
 	match _active:
 		"gameplay": _controls(rows)
@@ -167,13 +169,15 @@ func _build() -> void:
 	section.add_child(rule)
 	var footer: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
 	footer.name = "SettingsFixedFooter"
-	footer.add_theme_constant_override("separation", roundi(_s(6)))
+	footer.add_theme_constant_override("separation", 0 if _compact_touch_rows() and _scale < 0.65 else roundi(_s(6)))
 	if _active == "online" and not _portrait:
 		footer.custom_minimum_size.y = _s(70)
 	section.add_child(footer)
-	var note := _label("Settings save automatically.", 23, DetailStyle.MUTED)
-	note.add_theme_font_override("font", UITheme.ui_font())
+	var note := _label("Settings save automatically.", 23, ROLE_BLUE)
+	if _portrait: note.add_theme_font_size_override("font_size", _phone_font(16))
+	note.add_theme_font_override("font", ExpeditionMenuStyle.display_font() if _portrait else UITheme.ui_font())
 	note.name = "SettingsSaveNote"
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -196,8 +200,11 @@ func _build() -> void:
 		note.reparent(note_row)
 	if _active == "online":
 		var support := _label("Support: support@waddlewars.io", 23)
-		support.add_theme_font_override("font", UITheme.ui_font())
+		support.add_theme_font_override("font", ExpeditionMenuStyle.display_font() if _portrait else UITheme.ui_font())
+		if _portrait: support.add_theme_color_override("font_color", ROLE_BLUE)
 		support.name = "SettingsSupportAddress"
+		if _portrait: support.add_theme_font_size_override("font_size", _phone_font(16))
+		support.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		support.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		support.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		support.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -206,6 +213,7 @@ func _build() -> void:
 	if _active != "online":
 		var reset := _button("TAP AGAIN TO RESET" if _reset_armed else "RESET %s" % _category_label(), false, 30, 110 if _portrait else 90)
 		reset.name = "SettingsReset_%s" % _active
+		_phone_action(reset)
 		reset.icon = UtilityArt.icon("reset")
 		reset.expand_icon = true
 		reset.add_theme_constant_override("icon_max_width", roundi(_s(56)))
@@ -264,14 +272,16 @@ func _build_tabs(parent: VBoxContainer) -> void:
 func _build_section_header(parent: VBoxContainer) -> void:
 	var header := Control.new()
 	header.custom_minimum_size.y = _s((171 if _active == "online" else (210 if _active == "audio" else 189)) if _portrait else (168 if _active == "online" else (178 if _active == "display" else 206)))
-	if _compact_touch_rows():
-		header.custom_minimum_size.y = _s(132)
+	if _portrait:
+		# Spend fixed phone height on controls/readable helpers, not header air.
+		header.custom_minimum_size.y = _s(100)
 	parent.add_child(header)
 	var title := _label(_category_label(), (96 if _active != "online" else 92) if _portrait else 105)
 	title.position = Vector2(_s(36 if _portrait else 18), _s(55 if _portrait else 49))
 	title.size = Vector2(_s(530), _s(110))
-	if _compact_touch_rows():
+	if _portrait:
 		title.position.y = _s(12)
+		title.size.y = _s(88)
 		title.add_theme_font_size_override("font_size", _font(76))
 	header.add_child(title)
 	if _active in ["accessibility", "audio", "display", "gameplay"]:
@@ -281,8 +291,8 @@ func _build_section_header(parent: VBoxContainer) -> void:
 		hero.name = "ComfortHeroArtwork" if _active == "accessibility" else "SettingsCategoryHeroArtwork"
 		hero.position = Vector2(_s(465 if _portrait else 540), -_s(15))
 		hero.size = Vector2(_s(385 if _portrait else 420), _s(240))
-		if _compact_touch_rows():
-			hero.size = Vector2(_s(270), _s(150))
+		if _portrait:
+			hero.size = Vector2(_s(270), _s(110))
 		header.add_child(hero)
 
 
@@ -307,20 +317,37 @@ func _controls(parent: VBoxContainer) -> void:
 			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			column.add_theme_constant_override("separation", roundi(_s(8)))
 			columns.add_child(column)
-	_slider(first, "gameplay", "steer_sensitivity", "Steer sensitivity", 0.5, 1.5, 0.05)
-	_toggle(first, "gameplay", "slide_toggle_mode", "SLIDE: TOGGLE MODE", "slide")
-	_toggle(first, "gameplay", "tutorial_prompts", "TUTORIAL HINTS", "hint")
+	var runner := not GameConfig.RACE_VISIBLE_IN_MVP or Game.mode == Game.Mode.RUNNER
+	if not runner:
+		_slider(first, "gameplay", "steer_sensitivity", "Steer sensitivity", 0.5, 1.5, 0.05)
+		_toggle(first, "gameplay", "slide_toggle_mode", "SLIDE: TOGGLE MODE", "slide")
+	_toggle(first, "gameplay", "tutorial_prompts", "OPENING RUN GUIDANCE" if runner else "TUTORIAL HINTS", "hint")
+	if runner:
+		var replay := _button("REPLAY TUTORIAL", false, 24, 64)
+		replay.name = "SettingsReplayTutorial"
+		replay.tooltip_text = "Practise lanes, jumping barriers and timed slides. Saved progress stays unchanged."
+		_phone_action(replay, 16)
+		replay.pressed.connect(_replay_runner_tutorial)
+		first.add_child(replay)
 	_toggle(first, "gameplay", "vibration", "VIBRATION", "vibration")
-	if TiltSteering.supported():
+	_toggle(first, "online", "leaderboard_enabled", "LEADERBOARD")
+	var board_toggle := first.find_child("Settings_online_leaderboard_enabled", true, false) as Control
+	if board_toggle != null:
+		board_toggle.tooltip_text = "Waddle Run bests post automatically. Guests get a generated name. Off stops uploads."
+	if not runner and TiltSteering.supported():
 		_toggle(first, "gameplay", "tilt_steering", "TILT STEERING", "tilt")
 		_slider(first, "gameplay", "tilt_sensitivity", "Tilt sensitivity", 0.4, 2.0, 0.05)
 		_toggle(first, "gameplay", "tilt_invert", "INVERT TILT", "reset")
 	_choice(second, "gameplay", "touch_controls", "TOUCH CONTROLS", "touch")
-	_slider(second, "gameplay", "touch_scale", "Touch button size", 0.7, 1.4, 0.05)
-	_slider(second, "gameplay", "touch_opacity", "Touch button opacity", 0.2, 1.0, 0.05)
+	if runner:
+		_runner_controls_note(second, "Auto enables swipes and tap-to-jump on touchscreens. Swipe down or press Slide for a short timed slide; a held key does not keep you low.")
+	else:
+		_slider(second, "gameplay", "touch_scale", "Touch button size", 0.7, 1.4, 0.05)
+		_slider(second, "gameplay", "touch_opacity", "Touch button opacity", 0.2, 1.0, 0.05)
 	_slider(second, "gameplay", "gamepad_deadzone", "Gamepad deadzone", 0.05, 0.6, 0.05)
 	var remap := _button("KEY & GAMEPAD BINDINGS", false, 28, 76)
 	remap.name = "SettingsBindingsAction"
+	_phone_action(remap, 16)
 	remap.icon = UtilityArt.icon("controller")
 	remap.expand_icon = true
 	remap.add_theme_constant_override("icon_max_width", roundi(_s(46)))
@@ -328,6 +355,24 @@ func _controls(parent: VBoxContainer) -> void:
 	remap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	remap.pressed.connect(_open_bindings)
 	parent.add_child(remap)
+
+
+func _replay_runner_tutorial() -> void:
+	if SceneRouter.is_busy():
+		return
+	RunnerGuidance.replay_requested = true
+	Game.start_runner()
+
+
+func _runner_controls_note(parent: Control, text: String) -> void:
+	var note := _label(text, 25, DetailStyle.INK)
+	note.name = "SettingsHelper"
+	if _portrait: note.add_theme_font_size_override("font_size", _phone_font(18))
+	note.add_theme_font_override("font", UITheme.ui_font())
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(note)
 
 
 func _comfort(parent: VBoxContainer) -> void:
@@ -370,7 +415,14 @@ func _comfort_slider(parent: VBoxContainer, key: String, title: String) -> void:
 	slider.add_theme_icon_override("grabber_disabled", thumb)
 	row.add_child(slider)
 	var readout := _label("%d%%" % roundi(slider.value * 100), 27 if _portrait else 20)
-	readout.custom_minimum_size.x = _s(76 if _portrait else 55)
+	if _portrait:
+		readout.add_theme_font_size_override("font_size", _phone_font(14))
+		readout.add_theme_color_override("font_color", ROLE_BLUE)
+	readout.name = "SettingsValue_accessibility_" + key
+	readout.autowrap_mode = TextServer.AUTOWRAP_OFF
+	readout.custom_minimum_size.x = maxf(_s(76 if _portrait else 55), ceilf(readout.get_theme_font("font").get_string_size(
+		"140%", HORIZONTAL_ALIGNMENT_LEFT, -1, readout.get_theme_font_size("font_size")).x) + (_phone_font(4) if _portrait else _s(4)))
+	readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	readout.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(readout)
 	var rail := ExpeditionMenuStyle.surface(Color("d2cbc0"), _font(8), false)
@@ -419,10 +471,15 @@ func _refresh_account_auth() -> void:
 	var display_name := _page.find_child("SettingsAccountNameLabel", true, false) as Label
 	if display_name != null:
 		display_name.text = LeaderboardClient.player_display_name()
+	var name_action := _page.find_child("SettingsAccountDisplayName", true, false) as Button
+	if name_action != null:
+		name_action.disabled = not LeaderboardClient.signed_in
 	AccountAuthPresentation.update_button(_page.find_child("SettingsAccountAuth", true, false) as Button)
 
 
 func _account(parent: VBoxContainer) -> void:
+	if _analytics_available():
+		_analytics_controls(parent)
 	if not AccountAuthPresentation.account_surface_enabled():
 		_note(parent, "Progress saves on this device. No account or purchase is required.")
 	else:
@@ -434,7 +491,7 @@ func _account(parent: VBoxContainer) -> void:
 		profile.add_child(identity)
 		var identity_style := DetailStyle.inset(_s(28), 0, _s(30))
 		profile.add_theme_stylebox_override("panel", identity_style)
-		var avatar := SettingsAccountArt.picture("avatar", Vector2.ONE * _s(240 if _portrait else 138))
+		var avatar := SettingsAccountArt.picture("avatar", Vector2.ONE * _s(145 if _portrait else 138))
 		identity.add_child(avatar)
 		var details := VBoxContainer.new()
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -442,33 +499,51 @@ func _account(parent: VBoxContainer) -> void:
 		identity.add_child(details)
 		var display_name := _label(LeaderboardClient.player_display_name(), 44 if _portrait else 31)
 		display_name.name = "SettingsAccountNameLabel"
+		if _portrait: display_name.add_theme_font_size_override("font_size", _phone_font(20))
 		details.add_child(display_name)
-		var description := _label(_account_auth_copy(), 32 if _portrait else 23, DetailStyle.MUTED)
+		var description := _label(_account_auth_copy(), 32 if _portrait else 23, DetailStyle.INK)
 		description.name = "SettingsAccountAuthStatus"
+		if _portrait: description.add_theme_font_size_override("font_size", _phone_font(18))
 		description.add_theme_font_override("font", UITheme.ui_font())
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		details.add_child(description)
 		if LeaderboardClient.can_sign_in():
 			var auth := _button("SIGN OUT" if LeaderboardClient.signed_in else "SIGN IN TO BACK UP", true, 40 if _portrait else 30, 98 if _portrait else 76)
 			auth.name = "SettingsAccountAuth"
+			_phone_action(auth)
 			auth.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			auth.custom_minimum_size.x = _s(340 if not _portrait else 0)
 			auth.pressed.connect(AccountAuthPresentation.activate)
 			(details if _portrait else identity).add_child(auth)
 			AccountAuthPresentation.update_button(auth)
 		var name_panel := _account_card(parent, "SettingsAccountName")
-		var name_row: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
+		# The blue section caption and48px action fit side by side. Avoid a
+		# separate caption row consuming scarce safe-area height on phones.
+		var name_row: BoxContainer = HBoxContainer.new()
 		name_row.add_theme_constant_override("separation", roundi(_s(8)))
 		name_panel.add_child(name_row)
-		var caption := _label("LEADERBOARD NAME", 29)
+		var caption := _label("LEADERBOARD NAME", 29, ROLE_BLUE if _portrait else ExpeditionMenuStyle.INK)
+		caption.name = "SettingsAccountNameCaption"
+		caption.accessibility_name = "LEADERBOARD NAME"
+		if _portrait:
+			caption.add_theme_font_size_override("font_size", _phone_font(16))
+			caption.text = "LEADERBOARD\nNAME"
+			caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+			caption.custom_minimum_size.x = ceilf(caption.get_theme_font("font").get_string_size(
+				"LEADERBOARD", HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x) + _phone_font(4)
+		else:
+			caption.custom_minimum_size.x = _s(330)
 		caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		caption.custom_minimum_size.x = _s(330 if not _portrait else 0)
 		name_row.add_child(caption)
 		var name_action := _button("CHANGE NAME", false, 30, 78)
 		name_action.name = "SettingsAccountDisplayName"
+		name_action.disabled = not LeaderboardClient.signed_in
+		if name_action.disabled:
+			name_action.tooltip_text = "Guest names are generated. Sign in to choose a public name."
+		_phone_action(name_action)
 		name_action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_action.pressed.connect(func() -> void:
-			if is_instance_valid(_name_prompt): return
+			if not LeaderboardClient.signed_in or is_instance_valid(_name_prompt): return
 			_name_prompt = preload("res://scripts/ui/account_name_prompt.gd").new()
 			_name_prompt.dismissed.connect(func() -> void:
 				_name_prompt.queue_free()
@@ -479,7 +554,8 @@ func _account(parent: VBoxContainer) -> void:
 				_rebuild())
 			add_child(_name_prompt))
 		name_row.add_child(name_action)
-		parent.add_child(_label("PRIVACY & DATA", 35 if _portrait else 29))
+		if not _portrait:
+			parent.add_child(_label("PRIVACY & DATA", 29))
 		var privacy := _account_card(parent, "SettingsAccountPrivacy")
 		if not is_instance_valid(_deletion):
 			_deletion = AccountDeletionPanel.new()
@@ -494,6 +570,7 @@ func _account(parent: VBoxContainer) -> void:
 	for link_info: Array in [["PRIVACY POLICY", GameConfig.NATIVE_PRIVACY_URL, "privacy"],
 			["SUPPORT WEBSITE", GameConfig.NATIVE_SUPPORT_URL, "support"]]:
 		var link := _button(String(link_info[0]), false, 31 if _portrait else 28, 88)
+		_phone_action(link)
 		for state: String in ["normal", "hover", "pressed"]:
 			link.add_theme_stylebox_override(state, DetailStyle.inset(_s(36), _s(10), _s(30)))
 		link.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -517,6 +594,142 @@ func _account(parent: VBoxContainer) -> void:
 			chevron.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 			chevron.offset_left = -_s(64)
 			chevron.offset_right = -_s(28)
+	if LeaderboardClient.test_access_ui_available():
+		_test_access_controls(parent)
+
+
+func _test_access_controls(parent: VBoxContainer) -> void:
+	# Kept below account/support links so ordinary players see familiar account
+	# content first. Invited testers can paste a short-lived code on this build.
+	var panel := _account_card(parent, "SettingsTestAccess")
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", roundi(_s(9)))
+	panel.add_child(stack)
+	var heading := _label("TEST ACCESS", 28, ROLE_BLUE)
+	if _portrait: heading.add_theme_font_size_override("font_size", _phone_font(16))
+	stack.add_child(heading)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(_s(12)))
+	stack.add_child(row)
+	var status := _label("", 25, DetailStyle.INK)
+	status.name = "SettingsTestAccessStatus"
+	status.add_theme_font_override("font", UITheme.ui_font())
+	if _portrait: status.add_theme_font_size_override("font_size", _phone_font(16))
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(status)
+	var action := _button("TEST ACCESS", false, 25, 66)
+	action.name = "SettingsTestAccessAction"
+	_phone_action(action, 16)
+	action.custom_minimum_size.x = _s(250 if _portrait else 300)
+	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(action)
+	var form := VBoxContainer.new()
+	form.name = "SettingsTestAccessForm"
+	form.add_theme_constant_override("separation", roundi(_s(9)))
+	form.hide()
+	stack.add_child(form)
+	var code := LineEdit.new()
+	code.name = "SettingsTestAccessCode"
+	code.placeholder_text = "Paste tester code"
+	code.secret = true
+	code.max_length = 512
+	code.custom_minimum_size.y = maxf(48.0, _s(76))
+	code.add_theme_font_override("font", UITheme.ui_font())
+	code.add_theme_font_size_override("font_size", _phone_font(16) if _portrait else _font(25))
+	code.add_theme_stylebox_override("normal", DetailStyle.inset(_s(18), _s(8), _s(24)))
+	code.add_theme_stylebox_override("focus", DetailStyle.inset(_s(18), _s(8), _s(24)))
+	form.add_child(code)
+	var connect_action := _button("CONNECT TEST RANKINGS", true, 25, 68)
+	connect_action.name = "SettingsTestAccessConnect"
+	_phone_action(connect_action, 16)
+	connect_action.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	form.add_child(connect_action)
+	_refresh_test_access_controls()
+	action.pressed.connect(func() -> void:
+		if LeaderboardClient.test_access_active():
+			LeaderboardClient.leave_test_access()
+			form.hide()
+			code.clear()
+		else:
+			form.visible = not form.visible
+			if form.visible: code.grab_focus())
+	connect_action.pressed.connect(func() -> void:
+		if code.text.strip_edges().is_empty(): return
+		connect_action.disabled = true
+		status.text = "Checking tester code…"
+		LeaderboardClient.activate_test_access(code.text.strip_edges(), func(ok: bool) -> void:
+			if not is_instance_valid(connect_action): return
+			connect_action.disabled = false
+			code.clear()
+			if ok:
+				form.hide()
+				_refresh_test_access_controls()
+			else:
+				status.text = "Code not accepted. Check and retry."))
+
+
+func _refresh_test_access_controls() -> void:
+	if not is_instance_valid(_page): return
+	var status := _page.find_child("SettingsTestAccessStatus", true, false) as Label
+	var action := _page.find_child("SettingsTestAccessAction", true, false) as Button
+	if status == null or action == null: return
+	var active := LeaderboardClient.test_access_active()
+	status.text = "Test rankings active. Public rankings stay separate." if active else "Invited testers only."
+	action.text = "LEAVE TEST MODE" if active else "TEST ACCESS"
+
+
+## Availability seam lets layout tests exercise controls without enabling collection.
+func _analytics_available() -> bool:
+	return Telemetry.collection_available()
+
+
+func _analytics_controls(parent: VBoxContainer) -> void:
+	var card := _account_card(parent, "SettingsAnalyticsCard")
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", roundi(_s(8)))
+	card.add_child(content)
+	content.add_child(_label("GAME ANALYTICS", 30 if _portrait else 24, DetailStyle.INK))
+	_note(content, "Basic shares gameplay counts. Return Visits adds a random device ID to measure repeat play. No name or email.")
+	var choices: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
+	choices.name = "Settings_online_analytics"
+	choices.add_theme_constant_override("separation", roundi(_s(6)))
+	content.add_child(choices)
+	var group := ButtonGroup.new()
+	for item: Array in [["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]]:
+		var button := _button(String(item[1]), false, 26 if _portrait else 22, 62)
+		button.name = "AnalyticsChoice_%s" % item[0]
+		_phone_action(button, 16)
+		button.set_meta("segment_first", true)
+		button.set_meta("segment_last", true)
+		button.accessibility_name = "Game analytics: %s" % item[1]
+		button.custom_minimum_size.y = maxf(44.0, button.custom_minimum_size.y)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.toggle_mode = true
+		button.button_group = group
+		button.pressed.connect(func() -> void: SettingsManager.set_setting("online", "analytics", item[0]))
+		choices.add_child(button)
+	_note(content, "Off stops collection and removes the local analytics ID.")
+	for child: Node in content.get_children():
+		if child is Label:
+			child.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if _portrait:
+				child.add_theme_font_size_override("font_size", _phone_font(14))
+	if not SettingsManager.setting_changed.is_connected(_sync_analytics_choice):
+		SettingsManager.setting_changed.connect(_sync_analytics_choice)
+	_sync_analytics_choice("online/analytics", SettingsManager.get_setting("online", "analytics"))
+
+
+func _sync_analytics_choice(key: String, value: Variant) -> void:
+	if key != "online/analytics" or not is_instance_valid(_page):
+		return
+	var choices := _page.find_child("Settings_online_analytics", true, false)
+	if choices == null:
+		return
+	for button: Button in choices.get_children():
+		button.set_pressed_no_signal(button.name == "AnalyticsChoice_%s" % str(value))
+		_style_segment(button)
 
 
 func _account_card(parent: Control, node_name: String) -> PanelContainer:
@@ -550,20 +763,39 @@ func _style_account_deletion() -> void:
 		title.reparent(copy)
 		status.reparent(copy)
 		action.reparent(row)
+	if _portrait:
+		var delete_action := _deletion.find_child("OpenAccountDeletion", true, false) as Button
+		if delete_action.get_parent() == row:
+			delete_action.reparent(_deletion)
+			delete_action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	else:
+		var delete_action := _deletion.find_child("OpenAccountDeletion", true, false) as Button
+		if delete_action.get_parent() != row:
+			delete_action.reparent(row)
 	var copy := row.get_node("DeletionReferenceCopy") as VBoxContainer
+	# On phones, use one privacy heading and give disclosure the full card
+	# width. Keep the trash artwork on its action, rather than spending a
+	# permanent icon column that forces extra lines beside large safe insets.
+	var trash := row.get_child(0) as TextureRect
+	trash.visible = not _portrait
+	_deletion.add_theme_constant_override("separation", roundi(_s(8)) if _portrait else UITheme.spacing(10))
 	var title := copy.get_child(0) as Label
-	title.text = "ACCOUNT DELETION"
+	title.text = "PRIVACY & DATA" if _portrait else "ACCOUNT DELETION"
 	title.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
-	title.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
-	title.add_theme_font_size_override("font_size", _font(27))
+	title.add_theme_color_override("font_color", ROLE_BLUE if _portrait else ExpeditionMenuStyle.INK)
+	title.add_theme_font_size_override("font_size", _phone_font(16) if _portrait else _font(27))
 	var status := copy.get_child(1) as Label
 	status.add_theme_font_override("font", UITheme.ui_font())
-	status.add_theme_color_override("font_color", ExpeditionMenuStyle.INK_MUTED)
-	status.add_theme_font_size_override("font_size", _font(22))
+	status.add_theme_color_override("font_color", DetailStyle.INK)
+	status.add_theme_font_size_override("font_size", _phone_font(18) if _portrait else _font(22))
 	var action := _deletion.find_child("OpenAccountDeletion", true, false) as Button
 	ExpeditionMenuStyle.style_button(action, false, _font(26))
 	action.text = "DELETE ACCOUNT"
-	action.custom_minimum_size = Vector2(_s(275), _s(88))
+	action.custom_minimum_size = Vector2(_s(275), _phone_font(48) if _portrait else _s(88))
+	if _portrait: action.add_theme_font_size_override("font_size", _phone_font(20))
+	action.icon = trash.texture if _portrait else null
+	action.expand_icon = true
+	action.add_theme_constant_override("icon_max_width", _phone_font(20) if _portrait else 0)
 	action.add_theme_stylebox_override("disabled", DetailStyle.inset(_s(16), _s(8), _s(36), Color("d6d3cd")))
 	action.add_theme_color_override("font_disabled_color", Color("898b90"))
 	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -630,7 +862,7 @@ func _choice(parent: VBoxContainer, section: String, key: String,
 			var stack := VBoxContainer.new()
 			stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			stack.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			stack.add_theme_constant_override("separation", roundi(_s(3)))
+			stack.add_theme_constant_override("separation", 0 if _compact_touch_rows() else roundi(_s(3)))
 			row.add_child(stack)
 			caption.reparent(stack)
 			stack.add_child(backing)
@@ -648,6 +880,9 @@ func _choice(parent: VBoxContainer, section: String, key: String,
 		for item: Array in choices:
 			var button := _button(String(item[1]) if key == "msaa" else String(item[1]).to_upper(), item[0] == current, 25 if _portrait else 20, (58 if section == "display" else 66) if _portrait else 58)
 			button.name = "Choice_%s" % str(item[0])
+			if _portrait:
+				button.add_theme_font_size_override("font_size", _phone_font(14))
+				button.custom_minimum_size.y = maxf(44.0, _phone_font(26))
 			button.custom_minimum_size.x = _s((112 if _portrait else 68) if section == "accessibility" else 62)
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			button.toggle_mode = true
@@ -666,7 +901,7 @@ func _choice(parent: VBoxContainer, section: String, key: String,
 	picker.name = "Settings_%s_%s" % [section, key]
 	picker.custom_minimum_size = Vector2(_s(330 if _portrait else 184), _s(76 if _portrait else 62))
 	picker.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ExpeditionMenuStyle.style_button(picker, false, _font(28 if _portrait else 24))
+	ExpeditionMenuStyle.style_button(picker, false, _phone_font(14) if _portrait else _font(24))
 	for state: String in ["normal", "hover", "pressed"]:
 		picker.add_theme_stylebox_override(state, DetailStyle.inset(_s(20), _s(8), _s(20)))
 	picker.add_theme_icon_override("arrow", UITheme.make_icon('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="m4 8 8 8 8-8" fill="none" stroke="#09213f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'))
@@ -710,7 +945,12 @@ func _slider(parent: VBoxContainer, section: String, key: String,
 	row.add_child(slider)
 	var readout := _label("%d%%" % roundi(slider.value * 100.0), 29 if _portrait or section == "audio" else 22)
 	readout.name = "SettingsValue_%s_%s" % [section, key]
-	readout.custom_minimum_size.x = _s(84 if _portrait or section == "audio" else 54)
+	if _portrait:
+		readout.add_theme_font_size_override("font_size", _phone_font(14))
+		readout.add_theme_color_override("font_color", ROLE_BLUE)
+	readout.autowrap_mode = TextServer.AUTOWRAP_OFF
+	readout.custom_minimum_size.x = maxf(_s(84 if _portrait or section == "audio" else 54), ceilf(readout.get_theme_font("font").get_string_size(
+		"%d%%" % roundi(maximum * 100.0), HORIZONTAL_ALIGNMENT_LEFT, -1, readout.get_theme_font_size("font_size")).x) + (_phone_font(4) if _portrait else _s(4)))
 	readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	readout.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(readout)
@@ -751,7 +991,7 @@ func _setting_icon(key: String) -> Texture2D:
 		"chevron": '<path d="m22 10 22 22-22 22" fill="none" stroke="#173c60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
 		"privacy": '<path d="M13 3h28l12 12v46H13Z"/><path d="M41 3v13h12M23 28h20M23 38h20M23 48h16" stroke="#faf7ef" stroke-width="4" fill="none"/>',
 		"steps": '<path d="M5 56V42h14V29h14V16h14V3h14v25H47v13H33v15Z"/>',
-		"colorblind": '<path d="M32 4C-5 4-7 60 29 60c12 0 9-9 6-15-3-7 4-10 12-9C65 36 66 4 32 4Z"/><g fill="#faf7ef"><circle cx="15" cy="29" r="5"/><circle cx="22" cy="15" r="5"/><circle cx="39" cy="14" r="5"/><circle cx="49" cy="26" r="5"/></g>', 
+		"colorblind": '<path d="M32 4C-5 4-7 60 29 60c12 0 9-9 6-15-3-7 4-10 12-9C65 36 66 4 32 4Z"/><g fill="#faf7ef"><circle cx="15" cy="29" r="5"/><circle cx="22" cy="15" r="5"/><circle cx="39" cy="14" r="5"/><circle cx="49" cy="26" r="5"/></g>',
 		"trash": '<path d="M13 19h38l-3 41H16zM8 10h48v6H8zm16-8h16v8H24z"/><path d="M24 27v24m16-24v24" stroke="#faf7ef" stroke-width="4" stroke-linecap="round"/>',
 		"pause": '<circle cx="32" cy="32" r="27"/><path d="M22 17h7v30h-7zm13 0h7v30h-7z" fill="#faf7ef"/>',
 		"corners": '<path d="M7 23V7h16M41 7h16v16M57 41v16H41M23 57H7V41" fill="none" stroke="#173c60" stroke-width="6" stroke-linecap="round"/>',
@@ -782,7 +1022,7 @@ func _setting_icon(key: String) -> Texture2D:
 
 func _setting_row(parent: VBoxContainer, label_text: String, icon: String = "") -> HBoxContainer:
 	var panel := ExpeditionMenuStyle.panel(parent)
-	panel.add_theme_stylebox_override("panel", DetailStyle.inset(_s(34 if _portrait else 22), _s(1 if _compact_touch_rows() else 6), _s(30)))
+	panel.add_theme_stylebox_override("panel", DetailStyle.inset(_s(34 if _portrait else 22), _s(0 if _compact_touch_rows() else 6), _s(30)))
 	panel.custom_minimum_size.y = _s(
 		(130 if _portrait else 87) if _active == "audio" else
 		((112 if _portrait else 75) if _active == "display" else
@@ -800,6 +1040,7 @@ func _setting_row(parent: VBoxContainer, label_text: String, icon: String = "") 
 		row.add_child(picture)
 	var title := _label(label_text, 32 if _portrait else (28 if _active in ["audio", "display"] else 23))
 	title.name = "SettingTitle"
+	if _portrait: title.add_theme_font_size_override("font_size", _phone_font(16))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -808,6 +1049,9 @@ func _setting_row(parent: VBoxContainer, label_text: String, icon: String = "") 
 
 
 func _fit_setting_caption(label: Label, preferred: int, minimum: int) -> void:
+	if _portrait:
+		label.add_theme_font_size_override("font_size", _phone_font(16))
+		return
 	var resize := func() -> void:
 		var points := _font(preferred)
 		var floor_size := _font(minimum)
@@ -820,7 +1064,12 @@ func _fit_setting_caption(label: Label, preferred: int, minimum: int) -> void:
 
 func _style_segment(button: Button) -> void:
 	var selected := button.button_pressed
-	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+	# Button minimum size includes its disabled skin too. The inherited skin
+	# has unscaled12px vertical margins; use the same compact segment inset
+	# in every state so an unseen skin cannot inflate the entire option row.
+	var states: Array[String] = ["normal", "hover", "pressed", "hover_pressed"]
+	if _portrait: states.append("disabled")
+	for state: String in states:
 		var box := DetailStyle.inset(_s(6), _s(6), _s(18), Color("ff5142") if selected else Color("faf7ef"))
 		box.border_color = Color("ff9c8f") if selected else Color("ffffff")
 		box.shadow_size = 1.0
@@ -835,6 +1084,12 @@ func _style_segment(button: Button) -> void:
 		button.add_theme_stylebox_override(state, box)
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color.WHITE if selected else ExpeditionMenuStyle.INK)
+
+
+func _phone_action(button: Button, font_pixels: int = 20) -> void:
+	if not _portrait: return
+	button.add_theme_font_size_override("font_size", _phone_font(font_pixels))
+	button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, _phone_font(48))
 
 
 func _button(text: String, primary: bool, font_size: int, height: float) -> Button:
@@ -863,9 +1118,11 @@ func _s(value: float) -> float:
 
 
 func _compact_touch_rows() -> bool:
-	# At small phone widths, fixed 44px targets consume proportionally more
-	# space. Spend less on decoration/gutters, never shrink the touch targets.
-	return _portrait and _scale < 0.65 and _active in ["accessibility", "display"]
+	# Phone typography uses physical-output roles at every logical resolution.
+	# Keep dense-card padding compact at941/800 as well as444; a logical-width
+	# cutoff otherwise adds whitespace while the physical viewport is the same.
+	# Button targets, font floors, inner text padding and safe bounds stay intact.
+	return _portrait and _active in ["accessibility", "display"]
 
 
 func get_navigation_state() -> Dictionary:
@@ -922,6 +1179,10 @@ func _back() -> void:
 		on_back.call()
 	else:
 		SceneRouter.go_back()
+
+
+func _phone_font(pixels: float) -> int:
+	return ceili(pixels * get_viewport_rect().size.x / 360.0)
 
 
 func _font(size: int) -> int:

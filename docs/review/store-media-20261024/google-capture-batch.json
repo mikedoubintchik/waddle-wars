@@ -1,0 +1,22 @@
+[
+  {
+    "device": "google-phone",
+    "screen": "menu",
+    "exit": 0
+  },
+  {
+    "device": "google-phone",
+    "screen": "customize",
+    "exit": 0
+  },
+  {
+    "device": "google-phone",
+    "screen": "missions",
+    "exit": 0
+  },
+  {
+    "device": "google-phone",
+    "screen": "gameplay",
+    "exit": 0
+  }
+]

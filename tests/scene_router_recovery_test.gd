@@ -26,6 +26,8 @@ class RouterProbe:
 	extends "res://scripts/utilities/scene_router.gd"
 
 	var clock_msec: int = 1000
+	var hidden_msec: int = 0
+	var use_native_loading_clock: bool = false
 	var requested_paths: Array[String] = []
 	var immediate_paths: Array[String] = []
 	var record_requests_only: bool = true
@@ -77,6 +79,11 @@ class RouterProbe:
 
 	func _now_msec() -> int:
 		return clock_msec
+
+	func _suspended_loading_msec() -> int:
+		if use_native_loading_clock:
+			return super._suspended_loading_msec()
+		return hidden_msec
 
 	func _ensure_loading_presentation() -> void:
 		pass
@@ -216,10 +223,14 @@ func _run() -> void:
 	await _test_draws_do_not_replace_deadline()
 	await _test_clear_draw_boundary()
 	if contract:
+		_test_hidden_loading_budget()
+		_test_native_loading_clock()
 		_test_recovery_signal_boundary()
 		await _test_watchdog_precedes_warmup_submission()
 		await _test_no_draw_deadline()
 		_test_completed_work_extends_watchdog()
+		_test_runner_setup_progress()
+		_test_runner_final_render_progress()
 		await _test_request_deadline_without_manual_arm()
 		await _test_inflight_job_retry()
 		await _test_late_abandoned_job()
@@ -307,6 +318,118 @@ func _test_completed_work_extends_watchdog() -> void:
 	probe._poll_loading_watchdog()
 	_check("stalled_work_still_recovers", _recovering(probe))
 	_dispose(probe)
+
+
+func _test_runner_setup_progress() -> void:
+	var original_scene := get_tree().current_scene
+	var runner := InertRunner.new()
+	get_tree().root.add_child(runner)
+	get_tree().current_scene = runner
+	var probe := _new_probe()
+	probe._scene_swapped = true
+	probe._start_loading_deadline()
+	probe._refresh_loading_progress()
+	var first_deadline := probe._loading_deadline_msec
+	_check("new_runner_has_no_completed_setup_stages", runner.completed_setup_stages == 0)
+	probe.clock_msec += 11000
+	runner.completed_setup_stages = 1
+	probe._refresh_loading_progress()
+	var advanced_deadline := probe._loading_deadline_msec
+	_check("real_runner_setup_completion_renews_inactivity_budget",
+		advanced_deadline == probe.clock_msec + SceneRouter.WARMUP_TIMEOUT_MSEC
+		and advanced_deadline > first_deadline)
+	probe.clock_msec = first_deadline
+	probe._process(0.0)
+	_check("advancing_runner_survives_original_deadline", not _recovering(probe))
+	_check("runner_frames_without_new_completion_do_not_renew_budget",
+		probe._loading_deadline_msec == advanced_deadline)
+	probe.clock_msec = advanced_deadline
+	probe._process(0.0)
+	_check("stalled_runner_still_recovers_at_thirty_second_deadline", _recovering(probe))
+	runner.completed_setup_stages = 2
+	probe._process(0.0)
+	_check("late_setup_completion_cannot_revive_recovery",
+		_recovering(probe) and probe._loading_deadline_msec == -1)
+	_dispose(probe)
+
+	# Continued real stage completion must still stop at the unchanged hard cap.
+	runner.completed_setup_stages = 0
+	probe = _new_probe()
+	probe._scene_swapped = true
+	probe._start_loading_deadline()
+	probe._refresh_loading_progress()
+	var started := probe._loading_started_msec
+	for completed: int in range(1, 7):
+		probe.clock_msec = started + completed * 19000
+		runner.completed_setup_stages = completed
+		probe._process(0.0)
+	_check("completed_setup_stages_cannot_extend_absolute_budget",
+		probe._loading_deadline_msec == started + SceneRouter.WARMUP_MAX_TOTAL_MSEC
+		and not _recovering(probe))
+	probe.clock_msec = started + SceneRouter.WARMUP_MAX_TOTAL_MSEC
+	runner.completed_setup_stages = 7
+	probe._process(0.0)
+	_check("new_completion_at_absolute_deadline_still_recovers", _recovering(probe))
+	_dispose(probe)
+	get_tree().current_scene = original_scene
+	runner.free()
+	get_tree().paused = false
+
+
+func _test_runner_final_render_progress() -> void:
+	# Completed final passes are real work after the geometry helper is gone.
+	# Clock advancement alone cannot renew a deadline; no rendered timing claim.
+	var original_scene := get_tree().current_scene
+	var runner := InertRunner.new()
+	get_tree().root.add_child(runner)
+	get_tree().current_scene = runner
+	runner.completed_setup_stages = 7
+	var probe := _new_probe()
+	probe._scene_swapped = true
+	probe._start_loading_deadline()
+	probe._refresh_loading_progress()
+	var started := probe._loading_started_msec
+	for completed: int in range(8, 12):
+		# A blocking final draw can finish after the old inactivity boundary.
+		# Observe that new completion before polling, within the absolute cap.
+		probe.clock_msec += 31000 if completed == 11 else 18000
+		runner.completed_setup_stages = completed
+		# Final draw completion resumes _ready before the next router process.
+		# The last milestone must remain observable after readiness changes.
+		runner.build_finished = completed == 11
+		probe._process(0.0)
+		_check("final_render_stage_%d_renews_on_completion" % completed,
+			probe._loading_deadline_msec == probe.clock_msec + SceneRouter.WARMUP_TIMEOUT_MSEC
+			and not _recovering(probe))
+		var deadline := probe._loading_deadline_msec
+		probe._process(1.0)
+		_check("final_render_stage_%d_frames_cannot_renew" % completed,
+			probe._loading_deadline_msec == deadline)
+	_check("completed_final_passes_keep_original_absolute_budget",
+		probe._loading_deadline_msec <= started + SceneRouter.WARMUP_MAX_TOTAL_MSEC)
+	probe.clock_msec = probe._loading_deadline_msec
+	probe._process(0.0)
+	_check("stalled_final_presentation_still_recovers", _recovering(probe))
+	runner.completed_setup_stages += 1
+	probe._process(0.0)
+	_check("completed_final_pass_cannot_revive_latched_recovery",
+		_recovering(probe) and probe._loading_deadline_msec == -1)
+	_dispose(probe)
+	probe = _new_probe()
+	probe._scene_swapped = true
+	probe._start_loading_deadline()
+	runner.completed_setup_stages = 10
+	runner.build_finished = false
+	probe._refresh_loading_progress()
+	probe.clock_msec = probe._loading_started_msec + SceneRouter.WARMUP_MAX_TOTAL_MSEC
+	runner.completed_setup_stages = 11
+	runner.build_finished = true
+	probe._process(0.0)
+	_check("final_draw_readiness_cannot_bypass_absolute_budget", _recovering(probe))
+	_dispose(probe)
+	get_tree().current_scene = original_scene
+	runner.free()
+	get_tree().paused = false
 
 
 func _test_recovery_signal_boundary() -> void:
@@ -472,6 +595,80 @@ func _test_clear_draw_boundary() -> void:
 	probe._finish_presentation()
 	_check("finished_presentation_emits_no_duplicate_finish",
 		_lifecycle_names(probe) == ["loading_finished"])
+	_dispose(probe)
+
+
+func _test_hidden_loading_budget() -> void:
+	# Browser event accounting supplies hidden time even when no engine callback
+	# happened between hide and show. This is deliberately longer than both caps.
+	var probe := _new_probe()
+	probe._start_loading_deadline()
+	var serial := probe._transition_serial
+	var deadline := probe._loading_deadline_msec
+	probe.clock_msec += 5000
+	probe.clock_msec += 131000
+	probe.hidden_msec += 131000
+	probe._process(0.0)
+	_check("hidden_131s_without_engine_callbacks_preserves_attempt_and_budget",
+		not _recovering(probe) and probe._transition_serial == serial
+		and probe._loading_deadline_msec == deadline and _covered(probe))
+	# Process callbacks may also continue while drawing is suspended.
+	for interval: int in range(3):
+		probe.clock_msec += 60000
+		probe.hidden_msec += 60000
+		probe._process(0.0)
+	_check("hidden_process_callbacks_do_not_consume_visible_loading_budget",
+		not _recovering(probe) and probe._transition_serial == serial
+		and probe._loading_deadline_msec == deadline)
+	probe.clock_msec += 24999
+	probe._process(0.0)
+	_check("resumed_visible_budget_does_not_expire_early", not _recovering(probe))
+	probe.clock_msec += 1
+	probe._process(0.0)
+	_check("resumed_visible_stall_expires_at_remaining_deadline", _recovering(probe))
+	_dispose(probe)
+
+	probe = _new_probe()
+	probe._start_loading_deadline()
+	var started := probe._loading_started_msec
+	probe.clock_msec += 131000
+	probe.hidden_msec += 131000
+	for completed: int in range(1, 7):
+		probe.clock_msec = started + probe.hidden_msec + completed * 19000
+		probe._note_loading_work("visible_stage:%d" % completed)
+		probe._process(0.0)
+	_check("hidden_time_excluded_from_advancing_work_absolute_cap",
+		not _recovering(probe)
+		and probe._loading_deadline_msec == started + SceneRouter.WARMUP_MAX_TOTAL_MSEC)
+	probe.clock_msec = started + probe.hidden_msec + SceneRouter.WARMUP_MAX_TOTAL_MSEC
+	probe._note_loading_work("visible_stage:final")
+	probe._process(0.0)
+	_check("advancing_work_still_expires_at_120_visible_seconds", _recovering(probe))
+	_dispose(probe)
+
+
+func _test_native_loading_clock() -> void:
+	var probe := _new_probe()
+	probe.use_native_loading_clock = true
+	probe._start_loading_deadline()
+	probe.clock_msec += 5000
+	var before := probe._loading_now_msec()
+	probe._notification(NOTIFICATION_APPLICATION_PAUSED)
+	probe.clock_msec += 60000
+	probe._notification(NOTIFICATION_APPLICATION_PAUSED)
+	probe.clock_msec += 71000
+	_check("native_pending_pause_excluded_without_resume_or_process",
+		probe._loading_now_msec() == before)
+	probe._process(0.0)
+	_check("native_paused_process_does_not_trigger_recovery", not _recovering(probe))
+	probe._notification(NOTIFICATION_APPLICATION_RESUMED)
+	probe._notification(NOTIFICATION_APPLICATION_RESUMED)
+	_check("native_duplicate_pause_resume_counts_hidden_interval_once",
+		probe._loading_now_msec() == before
+		and probe._native_loading_paused_msec == 131000)
+	probe.clock_msec += 25000
+	probe._process(0.0)
+	_check("native_resume_retains_only_remaining_visible_budget", _recovering(probe))
 	_dispose(probe)
 
 

@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-10-25T01:29:41.134968+00:00",
+  "builds": [
+    "native-android-49-35e556b1fe6e",
+    "native-ios-49-35e556b1fe6e"
+  ],
+  "query": "SELECT platform, build, consent, event, COUNT(*) AS count FROM analytics_events WHERE build IN (?,?) GROUP BY platform, build, consent, event",
+  "results": []
+}

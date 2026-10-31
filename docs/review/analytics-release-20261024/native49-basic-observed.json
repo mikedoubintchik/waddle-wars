@@ -1,0 +1,44 @@
+{
+  "observed_utc": "2026-10-25T01:43:03.352764+00:00",
+  "events": [
+    {
+      "event_id": "b44ee0de3a8f31f6980b4dc793cc2463",
+      "received_at": "2026-10-25T01:42:23.323Z",
+      "event": "session_start",
+      "session_id": "28dc3bd1d8c5d99ddaa47c444e579548",
+      "install_id": null,
+      "consent": "anonymous",
+      "platform": "ios",
+      "build": "native-ios-49-35e556b1fe6e",
+      "run_id": null,
+      "duration_ms": null,
+      "reason": null
+    },
+    {
+      "event_id": "418f61723ff688b35cb24c99f3b503bf",
+      "received_at": "2026-10-25T01:42:23.643Z",
+      "event": "app_open",
+      "session_id": "28dc3bd1d8c5d99ddaa47c444e579548",
+      "install_id": null,
+      "consent": "anonymous",
+      "platform": "ios",
+      "build": "native-ios-49-35e556b1fe6e",
+      "run_id": null,
+      "duration_ms": null,
+      "reason": null
+    },
+    {
+      "event_id": "8862aa1f3df4de196bcdb4edcfcee595",
+      "received_at": "2026-10-25T01:42:23.971Z",
+      "event": "menu_ready",
+      "session_id": "28dc3bd1d8c5d99ddaa47c444e579548",
+      "install_id": null,
+      "consent": "anonymous",
+      "platform": "ios",
+      "build": "native-ios-49-35e556b1fe6e",
+      "run_id": null,
+      "duration_ms": null,
+      "reason": null
+    }
+  ]
+}

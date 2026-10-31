@@ -1,0 +1,14 @@
+{
+  "state": "failed",
+  "cases": [
+    {
+      "failure": "Command '['godot', '--headless', '--audio-driver', 'Dummy', '--path', '/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-guest-focused-pd2dr4c_', 'res://tests/guest_leaderboard_test.tscn']' timed out after 35 seconds"
+    }
+  ],
+  "seconds": 35.633,
+  "method": "isolated copy-on-write runtime/test snapshot; retained canonical imported assets; real scene execution; no owner userdata; no fresh asset import repetition",
+  "tmp_removed": true,
+  "fixture_user_removed": true,
+  "free_bytes_before": 13538213888,
+  "free_bytes_after": 13534724096
+}

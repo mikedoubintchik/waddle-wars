@@ -1,0 +1,141 @@
+{
+  "assignment": "WW-ANALYTICS-WEB-LIVE-PRESERVATION r1",
+  "completed_at": "2026-10-24T19:38:28.321217+00:00",
+  "status": "local_preservation_complete_web_backend_prepared_not_deployed",
+  "scope": [
+    "web-host/src/worker.js",
+    "web-host/src/worker.test.mjs"
+  ],
+  "changes": [
+    "Restored exact deployed SVG MIME mapping.",
+    "Restored exact deployed immutable cache rule only for root app-store-badge-[8lowerhex].svg.",
+    "Extended existing static-host test for SVG MIME, hashed badge cache, plain/near-match/nested revalidation and304responses."
+  ],
+  "runtime_before_sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+  "sources": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/src/worker.js",
+      "sha256": "4a672126a254fb59dbcef09eec092a0b6702c6fed934d60d07c071679ea050f2",
+      "bytes": 11556
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/src/worker.test.mjs",
+      "sha256": "8584352490077710ba340a7e3f57d69971fbe14a7f3f08e36dcb31c96c20ab57",
+      "bytes": 9428
+    }
+  ],
+  "exact_runtime_diff": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-live-preservation.patch",
+    "sha256": "971ff6ba2b0234b8eec6568cf8ee82736a6ea53ed08b86e90ab60f29a9e19955",
+    "bytes": 855
+  },
+  "live_web_source": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-worker.js",
+    "sha256": "8b1a8399c121c1aac449fc1ecaa386986ef4e964273bdb1e414cc36d512a6513",
+    "bytes": 20394
+  },
+  "preservation_proof": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-preservation-comparison.json",
+    "sha256": "09e26a3670ccd75d26b1acfd0299baf86f994bb2518aa81ea3ba3127e3f29b6f",
+    "bytes": 2300
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "web-host/src/worker.test.mjs",
+        "web-host/src/monitoring.test.mjs"
+      ],
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-static-tests.log",
+        "sha256": "e7d3d59fa3122a132cdf250185b2897840630db504d767b6cd37be6b586b027d",
+        "bytes": 3944
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "web-host/src/worker.js",
+        "web-host/src/worker.test.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/wrangler/bin/wrangler.js",
+        "deploy",
+        "--dry-run",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.dry-run.jsonc",
+        "--outdir",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle-dry-run.log",
+        "sha256": "a2e6625dd20a8c3eb15cc8bcdce3377f22469f5d166755d821a3fb22e7737b51",
+        "bytes": 1871
+      },
+      "no_resources_or_deployment": true
+    }
+  ],
+  "bundle": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/README.md",
+      "sha256": "360bc0213d4bcc8bbde86266917f71bdd4cd7f51f3b91417a18d15cdfd64b74d",
+      "bytes": 134
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js",
+      "sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+      "bytes": 23977
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js.map",
+      "sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+      "bytes": 45397
+    }
+  ],
+  "analytics_D1_retests": "Not repeated: analytics handler/migration unchanged. Prior52accepted checks remain coordinator evidence.",
+  "deployment_scope": "Only Web worker; live leaderboard unchanged. Future leaderboard source preservation blocker retained in cron-audit.json.",
+  "config_plan": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/backend-config-plan.json",
+    "sha256": "dcdd67bc36b725f7aa12624e62c49dd46fcccf5956b2cc9a8ad272339eee53cb",
+    "bytes": 18792
+  },
+  "scope_audit": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/cron-audit.json",
+    "sha256": "41e0cdac7834ebabbc406b9f30b6a151692470c0e6565685be1e1037b22faff4",
+    "bytes": 21263
+  },
+  "namespace_and_inherit_preflight": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/namespace-and-inheritance-readiness.json",
+    "sha256": "a24f014ca98777c076787501858a7d1566f048a9d3785439c0b000f0fda820b8",
+    "bytes": 4424
+  },
+  "upload_request": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-upload-request.json",
+    "sha256": "134c8ab297d2763302defb129b05708895547fc971cb7315e2c0882b708f5129",
+    "bytes": 3584
+  },
+  "cleanup": {
+    "before_free_bytes": 19294720000,
+    "after_free_bytes": 16915976192,
+    "inspected_paths": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle"
+    ],
+    "current_outputs_retained": true,
+    "useful_fallback": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-worker.js",
+    "superseded_batch_outputs": [],
+    "deleted_bytes": 0,
+    "reason": "Single current small bundle and source map are referenced by final upload request. No previous bundle/duplicate restore or disposable engine intermediates created. Existing shared QA restore/warm caches unchanged. Free-space difference includes other concurrent work."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "approved_ready_to_publish_but_mixed_queue",
+  "checked_at_utc": "2026-10-25T07:23:15.335390+00:00",
+  "source": "Fresh signed-in Google Play Console Publishing overview, Waddle Wars app 4974838896609027403",
+  "managed_publishing": "on",
+  "data_safety": "Approved and listed under Changes ready to publish; Complete Data safety questionnaire",
+  "queue_total_changes": 5,
+  "other_approved_queued_changes": [
+    "Store listing short description",
+    "Store listing full description",
+    "Store listing Phone screenshots",
+    "Store listing Video"
+  ],
+  "available_action": "Publish 5 changes",
+  "data_safety_more_actions": "View change only; no per-item Publish",
+  "action_taken": "none",
+  "reason": "Owner authorized analytics disclosures, but all-five publication would also publish four store-listing changes under separate review/publication boundary. Moving the four changes out of the ready queue would itself alter review-queue state.",
+  "precise_unblock": "Owner authorizes publishing all five queued changes, or authorizes moving the four listing changes to Changes not yet sent for review and publishing only Data safety.",
+  "official_managed_publishing_help": "https://support.google.com/googleplay/android-developer/answer/9859654"
+}

@@ -1,7 +1,9 @@
+import { recordCommerceOutcome } from './commerce_analytics.mjs';
 import { PRODUCTS, DISCLOSURE, productById } from './commerce_catalog.mjs';
 import { handleNativeAuth } from './commerce_native_auth.mjs';
 import { handleNativeNotification } from './commerce_notifications.mjs';
 import { isSubjectRetired, requireActiveSubject } from './account_lifecycle.mjs';
+import { revenueCatPublicConfig, reconcileRevenueCat, revenueCatProductIds } from './commerce_revenuecat.mjs';
 import { CommerceError, accountBinding, boundedText, stripeConfig, stripeRequest,
   validateStripePrice, verifyStripeSignature, verifyApplePurchase, verifyGooglePurchase } from './commerce_providers.mjs';
 
@@ -52,7 +54,9 @@ async function entitlements(env, userId) {
   const rows = await env.DB.prepare(
     'SELECT DISTINCT product_id FROM commerce_purchases WHERE user_id = ?1 AND state = \'active\'',
   ).bind(userId).all();
-  const productIds = rows.results.map((row) => row.product_id).filter((id) => productById(id)).sort();
+  const revenueCatIds = await revenueCatProductIds(env, userId);
+  const productIds = [...new Set([...rows.results.map((row) => row.product_id), ...revenueCatIds])]
+    .filter((id) => productById(id)).sort();
   const cosmeticIds = [...new Set(productIds.flatMap((id) => productById(id).cosmetics))].sort();
   await requireActiveSubject(env, userId);
   return { product_ids: productIds, cosmetic_ids: cosmeticIds, verified_at: new Date().toISOString() };
@@ -209,6 +213,7 @@ export async function persistNativePurchase(env, purchase, { appleRefundReversal
   }
   if (linked.state === 'active' && purchase.acknowledge) await purchase.acknowledge();
   if (await isSubjectRetired(env, purchase.user_id)) return 'retired';
+  await recordCommerceOutcome(env, purchase.provider, purchase.transaction_id, linked.product_id, linked.state);
   return linked.state;
 }
 
@@ -252,11 +257,13 @@ async function grantStripeSession(env, event, fetcher) {
       FROM commerce_checkouts WHERE request_id = ?1
       ON CONFLICT(provider, transaction_id) DO NOTHING`).bind(order.request_id),
   ]);
+  await recordCommerceOutcome(env, 'stripe', session.id, product.id, 'active', session.amount_total, session.currency.toUpperCase());
 }
 
 async function updateStripeRefundOrDispute(env, event, fetcher) {
   let paymentIntent;
   let state;
+  let refundAmount = null, refundCurrency = null;
   if (event.type === 'charge.refunded') {
     const chargeId = event.data?.object?.id;
     if (!/^ch_[A-Za-z0-9]+$/.test(chargeId || '')) throw new CommerceError('invalid_event');
@@ -264,6 +271,9 @@ async function updateStripeRefundOrDispute(env, event, fetcher) {
     if (!charge.refunded || charge.amount_refunded < charge.amount) return; // Partial support refunds keep the bundle.
     paymentIntent = charge.payment_intent;
     state = 'refunded';
+    if (Number.isSafeInteger(charge.amount_refunded) && typeof charge.currency === 'string' && /^[a-z]{3}$/.test(charge.currency)) {
+      refundAmount = charge.amount_refunded; refundCurrency = charge.currency.toUpperCase();
+    }
   } else {
     const disputeId = event.data?.object?.id;
     if (!/^dp_[A-Za-z0-9]+$/.test(disputeId || '')) throw new CommerceError('invalid_event');
@@ -290,6 +300,9 @@ async function updateStripeRefundOrDispute(env, event, fetcher) {
       updated_at = datetime('now') WHERE provider = 'stripe' AND payment_reference = ?1`)
       .bind(paymentIntent, state),
   ]);
+  if (state === 'refunded' && order.stripe_session_id) {
+    await recordCommerceOutcome(env, 'stripe', order.stripe_session_id, order.product_id, 'refunded', refundAmount, refundCurrency);
+  }
 }
 
 async function stripeWebhook(env, request, fetcher) {
@@ -338,6 +351,15 @@ export async function handleCommerce(request, env, authenticate, { fetcher = fet
     const claims = await authenticate(env, request);
     if (!claims || typeof claims.sub !== 'string' || !claims.sub) throw new CommerceError('unauthorized', 401);
     await requireActiveSubject(env, claims.sub);
+    if (path === `${ROOT}/revenuecat/config` && request.method === 'GET') {
+      const platforms = new URL(request.url).searchParams.getAll('platform');
+      if (platforms.length !== 1) throw new CommerceError('invalid_platform');
+      return json(env, request, revenueCatPublicConfig(env, claims.sub, platforms[0]));
+    }
+    if (path === `${ROOT}/revenuecat/reconcile` && request.method === 'POST') {
+      await reconcileRevenueCat(env, claims.sub, await bodyJson(request), { fetcher });
+      return json(env, request, { ...(await entitlements(env, claims.sub)), provider: 'revenuecat', mode: env.COMMERCE_MODE });
+    }
     if (path === `${ROOT}/catalog` && request.method === 'GET') {
       return json(env, request, { version: 1, products: PRODUCTS, disclosure: DISCLOSURE,
         mode: env.COMMERCE_MODE,

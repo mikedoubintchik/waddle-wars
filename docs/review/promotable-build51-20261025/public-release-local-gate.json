@@ -1,0 +1,26 @@
+{
+  "release_request": "owner: ok, release",
+  "version": "1.1.0",
+  "build": 51,
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "android_aab_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "ios_ipa_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "production_distribution_guard": "passed both",
+  "reused_local_checks": {
+    "release_tooling": "710/710 passed",
+    "online_auth": "103/103 passed",
+    "settings_layout": "1493/1493 passed",
+    "staging_live": "7 passed",
+    "gallery": "67 pages/134 views/0 pending; 44 fresh desktop/mobile frames"
+  },
+  "source_changed_since_internal_delivery": false,
+  "gaps": [
+    "No fresh iPhone install/playthrough; prior account and iOS provider evidence is dated and source-bound.",
+    "Apple App Review acceptance external."
+  ],
+  "target": [
+    "Google Play production",
+    "Apple App Store version 1.1.0 review"
+  ],
+  "utc": "2026-10-25T14:53:53.370654+00:00"
+}

@@ -86,6 +86,9 @@ var _profile: LayoutProfile = null
 
 
 func _ready() -> void:
+	if not GameConfig.race_content_allowed():
+		SceneRouter.go_to.call_deferred(Game.SCENE_MAIN_MENU)
+		return
 	ExpeditionMenuStyle.add_backdrop(self, "race_results")
 	UITheme.apply_ui_scale(self)
 	_profile = LayoutProfile.for_viewport(get_viewport())

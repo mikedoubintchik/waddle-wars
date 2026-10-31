@@ -1,0 +1,56 @@
+{
+  "assignment": "WW-GUEST-BACKEND r2",
+  "status": "passed",
+  "source_sha256": {
+    "leaderboard/src/worker.js": "96d6334842e7f1abcf274a2675ffdc343a6a98f44d2ae03b3e7788beecebed0d",
+    "leaderboard/src/guest_leaderboard.mjs": "f053f6d62e843aabe6fcd1a689a43efd0de9d9ab4cb170a0fe4a82326f6e6c2b",
+    "leaderboard/schema.sql": "fdd965e37ea52f5029c2a2e2967fe46ee15eea07cd6ce171d64ee7e1de489913",
+    "leaderboard/migrations/0010_guest_leaderboard.sql": "ff14f498e251d68373bbc3c2073fe8114ab3e657f074ee024cd879dfbe0a7d80"
+  },
+  "bundled_worker_sha256": "350b98e946f65ef5b680a2b79b2037c48177b9d9ff81e4fffc96d27b720f8461",
+  "runtime": "Cached Miniflare/workerd; two ephemeral local D1 databases",
+  "rate_limit": {
+    "limit": 60,
+    "period": 60,
+    "namespaces": [
+      "11990001",
+      "11990002"
+    ],
+    "local_only": true
+  },
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "two isolated D1 databases, repeatable migration and real 60/60 rate-limit bindings",
+    "real guest registration: CSPRNG credential, generated name, stored SHA256, no-store",
+    "score submission ignores name override and preserves personal best",
+    "shared board and guest ownership without credential/identifier disclosure",
+    "staging credential rejected in isolated production; independent registration and score work",
+    "guest remains Waddle-Run-only and cannot access private profile/cloud routes",
+    "guest deletion removes credential/scores, rejects resurrection, preserves other environment",
+    "concurrent real-D1 score/delete leaves no resurrected score or guest"
+  ],
+  "failure": null,
+  "elapsed_seconds": 3.126,
+  "outbound_attempts": 0,
+  "production_requests": 0,
+  "production_writes": 0,
+  "cleanup": "Both local workerd instances disposed; no persistent D1 or bundled output requested",
+  "limitations": [
+    "Local rate-limit binding exercised; not production configuration or threshold-load proof",
+    "Concurrent race observed once; deterministic deleted-between-auth-and-write coverage remains in Node suite"
+  ],
+  "setup_attempts": [
+    {
+      "result": "constructor_validation_rejected_before_runtime_start",
+      "elapsed_seconds": 0.055,
+      "reason": "Cached Miniflare5 requires workers configuration; legacy top-level options rejected.",
+      "correction": "Used cached official convertV4MiniflareOptions adapter; disabled telemetry and CF metadata fetch; no backend source changes."
+    },
+    {
+      "result": "passed",
+      "elapsed_seconds": 3.126
+    }
+  ]
+}

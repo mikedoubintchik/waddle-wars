@@ -1,0 +1,104 @@
+{
+  "assignment_id": "WW-ANALYTICS-REMAINING-FAILURES",
+  "revision": "r1",
+  "status": "classified_read_only",
+  "at_utc": "2026-10-24T19:29:43.437367+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "observed_files_sha256": {
+    "docs/review/analytics-release-20261024/full-native-tests.log": "a847ae36419d6ac96ce5ef45dd0a88a75f9b4a0f874f9e6dd30ba72986442dd7",
+    "tests/founder_candidate_test.gd": "9542aa366fbbd8561056ce86d47df9a974ccf5bb4ed91764185dda38ecdfa33a",
+    "tests/founder_candidate_browser_test.gd": "bbcc1d464eedfafaa0227a6c031b5b157dd2e8714341aca73c9d3526e751ddde",
+    "tools/qa/founder_candidate.gd": "b59daf2810a34c2f489def4168bfa03ff8823220a783cd6497be5698c60bb325",
+    "art_src/commerce/founder_candidate_v1.json": "9fe598921414a50e31b4173e2456d8dcf8f8b27b0d9e3873267cb97741ede418",
+    "scripts/characters/reviewed_penguin_variants.gd": "8ff3630fd82f1444f1de6ae2975baa74591ce98c2400fd0b4f4ccfb938ecb903",
+    "scripts/characters/penguin_visual.gd": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca",
+    "scripts/runner/runner_player.gd": "9cc933bba8bc4bd5f7f36e9d144c3fbbddd1b049d83c2fecb4c3f5a7494ec341",
+    "scripts/runner/runner_game.gd": "baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3",
+    "scripts/ui/customize_premium.gd": "9aba30065bc56c91fee7f3bc85e5649f2b237a08f41e123b606e8d52db1a53c1",
+    "scripts/ui/main_menu_premium.gd": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+    "scripts/ui/runner_hud.gd": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2",
+    "tests/customize_orientation_reflow_test.gd": "27aaaee8dac387126dd179962c24ce060ca540e67d200f271a662c1cc09e854c",
+    "tests/cosmetic_target_ui_test.gd": "8482526d3005dc86db328b03cf85c7b7c5c5d14e9fd46ff9c3010066197ab354",
+    "tests/runner_repeat_menu_test.gd": "555ec306c255fcdf4b24d8f0a0f36bb75aff1897d7c38b81d6254b96619de7fd",
+    "tests/menu_load_test.gd": "570b7d2794e50bc3b13b403f9b7fd408c1f8645ce61a4c5c5bb72fbe8808aa10",
+    "tests/runner_progression_test.gd": "cefb314badc49270c01c0f23f54ff5a6ad615661f5935708b9efe03e32c22eb5",
+    "tests/runner_results_rows_test.gd": "1dae030a62f6b58692e3675b3aa592d6cebb05ef9eb2beb628fa854cde26d0b4"
+  },
+  "findings": [
+    {
+      "area": "founder_candidate + founder_candidate_browser",
+      "classification": "stale candidate-only source binding plus one missing fixture",
+      "evidence": "Log 44/52 Founder assertions pass; browser stops at first source mismatch. Full binding comparison identifies four changed sources, not only first reported mismatch.",
+      "mismatches": {},
+      "minimal_correction": "Review exact changed runtime sources against accepted candidate; update corresponding SOURCE_SHA256 entries and binding source map plus helper self-hash together. Restore only exact retained trail fixture. Never remove hash/import/offline/candidate-only gates or infer owner Founder-motion acceptance."
+    },
+    {
+      "area": "customize_orientation_reflow_test",
+      "classification": "valid short-layout containment failures; geometry cause needs focused measurement",
+      "evidence": "289/295 pass. Six failures are two enclosure assertions at initial540x960 body, trail, and forced-touch800x1422 trail. Current layout differs from accepted R only by GuidanceArt preload. Current _layout_gallery_tiles clamps card height to safe_height*0.140 even if actual available space is smaller.",
+      "minimal_correction": "Keep both carousel bounds and dots-clearance assertions. Measure actual minimum/available heights at failing contexts, then reclaim minimal hero/card budget without shrinking readable labels or expanding page. Existing accepted430x932 still is not proof for shorter viewport or category transitions."
+    },
+    {
+      "area": "cosmetic_target_ui_test typography",
+      "classification": "real readable-size floor violation",
+      "evidence": "Two phone failures at line96. Summary minimum34 logical times strict0.45 output ratio equals15.3px, below16px contract; heading42 yields18.9px and passes.",
+      "minimal_correction": "Raise portrait summary floor34 to36 (16.2px at0.45), keep existing readable-size/containment assertions and verify resulting card fit."
+    },
+    {
+      "area": "cosmetic_target_ui_test retry/completion copy",
+      "classification": "stale exact expectations",
+      "evidence": "Six failures across3viewports. Runtime intentionally explains finite daily course: retry summary1,200 m finish, completion1,200 m \u00b7 Complete; actions remain RETRY/AGAIN and accessible Unlimited tries.",
+      "minimal_correction": "Update expected summaries to current finite-course wording; retain action, objective, endless-versus-daily and accessibility assertions."
+    },
+    {
+      "area": "runner_repeat_menu_test",
+      "classification": "stale case-sensitive expected names",
+      "evidence": "220pass1fail. Six expected names Title Case, approved desktop ItemName text is catalogue name.to_upper(); loop never checks any.",
+      "minimal_correction": "Select six cosmetic IDs and compare uppercase full catalogue names; retain complete label wrapping/readable geometry checks. Do not hide the missed coverage by merely removing checked==6."
+    },
+    {
+      "area": "menu_load_test",
+      "classification": "stale removed footer helper copy",
+      "evidence": "Five failures expect EQUIP EACH ITEM TO KEEP IT inside _try_on_note.text. Approved footer is compact TRYING ON; explanation moved to tooltip/accessibility; actual equip action names slot.",
+      "minimal_correction": "Require visible TRYING ON, buy/need action for locked item, and accessible temporary/unequipped/Equip-per-item explanation; preserve no-purchase/no-save mutation checks."
+    },
+    {
+      "area": "runner_progression_test",
+      "classification": "stale raw-input mission semantics",
+      "evidence": "141pass3fail. _test_player_action_wiring expects slide()/jump() alone to advance mission. Current approved game wires obstacle_cleared to note_jump/note_slide and raw actions only to guidance/audio. Third lane failure cascades from board missing those two completions.",
+      "minimal_correction": "Assert raw inputs do not earn obstacle challenges; exercise real successful obstacle clearance then check game mission wiring/board reward. Do not restore input-spam challenge counting."
+    },
+    {
+      "area": "runner_results_rows_test",
+      "classification": "18 stale full-row assertions;1 action bound failure requires focused ownership review",
+      "evidence": "25pass19fail. Approved completion receipt uses compact uppercase chips plus full accessible wording; prior CompletionCheck and per-completed-row ProgressBars no longer exist. Desktop action bound failure is separate from those structure mismatches.",
+      "minimal_correction": "Update completion assertions to current compact receipt semantics, accessible full text, and chip containment; keep actual action visibility guard and diagnose its desktop failure without accepting it as stale."
+    }
+  ],
+  "accepted_reference_evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "41cd8e9bce71bff98e69afefead1e2e344e5ce9fcf28d889f4372584f19871c2",
+      "inspection": "Existing430x932 phone screenshot: complete cards/dots/footer visible. This is not short-layout revalidation."
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/wardrobe-reference-fit/originals/mobile/main_menu.jpg",
+      "sha256": "e27c1e3add18c99738aa84ec2a1b5e68f7b7639c5107fd1484350218e6ea2e92",
+      "inspection": "Accepted live Daily card explains finish and endless distinction; retain its visual hierarchy."
+    }
+  ],
+  "missing_founder_trail": {
+    "relative": "art_src/commerce/trail_founder_particle_game_v1.webp",
+    "retained_path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/commerce/trail_founder_particle_game_v1.webp",
+    "sha256": "f368afa5b0b3a9eb3a936cd666ab69b350aab4eb189e85d60343bd89a571d173"
+  },
+  "checks_run": [],
+  "engine_browser_or_tests_run": false,
+  "source_edits": [],
+  "limits": [
+    "Original full-suite tail is incomplete; no suite-green claim.",
+    "Expected art inputs, backend harness dependency, HUD callback and Credits were assigned elsewhere.",
+    "No new capture or interaction; exact root causes requiring geometry measurement remain labeled."
+  ],
+  "cleanup": "No processes, generated media or caches created."
+}

@@ -5,6 +5,7 @@ var _checks := 0
 
 func _ready() -> void:
 	_test_imported_heights()
+	_test_reviewed_reference_fit()
 	for size: Vector2i in [Vector2i(540, 960), Vector2i(1080, 1920),
 		Vector2i(1080, 2400), Vector2i(1200, 1600), Vector2i(960, 540),
 		Vector2i(1920, 1080), Vector2i(2400, 1080), Vector2i(1600, 1200)]:
@@ -71,3 +72,33 @@ func _test_imported_heights() -> void:
 			_check(fit.y >= 2.95, "small species retain tunnel clearance " + species)
 		visual.free()
 	PenguinVisual.use_authored_backend_for_qa = previous
+
+
+func _test_reviewed_reference_fit() -> void:
+	# Exercise the production selection, imported rest height and actual camera
+	# projection together. Legacy QA opt-in above remains a separate contract.
+	for size: Vector2i in [Vector2i(960, 540), Vector2i(540, 960)]:
+		var viewport := SubViewport.new()
+		viewport.size = size
+		add_child(viewport)
+		var player := RunnerPlayer.new()
+		viewport.add_child(player)
+		player.setup({})
+		var camera := Camera3D.new()
+		viewport.add_child(camera)
+		var height := RunnerCameraComposition.authored_height(player._visual)
+		_check(is_equal_approx(height, 1.05), "production reviewed height " + str(size))
+		var portrait := size.y >= size.x
+		for speed: float in [0.0, 1.0]:
+			var fov := RunnerCameraComposition.reference_fov(speed)
+			var fit := RunnerCameraComposition.reference_fit(height, fov, portrait)
+			camera.fov = fov
+			camera.rotation.x = deg_to_rad(-fit.z)
+			camera.position = Vector3(0.0, fit.y, fit.x)
+			var sole := camera.unproject_position(Vector3.ZERO) / Vector2(size)
+			var crown := camera.unproject_position(Vector3.UP * height) / Vector2(size)
+			_check(absf(sole.y - (0.71 if portrait else 0.73)) < 0.00001,
+				"reviewed reference sole placement " + str(size))
+			_check(crown.y > 0.0 and crown.y < sole.y and fit.y >= 2.95,
+				"reviewed silhouette remains framed above tunnel-safe camera " + str(size))
+		viewport.free()

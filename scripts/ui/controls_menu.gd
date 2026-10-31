@@ -1,6 +1,7 @@
 extends Control
 
 const UtilityArt := preload("res://scripts/ui/utility_reference_art.gd")
+const GuidanceArt := preload("res://scripts/ui/guidance_art.gd")
 ## Control remapping screen.
 ##
 ## Same language as Settings and the results screen: eyebrow + headline hero, a
@@ -39,6 +40,32 @@ const ACTION_HINTS: Dictionary = {
 	"use_item": "Fire whatever you are carrying.",
 	"pause": "Pause the race and open the menu.",
 }
+
+const RUNNER_ACTION_NAMES: Dictionary = {
+	"steer_left": "Change Lane Left", "steer_right": "Change Lane Right",
+	"jump": "Jump", "slide": "Slide", "pause": "Pause",
+}
+const RUNNER_ACTION_HINTS: Dictionary = {
+	"steer_left": "Press once to move one lane left.",
+	"steer_right": "Press once to move one lane right.",
+	"jump": "Jump over low hazards and gaps.",
+	"slide": "Press for a short timed slide. In the air: fall faster.",
+	"pause": "Pause the run and open the menu.",
+}
+
+
+static func runner_context() -> bool:
+	# The main menu starts in QUICK_RACE even in the runner-only MVP.
+	return not GameConfig.RACE_VISIBLE_IN_MVP or Game.mode == Game.Mode.RUNNER
+
+
+func _action_name(action: String) -> String:
+	return String((RUNNER_ACTION_NAMES if runner_context() else ACTION_NAMES).get(action, action))
+
+
+func _action_hint(action: String) -> String:
+	return String((RUNNER_ACTION_HINTS if runner_context() else ACTION_HINTS).get(action, ""))
+
 
 ## Authored desktop metrics; UITheme.scaled* enlarges them on touch only.
 const COLUMN_WIDTH: float = 860.0
@@ -128,8 +155,8 @@ func _build_layout(next: LayoutProfile, animate: bool, scroll_fraction: float) -
 	UtilityScreenLayout.defer_header_alignment(self, title, header_back)
 	var panel := PanelContainer.new()
 	panel.name = "ControlsReferencePanel"
-	panel.position = safe.position + Vector2((safe.size.x - _column) * 0.5 if _profile.is_portrait() else safe.size.x - _column - safe.size.x * 0.02, safe.size.y * (0.267 if _profile.is_portrait() else 0.04))
-	panel.size = Vector2(_column, safe.size.y * (0.703 if _profile.is_portrait() else 0.92))
+	panel.position = safe.position + Vector2((safe.size.x - _column) * 0.5 if _profile.is_portrait() else safe.size.x - _column - safe.size.x * 0.02, safe.size.y * (0.24 if _profile.is_portrait() else 0.04))
+	panel.size = Vector2(_column, safe.size.y * (0.73 if _profile.is_portrait() else 0.92))
 	panel.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(_u(22), _u(24)))
 	_layout_root.add_child(panel)
 	var layout := VBoxContainer.new()
@@ -146,16 +173,26 @@ func _build_layout(next: LayoutProfile, animate: bool, scroll_fraction: float) -
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(list)
-	_build_bindings_card(list)
+	var bindings := _build_bindings_card(list)
+	bindings.name = "KeyboardFieldGuide"
 	var touch := _build_touch_card(list)
 	touch.name = "TouchFieldGuide"
-	touch.hide()
-	var guide := ExpeditionMenuStyle.button("TOUCH CONTROLS", false, _f(17), _u(34))
+	var touch_first := SettingsManager.touch_controls_enabled()
+	if touch_first:
+		list.move_child(touch, 0)
+	bindings.visible = not touch_first
+	touch.visible = touch_first
+	var guide := ExpeditionMenuStyle.button("KEYBOARD / GAMEPAD" if touch_first else "TOUCH CONTROLS", false, _f(17), _u(34))
 	guide.custom_minimum_size.y = maxf(44.0, _u(34))
-	guide.name = "ShowTouchFieldGuide"
+	if _profile.is_portrait():
+		guide.custom_minimum_size.y = 86.0
+		guide.add_theme_font_size_override("font_size", maxi(30, _f(28)))
+	guide.name = "ShowKeyboardFieldGuide" if touch_first else "ShowTouchFieldGuide"
 	guide.pressed.connect(func() -> void:
 		touch.visible = not touch.visible
-		guide.text = "HIDE TOUCH CONTROLS" if touch.visible else "TOUCH CONTROLS")
+		bindings.visible = not touch.visible
+		_scroll.scroll_vertical = 0
+		guide.text = "KEYBOARD / GAMEPAD" if touch.visible else "TOUCH CONTROLS")
 	layout.add_child(guide)
 	_back_button = _make_back_button(Vector2(_column * 0.64, _u(96)))
 	_back_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -320,11 +357,27 @@ func _card(parent: Control) -> VBoxContainer:
 func _row(body: VBoxContainer, label_text: String, hint: String,
 		action: String = "") -> HBoxContainer:
 	var panel := PanelContainer.new()
-	var style := ExpeditionMenuStyle.material_box()
-	style.content_margin_left = _u(14.0)
-	style.content_margin_right = _u(14.0)
-	style.content_margin_top = _u(6.0 if _profile.is_portrait() else 2.0)
-	style.content_margin_bottom = _u(6.0 if _profile.is_portrait() else 2.0)
+	panel.name = "BindingRow_" + action
+	var style: StyleBox
+	if _profile.is_portrait():
+		style = ExpeditionMenuStyle.material_box()
+		style.content_margin_left = _u(14.0)
+		style.content_margin_right = _u(14.0)
+		style.content_margin_top = _u(6.0)
+		style.content_margin_bottom = _u(6.0)
+	else:
+		# Reserve the painted rim in the container's real minimum size. The
+		# unreserved base face previously drew snow underneath the title/helper.
+		var painting := ExpeditionMenuStyle.material_box()
+		var padded_face := GuidanceArt.TeachingCard.new()
+		padded_face.texture = painting.texture
+		padded_face.region = painting.region
+		padded_face.capsule = painting.capsule
+		padded_face.content_margin_left = _u(18.0)
+		padded_face.content_margin_right = _u(18.0)
+		padded_face.content_margin_top = _u(18.0)
+		padded_face.content_margin_bottom = _u(14.0)
+		style = padded_face
 	panel.add_theme_stylebox_override("panel", style)
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.tooltip_text = hint
@@ -359,13 +412,21 @@ func _row(body: VBoxContainer, label_text: String, hint: String,
 	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	outer.add_child(text_box)
-	var name_label := _text_label(label_text.to_upper() if not action.is_empty() else label_text, 29 if not action.is_empty() else 20)
+	var action_title_size := 29 if _profile.is_portrait() else 25
+	var name_label := _text_label(label_text.to_upper() if not action.is_empty() else label_text, action_title_size if not action.is_empty() else 20)
 	if not action.is_empty():
+		name_label.name = "ActionTitle_" + action
 		name_label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_box.add_child(name_label)
-	if hint != "" and action.is_empty():
+	if hint != "" and (action.is_empty() or runner_context()):
 		var hint_label := _text_label(hint, 15, Color("456778"))
+		if not action.is_empty():
+			hint_label.name = "ActionHint_" + action
+		if not _profile.is_portrait():
+			# Supporting copy follows the reference's 16px desktop hierarchy;
+			# the general 28px floor is intended for prominent labels/keycaps.
+			hint_label.add_theme_font_size_override("font_size", roundi(_u(19.0)))
 		hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text_box.add_child(hint_label)
 
@@ -477,9 +538,9 @@ func _build_bindings_card(parent: Control) -> Control:
 
 
 	for action: String in SettingsManager.REMAPPABLE_ACTIONS:
-		var slot := _row(body,
-			String(ACTION_NAMES.get(action, action)),
-			String(ACTION_HINTS.get(action, "")), action)
+		if runner_context() and not RUNNER_ACTION_NAMES.has(action):
+			continue
+		var slot := _row(body, _action_name(action), _action_hint(action), action)
 		slot.add_child(_make_keycap(action, "key"))
 		slot.add_child(_make_keycap(action, "joy"))
 
@@ -589,16 +650,27 @@ func _style_keycap(cap: Button, listening: bool, conflicting: bool) -> void:
 func _build_touch_card(parent: Control) -> Control:
 	var body := _card(parent)
 	var card := body.get_parent() as Control
-	_card_title(body, "Touch")
+	if runner_context():
+		_build_runner_touch_guide(body)
+		return card
+	_card_title(body, "Swipe to play" if runner_context() else "Touch")
 	body.add_child(_divider())
-	for entry: Array in [
+	var entries: Array = [
 		["Steer", "Or the on-screen stick, when it is enabled.", "Left / right screen halves"],
 		["Jump", "", "JUMP button"],
 		["Slide", "", "SLIDE button"],
 		["Shove", "", "SHOVE button"],
 		["Use Item", "", "ITEM button"],
 		["Pause", "", "Pause icon, top corner"],
-	]:
+	]
+	if runner_context():
+		entries = [
+			["Change lanes", "One swipe = one lane.", "Swipe left or right"],
+			["Jump", "Or tap to jump. Clear low hazards and gaps.", "Swipe up"],
+			["Slide", "A quick timed slide. In the air: fall faster, then slide.", "Swipe down"],
+			["Pause", "", "Pause icon, top corner"],
+		]
+	for entry: Array in entries:
 		var slot := _row(body, String(entry[0]), String(entry[1]))
 		var value := _text_label(String(entry[2]), 17, Color("456778"))
 		value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -615,6 +687,82 @@ func _build_touch_card(parent: Control) -> Control:
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(note)
 	return card
+
+
+func _build_runner_touch_guide(body: VBoxContainer) -> void:
+	body.add_theme_constant_override("separation", _ui(12))
+	var heading_frame := MarginContainer.new()
+	heading_frame.add_theme_constant_override("margin_top", _ui(16))
+	heading_frame.add_theme_constant_override("margin_bottom", _ui(4))
+	heading_frame.add_theme_constant_override("margin_left", _ui(12))
+	heading_frame.add_theme_constant_override("margin_right", _ui(12))
+	body.add_child(heading_frame)
+	var heading := _text_label("SWIPE TO PLAY", 38)
+	heading.name = "TouchGuideHeading"
+	heading.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	heading.add_theme_color_override("font_color", Color("102c50"))
+	heading_frame.add_child(heading)
+	for entry: Array in [
+		["Change lanes", "Swipe left or right", "One swipe = one lane", "both"],
+		["Jump", "Swipe up", "Or tap to jump", "up"],
+		["Slide", "Swipe down", "A quick timed slide", "down"],
+	]:
+		var panel := PanelContainer.new()
+		panel.name = "TouchLesson_" + String(entry[3])
+		panel.custom_minimum_size.y = _u(282)
+		# At phone fit, the snow occupies ~8px. These insets leave another
+		# 14–18px of clean ivory around every label, rather than counting snow
+		# itself as padding. The scoped face reserves these margins in layout.
+		panel.add_theme_stylebox_override("panel", GuidanceArt.card_face(_u(44), _u(52), _u(40)))
+		body.add_child(panel)
+		var column := VBoxContainer.new()
+		column.add_theme_constant_override("separation", _ui(4))
+		panel.add_child(column)
+		var title := _text_label(String(entry[0]), 44)
+		title.name = "TouchTitle_" + String(entry[3])
+		title.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+		column.add_child(title)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", _ui(20))
+		column.add_child(row)
+		var cue := GuidanceArt.gesture(String(entry[3]), Vector2(_u(236), _u(136)))
+		cue.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(cue)
+		var copy := VBoxContainer.new()
+		copy.add_theme_constant_override("separation", _ui(6))
+		copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(copy)
+		var instruction := _text_label(String(entry[1]), 36)
+		instruction.name = "TouchInstruction_" + String(entry[3])
+		instruction.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+		instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		copy.add_child(instruction)
+		var detail := _text_label(String(entry[2]), 30, Color("456778"))
+		detail.name = "TouchDetail_" + String(entry[3])
+		detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		copy.add_child(detail)
+	# Pause is a utility action, not a fourth gesture or tutorial step.
+	var pause := HBoxContainer.new()
+	pause.name = "TouchPauseHelp"
+	pause.add_theme_constant_override("separation", _ui(18))
+	body.add_child(pause)
+	var pause_icon := TextureRect.new()
+	var atlas := AtlasTexture.new()
+	atlas.atlas = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/controls_icons_v2.webp")
+	atlas.region = Rect2(940, 522, 225, 242)
+	pause_icon.texture = atlas
+	pause_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pause_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pause_icon.custom_minimum_size = Vector2.ONE * _u(58)
+	pause_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause.add_child(pause_icon)
+	var pause_copy := _text_label("Tap the pause icon in the top corner", 25, Color("456778"))
+	pause_copy.name = "TouchInstruction_pause"
+	pause_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pause_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pause.add_child(pause_copy)
 
 
 ## --- Capture ----------------------------------------------------------------
@@ -675,7 +823,7 @@ func _begin_capture(action: String, family: String) -> void:
 	_capturing_action = action
 	_capturing_family = family
 	_capture_started_at = Time.get_ticks_msec()
-	_capture_title.text = String(ACTION_NAMES.get(action, action))
+	_capture_title.text = _action_name(action)
 	_capture_hint.text = "Press any key…" if family == "key" \
 		else "Press a gamepad button, trigger or stick…"
 	_capture_overlay.visible = true
@@ -775,12 +923,12 @@ func _refresh_all_bindings() -> void:
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT if label.begins_with("Axis") else HORIZONTAL_ALIGNMENT_CENTER
 		button.add_theme_constant_override("icon_max_width", roundi(button.custom_minimum_size.y * (0.33 if label.begins_with("Axis") else 0.50)))
 		button.tooltip_text = label
-		button.accessibility_name = String(ACTION_NAMES.get(parts[0], parts[0])) + ": " + label
+		button.accessibility_name = _action_name(parts[0]) + ": " + label
 		if label == "—":
 			continue
 		var slot_key := "%s|%s" % [parts[1], label]
 		var names: PackedStringArray = owners.get(slot_key, PackedStringArray())
-		names.append(String(ACTION_NAMES.get(parts[0], parts[0])))
+		names.append(_action_name(parts[0]))
 		owners[slot_key] = names
 
 	var clashes := PackedStringArray()

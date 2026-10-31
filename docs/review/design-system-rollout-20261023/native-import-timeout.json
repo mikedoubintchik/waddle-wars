@@ -1,0 +1,83 @@
+{
+  "assignment": "WW-20261023-NATIVE-IMPORT-TIMEOUT-r1",
+  "status": "complete_static_checks; parent1800s_retry_pending",
+  "changed_file": "run_tests.sh",
+  "sha256": "c4e7efd1dea718ddb17922132215daac734b2fe656e9a6213a4b72ab85e26aa8",
+  "behavior": "WW_TEST_IMPORT_TIMEOUT defaults600 seconds; explicit positive finite numeric override up to1800 seconds validated before snapshots/engine and forwarded to existing serial_import --timeout. No other import/cache/isolation/test gate changed.",
+  "checks": {
+    "bash_n": "pass",
+    "git_diff_check": "pass",
+    "validation_cases": [
+      {
+        "input": null,
+        "exit_code": 0,
+        "normalized": "600"
+      },
+      {
+        "input": "1800",
+        "exit_code": 0,
+        "normalized": "1800"
+      },
+      {
+        "input": "600",
+        "exit_code": 0,
+        "normalized": "600"
+      },
+      {
+        "input": "1",
+        "exit_code": 0,
+        "normalized": "1"
+      },
+      {
+        "input": "0.5",
+        "exit_code": 0,
+        "normalized": "0.5"
+      },
+      {
+        "input": "0",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "-1",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "nan",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "inf",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "1800.01",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "nope",
+        "exit_code": 2,
+        "normalized": null
+      },
+      {
+        "input": "",
+        "exit_code": 2,
+        "normalized": null
+      }
+    ],
+    "passed": 12,
+    "failed": 0,
+    "timeout_argument_wiring": "pass"
+  },
+  "engine_runs": 0,
+  "failure_evidence": [
+    "qa_shots/design-system-rollout-20261023/checks/native-r4.log",
+    "qa_shots/tests/waddle-wars-tests-83533-21046/serial-import.json"
+  ],
+  "parent_retry": "WW_TEST_IMPORT_TIMEOUT=1800 bash run_tests.sh <existing affected filters>",
+  "cleanup": "No caches, source snapshots, devices or media created/deleted."
+}

@@ -1,12 +1,16 @@
 class_name RunnerMissions
 extends RefCounted
+const Pacing = preload("res://scripts/runner/runner_mission_pacing.gd")
 ## Three persistent goals. New players start with plain cumulative distance,
-## fish and jumps; later boards introduce at most one single-run challenge.
+## fish and obstacle-clearing jumps, then lanes, then proven barrier clears.
+## Later boards introduce at most one single-run challenge.
+## Raw jump/slide input never counts.
 ## Completed goals award immediately. A finished board stays visible through
 ## Results, and its replacement starts at the next run, never mid-run.
 ## "In total" goals carry across runs, quits and sessions. "In one run" goals
 ## reset at the next countdown unless already completed. Saved active targets
-## and earned progress survive calibration changes.
+## survive calibration except exact unfinished historical starter targets; all recorded
+## progress and earned rewards remain intact.
 ##
 ## Ownership: this object draws nothing and touches no node. RunnerGame feeds
 ## it through the note_* calls and reads it back through rows(); everything it
@@ -27,7 +31,7 @@ const SAVE_KEY_STARS: String = "runner_mission_stars"
 const SAVE_KEY_CHANNELS: String = "runner_mission_channels"
 const SAVE_KEY_NEXT_SET: String = "runner_missions_next_run"
 const SAVE_KEY_PACING: String = "runner_progression_pacing_version"
-const PACING_VERSION: int = 2
+const PACING_VERSION: int = Pacing.CURRENT_VERSION
 const PREVIOUS_BIOME_LENGTH: float = 600.0
 
 const SET_SIZE: int = 3
@@ -148,25 +152,25 @@ const TEMPLATES: Array[Dictionary] = [
 	{
 		"id": "jump_total", "kind": Kind.JUMP_TOTAL, "channel": CH_JUMP,
 		"per_run": false, "resets_on_hit": false,
-		"format": "Jump %s times in total",
+		"format": "Jump over %s obstacles in total",
 		"tiers": [40, 60, 80, 100],
 	},
 	{
 		"id": "jump_run", "kind": Kind.JUMP_RUN, "channel": CH_JUMP,
 		"per_run": true, "resets_on_hit": false,
-		"format": "Jump %s times in one run",
+		"format": "Jump over %s obstacles in one run",
 		"tiers": [10, 15, 20, 25],
 	},
 	{
 		"id": "slide_total", "kind": Kind.SLIDE_TOTAL, "channel": CH_SLIDE,
 		"per_run": false, "resets_on_hit": false,
-		"format": "Slide %s times in total",
+		"format": "Slide under %s barriers in total",
 		"tiers": [30, 45, 60, 80],
 	},
 	{
 		"id": "slide_run", "kind": Kind.SLIDE_RUN, "channel": CH_SLIDE,
 		"per_run": true, "resets_on_hit": false,
-		"format": "Slide %s times in one run",
+		"format": "Slide under %s barriers in one run",
 		"tiers": [8, 12, 16, 20],
 	},
 	{
@@ -249,6 +253,8 @@ var _stars: int = 0
 var _channels := PackedStringArray()
 var _next_set_pending := false
 var _completed_run := PackedStringArray()
+var _run_rewards := {"fish": 0, "xp": 0, "stars": 0}
+var _starter_settlement_pending := false
 
 ## --- Run state --------------------------------------------------------------
 ## Total metres last reported, which is also the delta baseline.
@@ -261,8 +267,8 @@ var _persist_distance: float = 0.0
 ## fish/jump missions costs a single bool test per frame instead of a walk.
 var _watch_distance: bool = false
 var _pending: bool = false
-## `note_run_ended()` can enter `_resolve()` through both its defensive distance
-## replay and its final fish replay. Keep mission-clear durability everywhere
+## `note_run_ended()` can enter `_resolve()` through its defensive distance
+## reconciliation. Pickup deltas are never replayed. Keep completion durability
 ## else, but coalesce those nested writes into the run-end transaction's one
 ## final flush.
 var _flush_suppression_depth: int = 0
@@ -271,6 +277,9 @@ var _rng := RandomNumberGenerator.new()
 ## Returned by rows() and mutated in place, so a HUD that polls every frame
 ## does not allocate three dictionaries and an array each time.
 var _rows: Array = []
+## Presentation order is separate from saved slots: old boards can show jump
+## before slide without changing their identity or losing either goal's work.
+var _ordered_rows: Array = []
 
 
 func _init() -> void:
@@ -289,6 +298,7 @@ func _init() -> void:
 	for i in SET_SIZE:
 		_target[i] = 1.0
 		_rows.append({"id": "", "text": "", "progress": 0.0, "done": false})
+		_ordered_rows.append(_rows[i])
 
 
 ## --- Lifecycle --------------------------------------------------------------
@@ -300,6 +310,10 @@ func load_state(persist_after: bool = true) -> void:
 	_stars = maxi(int(SaveManager.get_value(SAVE_KEY_STARS, 0)), 0)
 	_channels = _read_channels()
 	var stored: Variant = SaveManager.get_value(SAVE_KEY_SET, null)
+	var known_pacing := Pacing.known_marker(SaveManager.get_value(SAVE_KEY_PACING, 0))
+	_starter_settlement_pending = known_pacing and Pacing.starter_variant(stored, _stars) > 0
+	if known_pacing and stored is Array:
+		stored = Pacing.normalize_starter(stored, _stars)
 	if not (stored is Array and (stored as Array).size() == SET_SIZE and _adopt(stored)):
 		_roll_set()
 	_next_set_pending = true
@@ -316,6 +330,7 @@ func load_state(persist_after: bool = true) -> void:
 ## start from zero here; cumulative ones are untouched.
 func begin_run() -> void:
 	_completed_run.clear()
+	_run_rewards = {"fish": 0, "xp": 0, "stars": 0}
 	if _next_set_pending:
 		_roll_set()
 	_last_distance = 0.0
@@ -324,6 +339,16 @@ func begin_run() -> void:
 	for i in SET_SIZE:
 		if _per_run[i] == 1 and _done[i] == 0:
 			_progress[i] = 0.0
+	# Reading a menu or merging cloud data must never grant rewards. A migrated
+	# starter can already have sufficient real progress; settle it once when the
+	# player starts running, through the same durable completion path as a feed.
+	if _starter_settlement_pending:
+		_starter_settlement_pending = false
+		for i in SET_SIZE:
+			if _done[i] == 0 and _per_run[i] == 0 and _progress[i] >= _target[i]:
+				_done[i] = 1
+				_pending = true
+		_resolve()
 	_refresh_watch()
 	_persist()
 
@@ -383,11 +408,14 @@ func note_powerup(id: StringName) -> void:
 	_count(Kind.POWERUP_TOTAL, Kind.POWERUP_RUN, 1.0)
 
 
+## Called only after RunnerPlayer emits a cleared low obstacle. Historical
+## progress remains saved under the same keys and is never reset here.
 func note_jump() -> void:
 	_prove(CH_JUMP)
 	_count(Kind.JUMP_TOTAL, Kind.JUMP_RUN, 1.0)
 
 
+## Called only after RunnerPlayer emits a cleared overhead barrier.
 func note_slide() -> void:
 	_prove(CH_SLIDE)
 	_count(Kind.SLIDE_TOTAL, Kind.SLIDE_RUN, 1.0)
@@ -453,6 +481,8 @@ func checkpoint() -> void:
 ## Always exactly SET_SIZE rows. The array and its dictionaries are reused
 ## between calls, so callers must read them rather than hold them as a snapshot.
 func rows() -> Array:
+	var jump_slot := -1
+	var slide_slot := -1
 	for i in SET_SIZE:
 		var row: Dictionary = _rows[i]
 		row["id"] = _ids[i]
@@ -469,7 +499,17 @@ func rows() -> Array:
 		row["done"] = _done[i] == 1
 		row["progress"] = 1.0 if _done[i] == 1 \
 			else clampf(_progress[i] / maxf(_target[i], 0.001), 0.0, 1.0)
-	return _rows
+		_ordered_rows[i] = row
+		if _done[i] == 0:
+			match _kind[i]:
+				Kind.JUMP_TOTAL, Kind.JUMP_RUN:
+					jump_slot = i
+				Kind.SLIDE_TOTAL, Kind.SLIDE_RUN:
+					slide_slot = i
+	if slide_slot >= 0 and jump_slot > slide_slot:
+		_ordered_rows[slide_slot] = _rows[jump_slot]
+		_ordered_rows[jump_slot] = _rows[slide_slot]
+	return _ordered_rows
 
 
 func stars() -> int:
@@ -484,18 +524,36 @@ func next_set_pending() -> bool:
 	return _next_set_pending
 
 
-## Never revoke earned badges, stars or known discoveries. Saved active mission
-## targets/progress are grandfathered for their current board, then the next
-## board uses this calibration. Older distance-only saves keep their old map
-## unlocks without claiming they actually ran the new, longer distance.
+## Fresh values, with no draw, persistence, completion or grant side effects.
+func board_summary() -> Dictionary:
+	var count := 0
+	for done: int in _done:
+		count += 1 if done == 1 else 0
+	return {"completed": count, "total": SET_SIZE, "stars": _stars,
+		"fish_reward": mini(STAR_FISH + _stars * STAR_FISH_PER_STAR, STAR_FISH_CAP),
+		"xp_reward": STAR_XP, "pending_next_board": _next_set_pending}
+
+
+func rewards_this_run() -> Dictionary:
+	return _run_rewards.duplicate()
+
+
+## Never revoke earned badges, stars or known discoveries. Only recognized
+## starter shapes calibrate unfinished targets; earned rows and raw counts stay.
+## Unknown pacing markers cannot authorize migration. Older distance-only saves
+## keep old map unlocks without claiming they ran the new, longer distance.
 static func _migrate_pacing() -> void:
-	if int(SaveManager.get_value(SAVE_KEY_PACING, 0)) >= PACING_VERSION:
+	var marker: Variant = SaveManager.get_value(SAVE_KEY_PACING, 0)
+	if not Pacing.known_marker(marker) or int(marker) >= PACING_VERSION:
 		return
-	var best := Progression.runner_best_distance()
-	if not is_finite(best): best = 0.0
-	var old_region := clampi(floori(maxf(best, 0.0) / PREVIOUS_BIOME_LENGTH), 0, 3)
-	var earned := clampi(int(SaveManager.get_value("runner_biome_milestone", 0)), 0, 3)
-	SaveManager.set_value("runner_biome_milestone", maxi(earned, old_region))
+	# Only the original biome migration maps old600m discoveries. A v2 save
+	# already uses1800m regions; challenge calibration must not grant new ones.
+	if int(marker) < 2:
+		var best := Progression.runner_best_distance()
+		if not is_finite(best): best = 0.0
+		var old_region := clampi(floori(maxf(best, 0.0) / PREVIOUS_BIOME_LENGTH), 0, 3)
+		var earned := clampi(int(SaveManager.get_value("runner_biome_milestone", 0)), 0, 3)
+		SaveManager.set_value("runner_biome_milestone", maxi(earned, old_region))
 	SaveManager.set_value(SAVE_KEY_PACING, PACING_VERSION)
 
 
@@ -592,8 +650,21 @@ func _resolve() -> void:
 ## A star pays out in the racing game's currencies on purpose: the runner is
 ## the same penguin and the same wardrobe, so time spent here has to buy hats.
 func _award_star() -> void:
-	Progression.add_fish(mini(STAR_FISH + (_stars - 1) * STAR_FISH_PER_STAR, STAR_FISH_CAP), "runner_board:%d" % _stars)
-	Progression.add_xp(STAR_XP)
+	var reward_id := "runner_board:%d" % _stars
+	var wallet: Dictionary = SaveManager.get_value("cloud_wallet_v1", {})
+	var already_awarded: bool = SaveManager.Reconciler.wallet_valid(SaveManager.data) \
+		and int(wallet.get("rewards", {}).get(reward_id, 0)) > 0
+	var fish_before := Progression.get_fish()
+	Progression.add_fish(mini(STAR_FISH + (_stars - 1) * STAR_FISH_PER_STAR, STAR_FISH_CAP), reward_id)
+	_run_rewards.fish += maxi(Progression.get_fish() - fish_before, 0)
+	# A recovered board must not duplicate XP when its durable reward identity
+	# was already granted. Fish grants can also award trophies; measure board XP
+	# only after that call so the receipt does not mislabel achievement rewards.
+	if not already_awarded:
+		var xp_before := Progression.get_xp()
+		Progression.add_xp(STAR_XP)
+		_run_rewards.xp += maxi(Progression.get_xp() - xp_before, 0)
+	_run_rewards.stars += 1
 
 
 func _refresh_watch() -> void:
@@ -614,13 +685,15 @@ func _refresh_watch() -> void:
 func _roll_set() -> void:
 	_next_set_pending = false
 	_pending = false
+	_starter_settlement_pending = false
 	# Predictable onboarding: straightforward totals that survive short runs.
-	if _stars == 0:
-		for slot: int in SET_SIZE:
-			_fill_slot(slot, _template_index(["dist_total", "fish_total", "jump_total"][slot]), 0, "")
-			_progress[slot] = 0.0
-			_done[slot] = 0
-			_announced[slot] = 0
+	var starter := Pacing.starter_board(_stars, _channels)
+	if not starter.is_empty():
+		_adopt(starter)
+		return
+	var bridge := Pacing.bridge_board(_stars, _channels)
+	if not bridge.is_empty():
+		_adopt(bridge)
 		return
 	var pool: Array[int] = []
 	for i in TEMPLATES.size():

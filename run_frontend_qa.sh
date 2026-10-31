@@ -138,10 +138,10 @@ awk -v run_id="$WW_FRONT_RUN_ID" '
 ' "$WW_FRONT_ROOT/project.godot" > "$WW_FRONT_PROJECT/project.godot" || exit 2
 
 preserve_import_failure() {
-    local evidence=""
+    local evidence="$WW_FRONT_EVIDENCE"
     local evidence_root="$WW_FRONT_ROOT/qa_shots/tests"
     local filename
-    if mkdir -p "$evidence_root"; then
+    if [ -z "$evidence" ] && mkdir -p "$evidence_root"; then
         evidence="$WADDLE_BATCH_CURRENT/import-failure"
         python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease --output "$evidence" --platform qa || return 2
         mkdir -p "$evidence" || evidence=""
@@ -171,7 +171,19 @@ preserve_import_failure() {
     fi
 }
 
-run_guarded 120 "$GODOT_BIN" --headless --import --path "$WW_FRONT_PROJECT" \
+# Fresh serial import exceeded the old parallel-import 120-second budget on
+# October 21. Match the release import's bounded 600 seconds; the adapter
+# stops/reaps the child before restoring the isolated project's exact bytes.
+if [ -z "$WW_FRONT_EVIDENCE" ]; then
+    mkdir -p "$WW_FRONT_ROOT/qa_shots/tests" || exit 2
+    WW_FRONT_EVIDENCE="$WADDLE_BATCH_CURRENT/frontend-evidence"
+    python3 "$WW_BATCH_ROOT/tools/storage/build_batch.py" check-lease --output "$WW_FRONT_EVIDENCE" --platform qa || exit 2
+    mkdir -p "$WADDLE_BATCH_CURRENT" && mkdir "$WW_FRONT_EVIDENCE" || exit 2
+fi
+python3 "$WW_FRONT_ROOT/tools/release/serial_import.py" \
+    --project "$WW_FRONT_PROJECT" --source-project "$WW_FRONT_ROOT" \
+    --receipt "$WW_FRONT_EVIDENCE/serial-import.json" --timeout 600 -- \
+    "$GODOT_BIN" --headless --import --path "$WW_FRONT_PROJECT" \
     --log-file "$WW_FRONT_PROJECT/import.log" \
     >"$WW_FRONT_PROJECT/import.stdout" 2>"$WW_FRONT_PROJECT/import.stderr"
 WW_FRONT_IMPORT_CODE=$?

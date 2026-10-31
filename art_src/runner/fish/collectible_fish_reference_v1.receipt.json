@@ -1,0 +1,7 @@
+{
+  "generator": "built-in image_gen",
+  "source": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-f6a666cd-5332-4052-a1f8-a26cca7d340e.png",
+  "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+  "transform": "byte-identical source/reference/runtime PNG; Godot importer size512/mipmaps only",
+  "purpose": "Actual world collectible and runner HUD reference, economy unchanged"
+}

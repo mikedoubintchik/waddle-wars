@@ -1,0 +1,1447 @@
+{
+  "scope": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported",
+  "project": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "status": "retired_proven_subset",
+  "inputs": {
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shield_break.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shield_break.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229376,
+        "bytes": 72368,
+        "mtime_ns": 1791903763501635360,
+        "ctime_ns": 1792789178603346511
+      },
+      "source_md5": "78e9767954372c4b267ca7587c7ac37a",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shield_break.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238491,
+        "bytes": 519,
+        "mtime_ns": 1792686438256404311,
+        "ctime_ns": 1792789178603896560
+      },
+      "settings_sha256": "3c38ec9391ebbac16610689bbdb9aa6ff5da11d64aa682972cdf670daa920d0a"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_aurora.ogg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_aurora.ogg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229335,
+        "bytes": 424118,
+        "mtime_ns": 1791903763482754371,
+        "ctime_ns": 1792789178575079875
+      },
+      "source_md5": "8772f2800f0269b71f544a90684e0b59",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_aurora.ogg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238437,
+        "bytes": 405,
+        "mtime_ns": 1792686399083086843,
+        "ctime_ns": 1792789178575612341
+      },
+      "settings_sha256": "d05b652ea06c3b0f4b9e900a26ba3b671bbac2814244422d6f9374510250457e"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_splash.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_splash.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229384,
+        "bytes": 58454,
+        "mtime_ns": 1791903763503934698,
+        "ctime_ns": 1792789178611050782
+      },
+      "source_md5": "a6386bac74c9e5262e5f2bfb151e42e7",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_splash.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238479,
+        "bytes": 500,
+        "mtime_ns": 1792686438298954305,
+        "ctime_ns": 1792789178611305036
+      },
+      "settings_sha256": "834c086fe1485a4bb6aceeab66ce8e1bf9110148cae07f722e7bb8f6ea02b6d8"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shove.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shove.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229378,
+        "bytes": 42162,
+        "mtime_ns": 1791903763502376403,
+        "ctime_ns": 1792789178604316857
+      },
+      "source_md5": "29ed6aa5ee0e2aadab37eb4b82c143a0",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shove.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238486,
+        "bytes": 498,
+        "mtime_ns": 1792686438301534772,
+        "ctime_ns": 1792789178604590319
+      },
+      "settings_sha256": "fcf7a1cb6fddb9facbe185f4b580ffd764ad5068f3f4f5d678473bcf3e9a55c3"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_throw.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_throw.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229392,
+        "bytes": 48060,
+        "mtime_ns": 1791903763505226450,
+        "ctime_ns": 1792789178612868474
+      },
+      "source_md5": "682dc8e135b27909ccfd71b208d92738",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_throw.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238452,
+        "bytes": 498,
+        "mtime_ns": 1792686438292736809,
+        "ctime_ns": 1792789178613277271
+      },
+      "settings_sha256": "a4b6d61c3ad6d3ed949c5b5a09df749c97c0a0d3b2cb902c7ce5caf5376e56a7"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup_use.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup_use.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229372,
+        "bytes": 66790,
+        "mtime_ns": 1791903763500265066,
+        "ctime_ns": 1792789178599156328
+      },
+      "source_md5": "d3f27695f84cb2a587261dc5dfbd0158",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup_use.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238505,
+        "bytes": 515,
+        "mtime_ns": 1792686438251560842,
+        "ctime_ns": 1792789178599794004
+      },
+      "settings_sha256": "a9f71cf65a87ffccac3e05842edd5a599ff78bbaf4622c0a11bfc397ae14712b"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229342,
+        "bytes": 475561,
+        "mtime_ns": 1791903763490851718,
+        "ctime_ns": 1792789178579622812
+      },
+      "source_md5": "96d74ca92a72e75a11ac885b71ead253",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238432,
+        "bytes": 398,
+        "mtime_ns": 1792686399083905900,
+        "ctime_ns": 1792789178580403156
+      },
+      "settings_sha256": "f6115c9bce5c26cea296722520c77a0b916ce794fa28c369a9b68b3cb766495b"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_select.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_select.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229396,
+        "bytes": 31354,
+        "mtime_ns": 1791903763506007826,
+        "ctime_ns": 1792789178614005531
+      },
+      "source_md5": "35b65c086a482e94322dd89868cdd303",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_select.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238456,
+        "bytes": 510,
+        "mtime_ns": 1792686438287859339,
+        "ctime_ns": 1792789178614165992
+      },
+      "settings_sha256": "8ee206d81ad6db54d4a9cd01c625371b1c33c5775660e32d9fe54237ff36451d"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_respawn.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_respawn.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229374,
+        "bytes": 105002,
+        "mtime_ns": 1791903763501040943,
+        "ctime_ns": 1792789178600175801
+      },
+      "source_md5": "f8408957cbd2ffde34d8392935af6443",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_respawn.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238501,
+        "bytes": 504,
+        "mtime_ns": 1792686438251674969,
+        "ctime_ns": 1792789178601161106
+      },
+      "settings_sha256": "de4fffca22112f99c860493fab22d5586c100017860255ceb198683f08325e86"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_countdown.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_countdown.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229354,
+        "bytes": 37088,
+        "mtime_ns": 1791903763495797684,
+        "ctime_ns": 1792789178587104289
+      },
+      "source_md5": "6f0f142aae46b95600a3a9684bc5be1e",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_countdown.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238534,
+        "bytes": 510,
+        "mtime_ns": 1792686438275422139,
+        "ctime_ns": 1792789178587368626
+      },
+      "settings_sha256": "aa77f34fadb003360f121b9cd6389a7432b3599d991e50fcb3618f05cde3678c"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_checkpoint.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_checkpoint.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229350,
+        "bytes": 81202,
+        "mtime_ns": 1791903763494252682,
+        "ctime_ns": 1792789178584922509
+      },
+      "source_md5": "433e10d11741c4d72df08bfc55f32fe4",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_checkpoint.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238538,
+        "bytes": 512,
+        "mtime_ns": 1792686438283605507,
+        "ctime_ns": 1792789178585288514
+      },
+      "settings_sha256": "8cdb818dc36d8069be30e1ec734cefea8d92a1244a1802ce682e81acacc26db5"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_victory.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_victory.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229400,
+        "bytes": 208348,
+        "mtime_ns": 1791903763507843412,
+        "ctime_ns": 1792789178615841723
+      },
+      "source_md5": "51ebb6fe4fd50b1591aac86e82023506",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_victory.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238482,
+        "bytes": 504,
+        "mtime_ns": 1792686438293799955,
+        "ctime_ns": 1792789178616015642
+      },
+      "settings_sha256": "9393a728f35bc736e8da91da216d7de6d02eb4b5330ea08f775c99c5cf716e04"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_land.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_land.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229367,
+        "bytes": 43540,
+        "mtime_ns": 1791903763498738689,
+        "ctime_ns": 1792789178597735767
+      },
+      "source_md5": "b20c8f439686647f9b80313e3ddae2f7",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_land.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238503,
+        "bytes": 495,
+        "mtime_ns": 1792686438251300045,
+        "ctime_ns": 1792789178598083522
+      },
+      "settings_sha256": "a9ad51498b3cee4caf7ac0063f22d92a0fc00a9ccdbf1d5c37180d6834ceea06"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_impact.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_impact.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229363,
+        "bytes": 37768,
+        "mtime_ns": 1791903763497794271,
+        "ctime_ns": 1792789178594803019
+      },
+      "source_md5": "a9a23ab961265f256d9634c6b32b68a2",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_impact.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238515,
+        "bytes": 501,
+        "mtime_ns": 1792686438268493130,
+        "ctime_ns": 1792789178595462611
+      },
+      "settings_sha256": "3cbd44083e9d0b084b9327fbbcb3c02389337cc9d0061e5e9552c9c4acd6dcfd"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229345,
+        "bytes": 326563,
+        "mtime_ns": 1791903763492202345,
+        "ctime_ns": 1792789178581857217
+      },
+      "source_md5": "dcc84074f36129d1c211c92bf8a02829",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238427,
+        "bytes": 401,
+        "mtime_ns": 1792686399080489083,
+        "ctime_ns": 1792789178583063317
+      },
+      "settings_sha256": "1028ab80ca7ec6900b7329da408dcee4145a718b905675403d8c09afe43e3d60"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_slide.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_slide.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229380,
+        "bytes": 88244,
+        "mtime_ns": 1791903763503108571,
+        "ctime_ns": 1792789178606260884
+      },
+      "source_md5": "d14626784e0c44653df6d4fe1782467a",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_slide.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238493,
+        "bytes": 498,
+        "mtime_ns": 1792686438303684730,
+        "ctime_ns": 1792789178606889476
+      },
+      "settings_sha256": "b03f6042fe62e07db8ec9280f395fcbf3eac4b22150561c65c41793dca368598"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_stumble.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_stumble.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229386,
+        "bytes": 53532,
+        "mtime_ns": 1791903763504282365,
+        "ctime_ns": 1792789178611613248
+      },
+      "source_md5": "60006c583be1a470fa49636e54b70326",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_stumble.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238470,
+        "bytes": 503,
+        "mtime_ns": 1792686438299795363,
+        "ctime_ns": 1792789178611855543
+      },
+      "settings_sha256": "4583d0e385befd26612d2582cfeeca23fc8038fddc6a3aa1833de1f43146f875"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_final.ogg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_final.ogg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229337,
+        "bytes": 358044,
+        "mtime_ns": 1791903763486583461,
+        "ctime_ns": 1792789178576903608
+      },
+      "source_md5": "bc5b801dbda9b4db4c7623970684f0d3",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_final.ogg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238438,
+        "bytes": 402,
+        "mtime_ns": 1792686399082968799,
+        "ctime_ns": 1792789178577167070
+      },
+      "settings_sha256": "84a3350fc24dff9cbad4bbc2ebb5abd8b2eecb83cd098efdb6717489618c9928"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_snowball_hit.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_snowball_hit.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229382,
+        "bytes": 42306,
+        "mtime_ns": 1791903763503400238,
+        "ctime_ns": 1792789178608743001
+      },
+      "source_md5": "06029327c4fe2d9e9db2e551882bfcf4",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_snowball_hit.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238474,
+        "bytes": 519,
+        "mtime_ns": 1792686438299618943,
+        "ctime_ns": 1792789178610099103
+      },
+      "settings_sha256": "da89795f5ca37d0b55cdf8618a898a6e55bec43d57f3e1714e88b626457367ed"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_finish.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_finish.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229357,
+        "bytes": 94982,
+        "mtime_ns": 1791903763496441227,
+        "ctime_ns": 1792789178588095594
+      },
+      "source_md5": "a165f0530b474ae87cc9cbf4d2fcc826",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_finish.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238531,
+        "bytes": 501,
+        "mtime_ns": 1792686438278545700,
+        "ctime_ns": 1792789178588347639
+      },
+      "settings_sha256": "bbed9600738322af68c3885bfa16638ac282622ca19f13c6b77db4636ed3f5ca"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_go.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_go.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229361,
+        "bytes": 72776,
+        "mtime_ns": 1791903763497460104,
+        "ctime_ns": 1792789178593267831
+      },
+      "source_md5": "3330a84c08bd27dad4dd572b161bfc9f",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_go.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238527,
+        "bytes": 489,
+        "mtime_ns": 1792686438273272931,
+        "ctime_ns": 1792789178594112426
+      },
+      "settings_sha256": "cae6ea6ad677138e38f1423f322024452f6ce042c9d98702bc70db50b9906cef"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_swim.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_swim.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229390,
+        "bytes": 38852,
+        "mtime_ns": 1791903763504818657,
+        "ctime_ns": 1792789178612117880
+      },
+      "source_md5": "6d7d000d7859d37054055fca93709aee",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_swim.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238463,
+        "bytes": 495,
+        "mtime_ns": 1792686438299066640,
+        "ctime_ns": 1792789178612462927
+      },
+      "settings_sha256": "c41cabbea58bb4adede9e1cb4154d81548e10d386cff7b982b2e07f009f200f1"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_unlock.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_unlock.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229398,
+        "bytes": 131592,
+        "mtime_ns": 1791903763506918786,
+        "ctime_ns": 1792789178614567872
+      },
+      "source_md5": "2568f5a1cf4d805841ca7ff70786c7ff",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_unlock.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238457,
+        "bytes": 500,
+        "mtime_ns": 1792686438287709128,
+        "ctime_ns": 1792789178614764541
+      },
+      "settings_sha256": "d20db1e32c111f90f63be830d71fd480c6b50043aa57da259ee921b5f13ba27d"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_fish.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_fish.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229359,
+        "bytes": 49128,
+        "mtime_ns": 1791903763496862728,
+        "ctime_ns": 1792789178588975731
+      },
+      "source_md5": "0650eba5f6ad728dbb5531d2e0687888",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_fish.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238522,
+        "bytes": 495,
+        "mtime_ns": 1792686438277930730,
+        "ctime_ns": 1792789178590507169
+      },
+      "settings_sha256": "c46373abc389eab1d0a35c6156034b6f0caa57ce1b90e6f3e918073785712513"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_chirp.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_chirp.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229352,
+        "bytes": 62856,
+        "mtime_ns": 1791903763495000016,
+        "ctime_ns": 1792789178585958190
+      },
+      "source_md5": "ea9f809308a193b08722071a683ce8ec",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_chirp.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238542,
+        "bytes": 498,
+        "mtime_ns": 1792686438283388669,
+        "ctime_ns": 1792789178586661491
+      },
+      "settings_sha256": "8847b585758a91a4bdff22dd0c5fccb6304bd73e8b2b9ce00bfc3998c605aaea"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229370,
+        "bytes": 90430,
+        "mtime_ns": 1791903763499641065,
+        "ctime_ns": 1792789178598516070
+      },
+      "source_md5": "dbc00702c67f2c63ecfa465458b4682a",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238516,
+        "bytes": 504,
+        "mtime_ns": 1792686438259705417,
+        "ctime_ns": 1792789178598791032
+      },
+      "settings_sha256": "b8cf18b86f386fa09cd5e3ec367a04ef9a875856d16bd8ba56fefa8641b34c52"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_boost.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_boost.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229347,
+        "bytes": 77130,
+        "mtime_ns": 1791903763493205513,
+        "ctime_ns": 1792789178583631450
+      },
+      "source_md5": "1ef73efc9f21c790caef36b26a2e4b6b",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_boost.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238466,
+        "bytes": 498,
+        "mtime_ns": 1792686438287075991,
+        "ctime_ns": 1792789178584039455
+      },
+      "settings_sha256": "ba8641f71b944084656d0300de58a9f9f62782048bf0a92a27be63e6349fcd0a"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_jump.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_jump.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229365,
+        "bytes": 39204,
+        "mtime_ns": 1791903763498123271,
+        "ctime_ns": 1792789178597080175
+      },
+      "source_md5": "d8462fffd2297a04e87071a1afd6de1d",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_jump.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238514,
+        "bytes": 495,
+        "mtime_ns": 1792686438251896849,
+        "ctime_ns": 1792789178597410971
+      },
+      "settings_sha256": "1ce53caaeadb51677c27204796ed51e350db67bdb1291d29c9ed34bbfb82f64f"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_iceberg.ogg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_iceberg.ogg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229339,
+        "bytes": 364138,
+        "mtime_ns": 1791903763488565630,
+        "ctime_ns": 1792789178578056832
+      },
+      "source_md5": "7f0dc912e826a739c7547f1eab3d31a5",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_iceberg.ogg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238431,
+        "bytes": 408,
+        "mtime_ns": 1792686399082967965,
+        "ctime_ns": 1792789178578631757
+      },
+      "settings_sha256": "44045fb728e1a890b64d8dbda0c600bffa8bc0a9d65ebd33643445af19832eab"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_hover.wav": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_hover.wav",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229394,
+        "bytes": 11068,
+        "mtime_ns": 1791903763505796951,
+        "ctime_ns": 1792789178613562483
+      },
+      "source_md5": "65d62ccb56ccdf18c3f486d5a113e699",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_hover.wav.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238446,
+        "bytes": 507,
+        "mtime_ns": 1792686438289643374,
+        "ctime_ns": 1792789178613726611
+      },
+      "settings_sha256": "521d754fb3c92032ef96d48292b52adda66bb7aa48eb64d5400f6c0ca3787a21"
+    },
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/icons/icon.svg": {
+      "source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/icons/icon.svg",
+      "source_identity": {
+        "device": 16777234,
+        "inode": 256229408,
+        "bytes": 1663,
+        "mtime_ns": 1791903763509348248,
+        "ctime_ns": 1792789178619721442
+      },
+      "source_md5": "8845f55e56c6600b4982e115445d7d93",
+      "import_settings": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/icons/icon.svg.import",
+      "settings_identity": {
+        "device": 16777234,
+        "inode": 256238442,
+        "bytes": 1026,
+        "mtime_ns": 1792686408337050246,
+        "ctime_ns": 1792789178619978071
+      },
+      "settings_sha256": "665cd592cd6496e2f855c3633b6ef4428dd7307364307c8dfb84f3348ad2490d"
+    }
+  },
+  "eligible_files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_victory.wav-d2f6574f45ebe28d523ef4ef79d5ab05.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238484,
+        "bytes": 91,
+        "mtime_ns": 1792788872209762488,
+        "ctime_ns": 1792788872209820238
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_victory.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_go.wav-f31efe4ca4d34370bbc3aa17f7f6926a.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238529,
+        "bytes": 91,
+        "mtime_ns": 1792788872222081739,
+        "ctime_ns": 1792788872222177615
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_go.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_go.wav-f31efe4ca4d34370bbc3aa17f7f6926a.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238523,
+        "bytes": 15123,
+        "mtime_ns": 1792788872219809666,
+        "ctime_ns": 1792788872220208422
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_go.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup_use.wav-425b5dc4ffd1694fd7408eb8ba01b5f2.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238498,
+        "bytes": 13899,
+        "mtime_ns": 1792788872212375273,
+        "ctime_ns": 1792788872212709069
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup_use.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_chirp.wav-b107fa3ae625cd3c8eaaa797f4b602e3.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238543,
+        "bytes": 91,
+        "mtime_ns": 1792788872225485702,
+        "ctime_ns": 1792788872225569620
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_chirp.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_aurora.ogg-01cc14052b2a67e34ad61b776f989008.oggvorbisstr",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238425,
+        "bytes": 440510,
+        "mtime_ns": 1792788872174475548,
+        "ctime_ns": 1792788872175044514
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_aurora.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_boost.wav-aaa13207d85c9949e02a5cbe25811faa.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238467,
+        "bytes": 91,
+        "mtime_ns": 1792788872205692057,
+        "ctime_ns": 1792788872205889976
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_boost.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_hover.wav-c752321df2b1ef206215b91312209af6.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238447,
+        "bytes": 91,
+        "mtime_ns": 1792788872192306291,
+        "ctime_ns": 1792788872192363583
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_hover.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_stumble.wav-5ee6e0260ab63a0fb4f24ee9dd4e5d48.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238471,
+        "bytes": 91,
+        "mtime_ns": 1792788872205345636,
+        "ctime_ns": 1792788872205411553
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_stumble.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_throw.wav-95ff24ce98062838fb4bfc38d8b172cb.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238449,
+        "bytes": 10107,
+        "mtime_ns": 1792788872194181316,
+        "ctime_ns": 1792788872194258318
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_throw.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/icon.svg-7c8e6dfe2213e2029f33175ecfc9166b.ctex",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238441,
+        "bytes": 8046,
+        "mtime_ns": 1792788872188722325,
+        "ctime_ns": 1792788872188897536
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/icons/icon.svg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_respawn.wav-9106c7c50c0fb093658619c97abc4b74.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238495,
+        "bytes": 21635,
+        "mtime_ns": 1792788872212111645,
+        "ctime_ns": 1792788872212231313
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_respawn.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_title.ogg-445a57e6143c3d5d92f020a04cab9f35.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238428,
+        "bytes": 91,
+        "mtime_ns": 1792788872174845095,
+        "ctime_ns": 1792788872174915720
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_final.ogg-fd967cebe1b29cfa617b720ef681a4c6.oggvorbisstr",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238422,
+        "bytes": 372598,
+        "mtime_ns": 1792788872175024597,
+        "ctime_ns": 1792788872175109348
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_final.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_countdown.wav-a30a3ac0d75e9223c8d819cd88a86ac1.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238535,
+        "bytes": 91,
+        "mtime_ns": 1792788872222886833,
+        "ctime_ns": 1792788872222950167
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_countdown.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_select.wav-8aabec49f1c2b361b0f26b7b3138b85f.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238448,
+        "bytes": 6739,
+        "mtime_ns": 1792788872192735339,
+        "ctime_ns": 1792788872193000717
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_select.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_victory.wav-d2f6574f45ebe28d523ef4ef79d5ab05.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238478,
+        "bytes": 42547,
+        "mtime_ns": 1792788872207690626,
+        "ctime_ns": 1792788872207807377
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_victory.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_aurora.ogg-01cc14052b2a67e34ad61b776f989008.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238439,
+        "bytes": 91,
+        "mtime_ns": 1792788872178133848,
+        "ctime_ns": 1792788872178186765
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_aurora.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_swim.wav-9310e6d2eebbf86386df78dcdf19060b.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238464,
+        "bytes": 91,
+        "mtime_ns": 1792788872200726156,
+        "ctime_ns": 1792788872200961492
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_swim.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_land.wav-fbf83c6dce54cd69f9cd61d00a64a0c5.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238497,
+        "bytes": 9203,
+        "mtime_ns": 1792788872212259813,
+        "ctime_ns": 1792788872212544025
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_land.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_jump.wav-bb157d9eaf9b26a6bc1e958dc988c52b.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238517,
+        "bytes": 91,
+        "mtime_ns": 1792788872216813334,
+        "ctime_ns": 1792788872216914418
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_jump.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238518,
+        "bytes": 91,
+        "mtime_ns": 1792788872217065504,
+        "ctime_ns": 1792788872217125546
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_impact.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_snowball_hit.wav-ba865321d374858862ce0bba5be83da7.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238475,
+        "bytes": 91,
+        "mtime_ns": 1792788872206825406,
+        "ctime_ns": 1792788872206962116
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_snowball_hit.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_unlock.wav-4f1efa38f9282b875cb2cd6e6bb42e29.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238460,
+        "bytes": 91,
+        "mtime_ns": 1792788872200207399,
+        "ctime_ns": 1792788872200500695
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_unlock.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_fish.wav-058bf3b0031f1dd759d4acd0ec2fed62.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238524,
+        "bytes": 91,
+        "mtime_ns": 1792788872220270673,
+        "ctime_ns": 1792788872220533010
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_fish.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_boost.wav-aaa13207d85c9949e02a5cbe25811faa.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238461,
+        "bytes": 15995,
+        "mtime_ns": 1792788872198391416,
+        "ctime_ns": 1792788872199864727
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_boost.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_checkpoint.wav-3fa90bbf4aa2a5a39e3694b3611beb7e.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238539,
+        "bytes": 91,
+        "mtime_ns": 1792788872224741484,
+        "ctime_ns": 1792788872224818693
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_checkpoint.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_stumble.wav-5ee6e0260ab63a0fb4f24ee9dd4e5d48.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238468,
+        "bytes": 11227,
+        "mtime_ns": 1792788872204487041,
+        "ctime_ns": 1792788872204566333
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_stumble.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shield_break.wav-e9a2afbecc889179d6a878198c9ac70b.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238488,
+        "bytes": 15043,
+        "mtime_ns": 1792788872210098492,
+        "ctime_ns": 1792788872210310328
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shield_break.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_countdown.wav-a30a3ac0d75e9223c8d819cd88a86ac1.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238526,
+        "bytes": 7891,
+        "mtime_ns": 1792788872221910028,
+        "ctime_ns": 1792788872222041155
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_countdown.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_finish.wav-e62ccfb69a8c34dad9b30155ecbe2fd7.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238533,
+        "bytes": 91,
+        "mtime_ns": 1792788872223238046,
+        "ctime_ns": 1792788872223321381
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_finish.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_splash.wav-3eb4602963edaf52d8cdbbca1d5efa2c.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238481,
+        "bytes": 91,
+        "mtime_ns": 1792788872208650681,
+        "ctime_ns": 1792788872208699723
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_splash.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shield_break.wav-e9a2afbecc889179d6a878198c9ac70b.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238494,
+        "bytes": 91,
+        "mtime_ns": 1792788872212185479,
+        "ctime_ns": 1792788872212364815
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shield_break.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shove.wav-bff283e6d8c7561dcc20b18027869a2b.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238487,
+        "bytes": 91,
+        "mtime_ns": 1792788872209353149,
+        "ctime_ns": 1792788872209400524
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shove.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_jump.wav-bb157d9eaf9b26a6bc1e958dc988c52b.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238510,
+        "bytes": 8307,
+        "mtime_ns": 1792788872215464190,
+        "ctime_ns": 1792788872215573359
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_jump.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_swim.wav-9310e6d2eebbf86386df78dcdf19060b.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238459,
+        "bytes": 8243,
+        "mtime_ns": 1792788872198994174,
+        "ctime_ns": 1792788872199103467
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_swim.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_race.ogg-d2c571ee692527ddcd06eb332deafdd9.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238433,
+        "bytes": 91,
+        "mtime_ns": 1792788872176037944,
+        "ctime_ns": 1792788872176095320
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup.wav-c7e50aa4b3d2f14e4d61c316ee6c1c96.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238509,
+        "bytes": 18675,
+        "mtime_ns": 1792788872215569608,
+        "ctime_ns": 1792788872215789570
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_finish.wav-e62ccfb69a8c34dad9b30155ecbe2fd7.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238528,
+        "bytes": 19611,
+        "mtime_ns": 1792788872221394188,
+        "ctime_ns": 1792788872221493356
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_finish.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238508,
+        "bytes": 8027,
+        "mtime_ns": 1792788872215280104,
+        "ctime_ns": 1792788872215529483
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_impact.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_final.ogg-fd967cebe1b29cfa617b720ef681a4c6.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238440,
+        "bytes": 91,
+        "mtime_ns": 1792788872177554673,
+        "ctime_ns": 1792788872177608632
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_final.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_chirp.wav-b107fa3ae625cd3c8eaaa797f4b602e3.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238540,
+        "bytes": 13115,
+        "mtime_ns": 1792788872224330145,
+        "ctime_ns": 1792788872224593481
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_chirp.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_select.wav-8aabec49f1c2b361b0f26b7b3138b85f.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238458,
+        "bytes": 91,
+        "mtime_ns": 1792788872197778366,
+        "ctime_ns": 1792788872197834991
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_select.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_checkpoint.wav-3fa90bbf4aa2a5a39e3694b3611beb7e.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238536,
+        "bytes": 16803,
+        "mtime_ns": 1792788872222781457,
+        "ctime_ns": 1792788872222892708
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_checkpoint.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shove.wav-bff283e6d8c7561dcc20b18027869a2b.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238483,
+        "bytes": 8923,
+        "mtime_ns": 1792788872208458678,
+        "ctime_ns": 1792788872208528221
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_shove.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_respawn.wav-9106c7c50c0fb093658619c97abc4b74.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238504,
+        "bytes": 91,
+        "mtime_ns": 1792788872213698750,
+        "ctime_ns": 1792788872213765209
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_respawn.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup_use.wav-425b5dc4ffd1694fd7408eb8ba01b5f2.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238507,
+        "bytes": 91,
+        "mtime_ns": 1792788872213724875,
+        "ctime_ns": 1792788872213811209
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup_use.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_title.ogg-445a57e6143c3d5d92f020a04cab9f35.oggvorbisstr",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238421,
+        "bytes": 338374,
+        "mtime_ns": 1792788872164185741,
+        "ctime_ns": 1792788872164484078
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_title.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_iceberg.ogg-8100c34dfd662e36fc33dc608d55998a.oggvorbisstr",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238423,
+        "bytes": 383382,
+        "mtime_ns": 1792788872169605398,
+        "ctime_ns": 1792788872169728400
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_iceberg.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_splash.wav-3eb4602963edaf52d8cdbbca1d5efa2c.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238476,
+        "bytes": 12211,
+        "mtime_ns": 1792788872206760530,
+        "ctime_ns": 1792788872206936616
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_splash.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_snowball_hit.wav-ba865321d374858862ce0bba5be83da7.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238472,
+        "bytes": 8955,
+        "mtime_ns": 1792788872205394178,
+        "ctime_ns": 1792788872205469512
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_snowball_hit.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_iceberg.ogg-8100c34dfd662e36fc33dc608d55998a.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238434,
+        "bytes": 91,
+        "mtime_ns": 1792788872173468409,
+        "ctime_ns": 1792788872173523576
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_iceberg.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_hover.wav-c752321df2b1ef206215b91312209af6.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238444,
+        "bytes": 2635,
+        "mtime_ns": 1792788872191402404,
+        "ctime_ns": 1792788872191461405
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_ui_hover.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/icon.svg-7c8e6dfe2213e2029f33175ecfc9166b.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238443,
+        "bytes": 91,
+        "mtime_ns": 1792788872189703672,
+        "ctime_ns": 1792788872189767090
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/icons/icon.svg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_fish.wav-058bf3b0031f1dd759d4acd0ec2fed62.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238520,
+        "bytes": 10323,
+        "mtime_ns": 1792788872218602275,
+        "ctime_ns": 1792788872218685859
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_fish.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_slide.wav-5005fa15c69a93ba4009ae60fbd78cdd.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238496,
+        "bytes": 91,
+        "mtime_ns": 1792788872212092769,
+        "ctime_ns": 1792788872212168770
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_slide.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_throw.wav-95ff24ce98062838fb4bfc38d8b172cb.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238454,
+        "bytes": 91,
+        "mtime_ns": 1792788872196893645,
+        "ctime_ns": 1792788872196951980
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_throw.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_race.ogg-d2c571ee692527ddcd06eb332deafdd9.oggvorbisstr",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238424,
+        "bytes": 496110,
+        "mtime_ns": 1792788872169677482,
+        "ctime_ns": 1792788872169948403
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/music_race.ogg"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup.wav-c7e50aa4b3d2f14e4d61c316ee6c1c96.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238519,
+        "bytes": 91,
+        "mtime_ns": 1792788872217554386,
+        "ctime_ns": 1792788872217733263
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_powerup.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_unlock.wav-4f1efa38f9282b875cb2cd6e6bb42e29.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238453,
+        "bytes": 27003,
+        "mtime_ns": 1792788872196353471,
+        "ctime_ns": 1792788872196470889
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_unlock.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_land.wav-fbf83c6dce54cd69f9cd61d00a64a0c5.md5",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238506,
+        "bytes": 91,
+        "mtime_ns": 1792788872213701208,
+        "ctime_ns": 1792788872213777751
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_land.wav"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_slide.wav-5005fa15c69a93ba4009ae60fbd78cdd.sample",
+      "identity": {
+        "device": 16777234,
+        "inode": 256238490,
+        "bytes": 18235,
+        "mtime_ns": 1792788872211123464,
+        "ctime_ns": 1792788872211217091
+      },
+      "proof": "raw_source_md5_and_retained_import_settings",
+      "input": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/assets/audio/sfx_slide.wav"
+    }
+  ],
+  "preserved": [],
+  "file_count": 62,
+  "logical_bytes": 2392316,
+  "free_before": 10303234048,
+  "lsof_open_files": 0,
+  "removed_file_count": 62,
+  "removed_logical_bytes": 2392316,
+  "removed_paths": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_victory.wav-d2f6574f45ebe28d523ef4ef79d5ab05.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_go.wav-f31efe4ca4d34370bbc3aa17f7f6926a.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_go.wav-f31efe4ca4d34370bbc3aa17f7f6926a.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup_use.wav-425b5dc4ffd1694fd7408eb8ba01b5f2.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_chirp.wav-b107fa3ae625cd3c8eaaa797f4b602e3.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_aurora.ogg-01cc14052b2a67e34ad61b776f989008.oggvorbisstr",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_boost.wav-aaa13207d85c9949e02a5cbe25811faa.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_hover.wav-c752321df2b1ef206215b91312209af6.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_stumble.wav-5ee6e0260ab63a0fb4f24ee9dd4e5d48.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_throw.wav-95ff24ce98062838fb4bfc38d8b172cb.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/icon.svg-7c8e6dfe2213e2029f33175ecfc9166b.ctex",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_respawn.wav-9106c7c50c0fb093658619c97abc4b74.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_title.ogg-445a57e6143c3d5d92f020a04cab9f35.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_final.ogg-fd967cebe1b29cfa617b720ef681a4c6.oggvorbisstr",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_countdown.wav-a30a3ac0d75e9223c8d819cd88a86ac1.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_select.wav-8aabec49f1c2b361b0f26b7b3138b85f.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_victory.wav-d2f6574f45ebe28d523ef4ef79d5ab05.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_aurora.ogg-01cc14052b2a67e34ad61b776f989008.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_swim.wav-9310e6d2eebbf86386df78dcdf19060b.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_land.wav-fbf83c6dce54cd69f9cd61d00a64a0c5.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_jump.wav-bb157d9eaf9b26a6bc1e958dc988c52b.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_snowball_hit.wav-ba865321d374858862ce0bba5be83da7.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_unlock.wav-4f1efa38f9282b875cb2cd6e6bb42e29.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_fish.wav-058bf3b0031f1dd759d4acd0ec2fed62.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_boost.wav-aaa13207d85c9949e02a5cbe25811faa.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_checkpoint.wav-3fa90bbf4aa2a5a39e3694b3611beb7e.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_stumble.wav-5ee6e0260ab63a0fb4f24ee9dd4e5d48.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shield_break.wav-e9a2afbecc889179d6a878198c9ac70b.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_countdown.wav-a30a3ac0d75e9223c8d819cd88a86ac1.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_finish.wav-e62ccfb69a8c34dad9b30155ecbe2fd7.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_splash.wav-3eb4602963edaf52d8cdbbca1d5efa2c.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shield_break.wav-e9a2afbecc889179d6a878198c9ac70b.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shove.wav-bff283e6d8c7561dcc20b18027869a2b.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_jump.wav-bb157d9eaf9b26a6bc1e958dc988c52b.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_swim.wav-9310e6d2eebbf86386df78dcdf19060b.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_race.ogg-d2c571ee692527ddcd06eb332deafdd9.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup.wav-c7e50aa4b3d2f14e4d61c316ee6c1c96.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_finish.wav-e62ccfb69a8c34dad9b30155ecbe2fd7.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_impact.wav-40a79849531e019baa840386a7ebe599.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_final.ogg-fd967cebe1b29cfa617b720ef681a4c6.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_chirp.wav-b107fa3ae625cd3c8eaaa797f4b602e3.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_select.wav-8aabec49f1c2b361b0f26b7b3138b85f.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_checkpoint.wav-3fa90bbf4aa2a5a39e3694b3611beb7e.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_shove.wav-bff283e6d8c7561dcc20b18027869a2b.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_respawn.wav-9106c7c50c0fb093658619c97abc4b74.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup_use.wav-425b5dc4ffd1694fd7408eb8ba01b5f2.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_title.ogg-445a57e6143c3d5d92f020a04cab9f35.oggvorbisstr",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_iceberg.ogg-8100c34dfd662e36fc33dc608d55998a.oggvorbisstr",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_splash.wav-3eb4602963edaf52d8cdbbca1d5efa2c.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_snowball_hit.wav-ba865321d374858862ce0bba5be83da7.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_iceberg.ogg-8100c34dfd662e36fc33dc608d55998a.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_ui_hover.wav-c752321df2b1ef206215b91312209af6.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/icon.svg-7c8e6dfe2213e2029f33175ecfc9166b.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_fish.wav-058bf3b0031f1dd759d4acd0ec2fed62.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_slide.wav-5005fa15c69a93ba4009ae60fbd78cdd.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_throw.wav-95ff24ce98062838fb4bfc38d8b172cb.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/music_race.ogg-d2c571ee692527ddcd06eb332deafdd9.oggvorbisstr",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_powerup.wav-c7e50aa4b3d2f14e4d61c316ee6c1c96.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_unlock.wav-4f1efa38f9282b875cb2cd6e6bb42e29.sample",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_land.wav-fbf83c6dce54cd69f9cd61d00a64a0c5.md5",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/.godot/imported/sfx_slide.wav-5005fa15c69a93ba4009ae60fbd78cdd.sample"
+  ],
+  "free_after": 10305708032,
+  "actual_free_gain_bytes": 2473984,
+  "unremoved_proven_files": 0
+}

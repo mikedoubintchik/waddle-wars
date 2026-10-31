@@ -33,3 +33,12 @@ CREATE TABLE IF NOT EXISTS account_retirements (
   clerk_identity_seen_at TEXT,
   clerk_binding_hash TEXT
 );
+
+-- Public leaderboard-only guests. Credentials never enter profiles/cloud saves;
+-- raw bearer tokens are returned once, only their SHA-256 hashes are retained.
+CREATE TABLE IF NOT EXISTS leaderboard_guests (
+  guest_id TEXT PRIMARY KEY,
+  token_sha256 TEXT NOT NULL UNIQUE CHECK(length(token_sha256) = 64),
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "helper_sha256": "887499b0978ae77fba1f30a4ca576fbcd1f04851604a175cc25aa9db6359378b",
+  "helper_sha256": "de2810ccf8b458273c56ac738a8bdff9dd16aa2d80a702ce430fdd6926079a60",
   "pack_memory_helper_sha256": "81709ae527a0cd36b3fb514a22b0492e929c0539d1e69d54feb318816d04a40c",
   "quality_gate": {
     "min_ssim": 0.995,
     "min_psnr_db": 35.0,
     "max_alpha_error": 0
   },
-  "quality_receipt_sha256": "f092d494790519881bb875ad9c97a10bf6ceefac792476a8ac4c033c6cbf8983",
+  "quality_receipt_sha256": "cfc8785e7ad51e3be2ad11db9e61ea8c5941d357ed633749e5dd0c022114d2d6",
   "max_pack_bytes": 220000000,
-  "budget_reason": "High-quality599-texture profile retains every runtime asset, original dimensions, exact alpha and existing mipmap policy. Estimated207.5MB pack plus bounded13MB headroom;150MB would require more scope or lower admitted quality.",
+  "budget_reason": "Preserved legacy admission plus two decoded-CTEX caught-background admissions; unchanged pack ceiling.",
   "source_images_changed": false,
   "assets": [
     {
@@ -1796,6 +1796,36 @@
       "alpha_max_error": 0,
       "min_ssim": 0.9980583963141281,
       "visible_rgb_psnr_db": 39.945708505158464
+    },
+    {
+      "path": "assets/art/ui/runner/inrun_v5/caught_background_desktop_v5.webp",
+      "source_sha256": "b347839af923bf4cf3ba846dc3c421976a032e981f7b3ed32e3b53b014f98b2b",
+      "quality": 0.99,
+      "mipmaps": true,
+      "width": 1672,
+      "height": 941,
+      "sampler_settings_sha256": "05cb937e811e5751c731f4b8ce763e9523af549cefa74089f5209b5694b1a1b5",
+      "imported_path": ".godot/imported/caught_background_desktop_v5.webp-521527a46d34d612fe84c94fbf0e89a7.ctex",
+      "imported_sha256": "3901f808f52d3c9545d91e7a3bd078ce1550c8d8eb9c882a52c9f66fceaf7590",
+      "imported_bytes": 910946,
+      "alpha_max_error": 0,
+      "min_ssim": 0.9982786553536398,
+      "visible_rgb_psnr_db": 46.54309677385744
+    },
+    {
+      "path": "assets/art/ui/runner/inrun_v5/caught_background_portrait_v5.webp",
+      "source_sha256": "86e8cbbbdee5ea0f2a81b235e125cb2538ac5a02eeae1ce39e63b8ad1e7112e9",
+      "quality": 0.99,
+      "mipmaps": true,
+      "width": 941,
+      "height": 1672,
+      "sampler_settings_sha256": "ccf156f50080dcbe103a41633de14bdf448d0d2dd629cbc98362a1b6a33e8c57",
+      "imported_path": ".godot/imported/caught_background_portrait_v5.webp-5c34ea481e0fc47e5d4f8f620bd3338c.ctex",
+      "imported_sha256": "1abb9e0dc860dec66de933808aa61b18cbc7eac37e1d1877c70646267e8b43d3",
+      "imported_bytes": 906156,
+      "alpha_max_error": 0,
+      "min_ssim": 0.9979817744146001,
+      "visible_rgb_psnr_db": 46.297550972456264
     },
     {
       "path": "assets/art/ui/wardrobe_outfits_v1/body_adelie__hat_beanie__goggles_aviator__none.webp",
@@ -8997,5 +9027,7 @@
       "min_ssim": 0.9978168039974479,
       "visible_rgb_psnr_db": 43.913273406885224
     }
-  ]
+  ],
+  "base_profile_sha256": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874",
+  "base_quality_receipt_sha256": "f092d494790519881bb875ad9c97a10bf6ceefac792476a8ac4c033c6cbf8983"
 }

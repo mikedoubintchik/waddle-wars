@@ -1,0 +1,2655 @@
+Using Godot binary: godot
+Case filter: art_review_integrity art_tool_tests runner_day_geometry commerce_backend commerce_revenuecat_backend leaderboard_name_privacy cloud_save_privacy_backend account_retirement_backend glacier_gauntlet_art item_cache_art page_fidelity_corrections runner_covered_world founder_candidate founder_candidate_browser menu_load_test customize_orientation_reflow_test course_poster_wave2_test cosmetic_target_ui runner_progression runner_repeat_menu runner_results_rows runner_sim runner_churn race_sim time_trial ghost endless_sim tutorial_sim grand_prix_sim
+Isolated test project: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5
+Test evidence: /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/tests/waddle-wars-tests-33474-5028
+
+=== art_review_integrity ===
+[art] FAIL Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+[art] RESULT FAIL (1 error(s))
+[art] NOTE review integrity only; unresolved production_ready=false assets=127; release readiness is not evaluated as passed
+
+=== art_tool_tests ===
+..F.......F...........F.F.F.F
+======================================================================
+FAIL: test_excluded_qa_keeps_hash_license_orphan_and_nonexcluded_readiness_gates (tests.test_art_tools.ArtToolTests.test_excluded_qa_keeps_hash_license_orphan_and_nonexcluded_readiness_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 209, in test_excluded_qa_keeps_hash_license_orphan_and_nonexcluded_readiness_gates
+    self.assertTrue(review.validate(), review.errors)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ["Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'"]
+
+======================================================================
+FAIL: test_lod_contract_does_not_relax_character_budget (tests.test_art_tools.ArtToolTests.test_lod_contract_does_not_relax_character_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 351, in test_lod_contract_does_not_relax_character_budget
+    self.assertTrue(validator.validate(), "\n".join(validator.errors))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+
+======================================================================
+FAIL: test_repository_authoring_inventory_validates (tests.test_art_tools.ArtToolTests.test_repository_authoring_inventory_validates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 237, in test_repository_authoring_inventory_validates
+    self.assertTrue(validator.validate(), "\n".join(validator.errors))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+
+======================================================================
+FAIL: test_review_inventory_still_rejects_orphans_hashes_and_licenses (tests.test_art_tools.ArtToolTests.test_review_inventory_still_rejects_orphans_hashes_and_licenses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 309, in test_review_inventory_still_rejects_orphans_hashes_and_licenses
+    self.assertTrue(validator.validate(), "\n".join(validator.errors))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+
+======================================================================
+FAIL: test_strict_release_rejects_review_only_registration (tests.test_art_tools.ArtToolTests.test_strict_release_rejects_review_only_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 297, in test_strict_release_rejects_review_only_registration
+    self.assertTrue(review.validate(), "\n".join(review.errors))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+
+======================================================================
+FAIL: test_unverified_reference_is_source_only (tests.test_art_tools.ArtToolTests.test_unverified_reference_is_source_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/tests/test_art_tools.py", line 332, in test_unverified_reference_is_source_only
+    self.assertTrue(validator.validate(), "\n".join(validator.errors))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Blender version pin cannot be read: [Errno 2] No such file or directory: '/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.w8wls5/art_src/runner/BLENDER_VERSION'
+
+----------------------------------------------------------------------
+Ran 29 tests in 27.851s
+
+FAILED (failures=6)
+
+=== runner_day_geometry ===
+s...
+----------------------------------------------------------------------
+Ran 4 tests in 0.098s
+
+OK (skipped=1)
+
+=== commerce_backend ===
+TAP version 13
+# (node:33940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog matches runtime assets and all products are cosmetic non-consumables
+ok 1 - catalog matches runtime assets and all products are cosmetic non-consumables
+  ---
+  duration_ms: 2.962167
+  type: 'test'
+  ...
+# Subtest: deployed Worker entrypoint routes unavailable commerce instead of generic404
+ok 2 - deployed Worker entrypoint routes unavailable commerce instead of generic404
+  ---
+  duration_ms: 12.95225
+  type: 'test'
+  ...
+# Subtest: Worker commerce preflight uses explicit origin and method policy
+ok 3 - Worker commerce preflight uses explicit origin and method policy
+  ---
+  duration_ms: 0.543625
+  type: 'test'
+  ...
+# Subtest: Worker enabled catalog requires authenticated identity before database or provider access
+ok 4 - Worker enabled catalog requires authenticated identity before database or provider access
+  ---
+  duration_ms: 0.454709
+  type: 'test'
+  ...
+# Subtest: commerce disabled/auth/origin gates fail closed without contacting payment provider
+ok 5 - commerce disabled/auth/origin gates fail closed without contacting payment provider
+  ---
+  duration_ms: 12.797667
+  type: 'test'
+  ...
+# Subtest: native charge-sheet preparation needs explicit sales enablement and notification readiness; reconciliation remains available
+ok 6 - native charge-sheet preparation needs explicit sales enablement and notification readiness; reconciliation remains available
+  ---
+  duration_ms: 23.920292
+  type: 'test'
+  ...
+# Subtest: signed raw Stripe payload verified; changed, stale, future and duplicate timestamps rejected
+ok 7 - signed raw Stripe payload verified; changed, stale, future and duplicate timestamps rejected
+  ---
+  duration_ms: 3.292417
+  type: 'test'
+  ...
+# Subtest: body bound enforces actual streamed size, not only Content-Length
+ok 8 - body bound enforces actual streamed size, not only Content-Length
+  ---
+  duration_ms: 0.6675
+  type: 'test'
+  ...
+# Subtest: checkout sends server price, identity metadata and stable idempotency key; never grants on redirect
+ok 9 - checkout sends server price, identity metadata and stable idempotency key; never grants on redirect
+  ---
+  duration_ms: 6.233333
+  type: 'test'
+  ...
+# Subtest: wrong price or arbitrary return URL rejected
+ok 10 - wrong price or arbitrary return URL rejected
+  ---
+  duration_ms: 7.3045
+  type: 'test'
+  ...
+# Subtest: webhook requires signature and correct mode; client metadata cannot grant
+ok 11 - webhook requires signature and correct mode; client metadata cannot grant
+  ---
+  duration_ms: 9.272833
+  type: 'test'
+  ...
+# Subtest: paid completion and async completion fulfill once; replay returns same ownership
+ok 12 - paid completion and async completion fulfill once; replay returns same ownership
+  ---
+  duration_ms: 6.62525
+  type: 'test'
+  ...
+# Subtest: pending payment grants nothing; async paid event then fulfills
+ok 13 - pending payment grants nothing; async paid event then fulfills
+  ---
+  duration_ms: 3.675875
+  type: 'test'
+  ...
+# Subtest: server re-fetch rejects wrong quantity, amount, identity, price and session ID
+ok 14 - server re-fetch rejects wrong quantity, amount, identity, price and session ID
+  ---
+  duration_ms: 18.620708
+  type: 'test'
+  ...
+# Subtest: refund before completion blocks late fulfillment; full refund revokes active entitlement
+ok 15 - refund before completion blocks late fulfillment; full refund revokes active entitlement
+  ---
+  duration_ms: 12.959125
+  type: 'test'
+  ...
+# Subtest: dispute temporarily revokes; won dispute restores; cannot restore a refunded purchase
+ok 16 - dispute temporarily revokes; won dispute restores; cannot restore a refunded purchase
+  ---
+  duration_ms: 6.085166
+  type: 'test'
+  ...
+# Subtest: native verification unavailable is an explicit failure, never a cosmetic grant
+ok 17 - native verification unavailable is an explicit failure, never a cosmetic grant
+  ---
+  duration_ms: 2.591
+  type: 'test'
+  ...
+# Subtest: native transaction cannot transfer to another app account; refund is terminal; acknowledgment after persistence
+ok 18 - native transaction cannot transfer to another app account; refund is terminal; acknowledgment after persistence
+  ---
+  duration_ms: 2.535417
+  type: 'test'
+  ...
+# Subtest: Apple verifier response must bind app, store account, environment and non-consumable product
+ok 19 - Apple verifier response must bind app, store account, environment and non-consumable product
+  ---
+  duration_ms: 3.879417
+  type: 'test'
+  ...
+# Subtest: Google provider uses signed OAuth, validates authoritative account/product/state, and acknowledges non-consumable
+ok 20 - Google provider uses signed OAuth, validates authoritative account/product/state, and acknowledges non-consumable
+  ---
+  duration_ms: 107.820333
+  type: 'test'
+  ...
+# Subtest: Google permanent buy option fulfills and acknowledges after durable ownership
+ok 21 - Google permanent buy option fulfills and acknowledges after durable ownership
+  ---
+  duration_ms: 55.483875
+  type: 'test'
+  ...
+# Subtest: Google test/live verification rejects opposite-mode receipts before grant or acknowledgment
+ok 22 - Google test/live verification rejects opposite-mode receipts before grant or acknowledgment
+  ---
+  duration_ms: 115.687709
+  type: 'test'
+  ...
+# Subtest: Google malformed or unsupported v2 test context fails closed in both modes
+ok 23 - Google malformed or unsupported v2 test context fails closed in both modes
+  ---
+  duration_ms: 211.694666
+  type: 'test'
+  ...
+# Subtest: Google matching-mode permanent purchases and both refund forms preserve durable fulfillment
+ok 24 - Google matching-mode permanent purchases and both refund forms preserve durable fulfillment
+  ---
+  duration_ms: 245.510459
+  type: 'test'
+  ...
+# Subtest: Google rental options cannot become permanent cosmetic grants or be acknowledged
+ok 25 - Google rental options cannot become permanent cosmetic grants or be acknowledged
+  ---
+  duration_ms: 68.968125
+  type: 'test'
+  ...
+# Subtest: Google permanent preorder remains pending until authoritative purchase completion
+ok 26 - Google permanent preorder remains pending until authoritative purchase completion
+  ---
+  duration_ms: 266.790834
+  type: 'test'
+  ...
+# (node:33941) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native auth configuration, exact host/origin and rate limiter fail closed
+ok 27 - native auth configuration, exact host/origin and rate limiter fail closed
+  ---
+  duration_ms: 30.923041
+  type: 'test'
+  ...
+# Subtest: authorize page uses explicit account connection; no device verifier or secret in URL/page
+ok 28 - authorize page uses explicit account connection; no device verifier or secret in URL/page
+  ---
+  duration_ms: 8.353334
+  type: 'test'
+  ...
+# Subtest: iOS presentation is stored and cannot switch routes, duplicate IDs or inject callback URLs
+ok 29 - iOS presentation is stored and cannot switch routes, duplicate IDs or inject callback URLs
+  ---
+  duration_ms: 6.076
+  type: 'test'
+  ...
+# Subtest: iOS sheet keeps connection code in Security details and never approves fresh sign-in automatically
+ok 30 - iOS sheet keeps connection code in Security details and never approves fresh sign-in automatically
+  ---
+  duration_ms: 7.718042
+  type: 'test'
+  ...
+# Subtest: iOS existing session and OAuth return always require explicit Continue regardless of storage markers
+ok 31 - iOS existing session and OAuth return always require explicit Continue regardless of storage markers
+  ---
+  duration_ms: 5.269167
+  type: 'test'
+  ...
+# Subtest: iOS confirmation double clicks complete once; failed reply never callbacks or retries automatically
+ok 32 - iOS confirmation double clicks complete once; failed reply never callbacks or retries automatically
+  ---
+  duration_ms: 10.18375
+  type: 'test'
+  ...
+# Subtest: iOS session switch while getting token aborts before completion; external browser remains explicit
+ok 33 - iOS session switch while getting token aborts before completion; external browser remains explicit
+  ---
+  duration_ms: 6.751209
+  type: 'test'
+  ...
+# Subtest: executed iOS approval page returns only fixed credential-free callback after verified complete; return alone cannot exchange
+ok 34 - executed iOS approval page returns only fixed credential-free callback after verified complete; return alone cannot exchange
+  ---
+  duration_ms: 9.695083
+  type: 'test'
+  ...
+# Subtest: executed iOS approval page never returns after failed or non-approval reply; cancellation rejects PKCE exchange
+ok 35 - executed iOS approval page never returns after failed or non-approval reply; cancellation rejects PKCE exchange
+  ---
+  duration_ms: 14.841375
+  type: 'test'
+  ...
+# Subtest: PKCE requires browser approval and correct device verifier; user IDs in body do not authorize
+ok 36 - PKCE requires browser approval and correct device verifier; user IDs in body do not authorize
+  ---
+  duration_ms: 4.613875
+  type: 'test'
+  ...
+# Subtest: approved request cannot switch accounts
+ok 37 - approved request cannot switch accounts
+  ---
+  duration_ms: 4.088209
+  type: 'test'
+  ...
+# Subtest: expired request and cancellation reject exchange; no provider token produced
+ok 38 - expired request and cancellation reject exchange; no provider token produced
+  ---
+  duration_ms: 10.966375
+  type: 'test'
+  ...
+# Subtest: revoked/expired/provider-mismatched sessions reject refresh
+ok 39 - revoked/expired/provider-mismatched sessions reject refresh
+  ---
+  duration_ms: 5.026541
+  type: 'test'
+  ...
+# Subtest: explicit logout revokes refresh secret and cannot be resurrected by exchange
+ok 40 - explicit logout revokes refresh secret and cannot be resurrected by exchange
+  ---
+  duration_ms: 4.533583
+  type: 'test'
+  ...
+# Subtest: delayed native refresh cannot return a token after real cancel revokes the grant
+ok 41 - delayed native refresh cannot return a token after real cancel revokes the grant
+  ---
+  duration_ms: 4.864625
+  type: 'test'
+  ...
+# Subtest: delayed native refresh rechecks grant existence and expiry without recreating or extending it
+ok 42 - delayed native refresh rechecks grant existence and expiry without recreating or extending it
+  ---
+  duration_ms: 7.740917
+  type: 'test'
+  ...
+# Subtest: delayed native refresh rejects changed owner, Clerk session, verifier and request bindings
+ok 43 - delayed native refresh rejects changed owner, Clerk session, verifier and request bindings
+  ---
+  duration_ms: 13.651334
+  type: 'test'
+  ...
+# Subtest: delayed native refresh succeeds for unchanged grant without extending its lifetime
+ok 44 - delayed native refresh succeeds for unchanged grant without extending its lifetime
+  ---
+  duration_ms: 3.090542
+  type: 'test'
+  ...
+# Subtest: cancellation racing provider response cannot create a live refresh session
+ok 45 - cancellation racing provider response cannot create a live refresh session
+  ---
+  duration_ms: 2.9715
+  type: 'test'
+  ...
+# Subtest: provider JWT must itself pass host cryptographic verifier with matching user/session
+ok 46 - provider JWT must itself pass host cryptographic verifier with matching user/session
+  ---
+  duration_ms: 2.963958
+  type: 'test'
+  ...
+# Subtest: v2 protocol is bound at start and all authorize/complete downgrades fail closed
+ok 47 - v2 protocol is bound at start and all authorize/complete downgrades fail closed
+  ---
+  duration_ms: 3.2425
+  type: 'test'
+  ...
+# Subtest: v2 shared-link requester cannot poll for victim token before or after browser login without callback proof
+ok 48 - v2 shared-link requester cannot poll for victim token before or after browser login without callback proof
+  ---
+  duration_ms: 3.292041
+  type: 'test'
+  ...
+# Subtest: v2 browser automatically returns only its callback code after Clerk login without extra buttons
+ok 49 - v2 browser automatically returns only its callback code after Clerk login without extra buttons
+  ---
+  duration_ms: 14.118875
+  type: 'test'
+  ...
+# Subtest: v2 callback malformed or failed complete never redirects and never retries approval automatically
+ok 50 - v2 callback malformed or failed complete never redirects and never retries approval automatically
+  ---
+  duration_ms: 9.895458
+  type: 'test'
+  ...
+# Subtest: v2 exact callback plus wrong verifier fails; code expires and duplicate exchange never returns token
+ok 51 - v2 exact callback plus wrong verifier fails; code expires and duplicate exchange never returns token
+  ---
+  duration_ms: 2.742166
+  type: 'test'
+  ...
+# Subtest: v2 concurrent exchanges consume once and create exactly one refresh grant
+ok 52 - v2 concurrent exchanges consume once and create exactly one refresh grant
+  ---
+  duration_ms: 3.583792
+  type: 'test'
+  ...
+# Subtest: v2 delayed exchange loses to cancellation, code expiry, subject retirement or changed session
+ok 53 - v2 delayed exchange loses to cancellation, code expiry, subject retirement or changed session
+  ---
+  duration_ms: 15.304083
+  type: 'test'
+  ...
+# (node:33942) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Apple verified notification revokes earned-independent purchase and deduplicates event
+ok 54 - Apple verified notification revokes earned-independent purchase and deduplicates event
+  ---
+  duration_ms: 33.980708
+  type: 'test'
+  ...
+# Subtest: Apple refund-before-client grant persists terminal tombstone
+ok 55 - Apple refund-before-client grant persists terminal tombstone
+  ---
+  duration_ms: 5.027625
+  type: 'test'
+  ...
+# Subtest: Apple REFUND_REVERSED restores only fresh verified same-account purchase; normal client replay cannot
+ok 56 - Apple REFUND_REVERSED restores only fresh verified same-account purchase; normal client replay cannot
+  ---
+  duration_ms: 6.322417
+  type: 'test'
+  ...
+# Subtest: old reversal cannot resurrect a newer refund, even with delayed concurrent authoritative response
+ok 57 - old reversal cannot resurrect a newer refund, even with delayed concurrent authoritative response
+  ---
+  duration_ms: 7.366833
+  type: 'test'
+  ...
+# Subtest: stale refund delivery after valid reversal does not revoke current purchase; equal-time refund wins
+ok 58 - stale refund delivery after valid reversal does not revoke current purchase; equal-time refund wins
+  ---
+  duration_ms: 7.596208
+  type: 'test'
+  ...
+# Subtest: newer refund learned from client verification advances watermark despite older notification tombstone
+ok 59 - newer refund learned from client verification advances watermark despite older notification tombstone
+  ---
+  duration_ms: 5.204333
+  type: 'test'
+  ...
+# Subtest: Apple reversal rejects account/original-transaction mismatch and retries provider snapshot older than notification
+ok 60 - Apple reversal rejects account/original-transaction mismatch and retries provider snapshot older than notification
+  ---
+  duration_ms: 17.519292
+  type: 'test'
+  ...
+# Subtest: invalid Apple chain, provider failure, wrong app and product never revoke or fulfill
+ok 61 - invalid Apple chain, provider failure, wrong app and product never revoke or fulfill
+  ---
+  duration_ms: 14.019792
+  type: 'test'
+  ...
+# Subtest: Pub/Sub verifies RSA signature, issuer, audience, exact service account, email verification and expiry
+ok 62 - Pub/Sub verifies RSA signature, issuer, audience, exact service account, email verification and expiry
+  ---
+  duration_ms: 216.6255
+  type: 'test'
+  ...
+# Subtest: authenticated full one-time void event revokes and blocks later client grant; wrong subscription/package blocked
+ok 63 - authenticated full one-time void event revokes and blocks later client grant; wrong subscription/package blocked
+  ---
+  duration_ms: 195.048542
+  type: 'test'
+  ...
+# Subtest: authenticated pending Google notification retries; paid notice grants once and acknowledges only after durable ledger write
+ok 64 - authenticated pending Google notification retries; paid notice grants once and acknowledges only after durable ledger write
+  ---
+  duration_ms: 125.555416
+  type: 'test'
+  ...
+# Subtest: mixed Google RTDN delivery rejects opposite-mode grants without consuming retry; probes and full voids stay routed
+ok 65 - mixed Google RTDN delivery rejects opposite-mode grants without consuming retry; probes and full voids stay routed
+  ---
+  duration_ms: 140.103625
+  type: 'test'
+  ...
+# Subtest: unsigned RTDN and disabled notification provider cannot alter ledger
+ok 66 - unsigned RTDN and disabled notification provider cannot alter ledger
+  ---
+  duration_ms: 3.82925
+  type: 'test'
+  ...
+# Subtest: live native receipt and verified refund notification feed analytics once per outcome
+ok 67 - live native receipt and verified refund notification feed analytics once per outcome
+  ---
+  duration_ms: 4.286125
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1265.327417
+
+=== commerce_revenuecat_backend ===
+TAP version 13
+# (node:33956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: config requires explicit platform, authenticated active subject, and returns only selected public key
+ok 1 - config requires explicit platform, authenticated active subject, and returns only selected public key
+  ---
+  duration_ms: 15.976083
+  type: 'test'
+  ...
+# Subtest: sales gate blocks SDK configuration but does not block authoritative restore/revocation
+ok 2 - sales gate blocks SDK configuration but does not block authoritative restore/revocation
+  ---
+  duration_ms: 83.998459
+  type: 'test'
+  ...
+# Subtest: additive migration preserves existing financial rows and missing migration never publishes partial entitlements
+ok 3 - additive migration preserves existing financial rows and missing migration never publishes partial entitlements
+  ---
+  duration_ms: 4.601458
+  type: 'test'
+  ...
+# Subtest: platform sandbox keys select exact SDK and verified platform store transactions grant
+ok 4 - platform sandbox keys select exact SDK and verified platform store transactions grant
+  ---
+  duration_ms: 4.131667
+  type: 'test'
+  ...
+# Subtest: test-mode snapshots never become live-mode ownership
+ok 5 - test-mode snapshots never become live-mode ownership
+  ---
+  duration_ms: 4.345083
+  type: 'test'
+  ...
+# Subtest: server selects encoded authenticated subject, secret bearer, no redirect/cache/platform side effects
+ok 6 - server selects encoded authenticated subject, secret bearer, no redirect/cache/platform side effects
+  ---
+  duration_ms: 3.44075
+  type: 'test'
+  ...
+# Subtest: complete snapshot removes refunded RC entitlement while preserving other provider and earned ownership
+ok 7 - complete snapshot removes refunded RC entitlement while preserving other provider and earned ownership
+  ---
+  duration_ms: 4.317708
+  type: 'test'
+  ...
+# Subtest: duplicate snapshot is idempotent, decreasing/equal-time-conflicting snapshots cannot resurrect revoked access
+ok 8 - duplicate snapshot is idempotent, decreasing/equal-time-conflicting snapshots cannot resurrect revoked access
+  ---
+  duration_ms: 10.040041
+  type: 'test'
+  ...
+# Subtest: older in-flight grant cannot override newer completed revocation
+ok 9 - older in-flight grant cannot override newer completed revocation
+  ---
+  duration_ms: 4.210125
+  type: 'test'
+  ...
+# Subtest: newer failed read still fences an older in-flight response, retaining prior trusted snapshot
+ok 10 - newer failed read still fences an older in-flight response, retaining prior trusted snapshot
+  ---
+  duration_ms: 3.897375
+  type: 'test'
+  ...
+# Subtest: transaction ownership cannot be relinked to another authenticated subject; publication rolls back
+ok 11 - transaction ownership cannot be relinked to another authenticated subject; publication rolls back
+  ---
+  duration_ms: 4.458875
+  type: 'test'
+  ...
+# Subtest: invalid missing_entitlements never erases trusted ownership
+ok 12 - invalid missing_entitlements never erases trusted ownership
+  ---
+  duration_ms: 3.114084
+  type: 'test'
+  ...
+# Subtest: invalid missing_history never erases trusted ownership
+ok 13 - invalid missing_history never erases trusted ownership
+  ---
+  duration_ms: 3.529334
+  type: 'test'
+  ...
+# Subtest: invalid missing_subscriptions never erases trusted ownership
+ok 14 - invalid missing_subscriptions never erases trusted ownership
+  ---
+  duration_ms: 3.464625
+  type: 'test'
+  ...
+# Subtest: invalid foreign_identity never erases trusted ownership
+ok 15 - invalid foreign_identity never erases trusted ownership
+  ---
+  duration_ms: 3.77475
+  type: 'test'
+  ...
+# Subtest: invalid anonymous_alias never erases trusted ownership
+ok 16 - invalid anonymous_alias never erases trusted ownership
+  ---
+  duration_ms: 2.999541
+  type: 'test'
+  ...
+# Subtest: invalid unknown_entitlement never erases trusted ownership
+ok 17 - invalid unknown_entitlement never erases trusted ownership
+  ---
+  duration_ms: 2.993833
+  type: 'test'
+  ...
+# Subtest: invalid unknown_product never erases trusted ownership
+ok 18 - invalid unknown_product never erases trusted ownership
+  ---
+  duration_ms: 2.955167
+  type: 'test'
+  ...
+# Subtest: invalid wrong_product never erases trusted ownership
+ok 19 - invalid wrong_product never erases trusted ownership
+  ---
+  duration_ms: 2.898917
+  type: 'test'
+  ...
+# Subtest: invalid wrong_store never erases trusted ownership
+ok 20 - invalid wrong_store never erases trusted ownership
+  ---
+  duration_ms: 3.371792
+  type: 'test'
+  ...
+# Subtest: invalid mixed_environment never erases trusted ownership
+ok 21 - invalid mixed_environment never erases trusted ownership
+  ---
+  duration_ms: 2.726209
+  type: 'test'
+  ...
+# Subtest: invalid missing_sandbox never erases trusted ownership
+ok 22 - invalid missing_sandbox never erases trusted ownership
+  ---
+  duration_ms: 2.83375
+  type: 'test'
+  ...
+# Subtest: invalid missing_transaction never erases trusted ownership
+ok 23 - invalid missing_transaction never erases trusted ownership
+  ---
+  duration_ms: 2.953166
+  type: 'test'
+  ...
+# Subtest: invalid duplicate_transaction never erases trusted ownership
+ok 24 - invalid duplicate_transaction never erases trusted ownership
+  ---
+  duration_ms: 2.754875
+  type: 'test'
+  ...
+# Subtest: invalid numeric_transaction_id never erases trusted ownership
+ok 25 - invalid numeric_transaction_id never erases trusted ownership
+  ---
+  duration_ms: 3.55925
+  type: 'test'
+  ...
+# Subtest: invalid transaction_date_mismatch never erases trusted ownership
+ok 26 - invalid transaction_date_mismatch never erases trusted ownership
+  ---
+  duration_ms: 2.741708
+  type: 'test'
+  ...
+# Subtest: invalid refunded_transaction_with_active_entitlement never erases trusted ownership
+ok 27 - invalid refunded_transaction_with_active_entitlement never erases trusted ownership
+  ---
+  duration_ms: 2.824542
+  type: 'test'
+  ...
+# Subtest: invalid subscription never erases trusted ownership
+ok 28 - invalid subscription never erases trusted ownership
+  ---
+  duration_ms: 2.721709
+  type: 'test'
+  ...
+# Subtest: invalid missing_expiry never erases trusted ownership
+ok 29 - invalid missing_expiry never erases trusted ownership
+  ---
+  duration_ms: 2.857833
+  type: 'test'
+  ...
+# Subtest: invalid future_expiry never erases trusted ownership
+ok 30 - invalid future_expiry never erases trusted ownership
+  ---
+  duration_ms: 3.067458
+  type: 'test'
+  ...
+# Subtest: invalid grace_period never erases trusted ownership
+ok 31 - invalid grace_period never erases trusted ownership
+  ---
+  duration_ms: 2.876292
+  type: 'test'
+  ...
+# Subtest: invalid invalid_calendar never erases trusted ownership
+ok 32 - invalid invalid_calendar never erases trusted ownership
+  ---
+  duration_ms: 2.987
+  type: 'test'
+  ...
+# Subtest: invalid stale_provider_timestamp never erases trusted ownership
+ok 33 - invalid stale_provider_timestamp never erases trusted ownership
+  ---
+  duration_ms: 2.803791
+  type: 'test'
+  ...
+# Subtest: invalid future_provider_timestamp never erases trusted ownership
+ok 34 - invalid future_provider_timestamp never erases trusted ownership
+  ---
+  duration_ms: 3.924125
+  type: 'test'
+  ...
+# Subtest: invalid inconsistent_timestamp never erases trusted ownership
+ok 35 - invalid inconsistent_timestamp never erases trusted ownership
+  ---
+  duration_ms: 2.722
+  type: 'test'
+  ...
+# Subtest: invalid pagination never erases trusted ownership
+ok 36 - invalid pagination never erases trusted ownership
+  ---
+  duration_ms: 2.66975
+  type: 'test'
+  ...
+# Subtest: invalid partial never erases trusted ownership
+ok 37 - invalid partial never erases trusted ownership
+  ---
+  duration_ms: 2.678708
+  type: 'test'
+  ...
+# Subtest: known expired entitlement revokes its RC grant
+ok 38 - known expired entitlement revokes its RC grant
+  ---
+  duration_ms: 2.792584
+  type: 'test'
+  ...
+# Subtest: untrusted client fields and unknown expected products never contact RevenueCat
+ok 39 - untrusted client fields and unknown expected products never contact RevenueCat
+  ---
+  duration_ms: 2.212542
+  type: 'test'
+  ...
+# Subtest: unauthenticated, bad-origin, disabled and retired requests never contact upstream
+ok 40 - unauthenticated, bad-origin, disabled and retired requests never contact upstream
+  ---
+  duration_ms: 3.844
+  type: 'test'
+  ...
+# Subtest: account retirement while upstream read is pending fences publication
+ok 41 - account retirement while upstream read is pending fences publication
+  ---
+  duration_ms: 2.5255
+  type: 'test'
+  ...
+# Subtest: retirement racing atomic batch rolls back grants and transaction claims
+ok 42 - retirement racing atomic batch rolls back grants and transaction claims
+  ---
+  duration_ms: 2.425
+  type: 'test'
+  ...
+# Subtest: configuration mapping changes cannot silently revoke or remap existing verified snapshots
+ok 43 - configuration mapping changes cannot silently revoke or remap existing verified snapshots
+  ---
+  duration_ms: 2.615042
+  type: 'test'
+  ...
+# Subtest: changed provider credential cannot erase ownership via another project empty-customer response
+ok 44 - changed provider credential cannot erase ownership via another project empty-customer response
+  ---
+  duration_ms: 2.595333
+  type: 'test'
+  ...
+# Subtest: disabled or removed adapter flag preserves already verified aggregate entitlements
+ok 45 - disabled or removed adapter flag preserves already verified aggregate entitlements
+  ---
+  duration_ms: 2.734125
+  type: 'test'
+  ...
+# Subtest: decoded compressed JSON is bounded without comparing encoded Content-Length
+ok 46 - decoded compressed JSON is bounded without comparing encoded Content-Length
+  ---
+  duration_ms: 3.780625
+  type: 'test'
+  ...
+# Subtest: secret SDK keys, platform/key mismatch, ambiguous mappings and live legacy bundles fail closed
+ok 47 - secret SDK keys, platform/key mismatch, ambiguous mappings and live legacy bundles fail closed
+  ---
+  duration_ms: 10.517916
+  type: 'test'
+  ...
+# Subtest: upstream non200 preserves prior verified ownership without secret disclosure
+ok 48 - upstream non200 preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.682833
+  type: 'test'
+  ...
+# Subtest: upstream unauthorized preserves prior verified ownership without secret disclosure
+ok 49 - upstream unauthorized preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.564917
+  type: 'test'
+  ...
+# Subtest: upstream redirect preserves prior verified ownership without secret disclosure
+ok 50 - upstream redirect preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.564459
+  type: 'test'
+  ...
+# Subtest: upstream wrong_mime preserves prior verified ownership without secret disclosure
+ok 51 - upstream wrong_mime preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.717375
+  type: 'test'
+  ...
+# Subtest: upstream truncated_json preserves prior verified ownership without secret disclosure
+ok 52 - upstream truncated_json preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.94425
+  type: 'test'
+  ...
+# Subtest: upstream truncated_length preserves prior verified ownership without secret disclosure
+ok 53 - upstream truncated_length preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.631625
+  type: 'test'
+  ...
+# Subtest: upstream oversized preserves prior verified ownership without secret disclosure
+ok 54 - upstream oversized preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.872792
+  type: 'test'
+  ...
+# Subtest: upstream network preserves prior verified ownership without secret disclosure
+ok 55 - upstream network preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.97425
+  type: 'test'
+  ...
+# Subtest: eight-second deadline also covers a stalled response body
+ok 56 - eight-second deadline also covers a stalled response body
+  ---
+  duration_ms: 8005.656375
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8345.973875
+
+=== leaderboard_name_privacy ===
+TAP version 13
+# (node:33977) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: score without an explicit public handle uses Penguin, not auth identity
+ok 1 - score without an explicit public handle uses Penguin, not auth identity
+  ---
+  duration_ms: 13.824833
+  type: 'test'
+  ...
+# Subtest: explicit public handle remains sanitized and is reused on later submissions
+ok 2 - explicit public handle remains sanitized and is reused on later submissions
+  ---
+  duration_ms: 2.297459
+  type: 'test'
+  ...
+# Subtest: invalid custom handle cannot expose private account fallback
+ok 3 - invalid custom handle cannot expose private account fallback
+  ---
+  duration_ms: 1.768041
+  type: 'test'
+  ...
+# Subtest: public leaderboard reflects safe newly submitted fallback name
+ok 4 - public leaderboard reflects safe newly submitted fallback name
+  ---
+  duration_ms: 1.702542
+  type: 'test'
+  ...
+# Subtest: all shipped race courses accept real time records; runner and Expedition stay separate
+ok 5 - all shipped race courses accept real time records; runner and Expedition stay separate
+  ---
+  duration_ms: 5.601125
+  type: 'test'
+  ...
+# Subtest: invalid cross-mode boards cannot mix time, runner and Expedition scoring systems
+ok 6 - invalid cross-mode boards cannot mix time, runner and Expedition scoring systems
+  ---
+  duration_ms: 2.745584
+  type: 'test'
+  ...
+# Subtest: simultaneous completed runs and retries retain the real personal best
+ok 7 - simultaneous completed runs and retries retain the real personal best
+  ---
+  duration_ms: 3.1245
+  type: 'test'
+  ...
+# Subtest: score values are bounded integer JSON numbers, never coerced strings or flags
+ok 8 - score values are bounded integer JSON numbers, never coerced strings or flags
+  ---
+  duration_ms: 3.045958
+  type: 'test'
+  ...
+# Subtest: in-flight lower score cannot overwrite a better score committed immediately before its write
+ok 9 - in-flight lower score cannot overwrite a better score committed immediately before its write
+  ---
+  duration_ms: 1.355791
+  type: 'test'
+  ...
+# Subtest: tied ranks identify only authenticated owner and never expose account IDs
+ok 10 - tied ranks identify only authenticated owner and never expose account IDs
+  ---
+  duration_ms: 1.99075
+  type: 'test'
+  ...
+# Subtest: authenticated profile read restores only own explicit public handle
+ok 11 - authenticated profile read restores only own explicit public handle
+  ---
+  duration_ms: 1.189166
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 321.246209
+
+=== cloud_save_privacy_backend ===
+TAP version 13
+# (node:33981) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cloud-save GET and PUT require authentication and leave stored data unchanged
+ok 1 - cloud-save GET and PUT require authentication and leave stored data unchanged
+  ---
+  duration_ms: 11.1265
+  type: 'test'
+  ...
+# Subtest: PUT strips per-account commerce cache before storage and GET preserves earned progress
+ok 2 - PUT strips per-account commerce cache before storage and GET preserves earned progress
+  ---
+  duration_ms: 4.938541
+  type: 'test'
+  ...
+# Subtest: object saves without commerce round-trip nested gameplay and settings fields
+ok 3 - object saves without commerce round-trip nested gameplay and settings fields
+  ---
+  duration_ms: 2.522834
+  type: 'test'
+  ...
+# Subtest: commerce is excluded regardless of cache value shape
+ok 4 - commerce is excluded regardless of cache value shape
+  ---
+  duration_ms: 3.295792
+  type: 'test'
+  ...
+# Subtest: PUT excludes local deletion owners and raw recovery receipts from storage and response
+ok 5 - PUT excludes local deletion owners and raw recovery receipts from storage and response
+  ---
+  duration_ms: 1.165708
+  type: 'test'
+  ...
+# Subtest: GET excludes every deletion field from legacy responses without rewriting stored row
+ok 6 - GET excludes every deletion field from legacy responses without rewriting stored row
+  ---
+  duration_ms: 0.744375
+  type: 'test'
+  ...
+# Subtest: reserved deletion fields are excluded on PUT and legacy GET regardless of JSON value shape
+ok 7 - reserved deletion fields are excluded on PUT and legacy GET regardless of JSON value shape
+  ---
+  duration_ms: 16.985791
+  type: 'test'
+  ...
+# Subtest: deletion filtering is top-level only and preserves earned nested gameplay exactly
+ok 8 - deletion filtering is top-level only and preserves earned nested gameplay exactly
+  ---
+  duration_ms: 1.154291
+  type: 'test'
+  ...
+# Subtest: authenticated subjects cannot read or overwrite another account save
+ok 9 - authenticated subjects cannot read or overwrite another account save
+  ---
+  duration_ms: 2.154625
+  type: 'test'
+  ...
+# Subtest: a different authenticated account sees no save when only another subject has one
+ok 10 - a different authenticated account sees no save when only another subject has one
+  ---
+  duration_ms: 1.034875
+  type: 'test'
+  ...
+# Subtest: PUT rejects arrays, null and primitive JSON without replacing valid progress
+ok 11 - PUT rejects arrays, null and primitive JSON without replacing valid progress
+  ---
+  duration_ms: 2.048541
+  type: 'test'
+  ...
+# Subtest: PUT rejects malformed JSON without inserting a save
+ok 12 - PUT rejects malformed JSON without inserting a save
+  ---
+  duration_ms: 1.17925
+  type: 'test'
+  ...
+# Subtest: PUT rejects save bodies over 128 KiB measured as UTF-8 bytes
+ok 13 - PUT rejects save bodies over 128 KiB measured as UTF-8 bytes
+  ---
+  duration_ms: 1.996042
+  type: 'test'
+  ...
+# Subtest: GET removes commerce from legacy responses while leaving existing database row intact
+ok 14 - GET removes commerce from legacy responses while leaving existing database row intact
+  ---
+  duration_ms: 0.524458
+  type: 'test'
+  ...
+# Subtest: invalid legacy stored JSON returns a safe error without exposing or erasing raw data
+ok 15 - invalid legacy stored JSON returns a safe error without exposing or erasing raw data
+  ---
+  duration_ms: 1.581417
+  type: 'test'
+  ...
+# Subtest: revisioned sync advertises capability and protects first-write races
+ok 16 - revisioned sync advertises capability and protects first-write races
+  ---
+  duration_ms: 1.596542
+  type: 'test'
+  ...
+# Subtest: conditional updates reject stale revisions without losing the winning save
+ok 17 - conditional updates reject stale revisions without losing the winning save
+  ---
+  duration_ms: 1.423333
+  type: 'test'
+  ...
+# Subtest: concurrent conditional writes cannot both replace the same revision
+ok 18 - concurrent conditional writes cannot both replace the same revision
+  ---
+  duration_ms: 1.099
+  type: 'test'
+  ...
+# Subtest: upgraded save rejects legacy overwrite and excludes device ownership marker
+ok 19 - upgraded save rejects legacy overwrite and excludes device ownership marker
+  ---
+  duration_ms: 1.000583
+  type: 'test'
+  ...
+# Subtest: bad conditional requests never replace an existing save
+ok 20 - bad conditional requests never replace an existing save
+  ---
+  duration_ms: 1.815041
+  type: 'test'
+  ...
+# Subtest: revisioned save uses authenticated account even with another user in query
+ok 21 - revisioned save uses authenticated account even with another user in query
+  ---
+  duration_ms: 0.996375
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.032292
+
+=== account_retirement_backend ===
+TAP version 13
+# (node:33985) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: retirement atomically erases personal rows and retains financial evidence for only requested subject
+ok 1 - retirement atomically erases personal rows and retains financial evidence for only requested subject
+  ---
+  duration_ms: 4.464916
+  type: 'test'
+  ...
+# Subtest: failed personal erasure rolls back retirement marker and every earlier deletion
+ok 2 - failed personal erasure rolls back retirement marker and every earlier deletion
+  ---
+  duration_ms: 1.86075
+  type: 'test'
+  ...
+# Subtest: every subject table rejects retired inserts regardless of request-level checks
+ok 3 - every subject table rejects retired inserts regardless of request-level checks
+  ---
+  duration_ms: 2.069584
+  type: 'test'
+  ...
+# Subtest: personal/auth/store updates cannot mutate or transfer retired identity in either direction
+ok 4 - personal/auth/store updates cannot mutate or transfer retired identity in either direction
+  ---
+  duration_ms: 1.682125
+  type: 'test'
+  ...
+# Subtest: anonymous PKCE requests survive subject sweep but cannot approve retired identity later
+ok 5 - anonymous PKCE requests survive subject sweep but cannot approve retired identity later
+  ---
+  duration_ms: 1.70125
+  type: 'test'
+  ...
+# Subtest: retired financial proof accepts same-subject refunds/disputes and refuses reactivation or ownership transfer
+ok 6 - retired financial proof accepts same-subject refunds/disputes and refuses reactivation or ownership transfer
+  ---
+  duration_ms: 1.853333
+  type: 'test'
+  ...
+# Subtest: refund reversal tombstone deletion cannot remove retirement or recreate ownership
+ok 7 - refund reversal tombstone deletion cannot remove retirement or recreate ownership
+  ---
+  duration_ms: 1.414791
+  type: 'test'
+  ...
+# Subtest: retirement racing verified refund reversal rolls back tombstone deletion and suppresses grant
+ok 8 - retirement racing verified refund reversal rolls back tombstone deletion and suppresses grant
+  ---
+  duration_ms: 1.653834
+  type: 'test'
+  ...
+# Subtest: retirement racing native fulfillment prevents new transaction and provider acknowledgment
+ok 9 - retirement racing native fulfillment prevents new transaction and provider acknowledgment
+  ---
+  duration_ms: 1.594959
+  type: 'test'
+  ...
+# Subtest: write authorized before retirement loses race at database fence and batch changes roll back
+ok 10 - write authorized before retirement loses race at database fence and batch changes roll back
+  ---
+  duration_ms: 1.628709
+  type: 'test'
+  ...
+# Subtest: deletion gates reject before retirement or provider calls
+ok 11 - deletion gates reject before retirement or provider calls
+  ---
+  duration_ms: 42.467791
+  type: 'test'
+  ...
+# Subtest: receipt migration supports fresh and existing databases without inventing receipts for retired markers
+ok 12 - receipt migration supports fresh and existing databases without inventing receipts for retired markers
+  ---
+  duration_ms: 5.699833
+  type: 'test'
+  ...
+# Subtest: receipt hash, retirement marker and all personal erasure roll back together
+ok 13 - receipt hash, retirement marker and all personal erasure roll back together
+  ---
+  duration_ms: 2.039958
+  type: 'test'
+  ...
+# Subtest: receipt ownership is immutable and a digest collision cannot erase another subject
+ok 14 - receipt ownership is immutable and a digest collision cannot erase another subject
+  ---
+  duration_ms: 2.2405
+  type: 'test'
+  ...
+# Subtest: concurrent same-owner receipts are idempotent and token rotation cannot win a second registration
+ok 15 - concurrent same-owner receipts are idempotent and token rotation cannot win a second registration
+  ---
+  duration_ms: 3.808167
+  type: 'test'
+  ...
+# Subtest: cross-owner registration race has exactly one retirement and cannot steal its receipt
+ok 16 - cross-owner registration race has exactly one retirement and cannot steal its receipt
+  ---
+  duration_ms: 2.675416
+  type: 'test'
+  ...
+# Subtest: receipt status is read-only, hash-only, minimal and independent of JWT or provider credentials
+ok 17 - receipt status is read-only, hash-only, minimal and independent of JWT or provider credentials
+  ---
+  duration_ms: 2.389041
+  type: 'test'
+  ...
+# Subtest: receipt route strictly rejects method, query, credentials, malformed tokens and deployment gates
+ok 18 - receipt route strictly rejects method, query, credentials, malformed tokens and deployment gates
+  ---
+  duration_ms: 31.0985
+  type: 'test'
+  ...
+# Subtest: receipt CORS preflight permits capability header only for approved origins
+ok 19 - receipt CORS preflight permits capability header only for approved origins
+  ---
+  duration_ms: 1.294333
+  type: 'test'
+  ...
+# Subtest: rotating guessed receipts does not rotate limiter bucket or leak capabilities in keys
+ok 20 - rotating guessed receipts does not rotate limiter bucket or leak capabilities in keys
+  ---
+  duration_ms: 2.401625
+  type: 'test'
+  ...
+# Subtest: provider failure preserves retirement and permits truthful idempotent deletion retry
+ok 21 - provider failure preserves retirement and permits truthful idempotent deletion retry
+  ---
+  duration_ms: 3.722958
+  type: 'test'
+  ...
+# Subtest: network failure leaves identity pending without undoing personal erasure
+ok 22 - network failure leaves identity pending without undoing personal erasure
+  ---
+  duration_ms: 1.942083
+  type: 'test'
+  ...
+# Subtest: initial provider absence, mismatched identity or bad response remains pending without DELETE
+ok 23 - initial provider absence, mismatched identity or bad response remains pending without DELETE
+  ---
+  duration_ms: 7.562333
+  type: 'test'
+  ...
+# Subtest: first matching GET records identity proof before DELETE404 is accepted
+ok 24 - first matching GET records identity proof before DELETE404 is accepted
+  ---
+  duration_ms: 1.679708
+  type: 'test'
+  ...
+# Subtest: lost DELETE reply after identity proof retries safely through provider404 without client JWT
+ok 25 - lost DELETE reply after identity proof retries safely through provider404 without client JWT
+  ---
+  duration_ms: 1.765917
+  type: 'test'
+  ...
+# Subtest: rotated synthetic Clerk key requires new identity proof and GET404 cannot complete deletion
+ok 26 - rotated synthetic Clerk key requires new identity proof and GET404 cannot complete deletion
+  ---
+  duration_ms: 1.763542
+  type: 'test'
+  ...
+# Subtest: bounded retry queue persists failures, completes oldest pending identities, and needs no client token
+ok 27 - bounded retry queue persists failures, completes oldest pending identities, and needs no client token
+  ---
+  duration_ms: 2.448625
+  type: 'test'
+  ...
+# Subtest: retry queue rejects disabled configuration and out-of-range limits without provider calls
+ok 28 - retry queue rejects disabled configuration and out-of-range limits without provider calls
+  ---
+  duration_ms: 1.273584
+  type: 'test'
+  ...
+# Subtest: actual worker deletion verifies signed JWT, completes identity once, and permits raw-auth retry
+ok 29 - actual worker deletion verifies signed JWT, completes identity once, and permits raw-auth retry
+  ---
+  duration_ms: 3.809583
+  type: 'test'
+  ...
+# Subtest: lost client deletion reply recovers status after JWT expires without any authentication or provider fetch
+ok 30 - lost client deletion reply recovers status after JWT expires without any authentication or provider fetch
+  ---
+  duration_ms: 5.118667
+  type: 'test'
+  ...
+# Subtest: authenticated deletion status retains authoritative requested:false for active account
+ok 31 - authenticated deletion status retains authoritative requested:false for active account
+  ---
+  duration_ms: 1.309
+  type: 'test'
+  ...
+# Subtest: valid old Clerk JWT cannot read or recreate personal data, store binding or entitlements
+ok 32 - valid old Clerk JWT cannot read or recreate personal data, store binding or entitlements
+  ---
+  duration_ms: 5.075709
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.00175
+
+=== glacier_gauntlet_art ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+  PASS profile_exists
+  PASS profile_valid
+  PASS tier_high
+  PASS tier_medium
+  PASS tier_low
+  PASS fragment_json
+  PASS source_export_count
+  PASS production_readiness_uniform
+  PASS profile_readiness_matches
+  PASS fragment_hashes
+  PASS fragment_licenses
+  PASS wrapper_glacier_edge_kerb_v1
+  PASS budget_glacier_edge_kerb_v1
+  PASS surface_glacier_edge_kerb_v1
+  PASS pivot_glacier_edge_kerb_v1
+  PASS lod_import_glacier_edge_kerb_v1
+  PASS wrapper_glacier_surface_inlay_v1
+  PASS budget_glacier_surface_inlay_v1
+  PASS surface_glacier_surface_inlay_v1
+  PASS pivot_glacier_surface_inlay_v1
+  PASS lod_import_glacier_surface_inlay_v1
+  PASS wrapper_glacier_track_skin_patch_v1
+  PASS budget_glacier_track_skin_patch_v1
+  PASS surface_glacier_track_skin_patch_v1
+  PASS pivot_glacier_track_skin_patch_v1
+  PASS lod_import_glacier_track_skin_patch_v1
+  PASS wrapper_glacier_route_beacon_v1
+  PASS budget_glacier_route_beacon_v1
+  PASS surface_glacier_route_beacon_v1
+  PASS pivot_glacier_route_beacon_v1
+  PASS lod_import_glacier_route_beacon_v1
+  PASS wrapper_glacier_route_flag_v1
+  PASS budget_glacier_route_flag_v1
+  PASS surface_glacier_route_flag_v1
+  PASS pivot_glacier_route_flag_v1
+  PASS lod_import_glacier_route_flag_v1
+  PASS wrapper_glacier_snow_fence_v1
+  PASS budget_glacier_snow_fence_v1
+  PASS surface_glacier_snow_fence_v1
+  PASS pivot_glacier_snow_fence_v1
+  PASS lod_import_glacier_snow_fence_v1
+  PASS wrapper_glacier_expedition_crate_v1
+  PASS budget_glacier_expedition_crate_v1
+  PASS surface_glacier_expedition_crate_v1
+  PASS pivot_glacier_expedition_crate_v1
+  PASS lod_import_glacier_expedition_crate_v1
+  PASS wrapper_glacier_rescue_sled_v1
+  PASS budget_glacier_rescue_sled_v1
+  PASS surface_glacier_rescue_sled_v1
+  PASS pivot_glacier_rescue_sled_v1
+  PASS lod_import_glacier_rescue_sled_v1
+  PASS wrapper_glacier_field_tent_v1
+  PASS budget_glacier_field_tent_v1
+  PASS surface_glacier_field_tent_v1
+  PASS pivot_glacier_field_tent_v1
+  PASS lod_import_glacier_field_tent_v1
+  PASS wrapper_glacier_field_lab_v1
+  PASS budget_glacier_field_lab_v1
+  PASS surface_glacier_field_lab_v1
+  PASS pivot_glacier_field_lab_v1
+  PASS lod_import_glacier_field_lab_v1
+  PASS wrapper_glacier_camp_lamp_v1
+  PASS budget_glacier_camp_lamp_v1
+  PASS surface_glacier_camp_lamp_v1
+  PASS pivot_glacier_camp_lamp_v1
+  PASS lod_import_glacier_camp_lamp_v1
+  PASS wrapper_glacier_weather_mast_v1
+  PASS budget_glacier_weather_mast_v1
+  PASS surface_glacier_weather_mast_v1
+  PASS pivot_glacier_weather_mast_v1
+  PASS lod_import_glacier_weather_mast_v1
+  PASS wrapper_glacier_ice_spire_v1
+  PASS budget_glacier_ice_spire_v1
+  PASS surface_glacier_ice_spire_v1
+  PASS pivot_glacier_ice_spire_v1
+  PASS lod_import_glacier_ice_spire_v1
+  PASS wrapper_glacier_ice_boulder_v1
+  PASS budget_glacier_ice_boulder_v1
+  PASS surface_glacier_ice_boulder_v1
+  PASS pivot_glacier_ice_boulder_v1
+  PASS lod_import_glacier_ice_boulder_v1
+  PASS wrapper_glacier_snowbank_v1
+  PASS budget_glacier_snowbank_v1
+  PASS surface_glacier_snowbank_v1
+  PASS pivot_glacier_snowbank_v1
+  PASS lod_import_glacier_snowbank_v1
+  PASS wrapper_glacier_layered_ridge_v1
+  PASS budget_glacier_layered_ridge_v1
+  PASS surface_glacier_layered_ridge_v1
+  PASS pivot_glacier_layered_ridge_v1
+  PASS lod_import_glacier_layered_ridge_v1
+  PASS wrapper_glacier_cave_buttress_v1
+  PASS budget_glacier_cave_buttress_v1
+  PASS surface_glacier_cave_buttress_v1
+  PASS pivot_glacier_cave_buttress_v1
+  PASS lod_import_glacier_cave_buttress_v1
+  PASS wrapper_glacier_duck_gate_v1
+  PASS budget_glacier_duck_gate_v1
+  PASS surface_glacier_duck_gate_v1
+  PASS pivot_glacier_duck_gate_v1
+  PASS lod_import_glacier_duck_gate_v1
+  PASS wrapper_glacier_snowball_warning_v1
+  PASS budget_glacier_snowball_warning_v1
+  PASS surface_glacier_snowball_warning_v1
+  PASS pivot_glacier_snowball_warning_v1
+  PASS lod_import_glacier_snowball_warning_v1
+  PASS wrapper_glacier_cracking_ice_marker_v1
+  PASS budget_glacier_cracking_ice_marker_v1
+  PASS surface_glacier_cracking_ice_marker_v1
+  PASS pivot_glacier_cracking_ice_marker_v1
+  PASS lod_import_glacier_cracking_ice_marker_v1
+  PASS wrapper_glacier_boost_marker_v1
+  PASS budget_glacier_boost_marker_v1
+  PASS surface_glacier_boost_marker_v1
+  PASS pivot_glacier_boost_marker_v1
+  PASS lod_import_glacier_boost_marker_v1
+  PASS wrapper_glacier_ice_arch_landmark_v1
+  PASS budget_glacier_ice_arch_landmark_v1
+  PASS surface_glacier_ice_arch_landmark_v1
+  PASS pivot_glacier_ice_arch_landmark_v1
+  PASS lod_import_glacier_ice_arch_landmark_v1
+  PASS wrapper_glacier_frozen_fall_landmark_v1
+  PASS budget_glacier_frozen_fall_landmark_v1
+  PASS surface_glacier_frozen_fall_landmark_v1
+  PASS pivot_glacier_frozen_fall_landmark_v1
+  PASS lod_import_glacier_frozen_fall_landmark_v1
+  PASS wrapper_glacier_summit_station_landmark_v1
+  PASS budget_glacier_summit_station_landmark_v1
+  PASS surface_glacier_summit_station_landmark_v1
+  PASS pivot_glacier_summit_station_landmark_v1
+  PASS lod_import_glacier_summit_station_landmark_v1
+  PASS atlas_material
+  PASS atlas_1024
+  PASS texture_import_albedo
+  PASS texture_import_normal
+  PASS texture_import_orm
+  PASS kit_active
+  PASS kit_complete
+  PASS layout_dense
+  PASS warmup_glacier_duck_gate_v1
+  PASS warmup_glacier_snowball_warning_v1
+  PASS warmup_glacier_cracking_ice_marker_v1
+  PASS warmup_glacier_boost_marker_v1
+  PASS warmup_glacier_summit_station_landmark_v1
+  PASS warmup_bounded
+  PASS gameplay_guide_parity
+  PASS collider_transform_parity
+  PASS hazard_transform_parity
+  PASS visual_root_no_collision
+  PASS chunk_range_local
+  PASS crystalline_material_family
+  PASS atmospheric_ridge_material
+  PASS camp_lab_material_separation
+  PASS opening_lab_landmark_mass
+  PASS opening_warm_lamp_story
+  PASS authored_track_skin_breakup
+  PASS retry_0_active
+  PASS retry_0_art_rng_deterministic
+  PASS retry_1_active
+  PASS retry_1_art_rng_deterministic
+  PASS resource_cache_stable
+  PASS retry_memory_bounded
+GLACIER_GAUNTLET_ART PASS assets=24 layout=705 retry_growth=-4920436
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+=== item_cache_art ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[item-cache-art] PASS fragment_json
+[item-cache-art] PASS source_export_count
+[item-cache-art] PASS runtime_asset_count
+[item-cache-art] PASS production_ready_false
+[item-cache-art] PASS fragment_hashes_and_licenses
+[item-cache-art] PASS wrapper_load
+[item-cache-art] PASS wrapper_semantic
+[item-cache-art] PASS wrapper_shape_cue
+[item-cache-art] PASS wrapper_staged
+[item-cache-art] PASS wrapper_visual_only
+[item-cache-art] PASS wrapper_lods
+[item-cache-art] PASS mesh_item_cache_lod0_v1
+[item-cache-art] PASS budget_item_cache_lod0_v1
+[item-cache-art] PASS one_surface_item_cache_lod0_v1
+[item-cache-art] PASS bounds_item_cache_lod0_v1
+[item-cache-art] PASS center_pivot_item_cache_lod0_v1
+[item-cache-art] PASS mesh_item_cache_lod1_v1
+[item-cache-art] PASS budget_item_cache_lod1_v1
+[item-cache-art] PASS one_surface_item_cache_lod1_v1
+[item-cache-art] PASS bounds_item_cache_lod1_v1
+[item-cache-art] PASS center_pivot_item_cache_lod1_v1
+[item-cache-art] PASS atlas_material
+[item-cache-art] PASS material_opaque
+[item-cache-art] PASS atlas_maps
+[item-cache-art] PASS atlas_1024
+[item-cache-art] PASS texture_import_albedo
+[item-cache-art] PASS texture_import_normal
+[item-cache-art] PASS texture_import_orm
+[item-cache-art] PASS fresh_import_no_cache_preload
+[item-cache-art] PASS fresh_import_path_only_contract
+[item-cache-art] PASS scene_loader_preload_seam
+[item-cache-art] PASS authored_warmup_registered
+[item-cache-art] PASS mechanics_respawn_unchanged
+[item-cache-art] PASS mechanics_roll_unchanged
+[item-cache-art] PASS mechanics_receive_unchanged
+[item-cache-art] PASS legacy_question_removed
+[item-cache-art] PASS collision_layer
+[item-cache-art] PASS collision_mask
+[item-cache-art] PASS single_gameplay_collider
+[item-cache-art] PASS collider_shape
+[item-cache-art] PASS body_signal_connected
+[item-cache-art] PASS authored_visual_active
+[item-cache-art] PASS semantic_runtime
+[item-cache-art] PASS lod_meshes
+[item-cache-art] PASS lod0_range
+[item-cache-art] PASS lod1_range
+[item-cache-art] PASS pooled_burst_nodes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_0_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_1_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_2_shared_meshes
+[item-cache-art] PASS retry_memory_bounded
+ITEM_CACHE_ART PASS retries=3 instances=72 growth=41524
+
+=== page_fidelity_corrections ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[page-corrections] shape=(540, 960) logical=(800.0, 1422.0)
+[page-corrections] shop=cozy_expedition scroll=[P: (28.0, 462.0), S: (744.0, 761.0)] action=[P: (403.3173, 1098.594), S: (351.0, 111.0)]
+[page-corrections] shop=research_crew scroll=[P: (28.0, 462.0), S: (744.0, 761.0)] action=[P: (403.3173, 1098.594), S: (351.0, 111.0)]
+[page-corrections] shop=aurora_celebration scroll=[P: (28.0, 462.0), S: (744.0, 761.0)] action=[P: (403.3173, 1098.594), S: (351.0, 111.0)]
+[page-corrections] controls scroll=[P: (42.8, 361.7891), S: (714.0, 810.0)] pause=[P: (537.7636, 836.9163), S: (96.0, 81.0)]
+[page-corrections] binding-help=[P: (42.8, 928.7891), S: (714.0, 22.0)] scroll=[P: (42.8, 361.7891), S: (714.0, 810.0)]
+[page-corrections] credits=MadeWithCare scroll=[P: (89.47028, 416.637), S: (621.0, 672.0)] section=[P: (89.47028, 416.637), S: (613.0, 158.0)]
+[page-corrections] credits=Team scroll=[P: (89.47028, 416.637), S: (621.0, 672.0)] section=[P: (89.47028, 581.637), S: (613.0, 158.0)]
+[page-corrections] credits=ArtMusic scroll=[P: (89.47028, 416.637), S: (621.0, 672.0)] section=[P: (89.47028, 746.637), S: (613.0, 158.0)]
+[page-corrections] credits=SpecialThanks scroll=[P: (89.47028, 416.637), S: (621.0, 672.0)] section=[P: (89.47028, 911.637), S: (613.0, 158.0)]
+[page-corrections] shape=(960, 540) logical=(1920.0, 1080.0)
+[page-corrections] shop=cozy_expedition scroll=[P: (926.0, 156.0), S: (932.0, 753.0)] action=[P: (1395.304, 746.5019), S: (437.0, 110.0)]
+[page-corrections] shop=research_crew scroll=[P: (926.0, 156.0), S: (932.0, 753.0)] action=[P: (1395.304, 746.5019), S: (437.0, 110.0)]
+[page-corrections] shop=aurora_celebration scroll=[P: (926.0, 156.0), S: (932.0, 753.0)] action=[P: (1395.304, 746.5019), S: (437.0, 110.0)]
+[page-corrections] controls scroll=[P: (908.16, 70.42909), S: (948.0, 755.0)] pause=[P: (1592.582, 663.8509), S: (128.0, 75.0)]
+[page-corrections] binding-help=[P: (908.16, 760.4291), S: (948.0, 29.0)] scroll=[P: (908.16, 70.42909), S: (948.0, 755.0)]
+[page-corrections] credits=MadeWithCare scroll=[P: (1009.764, 191.2076), S: (745.0, 576.0)] section=[P: (1009.764, 191.2076), S: (737.0, 141.0)]
+[page-corrections] credits=Team scroll=[P: (1009.764, 191.2076), S: (745.0, 576.0)] section=[P: (1009.764, 336.2076), S: (737.0, 141.0)]
+[page-corrections] credits=ArtMusic scroll=[P: (1009.764, 191.2076), S: (745.0, 576.0)] section=[P: (1009.764, 481.2076), S: (737.0, 141.0)]
+[page-corrections] credits=SpecialThanks scroll=[P: (1009.764, 191.2076), S: (745.0, 576.0)] section=[P: (1009.764, 626.2076), S: (737.0, 141.0)]
+[page-corrections] 211/211 checks passed; 0 captures
+
+=== runner_covered_world ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://tests/runner_covered_world_test.gd:168)
+ERROR: Failed to load script "res://tests/runner_covered_world_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+   at: GDScript::reload (res://tests/runner_covered_world_test.gd:168)
+ERROR: Failed to load script "res://tests/runner_covered_world_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+
+=== founder_candidate ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[founder-candidate] 94/94 passed
+
+=== founder_candidate_browser ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+Founder candidate browser: 94 PASS, 0 FAIL
+
+=== menu_load_test ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[menu] menu load test starting
+[menu] PASS title.tscn (19 nodes)
+[menu] PASS main_menu.tscn (54 nodes)
+[menu] PASS mode_select.tscn (46 nodes)
+[menu] PASS results.tscn (160 nodes)
+[menu] PASS settings.tscn (76 nodes)
+[menu] PASS controls.tscn (112 nodes)
+[menu] PASS customize.tscn (172 nodes)
+[menu] wardrobe checks: 119/119 passed
+[menu] PASS cosmetic_shop.tscn (138 nodes)
+[menu] PASS achievements.tscn (263 nodes)
+[menu] PASS credits.tscn (60 nodes)
+[menu] PASS scene_router_navigation
+[menu] DONE: 0 failures
+
+=== customize_orientation_reflow_test ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:244)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:60)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:245)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:60)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:244)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:71)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:245)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:71)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:244)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:161)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/customize_orientation_reflow_test.gd:265)
+       [1] _check_reference_insets (res://tests/customize_orientation_reflow_test.gd:245)
+       [2] _run (res://tests/customize_orientation_reflow_test.gd:161)
+       [3] _frames (res://tests/customize_orientation_reflow_test.gd:258)
+[customize-orientation] 289/295 passed
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3413.0)] scroll=[P: (34.56, 2793.738), S: (1850.0, 283.0)] carousel=[P: (34.56, 3071.738), S: (1850.0, 407.0)] dots=[P: (34.56, 3076.738), S: (1850.0, 41.0)]
+ERROR: [customize-orientation] entire phone carousel clears outer scroll edge above pagination: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+ERROR: [customize-orientation] phone cards and halo leave clearance before page dots: viewport=[P: (0.0, 0.0), S: (1920.0, 3412.0)] scroll=[P: (57.696, 2767.464), S: (1804.0, 308.0)] carousel=[P: (57.696, 3045.464), S: (1804.0, 404.0)] dots=[P: (57.696, 3075.464), S: (1804.0, 41.0)]
+
+=== course_poster_wave2_test ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[course-posters-wave2] PASS mode_select source readable
+[course-posters-wave2] PASS cinder authored path registered
+[course-posters-wave2] PASS cinder texture is a script preload
+[course-posters-wave2] PASS hollow authored path registered
+[course-posters-wave2] PASS hollow texture is a script preload
+[course-posters-wave2] PASS iceberg authored path registered
+[course-posters-wave2] PASS iceberg texture is a script preload
+[course-posters-wave2] PASS card build performs no synchronous texture load
+[course-posters-wave2] PASS Iceberg Bay procedural source removed
+[course-posters-wave2] PASS Cinder Coast procedural source removed
+[course-posters-wave2] PASS Sapphire Hollow procedural source removed
+[course-posters-wave2] PASS production poster fallback mapping removed
+[course-posters-wave2] PASS mode_select script loads
+[course-posters-wave2] PASS cinder texture cached with mode_select dependency load
+[course-posters-wave2] PASS hollow texture cached with mode_select dependency load
+[course-posters-wave2] PASS iceberg texture cached with mode_select dependency load
+[course-posters-wave2] PASS cinder builds authored TextureRect
+[course-posters-wave2] PASS cinder binds correct authored texture
+[course-posters-wave2] PASS cinder uses crop-safe center cover
+[course-posters-wave2] PASS cinder requests mip-filtered sampling
+[course-posters-wave2] PASS hollow builds authored TextureRect
+[course-posters-wave2] PASS hollow binds correct authored texture
+[course-posters-wave2] PASS hollow uses crop-safe center cover
+[course-posters-wave2] PASS hollow requests mip-filtered sampling
+[course-posters-wave2] PASS iceberg builds authored TextureRect
+[course-posters-wave2] PASS iceberg binds correct authored texture
+[course-posters-wave2] PASS iceberg uses crop-safe center cover
+[course-posters-wave2] PASS iceberg requests mip-filtered sampling
+[course-posters-wave2] PASS cinder runtime PNG exists
+[course-posters-wave2] PASS cinder runtime texture imported
+[course-posters-wave2] PASS cinder SHA-256 matches provenance
+[course-posters-wave2] PASS cinder import metadata exists
+[course-posters-wave2] PASS cinder is lossless (non-power-of-two art must not be VRAM compressed)
+[course-posters-wave2] PASS cinder generates mipmaps
+[course-posters-wave2] PASS cinder texture loads
+[course-posters-wave2] PASS cinder source dimensions retained
+[course-posters-wave2] PASS cinder plate is 16:9
+[course-posters-wave2] PASS cinder center crop retains >=50% at 1.78 aspect
+[course-posters-wave2] PASS cinder center crop retains >=50% at 1.33 aspect
+[course-posters-wave2] PASS cinder center crop retains >=50% at 0.93 aspect
+[course-posters-wave2] PASS hollow runtime PNG exists
+[course-posters-wave2] PASS hollow runtime texture imported
+[course-posters-wave2] PASS hollow SHA-256 matches provenance
+[course-posters-wave2] PASS hollow import metadata exists
+[course-posters-wave2] PASS hollow is lossless (non-power-of-two art must not be VRAM compressed)
+[course-posters-wave2] PASS hollow generates mipmaps
+[course-posters-wave2] PASS hollow texture loads
+[course-posters-wave2] PASS hollow source dimensions retained
+[course-posters-wave2] PASS hollow plate is 16:9
+[course-posters-wave2] PASS hollow center crop retains >=50% at 1.78 aspect
+[course-posters-wave2] PASS hollow center crop retains >=50% at 1.33 aspect
+[course-posters-wave2] PASS hollow center crop retains >=50% at 0.93 aspect
+[course-posters-wave2] PASS iceberg runtime PNG exists
+[course-posters-wave2] PASS iceberg runtime texture imported
+[course-posters-wave2] PASS iceberg SHA-256 matches provenance
+[course-posters-wave2] PASS iceberg import metadata exists
+[course-posters-wave2] PASS iceberg is lossless (non-power-of-two art must not be VRAM compressed)
+[course-posters-wave2] PASS iceberg generates mipmaps
+[course-posters-wave2] PASS iceberg texture loads
+[course-posters-wave2] PASS iceberg source dimensions retained
+[course-posters-wave2] PASS iceberg plate is 16:9
+[course-posters-wave2] PASS iceberg center crop retains >=50% at 1.78 aspect
+[course-posters-wave2] PASS iceberg center crop retains >=50% at 1.33 aspect
+[course-posters-wave2] PASS iceberg center crop retains >=50% at 0.93 aspect
+[course-posters-wave2] PASS all three hero plates are pixel-unique
+[course-posters-wave2] PASS wave2 art fragment exists
+[course-posters-wave2] PASS wave2 art fragment parses
+[course-posters-wave2] PASS fragment uses four-list merge schema
+[course-posters-wave2] PASS fragment registers three runtime textures
+[course-posters-wave2] PASS fragment registers three generated sources
+[course-posters-wave2] PASS cinder editable source matches runtime bytes
+[course-posters-wave2] PASS cinder exact prompt provenance exists
+[course-posters-wave2] PASS cinder records one distinct ImageGen call
+[course-posters-wave2] PASS cinder prompt provenance records SHA-256
+[course-posters-wave2] PASS cinder exact generation prompt retained
+[course-posters-wave2] PASS hollow editable source matches runtime bytes
+[course-posters-wave2] PASS hollow exact prompt provenance exists
+[course-posters-wave2] PASS hollow records one distinct ImageGen call
+[course-posters-wave2] PASS hollow prompt provenance records SHA-256
+[course-posters-wave2] PASS hollow exact generation prompt retained
+[course-posters-wave2] PASS iceberg editable source matches runtime bytes
+[course-posters-wave2] PASS iceberg exact prompt provenance exists
+[course-posters-wave2] PASS iceberg records one distinct ImageGen call
+[course-posters-wave2] PASS iceberg prompt provenance records SHA-256
+[course-posters-wave2] PASS iceberg exact generation prompt retained
+[course-posters-wave2] DONE: 85/85 checks passed
+
+=== cosmetic_target_ui ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[cosmetic-target-ui] 369 passed, 0 failed
+
+=== runner_progression ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner_progression] PASS 32 runner trophies
+[runner_progression] PASS 14 legacy meanings retained
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS earned legacy IDs preserved
+[runner_progression] PASS known historic runner records migrate honestly
+[runner_progression] PASS wallet grants cannot invent pickup or playtime history
+[runner_progression] PASS legacy trophies excluded from active collection count
+[runner_progression] PASS new tier rewards exactly once; old XP preserved
+[runner_progression] PASS legacy and new unlocks survive disk reload
+[runner_progression] PASS legacy distance UI accepts both historic modes
+[runner_progression] PASS real note feed completes dist_run
+[runner_progression] PASS individual completion durably flushed dist_run
+[runner_progression] PASS completion counter persisted dist_run
+[runner_progression] PASS real note feed completes dist_total
+[runner_progression] PASS individual completion durably flushed dist_total
+[runner_progression] PASS completion counter persisted dist_total
+[runner_progression] PASS real note feed completes clean_run
+[runner_progression] PASS individual completion durably flushed clean_run
+[runner_progression] PASS completion counter persisted clean_run
+[runner_progression] PASS real note feed completes multi_run
+[runner_progression] PASS individual completion durably flushed multi_run
+[runner_progression] PASS completion counter persisted multi_run
+[runner_progression] PASS real note feed completes fish_total
+[runner_progression] PASS individual completion durably flushed fish_total
+[runner_progression] PASS completion counter persisted fish_total
+[runner_progression] PASS real note feed completes fish_run
+[runner_progression] PASS individual completion durably flushed fish_run
+[runner_progression] PASS completion counter persisted fish_run
+[runner_progression] PASS real note feed completes jump_total
+[runner_progression] PASS individual completion durably flushed jump_total
+[runner_progression] PASS completion counter persisted jump_total
+[runner_progression] PASS real note feed completes jump_run
+[runner_progression] PASS individual completion durably flushed jump_run
+[runner_progression] PASS completion counter persisted jump_run
+[runner_progression] PASS real note feed completes slide_total
+[runner_progression] PASS individual completion durably flushed slide_total
+[runner_progression] PASS completion counter persisted slide_total
+[runner_progression] PASS real note feed completes slide_run
+[runner_progression] PASS individual completion durably flushed slide_run
+[runner_progression] PASS completion counter persisted slide_run
+[runner_progression] PASS real note feed completes lane_total
+[runner_progression] PASS individual completion durably flushed lane_total
+[runner_progression] PASS completion counter persisted lane_total
+[runner_progression] PASS real note feed completes lane_run
+[runner_progression] PASS individual completion durably flushed lane_run
+[runner_progression] PASS completion counter persisted lane_run
+[runner_progression] PASS real note feed completes near_total
+[runner_progression] PASS individual completion durably flushed near_total
+[runner_progression] PASS completion counter persisted near_total
+[runner_progression] PASS real note feed completes near_run
+[runner_progression] PASS individual completion durably flushed near_run
+[runner_progression] PASS completion counter persisted near_run
+[runner_progression] PASS real note feed completes power_total
+[runner_progression] PASS individual completion durably flushed power_total
+[runner_progression] PASS completion counter persisted power_total
+[runner_progression] PASS real note feed completes power_run
+[runner_progression] PASS individual completion durably flushed power_run
+[runner_progression] PASS completion counter persisted power_run
+[runner_progression] PASS real note feed completes power_specific
+[runner_progression] PASS individual completion durably flushed power_specific
+[runner_progression] PASS completion counter persisted power_specific
+[runner_progression] PASS real note feed completes ramp_total
+[runner_progression] PASS individual completion durably flushed ramp_total
+[runner_progression] PASS completion counter persisted ramp_total
+[runner_progression] PASS real note feed completes ramp_run
+[runner_progression] PASS individual completion durably flushed ramp_run
+[runner_progression] PASS completion counter persisted ramp_run
+[runner_progression] PASS hit reset immediately visible to mission menu
+[runner_progression] PASS retry resets run goals and keeps cumulative fish
+[runner_progression] PASS saved targets retained through calibration
+[runner_progression] PASS multiplier threshold counts crossing portion only
+[runner_progression] PASS mid-run assignment does not inherit earlier distance/streak
+[runner_progression] PASS end reconciliation does not retro-credit prior fish
+[runner_progression] PASS three completed goals grant one star and exact fish
+[runner_progression] PASS first board records three goals; six-goal trophy waits
+[runner_progression] PASS set, trophy, XP and currency share single complete save
+[runner_progression] PASS reload/retry cannot replay star rewards
+[runner_progression] PASS slide input alone never earns an obstacle challenge
+[runner_progression] PASS jump input alone never earns an obstacle challenge
+[runner_progression] PASS jump challenge waits for the obstacle trailing edge
+[runner_progression] PASS real low-obstacle clearance advances only jump mission through game wiring
+[runner_progression] PASS repeated scan cannot award the same obstacle twice
+[runner_progression] PASS slide challenge waits for the obstacle trailing edge
+[runner_progression] PASS real overhead-barrier clearance advances slide mission through game wiring
+[runner_progression] PASS real lane action completes board after both obstacle-clear challenges
+[runner_progression] PASS countdown excluded from active clock
+[runner_progression] PASS paused tree excluded even if manually ticked
+[runner_progression] PASS stationary simulation earns no play time
+[runner_progression] PASS moving live frame counted once
+[runner_progression] PASS background/stalled frame cannot credit a minute
+[runner_progression] PASS actual RunnerGame signals reach progression
+[runner_progression] PASS currency grants excluded from pickup achievements
+[runner_progression] PASS fatal frame credited before complete save exactly once
+[runner_progression] PASS catch/results excluded from play time
+[runner_progression] PASS leaving live run checkpoints metrics and mission progress
+[runner_progression] PASS abandoned live run progress survives reload
+[runner_progression] PASS abandon checkpoint does not bank unfinished run wallet or score
+[runner_progression] PASS 10-hour capstone never early
+[runner_progression] PASS 10-hour capstone uses real seconds threshold
+[runner_progression] PASS active-time trophy reward once
+[runner_progression] PASS invalid bundle atomic rejection
+[runner_progression] PASS negative quote rejected
+[runner_progression] PASS stale quote cannot partially spend
+[runner_progression] PASS insufficient bundle balance atomic rejection
+[runner_progression] PASS duplicate IDs charged once
+[runner_progression] PASS bundle observers see complete durable transaction once
+[runner_progression] PASS bundle does not equip purchase
+[runner_progression] PASS all-owned bundle is safe no-op
+[runner_progression] PASS partly owned bundle charges missing items only
+[runner_progression] PASS negative spend cannot mint fish
+[runner_progression] PASS bundle ownership and balance survive disk reload
+[runner_progression] PASS synthetic verified-response fixture accepted
+[runner_progression] PASS verified paid ownership excluded from earned bundle quote
+[runner_progression] PASS paid grants are not copied into earned ownership
+[runner_progression] PASS earned bundle leaves verified account ledger untouched
+[runner_progression] PASS 32 live goals plus earned legacy; inactive locked goals excluded
+[runner_progression] PASS visible trophy progress bound to actual metric
+[runner_progression] PASS collection ring excludes legacy earnings
+[runner_progression] DONE: 149 passed, 0 failed
+
+=== runner_repeat_menu ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner-repeat-menu] DONE: 251 passed, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== runner_results_rows ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner_results_rows] PASS (1920, 1080) at (64, 64) rotation preserves receipt nodes
+[runner_results_rows] PASS (1920, 1080) at (64, 64) completed board uses two compact visible chips
+[runner_results_rows] PASS (1920, 1080) at (64, 64) all three full completed objectives retained accessibly
+[runner_results_rows] PASS (1920, 1080) at (64, 64) completion count includes the third condensed objective
+[runner_results_rows] PASS (1920, 1080) at (64, 64) compact caption retains objective identity and complete accessible wording 0
+[runner_results_rows] PASS (1920, 1080) at (64, 64) completion chip remains readable at displayed output 0
+[runner_results_rows] PASS (1920, 1080) at (64, 64) all compact caption lines visible 0
+[runner_results_rows] PASS (1920, 1080) at (64, 64) chip and full caption stay inside painted completion panel 0
+[runner_results_rows] PASS (1920, 1080) at (64, 64) compact caption retains objective identity and complete accessible wording 1
+[runner_results_rows] PASS (1920, 1080) at (64, 64) completion chip remains readable at displayed output 1
+[runner_results_rows] PASS (1920, 1080) at (64, 64) all compact caption lines visible 1
+[runner_results_rows] PASS (1920, 1080) at (64, 64) chip and full caption stay inside painted completion panel 1
+[runner_results_rows] PASS (1920, 1080) at (64, 64) completed receipt cannot imply remaining challenge progress
+[runner_results_rows] PASS (1920, 1080) at (64, 64) retry follows score before secondary detail
+[runner_results_rows] action geometry {"action":"RUN AGAIN","button":"[P: (20.0, 226.0), S: (2507.0, 77.0)]","buttons":"[P: (20.0, 226.0), S: (2507.0, 156.0)]","card":"[P: (20.0, 16.0), S: (2507.0, 19433.0)]","card_minimum":"(2507.0, 19433.0)","case":"(1920, 1080) at (64, 64) ","viewport":"(1920, 1080)","window":"(64, 64)"}
+[runner_results_rows] FAIL (1920, 1080) at (64, 64) action fully visible RUN AGAIN
+[runner_results_rows] PASS (1920, 1080) at (64, 64) visible action remains connected RUN AGAIN
+[runner_results_rows] PASS (1920, 1080) at (64, 64) action fully visible BASE CAMP
+[runner_results_rows] PASS (1920, 1080) at (64, 64) visible action remains connected BASE CAMP
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) rotation preserves receipt nodes
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) completed board uses two compact visible chips
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) all three full completed objectives retained accessibly
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) completion count includes the third condensed objective
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) compact caption retains objective identity and complete accessible wording 0
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) completion chip remains readable at displayed output 0
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) all compact caption lines visible 0
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) chip and full caption stay inside painted completion panel 0
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) compact caption retains objective identity and complete accessible wording 1
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) completion chip remains readable at displayed output 1
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) all compact caption lines visible 1
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) chip and full caption stay inside painted completion panel 1
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) completed receipt cannot imply remaining challenge progress
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) retry follows score before secondary detail
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) action fully visible RUN AGAIN
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) visible action remains connected RUN AGAIN
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) action fully visible BASE CAMP
+[runner_results_rows] PASS (1920, 1080) at (1280, 720) visible action remains connected BASE CAMP
+[runner_results_rows] PASS (1080, 1920) at (540, 960) rotation preserves receipt nodes
+[runner_results_rows] PASS (1080, 1920) at (540, 960) completed board uses two compact visible chips
+[runner_results_rows] PASS (1080, 1920) at (540, 960) all three full completed objectives retained accessibly
+[runner_results_rows] PASS (1080, 1920) at (540, 960) completion count includes the third condensed objective
+[runner_results_rows] PASS (1080, 1920) at (540, 960) compact caption retains objective identity and complete accessible wording 0
+[runner_results_rows] PASS (1080, 1920) at (540, 960) completion chip remains readable at displayed output 0
+[runner_results_rows] PASS (1080, 1920) at (540, 960) all compact caption lines visible 0
+[runner_results_rows] PASS (1080, 1920) at (540, 960) chip and full caption stay inside painted completion panel 0
+[runner_results_rows] PASS (1080, 1920) at (540, 960) compact caption retains objective identity and complete accessible wording 1
+[runner_results_rows] PASS (1080, 1920) at (540, 960) completion chip remains readable at displayed output 1
+[runner_results_rows] PASS (1080, 1920) at (540, 960) all compact caption lines visible 1
+[runner_results_rows] PASS (1080, 1920) at (540, 960) chip and full caption stay inside painted completion panel 1
+[runner_results_rows] PASS (1080, 1920) at (540, 960) completed receipt cannot imply remaining challenge progress
+[runner_results_rows] PASS (1080, 1920) at (540, 960) retry follows score before secondary detail
+[runner_results_rows] PASS (1080, 1920) at (540, 960) action fully visible RUN AGAIN
+[runner_results_rows] PASS (1080, 1920) at (540, 960) visible action remains connected RUN AGAIN
+[runner_results_rows] PASS (1080, 1920) at (540, 960) action fully visible BASE CAMP
+[runner_results_rows] PASS (1080, 1920) at (540, 960) visible action remains connected BASE CAMP
+[runner_results_rows] PASS (792, 1408) at (360, 640) rotation preserves receipt nodes
+[runner_results_rows] PASS (792, 1408) at (360, 640) completed board uses two compact visible chips
+[runner_results_rows] PASS (792, 1408) at (360, 640) all three full completed objectives retained accessibly
+[runner_results_rows] PASS (792, 1408) at (360, 640) completion count includes the third condensed objective
+[runner_results_rows] PASS (792, 1408) at (360, 640) compact caption retains objective identity and complete accessible wording 0
+[runner_results_rows] PASS (792, 1408) at (360, 640) completion chip remains readable at displayed output 0
+[runner_results_rows] PASS (792, 1408) at (360, 640) all compact caption lines visible 0
+[runner_results_rows] PASS (792, 1408) at (360, 640) chip and full caption stay inside painted completion panel 0
+[runner_results_rows] PASS (792, 1408) at (360, 640) compact caption retains objective identity and complete accessible wording 1
+[runner_results_rows] PASS (792, 1408) at (360, 640) completion chip remains readable at displayed output 1
+[runner_results_rows] PASS (792, 1408) at (360, 640) all compact caption lines visible 1
+[runner_results_rows] PASS (792, 1408) at (360, 640) chip and full caption stay inside painted completion panel 1
+[runner_results_rows] PASS (792, 1408) at (360, 640) completed receipt cannot imply remaining challenge progress
+[runner_results_rows] PASS (792, 1408) at (360, 640) retry follows score before secondary detail
+[runner_results_rows] PASS (792, 1408) at (360, 640) action fully visible RUN AGAIN
+[runner_results_rows] PASS (792, 1408) at (360, 640) visible action remains connected RUN AGAIN
+[runner_results_rows] PASS (792, 1408) at (360, 640) action fully visible BASE CAMP
+[runner_results_rows] PASS (792, 1408) at (360, 640) visible action remains connected BASE CAMP
+[runner_results_rows] PASS unfinished objective alone retains truthful carried progress
+[runner_results_rows] PASS unfinished objective retains full accessible scope
+[runner_results_rows] PASS empty summary has no false completed receipt
+[runner_results_rows] PASS retry clears result label references
+[runner_results_rows] DONE: 75 passed, 1 failed
+
+=== runner_sim ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner_sim] running 60s of Waddle Run on autopilot
+WARNING: Runner DAY review preview enabled (production_ready=false); release catalog unchanged
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _initialize_art_foundation (res://scripts/runner/runner_game.gd:466)
+         [1] _ready (res://scripts/runner/runner_game.gd:191)
+         [2] _ready (res://tests/runner_sim.gd:38)
+[runner_sim]   mission: Run 600 m in total                         100%  DONE
+[runner_sim]   mission: Collect 80 fish in total                   100%  DONE
+[runner_sim]   mission: Jump over 15 obstacles in total             13%
+[runner_sim] near misses 0, ramps hit 6 (live on track 1), live crates 1
+[runner_sim] survived after 60s sim-time: 949 m, 195 fish, 0 hits, peak nodes 309, live nodes 233, live hazards 11, live pickups 73
+[runner_sim] t=   10s     97m  objects   2192  resources   178  nodes   322  static   89.8 MB  vram    0.0 MB
+[runner_sim] t=   20s    255m  objects   2212  resources   179  nodes   336  static   89.9 MB  vram    0.0 MB
+[runner_sim] t=   30s    419m  objects   2187  resources   181  nodes   312  static   89.8 MB  vram    0.0 MB
+[runner_sim] t=   40s    589m  objects   2191  resources   183  nodes   316  static   89.9 MB  vram    0.0 MB
+[runner_sim] t=   50s    767m  objects   2196  resources   183  nodes   320  static   89.9 MB  vram    0.0 MB
+[runner_sim] resource growth +4 over 30s (0.13/s), static -0.0 MB
+[runner_sim] PASS
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== runner_churn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner_churn] 8 death/restart cycles
+WARNING: Runner DAY review preview enabled (production_ready=false); release catalog unchanged
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _initialize_art_foundation (res://scripts/runner/runner_game.gd:466)
+         [1] _ready (res://scripts/runner/runner_game.gd:191)
+         [2] _ready (res://tests/runner_churn.gd:38)
+[runner_churn] run  0  objects   2171  resources   178  nodes   308  orphans    0  static   89.4 MB  vram    0.0 MB
+[runner_churn] run  1  objects   2171  resources   179  nodes   305  orphans    0  static   89.7 MB  vram    0.0 MB
+[runner_churn] run  2  objects   2167  resources   179  nodes   301  orphans    0  static   89.7 MB  vram    0.0 MB
+[runner_churn] run  3  objects   2147  resources   179  nodes   281  orphans    0  static   89.6 MB  vram    0.0 MB
+[runner_churn] run  4  objects   2169  resources   179  nodes   301  orphans    0  static   89.7 MB  vram    0.0 MB
+[runner_churn] run  5  objects   2191  resources   179  nodes   323  orphans    0  static   89.8 MB  vram    0.0 MB
+[runner_churn] run  6  objects   2181  resources   179  nodes   315  orphans    0  static   89.7 MB  vram    0.0 MB
+[runner_churn] run  7  objects   2163  resources   179  nodes   297  orphans    0  static   89.7 MB  vram    0.0 MB
+[runner_churn] per cycle: objects -1.3  resources +0.0  nodes -1.3  static -0.00 MB  vram +0.00 MB
+[runner_churn] PASS
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== race_sim glacier ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=glacier difficulty=competitive tt=false
+[race_sim] t=20.0 race_time=13.4
+  You      pos=1 progress=138 state=1 cp=0 p=(7,52.4,-105) spd=18.1 steer=-0.18
+  Gus      pos=3 progress=126 state=1 cp=0 p=(3,53.7,-93) spd=8.8 steer=-0.41
+  Pippa    pos=5 progress=122 state=1 cp=0 p=(2,54.1,-89) spd=8.7 steer=0.80
+  Scooter  pos=2 progress=134 state=1 cp=0 p=(5,52.7,-103) spd=17.3 steer=-0.13
+  Marina   pos=7 progress=118 state=1 cp=0 p=(4,54.4,-85) spd=7.2 steer=0.39
+  Bruno    pos=4 progress=126 state=1 cp=0 p=(4,53.7,-93) spd=11.1 steer=-0.60
+  Ziggy    pos=6 progress=122 state=1 cp=0 p=(5,54.2,-88) spd=9.1 steer=0.77
+  Nova     pos=8 progress=116 state=1 cp=0 p=(4,54.8,-82) spd=11.0 steer=-0.81
+[race_sim] t=40.1 race_time=33.4
+  You      pos=3 progress=382 state=0 cp=2 p=(-8,40.4,-340) spd=12.5 steer=0.39
+  Gus      pos=5 progress=366 state=0 cp=2 p=(1,41.3,-327) spd=12.0 steer=0.22
+  Pippa    pos=4 progress=370 state=0 cp=2 p=(-3,41.0,-330) spd=12.1 steer=0.80
+  Scooter  pos=1 progress=388 state=0 cp=2 p=(-10,40.2,-346) spd=12.0 steer=0.38
+  Marina   pos=6 progress=362 state=0 cp=2 p=(3,41.6,-323) spd=12.1 steer=-0.80
+  Bruno    pos=2 progress=384 state=0 cp=2 p=(-4,40.3,-343) spd=11.9 steer=-0.79
+  Ziggy    pos=8 progress=346 state=0 cp=2 p=(8,42.7,-307) spd=12.2 steer=-0.81
+  Nova     pos=7 progress=362 state=0 cp=2 p=(1,41.6,-323) spd=12.1 steer=-0.69
+[race_sim] t=60.1 race_time=53.4
+  You      pos=3 progress=578 state=0 cp=4 p=(3,53.4,-524) spd=13.1 steer=0.79
+  Gus      pos=4 progress=576 state=0 cp=4 p=(3,53.3,-522) spd=12.6 steer=0.15
+  Pippa    pos=5 progress=570 state=0 cp=4 p=(2,53.0,-516) spd=12.7 steer=-0.80
+  Scooter  pos=2 progress=584 state=0 cp=4 p=(7,53.8,-529) spd=12.5 steer=0.79
+  Marina   pos=6 progress=556 state=0 cp=3 p=(-4,51.5,-504) spd=12.7 steer=-0.80
+  Bruno    pos=1 progress=586 state=0 cp=4 p=(8,53.8,-531) spd=12.5 steer=0.79
+  Ziggy    pos=8 progress=534 state=0 cp=3 p=(-4,51.1,-484) spd=12.8 steer=-0.81
+  Nova     pos=7 progress=550 state=0 cp=3 p=(-8,52.0,-500) spd=12.7 steer=-0.81
+[race_sim] t=80.1 race_time=73.4
+  You      pos=4 progress=826 state=0 cp=6 p=(42,45.2,-763) spd=12.5 steer=-0.58
+  Gus      pos=6 progress=824 state=0 cp=6 p=(39,45.3,-758) spd=12.0 steer=-0.57
+  Pippa    pos=1 progress=892 state=1 cp=6 p=(-3,43.6,-826) spd=19.1 steer=-0.00
+  Scooter  pos=2 progress=832 state=0 cp=6 p=(39,45.0,-768) spd=12.0 steer=0.79
+  Marina   pos=5 progress=824 state=0 cp=6 p=(39,45.3,-760) spd=6.2 steer=-0.01
+  Bruno    pos=3 progress=830 state=0 cp=6 p=(41,45.1,-766) spd=11.9 steer=-0.79
+  Ziggy    pos=8 progress=788 state=0 cp=5 p=(38,46.7,-723) spd=12.2 steer=-0.81
+  Nova     pos=7 progress=800 state=0 cp=5 p=(38,46.1,-736) spd=12.1 steer=-0.81
+[race_sim] t=100.2 race_time=93.4
+  You      pos=3 progress=1010 state=0 cp=7 p=(-8,37.5,-936) spd=6.9 steer=-0.75
+  Gus      pos=4 progress=1004 state=1 cp=7 p=(-6,37.9,-931) spd=9.8 steer=-0.72
+  Pippa    pos=1 progress=1062 state=1 cp=7 p=(-7,33.6,-986) spd=6.5 steer=-0.80
+  Scooter  pos=2 progress=1012 state=1 cp=7 p=(-8,37.3,-938) spd=7.6 steer=-0.79
+  Marina   pos=6 progress=998 state=0 cp=7 p=(-6,38.3,-925) spd=12.0 steer=0.80
+  Bruno    pos=5 progress=1004 state=1 cp=7 p=(-8,38.0,-929) spd=8.6 steer=-0.24
+  Ziggy    pos=8 progress=968 state=0 cp=7 p=(-1,40.6,-894) spd=12.2 steer=-0.81
+  Nova     pos=7 progress=982 state=0 cp=7 p=(-3,39.5,-909) spd=12.1 steer=-0.75
+[race_sim] t=120.2 race_time=113.6
+  You      pos=2 progress=1122 state=1 cp=8 p=(1,32.7,-1047) spd=5.4 steer=-0.79
+  Gus      pos=5 progress=1114 state=1 cp=8 p=(-2,32.1,-1038) spd=5.2 steer=0.79
+  Pippa    pos=1 progress=1168 state=0 cp=8 p=(5,37.3,-1092) spd=7.4 steer=0.80
+  Scooter  pos=3 progress=1118 state=1 cp=8 p=(-1,32.4,-1043) spd=5.7 steer=0.79
+  Marina   pos=6 progress=1110 state=1 cp=8 p=(-1,32.0,-1034) spd=6.6 steer=-0.80
+  Bruno    pos=4 progress=1114 state=1 cp=8 p=(-1,32.2,-1039) spd=4.6 steer=-0.79
+  Ziggy    pos=8 progress=1092 state=1 cp=8 p=(-4,32.1,-1016) spd=6.7 steer=0.74
+  Nova     pos=7 progress=1096 state=1 cp=8 p=(-4,32.0,-1022) spd=6.7 steer=0.69
+[race_sim] t=140.2 race_time=133.6
+  You      pos=2 progress=1254 state=1 cp=9 p=(-1,40.3,-1180) spd=19.2 steer=-0.06
+  Gus      pos=5 progress=1228 state=0 cp=9 p=(3,43.9,-1150) spd=7.5 steer=0.79
+  Pippa    pos=1 progress=1422 state=1 cp=10 p=(-8,6.7,-1342) spd=26.0 steer=0.02
+  Scooter  pos=4 progress=1234 state=1 cp=9 p=(4,43.3,-1158) spd=11.5 steer=0.07
+  Marina   pos=6 progress=1222 state=0 cp=9 p=(7,44.3,-1145) spd=7.5 steer=-0.80
+  Bruno    pos=3 progress=1240 state=1 cp=9 p=(1,42.5,-1165) spd=17.2 steer=-0.14
+  Ziggy    pos=8 progress=1198 state=0 cp=8 p=(9,41.1,-1121) spd=7.6 steer=0.81
+  Nova     pos=7 progress=1204 state=0 cp=8 p=(8,42.0,-1127) spd=7.6 steer=0.81
+[race_sim] t=160.3 race_time=153.6
+  You      pos=2 progress=1548 state=7 cp=11 p=(3,0.0,-1463) spd=0.0 steer=0.00
+  Gus      pos=8 progress=1520 state=1 cp=11 p=(3,0.0,-1439) spd=17.8 steer=0.02
+  Pippa    pos=1 progress=1548 state=7 cp=11 p=(1,0.0,-1464) spd=0.0 steer=0.00
+  Scooter  pos=4 progress=1548 state=7 cp=11 p=(-2,0.0,-1463) spd=0.0 steer=0.00
+  Marina   pos=5 progress=1548 state=7 cp=11 p=(2,-0.0,-1463) spd=0.0 steer=0.00
+  Bruno    pos=3 progress=1548 state=7 cp=11 p=(1,-0.0,-1463) spd=0.0 steer=0.00
+  Ziggy    pos=7 progress=1554 state=2 cp=11 p=(9,-4.9,-1481) spd=18.7 steer=-0.81
+  Nova     pos=6 progress=1548 state=7 cp=11 p=(1,0.0,-1463) spd=0.0 steer=0.00
+[race_sim] RESULTS (8 rows):
+  1. Pippa    time=138.0 fish=6 dnf=false
+  2. You      time=144.8 fish=21 dnf=false
+  3. Bruno    time=145.6 fish=9 dnf=false
+  4. Scooter  time=146.0 fish=5 dnf=false
+  5. Marina   time=147.8 fish=1 dnf=false
+  6. Nova     time=151.6 fish=0 dnf=false
+  7. Gus      time=154.6 fish=2 dnf=false
+  8. Ziggy    time=159.4 fish=0 dnf=false
+[race_sim] PASS course=glacier
+WARNING: 25 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== race_sim aurora ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=aurora difficulty=competitive tt=false
+[race_sim] t=20.0 race_time=13.4
+  You      pos=1 progress=176 state=4 cp=1 p=(57,45.2,-108) spd=18.8 steer=-0.79
+  Gus      pos=2 progress=154 state=0 cp=0 p=(36,43.3,-101) spd=12.1 steer=-0.79
+  Pippa    pos=3 progress=152 state=0 cp=0 p=(33,43.0,-101) spd=12.1 steer=-0.80
+  Scooter  pos=4 progress=148 state=0 cp=0 p=(30,42.7,-102) spd=12.1 steer=-0.79
+  Marina   pos=6 progress=146 state=0 cp=0 p=(28,42.3,-99) spd=12.1 steer=-0.80
+  Bruno    pos=5 progress=148 state=0 cp=0 p=(29,42.7,-103) spd=12.1 steer=-0.79
+  Ziggy    pos=8 progress=140 state=0 cp=0 p=(24,42.0,-98) spd=8.8 steer=-0.81
+  Nova     pos=7 progress=144 state=0 cp=0 p=(25,41.9,-97) spd=6.7 steer=-0.81
+[race_sim] t=40.1 race_time=33.4
+  You      pos=1 progress=378 state=0 cp=2 p=(29,59.9,-185) spd=14.8 steer=-0.79
+  Gus      pos=3 progress=346 state=0 cp=2 p=(61,57.4,-177) spd=12.1 steer=-0.79
+  Pippa    pos=4 progress=344 state=0 cp=2 p=(63,57.3,-178) spd=12.1 steer=-0.80
+  Scooter  pos=5 progress=338 state=0 cp=2 p=(69,56.8,-176) spd=12.1 steer=-0.79
+  Marina   pos=7 progress=330 state=0 cp=2 p=(77,56.3,-177) spd=12.2 steer=-0.80
+  Bruno    pos=2 progress=366 state=4 cp=2 p=(41,59.0,-181) spd=18.0 steer=0.78
+  Ziggy    pos=6 progress=334 state=0 cp=2 p=(72,56.6,-175) spd=12.2 steer=0.61
+  Nova     pos=8 progress=322 state=0 cp=2 p=(86,55.6,-176) spd=12.2 steer=-0.81
+[race_sim] t=60.1 race_time=53.4
+  You      pos=1 progress=560 state=0 cp=3 p=(-54,72.3,-255) spd=12.5 steer=-0.79
+  Gus      pos=3 progress=534 state=0 cp=3 p=(-75,69.8,-246) spd=12.1 steer=0.45
+  Pippa    pos=4 progress=532 state=0 cp=3 p=(-77,69.4,-244) spd=12.1 steer=-0.79
+  Scooter  pos=5 progress=520 state=0 cp=3 p=(-81,68.6,-237) spd=12.1 steer=-0.79
+  Marina   pos=6 progress=518 state=0 cp=3 p=(-81,68.2,-235) spd=9.5 steer=0.03
+  Bruno    pos=2 progress=552 state=0 cp=3 p=(-62,71.6,-255) spd=12.0 steer=0.79
+  Ziggy    pos=7 progress=508 state=0 cp=3 p=(-85,68.4,-227) spd=12.2 steer=-0.81
+  Nova     pos=8 progress=504 state=0 cp=3 p=(-83,67.9,-223) spd=12.2 steer=-0.81
+[race_sim] t=80.2 race_time=73.4
+  You      pos=1 progress=744 state=0 cp=5 p=(63,79.6,-362) spd=12.5 steer=-0.64
+  Gus      pos=3 progress=720 state=0 cp=5 p=(59,80.6,-337) spd=12.1 steer=0.79
+  Pippa    pos=4 progress=714 state=0 cp=5 p=(60,80.6,-331) spd=12.1 steer=-0.80
+  Scooter  pos=5 progress=710 state=0 cp=5 p=(60,80.6,-327) spd=12.1 steer=-0.79
+  Marina   pos=6 progress=702 state=0 cp=5 p=(60,80.4,-318) spd=12.2 steer=-0.80
+  Bruno    pos=2 progress=738 state=0 cp=5 p=(61,80.0,-356) spd=12.0 steer=0.79
+  Ziggy    pos=8 progress=682 state=0 cp=4 p=(58,80.0,-299) spd=12.3 steer=-0.81
+  Nova     pos=7 progress=692 state=0 cp=4 p=(58,80.0,-309) spd=12.2 steer=-0.81
+[race_sim] t=100.2 race_time=93.6
+  You      pos=1 progress=936 state=0 cp=6 p=(44,73.3,-549) spd=13.1 steer=0.79
+  Gus      pos=4 progress=904 state=0 cp=6 p=(46,75.5,-519) spd=12.7 steer=-0.75
+  Pippa    pos=5 progress=894 state=0 cp=6 p=(47,76.3,-509) spd=12.8 steer=0.80
+  Scooter  pos=3 progress=922 state=0 cp=6 p=(44,74.2,-536) spd=12.6 steer=-0.79
+  Marina   pos=6 progress=888 state=0 cp=6 p=(48,76.8,-502) spd=12.2 steer=0.80
+  Bruno    pos=2 progress=928 state=0 cp=6 p=(44,73.8,-541) spd=12.6 steer=-0.79
+  Ziggy    pos=8 progress=866 state=0 cp=6 p=(55,78.2,-481) spd=12.3 steer=0.81
+  Nova     pos=7 progress=872 state=0 cp=6 p=(53,77.8,-487) spd=12.3 steer=0.81
+[race_sim] t=120.2 race_time=113.6
+  You      pos=1 progress=1128 state=0 cp=8 p=(-46,61.2,-693) spd=12.5 steer=0.79
+  Gus      pos=5 progress=1094 state=0 cp=8 p=(-16,63.6,-676) spd=12.1 steer=-0.79
+  Pippa    pos=2 progress=1126 state=0 cp=8 p=(51,62.4,-702) spd=12.6 steer=-0.80
+  Scooter  pos=4 progress=1110 state=0 cp=8 p=(-29,62.5,-684) spd=12.0 steer=-0.79
+  Marina   pos=6 progress=1078 state=0 cp=7 p=(-2,64.7,-666) spd=12.2 steer=0.72
+  Bruno    pos=3 progress=1116 state=0 cp=8 p=(-35,62.1,-687) spd=12.0 steer=-0.79
+  Ziggy    pos=8 progress=1056 state=0 cp=7 p=(15,65.9,-656) spd=12.3 steer=0.81
+  Nova     pos=7 progress=1062 state=0 cp=7 p=(11,65.6,-659) spd=12.3 steer=0.81
+[race_sim] t=140.3 race_time=133.6
+  You      pos=2 progress=1342 state=1 cp=9 p=(42,48.1,-835) spd=18.7 steer=-0.01
+  Gus      pos=5 progress=1290 state=1 cp=9 p=(-1,51.2,-804) spd=14.8 steer=-0.79
+  Pippa    pos=1 progress=1398 state=0 cp=10 p=(46,46.0,-887) spd=11.8 steer=-0.80
+  Scooter  pos=4 progress=1306 state=1 cp=9 p=(14,50.2,-813) spd=17.5 steer=-0.08
+  Marina   pos=6 progress=1258 state=0 cp=9 p=(-31,52.8,-793) spd=12.3 steer=0.80
+  Bruno    pos=3 progress=1310 state=1 cp=9 p=(18,49.9,-814) spd=17.6 steer=0.20
+  Ziggy    pos=7 progress=1252 state=0 cp=9 p=(-36,53.1,-790) spd=12.4 steer=0.81
+  Nova     pos=8 progress=1244 state=0 cp=9 p=(-42,53.5,-786) spd=12.4 steer=0.81
+[race_sim] t=160.3 race_time=153.6
+  You      pos=2 progress=1502 state=1 cp=11 p=(35,38.1,-989) spd=6.9 steer=-0.79
+  Gus      pos=5 progress=1472 state=1 cp=10 p=(37,40.3,-960) spd=6.6 steer=-0.67
+  Pippa    pos=1 progress=1638 state=1 cp=12 p=(104,15.1,-1064) spd=26.0 steer=0.12
+  Scooter  pos=4 progress=1488 state=1 cp=11 p=(36,39.1,-976) spd=6.6 steer=-0.79
+  Marina   pos=7 progress=1466 state=1 cp=10 p=(38,40.7,-955) spd=6.7 steer=-0.80
+  Bruno    pos=3 progress=1500 state=1 cp=11 p=(36,38.2,-988) spd=6.6 steer=-0.37
+  Ziggy    pos=8 progress=1466 state=1 cp=10 p=(36,40.8,-954) spd=6.7 steer=0.54
+  Nova     pos=6 progress=1470 state=1 cp=10 p=(35,40.4,-958) spd=10.2 steer=-0.06
+[race_sim] t=180.3 race_time=173.6
+  You      pos=2 progress=1872 state=0 cp=13 p=(-32,-9.0,-996) spd=12.5 steer=0.79
+  Gus      pos=5 progress=1822 state=0 cp=13 p=(17,-8.5,-993) spd=12.2 steer=-0.54
+  Pippa    pos=1 progress=1902 state=7 cp=13 p=(-61,-9.1,-999) spd=0.0 steer=0.00
+  Scooter  pos=4 progress=1840 state=0 cp=13 p=(1,-8.7,-996) spd=12.1 steer=-0.79
+  Marina   pos=8 progress=1748 state=1 cp=13 p=(86,-6.5,-991) spd=26.0 steer=0.02
+  Bruno    pos=3 progress=1854 state=0 cp=13 p=(-14,-8.9,-997) spd=12.0 steer=-0.26
+  Ziggy    pos=7 progress=1784 state=1 cp=13 p=(52,-7.9,-989) spd=23.4 steer=0.29
+  Nova     pos=6 progress=1802 state=0 cp=13 p=(36,-8.3,-994) spd=15.1 steer=0.04
+[race_sim] RESULTS (8 rows):
+  1. Pippa    time=169.2 fish=4 dnf=false
+  2. You      time=176.2 fish=34 dnf=false
+  3. Bruno    time=178.0 fish=39 dnf=false
+  4. Scooter  time=179.8 fish=1 dnf=false
+  5. Gus      time=181.8 fish=2 dnf=false
+  6. Nova     time=182.8 fish=1 dnf=false
+  7. Ziggy    time=183.8 fish=0 dnf=false
+  8. Marina   time=185.2 fish=0 dnf=false
+[race_sim] PASS course=aurora
+WARNING: 25 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== race_sim iceberg ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=iceberg difficulty=competitive tt=false
+[race_sim] t=20.0 race_time=13.4
+  You      pos=1 progress=190 state=0 cp=1 p=(13,12.9,-156) spd=12.5 steer=-0.79
+  Gus      pos=2 progress=184 state=0 cp=1 p=(10,12.7,-151) spd=12.2 steer=-0.35
+  Pippa    pos=3 progress=182 state=0 cp=1 p=(9,12.6,-148) spd=12.8 steer=0.23
+  Scooter  pos=6 progress=158 state=0 cp=0 p=(8,11.2,-124) spd=13.5 steer=-0.56
+  Marina   pos=7 progress=154 state=0 cp=0 p=(4,11.1,-122) spd=12.1 steer=-0.02
+  Bruno    pos=4 progress=174 state=0 cp=1 p=(12,12.3,-141) spd=15.3 steer=0.07
+  Ziggy    pos=5 progress=168 state=4 cp=0 p=(4,11.9,-136) spd=18.2 steer=-0.04
+  Nova     pos=8 progress=156 state=4 cp=0 p=(6,11.1,-121) spd=18.2 steer=-0.04
+[race_sim] t=40.1 race_time=33.4
+  You      pos=2 progress=374 state=0 cp=2 p=(57,11.7,-333) spd=12.5 steer=-0.78
+  Gus      pos=4 progress=362 state=0 cp=2 p=(52,12.2,-323) spd=12.0 steer=-0.09
+  Pippa    pos=5 progress=358 state=0 cp=2 p=(54,12.4,-317) spd=12.1 steer=0.80
+  Scooter  pos=7 progress=340 state=0 cp=2 p=(51,12.4,-301) spd=12.1 steer=-0.79
+  Marina   pos=8 progress=334 state=0 cp=2 p=(50,12.2,-294) spd=12.1 steer=-0.80
+  Bruno    pos=3 progress=364 state=0 cp=2 p=(55,12.2,-324) spd=12.0 steer=0.79
+  Ziggy    pos=1 progress=490 state=1 cp=3 p=(11,10.4,-446) spd=16.9 steer=0.00
+  Nova     pos=6 progress=348 state=0 cp=2 p=(53,12.5,-309) spd=12.1 steer=-0.81
+[race_sim] t=60.1 race_time=53.4
+  You      pos=1 progress=544 state=0 cp=3 p=(22,8.0,-495) spd=12.5 steer=-0.79
+  Gus      pos=2 progress=544 state=0 cp=3 p=(20,8.0,-495) spd=12.0 steer=-0.42
+  Pippa    pos=3 progress=544 state=0 cp=3 p=(22,8.0,-498) spd=12.0 steer=0.80
+  Scooter  pos=6 progress=526 state=0 cp=3 p=(28,8.1,-482) spd=12.0 steer=-0.79
+  Marina   pos=7 progress=520 state=0 cp=3 p=(31,8.4,-476) spd=12.1 steer=-0.80
+  Bruno    pos=4 progress=542 state=0 cp=3 p=(21,8.0,-495) spd=12.0 steer=-0.19
+  Ziggy    pos=8 progress=458 state=1 cp=3 p=(50,9.9,-416) spd=5.5 steer=0.10
+  Nova     pos=5 progress=532 state=0 cp=3 p=(25,8.0,-487) spd=12.1 steer=-0.81
+[race_sim] t=80.2 race_time=73.4
+  You      pos=4 progress=546 state=0 cp=3 p=(23,8.0,-501) spd=12.5 steer=0.79
+  Gus      pos=6 progress=542 state=0 cp=3 p=(22,8.0,-495) spd=12.0 steer=0.79
+  Pippa    pos=1 progress=742 state=0 cp=5 p=(-2,7.7,-693) spd=11.3 steer=0.08
+  Scooter  pos=8 progress=536 state=0 cp=3 p=(24,8.0,-489) spd=12.0 steer=0.43
+  Marina   pos=2 progress=724 state=2 cp=5 p=(-1,11.2,-676) spd=11.9 steer=-0.00
+  Bruno    pos=5 progress=544 state=0 cp=3 p=(22,8.0,-498) spd=12.0 steer=0.79
+  Ziggy    pos=3 progress=548 state=1 cp=3 p=(19,8.1,-500) spd=5.5 steer=-0.81
+  Nova     pos=7 progress=536 state=0 cp=3 p=(22,8.0,-490) spd=12.1 steer=0.81
+[race_sim] t=100.2 race_time=93.6
+  You      pos=3 progress=770 state=0 cp=5 p=(-8,7.5,-721) spd=12.5 steer=0.79
+  Gus      pos=6 progress=512 state=0 cp=3 p=(34,9.0,-468) spd=12.9 steer=-0.79
+  Pippa    pos=1 progress=948 state=3 cp=6 p=(-3,4.7,-899) spd=10.8 steer=0.04
+  Scooter  pos=5 progress=742 state=0 cp=5 p=(-2,7.7,-693) spd=12.1 steer=0.03
+  Marina   pos=2 progress=936 state=3 cp=6 p=(-1,4.7,-885) spd=10.9 steer=0.16
+  Bruno    pos=4 progress=760 state=0 cp=5 p=(-5,7.5,-710) spd=12.0 steer=-0.05
+  Ziggy    pos=8 progress=468 state=1 cp=3 p=(46,10.3,-425) spd=6.1 steer=0.81
+  Nova     pos=7 progress=500 state=0 cp=3 p=(38,9.8,-458) spd=13.0 steer=0.81
+[race_sim] t=120.2 race_time=113.6
+  You      pos=3 progress=994 state=3 cp=7 p=(3,4.8,-943) spd=11.9 steer=0.18
+  Gus      pos=8 progress=470 state=0 cp=3 p=(46,10.4,-429) spd=13.8 steer=0.79
+  Pippa    pos=1 progress=1202 state=0 cp=8 p=(-9,6.4,-1148) spd=11.8 steer=0.16
+  Scooter  pos=4 progress=966 state=3 cp=7 p=(2,4.7,-916) spd=11.5 steer=0.11
+  Marina   pos=2 progress=1190 state=0 cp=8 p=(-7,6.0,-1136) spd=11.9 steer=-0.06
+  Bruno    pos=5 progress=962 state=3 cp=7 p=(2,4.7,-911) spd=11.5 steer=-0.09
+  Ziggy    pos=7 progress=516 state=1 cp=3 p=(32,8.8,-471) spd=7.6 steer=0.81
+  Nova     pos=6 progress=712 state=2 cp=5 p=(0,10.8,-665) spd=20.2 steer=0.10
+[race_sim] t=140.3 race_time=133.6
+  You      pos=3 progress=1272 state=0 cp=9 p=(-7,5.9,-1217) spd=13.1 steer=-0.79
+  Gus      pos=8 progress=694 state=2 cp=5 p=(-0,11.3,-645) spd=14.7 steer=-0.04
+  Pippa    pos=1 progress=1458 state=0 cp=10 p=(2,5.4,-1404) spd=11.4 steer=0.00
+  Scooter  pos=4 progress=1238 state=2 cp=9 p=(-8,8.2,-1183) spd=12.1 steer=-0.79
+  Marina   pos=2 progress=1434 state=1 cp=10 p=(4,5.7,-1380) spd=17.5 steer=-0.02
+  Bruno    pos=5 progress=1234 state=0 cp=9 p=(-8,6.0,-1179) spd=12.1 steer=-0.15
+  Ziggy    pos=7 progress=706 state=0 cp=5 p=(3,8.1,-657) spd=14.8 steer=0.03
+  Nova     pos=6 progress=906 state=2 cp=6 p=(-5,1.5,-857) spd=12.7 steer=-0.26
+[race_sim] t=160.3 race_time=153.6
+  You      pos=3 progress=1548 state=1 cp=11 p=(0,5.1,-1493) spd=13.7 steer=0.07
+  Gus      pos=8 progress=950 state=3 cp=6 p=(-1,4.7,-901) spd=13.4 steer=0.09
+  Pippa    pos=1 progress=1644 state=7 cp=11 p=(0,5.2,-1587) spd=0.0 steer=0.00
+  Scooter  pos=4 progress=1518 state=3 cp=11 p=(4,3.6,-1464) spd=11.5 steer=0.04
+  Marina   pos=2 progress=1644 state=7 cp=11 p=(-1,5.2,-1587) spd=0.0 steer=0.00
+  Bruno    pos=5 progress=1506 state=3 cp=11 p=(3,3.6,-1453) spd=11.5 steer=-0.08
+  Ziggy    pos=7 progress=958 state=3 cp=7 p=(1,4.7,-908) spd=13.4 steer=0.39
+  Nova     pos=6 progress=1198 state=0 cp=8 p=(-8,6.2,-1144) spd=13.9 steer=0.34
+[race_sim] t=180.3 race_time=173.6
+  You      pos=3 progress=1646 state=7 cp=11 p=(1,5.2,-1589) spd=0.0 steer=0.00
+  Gus      pos=7 progress=1240 state=2 cp=9 p=(-8,9.2,-1186) spd=13.4 steer=-0.79
+  Pippa    pos=1 progress=1644 state=7 cp=11 p=(0,5.2,-1587) spd=0.0 steer=0.00
+  Scooter  pos=4 progress=1644 state=7 cp=11 p=(-1,5.2,-1586) spd=0.0 steer=0.00
+  Marina   pos=2 progress=1644 state=7 cp=11 p=(-1,5.2,-1587) spd=0.0 steer=0.00
+  Bruno    pos=5 progress=1646 state=7 cp=11 p=(-2,5.2,-1589) spd=0.0 steer=0.00
+  Ziggy    pos=8 progress=1238 state=2 cp=9 p=(-7,8.2,-1183) spd=13.5 steer=0.81
+  Nova     pos=6 progress=1478 state=3 cp=11 p=(1,3.5,-1424) spd=12.0 steer=-0.03
+[race_sim] RESULTS (8 rows):
+  1. Pippa    time=149.0 fish=38 dnf=false
+  2. Marina   time=150.2 fish=1 dnf=false
+  3. You      time=159.6 fish=6 dnf=false
+  4. Scooter  time=162.4 fish=6 dnf=false
+  5. Bruno    time=163.2 fish=8 dnf=false
+  6. Nova     time=186.4 fish=0 dnf=false
+  7. Gus      time=206.4 fish=2 dnf=false
+  8. Ziggy    time=208.1 fish=6 dnf=false
+[race_sim] PASS course=iceberg
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== race_sim cinder ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=cinder difficulty=competitive tt=false
+[race_sim] t=20.0 race_time=13.4
+  You      pos=1 progress=130 state=1 cp=0 p=(1,21.9,-97) spd=7.4 steer=0.76
+  Gus      pos=2 progress=128 state=1 cp=0 p=(3,22.1,-94) spd=7.9 steer=-0.76
+  Pippa    pos=3 progress=124 state=1 cp=0 p=(2,22.3,-91) spd=9.3 steer=0.80
+  Scooter  pos=4 progress=122 state=1 cp=0 p=(-0,22.4,-89) spd=9.8 steer=0.79
+  Marina   pos=5 progress=122 state=1 cp=0 p=(2,22.5,-88) spd=10.3 steer=0.80
+  Bruno    pos=6 progress=120 state=0 cp=0 p=(3,22.6,-85) spd=6.6 steer=-0.67
+  Ziggy    pos=7 progress=118 state=0 cp=0 p=(2,22.7,-84) spd=6.7 steer=0.76
+  Nova     pos=8 progress=118 state=0 cp=0 p=(3,22.8,-83) spd=6.6 steer=-0.76
+[race_sim] t=40.0 race_time=33.4
+  You      pos=3 progress=378 state=0 cp=2 p=(57,12.3,-337) spd=12.5 steer=-0.79
+  Gus      pos=4 progress=358 state=0 cp=2 p=(51,12.5,-318) spd=12.1 steer=0.79
+  Pippa    pos=5 progress=356 state=0 cp=2 p=(53,12.5,-315) spd=12.1 steer=0.80
+  Scooter  pos=6 progress=356 state=0 cp=2 p=(56,12.6,-313) spd=6.6 steer=0.77
+  Marina   pos=2 progress=407 state=2 cp=2 p=(16,3.4,-366) spd=14.1 steer=-0.04
+  Bruno    pos=7 progress=348 state=0 cp=2 p=(54,12.6,-308) spd=12.1 steer=-0.79
+  Ziggy    pos=8 progress=344 state=0 cp=2 p=(56,12.7,-303) spd=12.2 steer=-0.81
+  Nova     pos=1 progress=424 state=1 cp=2 p=(17,11.8,-384) spd=17.2 steer=-0.00
+[race_sim] t=60.1 race_time=53.4
+  You      pos=2 progress=572 state=0 cp=4 p=(20,10.1,-526) spd=14.0 steer=-0.71
+  Gus      pos=3 progress=560 state=4 cp=3 p=(23,10.2,-515) spd=18.0 steer=-0.78
+  Pippa    pos=5 progress=554 state=4 cp=3 p=(27,10.3,-510) spd=18.1 steer=0.52
+  Scooter  pos=4 progress=558 state=4 cp=3 p=(23,10.2,-512) spd=18.1 steer=0.79
+  Marina   pos=8 progress=480 state=0 cp=3 p=(47,10.9,-438) spd=12.3 steer=0.80
+  Bruno    pos=7 progress=546 state=4 cp=3 p=(30,10.3,-503) spd=18.1 steer=-0.79
+  Ziggy    pos=6 progress=548 state=4 cp=3 p=(25,10.3,-503) spd=18.2 steer=-0.81
+  Nova     pos=1 progress=672 state=0 cp=4 p=(2,9.1,-623) spd=12.3 steer=0.26
+[race_sim] t=80.1 race_time=73.4
+  You      pos=2 progress=758 state=0 cp=5 p=(-5,8.5,-708) spd=12.5 steer=0.79
+  Gus      pos=4 progress=748 state=0 cp=5 p=(-4,8.6,-698) spd=8.7 steer=-0.79
+  Pippa    pos=3 progress=750 state=0 cp=5 p=(-3,8.6,-701) spd=12.1 steer=-0.66
+  Scooter  pos=5 progress=746 state=0 cp=5 p=(-2,8.6,-697) spd=12.0 steer=-0.79
+  Marina   pos=8 progress=674 state=0 cp=4 p=(0,9.1,-624) spd=12.9 steer=-0.80
+  Bruno    pos=7 progress=740 state=0 cp=5 p=(-3,8.7,-690) spd=9.4 steer=0.36
+  Ziggy    pos=6 progress=742 state=0 cp=5 p=(-4,8.6,-694) spd=12.1 steer=-0.81
+  Nova     pos=1 progress=846 state=0 cp=6 p=(-8,7.5,-796) spd=11.7 steer=0.81
+[race_sim] t=100.2 race_time=93.4
+  You      pos=3 progress=950 state=0 cp=6 p=(3,8.5,-900) spd=12.5 steer=-0.73
+  Gus      pos=5 progress=932 state=0 cp=6 p=(2,7.5,-882) spd=12.0 steer=-0.79
+  Pippa    pos=4 progress=940 state=0 cp=6 p=(3,7.9,-890) spd=12.1 steer=-0.79
+  Scooter  pos=2 progress=974 state=4 cp=7 p=(6,10.0,-923) spd=12.8 steer=0.75
+  Marina   pos=8 progress=838 state=0 cp=6 p=(-8,7.6,-788) spd=12.4 steer=-0.80
+  Bruno    pos=6 progress=920 state=0 cp=6 p=(-3,7.1,-870) spd=12.1 steer=0.79
+  Ziggy    pos=7 progress=916 state=0 cp=6 p=(-3,7.1,-867) spd=12.2 steer=-0.81
+  Nova     pos=1 progress=1004 state=0 cp=7 p=(15,12.4,-952) spd=7.3 steer=0.81
+[race_sim] t=120.2 race_time=113.6
+  You      pos=2 progress=1102 state=0 cp=8 p=(19,19.0,-1049) spd=12.5 steer=0.77
+  Gus      pos=5 progress=1070 state=0 cp=7 p=(19,17.4,-1017) spd=12.1 steer=0.42
+  Pippa    pos=4 progress=1072 state=0 cp=7 p=(21,17.5,-1019) spd=12.1 steer=0.80
+  Scooter  pos=3 progress=1096 state=0 cp=8 p=(23,18.7,-1042) spd=12.0 steer=-0.79
+  Marina   pos=8 progress=1006 state=0 cp=7 p=(14,12.5,-954) spd=7.7 steer=0.75
+  Bruno    pos=6 progress=1054 state=0 cp=7 p=(24,16.4,-1001) spd=7.5 steer=-0.79
+  Ziggy    pos=7 progress=1052 state=0 cp=7 p=(22,16.2,-998) spd=7.6 steer=0.81
+  Nova     pos=1 progress=1136 state=0 cp=8 p=(16,20.4,-1083) spd=11.9 steer=-0.75
+[race_sim] t=140.2 race_time=133.6
+  You      pos=3 progress=1364 state=1 cp=10 p=(-23,6.3,-1307) spd=25.6 steer=-0.00
+  Gus      pos=4 progress=1360 state=1 cp=10 p=(-21,6.7,-1303) spd=25.5 steer=-0.03
+  Pippa    pos=5 progress=1322 state=1 cp=9 p=(-27,10.6,-1264) spd=22.4 steer=-0.25
+  Scooter  pos=2 progress=1382 state=1 cp=10 p=(-22,4.9,-1325) spd=25.0 steer=0.02
+  Marina   pos=8 progress=1148 state=0 cp=8 p=(11,20.8,-1094) spd=12.7 steer=0.80
+  Bruno    pos=6 progress=1226 state=1 cp=9 p=(-15,19.5,-1168) spd=16.1 steer=0.11
+  Ziggy    pos=7 progress=1218 state=1 cp=9 p=(-13,20.0,-1159) spd=9.9 steer=0.81
+  Nova     pos=1 progress=1436 state=1 cp=10 p=(-6,2.7,-1376) spd=25.5 steer=0.03
+[race_sim] t=160.3 race_time=153.6
+  You      pos=3 progress=1556 state=7 cp=11 p=(-0,1.9,-1491) spd=0.0 steer=0.00
+  Gus      pos=4 progress=1554 state=7 cp=11 p=(2,1.9,-1489) spd=0.0 steer=0.00
+  Pippa    pos=5 progress=1556 state=7 cp=11 p=(3,1.9,-1491) spd=0.0 steer=0.00
+  Scooter  pos=2 progress=1556 state=7 cp=11 p=(-3,1.9,-1491) spd=0.0 steer=0.00
+  Marina   pos=8 progress=1504 state=1 cp=11 p=(-3,2.0,-1444) spd=22.0 steer=0.01
+  Bruno    pos=7 progress=1556 state=7 cp=11 p=(-1,1.9,-1491) spd=3.0 steer=0.00
+  Ziggy    pos=6 progress=1556 state=7 cp=11 p=(-3,1.9,-1490) spd=0.0 steer=0.00
+  Nova     pos=1 progress=1554 state=7 cp=11 p=(-2,1.9,-1489) spd=0.0 steer=0.00
+[race_sim] RESULTS (8 rows):
+  1. Nova     time=140.0 fish=25 dnf=false
+  2. Scooter  time=141.8 fish=6 dnf=false
+  3. You      time=142.0 fish=9 dnf=false
+  4. Gus      time=143.0 fish=7 dnf=false
+  5. Pippa    time=144.0 fish=4 dnf=false
+  6. Ziggy    time=149.8 fish=0 dnf=false
+  7. Bruno    time=152.6 fish=1 dnf=false
+  8. Marina   time=156.8 fish=4 dnf=false
+[race_sim] PASS course=cinder
+WARNING: 21 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== race_sim hollow ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=hollow difficulty=competitive tt=false
+[race_sim] t=20.1 race_time=13.4
+  You      pos=3 progress=144 state=0 cp=0 p=(-7,43.0,-110) spd=13.1 steer=0.79
+  Gus      pos=1 progress=150 state=4 cp=0 p=(-9,42.4,-118) spd=18.5 steer=-0.79
+  Pippa    pos=5 progress=136 state=0 cp=0 p=(-7,43.4,-102) spd=12.7 steer=0.79
+  Scooter  pos=2 progress=148 state=0 cp=0 p=(-12,42.7,-113) spd=12.6 steer=-0.51
+  Marina   pos=6 progress=134 state=0 cp=0 p=(-8,43.7,-98) spd=12.6 steer=0.79
+  Bruno    pos=7 progress=134 state=0 cp=0 p=(-5,43.5,-100) spd=12.6 steer=-0.68
+  Ziggy    pos=8 progress=128 state=0 cp=0 p=(-5,43.9,-94) spd=12.7 steer=0.81
+  Nova     pos=4 progress=138 state=0 cp=0 p=(-8,43.3,-105) spd=12.7 steer=-0.62
+[race_sim] t=40.1 race_time=33.4
+  You      pos=3 progress=338 state=0 cp=2 p=(-1,33.3,-293) spd=6.9 steer=0.79
+  Gus      pos=1 progress=344 state=0 cp=2 p=(4,33.1,-297) spd=12.0 steer=-0.79
+  Pippa    pos=7 progress=326 state=1 cp=2 p=(-7,33.7,-284) spd=11.6 steer=-0.10
+  Scooter  pos=2 progress=340 state=0 cp=2 p=(3,33.2,-295) spd=12.0 steer=-0.79
+  Marina   pos=4 progress=332 state=0 cp=2 p=(-2,33.4,-288) spd=13.5 steer=-0.07
+  Bruno    pos=5 progress=328 state=1 cp=2 p=(-4,33.6,-286) spd=15.5 steer=-0.17
+  Ziggy    pos=6 progress=328 state=0 cp=2 p=(-5,33.6,-285) spd=12.1 steer=-0.28
+  Nova     pos=8 progress=318 state=0 cp=2 p=(-7,34.0,-273) spd=12.7 steer=-0.81
+[race_sim] t=60.2 race_time=53.6
+  You      pos=2 progress=544 state=0 cp=3 p=(-3,28.6,-493) spd=12.5 steer=0.79
+  Gus      pos=7 progress=526 state=0 cp=3 p=(2,29.1,-475) spd=9.4 steer=0.35
+  Pippa    pos=4 progress=538 state=0 cp=3 p=(-2,28.7,-487) spd=12.0 steer=-0.80
+  Scooter  pos=3 progress=542 state=0 cp=3 p=(-1,28.7,-490) spd=6.6 steer=0.69
+  Marina   pos=6 progress=530 state=0 cp=3 p=(-1,29.0,-478) spd=12.0 steer=0.80
+  Bruno    pos=5 progress=532 state=0 cp=3 p=(-1,28.9,-480) spd=12.0 steer=0.79
+  Ziggy    pos=8 progress=524 state=0 cp=3 p=(0,29.1,-473) spd=12.1 steer=0.81
+  Nova     pos=1 progress=548 state=0 cp=3 p=(-4,28.5,-497) spd=12.0 steer=-0.69
+[race_sim] t=80.2 race_time=73.6
+  You      pos=1 progress=744 state=0 cp=5 p=(-2,23.1,-686) spd=12.5 steer=-0.09
+  Gus      pos=5 progress=724 state=0 cp=5 p=(-5,23.5,-666) spd=15.3 steer=-0.01
+  Pippa    pos=4 progress=730 state=0 cp=5 p=(-5,23.4,-672) spd=16.6 steer=-0.80
+  Scooter  pos=3 progress=734 state=0 cp=5 p=(-5,23.3,-676) spd=12.0 steer=0.79
+  Marina   pos=7 progress=716 state=4 cp=5 p=(-9,23.7,-660) spd=18.1 steer=0.75
+  Bruno    pos=6 progress=720 state=4 cp=5 p=(-7,23.6,-663) spd=18.1 steer=-0.06
+  Ziggy    pos=8 progress=712 state=4 cp=5 p=(-10,23.8,-656) spd=18.3 steer=0.81
+  Nova     pos=2 progress=744 state=0 cp=5 p=(-3,23.1,-686) spd=12.0 steer=-0.81
+[race_sim] t=100.3 race_time=93.6
+  You      pos=1 progress=958 state=3 cp=7 p=(-6,19.6,-898) spd=11.9 steer=0.05
+  Gus      pos=3 progress=942 state=3 cp=6 p=(-3,19.5,-882) spd=11.4 steer=0.25
+  Pippa    pos=6 progress=930 state=0 cp=6 p=(-3,20.8,-870) spd=12.1 steer=0.27
+  Scooter  pos=5 progress=932 state=0 cp=6 p=(-3,20.4,-872) spd=12.1 steer=-0.79
+  Marina   pos=7 progress=910 state=0 cp=6 p=(-6,21.2,-851) spd=12.2 steer=-0.05
+  Bruno    pos=2 progress=954 state=3 cp=7 p=(-5,19.6,-894) spd=11.4 steer=0.20
+  Ziggy    pos=8 progress=902 state=1 cp=6 p=(-5,21.3,-844) spd=16.8 steer=0.02
+  Nova     pos=4 progress=938 state=3 cp=6 p=(-4,19.0,-878) spd=11.5 steer=0.03
+[race_sim] t=120.3 race_time=113.6
+  You      pos=7 progress=1122 state=0 cp=8 p=(15,23.5,-1061) spd=12.5 steer=0.79
+  Gus      pos=3 progress=1158 state=0 cp=8 p=(21,23.8,-1096) spd=9.3 steer=0.03
+  Pippa    pos=5 progress=1146 state=0 cp=8 p=(23,23.9,-1084) spd=12.0 steer=-0.60
+  Scooter  pos=4 progress=1154 state=0 cp=8 p=(24,23.9,-1092) spd=11.9 steer=-0.79
+  Marina   pos=6 progress=1144 state=0 cp=8 p=(19,23.9,-1081) spd=11.9 steer=0.72
+  Bruno    pos=1 progress=1168 state=0 cp=8 p=(23,23.5,-1106) spd=11.8 steer=-0.79
+  Ziggy    pos=8 progress=1068 state=1 cp=7 p=(8,22.5,-1008) spd=16.7 steer=0.16
+  Nova     pos=2 progress=1162 state=0 cp=8 p=(22,23.7,-1100) spd=11.9 steer=-0.81
+[race_sim] t=140.3 race_time=133.6
+  You      pos=7 progress=1414 state=1 cp=10 p=(-10,3.3,-1350) spd=25.8 steer=0.04
+  Gus      pos=2 progress=1490 state=0 cp=10 p=(1,1.3,-1424) spd=11.7 steer=-0.04
+  Pippa    pos=5 progress=1452 state=1 cp=10 p=(1,1.8,-1387) spd=21.3 steer=-0.05
+  Scooter  pos=4 progress=1476 state=1 cp=10 p=(-2,1.4,-1412) spd=23.3 steer=0.01
+  Marina   pos=6 progress=1442 state=0 cp=10 p=(-5,2.0,-1379) spd=23.6 steer=0.04
+  Bruno    pos=1 progress=1494 state=0 cp=10 p=(-0,1.3,-1426) spd=6.4 steer=0.05
+  Ziggy    pos=8 progress=1270 state=1 cp=9 p=(5,15.7,-1207) spd=20.0 steer=-0.02
+  Nova     pos=3 progress=1488 state=0 cp=10 p=(0,1.3,-1422) spd=17.8 steer=0.12
+[race_sim] RESULTS (8 rows):
+  1. Bruno    time=135.2 fish=15 dnf=false
+  2. Gus      time=135.6 fish=1 dnf=false
+  3. Scooter  time=136.0 fish=11 dnf=false
+  4. Nova     time=136.0 fish=4 dnf=false
+  5. Pippa    time=137.4 fish=2 dnf=false
+  6. Marina   time=138.0 fish=2 dnf=false
+  7. You      time=138.6 fish=22 dnf=false
+  8. Ziggy    time=146.0 fish=0 dnf=false
+[race_sim] PASS course=hollow
+WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== time_trial ghost ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[race_sim] course=glacier difficulty=competitive tt=true
+[race_sim] t=20.0 race_time=13.4
+  You      pos=1 progress=134 state=1 cp=0 p=(4,52.7,-102) spd=17.1 steer=-0.25
+[race_sim] t=40.1 race_time=33.4
+  You      pos=1 progress=398 state=0 cp=2 p=(-10,39.9,-357) spd=12.5 steer=-0.79
+[race_sim] t=60.1 race_time=53.4
+  You      pos=1 progress=600 state=0 cp=4 p=(7,53.5,-545) spd=13.1 steer=-0.68
+[race_sim] t=80.2 race_time=73.4
+  You      pos=1 progress=860 state=0 cp=6 p=(33,44.1,-795) spd=12.5 steer=0.79
+[race_sim] t=100.2 race_time=93.6
+  You      pos=1 progress=1032 state=1 cp=7 p=(-8,35.9,-958) spd=6.9 steer=-0.79
+[race_sim] t=120.2 race_time=113.6
+  You      pos=1 progress=1132 state=0 cp=8 p=(3,33.7,-1057) spd=7.2 steer=-0.62
+[race_sim] t=140.3 race_time=133.6
+  You      pos=1 progress=1306 state=1 cp=9 p=(-13,31.0,-1230) spd=24.6 steer=-0.34
+[race_sim] RESULTS (1 rows):
+  1. You      time=142.4 fish=11 dnf=false
+[race_sim] ghost file present: user://ghost_glacier.dat
+[race_sim] PASS course=glacier
+WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 11 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== endless_sim ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[endless_sim] determinism OK (length 3772m, 1886 samples)
+[endless_sim] t=30 progress=244 storm=183 score=244
+[endless_sim] t=60 progress=658 storm=562 score=1118
+[endless_sim] t=90 progress=1146 storm=990 score=1651
+[endless_sim] run ended: score=2125 distance=1390 fish=9
+[endless_sim] PASS
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== tutorial_sim ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[tutorial_sim] PASS — tutorial completed, achievement=true
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== grand_prix_sim ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[gp_sim] round 1 results reached; standings rows=8
+[gp_sim] round 2 results reached; standings rows=8
+[gp_sim] round 3 results reached; standings rows=8
+[gp_sim] final standings:
+  1. You      28 pts
+  2. Ziggy    19 pts
+  3. Bruno    16 pts
+  4. Pippa    16 pts
+  5. Scooter  14 pts
+  6. Marina   10 pts
+  7. Gus      10 pts
+  8. Nova     4 pts
+[gp_sim] PASS
+WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 13 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== SUMMARY ===
+FAIL  art_review_integrity (exit 1)
+FAIL  art_tool_tests (exit 1)
+PASS  runner_day_geometry
+PASS  commerce_backend
+PASS  commerce_revenuecat_backend
+PASS  leaderboard_name_privacy
+PASS  cloud_save_privacy_backend
+PASS  account_retirement_backend
+PASS  glacier_gauntlet_art
+PASS  item_cache_art
+PASS  page_fidelity_corrections
+FAIL  runner_covered_world (runtime script/resource error)
+PASS  founder_candidate
+PASS  founder_candidate_browser
+PASS  menu_load_test
+FAIL  customize_orientation_reflow_test (unexpected engine error)
+PASS  course_poster_wave2_test
+PASS  cosmetic_target_ui
+PASS  runner_progression
+PASS  runner_repeat_menu
+FAIL  runner_results_rows (exit 1)
+PASS  runner_sim
+PASS  runner_churn
+PASS  race_sim glacier
+PASS  race_sim aurora
+PASS  race_sim iceberg
+PASS  race_sim cinder
+PASS  race_sim hollow
+PASS  time_trial ghost
+PASS  endless_sim
+PASS  tutorial_sim
+PASS  grand_prix_sim
+RESULT: FAILURES PRESENT

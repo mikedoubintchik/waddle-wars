@@ -1,0 +1,56 @@
+{
+  "state": "google_data_safety_and_listing_published_public_readback_verified",
+  "owner_authorization": "Direct answer in Waddle Wars Orchestrator: Publish all five approved changes",
+  "console_app": "4974838896609027403",
+  "published_changes": [
+    "Default store listing short description",
+    "Default store listing full description",
+    "Phone screenshots",
+    "Video",
+    "Data safety questionnaire"
+  ],
+  "publishing_overview": {
+    "managed_publishing": "on",
+    "ready_queue_after": "empty",
+    "last_published": "October 25, 2026"
+  },
+  "submission": {
+    "id": "9",
+    "status": "Published",
+    "change_count": 5,
+    "source": "API",
+    "details_url": "https://play.google.com/console/u/2/developers/9132521315692749104/app/4974838896609027403/publishing/submission-activity/9/details"
+  },
+  "public_readback": {
+    "listing_url": "https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars",
+    "short_description": "Outrun avalanches, play the Daily Trail, and customize your penguin",
+    "screenshot_count_visible": 4,
+    "video": "Play trailer visible",
+    "data_safety_url": "https://play.google.com/store/apps/datasafety?id=com.blubberandbyte.waddlewars",
+    "data_safety_visible": [
+      "App activity shared: Other actions",
+      "Personal info shared: Name and User IDs",
+      "App info and performance collected: Diagnostics",
+      "Location collected: Approximate location",
+      "App activity collected: App interactions, Other user-generated content, Other actions",
+      "Personal info collected: Name, Email address, User IDs",
+      "Device or other IDs collected"
+    ],
+    "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/google-play-public-listing-20261025.png",
+    "screenshot_sha256": "1ac28838fd86fcad33d797ecbbafac664543f03f85e004d592156d4e53c7f530"
+  },
+  "production_binary": {
+    "track": "production",
+    "version_code": 46,
+    "unchanged": true,
+    "readback": "google-public-binary-readback-20261025.json"
+  },
+  "limits": [
+    "No production AAB/IPA promotion",
+    "No paid activation",
+    "No App Review submission",
+    "No new analytics event replay; existing activation evidence reused"
+  ],
+  "analytics_package_progress": "6/6 (100%)",
+  "utc": "2026-10-25T14:20:02.426140+00:00"
+}

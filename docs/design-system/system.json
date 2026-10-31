@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "name": "Waddle Wars Expedition UI",
+  "version": "1.1.1",
+  "approved_date": "2026-10-23",
+  "runtime_baseline": "022a70fa947e4b13f77634c97aac22d58e7123d6fc498943022b9ed7c025013f",
+  "sources": {
+    "expedition": {
+      "path": "scripts/ui/expedition_menu_style.gd",
+      "sha256": "b17d44932ec6a5f9a5d2c775ad5b73f173fc903217610b7f3f7c8aa30f3e3cf1"
+    },
+    "theme": {
+      "path": "scripts/ui/ui_theme.gd",
+      "sha256": "58468698bdec29df30971a3dbe0657c41b52e322d5604b860da16b0c17c94f9e"
+    },
+    "hud_art": {
+      "path": "scripts/ui/runner_hud_art.gd",
+      "sha256": "833d170a95e96b974244592413a8e8ebe3836311ddb1a8d97e6e0d075438e6eb"
+    },
+    "results": {
+      "path": "scripts/ui/runner_hud.gd",
+      "sha256": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2"
+    },
+    "guidance": {
+      "path": "scripts/ui/guidance_art.gd",
+      "sha256": "0fa45da51ca386c36741dc676b91cac5fbd1830fcde374e605f1c7fbc3504304"
+    },
+    "hud_surface": {
+      "path": "scripts/ui/runner_hud_surface.gd",
+      "sha256": "45b635cedf77d0d08a003d734c8e8f6f3b69e8c86a3f1af7ade95c4af848a4a5"
+    },
+    "painted_surface": {
+      "path": "scripts/ui/painted_menu_surface.gd",
+      "sha256": "8128210f82f5cc1f55ba1919de9c6dbe86fa040d0cfbcb49cc2a51f542a03c04"
+    },
+    "home": {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "62abf2f9fe2861a03782c20450218d69b14fd50f215d996b46e404f24f5df637"
+    }
+  },
+  "bindings": {
+    "ink": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const INK: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "muted": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const INK_MUTED: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "ivory": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const IVORY: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "coral": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const CORAL: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "coral_hover": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const CORAL_HOVER: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "coral_pressed": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const CORAL_PRESSED: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "gold": {
+      "source": "expedition",
+      "kind": "color",
+      "pattern": "const GOLD: Color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "blue": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "ink = Color\\((?P<value>\"126d9d\")\\)"
+    },
+    "secondary_ink": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "ink = Color\\((?P<value>\"294c65\")\\)"
+    },
+    "flat_ivory": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "func _compact_result_face[\\s\\S]*?surface\\(Color\\((?P<value>[^)]+)\\)"
+    },
+    "inset": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "func _results_inset\\([\\s\\S]*?face.bg_color = Color\\((?P<value>[^)]+)\\)"
+    },
+    "gold_ink": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "ExpeditionMenuStyle.label\\(text.to_upper\\(\\), 32, Color\\((?P<value>[^)]+)\\)"
+    },
+    "gold_face": {
+      "source": "results",
+      "kind": "color",
+      "pattern": "var face := ExpeditionMenuStyle.surface\\(Color\\((?P<value>\"fff0ce\")\\)"
+    },
+    "display_font": {
+      "source": "expedition",
+      "kind": "path",
+      "pattern": "_menu_display_font = load\\((?P<value>\"[^\"]+\")\\)"
+    },
+    "helper_font": {
+      "source": "theme",
+      "kind": "path",
+      "pattern": "const UI_FONT_PATH: String = (?P<value>\"[^\"]+\")"
+    },
+    "space_small": {
+      "source": "theme",
+      "kind": "number",
+      "pattern": "const SPACE_S: int = (?P<value>[0-9]+)"
+    },
+    "space_medium": {
+      "source": "theme",
+      "kind": "number",
+      "pattern": "const SPACE_M: int = (?P<value>[0-9]+)"
+    },
+    "space_large": {
+      "source": "theme",
+      "kind": "number",
+      "pattern": "const SPACE_L: int = (?P<value>[0-9]+)"
+    },
+    "touch_min": {
+      "source": "theme",
+      "kind": "number",
+      "pattern": "const TOUCH_MIN_HEIGHT: int = (?P<value>[0-9]+)"
+    },
+    "radius_row": {
+      "source": "theme",
+      "kind": "number",
+      "pattern": "const RADIUS_ROW: int = (?P<value>[0-9]+)"
+    },
+    "daily_path": {
+      "source": "results",
+      "kind": "path",
+      "pattern": "func _add_daily_results_heading[\\s\\S]*?var path := (?P<value>\"[^\"]+\")"
+    },
+    "daily_crop": {
+      "source": "results",
+      "kind": "rect",
+      "pattern": "title.region = Rect2\\((?P<value>40, 80, 2115, 595)\\)"
+    },
+    "settings_crop": {
+      "source": "expedition",
+      "kind": "rect",
+      "pattern": "\"settings\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "coral_crop": {
+      "source": "expedition",
+      "kind": "rect",
+      "pattern": "box.region = Rect2\\((?P<value>[^)]+)\\) if primary"
+    },
+    "ivory_crop": {
+      "source": "expedition",
+      "kind": "rect",
+      "pattern": "box.region = Rect2\\([^)]+\\) if primary else Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "card_crop": {
+      "source": "hud_art",
+      "kind": "rect",
+      "pattern": "const HUD_REGIONS := \\{\\s*\"card\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "card_path": {
+      "source": "hud_art",
+      "kind": "path",
+      "pattern": "const HUD_CHROME := (?P<value>\"[^\"]+\")"
+    },
+    "fish_path": {
+      "source": "hud_art",
+      "kind": "path",
+      "pattern": "const FISH := (?P<value>\"[^\"]+\")"
+    },
+    "gesture_path": {
+      "source": "guidance",
+      "kind": "path",
+      "pattern": "const GESTURE_ATLAS: String = (?P<value>\"[^\"]+\")"
+    },
+    "gesture_up_crop": {
+      "source": "guidance",
+      "kind": "rect",
+      "pattern": "\"up\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "gesture_down_crop": {
+      "source": "guidance",
+      "kind": "rect",
+      "pattern": "\"down\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "gesture_both_crop": {
+      "source": "guidance",
+      "kind": "rect",
+      "pattern": "\"both\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "run_icon_crop": {
+      "source": "expedition",
+      "kind": "rect",
+      "pattern": "_trimmed_material\\(\"res://assets/art/ui/menu/run_action_icon_v5.webp\", Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "end_icon_path": {
+      "source": "hud_art",
+      "kind": "path",
+      "pattern": "const END_ICONS := (?P<value>\"[^\"]+\")"
+    },
+    "camp_crop": {
+      "source": "hud_art",
+      "kind": "rect",
+      "pattern": "\"camp\": Rect2\\((?P<value>[^)]+)\\)"
+    },
+    "background_path": {
+      "source": "hud_art",
+      "kind": "path",
+      "pattern": "const CAUGHT_PORTRAIT := (?P<value>\"[^\"]+\")"
+    },
+    "hud_radius_cap": {
+      "source": "hud_surface",
+      "kind": "number",
+      "pattern": "var radius := minf\\((?P<value>42\\.0),"
+    },
+    "hud_radius_fraction": {
+      "source": "hud_surface",
+      "kind": "number",
+      "pattern": "minf\\(rect.size.x, rect.size.y\\) \\* (?P<value>0\\.26)"
+    },
+    "hud_source_x": {
+      "source": "hud_surface",
+      "kind": "number",
+      "pattern": "var sx := \\[0.0, source.size.x \\* (?P<value>0\\.18),"
+    },
+    "hud_source_y": {
+      "source": "hud_surface",
+      "kind": "number",
+      "pattern": "var sy := \\[0.0, source.size.y \\* (?P<value>0\\.20),"
+    },
+    "painted_radius_cap": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "var radius := minf\\((?P<value>80\\.0),"
+    },
+    "painted_radius_fraction": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "minf\\(rect.size.x, rect.size.y\\) \\* (?P<value>0\\.25)"
+    },
+    "painted_source_x": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "var sx := \\[0.0, source.size.x \\* (?P<value>0\\.13),"
+    },
+    "painted_source_y": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "var sy := \\[0.0, source.size.y \\* (?P<value>0\\.18),"
+    },
+    "capsule_radius_fraction": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "var radius := minf\\(rect.size.y \\* (?P<value>0.52),"
+    },
+    "capsule_source_fraction": {
+      "source": "painted_surface",
+      "kind": "number",
+      "pattern": "var source_radius := source.size.y \\* (?P<value>0.52)"
+    }
+  },
+  "fonts": {
+    "display": {
+      "path_binding": "display_font",
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59"
+    },
+    "helper": {
+      "path_binding": "helper_font",
+      "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745"
+    }
+  },
+  "assets": {
+    "daily_title": {
+      "sha256": "34b408a08afd637df8db4c40cfa3ab1e692858d6b15c029670bf2024b97bf824",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "daily_path",
+      "crop_binding": "daily_crop"
+    },
+    "settings_title": {
+      "sha256": "cac9b13138c718510a984b4d279a1c2b21b3182e6757d2bf40d40dc72df325e8",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "assets/art/ui/menu/settings_title_v1.webp",
+      "source_evidence": {
+        "source": "expedition",
+        "pattern": "res://assets/art/ui/menu/%s_title_v1.webp"
+      },
+      "crop_binding": "settings_crop"
+    },
+    "primary_action": {
+      "sha256": "cc25115c85c101556e37525fed30dc92611b4c12b3e7539aa0674a1a9a9a3c34",
+      "renderer": "painted_capsule",
+      "safe_insets": [
+        28,
+        12,
+        28,
+        14
+      ],
+      "path": "assets/art/ui/menu/coral_capsule_v3.webp",
+      "source_evidence": {
+        "source": "expedition",
+        "pattern": "res://assets/art/ui/menu/%s_capsule_v3.webp"
+      },
+      "crop_binding": "coral_crop"
+    },
+    "secondary_action": {
+      "sha256": "0360659b90a4c1ca5af79dcf3a663cf73cbe2c68015248e66edb37e9320dec02",
+      "renderer": "painted_capsule",
+      "safe_insets": [
+        24,
+        12,
+        24,
+        12
+      ],
+      "path": "assets/art/ui/menu/ivory_capsule_v3.webp",
+      "source_evidence": {
+        "source": "expedition",
+        "pattern": "res://assets/art/ui/menu/%s_capsule_v3.webp"
+      },
+      "crop_binding": "ivory_crop"
+    },
+    "snow_card": {
+      "sha256": "14e29fa780d549d8226845ad40ce6d93dbf6092738a626de281d1297717ab62c",
+      "renderer": "hud_card",
+      "safe_insets": [
+        24,
+        36,
+        24,
+        20
+      ],
+      "path_binding": "card_path",
+      "crop_binding": "card_crop"
+    },
+    "fish": {
+      "sha256": "c17fbb4890af5b8dbbfc304487c28659cdb558021bee4da8546898b5a540cd65",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "fish_path",
+      "trim_alpha": true
+    },
+    "gesture_up": {
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "gesture_path",
+      "crop_binding": "gesture_up_crop"
+    },
+    "gesture_down": {
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "gesture_path",
+      "crop_binding": "gesture_down_crop"
+    },
+    "gesture_both": {
+      "sha256": "d366561077425040966cd3bae1244fdc8e4fdbcaf8b268fcc5851dbe9d37fae9",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "gesture_path",
+      "crop_binding": "gesture_both_crop"
+    },
+    "run_icon": {
+      "sha256": "474e33ca9420ca3f704393dcd9186084cd8202622a32fb47b64bad279efd4d8e",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "assets/art/ui/menu/run_action_icon_v5.webp",
+      "source_evidence": {
+        "source": "expedition",
+        "pattern": "res://assets/art/ui/menu/run_action_icon_v5.webp"
+      },
+      "crop_binding": "run_icon_crop"
+    },
+    "camp_icon": {
+      "sha256": "209b717767a652fe4e21cc769f50354edbdf01eaf1b172d9c51231056fb5277b",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "end_icon_path",
+      "crop_binding": "camp_crop"
+    },
+    "results_background": {
+      "sha256": "86e8cbbbdee5ea0f2a81b235e125cb2538ac5a02eeae1ce39e63b8ad1e7112e9",
+      "renderer": "contain",
+      "safe_insets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_binding": "background_path"
+    }
+  },
+  "renderers": {
+    "hud_card": {
+      "source": "hud_surface",
+      "kind": "nine_slice",
+      "radius_cap_binding": "hud_radius_cap",
+      "radius_fraction_binding": "hud_radius_fraction",
+      "source_x_binding": "hud_source_x",
+      "source_y_binding": "hud_source_y"
+    },
+    "painted_card": {
+      "source": "painted_surface",
+      "kind": "nine_slice",
+      "radius_cap_binding": "painted_radius_cap",
+      "radius_fraction_binding": "painted_radius_fraction",
+      "source_x_binding": "painted_source_x",
+      "source_y_binding": "painted_source_y"
+    },
+    "painted_capsule": {
+      "source": "painted_surface",
+      "kind": "capsule",
+      "radius_fraction_binding": "capsule_radius_fraction",
+      "source_x_binding": "capsule_source_fraction"
+    }
+  },
+  "roles": {
+    "heading": {
+      "font": "display",
+      "color": "blue",
+      "background": "ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 18
+    },
+    "value": {
+      "font": "display",
+      "color": "ink",
+      "background": "ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 22
+    },
+    "body": {
+      "font": "helper",
+      "color": "ink",
+      "background": "ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 18
+    },
+    "instruction": {
+      "font": "display",
+      "color": "ink",
+      "background": "flat_ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 18
+    },
+    "caption": {
+      "font": "display",
+      "color": "blue",
+      "background": "flat_ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 16
+    },
+    "progress": {
+      "font": "display",
+      "color": "secondary_ink",
+      "background": "ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 18
+    },
+    "primary_action": {
+      "font": "display",
+      "color": "ivory",
+      "background": "coral",
+      "min_contrast": 3.0,
+      "min_size_px": 26
+    },
+    "secondary_action": {
+      "font": "display",
+      "color": "ink",
+      "background": "ivory",
+      "min_contrast": 4.5,
+      "min_size_px": 24
+    },
+    "record": {
+      "font": "display",
+      "color": "gold_ink",
+      "background": "gold_face",
+      "min_contrast": 4.5,
+      "min_size_px": 18
+    }
+  },
+  "required_roles": [
+    "heading",
+    "value",
+    "body",
+    "instruction",
+    "caption",
+    "progress",
+    "primary_action",
+    "secondary_action",
+    "record"
+  ],
+  "evidence": {
+    "approved_settings": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/daily-ui-refinement-20261022/gallery/references/mobile-settings_gameplay.png",
+      "sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+      "kind": "saved_reference"
+    },
+    "approved_controls": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/daily-ui-refinement-20261022/gallery/references/mobile-controls.png",
+      "sha256": "92b2ee8a8dfede8c62e37363729b178d296ba811a15d3cd0c7e142c4d9631f63",
+      "kind": "saved_reference"
+    },
+    "style_match": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/design-system-rollout-20261023/title/arc-comparison.png",
+      "sha256": "54484150f4c81ab036fa0a7b095a9a45ac4b122a11e0079169643e4e0c9fea64",
+      "kind": "local_arc_correction_comparison_owner_review_pending"
+    },
+    "results_reference": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/daily-ice-heading-20261022/references-r2/reference-results-charm-phone.png",
+      "sha256": "8bfc9aca56ee5aa7ad6629d50f99610105b0d01dec212ea2842254061cc5cc2e",
+      "kind": "saved_reference"
+    },
+    "results_actual": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/design-system-rollout-20261023/supplemental/mobile/results_daily_failed.jpg",
+      "sha256": "36813bdc260229964aefc186e347fcab04d96c7e592d24f00a7e8c86de3ff1d8",
+      "kind": "actual_browser_simulation"
+    },
+    "results_success_actual": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/design-system-rollout-20261023/supplemental/mobile/results_daily_success.jpg",
+      "sha256": "9eaffeb7840237de00091bd2245ee7541acc82696b2c6a3c550d73db294d182c",
+      "kind": "actual_browser_simulation"
+    },
+    "home_reference": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/typography-polish-20261022/references/menu/reference-menu-430.png",
+      "sha256": "bac94f877b32c351d2593153ea247b54619beafd8a630958faf8baf96ccaf224",
+      "kind": "saved_reference"
+    },
+    "hud_reference": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/typography-polish-20261022/references/hud/reference-hud-objective-phone-r3.png",
+      "sha256": "1c10835fdfa647dc6c9b5aff46b3e0700c56a44e016452ea25b214c1cf36ddba",
+      "kind": "saved_reference"
+    },
+    "home_actual": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/design-system-rollout-20261023/originals/mobile/main_menu.jpg",
+      "sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+      "kind": "actual_browser_simulation"
+    },
+    "hud_actual": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/design-system-rollout-20261023/originals/mobile/runner_hud.jpg",
+      "sha256": "a346678b60a7647dc816eea687300e0f7e0f1ae6931543ef5f8ee260135f5399",
+      "kind": "actual_browser_simulation"
+    },
+    "wardrobe_reset_reference": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/wardrobe-hanger-reset/references/wardrobe-desktop-reset.png",
+      "sha256": "e13b4a642a52593a15cb14f6b63d9c139a61260ee411c283ccad60bdf5a00a89",
+      "kind": "revised_full_reference_owner_review_pending"
+    },
+    "wardrobe_trying_on_actual": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/wardrobe-footer-containment/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "d057531bd8d655ee477f1489079d2685dc7dc0dad40f37ee26e954f384dcc7a4",
+      "kind": "actual_browser_qa"
+    },
+    "wardrobe_hanger_comparison": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/wardrobe-hanger-reset/comparison/hanger-reference-current.png",
+      "sha256": "ce179606f92f111e18056a2eba7a4323ec06789d2be4644bc18b9c6242467e21",
+      "kind": "derived_reference_actual_comparison"
+    },
+    "wardrobe_containment_comparison": {
+      "path": "/Users/ninja/Fun/waddle-wars/qa_shots/wardrobe-footer-containment/comparison/desktop-parent-before-current.jpg",
+      "sha256": "25ed0861c1747500853f5ee7995ac84c1e5d7059fc3cd07f8b6b9ad05aa72eb5",
+      "kind": "derived_actual_before_current_comparison"
+    }
+  },
+  "notes": [
+    "Runtime Godot helpers are authoritative; bindings export their exact current values. No duplicate runtime token layer.",
+    "Role minimum sizes and safe_insets are reference-authoring output-pixel constraints, not universal game logical units. Runtime per-screen scales remain explicit.",
+    "Main-menu, results and HUD material families are deliberate variants. Legacy UITheme dark palette is not the painted-menu default.",
+    "New guide/compositions are reference specimens; existing originals remain actual game evidence. No pixel-identical Godot rendering or full accessibility certification claimed."
+  ],
+  "runtime_inventory": "2cfada04cf0ba97dfc5d2921a2d937a073dd3dc2d931d7a528fc96588ed3a5d6",
+  "runtime_baseline_status": "Wardrobe category/footer containment and lower category divider accepted locally; owner review pending; not deployed"
+}

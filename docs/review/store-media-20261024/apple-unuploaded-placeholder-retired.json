@@ -1,0 +1,8 @@
+{
+  "id": "69000019-668c-85b0-800b-3a2810392f9a",
+  "state": "exactemptyreservationremoved",
+  "status": 204,
+  "bytes_uploaded": 0,
+  "reason": "Original uploader discarded POST-only operations; corrected helper now preserves them",
+  "existing_five_old_screenshots": "unchanged"
+}

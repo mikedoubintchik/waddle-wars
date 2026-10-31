@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: explicit Off sends nothing and creates no persistent identifier
+ok 1 - explicit Off sends nothing and creates no persistent identifier
+  ---
+  duration_ms: 6.644958
+  type: 'test'
+  ...
+# Subtest: anonymous opt-in emits load and menu with shared session and no installation ID
+ok 2 - anonymous opt-in emits load and menu with shared session and no installation ID
+  ---
+  duration_ms: 2.344875
+  type: 'test'
+  ...
+# Subtest: retention install ID persists only after opt-in; withdrawal deletes it
+ok 3 - retention install ID persists only after opt-in; withdrawal deletes it
+  ---
+  duration_ms: 0.561167
+  type: 'test'
+  ...
+# Subtest: QA, local, release checks and automation excluded despite prior consent
+ok 4 - QA, local, release checks and automation excluded despite prior consent
+  ---
+  duration_ms: 1.08775
+  type: 'test'
+  ...
+# Subtest: only fixed attribution values and registered campaigns survive
+ok 5 - only fixed attribution values and registered campaigns survive
+  ---
+  duration_ms: 6.19075
+  type: 'test'
+  ...
+# Subtest: referrer reduced to known source without path/query
+ok 6 - referrer reduced to known source without path/query
+  ---
+  duration_ms: 0.63525
+  type: 'test'
+  ...
+# Subtest: transient retries retain event ID, stop after bounded attempts
+ok 7 - transient retries retain event ID, stop after bounded attempts
+  ---
+  duration_ms: 1.996334
+  type: 'test'
+  ...
+# Subtest: withdrawal clears pending retry and future events
+ok 8 - withdrawal clears pending retry and future events
+  ---
+  duration_ms: 0.662667
+  type: 'test'
+  ...
+# Subtest: CTA binding emits fixed destination and only sanitized campaign forwarding
+ok 9 - CTA binding emits fixed destination and only sanitized campaign forwarding
+  ---
+  duration_ms: 1.15625
+  type: 'test'
+  ...
+# Subtest: untrusted properties cannot replace identity or inject URL/error text
+ok 10 - untrusted properties cannot replace identity or inject URL/error text
+  ---
+  duration_ms: 0.735625
+  type: 'test'
+  ...
+# Subtest: actual Godot export preset embeds canonical bridge before WASM starts
+ok 11 - actual Godot export preset embeds canonical bridge before WASM starts
+  ---
+  duration_ms: 0.733084
+  type: 'test'
+  ...
+# Subtest: web owns exactly one app/session start; pagehide closes once
+ok 12 - web owns exactly one app/session start; pagehide closes once
+  ---
+  duration_ms: 0.89925
+  type: 'test'
+  ...
+# Subtest: homepage emits no game app/session/load counters
+ok 13 - homepage emits no game app/session/load counters
+  ---
+  duration_ms: 0.51
+  type: 'test'
+  ...
+# Subtest: browser payloads satisfy actual backend schema
+ok 14 - browser payloads satisfy actual backend schema
+  ---
+  duration_ms: 2.332375
+  type: 'test'
+  ...
+# Subtest: new visitor receives only ephemeral basic analytics by default
+ok 15 - new visitor receives only ephemeral basic analytics by default
+  ---
+  duration_ms: 0.729417
+  type: 'test'
+  ...
+# Subtest: BFCache preserves session and in-progress run pairing
+ok 16 - BFCache preserves session and in-progress run pairing
+  ---
+  duration_ms: 1.157417
+  type: 'test'
+  ...
+# Subtest: handled loader failure emits once without private error text
+ok 17 - handled loader failure emits once without private error text
+  ---
+  duration_ms: 0.946417
+  type: 'test'
+  ...
+# Subtest: homepage has actual App Store and CTA bindings, no old duplicate sender
+ok 18 - homepage has actual App Store and CTA bindings, no old duplicate sender
+  ---
+  duration_ms: 0.390917
+  type: 'test'
+  ...
+# Subtest: cross-tab Off stops tracking and notifies game once after reset, without recursion
+ok 19 - cross-tab Off stops tracking and notifies game once after reset, without recursion
+  ---
+  duration_ms: 0.893708
+  type: 'test'
+  ...
+# Subtest: consent change can mark current menu without inventing another load-duration sample
+ok 20 - consent change can mark current menu without inventing another load-duration sample
+  ---
+  duration_ms: 0.689041
+  type: 'test'
+  ...
+# Subtest: pending purchase verification passes bounded backend contract without claiming success or failure
+ok 21 - pending purchase verification passes bounded backend contract without claiming success or failure
+  ---
+  duration_ms: 0.79525
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.07775

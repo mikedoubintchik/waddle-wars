@@ -1,0 +1,4 @@
+{
+  "CLERK_ISSUER": "https://stunning-hen-13.clerk.accounts.dev",
+  "NATIVE_CLERK_ISSUER": "https://clerk.waddlewars.io"
+}

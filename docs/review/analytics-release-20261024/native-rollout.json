@@ -1,0 +1,61 @@
+{
+  "assignment": "WW-NATIVE-ROLLOUT-FINAL",
+  "revision": 2,
+  "observed_at_utc": "2026-10-25T02:33:08.923792+00:00",
+  "version": "1.1.0",
+  "build": 49,
+  "base_commit": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "state": "internal_releases_delivered_google_disclosure_review_pending",
+  "android": {
+    "state": "internal_track_completed_readback_verified",
+    "version_codes": [
+      "49"
+    ],
+    "aab_sha256": "6ae9de629f664f890663ac75a1cf87df722968489d6013bd398593b874f4e820",
+    "evidence": [
+      "google49-bundle-upload.json",
+      "google49-internal-readback.json",
+      "android49-release-smoke.json"
+    ],
+    "data_safety": "API204 exact reviewedCSV; PlayConsole Data safety inreview; managedpublishingon; publicapproval/publication pending"
+  },
+  "ios": {
+    "state": "IN_BETA_TESTING",
+    "build_id": "a3d50e6d-636e-41ba-b53e-3de4762b2095",
+    "internal_group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+    "ipa_sha256": "414b57ff1fec41b75460604bf5939b88eaf9e440a6eddb279bee01e444f69685",
+    "evidence": [
+      "apple49-upload.log",
+      "apple49-group-readback.json",
+      "apple49-beta-status.json",
+      "ios49-account-audit.json"
+    ],
+    "privacy": "11categories published; existing8preserved; analytics4types; linkedtrue trackingfalse"
+  },
+  "validation": {
+    "new_broad_tests": 0,
+    "new_phone_tests": 0,
+    "shared_results_reused": true,
+    "android": "install/ordinaryboot only; no separate Android analytics-delivery claim",
+    "ios": "prioractualBasic/retention/Off evidence retained",
+    "browser": "134accepted priorframes; no recaptures",
+    "account": "one source-bound continuityaudit; readyforinternalTestFlight true"
+  },
+  "user_requests_pending": [],
+  "external_remaining": [
+    "Google Data safety review approval, then managed publication of that approved disclosure within existing authorization"
+  ],
+  "authority_limits": [
+    "No public Android production update",
+    "No Apple AppReview submission/publicrelease",
+    "No billing/paid activation"
+  ],
+  "cleanup_receipt": "release49-delivery-cleanup.json",
+  "overall_verified_milestones": {
+    "completed": 5,
+    "total": 6,
+    "percent": 83,
+    "remaining": "Google disclosure approval/publication"
+  }
+}

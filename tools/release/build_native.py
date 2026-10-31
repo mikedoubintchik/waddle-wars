@@ -23,7 +23,9 @@ from xml.etree.ElementTree import ParseError
 import xml.etree.ElementTree as ET
 from xml.parsers.expat import ExpatError
 
-from native_release import sha256, files_in_project, validate_app_name
+from native_release import (sha256, files_in_project, validate_app_name,
+                            LEADERBOARD_ENVIRONMENTS, verify_leaderboard_environment_binding)
+from serial_import import isolated_serial_import
 
 ERRORS = re.compile(r"SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:|Export failed", re.I)
 SIGNING_ENV = (
@@ -162,6 +164,7 @@ def verify_snapshot(project: Path, receipt: dict) -> None:
         path = project / name
         if path.is_symlink() or not path.is_file() or sha256(path) != digest:
             raise ValueError(f"Prepared source changed: {name}; prepare a fresh candidate")
+    verify_leaderboard_environment_binding(project, receipt)
 
 
 def collect_generated_import_metadata(project: Path, prepared: dict, artifacts: dict,
@@ -254,6 +257,8 @@ def main() -> int:
     parser.add_argument("--upload-certificate-sha256", help="Public registered/intended Android upload signer pin; never a key")
     parser.add_argument("--bundletool", type=Path, help="Explicit existing bundletool JAR for Android verification")
     parser.add_argument("--jdk", type=Path, help="Explicit existing JDK for credential-free Android verification")
+    parser.add_argument("--leaderboard-environment", choices=LEADERBOARD_ENVIRONMENTS, default="staging",
+                        help="Must match the prepared channel; production requires an explicit flag")
     args = parser.parse_args()
     if __name__ == '__main__':
         _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli'](args.candidate, None)
@@ -266,6 +271,7 @@ def main() -> int:
         if receipt["state"] != "prepared_unbuilt":
             raise ValueError("Candidate already built or attempted; preserve logs and prepare a new candidate")
         verify_snapshot(project, receipt)
+        verify_leaderboard_environment_binding(project, receipt, expected=args.leaderboard_environment)
         from native_release import verify_ios_template_binding
         verify_ios_template_binding(candidate, receipt)
         validate_app_name(receipt.get("app_name"))
@@ -320,16 +326,11 @@ def main() -> int:
         (candidate / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         # Editor import cannot run game autoloads. A temporary custom user path
         # also prevents accidental import-time tooling touching a player's save.
-        settings_path = project / "project.godot"
-        original_settings = settings_path.read_text()
-        from native_release import replace_setting, godot_string
-        isolated = replace_setting(original_settings, "application", "config/use_custom_user_dir", "true")
-        isolated = replace_setting(isolated, "application", "config/custom_user_dir_name", godot_string("WaddleWarsNativeImport/" + receipt["source_sha256"][:16]))
-        settings_path.write_text(isolated)
-        try:
+        import_receipt = candidate / "logs/serial-import.json"
+        with isolated_serial_import(project, Path(__file__).resolve().parents[2], import_receipt,
+                                    user_dir_name="WaddleWarsNativeImport/" + receipt["source_sha256"][:16]):
             run_checked([args.godot, "--headless", "--editor", "--path", str(project), "--import"], candidate / "logs/import.log")
-        finally:
-            settings_path.write_text(original_settings)
+        receipt["serial_import"] = json.loads(import_receipt.read_text())
         # Restore real application identity before export: saves must survive
         # upgrades. No application entry point is run during export either.
         output = project / ("build/waddle-wars.aab" if receipt["platform"] == "android" else "build/ios/waddlewars.zip")

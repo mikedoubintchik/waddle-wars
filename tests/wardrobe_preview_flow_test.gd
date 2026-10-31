@@ -50,14 +50,32 @@ func _run_wardrobe() -> void:
 	await _wait_preview()
 	_assert(_menu.get("_previewed_equipped") == {"body":"body_classic","hat":"hat_beanie","goggles":"goggles_ski","scarf":"scarf_red","trail":""}, "three draft accessories persist across tabs")
 	_assert(_menu.get("_outfit_stage").displayed_key == "body_classic__hat_beanie__goggles_ski__scarf_red", "complete image exactly matches temporary multi-slot outfit")
-	_assert("TRY-ON · 3 ITEMS" == _menu.get("_try_on_note").text
+	_assert("TRYING ON" == _menu.get("_try_on_note").text
+		and not _menu.get("_try_on_instruction").is_visible_in_tree()
+		and "Use Equip to save each item" in _menu.get("_try_on_note").accessibility_name
 		and "3 unequipped items" in _menu.get("_try_on_note").accessibility_name
-		and SaveManager.data == before, "compact draft status explicitly distinguished from save")
+		and SaveManager.data == before, "compact draft status preserves changed count and per-item Equip semantics accessibly")
 	(_menu.get("_reset_try_on_button") as Button).pressed.emit()
 	await _wait_preview()
 	_assert(_menu.get("_try_on_loadout") == Progression.equipped() and SaveManager.data == before, "Reset restores equipped preview without writing save")
+	_assert(_menu.get("_try_on_note").text == "YOUR OUTFIT"
+		and not _menu.get("_try_on_instruction").is_visible_in_tree()
+		and (_menu.get("_reset_try_on_button") as Button).disabled,
+		"Reset returns to simple saved-outfit status without an extra support line")
 	_select("body", "body_adelie")
 	await _wait_preview()
+	_assert((_menu.get("_detail_action") as Button).text == "EQUIP PENGUIN"
+		and "Saves this item only" in (_menu.get("_detail_action") as Button).accessibility_name,
+		"Equip names selected slot and explains that other previews remain unsaved")
+	var selected_tile := _menu.call("_tile_for_id", "body_adelie") as Button
+	_assert((selected_tile.find_child("ItemPriceOrState", true, false) as Label).text == "TRYING ON",
+		"owned selected card distinguishes trying on from equipped")
+	var owned_badge := selected_tile.find_child("ItemStatusBadge", true, false) as PanelContainer
+	var owned_face := owned_badge.get_theme_stylebox("panel") as ExpeditionMenuStyle.PaintedSurface
+	_assert(selected_tile.find_child("ItemOwnedCheck", true, false) != null
+		and owned_face.modulate_color.g > owned_face.modulate_color.r * 2.0
+		and owned_face.texture != null,
+		"owned preview retains checked green dimensional badge instead of gray ownership")
 	(_menu.get("_detail_action") as Button).pressed.emit()
 	_assert(Progression.get_equipped("body") == "body_adelie", "explicit Equip commits owned species")
 	_select("body", "body_classic")
@@ -74,9 +92,12 @@ func _run_wardrobe() -> void:
 	SaveManager.data["fish"] = 0
 	_menu.call("_commit_buy", "hat_beanie", "hat")
 	_assert(not Progression.is_cosmetic_unlocked("hat_beanie") and Progression.get_fish() == 0, "changed balance rejects confirmation without granting item")
-	_assert(_menu.get("_try_on_note").is_visible_in_tree() and "Not enough fish" in _menu.get("_try_on_note").text, "failed purchase displayed in visible try-on status")
+	_assert(_menu.get("_try_on_instruction").is_visible_in_tree() and "Not enough fish" in _menu.get("_try_on_instruction").text, "failed purchase displayed in visible footer support line")
 	_assert(_menu.get("_try_on_loadout") == draft_before_failure and Progression.get_equipped("hat") == "", "failed purchase preserves draft and saved equipment")
 	await _settle(3)
+	var error_footer := _menu.find_child("TryOnFooter", true, false) as Control
+	_assert(error_footer.get_global_rect().encloses((_menu.get("_try_on_instruction") as Control).get_global_rect()),
+		"exceptional purchase failure remains fully inside the footer")
 	var insufficient_action := _menu.get("_detail_action") as Button
 	var action_font := insufficient_action.get_theme_font("font")
 	var action_font_size := insufficient_action.get_theme_font_size("font_size")
@@ -87,6 +108,10 @@ func _run_wardrobe() -> void:
 		and action_font.get_height(action_font_size) <= insufficient_action.size.y * 0.70,
 		"long fish requirement has visible breathing room inside coral action")
 	SaveManager.data["fish"] = 10000
+	_select("goggles", "goggles_ski")
+	_select("scarf", "scarf_red")
+	_select("hat", "hat_beanie")
+	await _wait_preview()
 	_menu.call("_select_item", "hat_beanie")
 	(_menu.get("_detail_action") as Button).pressed.emit()
 	var dialog := _menu.get("_buy_dialog") as Control
@@ -95,9 +120,15 @@ func _run_wardrobe() -> void:
 			button.pressed.emit()
 			break
 	_assert(Progression.is_cosmetic_unlocked("hat_beanie") and Progression.get_fish() == 10000 - int(CosmeticsDB.get_item("hat_beanie")["cost"]), "confirmed Buy spends exact fish cost")
-	_assert(Progression.get_equipped("hat") == "" and (_menu.get("_detail_action") as Button).text == "EQUIP", "Buy unlocks; separate Equip remains required")
+	_assert(Progression.get_equipped("hat") == "" and (_menu.get("_detail_action") as Button).text == "EQUIP HAT", "Buy unlocks; separate named Equip remains required")
 	(_menu.get("_detail_action") as Button).pressed.emit()
 	_assert(Progression.get_equipped("hat") == "hat_beanie", "explicit Equip applies purchased hat")
+	_assert(Progression.get_equipped("goggles") == "" and Progression.get_equipped("scarf") == ""
+		and _menu.get("_try_on_note").text == "TRYING ON"
+		and "2 unequipped items" in _menu.get("_try_on_note").accessibility_name
+		and "Use Equip to save each item" in _menu.get("_try_on_note").accessibility_name
+		and not _menu.get("_try_on_instruction").is_visible_in_tree(),
+		"equipping one item preserves other drafts and explicitly leaves two items to equip")
 	_select("hat", "")
 	await _wait_preview()
 	_assert(Progression.get_equipped("hat") == "hat_beanie", "None only previews removal")

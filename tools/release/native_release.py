@@ -8,12 +8,15 @@ billing integration is present and verified. A prepared project is not a release
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import zipfile
@@ -31,6 +34,137 @@ EXCLUDE_FILTER = (
     "*.pfx,*.pem,*.mobileprovision,*.provisionprofile,*.csr"
 )
 DEFERRED_SDK_PREFIXES = ("addons/GodotGooglePlayBilling/", "ios/plugins/WaddleStoreKit/")
+IOS_ANALYTICS_DATA_TYPES = {
+    "product_interaction": "NSPrivacyCollectedDataTypeProductInteraction",
+    "device_id": "NSPrivacyCollectedDataTypeDeviceID",
+    "performance_data": "NSPrivacyCollectedDataTypePerformanceData",
+    "other_diagnostic_data": "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+}
+LEADERBOARD_ENVIRONMENTS = ("staging", "production")
+LEADERBOARD_CHANNEL_POLICY = "separate-release-artifacts-v1"
+
+
+def checked_leaderboard_environment(environment: str) -> str:
+    if type(environment) is not str or environment not in LEADERBOARD_ENVIRONMENTS:
+        raise ValueError("Leaderboard environment must be staging or production")
+    return environment
+
+
+def leaderboard_release_fields(environment: str) -> dict[str, str]:
+    environment = checked_leaderboard_environment(environment)
+    return {"leaderboard_environment": environment,
+            "leaderboard_distribution_role": "public_release" if environment == "production" else "internal_testing",
+            "leaderboard_channel_policy": LEADERBOARD_CHANNEL_POLICY}
+
+
+def project_leaderboard_environment(project: Path) -> str | None:
+    """Only a single literal setting may determine a release's score service."""
+    section, values = "", []
+    for raw in (project / "project.godot").read_text().splitlines():
+        line = raw.split(";", 1)[0].strip()
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+        elif section == "leaderboard" and "=" in line:
+            key, value = (part.strip() for part in line.split("=", 1))
+            key = key.strip('"')
+            if key == "environment" or key.startswith("environment."):
+                if key != "environment" or value not in ('"staging"', '"production"'):
+                    raise ValueError("Leaderboard release environment requires one literal without feature overrides")
+                values.append(value[1:-1])
+    if len(values) > 1:
+        raise ValueError("Duplicate leaderboard environment project setting")
+    return values[0] if values else None
+
+
+def stamp_leaderboard_environment(project: Path, environment: str) -> dict[str, str]:
+    fields = leaderboard_release_fields(environment)
+    project_leaderboard_environment(project)  # Reject ambiguous source settings before replacing.
+    settings = project / "project.godot"
+    settings.write_text(replace_setting(settings.read_text(), "leaderboard", "environment", godot_string(environment)))
+    return fields
+
+
+def verify_leaderboard_environment_binding(project: Path, receipt: dict, *, expected: str | None = None) -> str | None:
+    if expected is not None:
+        checked_leaderboard_environment(expected)
+    actual = project_leaderboard_environment(project)
+    names = set(leaderboard_release_fields("staging"))
+    if not names.intersection(receipt):
+        # Old receipts remain historical evidence, never silently become a new channel.
+        if actual is not None or expected == "production":
+            raise ValueError("Unclassified historical candidate requires fresh explicit channel preparation")
+        return None
+    environment = checked_leaderboard_environment(receipt.get("leaderboard_environment"))
+    if (actual != environment or any(receipt.get(key) != value for key, value in leaderboard_release_fields(environment).items())
+            or (expected is not None and environment != expected)):
+        raise ValueError("Leaderboard release channel differs from frozen project/receipt/request")
+    return environment
+
+
+def verify_leaderboard_distribution(receipt: dict, intended_role: str,
+                                    *, test_production_candidate: bool = False) -> str:
+    """Check distribution before upload/promotion, including explicit build-once tests.
+
+    A production-configured native artifact may be tested on an internal track
+    and later promoted unchanged. The exception is opt-in at the internal
+    upload boundary; a staging-configured artifact can never become public.
+    """
+    if intended_role not in ("internal_testing", "public_release"):
+        raise ValueError("Explicit leaderboard distribution role required")
+    environment = checked_leaderboard_environment(receipt.get("leaderboard_environment"))
+    if any(receipt.get(key) != value for key, value in leaderboard_release_fields(environment).items()):
+        raise ValueError("Unclassified or inconsistent leaderboard distribution receipt")
+    if receipt["leaderboard_distribution_role"] != intended_role and not (
+            intended_role == "internal_testing" and test_production_candidate
+            and environment == "production"
+            and receipt["leaderboard_distribution_role"] == "public_release"):
+        raise ValueError("Separate testing and production artifacts/build numbers required; channel promotion refused")
+    return environment
+
+
+def native_analytics_enabled(project: Path) -> bool:
+    """Read the frozen setting, default off; reject ambiguous release overrides."""
+    section = ""
+    values = []
+    for raw in (project / "project.godot").read_text().splitlines():
+        line = raw.split(";", 1)[0].strip()
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+        elif section == "analytics" and "=" in line:
+            key, value = (part.strip() for part in line.split("=", 1))
+            key = key.strip('"')
+            if key == "native_enabled" or key.startswith("native_enabled."):
+                if key != "native_enabled" or value not in ("true", "false"):
+                    raise ValueError("Native analytics requires one literal boolean, without feature overrides")
+                values.append(value == "true")
+    if len(values) > 1:
+        raise ValueError("Duplicate native analytics project setting")
+    return values[0] if values else False
+
+
+def ios_analytics_options() -> dict[str, bool | int]:
+    # Godot a13da4feb editor_export_platform_apple_embedded.cpp: Analytics is
+    # purpose index 0 (mask 1). This is independent of required-reason APIs.
+    return {f"privacy/collected_data/{category}/{key}": value
+            for category in IOS_ANALYTICS_DATA_TYPES
+            for key, value in (("collected", True), ("linked_to_user", True),
+                               ("used_for_tracking", False), ("collection_purposes", 1))}
+
+
+def verify_native_analytics_binding(project: Path, receipt: dict) -> bool:
+    enabled = native_analytics_enabled(project)
+    recorded = receipt.get("native_analytics_enabled", False)
+    if type(recorded) is not bool or recorded != enabled:
+        raise ValueError("Native analytics receipt differs from frozen project setting")
+    if enabled and receipt.get("platform") == "ios":
+        preset = (project / "export_presets.cfg").read_text()
+        expected = {key + "=" + (str(value).lower() if type(value) is bool else str(value))
+                    for key, value in ios_analytics_options().items()}
+        declarations = re.findall(r"(?m)^\s*privacy/collected_data/.*$", preset)
+        if (len(declarations) != len(expected) or set(declarations) != expected
+                or re.findall(r"(?m)^\s*privacy/tracking_enabled\s*=.*$", preset) != ["privacy/tracking_enabled=false"]):
+            raise ValueError("Enabled native analytics requires exact reviewed iOS collection preset")
+    return enabled
 
 
 def launch_edition(data: dict) -> str:
@@ -102,7 +236,19 @@ def godot_string(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-def export_preset(config: dict, platform: str, version: str, build: int, team: str = "") -> str:
+def release_art_exclusion_paths(source: Path) -> tuple[str, ...]:
+    """Validate the selected source's reviewed art scope before any copy/export."""
+    helper = Path(__file__).resolve().parents[1] / "art/release_scope.py"
+    spec = importlib.util.spec_from_file_location("_native_release_art_scope", helper)
+    if spec is None or spec.loader is None:
+        raise ValueError("Release art scope validator unavailable")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.release_exclusion_paths(Path(source).resolve())
+
+
+def export_preset(config: dict, platform: str, version: str, build: int, team: str = "",
+                  *, source: Path = ROOT) -> str:
     validate_app_name(config.get("app_name"))
     launcher_name(config, platform)
     offline_mvp = launch_edition(config) == "free_offline_mvp"
@@ -113,6 +259,7 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
         raise ValueError("Build number must be 1..2100000000 and unused in the store")
     if platform == "ios" and not re.fullmatch(r"[A-Z0-9]{10}", team):
         raise ValueError("iOS preparation requires the real 10-character Apple Team ID")
+    art_exclusions = release_art_exclusion_paths(source)
     options: dict[str, str | int | bool] = {}
     if platform == "android":
         name, engine_platform = config["android"]["preset_name"], "Android"
@@ -175,14 +322,17 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
             "user_data/accessible_from_files_app": False,
             "user_data/accessible_from_itunes_sharing": False,
         }
+        if native_analytics_enabled(source):
+            options.update(ios_analytics_options())
     header = {
         "name": name, "platform": engine_platform, "runnable": True,
         "advanced_options": True, "dedicated_server": False,
         "custom_features": ",".join(feature for feature, enabled in (
             ("native_accounts", accounts), ("native_commerce", not offline_mvp)) if enabled),
         "export_filter": "all_resources",
-        "include_filter": "", "exclude_filter": EXCLUDE_FILTER + "".join(
-            "," + prefix + "*" for prefix in omitted_sdk_prefixes(config, platform)),
+        "include_filter": "", "exclude_filter": ",".join((EXCLUDE_FILTER,
+            *(prefix + "*" for prefix in omitted_sdk_prefixes(config, platform)),
+            *art_exclusions)),
         "export_path": output, "encrypt_pck": False,
         "encrypt_directory": False, "script_export_mode": 2,
     }
@@ -301,10 +451,40 @@ def verify_ios_template_binding(candidate: Path, receipt: dict) -> dict | None:
     return dict(binding)
 
 
+def _clone_snapshot_file(source: Path, destination: Path) -> None:
+    """Distinct inode, copy-on-write contents; CLONE_NOFOLLOW rejects symlinks."""
+    clonefile = ctypes.CDLL(None, use_errno=True).clonefile
+    clonefile.argtypes = (ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int)
+    clonefile.restype = ctypes.c_int
+    if clonefile(os.fsencode(source), os.fsencode(destination), 1) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(source))
+
+
+def snapshot_file(source: Path, destination: Path) -> None:
+    """Independent snapshot, using APFS cloning when available; never hardlink."""
+    if not stat.S_ISREG(source.lstat().st_mode):
+        raise ValueError("Snapshot source must be a regular non-symlink file")
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Snapshot destination must not exist")
+    if sys.platform == "darwin":
+        try:
+            _clone_snapshot_file(source, destination)
+        except (OSError, AttributeError):
+            if destination.exists() or destination.is_symlink():
+                raise ValueError("Failed clone left an unexpected destination")
+        else:
+            shutil.copystat(source, destination, follow_symlinks=False)
+            return
+    shutil.copy2(source, destination, follow_symlinks=False)
+
+
 def prepare(source: Path, destination: Path, config: dict, platform: str, version: str, build: int, team: str, templates: Path | None,
-            *, ios_template: Path | None = None, ios_template_sha256: str | None = None) -> dict:
+            *, ios_template: Path | None = None, ios_template_sha256: str | None = None,
+            leaderboard_environment: str = "staging") -> dict:
+    checked_leaderboard_environment(leaderboard_environment)
     source, destination = source.resolve(), destination.resolve()
-    preset = export_preset(config, platform, version, build, team)
+    preset = export_preset(config, platform, version, build, team, source=source)
     if destination.exists():
         raise ValueError("Destination must not exist; existing work is never overwritten")
     if destination == source or source in destination.parents:
@@ -328,7 +508,7 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
     if ios_template is not None:
         target_template = destination / "inputs/ios-template.zip"
         target_template.parent.mkdir()
-        shutil.copy2(ios_template, target_template)
+        snapshot_file(ios_template, target_template)
         checked_ios_template(target_template, ios_template_sha256)
         ios_binding = {"path": "inputs/ios-template.zip", "sha256": ios_template_sha256}
         preset += "custom_template/release=" + godot_string(str(target_template)) + "\n"
@@ -343,7 +523,7 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
             continue
         target = project / path.relative_to(source)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, target)
+        snapshot_file(path, target)
         if sha256(target) != hashes[str(path.relative_to(source))]:
             raise ValueError("Source changed during snapshot; discard candidate and prepare again")
     settings = (project / "project.godot").read_text()
@@ -362,10 +542,11 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         settings = replace_setting(settings, "account", "deletion_enabled", "true")
         settings = replace_setting(settings, "account", "auth_api_base", godot_string("https://waddlewars.io"))
     (project / "project.godot").write_text(settings)
+    channel = stamp_leaderboard_environment(project, leaderboard_environment)
     (project / "export_presets.cfg").write_text(preset)
     game_config = project / "scripts/utilities/game_config.gd"
     if game_config.exists():
-        stamped = re.sub(r'(?m)^const BUILD_ID: String = ".*"$', f'const BUILD_ID: String = "native-{platform}-{build}-{fingerprint[:12]}"', game_config.read_text())
+        stamped = re.sub(r'(?m)^const BUILD_ID: String = ".*"$', f'const BUILD_ID: String = "native-{platform}-{build}-{leaderboard_environment}-{fingerprint[:12]}"', game_config.read_text())
         game_config.write_text(stamped)
     template_hash = None
     if platform == "android" and templates is not None:
@@ -396,6 +577,8 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         "godot_version": config["godot_version"], "source_sha256": fingerprint,
         "launch_edition": edition, "omitted_deferred_sdk_files": omitted_sdks,
         "native_accounts_enabled": native_accounts_enabled(config, platform),
+        "native_analytics_enabled": native_analytics_enabled(project),
+        **channel,
         "native_clerk_issuer": config[platform].get("clerk_issuer") if native_accounts_enabled(config, platform) else None,
         "ios_custom_template": ios_binding,
         "ios_engine_capability_policy": ios_capability,
@@ -403,6 +586,8 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         "preset_name": config[platform]["preset_name"],
         "store_ready": False, "launch_evidence": config["launch_evidence"],
     }
+    verify_native_analytics_binding(project, receipt)
+    verify_leaderboard_environment_binding(project, receipt, expected=leaderboard_environment)
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 
@@ -457,6 +642,8 @@ def main() -> int:
     candidate.add_argument("--source", type=Path, default=ROOT)
     candidate.add_argument("--version", required=True)
     candidate.add_argument("--build-number", type=int, required=True)
+    candidate.add_argument("--leaderboard-environment", choices=LEADERBOARD_ENVIRONMENTS, default="staging",
+                           help="Testing defaults to staging; public artifacts require explicit production")
     candidate.add_argument("--team-id", default="")
     candidate.add_argument("--templates", type=Path, help="Android exact-version directory; installs template only into candidate")
     candidate.add_argument("--ios-template", type=Path, help="Explicit reviewed iOS template ZIP; copied into candidate inputs")
@@ -471,7 +658,8 @@ def main() -> int:
             result = inspect_host(config, args.sdk, templates)
         else:
             result = prepare(args.source, args.destination, config, args.platform, args.version, args.build_number, args.team_id, templates if args.platform == "android" else None,
-                             ios_template=args.ios_template, ios_template_sha256=args.ios_template_sha256)
+                             ios_template=args.ios_template, ios_template_sha256=args.ios_template_sha256,
+                             leaderboard_environment=args.leaderboard_environment)
             result = {key: value for key, value in result.items() if key not in {"source_files", "prepared_files"}}
         print(json.dumps(result, indent=2))
         return 0

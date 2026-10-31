@@ -1,0 +1,14 @@
+{
+  "version_id": "a6d22bde-8385-421c-b573-b0c91a898e8e",
+  "screenshots": [
+    {
+      "type": "APP_IPHONE_61",
+      "count": 5
+    },
+    {
+      "type": "APP_IPAD_PRO_3GEN_129",
+      "count": 5
+    }
+  ],
+  "scope": "Read-only; 1.1draft media changes only"
+}

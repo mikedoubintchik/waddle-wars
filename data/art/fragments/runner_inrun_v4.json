@@ -223,7 +223,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/runner/inrun_v4/avalanche_front_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "e3c0a0647115b61828ddad6189d9b6cb665dcf9f44c10c7abf3d293fefea6a15",
       "source_export_id": "imagegen_avalanche_front_v2"
     },
@@ -265,7 +265,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/runner/inrun_v4/paused_wordmark_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "401c7efe887b9b1286b5276aca37e11ab84cd4bd45738a27a507f5101d936864",
       "source_export_id": "imagegen_paused_wordmark_v1"
     },
@@ -279,7 +279,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/runner/inrun_v4/runner_surfaces_v4.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd",
       "source_export_id": "imagegen_runner_surfaces_v4"
     }

@@ -1,0 +1,101 @@
+{
+  "assignment": "WW-ANALYTICS-PUBLISHER-REVIEW r1",
+  "reviewed_at_utc": "2026-10-24T19:11:59.642389+00:00",
+  "disposition": "accept_scoped_publisher_changes",
+  "blocking_findings": [],
+  "files": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py",
+      "sha256": "2b76d1994e03ccda822941e06666768aa40e88d03a48117403ff760d1e92f2e2",
+      "bytes": 9912
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/publish_web_candidate.py",
+      "sha256": "9a99f59611e0eae5c9ad3d83cd77d8bd1923f79c87eeda0f61ce2a34825aa34e",
+      "bytes": 7518
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py",
+      "sha256": "436b58ef8c62bcaf015129db1669a196ecd63e7ef75f0210e4caad61f44b5a03",
+      "bytes": 20507
+    }
+  ],
+  "reviewed_receipt": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/publisher-repair.json",
+    "sha256": "e8409bc54d7ba11f7fe572aa656cf618168c9597f3d6cc188353375b6f35c300"
+  },
+  "method": "Read complete changed preparation/publication helpers and dedicated test file; inspect exact diff against572d070, staging/sync dependencies, current analytics placeholders, and relevant Worker delivery implementation. No tests rerun, no engine, browser, export, network or runtime writes.",
+  "checked_behaviors": [
+    {
+      "area": "Analytics identity",
+      "result": "Canonical sync check runs before candidate creation. Existing bridge web-unversioned placeholder and homepage placeholder receive candidate build ID before artifact freeze. Runtime game BUILD_ID is stamped only in isolated project."
+    },
+    {
+      "area": "Static disclosures",
+      "result": "analytics.js, oauth-home.html, oauth-privacy.html and nested native/privacy.html staged before recursive inventory. Copied static inputs and relevant stage/sync/publisher tool hashes bind release identity; final drift checks reject source/tool/static changes."
+    },
+    {
+      "area": "Nested inventory",
+      "result": "Full recursive artifact tree must equal manifest entries. Canonical relative names, matching release keys, file size/hash, no symlinks and complete upload set enforced before remote writes. Nested log parents created; URL paths encoded for readback."
+    },
+    {
+      "area": "Stage verification",
+      "result": "All uploaded objects read back and hash checked. Reassembled pack verified. Verified receipt binds exact manifest SHA; altered manifest after staging cannot promote even if revised files match revised rows."
+    },
+    {
+      "area": "Promotion",
+      "result": "Browser receipt build/acceptance and source-matching gallery revalidation remain required. Expected production-root hash checked immediately before overwrite; exact pre-switch bytes retained; manifest and entrypoint rechecked; post-switch object hash verified."
+    },
+    {
+      "area": "Tests inspected",
+      "result": "21 dedicated fixture cases cover normal nested staging/promotion, source/static/tool drift, stale analytics embed, path/symlink/extra/missing artifacts, readback mismatch, modified manifest, rejected browser evidence, changed root and changed entrypoint. Existing three analytics staging tests recorded as passed in producer receipt; neither suite rerun here."
+    }
+  ],
+  "known_boundaries": [
+    {
+      "kind": "existing serialization constraint",
+      "path": "tools/release/publish_web_candidate.py:91",
+      "detail": "Root get/hash/put is a checked precondition, not provider-atomic CAS. Preserve single live publisher ownership; this review does not certify concurrent publication safety."
+    },
+    {
+      "kind": "separate rollout requirement",
+      "path": "tools/stage_web_analytics.py:8",
+      "detail": "Versioned copies do not update unversioned /analytics.js, /oauth-home.html, /oauth-privacy.html or /native/privacy.html. Homepage and notices use root-relative links. Complete separately authorized root static/disclosure publication before claiming those public endpoints updated."
+    },
+    {
+      "kind": "evidence limitation",
+      "detail": "Fixture tests do not prove actual Godot export, live R2 behavior or browser/device behavior. Coordinator full local gate and source-bound candidate review remain required."
+    },
+    {
+      "kind": "receipt compatibility",
+      "detail": "Old stage receipts without manifest_sha256 are deliberately rejected; obtain new stage verification for their same candidate before promotion."
+    }
+  ],
+  "supporting_dependencies": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/stage_web_analytics.py",
+      "sha256": "61d9946b1b465eb8d7613513e7dfe666b193e43f9fb013adcca71d860d07979f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/sync_web_analytics.py",
+      "sha256": "ca67b4c60bbb14aa53f9b08bccd4567e46571ed6bd1b33ebc868c85c2c9c6f66"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web/analytics.js",
+      "sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web/oauth-home.html",
+      "sha256": "af9b21a0f5cb092171ce0edf0d665a320293c87ebb3948818f3b5ee01b2d4309"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/src/worker.js",
+      "sha256": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2"
+    }
+  ],
+  "cleanup": "Only this small review JSON written; no temporary output, process or capture created. Runtime/source, native worker scope, release artifacts and originals unchanged.",
+  "tests_executed_by_reviewer": 0,
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

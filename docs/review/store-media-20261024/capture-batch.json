@@ -1,0 +1,67 @@
+[
+  {
+    "device": "phone",
+    "screen": "gameplay",
+    "exit": 0
+  },
+  {
+    "device": "ipad",
+    "screen": "menu",
+    "exit": 0
+  },
+  {
+    "device": "ipad",
+    "screen": "customize",
+    "exit": 0
+  },
+  {
+    "device": "ipad",
+    "screen": "missions",
+    "exit": 0
+  },
+  {
+    "device": "ipad",
+    "screen": "gameplay",
+    "exit": 0
+  },
+  {
+    "device": "duo-outer",
+    "screen": "menu",
+    "exit": 0
+  },
+  {
+    "device": "duo-outer",
+    "screen": "customize",
+    "exit": 0
+  },
+  {
+    "device": "duo-outer",
+    "screen": "missions",
+    "exit": 0
+  },
+  {
+    "device": "duo-outer",
+    "screen": "gameplay",
+    "exit": 0
+  },
+  {
+    "device": "duo-inner",
+    "screen": "menu",
+    "exit": 0
+  },
+  {
+    "device": "duo-inner",
+    "screen": "customize",
+    "exit": 0
+  },
+  {
+    "device": "duo-inner",
+    "screen": "missions",
+    "exit": 0
+  },
+  {
+    "device": "duo-inner",
+    "screen": "gameplay",
+    "exit": 0
+  }
+]

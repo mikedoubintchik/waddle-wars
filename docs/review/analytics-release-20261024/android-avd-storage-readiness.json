@@ -1,0 +1,78 @@
+{
+  "assignment": "WW-ANDROID-AVD-STORAGE r1",
+  "status": "blocked_supported_in_place_expansion_not_established",
+  "reviewed_at": "2026-10-25T01:52:42.507102+00:00",
+  "scope": "Read-only local emulator help/config/file formats, ADB package/storage/session reads, APK ZIP metadata, official Android docs/source; no writes to emulator, no build/install/reset/backup/new AVD.",
+  "avd": {
+    "name": "WaddleWarsPlayBillingQA_20261011",
+    "serial": "emulator-5554",
+    "emulator_version": "36.5.11 BuildId15261927",
+    "config_data_bytes": 6442450944,
+    "hardware_data_size": "6g",
+    "userdata_use_qcow2": true,
+    "base_format": "QCOW2 v3, virtual 6442450944 bytes",
+    "overlay_format": "QCOW2 v3, backing userdata-qemu.img, virtual 6442450944 bytes",
+    "base_file_bytes": 6356992,
+    "overlay_file_bytes": 8928755712,
+    "data_df_kib": {
+      "total": 6082144,
+      "used": 5037384,
+      "available": 902548
+    },
+    "install_location": "0[auto]",
+    "active_install_sessions": 0,
+    "finalized_install_sessions": 0,
+    "local_tmp": "Only .studio and dalvik-cache directories; no abandoned APK observed."
+  },
+  "installed_app": {
+    "package": "com.blubberandbyte.waddlewars",
+    "version_code": 47,
+    "abi": "arm64-v8a",
+    "data_dir": "/data/user/0/com.blubberandbyte.waddlewars",
+    "preservation_required": true
+  },
+  "expansion": {
+    "supported_cli_flag": "-partition-size size; local help says system/data partition size in MBs",
+    "conclusion": "No proven safe in-place expansion recipe established for this existing QCOW2 base plus active QCOW2 overlay. Do not blindly enlarge config or manipulate filesystem/overlay. Official current emulator source auto-resize branch checks pathIsExt4(base); this base is QCOW2. The EXT4 resize branch may delete overlay. It is not evidence that the current QCOW2 setup can be expanded without loss.",
+    "limitation": "Official emu-master-dev source inspected is not proven exact source revision of installed binary. This is a bounded refusal to claim a safe recipe, not a claim that QCOW2 expansion is impossible.",
+    "not_permitted": "No wipe-data, factory reset, app uninstall, userdata conversion, qemu-img/ext4 resize, overlay deletion, new device or backup performed."
+  },
+  "split_package_assessment": {
+    "universal_apk": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-android-device/universal49.apk",
+    "bytes": 479699691,
+    "sha256": "5a067a165a0c4886e9f933fa529bdbb558897287ee650fa9f92b40cb5f0ee104",
+    "only_abi": "arm64-v8a",
+    "assets_compressed_bytes": 402719871,
+    "arm64_lib_compressed_bytes": 72484776,
+    "resources_compressed_bytes": 2190925,
+    "assessment": "Device-specific split APKs have no unused ABI to remove; mandatory assets plus arm64 libraries comprise about 99% of compressed payload. Density/language resource savings are bounded to a few MB by the approximately 2.2MB res payload plus small metadata. Do not build splits expecting meaningful storage relief. Not built or installed.",
+    "official_supported_recipe_if_needed": "bundletool build-apks --bundle=<verified signed AAB49> --output=<device-specific.apks> --connected-device --device-id=emulator-5554 with same verified installed debug signer; bundletool install-apks --apks=<device-specific.apks> --device-id=emulator-5554. This is documented syntax, not a claimed storage remedy; actual key arguments intentionally omitted."
+  },
+  "disposition": {
+    "blocker": "Existing emulator cannot currently stage update despite approximately 924MB available; no orphan active install session or unused ABI identified. Existing app data must remain.",
+    "next_step": "Coordinator must select an authorized, evidence-backed storage remedy before another install: separately verify bounded cache reclamation or obtain owner decision for a different test-device/storage strategy. Preserve current AVD/app data. Do not retry same installer, build equivalent split set or apply speculative QCOW2 resizing.",
+    "owner_decision_if_no_reclaimable_cache": "Approve an alternative test device while retaining current device, or explicitly change preservation constraints; no such permission inferred here."
+  },
+  "sources": [
+    {
+      "url": "https://developer.android.com/studio/run/emulator-commandline",
+      "supports": "partition-size/data/wipe-data options; no demonstrated QCOW2-safe expansion recipe"
+    },
+    {
+      "url": "https://developer.android.com/tools/bundletool",
+      "supports": "connected-device build-apks and install-apks; universal configurations"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/external/qemu/+/emu-master-dev/android-qemu2-glue/main.cpp",
+      "supports": "pathIsExt4 guard for userdata growth; overlay deletion after EXT4 resize; QCOW2 handling"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/prebuilts/android-emulator/+/master/linux-x86_64/lib/hardware-properties.ini",
+      "supports": "userdata.useQcow2 meaning"
+    }
+  ],
+  "cleanup": "No new batches or artifacts beyond this small report. Existing source, packages, AVD and app data unchanged.",
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

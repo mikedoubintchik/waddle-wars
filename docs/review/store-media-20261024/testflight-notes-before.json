@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "type": "betaBuildLocalizations",
+      "id": "c9403315-8f06-4786-9d3b-7b7daa70904e",
+      "attributes": {
+        "whatsNew": null,
+        "locale": "en-US"
+      },
+      "relationships": {
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/betaBuildLocalizations/c9403315-8f06-4786-9d3b-7b7daa70904e/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/betaBuildLocalizations/c9403315-8f06-4786-9d3b-7b7daa70904e/build"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/betaBuildLocalizations/c9403315-8f06-4786-9d3b-7b7daa70904e"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds/a3d50e6d-636e-41ba-b53e-3de4762b2095/betaBuildLocalizations"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 50
+    }
+  }
+}

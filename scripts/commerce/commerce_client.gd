@@ -12,6 +12,7 @@ const API_BASE: String = "https://waddle-wars-leaderboard.ninjaconsultingllc.wor
 const REQUEST_TIMEOUT: float = 15.0
 const NATIVE_OFFLINE_STATUS: String = "This edition has no purchases. Earn cosmetics with fish in Customize."
 const DESKTOP_STORE_STATUS: String = "Desktop payments unavailable. Fish unlocks work offline."
+const RevenueCatAdapter = preload("res://scripts/commerce/revenuecat_adapter.gd")
 
 var status: String = ""
 var busy: bool = false
@@ -40,6 +41,8 @@ var _native_signal_connections: Dictionary = {}
 var _restore_pending: bool = false
 var _restore_enumeration_finished: bool = false
 var _restore_reconciling: bool = false
+var _revenuecat: Node = null
+var _revenuecat_ready := false
 
 
 func _ready() -> void:
@@ -116,6 +119,8 @@ func can_purchase(product_id: String) -> bool:
 	if busy or not authenticated or not store_available or CommerceCatalog.product(product_id).is_empty() \
 		or owns_product(product_id):
 		return false
+	if _uses_revenuecat():
+		return _revenuecat_ready and not localized_price(product_id).is_empty()
 	if OS.has_feature("web"):
 		return not localized_price(product_id).is_empty()
 	return _native != null and _native.available(product_id)
@@ -139,6 +144,9 @@ func refresh_store() -> void:
 		return
 	busy = true
 	_set_status("Checking shop and purchases…")
+	if _uses_revenuecat():
+		_refresh_revenuecat()
+		return
 	_request("GET", "/catalog", {}, func(ok: bool, payload: Dictionary) -> void:
 		if not ok:
 			busy = false
@@ -180,6 +188,10 @@ func purchase(product_id: String) -> void:
 	if not can_purchase(product_id):
 		_set_status("Purchase unavailable. Refresh the shop or restore your purchases.")
 		return
+	Telemetry.commerce_event("purchase_attempt", product_id)
+	if _uses_revenuecat():
+		_purchase_revenuecat(product_id)
+		return
 	if not OS.has_feature("web"):
 		busy = true
 		_set_status("Checking purchase availability…")
@@ -188,6 +200,7 @@ func purchase(product_id: String) -> void:
 			func(ok: bool, payload: Dictionary) -> void:
 				if not ok or not bool(payload.get("approved", false)) or String(payload.get("product_id", "")) != product_id \
 					or String(payload.get("provider", "")) != provider or _native == null or not _native.available(product_id):
+					Telemetry.commerce_event("purchase_failure", product_id)
 					busy = false
 					_set_status(_error_message(String(payload.get("error", "native_sales_unavailable"))))
 					store_changed.emit()
@@ -208,6 +221,7 @@ func purchase(product_id: String) -> void:
 		"request_id": _checkout_request_id}, func(ok: bool, payload: Dictionary) -> void:
 		busy = false
 		if not ok:
+			Telemetry.commerce_event("purchase_failure", product_id)
 			_set_status(_error_message(String(payload.get("error", ""))))
 			if String(payload.get("error", "")) in ["checkout_closed", "already_owned"]:
 				_checkout_request_id = ""
@@ -216,6 +230,7 @@ func purchase(product_id: String) -> void:
 		var url := String(payload.get("checkout_url", ""))
 		# A server response still cannot open arbitrary application URLs.
 		if not url.begins_with("https://checkout.stripe.com/") or String(payload.get("product_id", "")) != product_id:
+			Telemetry.commerce_event("purchase_failure", product_id)
 			_set_status("Checkout unavailable. Try again.")
 			store_changed.emit()
 			return
@@ -247,6 +262,19 @@ func restore_purchases() -> void:
 		return
 	if not authenticated:
 		_set_status("Sign in to the account used for your purchase, then restore.")
+		return
+	if _uses_revenuecat():
+		if not _revenuecat_ready:
+			refresh_store()
+			return
+		busy = true
+		_set_status("Restoring purchases…")
+		_revenuecat_request("restore", {}, func(ok: bool, payload: Dictionary) -> void:
+			if not ok:
+				_revenuecat_failed(payload)
+				return
+			_reconcile_revenuecat("", "Purchases restored."))
+		store_changed.emit()
 		return
 	if OS.has_feature("web"):
 		refresh_store()
@@ -310,6 +338,161 @@ func _new_native_adapter() -> WaddleNativeBilling:
 	return WaddleNativeBilling.new()
 
 
+func _uses_revenuecat() -> bool:
+	# Opt-in build setting. The default client and all free launch exports keep
+	# their existing provider and native capability gates.
+	return String(ProjectSettings.get_setting("commerce/provider", "")) == "revenuecat"
+
+
+func _new_revenuecat_adapter() -> Node:
+	return RevenueCatAdapter.new()
+
+
+func _revenuecat_platform() -> String:
+	return _revenuecat_platform_for_features(OS.has_feature("web"), OS.has_feature("ios"), OS.has_feature("android"))
+
+
+static func _revenuecat_platform_for_features(web: bool, ios: bool, android: bool) -> String:
+	# Browser builds use Web Billing even when running on a phone. Desktop
+	# exports have no supported billing bridge; never default them to Apple.
+	if web:
+		return "web"
+	if ios and not android:
+		return "apple"
+	if android and not ios:
+		return "google"
+	return ""
+
+
+func _refresh_revenuecat() -> void:
+	_revenuecat_ready = false
+	var platform := _revenuecat_platform()
+	if platform.is_empty() and not bool(ProjectSettings.get_setting("commerce/revenuecat_test_mode", false)):
+		_revenuecat_failed({"error": "sdk_unavailable"})
+		return
+	# The local Test Store harness also runs on desktop without a real SDK.
+	var path := "/revenuecat/config" + ("?platform=" + platform if not platform.is_empty() else "")
+	_request("GET", path, {}, func(ok: bool, config: Dictionary) -> void:
+		if not ok or not _valid_revenuecat_config(config):
+			_revenuecat_failed({"error": "revenuecat_unconfigured"})
+			return
+		mode = String(config["mode"])
+		var ready_message := "Cosmetics only · one-time purchases"
+		if mode == "test":
+			ready_message = "RevenueCat Test Store · no charges" if String(config["api_key"]).begins_with("test_") \
+				else "Store sandbox · test purchases"
+		if not is_instance_valid(_revenuecat):
+			_revenuecat = _new_revenuecat_adapter()
+			add_child(_revenuecat)
+		_revenuecat_request("configure", {"config": config}, func(configured: bool, response: Dictionary) -> void:
+			if not configured:
+				_revenuecat_failed(response)
+				return
+			_revenuecat_request("offerings", {}, func(loaded: bool, offering: Dictionary) -> void:
+				if not loaded or not offering.get("prices") is Dictionary:
+					_revenuecat_failed(offering)
+					return
+				prices.clear()
+				for id: Variant in offering["prices"]:
+					var price: Variant = offering["prices"][id]
+					if id is String and not CommerceCatalog.product(id).is_empty() and price is String and not price.is_empty():
+						prices[id] = price
+				_revenuecat_ready = not prices.is_empty()
+				_reconcile_revenuecat("", ready_message))))
+
+
+func _valid_revenuecat_config(config: Dictionary) -> bool:
+	if _session_owner.is_empty() or not config.get("provider") is String or config["provider"] != "revenuecat" \
+		or not config.get("app_user_id") is String or config["app_user_id"] != _session_owner \
+		or not config.get("mode") is String or config["mode"] not in ["test", "live"] or not config.get("api_key") is String \
+		or not config.get("offering_id") is String or String(config["offering_id"]).strip_edges().is_empty() \
+		or not config.get("products") is Dictionary:
+		return false
+	var key := String(config["api_key"])
+	if key.is_empty() or key != key.strip_edges():
+		return false
+	var platform := _revenuecat_platform()
+	var test_mode: bool = config["mode"] == "test"
+	if test_mode and not bool(ProjectSettings.get_setting("commerce/revenuecat_test_mode", false)):
+		return false
+	if test_mode and key.begins_with("test_"):
+		# The existing local Test Store config omits platform. Its public test
+		# key remains separate from the platform sandbox configuration below.
+		if key.length() <= 5 \
+			or (config.has("platform") and (not config["platform"] is String or platform.is_empty() or config["platform"] != platform)):
+			return false
+	else:
+		# Apple/Google use the same public key family in platform sandboxes.
+		# Web Billing separates sandbox (rcb_sb_) from live (rcb_) keys.
+		# https://revenuecat.github.io/codelabs/guides/configure-sdk.html
+		# https://revenuecat.github.io/codelabs/guides/web-sdk-quickstart.html
+		var prefix := String({"apple": "appl_", "google": "goog_", "web": "rcb_"}.get(platform, ""))
+		if test_mode and platform == "web":
+			prefix = "rcb_sb_"
+		if prefix.is_empty() or not config.get("platform") is String or config["platform"] != platform \
+			or not key.begins_with(prefix) or key.length() <= prefix.length() \
+			or (not test_mode and key.begins_with("rcb_sb_")):
+			return false
+	for id: Variant in config["products"]:
+		if not id is String or CommerceCatalog.product(id).is_empty() \
+			or not config["products"][id] is String or String(config["products"][id]).strip_edges().is_empty():
+			return false
+	return not config["products"].is_empty()
+
+
+func _revenuecat_request(operation: String, data: Dictionary, complete: Callable) -> void:
+	var adapter := _revenuecat
+	var generation := _session_generation
+	if not is_instance_valid(adapter):
+		complete.call(false, {"error": "sdk_unavailable"})
+		return
+	adapter.call("request", operation, data, func(ok: bool, payload: Dictionary) -> void:
+		_synchronize_auth_identity(_auth_context())
+		if generation != _session_generation or adapter != _revenuecat or _session_owner.is_empty():
+			return
+		complete.call(ok, payload))
+
+
+func _purchase_revenuecat(product_id: String) -> void:
+	busy = true
+	_set_status("Complete your purchase in the store.")
+	_revenuecat_request("purchase", {"product_id": product_id}, func(ok: bool, payload: Dictionary) -> void:
+		if not ok or bool(payload.get("cancelled", false)):
+			Telemetry.commerce_event("purchase_cancel" if bool(payload.get("cancelled", false)) else "purchase_failure", product_id)
+			_revenuecat_failed(payload)
+			return
+		_reconcile_revenuecat(product_id, "Purchase verified. Items unlocked."))
+	store_changed.emit()
+
+
+func _reconcile_revenuecat(product_id: String, success_message: String) -> void:
+	_set_status("Verifying purchases with RevenueCat…")
+	var body := {"product_id": product_id} if not product_id.is_empty() else {}
+	_request("POST", "/revenuecat/reconcile", body, func(ok: bool, payload: Dictionary) -> void:
+		busy = false
+		# A successful SDK callback, browser redirect, or CustomerInfo cache is
+		# never authority to unlock. The server re-reads RevenueCat for this user.
+		if ok and _accept_entitlements(payload):
+			store_available = _revenuecat_ready
+			if not product_id.is_empty() and not owns_product(product_id):
+				Telemetry.commerce_event("purchase_verification_pending", product_id)
+				_set_status("Purchase not verified yet. Restore purchases to check again.")
+			else:
+				_set_status(success_message)
+		else:
+			store_available = false
+			Telemetry.commerce_event("purchase_verification_pending", product_id)
+			_set_status("Could not verify purchases. Previous verified items remain; restore to retry.")
+		store_changed.emit())
+
+
+func _revenuecat_failed(payload: Dictionary) -> void:
+	busy = false
+	_set_status("Purchase cancelled." if bool(payload.get("cancelled", false)) else \
+		"RevenueCat purchase unavailable. Refresh or restore purchases to retry.")
+	store_changed.emit()
+
+
 func _native_callback_current(adapter: WaddleNativeBilling, generation: int) -> bool:
 	_synchronize_auth_identity(_auth_context())
 	return generation == _session_generation and adapter == _native and not _session_owner.is_empty()
@@ -341,10 +524,14 @@ func _verify_next_native_receipt() -> void:
 		_verifying_native = false
 		busy = _restore_pending
 		if ok and _accept_entitlements(payload):
+			var product_id := String(receipt.get("product_id", ""))
+			if String(payload.get("state", "")) == "active" and not owns_product(product_id):
+				Telemetry.commerce_event("purchase_verification_pending", product_id)
 			if _native != null:
 				_native.finish_verified(receipt)
 			_set_status("Purchase restored." if String(payload.get("state", "")) == "active" else "Purchase no longer active.")
 		else:
+			Telemetry.commerce_event("purchase_verification_pending", String(receipt.get("product_id", "")))
 			# Platform transactions remain unfinished and replay on restore. No
 			# local success shortcut or acknowledgment on failed verification.
 			_set_status(_error_message(String(payload.get("error", ""))))
@@ -481,6 +668,11 @@ func _synchronize_auth_identity(context: Dictionary) -> void:
 				retired_adapter.disconnect(signal_name, connection)
 		retired_adapter.queue_free()
 	_native_signal_connections.clear()
+	var retired_revenuecat := _revenuecat
+	_revenuecat = null
+	_revenuecat_ready = false
+	if is_instance_valid(retired_revenuecat):
+		retired_revenuecat.queue_free()
 	_checkout_url = ""
 	_checkout_product = ""
 	_checkout_request_id = ""

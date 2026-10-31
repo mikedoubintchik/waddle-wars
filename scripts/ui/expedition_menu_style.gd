@@ -33,6 +33,51 @@ const BACKGROUNDS: Dictionary = {
 	"race_results_portrait": "res://assets/art/ui/menu/race_results_background_v1.webp",
 }
 
+## Preserved obsolete/deferred art stays source-only outside debug/editor QA.
+const QA_ONLY_MATERIAL_PATHS: PackedStringArray = [
+	"res://assets/art/runner/avalanche_front_v1.png",
+	"res://assets/art/runner/textures/runner_painted_ice_v1.webp",
+	"res://assets/art/ui/menu/achievement_fish_badge_exact_v1.webp",
+	"res://assets/art/ui/menu/achievement_mountain_badge_exact_v1.webp",
+	"res://assets/art/ui/menu/achievement_penguin_badge_exact_v1.webp",
+	"res://assets/art/ui/menu/adelie_fullbody_v1.webp",
+	"res://assets/art/ui/menu/base_achievements_icon_exact_v1.webp",
+	"res://assets/art/ui/menu/base_credits_icon_exact_v1.webp",
+	"res://assets/art/ui/menu/base_leaderboard_icon_exact_v1.webp",
+	"res://assets/art/ui/menu/base_settings_icon_exact_v1.webp",
+	"res://assets/art/ui/menu/base_shop_icon_exact_v1.webp",
+	"res://assets/art/ui/menu/chinstrap_fullbody_v1.webp",
+	"res://assets/art/ui/menu/coral_cta_blank_v1.webp",
+	"res://assets/art/ui/menu/coral_shelf_blank_v1.webp",
+	"res://assets/art/ui/menu/emperor_fullbody_v1.webp",
+	"res://assets/art/ui/menu/gentoo_fullbody_v1.webp",
+	"res://assets/art/ui/menu/home_fish_symbol_exact_v1.webp",
+	"res://assets/art/ui/menu/ivory_snow_panel_blank_v1.webp",
+	"res://assets/art/ui/menu/ivory_snow_shelf_blank_v1.webp",
+	"res://assets/art/ui/menu/king_fullbody_v1.webp",
+	"res://assets/art/ui/menu/little_blue_fullbody_v1.webp",
+	"res://assets/art/ui/menu/macaroni_fullbody_v1.webp",
+	"res://assets/art/ui/menu/missions_background_landscape_v3.webp",
+	"res://assets/art/ui/menu/missions_background_portrait_v1.webp",
+	"res://assets/art/ui/menu/race_complete_wordmark_v1.webp",
+	"res://assets/art/ui/menu/race_flag_penguin_v1.webp",
+	"res://assets/art/ui/menu/race_mode_reference_v1.png",
+	"res://assets/art/ui/menu/race_results_background_v1.webp",
+	"res://assets/art/ui/menu/race_setup_background_landscape_v3.webp",
+	"res://assets/art/ui/menu/race_setup_background_v1.webp",
+	"res://assets/art/ui/menu/race_wordmark_v4.webp",
+	"res://assets/art/ui/menu/rockhopper_fullbody_v1.webp",
+	"res://assets/art/ui/menu/runner_results_desktop_background_v2.webp",
+	"res://assets/art/ui/menu/runner_results_portrait_background_v3.webp",
+	"res://assets/art/ui/menu/settings_background_portrait_v1.webp",
+	"res://assets/art/ui/menu/waddle_race_wordmark_v1.webp",
+	"res://assets/art/ui/menu/wardrobe_category_icons_v2.webp",
+	"res://assets/art/ui/runner/inrun_v4/caught_background_desktop_v1.webp",
+	"res://assets/art/ui/runner/inrun_v4/caught_background_portrait_v1.webp",
+	"res://assets/art/ui/runner/runner_hud_chrome_v2.webp",
+	"res://assets/art/ui/runner/runner_hud_icons_v1.webp",
+]
+
 static var _textures: Dictionary = {}
 static var _menu_display_font: Font = null
 const CORAL_MATERIAL := "res://assets/art/ui/menu/coral_cta_blank_v1.webp"
@@ -99,9 +144,15 @@ static func wardrobe_sprite(id: String) -> Texture2D:
 
 
 static func _material_texture(path: String) -> Texture2D:
+	if not material_path_allowed(path):
+		return null
 	if not _textures.has(path):
 		_textures[path] = ResourceLoader.load(path) as Texture2D
 	return _textures[path] as Texture2D
+
+
+static func material_path_allowed(path: String) -> bool:
+	return not QA_ONLY_MATERIAL_PATHS.has(path) or GameConfig.preserved_qa_art_allowed()
 
 
 static func material_box(primary: bool = false, pad_h: float = 18.0,
@@ -127,6 +178,8 @@ static func material_card(pad_h: float = 18.0,
 
 
 static func _trimmed_material(path: String, region: Rect2) -> Texture2D:
+	if not material_path_allowed(path):
+		return null
 	var key := "trim:%s" % path
 	if not _textures.has(key):
 		var atlas := AtlasTexture.new()
@@ -217,15 +270,19 @@ static func grouped_amount(amount: int) -> String:
 	return grouped
 
 
-static func background_texture(key: String, portrait: bool) -> Texture2D:
+static func background_path(key: String, portrait: bool) -> String:
 	var lookup := "%s_%s" % [key, "portrait" if portrait else "landscape"]
 	if not BACKGROUNDS.has(lookup):
 		lookup = "%s_portrait" % key
 	if not BACKGROUNDS.has(lookup):
 		lookup = "home_landscape" if not portrait else "base_camp_portrait"
-	if not _textures.has(lookup):
-		_textures[lookup] = ResourceLoader.load(String(BACKGROUNDS[lookup])) as Texture2D
-	return _textures[lookup] as Texture2D
+	if not material_path_allowed(String(BACKGROUNDS[lookup])):
+		lookup = "home_landscape" if not portrait else "base_camp_portrait"
+	return String(BACKGROUNDS[lookup])
+
+
+static func background_texture(key: String, portrait: bool) -> Texture2D:
+	return _material_texture(background_path(key, portrait))
 
 
 static func add_backdrop(parent: Control, key: String) -> TextureRect:

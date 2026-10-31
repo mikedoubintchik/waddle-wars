@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "status": "accepted_local_complete",
+  "completed_at": "2026-10-23T20:05:54.125206+00:00",
+  "progress": {
+    "verified_milestones": 4,
+    "total_milestones": 4,
+    "percent": 100
+  },
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "head": "dcb6fb79a39726d3f73eac5e20d9114ab1124cfe",
+  "source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+  "runtime_inventory": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
+  "plan_id": "8f1a3d3af8059bb7d1e63410ab7e3900abebccdd238ee5516c8ab93b25bab2f3",
+  "pack_sha256": "c6e884636b1aadd350bd74aa98c3d9e1699516fb42b59404ee6844d65ea92aeb",
+  "runtime_changed_paths": [
+    "assets/art/ui/runner/daily_trail_title_v3.png",
+    "scripts/commerce/premium_cosmetic_shop.gd",
+    "scripts/ui/account_name_prompt.gd",
+    "scripts/ui/achievements_premium.gd",
+    "scripts/ui/controls_menu.gd",
+    "scripts/ui/credits_premium.gd",
+    "scripts/ui/customize_premium.gd",
+    "scripts/ui/feedback_form.gd",
+    "scripts/ui/leaderboard_premium.gd",
+    "scripts/ui/main_menu_premium.gd",
+    "scripts/ui/runner_hud.gd",
+    "scripts/ui/save_progress_prompt.gd",
+    "scripts/ui/settings_premium.gd"
+  ],
+  "checks": {
+    "native_suites_passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "design_kit_behavioral_tests": 20,
+    "receipts": {
+      "native-r1.json": "5dbe5105cbaac9a5b14e68dd9bd379be9e3ff17c8937380c4c881d3d0131c83b",
+      "native-r4-source.json": "29507d13b5f8848fd7c5e1b83848666a3eb7e1139eb8bfc00e73bbedb02e2b0c",
+      "native-r4-retry.json": "6455f326908bb5d45f7857233da304c151ea9a9b09c70828657c86d568551efc",
+      "native-r6.json": "391ca6e6b6bf7c656d0f2f1b68a589b09d250861eb3c2ee9421ef37573a1bdd4",
+      "native-r7.json": "5e84146ed10ae20e621370b9af44a24e3cdc5a7e9608cd117bc5d0efa3993070",
+      "native-r2-source.json": "f5a997dafaca0f0bc3ebc5e5f3b02088e9c3cc4890aa918f01ca571ae8584dc9",
+      "native-r5-source.json": "f26c5456c42a3474349ae3d6feb9e66acf3a0ef3da3b0ee85dea83153e3bc7e1",
+      "native-r4.json": "d9757bac88880417ef380a5125b6e665ec2ca2024a4e7bb9857d03a54c127923",
+      "native-r5.json": "ef7cd516c8fdde2f1b0684a324f7bac60e74b4efa53f019597d4502765e8cbc8",
+      "native-r1-cleanup.json": "b2d98ea4a9efabfd5c9d8a1a4a9d1b6f5d55ff6237288a88767b76b76d9748ff",
+      "native-r3-source.json": "89b4b1b20d6730207addbd16921a64d4b2fce2db734ee85ada9f76c937658dc3",
+      "native-r6-source.json": "14d65f852c8134582555e72b0a11bbbd704bae599d8834d54c00dbee33c14aa8",
+      "native-r3.json": "71cb415ee0f1f8cf80a932ce291599696974a9bafadb181b3bdeb716e802f55a"
+    },
+    "scope": "Applicable local suites with source-valid prior passes retained; not full pre-push/device/billing."
+  },
+  "visuals": {
+    "pages": 67,
+    "catalogue_views": 134,
+    "pending": 0,
+    "supplemental_views": 18,
+    "new_reference_targets": 29,
+    "comparison": "qa_shots/design-system-rollout-20261023/comparison/index.html",
+    "comparison_receipt_sha256": "0e7e3dc7ec1a8cfc2a82fa7bf5ebd9a53c833148005546969e11df1163e600f5",
+    "gallery_manifest_sha256": "523a16b79afc26c19f307807823d9a604ff7e6bdf13a55f00a95be51208b34a6",
+    "accepted_captures_sha256": "e97835bd239266785b936892685169c07dab63d2b8be022f0366de85ec319df6",
+    "supplemental_acceptance_sha256": "47e43f9e62014af34a9948500a4aebff3fb13affe8d2b19761b14eebe2853be7",
+    "reviews": {
+      "final-visual-utility.json": "c42d50ba3c500c3fe4c34774be82c7e0b96bdeb300bf08dc63ec88fae31b1021",
+      "final-visual-menu.json": "c4171a0a56ae9cf4fbcab5ae68dc21ea11009043cc095843a37513414ab3a7ac",
+      "final-utility-wrap-correction.json": "14a11de8f92df75551fbd9ac3a4ee72a5103ae8279abf1a72d931a258638cb0f"
+    },
+    "limitations": [
+      "Browser previews with simulated phone/touch; not physical-device evidence",
+      "Synthetic fixture values retained and explicitly labeled",
+      "New Daily arc owner review remains external; exact Settings reference retained"
+    ],
+    "coordinator_disposition": "Accept134catalogue and18supplemental views plus29saved comparisons. Phone and desktop originals inspected, nine capture-size corrections verified; not owner/art/release approval."
+  },
+  "attempts": [
+    "Initial actual review rejected small typography; bounded native/layout corrections retained in r1-r6 receipts",
+    "One600s coldimport timeout under measured hostcontention; one1800s retry, later passes",
+    "Two actual Settings wraps corrected without font shrink, r7three applicable suites passed",
+    "One capturebatch timeout resumed only missing files",
+    "Nine mis-sized desktop captures preserved and corrected via exact CUA CDP canvas capture; no runtime rebuild"
+  ],
+  "cleanup": {
+    "game": "QA stop then blank verified",
+    "chrome_tab": "356890624 closed; emulation cleared",
+    "renderer": "96583 exited; guard completed",
+    "servers": "r1/r2/r3 stopped",
+    "tests": "Harness temporary projects/userdata retired; receipts retained",
+    "free_bytes": 25135980544,
+    "visual_media": "All originals/references/rejected attempts retained locally; new Drive preservation pending; no unique-media deletion",
+    "broad_cleanup": "Skipped above15GB threshold"
+  },
+  "authorization": {
+    "goal": false,
+    "heartbeat": "PAUSED",
+    "pushed": false,
+    "deployed": false,
+    "paid_or_privacy_changed": false
+  },
+  "next": "Owner review saved comparisons; no more variants, captures, unchanged-source tests or automatic process work queued.",
+  "design_guide": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-rollout-20261023/guide/index.html",
+    "html_sha256": "90195feaace1777ee4962440548c1de4b55ad6f85faa2bdcfa7fdc4c305f5dfe",
+    "specimen_sha256": "ea2c1d6ac887a99625080cd0511ec38bdb4f39e5f7ab006ec95a43b9ea274a3a",
+    "manifest_sha256": "8f55aea14ccf53b753049dca658eb647454514516a8e7ad8769887f20784337b",
+    "pins_check": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/design-system-rollout-20261023/checks/kit-final.json"
+  }
+}

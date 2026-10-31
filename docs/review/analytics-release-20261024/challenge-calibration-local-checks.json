@@ -1,0 +1,14 @@
+{
+  "assignment": "WW-CHALLENGE-CALIBRATION",
+  "revision": 2,
+  "diff_sha256": "1c5a7bd3a3e8a60ad817c4a1ac9952c03f041599efcbc148d17f039361ccf3ac",
+  "fixtures_passed": 7,
+  "assertions_passed": 2262,
+  "assertions_failed_final": 0,
+  "skipped": 0,
+  "source_runtime_unchanged_after_initial_batch": true,
+  "correction": "Test-only semantic equality for25 vs25.0; no lost progress or reward issue",
+  "visual_status": "pending134views from frozen gallery plan; no captures performed",
+  "release_status": "not published",
+  "cleanup": "run_tests isolated project/userdata removed by harness; logs retained"
+}

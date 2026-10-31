@@ -1,0 +1,70 @@
+[
+  {
+    "source": {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-gameplay.png",
+      "sha256": "59bed5c1d08ef51fbe326b483809304ad5260d24effd6aeb83b5183aa9f4b89e",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "image": {
+      "id": "15488156658817896491",
+      "url": "https://lh3.googleusercontent.com/4GMgKBgCOEaaa74Vh2kUYiP6JbzYJID0_3adptqYvJhBFdxQQa6lM0rkAPJ2S1RWyz0",
+      "sha1": "be3ed480de75b9675de8b325130708d2a68945ca",
+      "sha256": "59bed5c1d08ef51fbe326b483809304ad5260d24effd6aeb83b5183aa9f4b89e",
+      "aiGeneratedState": "aiGeneratedStateUnspecified"
+    }
+  },
+  {
+    "source": {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-menu.png",
+      "sha256": "05aaab58848b83f3428e8cbe694ea3897bc127565c5d9dc117abbf52d66471fd",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "image": {
+      "id": "1211923127919233764",
+      "url": "https://lh3.googleusercontent.com/zPxnExhJ1EFlpacCKUggdXwNgGS4wdr8szZaCgJADBpJ99bQ-ETBfsWwOP1D6Y_0YgJb",
+      "sha1": "be22e38159161d9e7cdec71d26422a8fd22222d3",
+      "sha256": "05aaab58848b83f3428e8cbe694ea3897bc127565c5d9dc117abbf52d66471fd",
+      "aiGeneratedState": "aiGeneratedStateUnspecified"
+    }
+  },
+  {
+    "source": {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-customize.png",
+      "sha256": "200c1f1119447e9bdbbd143be6e8a03950ab4f28a47c220e20c23feaaac9186a",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "image": {
+      "id": "2013736817714095148",
+      "url": "https://lh3.googleusercontent.com/j0dBWo1YBD7flLaVIsAFCfc-HuWL5Z6F0hx0HNmH9tKW4kwvHH6jk5OLwuaoeLuDeP16",
+      "sha1": "a0b2908d6bf4a985607b5604df0c940eed45e7ff",
+      "sha256": "200c1f1119447e9bdbbd143be6e8a03950ab4f28a47c220e20c23feaaac9186a",
+      "aiGeneratedState": "aiGeneratedStateUnspecified"
+    }
+  },
+  {
+    "source": {
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/upload/google-phone-missions.png",
+      "sha256": "2d59c0297e6823ebb6ca6ecb62f87773fd3834ee21689b290a6272787b5d41e0",
+      "dimensions": [
+        1080,
+        1920
+      ]
+    },
+    "image": {
+      "id": "12517094402967172003",
+      "url": "https://lh3.googleusercontent.com/Po353-f5J9VlUb-4C6YiokzM64z9W1CmPgyBy4iG71PX3_xXqzD0kyylvUZboEqZdm0",
+      "sha1": "2bde69376df91891a51f541ad016b188e06b7531",
+      "sha256": "2d59c0297e6823ebb6ca6ecb62f87773fd3834ee21689b290a6272787b5d41e0",
+      "aiGeneratedState": "aiGeneratedStateUnspecified"
+    }
+  }
+]

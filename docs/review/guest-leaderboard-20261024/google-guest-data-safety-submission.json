@@ -1,0 +1,11 @@
+{
+  "state": "submitted_api_response_received",
+  "http_status": 204,
+  "response": {},
+  "csv_sha256": "bc9d8575fc6e64332553a621e24445fe3ef85f113554b50d382b2242b3ec4514",
+  "prior_csv_sha256": "2fd5e07e3dde2cc2f9edfdf1d92e41bc622e509464bfed0816b9cee9c98b520a",
+  "changed_cells": 21,
+  "unchanged_other_answers_verified": true,
+  "public_readback": "pending store review/publication; not claimed",
+  "utc": "2026-10-25T04:35:34.927240+00:00"
+}

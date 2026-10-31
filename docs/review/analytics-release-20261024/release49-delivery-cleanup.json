@@ -1,0 +1,14 @@
+{
+  "state": "bounded_duplicate_retired",
+  "removed": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-android-device/universal49.apk",
+  "logical_bytes": 479699691,
+  "sha256": "5a067a165a0c4886e9f933fa529bdbb558897287ee650fa9f92b40cb5f0ee104",
+  "retained_exact_entry": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-android-device/release49.apks!universal.apk",
+  "source_evidence": "android49-device-companion.json",
+  "active_consumer": "ADB install completed before removal; installed device copy preserved",
+  "available_before": 11861037056,
+  "available_after": 12341559296,
+  "actual_available_gain_bytes": 480522240,
+  "whole_batch_retirement": "Not attempted: current49outputs retained; superseded unique source/QA awaits Drive preservation",
+  "scope": "Only exact extracted APK duplicate; no source/signedartifact/device-data deletion"
+}

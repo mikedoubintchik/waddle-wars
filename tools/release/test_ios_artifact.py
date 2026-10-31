@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import hashlib
+import copy
 import json
 import os
 from pathlib import Path
@@ -471,6 +472,119 @@ class ArchiveBoundaryTests(ArtifactFixture):
         self.receipt["prepared_files"]["export_presets.cfg"] = digest(preset)
         self.save_candidate()
 
+    def analytics_candidate(self) -> dict:
+        settings = self.project / "project.godot"
+        settings.write_text(settings.read_text() + '\n[analytics]\nnative_enabled=true\n')
+        self.receipt["source_files"]["project.godot"] = digest(settings)
+        self.receipt["source_sha256"] = hashlib.sha256(json.dumps(self.receipt["source_files"], sort_keys=True).encode()).hexdigest()
+        self.receipt["prepared_files"]["project.godot"] = digest(settings)
+        self.receipt["native_analytics_enabled"] = True
+        preset = self.project / "export_presets.cfg"
+        preset.write_text(preset.read_text() + "privacy/tracking_enabled=false\n" + "\n".join(
+            f"privacy/collected_data/{name}/{field}" for name in (
+                "product_interaction", "device_id", "performance_data", "other_diagnostic_data")
+            for field in ("collected=true", "linked_to_user=true", "used_for_tracking=false", "collection_purposes=1")) + "\n")
+        self.receipt["prepared_files"]["export_presets.cfg"] = digest(preset)
+        manifest = {"NSPrivacyTracking": False, "NSPrivacyTrackingDomains": [], "NSPrivacyCollectedDataTypes": [
+            {"NSPrivacyCollectedDataType": "NSPrivacyCollectedDataType" + name,
+             "NSPrivacyCollectedDataTypeLinked": True, "NSPrivacyCollectedDataTypeTracking": False,
+             "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAnalytics"]}
+            for name in ("ProductInteraction", "DeviceID", "PerformanceData", "OtherDiagnosticData")]}
+        self.set_analytics_manifest(manifest)
+        return manifest
+
+    def set_analytics_manifest(self, manifest: dict) -> None:
+        exported = write(self.project / "build/ios/waddlewars/PrivacyInfo.xcprivacy", plistlib.dumps(manifest))
+        self.receipt["artifacts"][str(exported.relative_to(self.candidate))] = digest(exported)
+        write(self.app / "PrivacyInfo.xcprivacy", exported.read_bytes())
+        self.save_candidate()
+
+    def test_native_analytics_export_archive_and_ipa_binding(self) -> None:
+        self.analytics_candidate()
+        signed = self.signed_receipt()
+        receipt = json.loads(signed.read_text())
+        self.assertIs(receipt["native_analytics_enabled"], True)
+        self.assertEqual(receipt["ios_analytics_manifest_sha256"], digest(self.app / "PrivacyInfo.xcprivacy"))
+        result = self.verify_ipa(self.write_ipa(), signed)
+        self.assertIs(result["native_analytics_enabled"], True)
+        self.assertEqual(result["ios_analytics_manifest_sha256"], receipt["ios_analytics_manifest_sha256"])
+        receipt["native_analytics_enabled"] = False
+        signed.write_text(json.dumps(receipt))
+        with self.assertRaises(ValueError):
+            self.verify_ipa(self.write_ipa(), signed)
+
+    def test_native_analytics_legacy_disabled_receipt_needs_no_new_manifest(self) -> None:
+        signed = self.signed_receipt()
+        receipt = json.loads(signed.read_text())
+        self.assertIs(receipt["native_analytics_enabled"], False)
+        self.assertIsNone(receipt["ios_analytics_manifest_sha256"])
+        self.assertIs(self.verify_ipa(self.write_ipa(), signed)["native_analytics_enabled"], False)
+        receipt["native_analytics_enabled"] = 0
+        signed.write_text(json.dumps(receipt))
+        with self.assertRaises(ValueError):
+            self.verify_ipa(self.write_ipa(), signed)
+
+    def test_native_analytics_manifest_rejects_category_purpose_linkage_and_tracking_changes(self) -> None:
+        original = self.analytics_candidate()
+        variants = []
+        for field, value in (("NSPrivacyCollectedDataType", "NSPrivacyCollectedDataTypeUserID"),
+                             ("NSPrivacyCollectedDataTypeLinked", False), ("NSPrivacyCollectedDataTypeLinked", 1),
+                             ("NSPrivacyCollectedDataTypeTracking", True), ("NSPrivacyCollectedDataTypeTracking", 0),
+                             ("NSPrivacyCollectedDataTypePurposes", ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]),
+                             ("NSPrivacyCollectedDataTypePurposes", ["NSPrivacyCollectedDataTypePurposeAnalytics", "NSPrivacyCollectedDataTypePurposeAppFunctionality"])):
+            changed = copy.deepcopy(original)
+            changed["NSPrivacyCollectedDataTypes"][0][field] = value
+            variants.append(changed)
+        for field, value in (("NSPrivacyTracking", True), ("NSPrivacyTracking", 0), ("NSPrivacyTrackingDomains", ["tracker.invalid"]),
+                             ("NSPrivacyCollectedDataTypes", original["NSPrivacyCollectedDataTypes"][:-1]),
+                             ("NSPrivacyCollectedDataTypes", original["NSPrivacyCollectedDataTypes"] + [original["NSPrivacyCollectedDataTypes"][0]])):
+            variants.append({**original, field: value})
+        duplicate = copy.deepcopy(original)
+        duplicate["NSPrivacyCollectedDataTypes"][1] = duplicate["NSPrivacyCollectedDataTypes"][0]
+        variants.append(duplicate)
+        variants.append({"NSPrivacyTracking": False})
+        for index, manifest in enumerate(variants):
+            self.set_analytics_manifest(manifest)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.verify_archive()
+
+    def test_native_analytics_rejects_missing_export_and_changed_archive_manifest(self) -> None:
+        original = self.analytics_candidate()
+        exported = self.project / "build/ios/waddlewars/PrivacyInfo.xcprivacy"
+        exported.unlink()
+        self.receipt["artifacts"].pop(str(exported.relative_to(self.candidate)))
+        self.save_candidate()
+        with self.assertRaises(ValueError):
+            self.verify_archive()
+        self.set_analytics_manifest(original)
+        (self.app / "PrivacyInfo.xcprivacy").write_bytes(plistlib.dumps(original, fmt=plistlib.FMT_BINARY))
+        with self.assertRaises(ValueError):
+            self.verify_archive()
+
+    def test_native_analytics_rejects_flag_and_preset_drift(self) -> None:
+        self.analytics_candidate()
+        for value in (False, "true", 1, None):
+            self.receipt["native_analytics_enabled"] = value
+            self.save_candidate()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.verify_archive()
+        self.receipt.pop("native_analytics_enabled")
+        self.save_candidate()
+        with self.assertRaises(ValueError):
+            self.verify_archive()
+        self.receipt["native_analytics_enabled"] = True
+        preset = self.project / "export_presets.cfg"
+        original = preset.read_text()
+        for changed in (original.replace("collection_purposes=1", "collection_purposes=4"),
+                        original.replace("privacy/collected_data/device_id/collected=true\n", ""),
+                        original + "privacy/collected_data/name/collected=true\n",
+                        original + "privacy/tracking_enabled=true\n"):
+            preset.write_text(changed)
+            self.receipt["prepared_files"]["export_presets.cfg"] = digest(preset)
+            self.save_candidate()
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.verify_archive()
+
     def test_native_account_capability_survives_archive_to_ipa_receipts(self) -> None:
         self.receipt.update({"launch_edition": "free_offline_mvp", "native_accounts_enabled": True,
                              "native_clerk_issuer": "https://clerk.waddlewars.io"})
@@ -533,6 +647,7 @@ class ArchiveBoundaryTests(ArtifactFixture):
 
     def test_reviewed_template_requires_manifest_and_actual_capacity_absence(self) -> None:
         self.free_mvp_candidate()
+        manifest = self.analytics_candidate()
         template = self.candidate / "inputs/ios-template.zip"
         template.parent.mkdir(parents=True, exist_ok=True)
         zip_entries(template, [("synthetic", b"fixture, not an engine")])
@@ -542,10 +657,10 @@ class ArchiveBoundaryTests(ArtifactFixture):
         preset = self.project / "export_presets.cfg"
         preset.write_text(preset.read_text() + 'custom_template/release="' + str(template) + '"\nprivacy/disk_space_access_reasons=0\n')
         self.receipt["prepared_files"]["export_presets.cfg"] = digest(preset)
-        manifest = {"NSPrivacyTracking": False, "NSPrivacyAccessedAPITypes": [
+        manifest["NSPrivacyAccessedAPITypes"] = [
             {"NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp", "NSPrivacyAccessedAPITypeReasons": ["C617.1"]},
             {"NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime", "NSPrivacyAccessedAPITypeReasons": ["35F9.1"]},
-        ]}
+        ]
         exported = write(self.project / "build/ios/waddlewars/PrivacyInfo.xcprivacy", plistlib.dumps(manifest))
         self.receipt["artifacts"][str(exported.relative_to(self.candidate))] = digest(exported)
         write(self.app / "PrivacyInfo.xcprivacy", exported.read_bytes())

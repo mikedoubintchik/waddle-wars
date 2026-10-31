@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-UTILITY-REFERENCE-REVIEW-r2",
+  "status": "accepted_reference_corrections",
+  "reviewed_count": 13,
+  "views": [
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_display-360.png",
+      "sha256": "3c4424d4af88179409da101bd1c361a42bdebf4647a2de2563eca85f307bd098",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_display-430.png",
+      "sha256": "1fba8c05ddafe55640a11d4088ee2ad761f9c49f889f77fe2e7991b74c6020ea",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-360.png",
+      "sha256": "9abefd61c0b66de7623ea5ed1d2a5dd6a985182e1f9edb94ea4e0d2fc8b57b8a",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-430.png",
+      "sha256": "cb62a7408245dadff83bee0b7f2f1ab5432c31bcb598952b8e12371c51e38c18",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-360.png",
+      "sha256": "5bff4259cf3f9a2acf519123cdf935a4ea0b64dbf47657fad147e8b2c3fc018f",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-430.png",
+      "sha256": "3576da8316a36645ca6e41a29a927f2d5dc7d2d9e88f70976fa9e33769194246",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-360.png",
+      "sha256": "ae65527c97c5f3ba631e4b08e08ebf936b23fc917b0951cdb468ef22d931c1e7",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-430.png",
+      "sha256": "706f46520f2587d91c5396d64ac088b88e470b2623c120852a468ea07ca72186",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_online-360.png",
+      "sha256": "cfc5b0b62ee7305c764f5fa5a97b60a1afb2978e4a32d21416a72791f202ad5c",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/settings_online-430.png",
+      "sha256": "f3182a1ce328f5486f5ed3a4ba75960fc8db8486a1966a1b004e25b1853ef448",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/account_name-360.png",
+      "sha256": "127d72738666ad98df6539267fa1d12904cb887e60916462ad5675d3056135ab",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/account_name-430.png",
+      "sha256": "98c5d80ea3515e35e21b46a64cd4665baeba34c04e54b06415d74851b6c27e5f",
+      "inspected_native": true
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-controls-slide-copy-desktop.png",
+      "sha256": "d0f9ab7de8e3ba42e9a6c3d90469dce1744a98a76b1ea308b130eb64e133fe5b",
+      "inspected_native": true
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "R1",
+      "result": "Graphics restores every alternate setting choice, selected states and V-Sync affordance at both widths."
+    },
+    {
+      "id": "R2",
+      "result": "Controls restores Key & Gamepad Bindings action and deadzone slider. Auto/On/Off selection affordance is explicit. This is a hierarchy/control specimen; shipped control widget remains authoritative."
+    },
+    {
+      "id": "R3",
+      "result": "Change Name displays only supported punctuation (. _ -); no apostrophe claim, both widths."
+    },
+    {
+      "id": "R4",
+      "result": "Incorrect full Controls targets retired. Focused Slide specimen shows exact timed-slide/faster-fall instruction; accepted full runtime Controls screenshot governs unchanged controls and navigation."
+    },
+    {
+      "id": "R5",
+      "result": "Receipt explicitly limits simplified specimens to text hierarchy/safe spacing and retains shipped art plus accepted gallery references as full-layout authority."
+    }
+  ],
+  "positive_findings": [
+    "All five Settings category headings and associated hero art fit the compact header cream interior at360/430; title and first row do not collide.",
+    "Comfort UI Scale, Graphics V-Sync, and Account privacy/support rows remain within the illustrated card above footer; typography and interactive affordances readable.",
+    "Corrected labels sit within opaque cream interiors; no new material clipping or collision in the13 focused originals."
+  ],
+  "unchanged_acceptance_carried_forward": [
+    "Feedback360/430",
+    "Credits360/430",
+    "Signin360/430"
+  ],
+  "review_limits": [
+    "Reference-only acceptance, not runtime or physical-device acceptance.",
+    "Settings specimens intentionally simplify unchanged row/hero art and widget presentation; accepted runtime screenshot and shipped controls remain authoritative.",
+    "Parent native-r2 checks and final reference/runtime comparison remain pending.",
+    "Only the13 correction-relevant originals re-viewed;6 accepted unaffected originals not redundantly re-reviewed."
+  ],
+  "receipt_sha256": "0d30840394f7f0be666142bdff573368ad97a3c34a7db39a9cc1317b5e070339",
+  "prior_review": {
+    "schema": 1,
+    "assignment": "WW-20261023-UI-UTILITY-REFERENCE-REVIEW-r1",
+    "status": "corrections_required",
+    "reviewed_count": 21,
+    "views": [
+      {
+        "route": "settings_accessibility",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-360.png",
+        "sha256": "57fba20415de5cd0a576848f1aee2fcfb32f840ecff3e3a65cf252afe03fae9c",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_accessibility",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_accessibility-430.png",
+        "sha256": "7a3b6ef79137111e9f61cf484428e232497eb86dd0398dfc640444a33388fbad",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_gameplay",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-360.png",
+        "sha256": "d8dfeb789563953924fc2b8e019b38b59578a4296dc6e97ef8d08b5d837d853e",
+        "inspected_native": true,
+        "issues": [
+          "R2",
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_gameplay",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_gameplay-430.png",
+        "sha256": "636830fb28bc10a881f619aec76668d3925afeaa1cc0221d9c6e62245fe7c53e",
+        "inspected_native": true,
+        "issues": [
+          "R2",
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_audio",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-360.png",
+        "sha256": "1899bda4b4998f880e926b7dff53998418588375dc4cc6819dcf45e17dbba8b0",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_audio",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_audio-430.png",
+        "sha256": "3531c7a18b5d74f979d015106a9aef5209c0e5d420a34dfe732422a0ca7ea299",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_display",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_display-360.png",
+        "sha256": "5de50b2794046d1a3847a45b996acd8b9bfa7a2335ead7eb0fddd28d2e198c7d",
+        "inspected_native": true,
+        "issues": [
+          "R1",
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_display",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_display-430.png",
+        "sha256": "55f0ff39c6a4fd5ab6f68865925cf9fe421bef0f4907f448c3e31f0431fbfe63",
+        "inspected_native": true,
+        "issues": [
+          "R1",
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_online",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_online-360.png",
+        "sha256": "ab69f2c488585e8af8429bc631900728b593a3da48f32df8e898b7873f415ab5",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "settings_online",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/settings_online-430.png",
+        "sha256": "43432b8c1845a42cff6440ed536628f0099e5f17a05f3d240c396835fd4a3dc9",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "controls",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/controls-360.png",
+        "sha256": "d1df370eb30d6e9d51843f056f39d642519c5214c8d16942c1d335890575e7df",
+        "inspected_native": true,
+        "issues": [
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "route": "controls",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/controls-430.png",
+        "sha256": "8f3ab92c5639a7b9142af4dc9ba580711b2c958fe23c5bdf54c815b6ece98704",
+        "inspected_native": true,
+        "issues": [
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "route": "account_name",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/account_name-360.png",
+        "sha256": "6e59482bac14d6dff7772e8e8d73de4b13f51d1e1807bee60ec65e84b9142a7e",
+        "inspected_native": true,
+        "issues": [
+          "R3"
+        ]
+      },
+      {
+        "route": "account_name",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/account_name-430.png",
+        "sha256": "be31ca36e892378e3f79ebfe1c5763fe6b7fe82dd6e8cc1fe250717a4a4f18a6",
+        "inspected_native": true,
+        "issues": [
+          "R3"
+        ]
+      },
+      {
+        "route": "signin",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/signin-360.png",
+        "sha256": "9463f1b8f5a8633695022293609ad1f9c5d298f0dbba719407ecdf1c983e8096",
+        "inspected_native": true,
+        "issues": []
+      },
+      {
+        "route": "signin",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/signin-430.png",
+        "sha256": "88bcc0e4fab5acde9ee84d993b49413aaafe97c3bfdf6b2eae5c49a7a6e3ff43",
+        "inspected_native": true,
+        "issues": []
+      },
+      {
+        "route": "feedback",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/feedback-360.png",
+        "sha256": "25d99fb99405ba6d9b6ea7842afdcd797163c2c1b6fabe55210f28512c07c302",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "feedback",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/feedback-430.png",
+        "sha256": "7b6409d2a0c89f3d676d0259d4a66ef149215b21902573ccb2b4745421be9b2c",
+        "inspected_native": true,
+        "issues": [
+          "R5"
+        ]
+      },
+      {
+        "route": "credits",
+        "width": 360,
+        "path": "qa_shots/design-system-rollout-20261023/references/credits-360.png",
+        "sha256": "807c3ff83dc8c51b964bbcda19dd0e49cb96cd3dfccb74ea4fdb3325b40f494d",
+        "inspected_native": true,
+        "issues": []
+      },
+      {
+        "route": "credits",
+        "width": 430,
+        "path": "qa_shots/design-system-rollout-20261023/references/credits-430.png",
+        "sha256": "7ff57e910bb5d9591efce65244e94656e9b30b18beb1e19d1ffcbe60e2225f0c",
+        "inspected_native": true,
+        "issues": []
+      },
+      {
+        "route": "controls",
+        "width": 1280,
+        "path": "qa_shots/design-system-rollout-20261023/references/controls-desktop-1280x720.png",
+        "sha256": "83635f2446a3da0a4b27791f1b8e30f8411962199ed7a48b3424a0565fa112e4",
+        "inspected_native": true,
+        "issues": [
+          "R4",
+          "R5"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "id": "R1",
+        "severity": "correction_required",
+        "routes": [
+          "settings_display"
+        ],
+        "issue": "Graphics rows show only selected HIGH/4x/UNCAPPED values; all alternate choice segments are missing.",
+        "fix": "Retain actual visible option groups and selection affordances; do not turn controls into report values."
+      },
+      {
+        "id": "R2",
+        "severity": "correction_required",
+        "routes": [
+          "settings_gameplay"
+        ],
+        "issue": "Key & Gamepad Bindings action is absent; deadzone20% has no slider; Auto lacks dropdown affordance.",
+        "fix": "Retain actual navigation action and interactive slider/dropdown controls at both widths."
+      },
+      {
+        "id": "R3",
+        "severity": "correction_required",
+        "routes": [
+          "account_name"
+        ],
+        "issue": "Reference status claims apostrophe is allowed. Runtime validation excludes apostrophe.",
+        "fix": "Use exact supported status: 2\u201320 letters, numbers, spaces, . _ or -."
+      },
+      {
+        "id": "R4",
+        "severity": "correction_required",
+        "routes": [
+          "controls"
+        ],
+        "issue": "Phone omits Keyboard / Gamepad switch; desktop removes gamepad bindings, Reset, Touch Controls switch, Back to Settings and keycap affordances.",
+        "fix": "Keep working controls composition and all actions; alternatively label desktop as copy-only specimen and use accepted actual screenshot for full-screen layout target."
+      },
+      {
+        "id": "R5",
+        "severity": "scope_clarification",
+        "routes": [
+          "settings_accessibility",
+          "settings_gameplay",
+          "settings_audio",
+          "settings_display",
+          "settings_online",
+          "controls",
+          "feedback"
+        ],
+        "issue": "Targets simplify or omit existing category/row/action icons and Settings hero/account avatar. Native implementation preserves these assets.",
+        "fix": "Label simplified art as typography/control specimens, not full-page pixel-parity targets; preserve actual screenshots for full-page comparison, or retain shipped art in target. No new art required."
+      }
+    ],
+    "positive_findings": [
+      "Corrected Feedback heading lies well inside opaque cream panel in both widths; all field/disclosure text readable and within panel.",
+      "Credits body is readable, real copy sits within parchment; scrollbar honestly indicates continuation rather than hiding omitted attribution.",
+      "Signin body and actions readable and cleanly separated; avatar does not collide with title.",
+      "Comfort options/toggles and Sound sliders now recognizably interactive; copy contained in cream rows.",
+      "No additional material text/art-interior overflow observed in current21 images."
+    ],
+    "review_limits": [
+      "Code-native reference targets only; not native runtime acceptance.",
+      "References contain simplified art as notedR5; do not infer exact pixel matching.",
+      "Native correction r2 assigned after review because actual tests found Settings and Signin geometry gaps; these target images do not close those failures."
+    ],
+    "messages_sent": "Concrete R1/R2/R3/R4 and R5 clarification sent to ui_refs; root informed.",
+    "writes": "Only this review JSON; no source, assets, reference images, browser, engine or tests touched during review."
+  },
+  "writes": "Only this review JSON; no runtime/reference edits, engines, tests, browser or captures."
+}

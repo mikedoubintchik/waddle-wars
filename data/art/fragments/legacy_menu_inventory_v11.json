@@ -1763,7 +1763,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/account_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "6865163ec7022f621d6e9b77c7f6e324421612ab85313f2ddb00a60226937a8d",
       "source_export_id": "legacy_source_menu_account_background_portrait_v1"
@@ -1777,7 +1777,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/account_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "788e81ff84d82b3c9cb18083e7f9096fb4585073272667f3e7cf02b16d4916b6",
       "source_export_id": "legacy_source_menu_account_title_v1"
@@ -1833,7 +1833,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/achievements_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "b6283aa442331d05175856866ae06665a3ee2920448956d793362009dc6cb5d4",
       "source_export_id": "legacy_source_menu_achievements_background_portrait_v1"
@@ -1847,7 +1847,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/achievements_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "d238459fdc29150374a9d97b4eb1602e470cdb525024eba5e2d48059f966a882",
       "source_export_id": "legacy_source_menu_achievements_title_v1"
@@ -1875,7 +1875,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/adelie_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "6ba733b6ed7c1dd68c025dc4311fafacadc60b079e68e7ed858b37efd4d01635",
       "source_export_id": "legacy_source_menu_adelie_portrait_v1"
@@ -1915,7 +1915,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/base_camp_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "347ef2f875288473f84f86630b73462ecc3f3d491d3e0201145c5c16fff8693b",
       "source_export_id": "legacy_source_menu_base_camp_background_portrait_v1"
@@ -1929,7 +1929,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/base_camp_desktop_background_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "1433965270c5692040be0cd53b3fefde72f4a6f303869e855fe29d18cd98540f",
       "source_export_id": "legacy_source_menu_base_camp_desktop_background_v2"
@@ -1943,7 +1943,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/base_camp_sign_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "676c42f39a3634f215333f30620b0ee0250aa5233b7306438c7d534d405dc423",
       "source_export_id": "legacy_source_menu_base_camp_sign_v1"
@@ -1971,7 +1971,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/base_guest_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "1e1a8002552a15b074be842dccae34ad42f37f4962362a13eb2900151cbd18bb",
       "source_export_id": "legacy_source_menu_base_guest_icon_exact_v1"
@@ -2041,7 +2041,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/chinstrap_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "707525c5e0ecb2cddf98b5475c5c51a9ff83c73a69d5d1c2dc5d73ad23d164e7",
       "source_export_id": "legacy_source_menu_chinstrap_portrait_v1"
@@ -2055,7 +2055,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/controls_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "3b14eab4f76ab7ebd3491a550cbd97d914a1a6537f62848ca5bdf1a710730b82",
       "source_export_id": "legacy_source_menu_controls_title_v1"
@@ -2097,7 +2097,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/credits_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "8efb37bd60a58e5198a76d4cea050323d91674deea2de956a80ce40e947b6b4c",
       "source_export_id": "legacy_source_menu_credits_background_portrait_v1"
@@ -2125,7 +2125,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/emperor_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "2df4ad7678518de0bfd67bc0bdaa44ef028fbb3026ecc37b19df12b95e0ac08a",
       "source_export_id": "legacy_source_menu_emperor_portrait_v1"
@@ -2153,7 +2153,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/gentoo_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "862c6b1054df0e15849213cf8246226980bff03b4d3ecf335fbe1d67d942a42b",
       "source_export_id": "legacy_source_menu_gentoo_portrait_v1"
@@ -2167,7 +2167,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_background_landscape_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "59ddc041e5ae3fba33449db0eb598a0689fc90dd4cfc1b1535b5ffc6d08840a4",
       "source_export_id": "legacy_source_menu_home_background_landscape_v1"
@@ -2181,7 +2181,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "34c2e3ddbe1817549bffdb1b5f136c19c08b4f04056ac5ddffba0bbff6408940",
       "source_export_id": "legacy_source_menu_home_background_portrait_v1"
@@ -2195,7 +2195,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_fish_symbol_clean_v2.png",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "938243c3f849a31c5e391fbeaa92e24d2c0c28ffeb5531d2dc83ef73dbf64fd5",
       "source_export_id": "legacy_source_menu_home_fish_symbol_clean_v2"
@@ -2223,7 +2223,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_logo_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "45db2027b2f830f70a848b1ce3cd77f788c9065986999012418e9fde8287175f",
       "source_export_id": "legacy_source_menu_home_logo_v1"
@@ -2237,7 +2237,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_missions_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "79b30f6d54150c7523253399a40cf007d37ad34a359de63445727c679f6fc5da",
       "source_export_id": "legacy_source_menu_home_missions_icon_exact_v1"
@@ -2251,7 +2251,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_more_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "0a44fe06e18c778f4688b268f15f0751d466a508327dfabbc5355cfab87c26b9",
       "source_export_id": "legacy_source_menu_home_more_icon_exact_v1"
@@ -2265,7 +2265,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_penguins_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "3eaf140e37901a36cf901143c78a08c46145a7da943c54dd2b9bee1ce7ea99ca",
       "source_export_id": "legacy_source_menu_home_penguins_icon_exact_v1"
@@ -2279,7 +2279,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_profile_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "e99ca74ef6df57f06b485bc9537cf0e9b09b9744baa7e070aef3e98510e89c47",
       "source_export_id": "legacy_source_menu_home_profile_icon_exact_v1"
@@ -2293,7 +2293,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/home_run_button_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "e95c7f615c08b8b381616fa38d285c542fdcc3156999e44a58907bc12e07eea4",
       "source_export_id": "legacy_source_menu_home_run_button_exact_v1"
@@ -2349,7 +2349,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/king_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "3b7f7d78167f131276dca74dfb1029d203f09bcc7f6e11977c26541867e6156e",
       "source_export_id": "legacy_source_menu_king_portrait_v1"
@@ -2363,7 +2363,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/leaderboard_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "666429acfbf533e1c473e079a381db1f7a6991ec9a995cbcbc6ecd2569025721",
       "source_export_id": "legacy_source_menu_leaderboard_background_portrait_v1"
@@ -2377,7 +2377,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/leaderboard_desktop_background_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "5f37af76dd911b1817b790c63df171809ecbf4893dd94e3ba870fe0f2fcead54",
       "source_export_id": "legacy_source_menu_leaderboard_desktop_background_v2"
@@ -2391,7 +2391,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/leaderboard_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "765c7727ed9c8c7fd73242b977e5aad3757f5922ebe104be7745c85fc5397c6a",
       "source_export_id": "legacy_source_menu_leaderboard_title_v1"
@@ -2419,7 +2419,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/little_blue_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "5793fef2402cc062937fbe40d6a75d0088119dfcd861fae1dc83ea3282610f82",
       "source_export_id": "legacy_source_menu_little_blue_portrait_v1"
@@ -2447,7 +2447,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/macaroni_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "9aa40684363dfe55b1d2e783780a3368b409cefe53ae52aaf23698d7b9046e1d",
       "source_export_id": "legacy_source_menu_macaroni_portrait_v1"
@@ -2461,7 +2461,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/mission_fish_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "80dc71af028c19a19b1df7a036b529b31d3ad72504ac8efe97526e149c2ed9da",
       "source_export_id": "legacy_source_menu_mission_fish_icon_exact_v1"
@@ -2475,7 +2475,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/mission_flag_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "7b3de9ec2ec4b74fb77513927c3705dd00f4fbeb70b00b4cf1c9c3cd9609a426",
       "source_export_id": "legacy_source_menu_mission_flag_icon_exact_v1"
@@ -2489,7 +2489,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/mission_ice_icon_exact_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "a05cb0b834cfab7ddef31b32a66ad9c04996485e99feb4e49809933e43dae007",
       "source_export_id": "legacy_source_menu_mission_ice_icon_exact_v1"
@@ -2517,7 +2517,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/missions_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "c7ea856ec0287c207c62e274135d8069ff7a3c38e25583502f859fc8c808f970",
       "source_export_id": "legacy_source_menu_missions_title_v1"
@@ -2531,7 +2531,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/penguins_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "eb79b1f04418e9e1255ebcdeba58c77d8ebbd25e8c47eb70b3fc50e064cc1632",
       "source_export_id": "legacy_source_menu_penguins_background_portrait_v1"
@@ -2545,7 +2545,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/penguins_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "b482ae08bffc9b75df4bcc86b3bc8642670a88b8aae34e52e570af6d54cd5ed8",
       "source_export_id": "legacy_source_menu_penguins_title_v1"
@@ -2615,7 +2615,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/rockhopper_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "8e2f31f1c5e67ae664b02164154eb02b4eadbcebb61af70b6a2f5ad7119d9bdb",
       "source_export_id": "legacy_source_menu_rockhopper_portrait_v1"
@@ -2629,7 +2629,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/runner_complete_wordmark_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "281636fc059ce47cc52ea36bb4275b0f0157181297226f8c3f3a0d1ed9753163",
       "source_export_id": "legacy_source_menu_runner_complete_wordmark_v2"
@@ -2671,7 +2671,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/settings_category_icons_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "f4a400a179b5d9f9e53065498145ab0ff9f17f97b77f60daa75e370b318a16b1",
       "source_export_id": "legacy_source_menu_settings_category_icons_v1"
@@ -2685,7 +2685,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/settings_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "cac9b13138c718510a984b4d279a1c2b21b3182e6757d2bf40d40dc72df325e8",
       "source_export_id": "legacy_source_menu_settings_title_v1"
@@ -2699,7 +2699,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/shop_aurora_bundle_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "56540e0bf8cb86303bafe636e376ee94990cbc28d6e287047415260773b4a976",
       "source_export_id": "legacy_source_menu_shop_bundle_triptych_v1"
@@ -2713,7 +2713,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/shop_background_portrait_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "ce10781708f73756c934768a969d6f667d8b99294a98bb5c9fe82aa19d911299",
       "source_export_id": "legacy_source_menu_shop_background_portrait_v1"
@@ -2727,7 +2727,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/shop_cozy_bundle_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "93e6365e8069dbe1dd9cc3d56dfc6a73ddfae0e63df899f55a6b0f0b0370524b",
       "source_export_id": "legacy_source_menu_shop_bundle_triptych_v1"
@@ -2741,7 +2741,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/shop_research_bundle_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "d385d32f7f0a542381dd1a9b038587cfc697ad62de4589d49fbb0656d3231b01",
       "source_export_id": "legacy_source_menu_shop_bundle_triptych_v1"
@@ -2755,7 +2755,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/shop_title_v1.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "df06fbd8b0de6e86a27d2d48c22eccf533645f853951f51cb252a622ee94662d",
       "source_export_id": "legacy_source_menu_shop_title_v1"
@@ -2783,7 +2783,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/wardrobe_sprite_atlas_v1.png",
-      "production_ready": false,
+      "production_ready": true,
       "sampling_policy": "screen_space_no_mipmaps",
       "sha256": "5c6b6e1e5f9154859ad27aad702ad633b6a30a3a529d4699351dd21e6d145140",
       "source_export_id": "legacy_source_menu_wardrobe_sprite_atlas_v1"

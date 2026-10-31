@@ -48,10 +48,21 @@ func _run() -> void:
 			check(left != null and right != null and left.mesh == right.mesh, id + ": two reference scarf ends share mesh")
 			if id == "scarf_rainbow":
 				var collar := visual.find_child("ScarfCollar", true, false) as MeshInstance3D
-				var tail_texture := (left.material_override as StandardMaterial3D).albedo_texture as GradientTexture2D
-				var neck_texture := (collar.material_override as StandardMaterial3D).albedo_texture as GradientTexture2D
-				check(tail_texture.gradient.get_point_count() == 6 and neck_texture.gradient.colors == tail_texture.gradient.colors, "rainbow scarf keeps all six reference colors on collar and both ends")
-				check(tail_texture.fill_to == Vector2.DOWN and neck_texture.fill_to == Vector2.RIGHT, "scarf bands follow tail and collar UV directions")
+				var tail_texture := (left.material_override as StandardMaterial3D).albedo_texture
+				var neck_texture := (collar.material_override as StandardMaterial3D).albedo_texture
+				check(tail_texture != null and neck_texture != null, "rainbow scarf has reference fabric on collar and both ends")
+				if tail_texture != null and neck_texture != null:
+					var tail_image := tail_texture.get_image()
+					var neck_image := neck_texture.get_image()
+					check(tail_image != null and neck_image != null, "rainbow fabric pixels decode")
+					if tail_image != null and neck_image != null:
+						var palette := [Color("eb4447"), Color("f49334"), Color("f6cc45"), Color("60ad63"), Color("4d8bd2"), Color("9363bc")]
+						for band: int in palette.size():
+							var fraction := (float(band) + 0.5) / palette.size()
+							var tail_pixel := tail_image.get_pixel(tail_image.get_width() / 2, int(fraction * tail_image.get_height()))
+							var neck_pixel := neck_image.get_pixel(int(fraction * neck_image.get_width()), neck_image.get_height() / 2)
+							check(_fabric_color_matches(tail_pixel, palette[band]), "rainbow tail reference color %d follows vertical UV direction" % band)
+							check(_fabric_color_matches(neck_pixel, palette[band]), "rainbow collar reference color %d follows horizontal UV direction" % band)
 		visual.free()
 	var passed := checks.filter(func(row: Dictionary) -> bool: return row.passed).size()
 	var output := ""
@@ -67,3 +78,8 @@ func _run() -> void:
 func check(passed: bool, description: String) -> void:
 	checks.append({"passed": passed, "description": description})
 	if not passed: push_error(description)
+
+func _fabric_color_matches(actual: Color, reference: Color) -> bool:
+	# Woven shading varies brightness by at most 3%; allow 8-bit quantization.
+	return actual.a > 0.99 and absf(actual.r - reference.r) < 0.04 \
+		and absf(actual.g - reference.g) < 0.04 and absf(actual.b - reference.b) < 0.04

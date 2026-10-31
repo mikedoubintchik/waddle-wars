@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-ANALYTICS-LOW-SPACE",
+  "revision": "r1",
+  "status": "stopped_threshold_already_satisfied",
+  "checked_utc": "2026-10-24T20:24:03.484401+00:00",
+  "authorized_scope": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel",
+  "threshold_bytes": 15000000000,
+  "free_on_first_measurement_bytes": 15668326400,
+  "free_at_receipt_bytes": 15586418688,
+  "retired_count": 0,
+  "retired_logical_bytes": 0,
+  "observed_scope_inventory": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-small-touch-targets",
+      "files": 2024,
+      "logical_bytes": 405677995
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export",
+      "files": 2024,
+      "logical_bytes": 405674674
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-funnel/export-final",
+      "files": 3668,
+      "logical_bytes": 628283481
+    }
+  ],
+  "reason": "First measurement already exceeded owner 15 GB threshold. Stopped after scoped directory inventory; no source/cache eligibility verification or deletion needed. Increase since prior receipt is external to this assignment and not credited to cleanup.",
+  "preserved": "All source, settings, logs, receipts, cache and export artifacts retained unchanged.",
+  "actions": {
+    "other_worktrees_scanned": false,
+    "devices_or_archives_scanned": false,
+    "engine_browser_or_tests": false,
+    "deleted_paths": []
+  },
+  "next_step": "No low-space unblock remains at this measurement; resume product work."
+}

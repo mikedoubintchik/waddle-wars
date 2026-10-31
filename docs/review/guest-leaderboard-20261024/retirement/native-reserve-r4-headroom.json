@@ -1,0 +1,59 @@
+{
+  "assignment": "WW-GUEST-NATIVE-RESERVE-r4-headroom",
+  "prior_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/native-reserve-r4-npm.json",
+  "prior_receipt_sha256": "386fdd9c3f1a6103e190737ae66d12c3ece990147c90965331f95ceffdf81eeb",
+  "scope": "Only remaining exact content paths in prior public-cache proof; no fresh inventory",
+  "before_free_bytes": 10830565376,
+  "eligible": [
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/47/37/86f49bb96da83606fd7f97095526f044deae93b57b247592cb0b27e0e69b7e1cbcfd06a94808eecb64ced51cd4d39ffe4f4611c50528e4e65738726b1c3d",
+      "identity": {
+        "device": 16777234,
+        "inode": 257688296,
+        "bytes": 3452138,
+        "mtime_ns": 1792878952979110700,
+        "ctime_ns": 1792878952982909519
+      },
+      "urls": [
+        "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.32.0.tgz"
+      ],
+      "sha512": "473786f49bb96da83606fd7f97095526f044deae93b57b247592cb0b27e0e69b7e1cbcfd06a94808eecb64ced51cd4d39ffe4f4611c50528e4e65738726b1c3d"
+    },
+    {
+      "path": "/Users/ninja/.npm/_cacache/content-v2/sha512/18/7d/47b34f444466864661dbb46805e45a3d9c07cddf4adb78ece7149ffbf546970fd5a75e16855f418e9ac2f00282c83c65fe8ee599ca96b4ce49f88a577ff8",
+      "identity": {
+        "device": 16777234,
+        "inode": 256191945,
+        "bytes": 3362932,
+        "mtime_ns": 1792787925225938781,
+        "ctime_ns": 1792787925228588712
+      },
+      "urls": [
+        "https://registry.npmjs.org/@cloudflare%2funenv-preset"
+      ],
+      "sha512": "187d47b34f444466864661dbb46805e45a3d9c07cddf4adb78ece7149ffbf546970fd5a75e16855f418e9ac2f00282c83c65fe8ee599ca96b4ce49f88a577ff8"
+    }
+  ],
+  "public_checks": [
+    {
+      "url": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.32.0.tgz",
+      "anonymous_public_registry_accessible": true
+    },
+    {
+      "url": "https://registry.npmjs.org/@cloudflare%2funenv-preset",
+      "anonymous_public_registry_accessible": true
+    }
+  ],
+  "no_active_cache_consumers": true,
+  "removed": [
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/47/37/86f49bb96da83606fd7f97095526f044deae93b57b247592cb0b27e0e69b7e1cbcfd06a94808eecb64ced51cd4d39ffe4f4611c50528e4e65738726b1c3d",
+    "/Users/ninja/.npm/_cacache/content-v2/sha512/18/7d/47b34f444466864661dbb46805e45a3d9c07cddf4adb78ece7149ffbf546970fd5a75e16855f418e9ac2f00282c83c65fe8ee599ca96b4ce49f88a577ff8"
+  ],
+  "status": "one_bounded_preverified_remainder_pass_complete",
+  "after_free_bytes": 10837336064,
+  "completed_utc": "2026-10-25T04:52:21Z",
+  "actual_free_gain_bytes": 6770688,
+  "android_reserve_headroom_bytes": 99917824,
+  "removed_logical_bytes": 6815070,
+  "no_further_cleanup_loop": true
+}

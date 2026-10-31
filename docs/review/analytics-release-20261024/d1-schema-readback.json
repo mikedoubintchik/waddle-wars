@@ -1,0 +1,56 @@
+[
+  {
+    "results": [
+      {
+        "name": "analytics_commerce",
+        "sql": "CREATE TABLE analytics_commerce (\n event_id TEXT PRIMARY KEY,\n received_at TEXT NOT NULL,\n outcome TEXT NOT NULL CHECK(outcome IN ('purchase_verified','refund')),\n provider TEXT NOT NULL CHECK(provider IN ('apple','google','stripe','revenuecat_apple','revenuecat_google','revenuecat_web')),\n product TEXT NOT NULL,\n amount_minor INTEGER CHECK(amount_minor >= 0),\n currency TEXT,\n platform TEXT NOT NULL CHECK(platform IN ('ios','android','web')),\n build TEXT NOT NULL,\n CHECK ((amount_minor IS NULL AND currency IS NULL) OR (amount_minor IS NOT NULL AND currency IS NOT NULL))\n)"
+      },
+      {
+        "name": "analytics_commerce_date",
+        "sql": "CREATE INDEX analytics_commerce_date ON analytics_commerce(received_at)"
+      },
+      {
+        "name": "analytics_events",
+        "sql": "CREATE TABLE analytics_events (\n event_id TEXT PRIMARY KEY,\n received_at TEXT NOT NULL,\n event TEXT NOT NULL,\n session_id TEXT NOT NULL,\n install_id TEXT,\n consent TEXT NOT NULL CHECK(consent IN ('anonymous','retention')),\n platform TEXT NOT NULL CHECK(platform IN ('web','ios','android')),\n build TEXT NOT NULL,\n environment TEXT NOT NULL CHECK(environment = 'production'),\n run_id TEXT, mode TEXT, source TEXT, medium TEXT, campaign TEXT, placement TEXT, destination TEXT,\n duration_ms INTEGER, distance REAL, score INTEGER, fish INTEGER, reason TEXT, code TEXT, product TEXT,\n CHECK ((consent = 'retention' AND install_id IS NOT NULL) OR (consent = 'anonymous' AND install_id IS NULL))\n)"
+      },
+      {
+        "name": "analytics_events_cohort",
+        "sql": "CREATE INDEX analytics_events_cohort ON analytics_events(install_id, received_at) WHERE install_id IS NOT NULL"
+      },
+      {
+        "name": "analytics_events_date",
+        "sql": "CREATE INDEX analytics_events_date ON analytics_events(received_at)"
+      },
+      {
+        "name": "analytics_events_session",
+        "sql": "CREATE INDEX analytics_events_session ON analytics_events(session_id, event)"
+      },
+      {
+        "name": "analytics_installations",
+        "sql": "CREATE TABLE analytics_installations (\n platform TEXT NOT NULL CHECK(platform IN ('web','ios','android')),\n install_id TEXT NOT NULL,\n first_seen TEXT NOT NULL,\n last_seen TEXT NOT NULL,\n PRIMARY KEY (platform, install_id)\n)"
+      },
+      {
+        "name": "analytics_installations_last_seen",
+        "sql": "CREATE INDEX analytics_installations_last_seen ON analytics_installations(last_seen)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "MIA",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.481
+      },
+      "duration": 0.481,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 57344,
+      "rows_read": 20,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

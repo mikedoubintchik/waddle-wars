@@ -28,8 +28,8 @@ func _ready() -> void:
 	LeaderboardClient.set_process(false)
 	SaveManager.data = SaveManager.default_save()
 	SettingsManager.settings["accessibility"]["reduced_flashing"] = true
-	for shape: Vector2i in [Vector2i(800,1422), Vector2i(941,1672), Vector2i(1920,1080), Vector2i(1672,941)]:
-		GameConfig.force_touch = shape.y > shape.x or shape == Vector2i(1672,941)
+	for shape: Vector2i in [Vector2i(800,1422), Vector2i(800,1733), Vector2i(941,1672), Vector2i(1920,1080), Vector2i(1672,941), Vector2i(1422,993)]:
+		GameConfig.force_touch = shape.y > shape.x or shape in [Vector2i(1672,941), Vector2i(1422,993)]
 		LayoutProfile.forced_insets = Vector4.ONE * (24.0 if GameConfig.force_touch else 0.0)
 		var viewport := SubViewport.new()
 		viewport.size = shape
@@ -65,8 +65,41 @@ func _ready() -> void:
 			check(Rect2(Vector2.ZERO,Vector2(shape)).encloses(shop._currency_cap.get_global_rect()), "header balance badge stays on screen")
 			for icon: TextureRect in summary.find_children("BundleItem_*", "TextureRect", true, false):
 				check(not icon.accessibility_name.is_empty() and icon.accessibility_name == icon.tooltip_text, "bundle item retains accessible identity without redundant desktop caption")
+			if shape.y > shape.x:
+				var contents := summary.find_child("BundleContents", true, false) as Label
+				var detail_balance := summary.find_child("ShopFishBalance", true, false) as Label
+				var output_scale := 360.0 / float(shape.x)
+				var price_plate := summary.find_child("BundleFishPricePlate", true, false) as Control
+				check(contents.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+					and detail_balance.get_theme_font("font") == ExpeditionMenuStyle.display_font(),
+					"compact bundle inclusions and balance use shared support type")
+				print("[shop-reference] balance shape=%s font_css=%s lines=%s/%s label=%s plate=%s" %
+					[shape, detail_balance.get_theme_font_size("font_size") * output_scale,
+					detail_balance.get_visible_line_count(), detail_balance.get_line_count(),
+					detail_balance.get_global_rect(), price_plate.get_global_rect()])
+				check(contents.is_visible_in_tree()
+					and contents.get_theme_font_size("font_size") * output_scale >= 16.0
+					and contents.get_visible_line_count() == contents.get_line_count()
+					and contents.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING
+					and summary.get_global_rect().grow(-8).encloses(contents.get_global_rect()),
+					"phone bundle inclusions are full readable multiline text inside the card")
+				check(detail_balance != null and detail_balance.is_visible_in_tree()
+					and detail_balance.get_theme_font_size("font_size") * output_scale >= 16.0
+					and detail_balance.get_visible_line_count() == detail_balance.get_line_count()
+					and price_plate.get_global_rect().grow(-4).encloses(detail_balance.get_global_rect()),
+					"phone available fish balance stays readable and inside its price plate")
+				check(contents.get_theme_color("font_shadow_color").a == 0.0
+					and detail_balance.get_theme_color("font_shadow_color").a == 0.0,
+					"compact shop support keeps unshadowed display lettering")
 			for caption: Label in shop.find_children("BundleName", "Label", true, false):
-				check(caption.get_line_count() == 1 and caption.get_global_rect().end.x <= shape.x, "complete one-line catalog caption")
+				var selector := caption.get_parent().get_parent() as Control
+				check(caption.get_line_count() <= 2
+					and caption.get_visible_line_count() == caption.get_line_count()
+					and caption.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING
+					and caption.get_theme_font_size("font_size") >= (28 if shape.y > shape.x else 21)
+					and selector.get_global_rect().grow(1.0).encloses(caption.get_global_rect())
+					and caption.get_global_rect().end.x <= shape.x,
+					"complete readable catalog caption in reserved two-line band")
 
 			web_store.authenticated = true
 			web_store.store_available = true
@@ -100,6 +133,21 @@ func _ready() -> void:
 			web_store.purchases = 0
 			web_store.checkout_opens = 0
 			scroll.scroll_vertical = 0
+		# Keep the real Back -> Shop._close handler and hit testing, but stop the
+		# routed host from navigating the fixture's unrelated root viewport.
+		for connection: Dictionary in shop.closed.get_connections():
+			shop.closed.disconnect(connection["callable"])
+		var closed := [0]
+		shop.closed.connect(func() -> void: closed[0] += 1)
+		for frame: int in 3: await get_tree().process_frame
+		var back := shop.find_child("Back", true, false) as Button
+		if shape == Vector2i(1422,993):
+			var art_stage := shop.find_child("ExpeditionArtStage", true, false) as Control
+			var body := art_stage.get_parent() as Control
+			check(body.get_global_rect().has_point(back.get_global_rect().get_center()),
+				"native safe-area Back center overlaps later layout body")
+		await click(viewport, back)
+		check(closed[0] == 1, "real Back pointer closes Shop once at %s" % shape)
 		viewport.free()
 		web_store.free()
 	LayoutProfile.forced_insets = Vector4(-1,-1,-1,-1)

@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_DELIVERY_PENDING_WEBKIT_AND_ARCHIVE_PUBLICATION",
+  "verified_utc": "2026-10-14T00:55:36.904874+00:00",
+  "scope": "Small durable evidence summary only. Existing original media, full receipts and failure history remain unchanged. This file is not archive CURRENT, a publication receipt, a complete CI gate or final task acceptance.",
+  "android": {
+    "status": "PASS_SCOPED_NATIVE_TEST_STORE_AND_REVIEWED_OUTFIT_GAMEPLAY",
+    "receipt": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/android/outfit-v3/manual-final-e2e-review.json",
+      "sha256": "a21ceee071166368c156997139a7ab7a3febfa1e4cc1935ca929076d39ad32f9",
+      "bytes": 17433
+    },
+    "package": "com.blubberandbyte.waddlewars.revenuecatdev",
+    "apk_sha256": "c5f6dbcfcc3edba537e1fb94270f0c098efaf19384f1fe5f88b5d8332ed2fee1",
+    "apk_bytes": 537017354,
+    "artifact_binding_reverified": true,
+    "verified_behavior": [
+      "Actual RevenueCat native Test Store product popup for Research Crew at$3.99.",
+      "Cancel and failed purchase retain unowned state; successful purchase reconciles Research ownership.",
+      "Explicit current-account paid-cache clear followed by actual in-game Restore reestablishes Cozy+Research;172fish and1earned cosmetic preserved through billing checks.",
+      "Actual reviewed 3D Emperor with attached Research gear in run,jump,slide; normal Pause page; debug panel hidden during gameplay.",
+      "Authoritative provider readback:A retains all3 packs;B adds Research only and retains Cozy;Aurora remains unownedB at this checkpoint."
+    ],
+    "provider_after": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/provider/after-android-outfit-v3.json",
+      "sha256": "6992f67e7a98532ed4a74be0caca488e3e6f9656875ec4c8b46cc7fe8d95e409",
+      "bytes": 3779
+    },
+    "evidence_limits": [
+      "Test Store sandbox/no charges; not Google Play payment UI or production billing.",
+      "15 original PNGs and8 extracted video frames reviewed.19.999s recording contains Results,gameplay and Pause; no continuous20s movement or performance claim.",
+      "Original22-live-motion.png and23-paused.png both show Results;28-pause.png is actual Pause.",
+      "Static menu illustrations are separate from actual reviewed 3D gameplay.",
+      "A completed run then banked16fish,172\u2192188; unchanged-fish claim applies only to billing/Restore."
+    ]
+  },
+  "ios_native": {
+    "status": "COLD_START_FAILED",
+    "receipt": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/ios/native-ingame-e2e-receipt.json",
+      "sha256": "ea4e58e53d23b463126f2e784e2e87ebad152f06ef17272df25b37979acb0f65",
+      "bytes": 5198
+    },
+    "result": "Native Godot software-OpenGL simulator cold startup timed out303.116s even with isolated0.5x3D/300s profile. One normal same-process Retry reached purchased-outfit movement,Pause and Restore.",
+    "limits": [
+      "Failure is not resolved by Android success or a WebKit preview.",
+      "Simulator accommodation does not establish physical-iOS graphics/performance,Apple payment-sheet or StoreKit sandbox acceptance.",
+      "Older purchase,Restore,account separation and Retry evidence retained with their own artifact bindings."
+    ]
+  },
+  "ios_webkit": {
+    "status": "PENDING_FINAL_PURCHASE_RESTORE_GAMEPLAY_ACCEPTANCE",
+    "scaffold": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/manual-review-scaffold.json",
+      "sha256": "c65d730af4503ba93687a94e7a31db047c8671ee7f72f15177aa3b973f5ae42e",
+      "bytes": 10154
+    },
+    "initial_web_build": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/fresh-preview-build.json",
+      "sha256": "ac2dd4012cf75490aae8f7a3720a06bde1c5e57bfd3de188ebcc9461b51fd930",
+      "bytes": 6729
+    },
+    "host_build": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/host-build-output-v1.json",
+      "sha256": "5b8db50a884bdea912ac4b1648a36f9c68e6f272cd3588e948ff07a6e11f85c1",
+      "bytes": 1912
+    },
+    "host_bundle": "com.blubberandbyte.waddlewars.revenuecatwebdev",
+    "build_id": "1791936783628639000",
+    "coverage": "iOS Simulator WKWebView container using existing Godot Web export/shared CommerceClient/RevenueCat JavaScript SDK. No native Godot/Swift SDK or Apple payment-sheet claim.",
+    "observed": "Safari Shop and WK loading originals inspected. First completed run reported by coordinator; purchase/Restore/final-gameplay evidence being collected independently. No unperformed checks accepted.",
+    "shell_latest_validation": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/mobile-shell-disclosure-landscape-validation.json",
+      "sha256": "5b423589ab18cde64b10b9c920acb77662b6baaab32c2bc00e583ecf5e5036e8",
+      "bytes": 1473
+    }
+  },
+  "focused_validation": {
+    "method": "Read existing source-bound receipts/logs and recompute current hashes; no tests,builds,engines or devices started.",
+    "checks": [
+      {
+        "name": "Shared RevenueCat adapter and commerce contract",
+        "passed": 32,
+        "failed": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/native-context/android-jni-dispatch-fix.json",
+          "bytes": 3902,
+          "sha256": "7177a6eb7e00a9ddee8980baac97b2ee3acbb9e27fc53be97c786773f9661c5e"
+        },
+        "log": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/native-context/adapter-capability-test.log",
+          "sha256": "761893c1d3c5a0ecc01fcd92a894020d8dac019853f70c2a5a574010211d0d1c",
+          "bytes": 115
+        },
+        "current_source_and_test_hashes_match": true
+      },
+      {
+        "name": "Native Test Store debug context including gameplay panel visibility",
+        "passed": 32,
+        "failed": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/native-context/panel-visibility-validation.json",
+          "bytes": 1216,
+          "sha256": "a4a07ba239ed053f39d3aa3d87e8c9fe670a7e3c3d79b748ffb09d98788203d0"
+        },
+        "log": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/native-context/panel-visibility-test.log",
+          "sha256": "f34456c91b83cc00ae56b863394967947e313c9596cac9d8fa36ff7acf76a1a6",
+          "bytes": 13553
+        },
+        "current_source_and_test_hashes_match": true
+      },
+      {
+        "name": "reviewed-renderer",
+        "passed": 262,
+        "failed": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/focused-validation.json",
+          "sha256": "cf3ca4a03659a4c58ff48613d6284722a31c6815c642e670a4d2a51806317b93",
+          "bytes": 5437
+        },
+        "log": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/reviewed-renderer.log",
+          "sha256": "00e547ed1c13019bd411bee8b79324cebe280985d0dfcc46fb675fc7f29a0c22",
+          "bytes": 392
+        },
+        "current_source_and_test_hashes_match": true
+      },
+      {
+        "name": "legacy-apparel",
+        "passed": 1234,
+        "failed": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/focused-validation.json",
+          "sha256": "cf3ca4a03659a4c58ff48613d6284722a31c6815c642e670a4d2a51806317b93",
+          "bytes": 5437
+        },
+        "log": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/legacy-apparel.log",
+          "sha256": "221c3830370a79b11fb0609e7a2d40ad7fc0d9e2b330cc81b0f1f684616a319f",
+          "bytes": 129
+        },
+        "current_source_and_test_hashes_match": true
+      },
+      {
+        "name": "reviewed-variants",
+        "passed": 69,
+        "failed": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/focused-validation.json",
+          "sha256": "cf3ca4a03659a4c58ff48613d6284722a31c6815c642e670a4d2a51806317b93",
+          "bytes": 5437
+        },
+        "log": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/penguin-apparel-refinement-v3/reviewed-variants.log",
+          "sha256": "78a06805017c84e5758c2b3c9b614e0876f257ae46e6e9bdfedbd82091cecc79",
+          "bytes": 121
+        },
+        "current_source_and_test_hashes_match": true
+      },
+      {
+        "name": "Final mobile/landscape development controls",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/mobile-shell-disclosure-landscape-validation.json",
+          "sha256": "5b423589ab18cde64b10b9c920acb77662b6baaab32c2bc00e583ecf5e5036e8",
+          "bytes": 1473
+        },
+        "current_sources_match": true,
+        "test_file_hash_verified_from_previous_receipt": true,
+        "syntax_and_diff_check_exit_codes": [
+          0,
+          0
+        ],
+        "limit": "Receipt-based result; no new test execution by this reviewer."
+      },
+      {
+        "name": "RevenueCat JavaScript bridge",
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "evidence": {
+          "path": "qa_shots/revenuecat-native-ingame-20261013/ios/webkit/mobile-shell-disclosure-validation.json",
+          "sha256": "eaccdf9f0db3bc027e9042455b3786910e4c182320980baa1c25eac410136599",
+          "bytes": 3739
+        },
+        "current_bridge_and_test_sources_match": true,
+        "limit": "Unchanged bridge subset from18-test run. Controls later rerun separately; do not count18 plus8 as unique tests."
+      }
+    ],
+    "count_policy": "Individual runs/subsets only; no aggregate test total. Unit fixtures are separate from SDK/end-to-end acceptance.",
+    "older_inventory": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/native-context/final-validation-inventory.json",
+      "sha256": "d3cbeb8fcf4d911debb3df76f81970d49c5f0f05029058bde6ed8e1382edbce7",
+      "bytes": 40320
+    },
+    "older_inventory_current_scope_limit": "Old dev index/shell/controls/test-controls and native-preparer source bindings are superseded by later receipts. Earlier broad JS32 run is historical for changed shell/control scope; not presented as a current complete suite.",
+    "verified_current_critical_sources": [
+      {
+        "path": "scripts/commerce/commerce_client.gd",
+        "sha256": "6d0119999d65b20a3d155ca3bcf16b0c3587451fe935514c2b5fe6d5b3a21b94",
+        "bytes": 29393
+      },
+      {
+        "path": "scripts/commerce/revenuecat_adapter.gd",
+        "sha256": "ebba52d71e335227852df8cd485e13c0ef5c8b89db4d45acd2444bd6f6b5056c",
+        "bytes": 3231
+      },
+      {
+        "path": "tools/dev/revenuecat_native_context.gd",
+        "sha256": "a0b5c29e5ac70f8fafed348a4d96ef4993fe764c32bf6633b75c402ec72df7ec",
+        "bytes": 13259
+      },
+      {
+        "path": "scripts/characters/reviewed_runner_penguin.gd",
+        "sha256": "fefac8cb83c8157403674649708fd800059864740670cfc4149282ca0c627f87",
+        "bytes": 12499
+      },
+      {
+        "path": "scripts/characters/penguin_apparel.gd",
+        "sha256": "ba2197a9ac299128e9f002129f5f9d3edb79c369ed174a1e6d0da7962011f3d3",
+        "bytes": 23853
+      },
+      {
+        "path": "scripts/characters/penguin_visual.gd",
+        "sha256": "b8e5f97cf3c45c8154f3adbc7e4ac1fda9a93106885c8d06723f988754d86a7e",
+        "bytes": 102782
+      },
+      {
+        "path": "scripts/characters/reviewed_penguin_variants.gd",
+        "sha256": "65fceaf0840558ffeb5341a29278f77a47640a1c69e169d9c306d02433a6cdcd",
+        "bytes": 9970
+      },
+      {
+        "path": "assets/art/characters/runner_penguin_v1.glb",
+        "sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+        "bytes": 4064376
+      }
+    ]
+  },
+  "visual_gallery": {
+    "status": "LOCAL_ACCEPTED_BUILD_READY_NOT_NEW_DRIVE_CURRENT",
+    "receipt": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/gallery-iteration/final-gallery-verification.json",
+      "sha256": "cc31d63e2cc879312504c1e188dfe96e06add209bc6f4dd0f9eb7b0220e064c0",
+      "bytes": 4563
+    },
+    "manifest": {
+      "path": "qa_shots/revenuecat-native-ingame-20261013/gallery-iteration/gallery/manifest.json",
+      "sha256": "427ce31244c69a1715a338a302c96a0cdf774ec6b5b40f92d7f593652b5bed78",
+      "bytes": 560210
+    },
+    "counts": {
+      "pages": 67,
+      "views": 134,
+      "fresh": 100,
+      "retained": 34
+    },
+    "limits": [
+      "49 mobile captures record touch_points0 after cached mobile startup; narrow browser/mobile layout evidence,not current native-touch proof.",
+      "Native Android touch/gameplay evidence is separate."
+    ]
+  },
+  "archive": {
+    "status": "PENDING_NEW_DELIVERY_PUBLICATION",
+    "canonical_storage": "Google Drive",
+    "new_current_written": false,
+    "new_drive_ids_claimed": false,
+    "older_durable_archive_receipts_preserved": [
+      "docs/review/visual-archive/2026-10-13.json",
+      "docs/review/visual-archive/2026-10-13-studio-revenuecat.json"
+    ],
+    "limits": "qa_shots is an ignored working cache,not a backup. Finish byte-verified upload/readback and publish CURRENT last before cleanup/archive completion."
+  },
+  "review_actions": {
+    "new_tests": false,
+    "engine": false,
+    "device": false,
+    "browser": false,
+    "source_runtime_edits": false,
+    "remote_mutations": false,
+    "git_stage_commit_push": false,
+    "android_and_focused_existing_file_bindings_verified": 53
+  },
+  "remaining": [
+    "Finish and review WK Test Store purchase/Restore/provider/gameplay proof with final shell binding.",
+    "Preserve this delivery and all selected originals/receipts in verified Drive archive;update CURRENT only after final verification.",
+    "Retain explicit native iOS cold-start failure;do not claim overall completion."
+  ]
+}

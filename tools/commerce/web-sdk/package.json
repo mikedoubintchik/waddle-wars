@@ -1,0 +1,8 @@
+{
+  "name": "waddle-revenuecat-web-runtime",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@revenuecat/purchases-js": "1.70.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded UI WebP import experiment; source images never change.
+"""Bounded UI texture import experiment; source images never change.
 
 Prepare an isolated project from an immutable deployed PCK, import/decode it
 with Godot, compare exact decoded pixels, and publish an admitted profile.
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -20,6 +21,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SCOPES = ("assets/art/ui/wardrobe_outfits_v1", "assets/art/ui/menu")
 MIN_SSIM = 0.995
 MIN_PSNR = 35.0
+_SPEC = importlib.util.spec_from_file_location("_admitted_web_import", ROOT / "tools/release/web_import_profile.py")
+_POLICY = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_POLICY)
+PAYLOAD12_PATHS = _POLICY.PAYLOAD12_PATHS
+LEGACY_HELPER_SHA256 = "2d65b2d49d835a19c728e51f0c8f95c21066f9d7a947e006eccaf250b3ecd678"
+
 
 
 def sha(path: Path) -> str:
@@ -28,9 +35,7 @@ def sha(path: Path) -> str:
 
 
 def allowed(path: str) -> bool:
-    p = Path(path)
-    return not p.is_absolute() and ".." not in p.parts and p.suffix == ".webp" and any(
-        p.is_relative_to(Path(scope)) for scope in SCOPES)
+    return _POLICY.allowed_path(path)
 
 
 def set_quality(text: str, quality: float) -> str:
@@ -95,11 +100,14 @@ func _initialize() -> void:
 '''
 
 
-def prepare(root: Path, pack: Path, output: Path, quality: float) -> dict:
+def prepare(root: Path, pack: Path, output: Path, quality: float, scope: str = "legacy") -> dict:
     if output.exists():
         raise ValueError("Use a new isolated output directory")
     entries = pack_entries(pack)
-    paths = sorted(p.relative_to(root).as_posix() for scope in SCOPES for p in (root / scope).rglob("*.webp"))
+    if scope not in ("legacy", "payload12"):
+        raise ValueError("Unknown audit scope")
+    paths = list(PAYLOAD12_PATHS) if scope == "payload12" else sorted(
+        p.relative_to(root).as_posix() for directory in SCOPES for p in (root / directory).rglob("*.webp"))
     if not paths or len(paths) > 700:
         raise ValueError("Unexpected scope size")
     project = output / "project"
@@ -129,12 +137,13 @@ def prepare(root: Path, pack: Path, output: Path, quality: float) -> dict:
                          "before_import_sha256": sha(sidecar), "before_import_text": settings,
                          "baseline": f"res://baseline/{index}.ctex", "candidate": "res://" + name,
                          "imported": imported, "baseline_bytes": len(payload),
+                         "baseline_texture_sha256": hashlib.sha256(payload).hexdigest(),
                          "mipmaps": "mipmaps/generate=true" in settings})
     (project / "entries.json").write_text(json.dumps(rows, indent=2) + "\n")
     (project / "project.godot").write_text('config_version=5\n[application]\nconfig/name="UI import quality audit"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
     (project / "decode.gd").write_text(DECODE_SCRIPT)
     receipt = {"source_root": str(root.resolve()), "baseline_pack": str(pack.resolve()),
-               "baseline_pack_sha256": sha(pack), "quality": quality, "count": len(rows)}
+               "baseline_pack_sha256": sha(pack), "quality": quality, "count": len(rows), "scope": scope}
     (output / "preparation.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 
@@ -187,6 +196,8 @@ def analyze(output: Path) -> dict:
         for key in original:
             if row[key] != original[key]:
                 raise ValueError("Decode report identity mismatch")
+        if sha(project / row["baseline"].removeprefix("res://")) != row["baseline_texture_sha256"]:
+            raise ValueError("Extracted baseline CTEX changed after preparation")
         candidate = project / row["source"]
         sidecar = candidate.with_name(candidate.name + ".import")
         settings = sidecar.read_text()
@@ -196,6 +207,8 @@ def analyze(output: Path) -> dict:
         if not (output / f"decoded/{image_id}-baseline.png").exists():
             image_id = str(float(row["id"]))  # Earlier diagnostic serialization.
         row.update(pixel_metrics(output / f'decoded/{image_id}-baseline.png', output / f'decoded/{image_id}-candidate.png'))
+        row["decoded_baseline_sha256"] = sha(output / f"decoded/{image_id}-baseline.png")
+        row["decoded_candidate_sha256"] = sha(output / f"decoded/{image_id}-candidate.png")
         row["candidate_bytes"] = (project / row["imported"]).stat().st_size
         row["candidate_import_text"] = settings
         row["candidate_import_sha256"] = sha(sidecar)
@@ -214,15 +227,17 @@ def analyze(output: Path) -> dict:
     return {key: value for key, value in result.items() if key != "rows"}
 
 
-def write_profile(root: Path, output: Path) -> dict:
+def write_profile(root: Path, output: Path, base_profile: Path | None = None, base_profile_sha256: str | None = None) -> dict:
     report = json.loads((output / "quality.json").read_text())
     expected = json.loads((output / "project/entries.json").read_text())
-    if report["count"] != len(expected) or report["passed"] != len(expected) or not expected:
+    if len(report["rows"]) != len(expected) or report["count"] != len(expected) or report["passed"] != len(expected) or not expected:
         raise ValueError("All prepared candidates must pass admission")
     if report["thresholds"] != {"min_ssim": MIN_SSIM, "min_psnr_db": MIN_PSNR, "max_alpha_error": 0}:
         raise ValueError("Quality gate cannot be relaxed")
     assets = []
     for row, original in zip(report["rows"], expected):
+        if any(row.get(key) != value for key, value in original.items()):
+            raise ValueError("Admission report identity mismatch")
         if not row["pass"] or row["source"] != original["source"] or not allowed(row["source"]):
             raise ValueError("Invalid or out-of-scope admitted asset")
         source = root / row["source"]
@@ -232,8 +247,24 @@ def write_profile(root: Path, output: Path) -> dict:
             raise ValueError("Source/import changed after audit")
         if non_quality_settings(candidate.read_text()) != non_quality_settings(sidecar.read_text()):
             raise ValueError("Unexpected non-compression mutation")
-        if row["alpha_max_error"] != 0 or min(row["ssim_black"], row["ssim_white"]) < MIN_SSIM or row["visible_rgb_psnr_db"] < MIN_PSNR:
+        if (not all(math.isfinite(row[key]) for key in ("ssim_black", "ssim_white", "visible_rgb_psnr_db"))
+                or row["alpha_max_error"] != 0 or min(row["ssim_black"], row["ssim_white"]) < MIN_SSIM
+                or row["visible_rgb_psnr_db"] < MIN_PSNR):
             raise ValueError("Pixel metrics fail admission")
+        if (row["baseline_width"] != row["candidate_width"]
+                or row["baseline_height"] != row["candidate_height"]
+                or row["baseline_mipmaps"] != row["candidate_mipmaps"]
+                or row["candidate_mipmaps"] != row["mipmaps"]):
+            raise ValueError("Dimensions or mipmap policy changed")
+        baseline = output / "project" / row["baseline"].removeprefix("res://")
+        if sha(baseline) != row["baseline_texture_sha256"]:
+            raise ValueError("Baseline CTEX changed after preparation")
+        image_id = str(int(row["id"]))
+        if not (output / f"decoded/{image_id}-baseline.png").exists():
+            image_id = str(float(row["id"]))
+        for kind in ("baseline", "candidate"):
+            if sha(output / f"decoded/{image_id}-{kind}.png") != row[f"decoded_{kind}_sha256"]:
+                raise ValueError("Decoded CTEX evidence changed after analysis")
         texture = output / "project" / row["imported"]
         if sha(texture) != row["candidate_texture_sha256"]:
             raise ValueError("Candidate import changed after decode audit")
@@ -252,10 +283,44 @@ def write_profile(root: Path, output: Path) -> dict:
               "max_pack_bytes": 220_000_000,
               "budget_reason": "High-quality599-texture profile retains every runtime asset, original dimensions, exact alpha and existing mipmap policy. Estimated207.5MB pack plus bounded13MB headroom;150MB would require more scope or lower admitted quality.",
               "source_images_changed": False, "assets": assets}
+    extension = {row["path"] for row in assets} & set(PAYLOAD12_PATHS)
+    if extension:
+        if len(assets) != len(PAYLOAD12_PATHS) or extension != set(PAYLOAD12_PATHS):
+            raise ValueError("Payload12 admission requires exact two-texture caught-background inventory")
+        if base_profile is None or not base_profile_sha256 or sha(base_profile) != base_profile_sha256:
+            raise ValueError("Payload12 requires an immutable, hash-pinned base profile")
+        base = json.loads(base_profile.read_text())
+        if (base.get("helper_sha256") not in (LEGACY_HELPER_SHA256, result["helper_sha256"])
+                or base.get("schema_version") != 1
+                or base.get("pack_memory_helper_sha256") != result["pack_memory_helper_sha256"]
+                or base.get("quality_gate") != result["quality_gate"]
+                or not isinstance(base.get("max_pack_bytes"), int)
+                or isinstance(base.get("max_pack_bytes"), bool)
+                or not 1 <= base["max_pack_bytes"] <= result["max_pack_bytes"]):
+            raise ValueError("Base profile policy mismatch")
+        prior = base.get("assets", [])
+        names = [row["path"] for row in prior]
+        legacy = sorted(p.relative_to(root).as_posix() for scope in SCOPES
+                        for p in (root / scope).rglob("*.webp"))
+        if names != legacy or not names or set(names) & extension:
+            raise ValueError("Base profile must preserve exact legacy inventory")
+        for row in prior:
+            source = root / row["path"]
+            settings = source.with_name(source.name + ".import").read_text()
+            if (sha(source) != row["source_sha256"] or hashlib.sha256(
+                    non_quality_settings(settings).encode()).hexdigest() != row["sampler_settings_sha256"]):
+                raise ValueError("Base asset/source settings changed; re-audit required")
+        result["assets"] = sorted(prior + assets, key=lambda row: row["path"])
+        result["max_pack_bytes"] = base["max_pack_bytes"]
+        result["base_profile_sha256"] = base_profile_sha256
+        result["base_quality_receipt_sha256"] = base["quality_receipt_sha256"]
+        result["budget_reason"] = "Preserved legacy admission plus two decoded-CTEX caught-background admissions; unchanged pack ceiling."
+    elif base_profile is not None or base_profile_sha256 is not None:
+        raise ValueError("Base profile merge is restricted to Payload12 admission")
     destination = root / "data/web/ui_import_profile.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(result, indent=2) + "\n")
-    return {"profile": str(destination), "sha256": sha(destination), "count": len(assets), "max_pack_bytes": result["max_pack_bytes"]}
+    return {"profile": str(destination), "sha256": sha(destination), "count": len(result["assets"]), "max_pack_bytes": result["max_pack_bytes"]}
 
 
 def main():
@@ -265,15 +330,18 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pack", type=Path)
     parser.add_argument("--quality", type=float, default=0.95)
+    parser.add_argument("--scope", choices=("legacy", "payload12"), default="legacy")
+    parser.add_argument("--base-profile", type=Path)
+    parser.add_argument("--base-profile-sha256")
     args = parser.parse_args()
     if args.operation == "prepare":
         if args.pack is None:
             parser.error("prepare requires immutable --pack")
-        result = prepare(args.root.resolve(), args.pack.resolve(), args.output.resolve(), args.quality)
+        result = prepare(args.root.resolve(), args.pack.resolve(), args.output.resolve(), args.quality, args.scope)
     elif args.operation == "analyze":
         result = analyze(args.output.resolve())
     else:
-        result = write_profile(args.root.resolve(), args.output.resolve())
+        result = write_profile(args.root.resolve(), args.output.resolve(), args.base_profile, args.base_profile_sha256)
     print(json.dumps(result, indent=2))
 
 

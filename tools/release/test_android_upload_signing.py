@@ -13,12 +13,14 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import android_upload_signing as signing
 import android_password_vault as vault
+REAL_SUBPROCESS_RUN = subprocess.run
 
 SYNTHETIC_PASSWORD = "DO_NOT_EXPOSE_SYNTHETIC_PASSWORD_0123456789"
 
@@ -52,7 +54,7 @@ class UploadSigningTests(unittest.TestCase):
         self.write(self.bundletool, b"synthetic public bundletool fixture")
         self.sources = self.checkout / "tools/release"
         for name in ("android_upload_signing.py", "android_upload_keychain.swift", "build_android_upload.py",
-                     "native_release.py", "verify_android_release.py", "check_android_artifact.py"):
+                     "native_release.py", "serial_import.py", "verify_android_release.py", "check_android_artifact.py"):
             self.write(self.sources / name, b"synthetic release source; never run")
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
@@ -86,6 +88,61 @@ class UploadSigningTests(unittest.TestCase):
     def build_key(self) -> dict:
         return signing.build(self.root / "release", jdk=self.jdk, bundletool=self.bundletool,
                              godot=self.godot, sdk=self.sdk, python=self.python, version="1.0.0", build_number=3)
+
+    def test_isolated_python_help_loads_only_adjacent_channel_helper(self):
+        script = Path(__file__).with_name("android_upload_signing.py")
+        self.write(self.root / "native_release.py", b'raise RuntimeError("UNTRUSTED_CWD_MODULE")\n')
+        for arguments in (("--help",), ("build", "--help")):
+            result = REAL_SUBPROCESS_RUN([sys.executable, "-I", str(script), *arguments], cwd=self.root,
+                                         env={"PATH": os.environ.get("PATH", ""), "PYTHONPATH":str(self.root)},
+                                         text=True, capture_output=True, check=False, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, "")
+            self.assertNotIn("UNTRUSTED_CWD_MODULE", result.stdout)
+            if arguments[0] == "build":
+                self.assertIn("--leaderboard-environment {staging,production}", result.stdout)
+
+    def test_explicit_production_channel_survives_both_child_boundaries(self):
+        self.setup_key()
+        receipt = signing.build(self.root / "release", jdk=self.jdk, bundletool=self.bundletool,
+                                godot=self.godot, sdk=self.sdk, python=self.python,
+                                version="1.1.0", build_number=51, leaderboard_environment="production")
+        self.assertEqual(receipt["leaderboard_environment"], "production")
+        self.assertEqual(receipt["leaderboard_distribution_role"], "public_release")
+        children = [cmd for cmd, _ in self.calls if len(cmd) > 2 and cmd[2] in ("export", "verify")]
+        self.assertEqual(len(children), 2)
+        for cmd in children:
+            self.assertEqual(cmd[cmd.index("--leaderboard-environment") + 1], "production")
+
+    def test_misclassified_child_receipt_rejected_at_both_signing_boundaries(self):
+        self.setup_key()
+        for phase in ("export", "verify"):
+            with self.subTest(phase=phase):
+                candidate = self.root / ("release-" + phase)
+                def wrong_channel(command, **kwargs):
+                    result = self.fake_run(command, **kwargs)
+                    if len(command) > 3 and command[2] == phase:
+                        path = Path(command[3]) / "receipt.json"
+                        value = json.loads(path.read_text())
+                        value["leaderboard_distribution_role"] = "internal_testing"
+                        path.write_text(json.dumps(value))
+                    return result
+                with patch.object(signing.subprocess, "run", side_effect=wrong_channel):
+                    with self.assertRaisesRegex(signing.SigningError, "mismatch"):
+                        signing.build(candidate, jdk=self.jdk, bundletool=self.bundletool,
+                                      godot=self.godot, sdk=self.sdk, python=self.python,
+                                      version="1.1.0", build_number=51,
+                                      leaderboard_environment="production")
+                launch = candidate.with_name(candidate.name + "-signing-launch.json")
+                self.assertEqual(json.loads(launch.read_text())["state"], "launch_failed_preserved_no_automatic_retry")
+
+    def test_invalid_channel_rejected_before_signing_state_access(self):
+        with patch.object(signing, "load_signing_receipt") as state:
+            with self.assertRaises(ValueError):
+                signing.build(self.root / "release", jdk=self.jdk, bundletool=self.bundletool,
+                              godot=self.godot, sdk=self.sdk, python=self.python,
+                              version="1.1.0", build_number=50, leaderboard_environment="preview")
+        state.assert_not_called()
 
     def test_direct_p12_vault_preserves_key_and_offline_verifier(self) -> None:
         self.setup_key()
@@ -147,7 +204,8 @@ class UploadSigningTests(unittest.TestCase):
             (candidate / "gradle-user").mkdir(parents=True, mode=0o700)
             (candidate / "gradle-user").chmod(0o700)
             self.write(candidate / "receipt.json", json.dumps({"state": "android_unsigned_awaiting_upload_signature",
-                "app_name": signing.APP, "bundle_id": signing.BUNDLE}).encode())
+                "app_name": signing.APP, "bundle_id": signing.BUNDLE,
+                **signing.native.leaderboard_release_fields(command[command.index("--leaderboard-environment") + 1])}).encode())
             (candidate / "project/build").mkdir(parents=True, mode=0o700)
             (candidate / "project/build").chmod(0o700)
             self.write(candidate / "project/build/waddle-wars.aab", b"unsigned synthetic fixture")
@@ -156,7 +214,8 @@ class UploadSigningTests(unittest.TestCase):
             if self.verify_failure:
                 return subprocess.CompletedProcess(command, 1, SYNTHETIC_PASSWORD, SYNTHETIC_PASSWORD)
             self.write(Path(command[3]) / "receipt.json", json.dumps({"state": "android_upload_artifact_verified_offline",
-                "store_ready": False}).encode())
+                "store_ready": False,
+                **signing.native.leaderboard_release_fields(command[command.index("--leaderboard-environment") + 1])}).encode())
             return subprocess.CompletedProcess(command, 0, "public verifier fixture", "")
         raise AssertionError("Unexpected synthetic tool call")
 
@@ -359,6 +418,34 @@ class UploadSigningTests(unittest.TestCase):
     def test_load_rejects_changed_source(self) -> None:
         self.setup_key()
         signing.SWIFT_SOURCE.write_bytes(b"changed helper source")
+        with self.assertRaises(signing.SigningError):
+            signing.load_signing_receipt()
+
+    def test_load_accepts_identical_source_in_another_worktree(self) -> None:
+        self.setup_key()
+        original_receipt = (self.destination / "receipt.json").read_bytes()
+        relocated = self.root / "worktree/tools/release/android_upload_keychain.swift"
+        self.write(relocated, signing.SWIFT_SOURCE.read_bytes())
+        self.calls.clear()
+        with patch.object(signing, "SWIFT_SOURCE", relocated):
+            destination, _receipt = signing.load_signing_receipt()
+        self.assertEqual(destination, self.destination)
+        self.assertEqual((destination / "receipt.json").read_bytes(), original_receipt)
+        self.assertEqual(self.calls, [])
+
+    def test_load_rejects_changed_source_in_another_worktree(self) -> None:
+        self.setup_key()
+        relocated = self.root / "worktree/tools/release/android_upload_keychain.swift"
+        self.write(relocated, b"changed helper source")
+        with patch.object(signing, "SWIFT_SOURCE", relocated), self.assertRaises(signing.SigningError):
+            signing.load_signing_receipt()
+
+    def test_load_rejects_ambiguous_helper_source_pins(self) -> None:
+        self.setup_key()
+        path = self.destination / "receipt.json"
+        receipt = json.loads(path.read_text())
+        receipt["tool_sha256"][str(self.root / "other/tools/release/android_upload_keychain.swift")] = signing.digest(signing.SWIFT_SOURCE)
+        signing.write_receipt(path, receipt)
         with self.assertRaises(signing.SigningError):
             signing.load_signing_receipt()
 

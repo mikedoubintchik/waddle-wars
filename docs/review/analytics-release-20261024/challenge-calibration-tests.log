@@ -1,0 +1,291 @@
+Using Godot binary: godot
+Case filter: cloud_save_reconcile runner_progression runner_repeat_play runner_repeat_menu mission_map_progression home_missions_fidelity
+Isolated test project: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.hugJgK
+Test evidence: /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/tests/waddle-wars-tests-25552-5131
+
+=== home_missions_fidelity ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[home-missions] Run geometry: safe=[P: (0.0, 0.0), S: (800.0, 1422.0)] action=[P: (48.0, 797.0), S: (704.0, 180.0)] ratio=0.880 portrait=true
+[home-missions] Run geometry: safe=[P: (0.0, 44.0), S: (800.0, 1344.0)] action=[P: (48.0, 776.0), S: (704.0, 180.0)] ratio=0.880 portrait=true
+[home-missions] Run geometry: safe=[P: (0.0, 0.0), S: (800.0, 1422.0)] action=[P: (48.0, 797.0), S: (704.0, 180.0)] ratio=0.880 portrait=true
+[home-missions] Run geometry: safe=[P: (0.0, 0.0), S: (1920.0, 1080.0)] action=[P: (1028.0, 397.24), S: (811.68, 214.0)] ratio=0.423 portrait=false
+[home-missions] Run geometry: safe=[P: (0.0, 0.0), S: (1920.0, 1080.0)] action=[P: (1028.0, 397.24), S: (811.68, 214.0)] ratio=0.423 portrait=false
+[home-missions] 390/390 checks passed; 0 captures
+
+=== cloud_save_reconcile ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/cloud_save_reconcile_test.gd:75)
+       [1] _test_slide_calibration_cloud_progress (res://tests/cloud_save_reconcile_test.gd:650)
+       [2] _test_balanced_starter_ancestry (res://tests/cloud_save_reconcile_test.gd:627)
+       [3] _ready (res://tests/cloud_save_reconcile_test.gd:189)
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/cloud_save_reconcile_test.gd:75)
+       [1] _test_slide_calibration_cloud_progress (res://tests/cloud_save_reconcile_test.gd:650)
+       [2] _test_balanced_starter_ancestry (res://tests/cloud_save_reconcile_test.gd:627)
+       [3] _ready (res://tests/cloud_save_reconcile_test.gd:189)
+[cloud-reconcile] 519/521 passed
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+ERROR: [cloud-reconcile] v3/v4 slide merge retains raw clears above lowered target, never grants rewards
+
+=== runner_progression ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner_progression] PASS 32 runner trophies
+[runner_progression] PASS 14 legacy meanings retained
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS distance tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS fish tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS missions tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS time tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS run tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS clean tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS near tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS power tiers strictly increase
+[runner_progression] PASS earned legacy IDs preserved
+[runner_progression] PASS known historic runner records migrate honestly
+[runner_progression] PASS wallet grants cannot invent pickup or playtime history
+[runner_progression] PASS legacy trophies excluded from active collection count
+[runner_progression] PASS new tier rewards exactly once; old XP preserved
+[runner_progression] PASS legacy and new unlocks survive disk reload
+[runner_progression] PASS legacy distance UI accepts both historic modes
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 0 []
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 1 []
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 2 []
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 0 ["lane"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 1 ["lane"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 2 ["lane"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 0 ["slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 1 ["slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 2 ["slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 0 ["lane", "slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 1 ["lane", "slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS jump/lane/slide order uses only proven feeds: 2 ["lane", "slide"]
+[runner_progression] PASS new board budgets unchanged; lifetime distance never credits active-board totals
+[runner_progression] PASS v4 challenge order does not invent Twilight discovery
+[runner_progression] PASS opening chunk 0 cannot require an overhead slide
+[runner_progression] PASS opening chunk 1 cannot require an overhead slide
+[runner_progression] PASS opening chunk 2 cannot require an overhead slide
+[runner_progression] PASS opening chunk 3 cannot require an overhead slide
+[runner_progression] PASS opening chunk 4 cannot require an overhead slide
+[runner_progression] PASS opening chunk 5 cannot require an overhead slide
+[runner_progression] PASS opening chunk 6 cannot require an overhead slide
+[runner_progression] PASS opening chunk 7 cannot require an overhead slide
+[runner_progression] PASS opening chunk 8 cannot require an overhead slide
+[runner_progression] PASS opening chunk 9 cannot require an overhead slide
+[runner_progression] PASS opening chunk 10 cannot require an overhead slide
+[runner_progression] PASS opening chunk 11 cannot require an overhead slide
+[runner_progression] PASS six-clear starter budget corresponds to three easy two-row slide galleries
+[runner_progression] PASS v3 unfinished slide lowers only target, preserving raw successful clears 4.0
+[runner_progression] PASS loading calibrated board cannot grant fish, XP or stars
+[runner_progression] PASS five actual clears still incomplete
+[runner_progression] PASS six real clears settle once at actual run start/feed with existing board reward
+[runner_progression] PASS completion preserves excess recorded clears
+[runner_progression] PASS reload/retry starts next board without re-awarding or carrying prior clears
+[runner_progression] PASS v3 unfinished slide lowers only target, preserving raw successful clears 9.0
+[runner_progression] PASS loading calibrated board cannot grant fish, XP or stars
+[runner_progression] PASS six real clears settle once at actual run start/feed with existing board reward
+[runner_progression] PASS completion preserves excess recorded clears
+[runner_progression] PASS reload/retry starts next board without re-awarding or carrying prior clears
+[runner_progression] PASS earned15-slide row and unrelated partial distance survive calibration without duplicate rewards
+[runner_progression] PASS v4 recovered completion honors durable reward identity for fish and XP
+[runner_progression] PASS real note feed completes dist_run
+[runner_progression] PASS individual completion durably flushed dist_run
+[runner_progression] PASS completion counter persisted dist_run
+[runner_progression] PASS real note feed completes dist_total
+[runner_progression] PASS individual completion durably flushed dist_total
+[runner_progression] PASS completion counter persisted dist_total
+[runner_progression] PASS real note feed completes clean_run
+[runner_progression] PASS individual completion durably flushed clean_run
+[runner_progression] PASS completion counter persisted clean_run
+[runner_progression] PASS real note feed completes multi_run
+[runner_progression] PASS individual completion durably flushed multi_run
+[runner_progression] PASS completion counter persisted multi_run
+[runner_progression] PASS real note feed completes fish_total
+[runner_progression] PASS individual completion durably flushed fish_total
+[runner_progression] PASS completion counter persisted fish_total
+[runner_progression] PASS real note feed completes fish_run
+[runner_progression] PASS individual completion durably flushed fish_run
+[runner_progression] PASS completion counter persisted fish_run
+[runner_progression] PASS real note feed completes jump_total
+[runner_progression] PASS individual completion durably flushed jump_total
+[runner_progression] PASS completion counter persisted jump_total
+[runner_progression] PASS real note feed completes jump_run
+[runner_progression] PASS individual completion durably flushed jump_run
+[runner_progression] PASS completion counter persisted jump_run
+[runner_progression] PASS real note feed completes slide_total
+[runner_progression] PASS individual completion durably flushed slide_total
+[runner_progression] PASS completion counter persisted slide_total
+[runner_progression] PASS real note feed completes slide_run
+[runner_progression] PASS individual completion durably flushed slide_run
+[runner_progression] PASS completion counter persisted slide_run
+[runner_progression] PASS real note feed completes lane_total
+[runner_progression] PASS individual completion durably flushed lane_total
+[runner_progression] PASS completion counter persisted lane_total
+[runner_progression] PASS real note feed completes lane_run
+[runner_progression] PASS individual completion durably flushed lane_run
+[runner_progression] PASS completion counter persisted lane_run
+[runner_progression] PASS real note feed completes near_total
+[runner_progression] PASS individual completion durably flushed near_total
+[runner_progression] PASS completion counter persisted near_total
+[runner_progression] PASS real note feed completes near_run
+[runner_progression] PASS individual completion durably flushed near_run
+[runner_progression] PASS completion counter persisted near_run
+[runner_progression] PASS real note feed completes power_total
+[runner_progression] PASS individual completion durably flushed power_total
+[runner_progression] PASS completion counter persisted power_total
+[runner_progression] PASS real note feed completes power_run
+[runner_progression] PASS individual completion durably flushed power_run
+[runner_progression] PASS completion counter persisted power_run
+[runner_progression] PASS real note feed completes power_specific
+[runner_progression] PASS individual completion durably flushed power_specific
+[runner_progression] PASS completion counter persisted power_specific
+[runner_progression] PASS real note feed completes ramp_total
+[runner_progression] PASS individual completion durably flushed ramp_total
+[runner_progression] PASS completion counter persisted ramp_total
+[runner_progression] PASS real note feed completes ramp_run
+[runner_progression] PASS individual completion durably flushed ramp_run
+[runner_progression] PASS completion counter persisted ramp_run
+[runner_progression] PASS hit reset immediately visible to mission menu
+[runner_progression] PASS retry resets run goals and keeps cumulative fish
+[runner_progression] PASS saved targets retained through calibration
+[runner_progression] PASS multiplier threshold counts crossing portion only
+[runner_progression] PASS mid-run assignment does not inherit earlier distance/streak
+[runner_progression] PASS end reconciliation does not retro-credit prior fish
+[runner_progression] PASS three completed goals grant one star and exact fish
+[runner_progression] PASS first board records three goals; six-goal trophy waits
+[runner_progression] PASS set, trophy, XP and currency share single complete save
+[runner_progression] PASS reload/retry cannot replay star rewards
+[runner_progression] PASS slide input alone never earns an obstacle challenge
+[runner_progression] PASS jump input alone never earns an obstacle challenge
+[runner_progression] PASS jump challenge waits for the obstacle trailing edge
+[runner_progression] PASS real low-obstacle clearance advances only jump mission through game wiring
+[runner_progression] PASS repeated scan cannot award the same obstacle twice
+[runner_progression] PASS slide challenge waits for the obstacle trailing edge
+[runner_progression] PASS real overhead-barrier clearance advances slide mission through game wiring
+[runner_progression] PASS real lane action completes board after both obstacle-clear challenges
+[runner_progression] PASS countdown excluded from active clock
+[runner_progression] PASS paused tree excluded even if manually ticked
+[runner_progression] PASS stationary simulation earns no play time
+[runner_progression] PASS moving live frame counted once
+[runner_progression] PASS background/stalled frame cannot credit a minute
+[runner_progression] PASS actual RunnerGame signals reach progression
+[runner_progression] PASS currency grants excluded from pickup achievements
+[runner_progression] PASS fatal frame credited before complete save exactly once
+[runner_progression] PASS catch/results excluded from play time
+[runner_progression] PASS leaving live run checkpoints metrics and mission progress
+[runner_progression] PASS abandoned live run progress survives reload
+[runner_progression] PASS abandon checkpoint does not bank unfinished run wallet or score
+[runner_progression] PASS 10-hour capstone never early
+[runner_progression] PASS 10-hour capstone uses real seconds threshold
+[runner_progression] PASS active-time trophy reward once
+[runner_progression] PASS invalid bundle atomic rejection
+[runner_progression] PASS negative quote rejected
+[runner_progression] PASS stale quote cannot partially spend
+[runner_progression] PASS insufficient bundle balance atomic rejection
+[runner_progression] PASS duplicate IDs charged once
+[runner_progression] PASS bundle observers see complete durable transaction once
+[runner_progression] PASS bundle does not equip purchase
+[runner_progression] PASS all-owned bundle is safe no-op
+[runner_progression] PASS partly owned bundle charges missing items only
+[runner_progression] PASS negative spend cannot mint fish
+[runner_progression] PASS bundle ownership and balance survive disk reload
+[runner_progression] PASS synthetic verified-response fixture accepted
+[runner_progression] PASS verified paid ownership excluded from earned bundle quote
+[runner_progression] PASS paid grants are not copied into earned ownership
+[runner_progression] PASS earned bundle leaves verified account ledger untouched
+[runner_progression] PASS 32 live goals plus earned legacy; inactive locked goals excluded
+[runner_progression] PASS visible trophy progress bound to actual metric
+[runner_progression] PASS collection ring excludes legacy earnings
+[runner_progression] DONE: 211 passed, 0 failed
+
+=== runner_repeat_play ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner-repeat-play] 140/140 passed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== runner_repeat_play_ui ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[repeat-play-ui] 46 passed, 0 failed
+
+=== runner_repeat_menu ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[runner-repeat-menu] DONE: 251 passed, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+=== mission_map_progression ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[mission-map] 692/692 passed
+
+=== SUMMARY ===
+PASS  home_missions_fidelity
+FAIL  cloud_save_reconcile (unexpected engine error)
+PASS  runner_progression
+PASS  runner_repeat_play
+PASS  runner_repeat_play_ui
+PASS  runner_repeat_menu
+PASS  mission_map_progression
+RESULT: FAILURES PRESENT

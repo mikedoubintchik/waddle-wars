@@ -1,6 +1,10 @@
 extends Control
 ## Waddle Run's live board in an art-led race-arena layout.
 
+const PORTRAIT_BOARD_HEIGHT := 0.23
+const PORTRAIT_LIST_HEIGHT := 0.168
+const PORTRAIT_STATUS_HEIGHT := 0.09
+
 var _page: Control = null
 var _rows: VBoxContainer = null
 var _status: Label = null
@@ -16,6 +20,7 @@ var _local_score: Label
 var _post_button: Button
 var _refresh_button: Button
 var _post_status: Label
+var _post_status_panel: PanelContainer
 var _post_serial: int = 0
 var _active_post_serial: int = -1
 var _post_busy: bool = false
@@ -51,7 +56,7 @@ func _on_auth_changed() -> void:
 	if _shown_auth_owner == LeaderboardClient._auth_owner_id \
 			and _shown_auth_generation == LeaderboardClient._auth_generation \
 			and _shown_signed_in == LeaderboardClient.signed_in:
-		AccountAuthPresentation.update_button(_auth_button, "SIGN IN")
+		AccountAuthPresentation.update_button(_auth_button, "BACK UP PROGRESS")
 		_update_post_controls()
 		return
 	# A pending callback belongs to the account that started it, even if that
@@ -79,7 +84,7 @@ func _build() -> void:
 	_shown_auth_generation = LeaderboardClient._auth_generation
 	_shown_signed_in = LeaderboardClient.signed_in
 	var shell := ExpeditionSubmenuShell.build(self, "leaderboard",
-		"Leaderboard", 0.25)
+		"Leaderboard", 0.30)
 	_page = shell["root"] as Control
 	var content := shell["content"] as VBoxContainer
 	_portrait = bool(shell["portrait"])
@@ -144,19 +149,21 @@ func _build() -> void:
 	_board_stack = board
 	board.name = "StandingsSheet"
 	(board.get_parent() as PanelContainer).add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(20.0, 18.0))
-	board.custom_minimum_size.y = _safe_size.y * (0.28 if _portrait else 0.43)
+	board.custom_minimum_size.y = _safe_size.y * (PORTRAIT_BOARD_HEIGHT if _portrait else 0.43)
 	board.add_theme_constant_override("separation", 4)
 	_status = ExpeditionSubmenuShell.note(board, "Loading global scores…", 18)
 	_status.add_theme_font_size_override("font_size", roundi(_safe_size.y * (0.022 if _portrait else 0.032)))
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_status.custom_minimum_size.y = _safe_size.y * (0.14 if _portrait else 0.25)
+	_status.custom_minimum_size.y = _safe_size.y * (PORTRAIT_STATUS_HEIGHT if _portrait else 0.25)
 	_status.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var standings_scroll := ScrollContainer.new()
 	_standings_scroll = standings_scroll
 	standings_scroll.name = "StandingsScroll"
 	standings_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	standings_scroll.custom_minimum_size.y = _safe_size.y * (0.218 if _portrait else 0.335)
+	# Reserve the complete podium/nameplate area above the score sheet. Keep
+	# footer actions reachable by taking this space from the scrolling list.
+	standings_scroll.custom_minimum_size.y = _safe_size.y * (PORTRAIT_LIST_HEIGHT if _portrait else 0.335)
 	standings_scroll.follow_focus = true
 	TouchScroll.attach(standings_scroll)
 	board.add_child(standings_scroll)
@@ -218,9 +225,20 @@ func _build() -> void:
 	var utility_group := VBoxContainer.new()
 	utility_group.add_theme_constant_override("separation", 4)
 	content.add_child(utility_group)
-	_post_status = ExpeditionSubmenuShell.note(utility_group, "", 18)
+	_post_status_panel = PanelContainer.new()
+	_post_status_panel.name = "BoardPostStatusInset"
+	var status_unit := _safe_size.y / 1080.0
+	_post_status_panel.add_theme_stylebox_override("panel", preload("res://scripts/ui/menu_detail_style.gd").inset(
+		18.0 * status_unit, 6.0 * status_unit, 18.0 * status_unit))
+	utility_group.add_child(_post_status_panel)
+	_post_status = ExpeditionSubmenuShell.note(_post_status_panel, "", 18)
 	_post_status.name = "BoardPostStatus"
-	_post_status.add_theme_font_size_override("font_size", roundi(_safe_size.y * (0.017 if _portrait else 0.026)))
+	_post_status.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_post_status.add_theme_font_size_override("font_size", roundi(_safe_size.y * (0.020 if _portrait else 0.026)))
+	if _portrait:
+		_post_status.add_theme_font_size_override("font_size", maxi(
+			_post_status.get_theme_font_size("font_size"), ceili(get_viewport_rect().size.x * 16.0 / 360.0)))
+	preload("res://scripts/ui/menu_detail_style.gd").clean_label(_post_status, ExpeditionMenuStyle.INK)
 	_post_status.custom_minimum_size.y = _safe_size.y * (0.042 if _portrait else 0.055)
 	_post_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_post_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -231,13 +249,13 @@ func _build() -> void:
 	_post_button = null
 	_auth_button = null
 	if not LeaderboardClient.signed_in and LeaderboardClient.can_sign_in():
-		var sign_in := ExpeditionMenuStyle.button("SIGN IN", false, roundi(_safe_size.y * (0.019 if _portrait else 0.028)), _safe_size.y * (0.048 if _portrait else 0.07))
+		var sign_in := ExpeditionMenuStyle.button("BACK UP PROGRESS", false, roundi(_safe_size.y * (0.019 if _portrait else 0.028)), _safe_size.y * (0.048 if _portrait else 0.07))
 		_auth_button = sign_in
 		sign_in.name = "BoardAuthAction"
 		sign_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sign_in.pressed.connect(AccountAuthPresentation.activate)
 		utilities.add_child(sign_in)
-		AccountAuthPresentation.update_button(sign_in, "SIGN IN")
+		AccountAuthPresentation.update_button(sign_in, "BACK UP PROGRESS")
 	elif LeaderboardClient.signed_in and LeaderboardClient.can_sign_in() and AccountAuthPresentation.account_surface_enabled():
 		_post_button = ExpeditionMenuStyle.button("POST LOCAL BEST", false,
 			roundi(_safe_size.y * (0.019 if _portrait else 0.028)), _safe_size.y * (0.048 if _portrait else 0.07))
@@ -309,21 +327,17 @@ func _receive(requested: int, ok: bool, data: Dictionary) -> void:
 			continue
 		var row := entry as Dictionary
 		var rank := int(row.get("rank", 0))
-		var shown_on_podium := false
 		if rank >= 1 and rank <= _podium_labels.size() and not occupied_podium_ranks.has(rank):
 			var podium := _podium_labels[rank - 1]
 			podium.text = String(row.get("name", "Explorer"))
 			podium.tooltip_text = podium.text
 			podium.get_parent().show()
 			occupied_podium_ranks[rank] = true
-			shown_on_podium = true
 		if bool(row.get("is_me", false)):
 			_local_name.text = String(row.get("name", "You"))
 			continue
-		# Tied ranks (for example 1, 1, 3) share a rank, not a display slot.
-		# Keep the first name on that podium; retain every peer in the list.
-		if _portrait and shown_on_podium:
-			continue
+		# Podium plates only show names. Keep every remote player in the
+		# standings too, so small boards still expose their ranks and scores.
 		_add_row(int(row.get("rank", 0)), String(row.get("name", "Explorer")),
 			int(row.get("value", 0)), bool(row.get("is_me", false)))
 	_standings_scroll.visible = _rows.get_child_count() > 0
@@ -341,9 +355,28 @@ func _update_post_controls() -> void:
 	if _post_status == null:
 		return
 	var local_best := Progression.runner_high_score()
-	var can_post := _post_button != null and LeaderboardClient.signed_in and local_best > 0
+	var historical_blocked := LeaderboardClient.signed_in and local_best > 0 \
+		and not LeaderboardClient.can_post_historical_local_best()
+	var can_post := _post_button != null and LeaderboardClient.signed_in and local_best > 0 \
+		and not historical_blocked
 	var auth_message := AccountAuthPresentation.message() if not LeaderboardClient.signed_in and LeaderboardClient.can_sign_in() else ""
+	var auth_notice := not auth_message.is_empty()
+	if historical_blocked:
+		auth_message = "Test and public records stay separate. Finish a new Waddle Run to post."
+	if not LeaderboardClient.signed_in and not auth_notice:
+		var state := LeaderboardClient.score_submission_status("runner", "runner")
+		if not bool(SettingsManager.get_setting("online", "leaderboard_enabled")):
+			auth_message = "Leaderboard uploads are off in Settings."
+		elif state == "posting":
+			auth_message = "Posting your best…"
+		elif state == "pending":
+			auth_message = "Best saved. It will post when you're online."
+		elif _known_server_best > 0 or LeaderboardClient.posted_score_value("runner", "runner") > 0:
+			auth_message = "Your best is on the board."
+		else:
+			auth_message = "Your Waddle Run best posts automatically."
 	_post_status.visible = can_post or not auth_message.is_empty()
+	_post_status_panel.visible = _post_status.visible
 	if not can_post:
 		_post_status.text = auth_message
 	if _post_button != null:
@@ -367,27 +400,38 @@ func _update_post_controls() -> void:
 			_post_status.text = "Your best is on the global board."
 		else:
 			_post_status.text = "Share your best: %s points." % _format_score(local_best)
+	if LeaderboardClient.current_board_environment() != "production" and not auth_notice:
+		_post_status.visible = true
+		_post_status_panel.visible = true
+		_post_status.text = "Test leaderboard · " + _post_status.text if not _post_status.text.is_empty() else "Test leaderboard"
 	# The message takes space from the standings, preserving the existing
 	# first-screen footer bounds on both portrait and desktop layouts.
 	# Four pixels separate the utility rows; another eight keep their painted
 	# button edges clear of the outer scroll boundary at smaller viewports.
-	var reserved := _post_status.custom_minimum_size.y + 12.0 if _post_status.visible else 0.0
+	var reserved := _post_status_reserved_height()
 	# Empty boards otherwise retain this larger minimum after their status
 	# area shrinks, pushing the post actions below the outer scroll clip.
-	_board_stack.custom_minimum_size.y = _safe_size.y * (0.28 if _portrait else 0.43) - reserved
-	_standings_scroll.custom_minimum_size.y = _safe_size.y * (0.218 if _portrait else 0.335) - reserved
+	_board_stack.custom_minimum_size.y = _safe_size.y * (PORTRAIT_BOARD_HEIGHT if _portrait else 0.43) - reserved
+	_standings_scroll.custom_minimum_size.y = _safe_size.y * (PORTRAIT_LIST_HEIGHT if _portrait else 0.335) - reserved
 	if _status.visible and _status.custom_minimum_size.y > 0.0:
 		_status.custom_minimum_size.y = _empty_status_height()
 
 
 func _empty_status_height() -> float:
-	var reserved := _post_status.custom_minimum_size.y + 12.0 if _post_status != null and _post_status.visible else 0.0
-	return _safe_size.y * (0.14 if _portrait else 0.25) - reserved
+	var reserved := _post_status_reserved_height()
+	return _safe_size.y * (PORTRAIT_STATUS_HEIGHT if _portrait else 0.25) - reserved
+
+
+func _post_status_reserved_height() -> float:
+	if _post_status_panel == null or not _post_status_panel.visible:
+		return 0.0
+	return _post_status_panel.get_combined_minimum_size().y + 12.0
 
 
 func _post_local_best() -> void:
 	if _post_busy or not LeaderboardClient.signed_in or not LeaderboardClient.can_sign_in() \
 			or not AccountAuthPresentation.account_surface_enabled() \
+			or not LeaderboardClient.can_post_historical_local_best() \
 			or LeaderboardClient.score_submission_status("runner", "runner") == "posting":
 		return
 	var value := Progression.runner_high_score()

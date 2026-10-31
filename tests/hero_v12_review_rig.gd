@@ -44,13 +44,30 @@ func _qa_error(message: String) -> void:
 
 func qa_material_report() -> Dictionary:
 	_ensure_runtime()
+	var errors := qa_errors.duplicate()
 	var surfaces: Array[Dictionary] = []
 	for mesh: MeshInstance3D in _meshes:
+		if mesh.mesh == null:
+			errors.append("Candidate mesh disappeared after configuration")
+			continue
+		if mesh.material_override != null:
+			errors.append("Candidate has an unexpected global material override")
+		if mesh.material_overlay != null:
+			errors.append("Unexpected material overlay")
 		for surface: int in mesh.mesh.get_surface_count():
 			var material := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+			var active := mesh.get_active_material(surface)
+			if active != null and active.next_pass != null:
+				errors.append("Unexpected additional material pass")
+			if material == null or active != material \
+					or mesh.get_surface_override_material(surface) != null \
+					or not material.vertex_color_use_as_albedo:
+				errors.append("Active literal-paint material changed after configuration")
 			surfaces.append({"surface": surface, "mesh": mesh.name,
 				"material_class": material.get_class() if material != null else "missing",
 				"material_id": material.get_instance_id() if material != null else 0,
+				"active_material_id": active.get_instance_id() if active != null else 0,
+				"global_override_is_null": mesh.material_override == null,
 				"override_is_null": mesh.get_surface_override_material(surface) == null,
 				"literal_color_enabled": material.vertex_color_use_as_albedo if material != null else false,
 				"vertex_color_is_srgb": material.vertex_color_is_srgb if material != null else false,
@@ -62,57 +79,9 @@ func qa_material_report() -> Dictionary:
 		"controller": get_script().resource_path, "inherited_controller": "res://scripts/characters/hero_penguin_rig.gd",
 		"inherited_controller_sha256": FileAccess.get_sha256("res://scripts/characters/hero_penguin_rig.gd"),
 		"species": _configured_species, "surfaces": surfaces,
-		"errors": Array(qa_errors), "production_ready": false, "import_flag_repairs": _material_repairs,
-		"passed": qa_errors.is_empty() and hash_matches and surfaces.size() == 2 and _configured_species == "emperor"}
+		"errors": Array(errors), "production_ready": false, "import_flag_repairs": _material_repairs,
+		"passed": errors.is_empty() and hash_matches and surfaces.size() == 2 and _configured_species == "emperor"}
 
 
 func qa_motion_snapshot() -> Dictionary:
-	var skeleton := find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var root_bone := skeleton.find_bone("root")
-	var root_identity := skeleton.get_bone_pose(root_bone).is_equal_approx(skeleton.get_bone_rest(root_bone))
-	var attached_feet := true
-	for bone: int in skeleton.get_bone_count():
-		var label := String(skeleton.get_bone_name(bone))
-		if label.begins_with("foot") or label.begins_with("toe"):
-			attached_feet = attached_feet and skeleton.get_bone_pose(bone).is_equal_approx(skeleton.get_bone_rest(bone))
-	var soles := Vector2(INF, INF)
-	for mesh: MeshInstance3D in _meshes:
-		var skin := mesh.skin
-		if skin == null:
-			continue
-		var transforms: Array[Transform3D] = []
-		var foot_binds: Array[bool] = []
-		for bind: int in skin.get_bind_count():
-			var bone := skin.get_bind_bone(bind)
-			if bone < 0:
-				bone = skeleton.find_bone(skin.get_bind_name(bind))
-			var label := String(skeleton.get_bone_name(bone))
-			foot_binds.append(label.begins_with("foot") or label.begins_with("toe"))
-			transforms.append(skeleton.get_bone_global_pose(bone) * skin.get_bind_pose(bind))
-		for surface: int in mesh.mesh.get_surface_count():
-			var arrays := mesh.mesh.surface_get_arrays(surface)
-			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
-			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
-			for vertex: int in vertices.size():
-				if vertices[vertex].y > 0.30:
-					continue
-				var foot_weight := 0.0
-				var deformed := Vector3.ZERO
-				for influence: int in 4:
-					var offset := vertex * 4 + influence
-					if foot_binds[bones[offset]]:
-						foot_weight += weights[offset]
-					deformed += (transforms[bones[offset]] * vertices[vertex]) * weights[offset]
-				if foot_weight >= 0.98:
-					var side := 0 if vertices[vertex].x < 0.0 else 1
-					soles[side] = minf(soles[side], (skeleton.global_transform * deformed).y)
-	var rolls: Dictionary = {}
-	for label: String in ["pelvis", "spine_upper", "head"]:
-		var bone := skeleton.find_bone(label)
-		var deformation := skeleton.get_bone_global_pose(bone) * skeleton.get_bone_global_rest(bone).affine_inverse()
-		rolls[label] = rad_to_deg(atan2(-deformation.basis.y.x, deformation.basis.y.y))
-	return {"clip": String(_animation_player.current_animation), "clip_time": _animation_player.current_animation_position,
-		"skeleton_root_identity": root_identity, "feet_local_follow_body": attached_feet,
-		"left_sole_world_y": soles.x, "right_sole_world_y": soles.y,
-		"pelvis_roll": rolls.pelvis, "chest_roll": rolls.spine_upper, "head_roll": rolls.head}
+	return preload("res://tests/hero_candidate_motion.gd").snapshot(self)

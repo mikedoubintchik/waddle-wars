@@ -1,0 +1,131 @@
+{
+  "data": [
+    {
+      "type": "appInfos",
+      "id": "83068934-5c0b-42db-8ac0-29cb03f61c2d",
+      "attributes": {
+        "brazilAgeRating": "TWELVE",
+        "brazilAgeRatingV2": "SELF_RATED_TWELVE",
+        "koreaAgeRating": "TWELVE",
+        "appStoreState": "READY_FOR_SALE",
+        "appStoreAgeRating": "TWELVE_PLUS",
+        "state": "READY_FOR_DISTRIBUTION",
+        "australiaAgeRating": null,
+        "franceAgeRating": null
+      },
+      "relationships": {
+        "secondaryCategory": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/secondaryCategory",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/secondaryCategory"
+          }
+        },
+        "primaryCategory": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/primaryCategory",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/primaryCategory"
+          }
+        },
+        "secondarySubcategoryOne": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/secondarySubcategoryOne",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/secondarySubcategoryOne"
+          }
+        },
+        "primarySubcategoryTwo": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/primarySubcategoryTwo",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/primarySubcategoryTwo"
+          }
+        },
+        "ageRatingDeclaration": {
+          "data": {
+            "type": "ageRatingDeclarations",
+            "id": "83068934-5c0b-42db-8ac0-29cb03f61c2d"
+          },
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/ageRatingDeclaration",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/ageRatingDeclaration"
+          }
+        },
+        "appInfoLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/appInfoLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/appInfoLocalizations"
+          }
+        },
+        "secondarySubcategoryTwo": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/secondarySubcategoryTwo",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/secondarySubcategoryTwo"
+          }
+        },
+        "primarySubcategoryOne": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/primarySubcategoryOne",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/primarySubcategoryOne"
+          }
+        },
+        "territoryAgeRatings": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/relationships/territoryAgeRatings",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d/territoryAgeRatings"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appInfos/83068934-5c0b-42db-8ac0-29cb03f61c2d"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "ageRatingDeclarations",
+      "id": "83068934-5c0b-42db-8ac0-29cb03f61c2d",
+      "attributes": {
+        "messagingAndChat": false,
+        "sexualContentGraphicAndNudity": "NONE",
+        "gambling": false,
+        "horrorOrFearThemes": "NONE",
+        "parentalControls": false,
+        "advertising": false,
+        "ageRatingOverride": "NONE",
+        "ageRatingOverrideV2": "NONE",
+        "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+        "matureOrSuggestiveThemes": "NONE",
+        "healthOrWellnessTopics": false,
+        "unrestrictedWebAccess": false,
+        "violenceCartoonOrFantasy": "INFREQUENT_OR_MILD",
+        "kidsAgeBand": null,
+        "medicalOrTreatmentInformation": "NONE",
+        "lootBox": false,
+        "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+        "gamblingSimulated": "NONE",
+        "violenceRealistic": "NONE",
+        "profanityOrCrudeHumor": "NONE",
+        "socialMedia": false,
+        "contests": "FREQUENT_OR_INTENSE",
+        "koreaAgeRatingOverride": "NONE",
+        "ageAssurance": false,
+        "userGeneratedContent": true,
+        "gunsOrOtherWeapons": "INFREQUENT_OR_MILD",
+        "socialMediaAgeRestricted": false,
+        "gracRatingClassificationNumber": null,
+        "developerAgeRatingInfoUrl": null,
+        "sexualContentOrNudity": "NONE"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/83068934-5c0b-42db-8ac0-29cb03f61c2d"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/6818416048/appInfos?include=ageRatingDeclaration"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 50
+    }
+  }
+}

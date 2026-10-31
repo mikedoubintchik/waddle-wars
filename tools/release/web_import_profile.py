@@ -7,6 +7,7 @@ Profile pins source bytes, sampler settings, this helper and resulting CTEXs.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,19 @@ import struct
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE = ROOT / "data/web/ui_import_profile.json"
 ALLOWED_ROOTS = ("assets/art/ui/wardrobe_outfits_v1", "assets/art/ui/menu")
+# WW12: exact first-download extension; do not admit entire new directories.
+PAYLOAD12_PATHS = (
+    "assets/art/ui/runner/inrun_v5/caught_background_desktop_v5.webp",
+    "assets/art/ui/runner/inrun_v5/caught_background_portrait_v5.webp",
+)
+
+
+def allowed_path(name: str) -> bool:
+    path = Path(name)
+    return (not path.is_absolute() and ".." not in path.parts
+            and "\\" not in name and path.as_posix() == name
+            and (name in PAYLOAD12_PATHS or (path.suffix == ".webp"
+                 and any(path.is_relative_to(Path(root)) for root in ALLOWED_ROOTS))))
 
 
 def sha(path: Path) -> str:
@@ -38,12 +52,14 @@ def load_profile(profile_path: Path = PROFILE) -> dict:
     names = [row.get("path", "") for row in rows]
     if not rows or len(rows) > 700 or names != sorted(set(names)):
         raise ValueError("Web import inventory must be nonempty, unique and sorted")
+    extension = set(names) & set(PAYLOAD12_PATHS)
+    if extension and extension != set(PAYLOAD12_PATHS):
+        raise ValueError("Payload12 profile must admit exactly both caught-background textures")
     limit = profile.get("max_pack_bytes")
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 220_000_000:
         raise ValueError("Invalid Web pack size budget")
     for row in rows:
-        path = Path(row["path"])
-        if path.is_absolute() or ".." in path.parts or path.suffix != ".webp" or not any(path.is_relative_to(Path(root)) for root in ALLOWED_ROOTS):
+        if not allowed_path(row["path"]):
             raise ValueError("Web import profile path outside audited UI scope")
         if not isinstance(row.get("quality"), (int, float)) or isinstance(row["quality"], bool) or not 0.9 <= row["quality"] <= 1:
             raise ValueError("Web import quality outside permitted range")
@@ -66,6 +82,8 @@ def apply_to_project(project: Path, profile_path: Path = PROFILE, source_root: P
         raise ValueError("Export project missing")
     profile = load_profile(profile_path)
     actual = sorted(p.relative_to(project).as_posix() for name in ALLOWED_ROOTS for p in (project / name).rglob("*.webp"))
+    admitted_extra = {row["path"] for row in profile["assets"]} & set(PAYLOAD12_PATHS)
+    actual = sorted(actual + [name for name in PAYLOAD12_PATHS if name in admitted_extra and (project / name).is_file()])
     if actual != [row["path"] for row in profile["assets"]]:
         raise ValueError("Web UI asset inventory changed; re-audit import profile")
     pending = []
@@ -96,11 +114,28 @@ def apply_to_project(project: Path, profile_path: Path = PROFILE, source_root: P
             "max_pack_bytes": profile["max_pack_bytes"]}
 
 
-def verify_pack(pack: Path, profile_path: Path = PROFILE) -> dict:
+def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root: Path | None = None) -> dict:
+    """Verify every admitted payload, except explicitly proven release exclusions.
+
+    Omitting release_scope_root retains the strict full-inventory contract.
+    An explicit root must validate the complete reviewed release scope and the
+    actual, unfiltered PCK directory before any profile row can be omitted.
+    """
     pack = Path(pack)
     profile = load_profile(profile_path)
     if pack.stat().st_size > profile["max_pack_bytes"]:
         raise ValueError(f'Web pack exceeds audited budget: {pack.stat().st_size} > {profile["max_pack_bytes"]}')
+    excluded = set()
+    scope_receipt = None
+    if release_scope_root is not None:
+        release_scope_root = Path(release_scope_root).resolve()
+        helper = ROOT / "tools/art/release_scope.py"
+        spec = importlib.util.spec_from_file_location("_web_import_release_scope", helper)
+        scope = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scope)
+        excluded = set(scope.release_exclusion_paths(release_scope_root))
+    verified = 0
+    excluded_profile_paths = []
     with pack.open("rb") as stream:
         magic, version, _major, _minor, _patch, flags, base, directory = struct.unpack("<6I2Q", stream.read(40))
         if magic != 0x43504447 or version != 4 or flags != 2:
@@ -117,7 +152,18 @@ def verify_pack(pack: Path, profile_path: Path = PROFILE) -> dict:
             if offset + base + size > directory or name in entries or entry_flags:
                 raise ValueError("Invalid Web PCK directory")
             entries[name] = (offset + base, size, digest)
+        if release_scope_root is not None:
+            # Include every entry, not only profiled textures: original files,
+            # remaps and imported platform variants must all be absent.
+            scope_receipt = scope.verify_release_package_entries(release_scope_root, entries)
+            scope_receipt.update(source_root=str(release_scope_root), helper_sha256=sha(helper))
+        resource_names = {name.removeprefix("res://") for name in entries}
         for row in profile["assets"]:
+            if row["path"] in excluded:
+                if row["imported_path"] in resource_names:
+                    raise ValueError("Excluded Web profile texture present in pack: " + row["path"])
+                excluded_profile_paths.append(row["path"])
+                continue
             if row["imported_path"] not in entries:
                 raise ValueError("Profiled Web texture missing from pack: " + row["path"])
             offset, size, digest = entries[row["imported_path"]]
@@ -125,7 +171,13 @@ def verify_pack(pack: Path, profile_path: Path = PROFILE) -> dict:
             data = stream.read(size)
             if hashlib.md5(data).hexdigest() != digest or hashlib.sha256(data).hexdigest() != row["imported_sha256"]:
                 raise ValueError("Web packed texture differs from admitted import: " + row["path"])
-    return {"profile_sha256": sha(Path(profile_path)), "helper_sha256": sha(Path(__file__)),
+            verified += 1
+    receipt = {"profile_sha256": sha(Path(profile_path)), "helper_sha256": sha(Path(__file__)),
             "pack_sha256": sha(pack), "pack_bytes": pack.stat().st_size,
-            "max_pack_bytes": profile["max_pack_bytes"], "verified_textures": len(profile["assets"]),
+            "max_pack_bytes": profile["max_pack_bytes"], "verified_textures": verified,
             "pack_entries": count}
+    if scope_receipt is not None:
+        receipt["release_scope"] = scope_receipt
+        receipt["excluded_profile_paths"] = excluded_profile_paths
+        receipt["excluded_profile_textures"] = len(excluded_profile_paths)
+    return receipt

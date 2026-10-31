@@ -149,6 +149,7 @@ func _test_powder_and_danger() -> void:
 		chaser._puffs = MultiMeshInstance3D.new()
 		chaser.add_child(chaser._puffs)
 		chaser._time = 120.0
+		var safe_gap_opacity := 0.0
 		for gap: float in [34.0, 4.0]:
 			chaser.gap = gap
 			chaser.position.z = gap
@@ -156,12 +157,34 @@ func _test_powder_and_danger() -> void:
 			_check(chaser._face.visible == (gap > 10.0) and chaser._puffs.visible == (gap > 10.0),
 				"distant_wall_cannot_cross_camera_%s_gap%s" % [shape, gap])
 			chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.016)
+			_check(chaser._catch_canvas.visible and chaser._catch_surround.texture == RunnerHUDArt.catch_surround(shape.y >= shape.x)
+				and chaser._catch_surround.modulate.a >= 0.30 and chaser._catch_surround.modulate.a <= 0.70
+				and not chaser._catch_title.visible
+				and not chaser._catch_snow.visible and not chaser._catch_illustration.visible,
+				"running_has_reference_banks_without_fatal_overlay_%s_gap%s" % [shape,gap])
 			var lip := chaser._intro_front
 			var height := lip.texture.get_height() * lip.pixel_size * lip.scale.y
 			var crest := camera.unproject_position(lip.global_position + Vector3.UP * height * 0.13)
-			_check(crest.y >= float(shape.y) * 0.90, "powder_crest_stays_below_action_%s_gap%s" % [shape, gap])
+			_check(crest.y >= float(shape.y) * 0.82 and crest.y <= float(shape.y) * 0.94, "powder_crest_stays_below_action_%s_gap%s" % [shape, gap])
 			var opacity := 1.0 - (1.0 - lip.modulate.a) * (1.0 - chaser._intro_back.modulate.a)
-			_check(opacity <= 0.56 and opacity >= 0.3, "powder_is_readable_translucent_threat_%s_gap%s" % [shape, gap])
+			# Owner's Oct19 density correction keeps ordinary snow lighter but
+			# gives close banks a substantial body. Accepted close-gap composition
+			# reaches ~0.733 at the fully opaque texel, with its crest still below
+			# the action. This is a local two-layer maximum, not full-screen haze.
+			var close_gap := gap <= 10.0
+			_check(opacity <= (0.76 if close_gap else 0.70)
+				and opacity >= (0.70 if close_gap else 0.40),
+				"running_powder_density_bounded_by_pressure_%s_gap%s" % [shape, gap])
+			if close_gap:
+				_check(opacity > safe_gap_opacity, "close_running_snow_stronger_than_safe_gap_%s" % shape)
+			else:
+				safe_gap_opacity = opacity
+			var bank_opacity := chaser._catch_surround.modulate.a
+			chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.5)
+			var later_opacity := 1.0 - (1.0 - lip.modulate.a) * (1.0 - chaser._intro_back.modulate.a)
+			_check(is_equal_approx(opacity, later_opacity)
+				and is_equal_approx(bank_opacity, chaser._catch_surround.modulate.a),
+				"running_powder_motion_does_not_flash_opacity_%s_gap%s" % [shape, gap])
 		chaser.overrun()
 		chaser.present_overrun(0.45)
 		_check(not chaser._face.visible and not chaser._puffs.visible,

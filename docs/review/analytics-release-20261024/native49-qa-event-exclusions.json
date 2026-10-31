@@ -1,0 +1,25 @@
+{
+  "purpose": "Exclude native49 release QA from product analytics; no production rows deleted",
+  "build": "native-ios-49-35e556b1fe6e",
+  "event_ids": [
+    "0bc371bad5539b2593f1b9b949c6019b",
+    "222ac49e6f0a98ff98736f663af663f8",
+    "418f61723ff688b35cb24c99f3b503bf",
+    "4ab3d955e576ed17566926ae0468c65f",
+    "60f516be14c45a71a273593b60ee449b",
+    "6c499df46938c3b8a995ed1d340be209",
+    "81d6763f5f7a4f9f9f3e56c58dd45115",
+    "8862aa1f3df4de196bcdb4edcfcee595",
+    "9b21946c6a4ea38955d4ee4a4cd8b5a9",
+    "b44ee0de3a8f31f6980b4dc793cc2463",
+    "bd5da8903bae6db59ec080eefad78451",
+    "c27ff5ba75fcd46c4f81b2f5e257ca87",
+    "e0f9d8cd53016b02a9e1986e8bac4888",
+    "ea63b343d690d1495f0415ddc8f1f58b",
+    "f8ef3a734da8949e8300f418db3d2ef3"
+  ],
+  "count": 15,
+  "source": "native49-retention-observed.json",
+  "source_sha256": "3b14d4a3289a336b84be5f7db644ec197e1a05a973f2568d6a75a86ed2e034c8",
+  "android": "No observed QAanalytics IDs; defaultOff boot only"
+}

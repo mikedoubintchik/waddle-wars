@@ -7,10 +7,10 @@ func _ready() -> void:
 		return
 	AudioManager._library = {}
 	AudioManager._one_shot_cache = {}
-	var report := {"course_samples":[],"mission_scenarios":[],"pacing_version":RunnerMissions.PACING_VERSION,"limits":"Real spawned opportunities; collection/action/survival assumptions are synthetic, not measured player behavior. Active play only; excludes menus/retry downtime."}
+	var report := {"course_samples":[],"mission_scenarios":[],"pacing_version":RunnerMissions.PACING_VERSION,"limits":"Real spawned objects; jump/slide timing below remains synthetic, NOT calibrated from these counts; collection/action/survival assumptions are synthetic, not measured player behavior. Active play only; excludes menus/retry downtime."}
 	for seconds: int in [60,150,300,450]:
 		var d := _distance(seconds)
-		var totals := {"fish":0,"crates":0,"ramps":0,"hazard_rows":0}
+		var totals := {"fish":0,"crates":0,"ramps":0,"hazard_rows":0,"jump_obstacles":0,"slide_obstacles":0}
 		for seed_value: int in [419,1701,90210]:
 			var track := RunnerTrack.new()
 			add_child(track)
@@ -20,20 +20,25 @@ func _ready() -> void:
 			track._seed = seed_value
 			track._next_powerup_z = -RunnerTrack.POWERUP_FIRST
 			for index: int in ceili(d / RunnerConfig.CHUNK_LENGTH):
-				track._spawn_chunk(index,clampf(float(index)*RunnerConfig.CHUNK_LENGTH/7000.0,0.0,1.0))
+				track._spawn_chunk(index,clampf(float(index)*RunnerConfig.CHUNK_LENGTH/RunnerTrack.DIFFICULTY_DISTANCE,0.0,1.0))
 				var chunk: RunnerTrack.RunnerChunk = track._chunks.back()
 				for node: Node in chunk.get_children():
 					if node is Node3D and -(node as Node3D).global_position.z > d: continue
 					if node.is_in_group(RunnerConfig.GROUP_PICKUP): totals["fish"] += 1
 					if node.is_in_group(RunnerConfig.GROUP_POWERUP): totals["crates"] += 1
 					if node.get_meta("kind", "") == "ramp": totals["ramps"] += 1
+					if node.get_meta("kind", "") == "low": totals["jump_obstacles"] += 1
+					if node.get_meta("kind", "") == "bar": totals["slide_obstacles"] += 1
 				totals["hazard_rows"] += chunk.rows.size()
 				track._chunks.erase(chunk)
 				chunk.free()
 			track.free()
 		var sample := {"run_seconds":seconds,"metres":d,"seeds":3,"ten_hour_metres":d/seconds*36000.0,
 			"fish_per_km":float(totals["fish"])/3.0/d*1000.0,"crates_per_km":float(totals["crates"])/3.0/d*1000.0,
-			"ramps_per_km":float(totals["ramps"])/3.0/d*1000.0,"hazard_rows_per_km":float(totals["hazard_rows"])/3.0/d*1000.0}
+			"ramps_per_km":float(totals["ramps"])/3.0/d*1000.0,"hazard_rows_per_km":float(totals["hazard_rows"])/3.0/d*1000.0,
+			"jump_objects_per_km":float(totals["jump_obstacles"])/3.0/d*1000.0,
+			"slide_objects_per_km":float(totals["slide_obstacles"])/3.0/d*1000.0,
+			"action_count_limit":"Spawned objects, not traversable route clears; mutually exclusive lanes and collisions not solved."}
 		report["course_samples"].append(sample)
 		var capture := 0.12 if seconds==60 else (0.24 if seconds==150 else 0.4)
 		var scenario := _simulate_missions(seconds,capture,sample)

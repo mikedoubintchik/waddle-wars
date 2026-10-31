@@ -1,0 +1,13 @@
+{
+  "removed_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/promotable-build51-20261025/android51-universal.apks",
+  "removed_bytes": 479716793,
+  "removed_sha256": "787316244fae452f3a61c78aa171280262497211e06465b45dd0419dcfaf58dc",
+  "aab_retained": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/build/waddle-wars.aab",
+  "aab_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "regeneration": "bundletool build-apks from retained signed AAB and debug keystore; install-apks on existing emulator",
+  "android_emulator_app_data_preserved": true,
+  "before_free_bytes": 8295424000,
+  "after_free_bytes": 8775110656,
+  "observed_gain_bytes": 479686656,
+  "utc": "2026-10-25T07:01:22.704911+00:00"
+}

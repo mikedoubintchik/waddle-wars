@@ -1,0 +1,18 @@
+Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-10-25 03:02:43.601  INFO: [ContentDelivery.Uploader.AFD018300] 
+==========================================
+UPLOAD SUCCEEDED with no errors
+Delivery UUID: efb353ba-7043-4ed5-9dbb-4b110fb8e639
+Transferred 432983153 bytes in 14.184 seconds (30.5MB/s, 244.215Mbps)
+==========================================
+{
+  "details" : {
+    "delivery-uuid" : "efb353ba-7043-4ed5-9dbb-4b110fb8e639",
+    "transferred" : "432983153 bytes in 14.184 seconds (30.5MB/s, 244.215Mbps)"
+  },
+  "os-version" : "Version 26.5.2 (Build 25F84)",
+  "success-message" : "No errors uploading archive at '/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-production-archive-current-b51/ipa-export/waddlewars.ipa'.",
+  "tool-path" : "/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "26.40.1 (174001)"
+}

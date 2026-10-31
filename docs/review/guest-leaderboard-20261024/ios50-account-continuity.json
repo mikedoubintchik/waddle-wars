@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "assignment_id": "WW-IOS50-ACCOUNT-CONTINUITY",
+  "status": "metadata_assembled_for_audit",
+  "reviewed_utc": "2026-10-25T05:19:52.609245+00:00",
+  "candidate": {
+    "version": "1.1.0",
+    "build_number": 50,
+    "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b"
+  },
+  "ipa_sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+  "prior_acceptance": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-account-acceptance.json",
+    "sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f"
+  },
+  "native_runtime_replayed": false,
+  "owner_policy": "Browser-first shared Godot acceptance; native SDK/auth boundary unchanged; no personal phone replay. Historical native observations retain original dates/platforms.",
+  "components": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/native_auth_client.gd",
+      "sha256": "a46ec8de7a265710dff4a0891a86fdd92828518c81b002df1195cf86e0601af6",
+      "prior49_sha256": "a46ec8de7a265710dff4a0891a86fdd92828518c81b002df1195cf86e0601af6",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/network/account_lifecycle_client.gd",
+      "sha256": "6c92c3be7d88578ebc91b1f71577de2d28547f760a862087b9a4a4d6312d5ada",
+      "prior49_sha256": "6c92c3be7d88578ebc91b1f71577de2d28547f760a862087b9a4a4d6312d5ada",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/network/leaderboard_client.gd",
+      "sha256": "32a399c43e05307f445baa9010139e72eddfe39b18d65d6dc5c08721ef68ef3a",
+      "prior49_sha256": "278141b35824513000728dfbcbf975094427f91f9e60b7dfe0461d4e81917ad5",
+      "unchanged_from49": false
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/save/save_manager.gd",
+      "sha256": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+      "prior49_sha256": "e4f028184163e3105f5f237a678f186cabaee98b61ea6105fb016379c27ba0e1",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/save/cloud_save_reconciler.gd",
+      "sha256": "7d603e5eb498daa8db863963acaca2574fdd224dbffa6dde793ea41a73cbb908",
+      "prior49_sha256": "7d603e5eb498daa8db863963acaca2574fdd224dbffa6dde793ea41a73cbb908",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/commerce_client.gd",
+      "sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "prior49_sha256": "1fd2229f293e7d5e03ef0a3ebb51b9267fc44e67f891cb6ebe15dcff6508268f",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "prior49_sha256": "f3f35a19ec9da421d6dc26e1a0b9743799fee21c083688ca4b1104cf0542670b",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/utilities/game_config.gd",
+      "sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+      "prior49_sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/runner/runner_daily_challenge.gd",
+      "sha256": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "prior49_sha256": "ced35bff86cc16a7c02814ccea5ee8bfd9ebb052df5a2bb284e6d469ffad954d",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/progression/cosmetic_target.gd",
+      "sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803",
+      "prior49_sha256": "0d19f203493bf577e18cb62484e59bebde15b0af7e45fc8c43b07ca9feae2803",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce_native_auth.mjs",
+      "sha256": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be",
+      "prior49_sha256": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/account_lifecycle.mjs",
+      "sha256": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6",
+      "prior49_sha256": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce_providers.mjs",
+      "sha256": "9b6d06c26f078b28c91bff1cae0415f97051c6a93d626c8f460ffba670066aa0",
+      "prior49_sha256": "9b6d06c26f078b28c91bff1cae0415f97051c6a93d626c8f460ffba670066aa0",
+      "unchanged_from49": true
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/native_accounts_policy.mjs",
+      "sha256": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad",
+      "prior49_sha256": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad",
+      "unchanged_from49": true
+    }
+  ],
+  "current_evidence": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/native_accounts_client-r3.log",
+      "sha256": "9ed8509d7fb937fe6cf175ddcb56ee0ad1b99f073d3ce5aa25c9da8ca3b1a8bc"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/account_auth_ui-r7.log",
+      "sha256": "022bdbce58d28349c76830fedc7ec96d3e1b10b817d0c0b2392c0545e5aec65f"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/online_auth_contract-final.log",
+      "sha256": "42274a4cd97adb0dc897dfe9dbd2dcf5c6ee89bedceaa9e83d8bbc73d872d0e7"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/guest_leaderboard-final.log",
+      "sha256": "a6bcdfb8f9c2c8dd82a64dd6a6c62cf9d5707b307cd69d98865828c8c267fd58"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/final-client-checks.json",
+      "sha256": "cdff6e7783723cb7e80619c3be14ba6cc902818d4bbac5c1373bf6c63d8f64ad"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/runtime-candidate.json",
+      "sha256": "0aef6630b457e1e73cc1cd195aa6f107a4c28087015d1279ca97ffd19c49e2fa"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/production-backend-deployment.json",
+      "sha256": "597ecbfd65464653cdf235ebf81fdc5551c0ac7a8bd7ae1e79f6a73961e57a69"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-deployment.json",
+      "sha256": "67e899aa072cd2b1a067888381233e7dddcca05491938641fc2f5ac52ae2dbd8"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/staging-live-roundtrip.json",
+      "sha256": "bcef81b81d6cd39c467b1b37416218b285ab1b95df770b883172c44d31aa67eb"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/backend-runtime.json",
+      "sha256": "45f136feadc9e1eed21ea9b949c0bd8da96d67cecd6cd23e046a3a2afbac2b4e"
+    }
+  ],
+  "native_bridge": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/ios/plugins/WaddleStoreKit/waddle_build_receipt.json",
+    "sha256": "292849b443a289d2248dd0537ccee323f18ed79f301c1adee9e947c25a6f8943",
+    "unchanged_from49": true,
+    "template": {
+      "path": "inputs/ios-template.zip",
+      "sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+    }
+  },
+  "changed_component_scope": "leaderboard_client adds guest/channel score path; current guest43/auth80 fixtures replace old leaderboard whole-file continuity. Unchanged SDK/auth component observations only are reused; no assertion whole client/backend unchanged."
+}

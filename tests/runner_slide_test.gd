@@ -1,5 +1,5 @@
 extends Node
-## Exercise input intent, uninterrupted slides and real production bar colliders.
+## Exercise finite hold, deliberate retriggers and real production bar colliders.
 ## Physics shape queries sample the exact player capsule at both 30 and 60 FPS;
 ## the static course is synchronized once, with no wall-clock replay dependency.
 
@@ -14,8 +14,7 @@ func _ready() -> void:
 	await _test_keyboard_hold()
 	for run_speed: float in [RunnerConfig.START_SPEED, RunnerConfig.MAX_SPEED]:
 		for fps: int in [30, 60]:
-			for held: bool in [false, true]:
-				await _test_bar_chain(run_speed, fps, held)
+			await _test_bar_chain(run_speed, fps)
 	await _test_same_frame_overlap_boundary()
 	await _test_dense_transition_contacts()
 	Input.action_release(&"slide")
@@ -107,11 +106,12 @@ func _test_keyboard_hold() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	player._advance_slide(RunnerConfig.SLIDE_TIME * 5.0)
-	_check("held_action_stays_down_through_long_chain", player.state == RunnerPlayer.State.SLIDE)
+	_check("held_action_expires_at_fixed_duration", player.state == RunnerPlayer.State.RUN
+		and player._height == RunnerConfig.STAND_HEIGHT)
 	Input.action_release(&"slide")
 	player._read_input()
 	player._advance_slide(1.0 / 60.0)
-	_check("release_after_minimum_exits_immediately", player.state == RunnerPlayer.State.RUN)
+	_check("release_after_expiry_remains_upright", player.state == RunnerPlayer.State.RUN)
 
 	Input.action_press(&"slide")
 	player._read_input()
@@ -152,8 +152,8 @@ func _test_keyboard_hold() -> void:
 	await get_tree().process_frame
 
 
-func _test_bar_chain(run_speed: float, fps: int, held: bool) -> void:
-	var label := "%.0fmps_%dfps_%s" % [run_speed, fps, "hold" if held else "swipes"]
+func _test_bar_chain(run_speed: float, fps: int) -> void:
+	var label := "%.0fmps_%dfps_swipes" % [run_speed, fps]
 	var track := RunnerTrack.new()
 	track._headless = true
 	track._lane_jump_z = PackedFloat32Array([1.0e9, 1.0e9, 1.0e9])
@@ -175,19 +175,7 @@ func _test_bar_chain(run_speed: float, fps: int, held: bool) -> void:
 	# Synchronize the static production colliders before deterministic queries.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	if held:
-		# action_press schedules its physics edge for the NEXT physics tick.
-		# Inject and consume in process_frame, as RunnerGame does, rather than
-		# losing that edge by reading inside the fixture's physics_frame await.
-		await get_tree().process_frame
-		Input.action_press(&"slide")
-		player._read_input()
-		_check(label + "_hold_input_started", Input.is_action_pressed(&"slide")
-			and player.state == RunnerPlayer.State.SLIDE and player._slide_held)
-		await get_tree().process_frame
-		await get_tree().process_frame
-	else:
-		player.slide()
+	player.slide()
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = player._capsule
 	query.collision_mask = RunnerTrack.HAZARD_LAYER
@@ -200,7 +188,7 @@ func _test_bar_chain(run_speed: float, fps: int, held: bool) -> void:
 	var retrigger_frames := roundi(float(fps) * 0.5)
 	for frame: int in frames:
 		# A fresh swipe every half second is deliberately EARLIER than expiry.
-		if not held and frame > 0 and frame % retrigger_frames == 0:
+		if frame > 0 and frame % retrigger_frames == 0:
 			player.slide()
 		player.tick(1.0 / float(fps), run_speed)
 		query.transform = player._shape.global_transform

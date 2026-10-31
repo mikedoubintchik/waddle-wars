@@ -1,0 +1,1689 @@
+{
+  "schema": 1,
+  "assignment_id": "WW-NATIVE-VISUAL-DESKTOP-WARDROBE",
+  "revision": "r1",
+  "reviewer": "/root/home_nav_review",
+  "completed_at_utc": "2026-10-25T01:09:53.302148+00:00",
+  "scope": "33 desktop customize* and equipment_* original screenshots only; frozen Chrome offline QA export. Coordinator owns gallery acceptance and release gates.",
+  "verdict": "accepted_with_recorded_baseline_differences",
+  "review_complete_percent": 100,
+  "counts": {
+    "routes_inspected": 33,
+    "current_full_originals_visually_inspected": 33,
+    "unique_current_jpgs": 25,
+    "unique_reference_hashes_visually_inspected": 22,
+    "prior_full_frame_pixel_comparisons": 33,
+    "focused_prior_originals_opened": 6,
+    "accepted": 33,
+    "rejected": 0,
+    "new_blocking_visual_defects": 0,
+    "matching_source_pack_ready_dummy_offline_sidecars": 33
+  },
+  "export_build_identity": {
+    "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+    "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+    "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "runtime_audio_driver": "Dummy",
+    "qa_auth_isolation": "offline_visual_qa"
+  },
+  "identity_note": "Exporter source fingerprint and PCK identity copied from and verified equal across all 33 sidecars. No claim that an independent runtime inventory uses the same hash scope.",
+  "reference_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/manifest.json",
+    "sha256": "4da18e26287bba9b71239760eaaca9de1c0bb05e9fb313e53d722ff5104a5c13"
+  },
+  "prior_accepted_review": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/desktop-visual-review.json",
+    "sha256": "d2dd552a23947983ff52233ab6118c5bb12aba7c139b2b8f87a24f6ade2b2f6c"
+  },
+  "method": [
+    "Opened every assigned 1600x900 current original uncropped at readable size and visually checked page geometry, labels, portraits, price/status badges, selected tabs, arrows and footer.",
+    "Opened each distinct pinned reference image, reusing exact-hash duplicate references. Full-page Penguins reference governs common composition; character/item cutouts govern art identity, not page layout.",
+    "Checked every prior original and reference hash against accepted manifest; calculated uncropped same-resolution RGB differences for all 33 current/prior pairs. Pixel differences are not treated as proof of defect or pixel identity.",
+    "Opened prior full-frame customize, customize_trails, equipment_body_chinstrap, equipment_hat_headset, equipment_hat_beanie and equipment_trail_aurora for focused visual comparison; reused hash-bound prior accepted review for unchanged responsive/item decisions.",
+    "Read all 33 sidecars and verified ready status, matching route, source/PCK, Dummy audio and offline_visual_qa. This is not a rerun of the coordinator full capture validator."
+  ],
+  "observations_and_differences": [
+    {
+      "id": "reference_sample_content",
+      "severity": "accepted_baseline_difference",
+      "description": "Full-page reference uses sample wallet, scarf-wearing Emperor, Rockhopper/Snowbelle inventory and longer live-outfit footer. Accepted game adaptation retains real selected species/items, earned-goal strip, compact YOUR OUTFIT/TRYING ON with RESET, explicit equip action and carousel arrows. No redesign requested or performed."
+    },
+    {
+      "id": "capture_state_values",
+      "severity": "capture_state_difference",
+      "description": "Current wallet is 0. Prior accepted initial customize also 0; subsequent prior states show 6. NEED n MORE FISH consequently differs. Prices, long text and badges remain contained. No claim of equal save data or purchase behavior."
+    },
+    {
+      "id": "clean_idle_alias",
+      "severity": "capture_state_difference",
+      "description": "Current customize_trails shows Emperor, no trail equipped and YOUR OUTFIT. Prior alias retained Chinstrap temporary preview and TRYING ON. Both share intact category/cards/footer geometry; current clean idle state is not a visual regression."
+    },
+    {
+      "id": "unchanged_partial_next_card",
+      "severity": "unchanged_baseline_deviation",
+      "description": "Middle body carousel shows a narrow strip of next card at right scissor edge, also present in accepted prior evidence/review. Three primary cards and selected border remain complete; strip stays inside carousel/enclosure. Existing imperfection retained, not relabeled intentional."
+    },
+    {
+      "id": "item_reference_scope",
+      "severity": "evidence_scope",
+      "description": "Individual item/body references are art cutouts or studio portraits. Runtime removes studio background and displays extracted hero/card art. Those references do not independently specify page geometry; shared full-page reference and accepted actual do."
+    },
+    {
+      "id": "animated_trail_phase",
+      "severity": "capture_limitation",
+      "description": "Trail particles are tiny and phase-dependent in these static wardrobe frames; visible particle position/intensity differs from prior. Thumbnails retain pinned snowflake/fish/aurora/rainbow identity. Static images do not validate motion or gameplay visibility."
+    }
+  ],
+  "entries": [
+    {
+      "id": "customize",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize.jpg",
+      "sha256": "d1020542d6ae503dba9820f74793762124a6900eca8041ea2715b0736378a37f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize.json",
+      "sidecar_sha256": "93c3e2c34be3acc816a93410a2b27912dde75c1bd556967b085a103026c51be8",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-customize.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/customize.jpg",
+      "prior_sha256": "50f00026f13ed6d3cae770576f24e1754cc25a1e67970e8226ba52c85f73f40e",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 1.497744,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "customize_insufficient",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize_insufficient.jpg",
+      "sha256": "ccefd222f15ddefd24fcead62377d7c913fd8576765d713a519bc3d18c42c9f8",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize_insufficient.json",
+      "sidecar_sha256": "946f1132e9cf4b80bc748363072f38f1fbe669b9a5f6c2e241ac0c00965164a6",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-customize_insufficient.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/customize_insufficient.jpg",
+      "prior_sha256": "4cbfdf5b7fb8046c8073b86edeca5f53511269f148d65e4c45771237dacb453e",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.599926,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "customize_trails",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize_trails.jpg",
+      "sha256": "8d1b5b39fef0622d7c5dd1e8617a0e1f35401230bfbc1a480c95a692d78d2cdc",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/customize_trails.json",
+      "sidecar_sha256": "8395b29a05297b3fb0ee8a667a55cbca302bc8685676161304b8e17eb05bb2c0",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-customize_trails.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/customize_trails.jpg",
+      "prior_sha256": "3880df1cff0c386cd320ae0de9b83275f3dece3ad14ab31704be4e1e1a6ce0be",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 9.168969,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "clean_idle_alias"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_adelie",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "638f001a13aec546a14fadead8cef11e338d2cfd1eb6b58c59084be09df6cb10",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_adelie.json",
+      "sidecar_sha256": "e112cf42dcc4c269dd8db8c9a30f93741d33ce04caa4f7590796027035daa23f",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_adelie.png",
+      "reference_sha256": "f9a5eabb262798e0610d5a55937ec08b34196982e28355e78f15ea3f9a31afe3",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_adelie.jpg",
+      "prior_sha256": "b72b434bea9b8cb034810514050fc792d20696f53eeb87f2f8aaca8b3d257c1e",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.582825,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_chinstrap",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "ccefd222f15ddefd24fcead62377d7c913fd8576765d713a519bc3d18c42c9f8",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_chinstrap.json",
+      "sidecar_sha256": "c81ba109580434ff7a0b733c892d24701f7bc9ad22a5b2568e114711c6a851ad",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_chinstrap.png",
+      "reference_sha256": "df7ed2f02a384484a93d4593dedf2cfb67374d8fda3e3dd78821f10683046c68",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_chinstrap.jpg",
+      "prior_sha256": "4cbfdf5b7fb8046c8073b86edeca5f53511269f148d65e4c45771237dacb453e",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 1.599926,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_classic",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_classic.jpg",
+      "sha256": "d1020542d6ae503dba9820f74793762124a6900eca8041ea2715b0736378a37f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_classic.json",
+      "sidecar_sha256": "0ab64c3bb6200195066e67729b5d2d40bc80a9e93ccecf542f8c8e2829279de6",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_classic.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_classic.jpg",
+      "prior_sha256": "b23d50b6dd82b776b0077d9301f6db2518e3f0be2082311683714e72042aef99",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.578472,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_gentoo",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "04637c314135b4a6546f09edd96ad48a2444a6fb854da92b47a4bd98086d9c54",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_gentoo.json",
+      "sidecar_sha256": "0883eac144f35179e74d1d6512cdfc6bf21576d40baeea46089f08199966cb64",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_gentoo.png",
+      "reference_sha256": "31f39f202d14972928e115fa3d6f06037bdd39b2ccbcf5dcc9308c54d3a7fcd1",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_gentoo.jpg",
+      "prior_sha256": "d1f0baf400dda83ed382aa79c40c7c61b820a218f30ee17c9d4b2d64b76b7efe",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.569076,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_macaroni",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "5b1d70c1163e040e425f8a5922c5a32aec315184dfe17c2a1da2f4a8cc31139b",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_macaroni.json",
+      "sidecar_sha256": "24906ab37c9724323b4b4d81328e83c1b1b92bb6d891851ad9af1271a49c6361",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_macaroni.png",
+      "reference_sha256": "c144bdf0e00a4b954c7da5a83a7b9d798bf9f6b2906f3f9d4b768cf3871ddc37",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_macaroni.jpg",
+      "prior_sha256": "f211d0b2135bec9f45281fa42be9cff2801fe806e36315502e1b3322c3d016b2",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.755229,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_midnight",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "57f8167f365cbabd1205d97b9cef8b8face335b90c6be566f76fba90fbb2032a",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_midnight.json",
+      "sidecar_sha256": "138c47fa610356bc6bf4bb10807bdb609ce5c769c858218e1e8b02fce0d4bc43",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_midnight.png",
+      "reference_sha256": "d3d3ce5a78281ed6b8dc5bedc5ea901c02a1ac8babe64340267676911dde68cc",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_midnight.jpg",
+      "prior_sha256": "e88e5b749cb5b2064a74356032253ce327130120bb4180f4a471d4d0db2f0ef7",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.765984,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_rockhopper",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "39aaeac52f3576ef893cdd629873801b8fcbe8882210c5abfd95dead1e0e9e11",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_rockhopper.json",
+      "sidecar_sha256": "743238249f61cf41ec0022314b8c8a9393ddf62774f4b01aaead17e86b61d3f0",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_rockhopper.png",
+      "reference_sha256": "90047b65259e28633bc89f6ab68eb51bfe2100a95256a286f3aeadbfcec017f9",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_rockhopper.jpg",
+      "prior_sha256": "d1b969820fd56a40d3ad88658c2bfee79f280c75a04cf272a79f8f2ccc5f30cd",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.691146,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_snowy",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "1d9ebd615f4b4d246c1641f7770a7b2bbbdef2f785050cc0bfba0b21955ca90b",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_body_snowy.json",
+      "sidecar_sha256": "86b25b10e89c1982db9e369702982814572878795ebbea8684fef7895395a0f6",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_body_snowy.png",
+      "reference_sha256": "d1bfc7225788bad322fd1d8eb6a3176707e7aed5e23c1db8b7f2b28da14f6460",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_body_snowy.jpg",
+      "prior_sha256": "7c3b92790359a41ab897720bcd4bf28afa6a4725a8753d682b4565e7d4d6c19d",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.579991,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_body",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_body.jpg",
+      "sha256": "d1020542d6ae503dba9820f74793762124a6900eca8041ea2715b0736378a37f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_body.json",
+      "sidecar_sha256": "1ceb5a5d214849e951e1aee25321399d401a5fdc1a575822926f3efeb08388eb",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_category_body.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_category_body.jpg",
+      "prior_sha256": "b23d50b6dd82b776b0077d9301f6db2518e3f0be2082311683714e72042aef99",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.578472,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_goggles",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "824dc301c2f82428abe1062e3eedc6e9e53129ef68ad4531c585d8999bcd9cbe",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_goggles.json",
+      "sidecar_sha256": "a115046d8ee7333915543deb3b16cf5ebdca44675b1621587a0b9ab2a89b802b",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_category_goggles.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_category_goggles.jpg",
+      "prior_sha256": "56e5aca789fd51a24fcf81a79bb377f7b4f13a3747ae9b13066ed729e5b249b1",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.564562,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_hat",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_hat.jpg",
+      "sha256": "0263044794935c7a40c667616686ec0ac2cca98a36cb3ba81a790986fdca03ce",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_hat.json",
+      "sidecar_sha256": "371c242120961186f885c13bf55809878a62d4169bd09cb4909abc6dd94cd70f",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_category_hat.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_category_hat.jpg",
+      "prior_sha256": "dd4066271b44fadc68f174bd7be1741dbaf029b5eb895a5a2b2a1f96c93c4ae6",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.557637,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_scarf",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "bd08a967912e7b6902fc0de54491ffaee260f15ffb98c0af5773437d38849077",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_scarf.json",
+      "sidecar_sha256": "4cd44cc040032bf547956810adc2606b56b235d2705a66415825adce8f230345",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_category_scarf.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_category_scarf.jpg",
+      "prior_sha256": "057ab5ca7d6e858269b17988b0917eb4be8b12f9461d293a155c89e73bf11b8c",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.567344,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_trail",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_trail.jpg",
+      "sha256": "8d1b5b39fef0622d7c5dd1e8617a0e1f35401230bfbc1a480c95a692d78d2cdc",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_category_trail.json",
+      "sidecar_sha256": "f70ac3cdb15ec1e1d072126fab989f69421911fd5e84d5acb2f373cced3c9cdd",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_category_trail.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_category_trail.jpg",
+      "prior_sha256": "72fc0dc254ad1dfd6ef4642a5512b3a164e6b92da2e21ce1939271cc1f0f7fd7",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.54337,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_aviator",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "22f1889ea69975e091ae50a9a8a03346fae10d91fc7fe4207cd79426855cd2d9",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_aviator.json",
+      "sidecar_sha256": "cb2c6cf01292c23178ed6bc2c86608c2e6126e72106f3c0b13a771329c0e05cf",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_goggles_aviator.png",
+      "reference_sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_goggles_aviator.jpg",
+      "prior_sha256": "229d3e9faf03fa2eafe9c03410d50006f92de164b9848642d851487172b123d8",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.744116,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_none",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "824dc301c2f82428abe1062e3eedc6e9e53129ef68ad4531c585d8999bcd9cbe",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_none.json",
+      "sidecar_sha256": "f7de9f3cfc5926dc32461a3763b02ed6a2da672dda355d1c7eba63af3f249666",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_goggles_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_goggles_none.jpg",
+      "prior_sha256": "56e5aca789fd51a24fcf81a79bb377f7b4f13a3747ae9b13066ed729e5b249b1",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.564562,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_ski",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "c70faf63bce3522483d6036a43f297c8643a35c2bb947fbb11984d4d21c60de5",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_goggles_ski.json",
+      "sidecar_sha256": "bc21b1a7b42b1c6a69dc62834986aa0f56c03dcffa76fec3b71214999723c3e2",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_goggles_ski.png",
+      "reference_sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_goggles_ski.jpg",
+      "prior_sha256": "6949581df14b54cea110bc631207d24bbcc94a8a9605e9e658762a3ef44a0515",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.641855,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_beanie",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "33e412b44e9503b616ff47df100403971e76b07976b517a744595c52cf371a51",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_beanie.json",
+      "sidecar_sha256": "b54a172a8728b205096759bafb223b195db2ba14279435365ba756337f788b1c",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_hat_beanie.png",
+      "reference_sha256": "0a40d5e5a52e6396b99e5a4d7cbf7b53eaa2dcbacc5892ad548b3f5b201ddc17",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_hat_beanie.jpg",
+      "prior_sha256": "34bcf510c600c696828b4b73bb61c8674f4d55e7125faac8a98163cc86ecc6e4",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 1.654439,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_crown",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "8e324f20332433ab224f65d91a2a099b643eae0a5a865e83fffaf40f79a4f30b",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_crown.json",
+      "sidecar_sha256": "56cbf8cba328676947807a5ccaa2f48863f73aa229c32417eb2c3a849722c25b",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_hat_crown.png",
+      "reference_sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_hat_crown.jpg",
+      "prior_sha256": "0776823ed24d0fa84722636f2ad0d1412bf041f3565a56ab85289184d691ab3e",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.787427,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_earwarmers",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "22852d4e602ab98faa6daf8c360a9d1ab218c6c89095c5065cbc6d98845b6e78",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "6d507bf03c3615a51826f0975b1471bb68ea57f452b151d526de9af264fb23d7",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_hat_earwarmers.png",
+      "reference_sha256": "7fcda2033b007b10e86655c9b60c3788f67d7f3dfed1537f9678ad9344c9eb5b",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_hat_earwarmers.jpg",
+      "prior_sha256": "5dbbf9076ed09e4233526ad53e790248e39bee31638b17cbb9fb2f36b102751a",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.656989,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_headset",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "ab585c2065fb30a534ae3ffcebf106a73c771a7dbb798ac2c7e7759bd49523bd",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_headset.json",
+      "sidecar_sha256": "97c0440de29a8afe071fbdadbeeaf9dddf46f55de8f1aff93e54e988c2a152f1",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_hat_headset.png",
+      "reference_sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_hat_headset.jpg",
+      "prior_sha256": "fdb7b31aaca2154471da0f141c8ccfd6f68b446eb1368e1ff31537817b55596b",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 1.645066,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_none",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_none.jpg",
+      "sha256": "0263044794935c7a40c667616686ec0ac2cca98a36cb3ba81a790986fdca03ce",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_hat_none.json",
+      "sidecar_sha256": "6902921588f178f6685b7053fce30d494b3ed60c75d4c87b70434357332e9778",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_hat_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_hat_none.jpg",
+      "prior_sha256": "dd4066271b44fadc68f174bd7be1741dbaf029b5eb895a5a2b2a1f96c93c4ae6",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.557637,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_bowtie",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "d1a1ba9c45acd72804a07e9e01962a6f0da7d5dc1e07f0c288f066e24e1c294f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "d36af4998b7a57aa81f8343c88821242c3a21f55b87b404d6e3e3b7340cd9356",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_scarf_bowtie.png",
+      "reference_sha256": "0b752d676acc0b47a31ab82cbba7c28dae0e8c48d3c3b2785b8a59830ef9549a",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_scarf_bowtie.jpg",
+      "prior_sha256": "4b906fc95177dc76421869fdc55c5e4621f0199b1e1c34e7d16ad0ecf6d5e6a2",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.669478,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_none",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "bd08a967912e7b6902fc0de54491ffaee260f15ffb98c0af5773437d38849077",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_none.json",
+      "sidecar_sha256": "7f77da146994a70faf5706001c5f8afec7a8dfc43345ee0e81181d124f0a33ef",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_scarf_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_scarf_none.jpg",
+      "prior_sha256": "057ab5ca7d6e858269b17988b0917eb4be8b12f9461d293a155c89e73bf11b8c",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.567344,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_rainbow",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "3741a53ac4fcd3e91f322d020628232f46b521956d0810f623a9e7ee7d83732e",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "0642916f89a568e050f7f4c273e7c15ce8f1508a8fa2f045d4bcd7a74bea0ca7",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_scarf_rainbow.png",
+      "reference_sha256": "2a547a73fda3a16576bd13abbdb1789357f06a77f2185fe449d9146661a8629a",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_scarf_rainbow.jpg",
+      "prior_sha256": "fe71c8e967048a9e130aed08fb5549412df670999828efe783397517d6f07741",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.843635,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_red",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "094d3c90837f223a805f6adab9b3c98173003729ec7c80a0f615dd3540d9a132",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_scarf_red.json",
+      "sidecar_sha256": "70c6a270ee20f9623e1f47acec160e4c5e0d440ab503a80ac2ca93df2b67b9d9",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_scarf_red.png",
+      "reference_sha256": "10edd811ab3258ac25a04efec1fbea1613df90ffb859e8944ea110cce2b11fc1",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_scarf_red.jpg",
+      "prior_sha256": "ce158287e8a40bab85a1d556407d6d0c8f13313017c94613703d554b71a74274",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.688347,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_aurora",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "2861171144df6d6999c25e7261668fe14435d9617b11670aae5e3675a13e017f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_aurora.json",
+      "sidecar_sha256": "0ed0e58cf5a2287ee74dd0b3728b71a93c9351da4831a9fc37e219e3a714c42a",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_trail_aurora.png",
+      "reference_sha256": "2359de571691bb6cf46f69d482a77ac63b8802c3fa75dfa180ecc1ae4937c72d",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_trail_aurora.jpg",
+      "prior_sha256": "a86b6cfc81cc133e497df54acd6290722ee7c4da4c37706fa22d3797edc7bc5d",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 1.803807,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "animated_trail_phase"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_fish",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "43b6b3e755100aa979fb23de4b81c5f0f051d52348197220f0d7e086d2dd0c8d",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_fish.json",
+      "sidecar_sha256": "67ebd974a1f4169485c87ebd3dc8021d5306218558f7c7c19690fa670b4f34a9",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_trail_fish.png",
+      "reference_sha256": "5a5df8245686c4a7a3dae6e539f4290c2d6324fa0b27e19bd7ec93a3759b9c1e",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_trail_fish.jpg",
+      "prior_sha256": "51d196817549a522e1e2f3839ae732ca2fefee3b6d21a18344c19089409a8c79",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.622216,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "animated_trail_phase"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_none",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_none.jpg",
+      "sha256": "8d1b5b39fef0622d7c5dd1e8617a0e1f35401230bfbc1a480c95a692d78d2cdc",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_none.json",
+      "sidecar_sha256": "461bbe826d5d2a4facb672e47bedfb3e5d95168beb5d0e1d9b8e03bbe6c7e02c",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_trail_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_trail_none.jpg",
+      "prior_sha256": "72fc0dc254ad1dfd6ef4642a5512b3a164e6b92da2e21ce1939271cc1f0f7fd7",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.54337,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_rainbow",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "258ec7f95123b644f7a107fdde5f51bf2881193d8ca47e5e6dc4dfae8ec1506f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_rainbow.json",
+      "sidecar_sha256": "e895010d8b4e4d23c7a3f2cb2f0b64684d4f7209a12b5eb0084954cb51757ce9",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_trail_rainbow.png",
+      "reference_sha256": "c468cc314fd4b121cb22c1434e333c2f74abf99374d02d7d86eea499d9575d2c",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_trail_rainbow.jpg",
+      "prior_sha256": "959ba49f796e7b2ad8d90ad97aa5fc7f6fd0e74d45f497ee32242f9ee764f523",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.760282,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "animated_trail_phase"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_snowflake",
+      "orientation": "desktop",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "be675b25499528fbe9aedaf02ee3d03159051eb91eb4deb631c3ee933581ce0f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/desktop/equipment_trail_snowflake.json",
+      "sidecar_sha256": "f4d589120407ddc837337e1334f24e97adbfdb8732aff2de3e270d6574bce4d7",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/desktop-equipment_trail_snowflake.png",
+      "reference_sha256": "bb21b142937e548fe11893579d7ce1ce24f41496ce23ccf0356848a8effc7fcd",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/desktop/equipment_trail_snowflake.jpg",
+      "prior_sha256": "66c6f52a21ece8e1d0fcf6446f49e1fa50df2cfd3663ad8cae8882faf6c14bbf",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 1.807022,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_checks": [
+        "Full uncropped original inspected; outer ivory enclosure and snowy rim visible.",
+        "Selected category, icon and label stay inside painted shelf; warm horizontal divider remains separated below.",
+        "Three principal carousel cards retain readable whole-word labels, contained selection outline and status/price badges.",
+        "Header title, back arrow and fish balance remain within their painted backgrounds.",
+        "Footer hanger, YOUR OUTFIT/TRYING ON and RESET remain contained with side and bottom margins.",
+        "Hero and card art retain pinned item identity; navigation arrows remain inside enclosure."
+      ],
+      "applicable_deviations": [
+        "reference_sample_content",
+        "capture_state_values",
+        "item_reference_scope",
+        "animated_trail_phase"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    }
+  ],
+  "limits": [
+    "Desktop Chrome browser QA at 1600x900 output, logical 1920x1080; not physical iOS/Android evidence.",
+    "Synthetic/offline fixture states; no account, entitlement, billing, persistence, live analytics or performance behavior acceptance.",
+    "All current and prior images differ in bytes/pixels. No pixel-identical claim. Prior visual review reused only for unchanged accepted decisions; current full originals all independently inspected.",
+    "No browser, engine, tests, capture, runtime edits or regenerated references used."
+  ],
+  "cleanup": {
+    "originals_modified": false,
+    "source_modified": false,
+    "derived_media_created": false,
+    "only_written_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-desktop-wardrobe-review.json"
+  },
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

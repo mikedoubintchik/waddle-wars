@@ -240,6 +240,9 @@ renderer/rendering_method.mobile="gl_compatibility"
                    for key in ("version", "sha256", "source_commit", "billing_library")}).encode())
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
+        # This SDK/signing fixture has no real art catalogue. The unmocked
+        # missing/stale/source-bound scope contract is tested separately.
+        self.stack.enter_context(patch.object(native, "release_art_exclusion_paths", return_value=()))
         self.stack.enter_context(patch.object(native, "read_config", return_value=self.config))
         self.stack.enter_context(patch.object(integration, "read_config", return_value=self.config))
         for module in (integration, native):
@@ -291,6 +294,27 @@ renderer/rendering_method.mobile="gl_compatibility"
             return upload.export(self.candidate, version="1.2.3", build=7, jdk=self.jdk,
                                  bundletool=self.bundletool, pin=self.pin, sdk=self.sdk,
                                  templates=self.templates, godot="synthetic-godot")
+
+    def test_default_channel_bound_before_any_distribution(self):
+        receipt = self.export()
+        self.assertEqual(receipt["leaderboard_environment"], "staging")
+        self.assertEqual(receipt["leaderboard_distribution_role"], "internal_testing")
+        native.verify_leaderboard_environment_binding(self.candidate / "project", receipt, expected="staging")
+        with self.assertRaises(ValueError):
+            native.verify_leaderboard_distribution(receipt, "public_release")
+
+    def test_production_export_requires_explicit_channel_and_rejects_stage_verification(self):
+        with patch.object(upload.subprocess, "run", side_effect=self.tools):
+            receipt = upload.export(self.candidate, version="1.2.3", build=8, jdk=self.jdk,
+                                    bundletool=self.bundletool, pin=self.pin, sdk=self.sdk,
+                                    templates=self.templates, godot="synthetic-godot",
+                                    leaderboard_environment="production")
+        self.assertEqual(receipt["leaderboard_environment"], "production")
+        with patch.object(upload, "verify") as verification:
+            with self.assertRaisesRegex(ValueError, "channel differs"):
+                upload.verify_candidate(self.candidate, jdk=self.jdk, bundletool=self.bundletool,
+                                        pin=self.pin, leaderboard_environment="staging")
+        verification.assert_not_called()
 
     def prepare_signed(self, *, payload: dict | None = None) -> dict:
         receipt = self.export()

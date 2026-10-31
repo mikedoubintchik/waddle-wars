@@ -13,6 +13,9 @@ var _water_material: ShaderMaterial
 var _water_tint: Color
 var _horizon_tint: Color
 var _bottom_tint: Color
+var _haze_distances := Vector2(110.0, 600.0)
+var _crest_tint := Vector3(0.70, 0.91, 1.0)
+var _detail_weight := 0.0
 
 
 func setup(environment: Dictionary) -> void:
@@ -32,6 +35,12 @@ func setup(environment: Dictionary) -> void:
 			_water_material.set_shader_parameter("painted_albedo", texture)
 			_water_material.set_shader_parameter("painted_enabled", true)
 	material_override = _water_material
+	_water_material.set_shader_parameter("day_tile_metres", Vector2(10.0, 128.0))
+	_water_material.set_shader_parameter("day_lateral_reference_metres", 80.0)
+	_water_material.set_shader_parameter("day_trough_tint", Color(0.1733874951, 0.3539693131, 0.6587933568, 1.0))
+	_water_material.set_shader_parameter("day_body_tint", Color(0.1617658861, 0.4084237627, 0.7555587524, 1.0))
+	_water_material.set_shader_parameter("day_face_tint", Color(0.1070936283, 0.4641352836, 0.8910564644, 1.0))
+	_water_material.set_shader_parameter("day_crest_tint", Color(0.68, 0.94, 1.0, 1.0))
 	blend_environment(environment, 1.0)
 
 
@@ -44,13 +53,19 @@ func blend_environment(environment: Dictionary, weight: float) -> void:
 		return
 	var horizon: Color = environment.get("ground_horizon", Color(0.31, 0.51, 0.63))
 	var bottom: Color = environment.get("ground_bottom", Color(0.10, 0.27, 0.43))
-	var water := reference_water_tint(horizon, bottom)
+	var water: Color = environment.get("water_tint", reference_water_tint(horizon, bottom))
 	# DAY gains turquoise water; the same mapping preserves darker CAVE/NIGHT
 	# values and DUSK's muted violet. No light or sky resource is modified.
+	var haze: Vector2 = environment.get("water_haze", Vector2(110.0, 600.0))
+	var crest: Vector3 = environment.get("water_crest_tint", Vector3(0.70, 0.91, 1.0))
+	var detail: float = environment.get("water_detail_weight", 0.0)
 	var amount := clampf(weight, 0.0, 1.0)
 	var next_water := _water_tint.lerp(water, amount)
 	var next_horizon := _horizon_tint.lerp(horizon, amount)
 	var next_bottom := _bottom_tint.lerp(bottom, amount)
+	var next_haze := _haze_distances.lerp(haze, amount)
+	var next_crest := _crest_tint.lerp(crest, amount)
+	var next_detail := lerpf(_detail_weight, detail, amount)
 	if next_water != _water_tint:
 		_water_tint = next_water
 		_water_material.set_shader_parameter("water_tint", _water_tint)
@@ -60,6 +75,15 @@ func blend_environment(environment: Dictionary, weight: float) -> void:
 	if next_bottom != _bottom_tint:
 		_bottom_tint = next_bottom
 		_water_material.set_shader_parameter("bottom_tint", _bottom_tint)
+	if next_haze != _haze_distances:
+		_haze_distances = next_haze
+		_water_material.set_shader_parameter("haze_distances", _haze_distances)
+	if next_crest != _crest_tint:
+		_crest_tint = next_crest
+		_water_material.set_shader_parameter("crest_tint", _crest_tint)
+	if next_detail != _detail_weight:
+		_detail_weight = next_detail
+		_water_material.set_shader_parameter("day_detail_weight", _detail_weight)
 
 
 static func reference_water_tint(horizon: Color, bottom: Color) -> Color:

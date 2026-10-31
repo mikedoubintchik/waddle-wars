@@ -1,0 +1,1046 @@
+TAP version 13
+# (node:22596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: live verified outcomes are idempotent and exclude raw transaction identifiers
+ok 1 - live verified outcomes are idempotent and exclude raw transaction identifiers
+  ---
+  duration_ms: 13.160417
+  type: 'test'
+  ...
+# Subtest: test purchases, unsupported providers, and disputes do not become sales/refunds
+ok 2 - test purchases, unsupported providers, and disputes do not become sales/refunds
+  ---
+  duration_ms: 0.553625
+  type: 'test'
+  ...
+# Subtest: Stripe keeps verified minor units and currency
+ok 3 - Stripe keeps verified minor units and currency
+  ---
+  duration_ms: 1.605834
+  type: 'test'
+  ...
+# Subtest: analytics failure cannot interrupt purchase fulfillment or log sensitive detail
+ok 4 - analytics failure cannot interrupt purchase fulfillment or log sensitive detail
+  ---
+  duration_ms: 1.041916
+  type: 'test'
+  ...
+# Subtest: RevenueCat accepted transaction history uses one selected authority and explicit refunds only
+ok 5 - RevenueCat accepted transaction history uses one selected authority and explicit refunds only
+  ---
+  duration_ms: 1.660209
+  type: 'test'
+  ...
+# (node:22597) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog matches runtime assets and all products are cosmetic non-consumables
+ok 6 - catalog matches runtime assets and all products are cosmetic non-consumables
+  ---
+  duration_ms: 3.282417
+  type: 'test'
+  ...
+# Subtest: deployed Worker entrypoint routes unavailable commerce instead of generic404
+ok 7 - deployed Worker entrypoint routes unavailable commerce instead of generic404
+  ---
+  duration_ms: 18.283125
+  type: 'test'
+  ...
+# Subtest: Worker commerce preflight uses explicit origin and method policy
+ok 8 - Worker commerce preflight uses explicit origin and method policy
+  ---
+  duration_ms: 1.215542
+  type: 'test'
+  ...
+# Subtest: Worker enabled catalog requires authenticated identity before database or provider access
+ok 9 - Worker enabled catalog requires authenticated identity before database or provider access
+  ---
+  duration_ms: 0.88675
+  type: 'test'
+  ...
+# Subtest: commerce disabled/auth/origin gates fail closed without contacting payment provider
+ok 10 - commerce disabled/auth/origin gates fail closed without contacting payment provider
+  ---
+  duration_ms: 17.893209
+  type: 'test'
+  ...
+# Subtest: native charge-sheet preparation needs explicit sales enablement and notification readiness; reconciliation remains available
+ok 11 - native charge-sheet preparation needs explicit sales enablement and notification readiness; reconciliation remains available
+  ---
+  duration_ms: 22.123875
+  type: 'test'
+  ...
+# Subtest: signed raw Stripe payload verified; changed, stale, future and duplicate timestamps rejected
+ok 12 - signed raw Stripe payload verified; changed, stale, future and duplicate timestamps rejected
+  ---
+  duration_ms: 5.313584
+  type: 'test'
+  ...
+# Subtest: body bound enforces actual streamed size, not only Content-Length
+ok 13 - body bound enforces actual streamed size, not only Content-Length
+  ---
+  duration_ms: 1.172083
+  type: 'test'
+  ...
+# Subtest: checkout sends server price, identity metadata and stable idempotency key; never grants on redirect
+ok 14 - checkout sends server price, identity metadata and stable idempotency key; never grants on redirect
+  ---
+  duration_ms: 5.797542
+  type: 'test'
+  ...
+# Subtest: wrong price or arbitrary return URL rejected
+ok 15 - wrong price or arbitrary return URL rejected
+  ---
+  duration_ms: 11.858875
+  type: 'test'
+  ...
+# Subtest: webhook requires signature and correct mode; client metadata cannot grant
+ok 16 - webhook requires signature and correct mode; client metadata cannot grant
+  ---
+  duration_ms: 10.187084
+  type: 'test'
+  ...
+# Subtest: paid completion and async completion fulfill once; replay returns same ownership
+ok 17 - paid completion and async completion fulfill once; replay returns same ownership
+  ---
+  duration_ms: 9.137833
+  type: 'test'
+  ...
+# Subtest: pending payment grants nothing; async paid event then fulfills
+ok 18 - pending payment grants nothing; async paid event then fulfills
+  ---
+  duration_ms: 4.807417
+  type: 'test'
+  ...
+# Subtest: server re-fetch rejects wrong quantity, amount, identity, price and session ID
+ok 19 - server re-fetch rejects wrong quantity, amount, identity, price and session ID
+  ---
+  duration_ms: 15.817791
+  type: 'test'
+  ...
+# Subtest: refund before completion blocks late fulfillment; full refund revokes active entitlement
+ok 20 - refund before completion blocks late fulfillment; full refund revokes active entitlement
+  ---
+  duration_ms: 11.410958
+  type: 'test'
+  ...
+# Subtest: dispute temporarily revokes; won dispute restores; cannot restore a refunded purchase
+ok 21 - dispute temporarily revokes; won dispute restores; cannot restore a refunded purchase
+  ---
+  duration_ms: 8.254917
+  type: 'test'
+  ...
+# Subtest: native verification unavailable is an explicit failure, never a cosmetic grant
+ok 22 - native verification unavailable is an explicit failure, never a cosmetic grant
+  ---
+  duration_ms: 3.891709
+  type: 'test'
+  ...
+# Subtest: native transaction cannot transfer to another app account; refund is terminal; acknowledgment after persistence
+ok 23 - native transaction cannot transfer to another app account; refund is terminal; acknowledgment after persistence
+  ---
+  duration_ms: 3.243875
+  type: 'test'
+  ...
+# Subtest: Apple verifier response must bind app, store account, environment and non-consumable product
+ok 24 - Apple verifier response must bind app, store account, environment and non-consumable product
+  ---
+  duration_ms: 4.157
+  type: 'test'
+  ...
+# Subtest: Google provider uses signed OAuth, validates authoritative account/product/state, and acknowledges non-consumable
+ok 25 - Google provider uses signed OAuth, validates authoritative account/product/state, and acknowledges non-consumable
+  ---
+  duration_ms: 78.169042
+  type: 'test'
+  ...
+# Subtest: Google permanent buy option fulfills and acknowledges after durable ownership
+ok 26 - Google permanent buy option fulfills and acknowledges after durable ownership
+  ---
+  duration_ms: 146.67375
+  type: 'test'
+  ...
+# Subtest: Google test/live verification rejects opposite-mode receipts before grant or acknowledgment
+ok 27 - Google test/live verification rejects opposite-mode receipts before grant or acknowledgment
+  ---
+  duration_ms: 87.1145
+  type: 'test'
+  ...
+# Subtest: Google malformed or unsupported v2 test context fails closed in both modes
+ok 28 - Google malformed or unsupported v2 test context fails closed in both modes
+  ---
+  duration_ms: 139.476125
+  type: 'test'
+  ...
+# Subtest: Google matching-mode permanent purchases and both refund forms preserve durable fulfillment
+ok 29 - Google matching-mode permanent purchases and both refund forms preserve durable fulfillment
+  ---
+  duration_ms: 356.976084
+  type: 'test'
+  ...
+# Subtest: Google rental options cannot become permanent cosmetic grants or be acknowledged
+ok 30 - Google rental options cannot become permanent cosmetic grants or be acknowledged
+  ---
+  duration_ms: 69.757834
+  type: 'test'
+  ...
+# Subtest: Google permanent preorder remains pending until authoritative purchase completion
+ok 31 - Google permanent preorder remains pending until authoritative purchase completion
+  ---
+  duration_ms: 158.494875
+  type: 'test'
+  ...
+# (node:22598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native auth configuration, exact host/origin and rate limiter fail closed
+ok 32 - native auth configuration, exact host/origin and rate limiter fail closed
+  ---
+  duration_ms: 36.040625
+  type: 'test'
+  ...
+# Subtest: authorize page uses explicit account connection; no device verifier or secret in URL/page
+ok 33 - authorize page uses explicit account connection; no device verifier or secret in URL/page
+  ---
+  duration_ms: 7.758292
+  type: 'test'
+  ...
+# Subtest: iOS presentation is stored and cannot switch routes, duplicate IDs or inject callback URLs
+ok 34 - iOS presentation is stored and cannot switch routes, duplicate IDs or inject callback URLs
+  ---
+  duration_ms: 5.466875
+  type: 'test'
+  ...
+# Subtest: iOS sheet keeps connection code in Security details and never approves fresh sign-in automatically
+ok 35 - iOS sheet keeps connection code in Security details and never approves fresh sign-in automatically
+  ---
+  duration_ms: 5.879916
+  type: 'test'
+  ...
+# Subtest: iOS existing session and OAuth return always require explicit Continue regardless of storage markers
+ok 36 - iOS existing session and OAuth return always require explicit Continue regardless of storage markers
+  ---
+  duration_ms: 4.609833
+  type: 'test'
+  ...
+# Subtest: iOS confirmation double clicks complete once; failed reply never callbacks or retries automatically
+ok 37 - iOS confirmation double clicks complete once; failed reply never callbacks or retries automatically
+  ---
+  duration_ms: 15.0735
+  type: 'test'
+  ...
+# Subtest: iOS session switch while getting token aborts before completion; external browser remains explicit
+ok 38 - iOS session switch while getting token aborts before completion; external browser remains explicit
+  ---
+  duration_ms: 6.025167
+  type: 'test'
+  ...
+# Subtest: executed iOS approval page returns only fixed credential-free callback after verified complete; return alone cannot exchange
+ok 39 - executed iOS approval page returns only fixed credential-free callback after verified complete; return alone cannot exchange
+  ---
+  duration_ms: 7.658667
+  type: 'test'
+  ...
+# Subtest: executed iOS approval page never returns after failed or non-approval reply; cancellation rejects PKCE exchange
+ok 40 - executed iOS approval page never returns after failed or non-approval reply; cancellation rejects PKCE exchange
+  ---
+  duration_ms: 16.634
+  type: 'test'
+  ...
+# Subtest: PKCE requires browser approval and correct device verifier; user IDs in body do not authorize
+ok 41 - PKCE requires browser approval and correct device verifier; user IDs in body do not authorize
+  ---
+  duration_ms: 11.255708
+  type: 'test'
+  ...
+# Subtest: approved request cannot switch accounts
+ok 42 - approved request cannot switch accounts
+  ---
+  duration_ms: 4.25025
+  type: 'test'
+  ...
+# Subtest: expired request and cancellation reject exchange; no provider token produced
+ok 43 - expired request and cancellation reject exchange; no provider token produced
+  ---
+  duration_ms: 11.878375
+  type: 'test'
+  ...
+# Subtest: revoked/expired/provider-mismatched sessions reject refresh
+ok 44 - revoked/expired/provider-mismatched sessions reject refresh
+  ---
+  duration_ms: 4.867875
+  type: 'test'
+  ...
+# Subtest: explicit logout revokes refresh secret and cannot be resurrected by exchange
+ok 45 - explicit logout revokes refresh secret and cannot be resurrected by exchange
+  ---
+  duration_ms: 5.189542
+  type: 'test'
+  ...
+# Subtest: delayed native refresh cannot return a token after real cancel revokes the grant
+ok 46 - delayed native refresh cannot return a token after real cancel revokes the grant
+  ---
+  duration_ms: 4.787541
+  type: 'test'
+  ...
+# Subtest: delayed native refresh rechecks grant existence and expiry without recreating or extending it
+ok 47 - delayed native refresh rechecks grant existence and expiry without recreating or extending it
+  ---
+  duration_ms: 12.804417
+  type: 'test'
+  ...
+# Subtest: delayed native refresh rejects changed owner, Clerk session, verifier and request bindings
+ok 48 - delayed native refresh rejects changed owner, Clerk session, verifier and request bindings
+  ---
+  duration_ms: 22.07
+  type: 'test'
+  ...
+# Subtest: delayed native refresh succeeds for unchanged grant without extending its lifetime
+ok 49 - delayed native refresh succeeds for unchanged grant without extending its lifetime
+  ---
+  duration_ms: 3.158208
+  type: 'test'
+  ...
+# Subtest: cancellation racing provider response cannot create a live refresh session
+ok 50 - cancellation racing provider response cannot create a live refresh session
+  ---
+  duration_ms: 2.779709
+  type: 'test'
+  ...
+# Subtest: provider JWT must itself pass host cryptographic verifier with matching user/session
+ok 51 - provider JWT must itself pass host cryptographic verifier with matching user/session
+  ---
+  duration_ms: 2.628875
+  type: 'test'
+  ...
+# Subtest: v2 protocol is bound at start and all authorize/complete downgrades fail closed
+ok 52 - v2 protocol is bound at start and all authorize/complete downgrades fail closed
+  ---
+  duration_ms: 3.005208
+  type: 'test'
+  ...
+# Subtest: v2 shared-link requester cannot poll for victim token before or after browser login without callback proof
+ok 53 - v2 shared-link requester cannot poll for victim token before or after browser login without callback proof
+  ---
+  duration_ms: 5.107583
+  type: 'test'
+  ...
+# Subtest: v2 browser automatically returns only its callback code after Clerk login without extra buttons
+ok 54 - v2 browser automatically returns only its callback code after Clerk login without extra buttons
+  ---
+  duration_ms: 17.804375
+  type: 'test'
+  ...
+# Subtest: v2 callback malformed or failed complete never redirects and never retries approval automatically
+ok 55 - v2 callback malformed or failed complete never redirects and never retries approval automatically
+  ---
+  duration_ms: 9.43
+  type: 'test'
+  ...
+# Subtest: v2 exact callback plus wrong verifier fails; code expires and duplicate exchange never returns token
+ok 56 - v2 exact callback plus wrong verifier fails; code expires and duplicate exchange never returns token
+  ---
+  duration_ms: 3.312959
+  type: 'test'
+  ...
+# Subtest: v2 concurrent exchanges consume once and create exactly one refresh grant
+ok 57 - v2 concurrent exchanges consume once and create exactly one refresh grant
+  ---
+  duration_ms: 4.484542
+  type: 'test'
+  ...
+# Subtest: v2 delayed exchange loses to cancellation, code expiry, subject retirement or changed session
+ok 58 - v2 delayed exchange loses to cancellation, code expiry, subject retirement or changed session
+  ---
+  duration_ms: 13.302375
+  type: 'test'
+  ...
+# (node:22599) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Apple verified notification revokes earned-independent purchase and deduplicates event
+ok 59 - Apple verified notification revokes earned-independent purchase and deduplicates event
+  ---
+  duration_ms: 33.054459
+  type: 'test'
+  ...
+# Subtest: Apple refund-before-client grant persists terminal tombstone
+ok 60 - Apple refund-before-client grant persists terminal tombstone
+  ---
+  duration_ms: 4.700083
+  type: 'test'
+  ...
+# Subtest: Apple REFUND_REVERSED restores only fresh verified same-account purchase; normal client replay cannot
+ok 61 - Apple REFUND_REVERSED restores only fresh verified same-account purchase; normal client replay cannot
+  ---
+  duration_ms: 5.48825
+  type: 'test'
+  ...
+# Subtest: old reversal cannot resurrect a newer refund, even with delayed concurrent authoritative response
+ok 62 - old reversal cannot resurrect a newer refund, even with delayed concurrent authoritative response
+  ---
+  duration_ms: 6.120625
+  type: 'test'
+  ...
+# Subtest: stale refund delivery after valid reversal does not revoke current purchase; equal-time refund wins
+ok 63 - stale refund delivery after valid reversal does not revoke current purchase; equal-time refund wins
+  ---
+  duration_ms: 11.776792
+  type: 'test'
+  ...
+# Subtest: newer refund learned from client verification advances watermark despite older notification tombstone
+ok 64 - newer refund learned from client verification advances watermark despite older notification tombstone
+  ---
+  duration_ms: 6.191875
+  type: 'test'
+  ...
+# Subtest: Apple reversal rejects account/original-transaction mismatch and retries provider snapshot older than notification
+ok 65 - Apple reversal rejects account/original-transaction mismatch and retries provider snapshot older than notification
+  ---
+  duration_ms: 18.287458
+  type: 'test'
+  ...
+# Subtest: invalid Apple chain, provider failure, wrong app and product never revoke or fulfill
+ok 66 - invalid Apple chain, provider failure, wrong app and product never revoke or fulfill
+  ---
+  duration_ms: 22.913834
+  type: 'test'
+  ...
+# Subtest: Pub/Sub verifies RSA signature, issuer, audience, exact service account, email verification and expiry
+ok 67 - Pub/Sub verifies RSA signature, issuer, audience, exact service account, email verification and expiry
+  ---
+  duration_ms: 139.014958
+  type: 'test'
+  ...
+# Subtest: authenticated full one-time void event revokes and blocks later client grant; wrong subscription/package blocked
+ok 68 - authenticated full one-time void event revokes and blocks later client grant; wrong subscription/package blocked
+  ---
+  duration_ms: 157.641167
+  type: 'test'
+  ...
+# Subtest: authenticated pending Google notification retries; paid notice grants once and acknowledges only after durable ledger write
+ok 69 - authenticated pending Google notification retries; paid notice grants once and acknowledges only after durable ledger write
+  ---
+  duration_ms: 134.237834
+  type: 'test'
+  ...
+# Subtest: mixed Google RTDN delivery rejects opposite-mode grants without consuming retry; probes and full voids stay routed
+ok 70 - mixed Google RTDN delivery rejects opposite-mode grants without consuming retry; probes and full voids stay routed
+  ---
+  duration_ms: 189.976083
+  type: 'test'
+  ...
+# Subtest: unsigned RTDN and disabled notification provider cannot alter ledger
+ok 71 - unsigned RTDN and disabled notification provider cannot alter ledger
+  ---
+  duration_ms: 3.684959
+  type: 'test'
+  ...
+# Subtest: live native receipt and verified refund notification feed analytics once per outcome
+ok 72 - live native receipt and verified refund notification feed analytics once per outcome
+  ---
+  duration_ms: 4.251
+  type: 'test'
+  ...
+# (node:22600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: config requires explicit platform, authenticated active subject, and returns only selected public key
+ok 73 - config requires explicit platform, authenticated active subject, and returns only selected public key
+  ---
+  duration_ms: 23.550292
+  type: 'test'
+  ...
+# Subtest: sales gate blocks SDK configuration but does not block authoritative restore/revocation
+ok 74 - sales gate blocks SDK configuration but does not block authoritative restore/revocation
+  ---
+  duration_ms: 33.187667
+  type: 'test'
+  ...
+# Subtest: additive migration preserves existing financial rows and missing migration never publishes partial entitlements
+ok 75 - additive migration preserves existing financial rows and missing migration never publishes partial entitlements
+  ---
+  duration_ms: 4.791042
+  type: 'test'
+  ...
+# Subtest: platform sandbox keys select exact SDK and verified platform store transactions grant
+ok 76 - platform sandbox keys select exact SDK and verified platform store transactions grant
+  ---
+  duration_ms: 8.290458
+  type: 'test'
+  ...
+# Subtest: test-mode snapshots never become live-mode ownership
+ok 77 - test-mode snapshots never become live-mode ownership
+  ---
+  duration_ms: 9.222083
+  type: 'test'
+  ...
+# Subtest: server selects encoded authenticated subject, secret bearer, no redirect/cache/platform side effects
+ok 78 - server selects encoded authenticated subject, secret bearer, no redirect/cache/platform side effects
+  ---
+  duration_ms: 6.465
+  type: 'test'
+  ...
+# Subtest: complete snapshot removes refunded RC entitlement while preserving other provider and earned ownership
+ok 79 - complete snapshot removes refunded RC entitlement while preserving other provider and earned ownership
+  ---
+  duration_ms: 7.563666
+  type: 'test'
+  ...
+# Subtest: duplicate snapshot is idempotent, decreasing/equal-time-conflicting snapshots cannot resurrect revoked access
+ok 80 - duplicate snapshot is idempotent, decreasing/equal-time-conflicting snapshots cannot resurrect revoked access
+  ---
+  duration_ms: 10.371917
+  type: 'test'
+  ...
+# Subtest: older in-flight grant cannot override newer completed revocation
+ok 81 - older in-flight grant cannot override newer completed revocation
+  ---
+  duration_ms: 5.886625
+  type: 'test'
+  ...
+# Subtest: newer failed read still fences an older in-flight response, retaining prior trusted snapshot
+ok 82 - newer failed read still fences an older in-flight response, retaining prior trusted snapshot
+  ---
+  duration_ms: 7.376916
+  type: 'test'
+  ...
+# Subtest: transaction ownership cannot be relinked to another authenticated subject; publication rolls back
+ok 83 - transaction ownership cannot be relinked to another authenticated subject; publication rolls back
+  ---
+  duration_ms: 6.633417
+  type: 'test'
+  ...
+# Subtest: invalid missing_entitlements never erases trusted ownership
+ok 84 - invalid missing_entitlements never erases trusted ownership
+  ---
+  duration_ms: 3.541084
+  type: 'test'
+  ...
+# Subtest: invalid missing_history never erases trusted ownership
+ok 85 - invalid missing_history never erases trusted ownership
+  ---
+  duration_ms: 4.971375
+  type: 'test'
+  ...
+# Subtest: invalid missing_subscriptions never erases trusted ownership
+ok 86 - invalid missing_subscriptions never erases trusted ownership
+  ---
+  duration_ms: 4.058541
+  type: 'test'
+  ...
+# Subtest: invalid foreign_identity never erases trusted ownership
+ok 87 - invalid foreign_identity never erases trusted ownership
+  ---
+  duration_ms: 3.755542
+  type: 'test'
+  ...
+# Subtest: invalid anonymous_alias never erases trusted ownership
+ok 88 - invalid anonymous_alias never erases trusted ownership
+  ---
+  duration_ms: 3.233083
+  type: 'test'
+  ...
+# Subtest: invalid unknown_entitlement never erases trusted ownership
+ok 89 - invalid unknown_entitlement never erases trusted ownership
+  ---
+  duration_ms: 3.151792
+  type: 'test'
+  ...
+# Subtest: invalid unknown_product never erases trusted ownership
+ok 90 - invalid unknown_product never erases trusted ownership
+  ---
+  duration_ms: 4.043709
+  type: 'test'
+  ...
+# Subtest: invalid wrong_product never erases trusted ownership
+ok 91 - invalid wrong_product never erases trusted ownership
+  ---
+  duration_ms: 3.319125
+  type: 'test'
+  ...
+# Subtest: invalid wrong_store never erases trusted ownership
+ok 92 - invalid wrong_store never erases trusted ownership
+  ---
+  duration_ms: 3.159875
+  type: 'test'
+  ...
+# Subtest: invalid mixed_environment never erases trusted ownership
+ok 93 - invalid mixed_environment never erases trusted ownership
+  ---
+  duration_ms: 3.258625
+  type: 'test'
+  ...
+# Subtest: invalid missing_sandbox never erases trusted ownership
+ok 94 - invalid missing_sandbox never erases trusted ownership
+  ---
+  duration_ms: 4.749291
+  type: 'test'
+  ...
+# Subtest: invalid missing_transaction never erases trusted ownership
+ok 95 - invalid missing_transaction never erases trusted ownership
+  ---
+  duration_ms: 4.225584
+  type: 'test'
+  ...
+# Subtest: invalid duplicate_transaction never erases trusted ownership
+ok 96 - invalid duplicate_transaction never erases trusted ownership
+  ---
+  duration_ms: 3.198917
+  type: 'test'
+  ...
+# Subtest: invalid numeric_transaction_id never erases trusted ownership
+ok 97 - invalid numeric_transaction_id never erases trusted ownership
+  ---
+  duration_ms: 3.685083
+  type: 'test'
+  ...
+# Subtest: invalid transaction_date_mismatch never erases trusted ownership
+ok 98 - invalid transaction_date_mismatch never erases trusted ownership
+  ---
+  duration_ms: 6.449708
+  type: 'test'
+  ...
+# Subtest: invalid refunded_transaction_with_active_entitlement never erases trusted ownership
+ok 99 - invalid refunded_transaction_with_active_entitlement never erases trusted ownership
+  ---
+  duration_ms: 4.672042
+  type: 'test'
+  ...
+# Subtest: invalid subscription never erases trusted ownership
+ok 100 - invalid subscription never erases trusted ownership
+  ---
+  duration_ms: 3.214125
+  type: 'test'
+  ...
+# Subtest: invalid missing_expiry never erases trusted ownership
+ok 101 - invalid missing_expiry never erases trusted ownership
+  ---
+  duration_ms: 3.236959
+  type: 'test'
+  ...
+# Subtest: invalid future_expiry never erases trusted ownership
+ok 102 - invalid future_expiry never erases trusted ownership
+  ---
+  duration_ms: 4.321125
+  type: 'test'
+  ...
+# Subtest: invalid grace_period never erases trusted ownership
+ok 103 - invalid grace_period never erases trusted ownership
+  ---
+  duration_ms: 7.462042
+  type: 'test'
+  ...
+# Subtest: invalid invalid_calendar never erases trusted ownership
+ok 104 - invalid invalid_calendar never erases trusted ownership
+  ---
+  duration_ms: 5.505042
+  type: 'test'
+  ...
+# Subtest: invalid stale_provider_timestamp never erases trusted ownership
+ok 105 - invalid stale_provider_timestamp never erases trusted ownership
+  ---
+  duration_ms: 5.618208
+  type: 'test'
+  ...
+# Subtest: invalid future_provider_timestamp never erases trusted ownership
+ok 106 - invalid future_provider_timestamp never erases trusted ownership
+  ---
+  duration_ms: 3.164375
+  type: 'test'
+  ...
+# Subtest: invalid inconsistent_timestamp never erases trusted ownership
+ok 107 - invalid inconsistent_timestamp never erases trusted ownership
+  ---
+  duration_ms: 3.078166
+  type: 'test'
+  ...
+# Subtest: invalid pagination never erases trusted ownership
+ok 108 - invalid pagination never erases trusted ownership
+  ---
+  duration_ms: 2.973625
+  type: 'test'
+  ...
+# Subtest: invalid partial never erases trusted ownership
+ok 109 - invalid partial never erases trusted ownership
+  ---
+  duration_ms: 3.179958
+  type: 'test'
+  ...
+# Subtest: known expired entitlement revokes its RC grant
+ok 110 - known expired entitlement revokes its RC grant
+  ---
+  duration_ms: 3.508375
+  type: 'test'
+  ...
+# Subtest: untrusted client fields and unknown expected products never contact RevenueCat
+ok 111 - untrusted client fields and unknown expected products never contact RevenueCat
+  ---
+  duration_ms: 2.391959
+  type: 'test'
+  ...
+# Subtest: unauthenticated, bad-origin, disabled and retired requests never contact upstream
+ok 112 - unauthenticated, bad-origin, disabled and retired requests never contact upstream
+  ---
+  duration_ms: 4.058208
+  type: 'test'
+  ...
+# Subtest: account retirement while upstream read is pending fences publication
+ok 113 - account retirement while upstream read is pending fences publication
+  ---
+  duration_ms: 2.583958
+  type: 'test'
+  ...
+# Subtest: retirement racing atomic batch rolls back grants and transaction claims
+ok 114 - retirement racing atomic batch rolls back grants and transaction claims
+  ---
+  duration_ms: 3.7575
+  type: 'test'
+  ...
+# Subtest: configuration mapping changes cannot silently revoke or remap existing verified snapshots
+ok 115 - configuration mapping changes cannot silently revoke or remap existing verified snapshots
+  ---
+  duration_ms: 2.956709
+  type: 'test'
+  ...
+# Subtest: changed provider credential cannot erase ownership via another project empty-customer response
+ok 116 - changed provider credential cannot erase ownership via another project empty-customer response
+  ---
+  duration_ms: 2.756
+  type: 'test'
+  ...
+# Subtest: disabled or removed adapter flag preserves already verified aggregate entitlements
+ok 117 - disabled or removed adapter flag preserves already verified aggregate entitlements
+  ---
+  duration_ms: 2.78825
+  type: 'test'
+  ...
+# Subtest: decoded compressed JSON is bounded without comparing encoded Content-Length
+ok 118 - decoded compressed JSON is bounded without comparing encoded Content-Length
+  ---
+  duration_ms: 2.563959
+  type: 'test'
+  ...
+# Subtest: secret SDK keys, platform/key mismatch, ambiguous mappings and live legacy bundles fail closed
+ok 119 - secret SDK keys, platform/key mismatch, ambiguous mappings and live legacy bundles fail closed
+  ---
+  duration_ms: 11.294875
+  type: 'test'
+  ...
+# Subtest: upstream non200 preserves prior verified ownership without secret disclosure
+ok 120 - upstream non200 preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.862417
+  type: 'test'
+  ...
+# Subtest: upstream unauthorized preserves prior verified ownership without secret disclosure
+ok 121 - upstream unauthorized preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.804834
+  type: 'test'
+  ...
+# Subtest: upstream redirect preserves prior verified ownership without secret disclosure
+ok 122 - upstream redirect preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.7595
+  type: 'test'
+  ...
+# Subtest: upstream wrong_mime preserves prior verified ownership without secret disclosure
+ok 123 - upstream wrong_mime preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.601167
+  type: 'test'
+  ...
+# Subtest: upstream truncated_json preserves prior verified ownership without secret disclosure
+ok 124 - upstream truncated_json preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.988542
+  type: 'test'
+  ...
+# Subtest: upstream truncated_length preserves prior verified ownership without secret disclosure
+ok 125 - upstream truncated_length preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 4.247875
+  type: 'test'
+  ...
+# Subtest: upstream oversized preserves prior verified ownership without secret disclosure
+ok 126 - upstream oversized preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.735417
+  type: 'test'
+  ...
+# Subtest: upstream network preserves prior verified ownership without secret disclosure
+ok 127 - upstream network preserves prior verified ownership without secret disclosure
+  ---
+  duration_ms: 2.543583
+  type: 'test'
+  ...
+# Subtest: eight-second deadline also covers a stalled response body
+ok 128 - eight-second deadline also covers a stalled response body
+  ---
+  duration_ms: 8006.548583
+  type: 'test'
+  ...
+# Subtest: valid feedback sends SES mail with reply address
+ok 129 - valid feedback sends SES mail with reply address
+  ---
+  duration_ms: 25.1955
+  type: 'test'
+  ...
+# Subtest: game origins support preflight and readable validation errors
+ok 130 - game origins support preflight and readable validation errors
+  ---
+  duration_ms: 1.065791
+  type: 'test'
+  ...
+# Subtest: optional build context and recipient default reach SES without requiring email
+ok 131 - optional build context and recipient default reach SES without requiring email
+  ---
+  duration_ms: 3.981583
+  type: 'test'
+  ...
+# Subtest: invalid categories, emails, context and oversized requests never send
+ok 132 - invalid categories, emails, context and oversized requests never send
+  ---
+  duration_ms: 2.779417
+  type: 'test'
+  ...
+# Subtest: rejects invalid, cross-origin, and excessive submissions before SES
+ok 133 - rejects invalid, cross-origin, and excessive submissions before SES
+  ---
+  duration_ms: 0.521208
+  type: 'test'
+  ...
+# Subtest: SES failure stays visible to visitor
+ok 134 - SES failure stays visible to visitor
+  ---
+  duration_ms: 3.074208
+  type: 'test'
+  ...
+# Subtest: deployed configuration binds the production leaderboard service
+ok 135 - deployed configuration binds the production leaderboard service
+  ---
+  duration_ms: 0.934041
+  type: 'test'
+  ...
+# Subtest: scheduled probe checks both entry documents and the D1-backed leaderboard through its binding
+ok 136 - scheduled probe checks both entry documents and the D1-backed leaderboard through its binding
+  ---
+  duration_ms: 20.094125
+  type: 'test'
+  ...
+# Subtest: missing service binding alerts instead of silently skipping the database check
+ok 137 - missing service binding alerts instead of silently skipping the database check
+  ---
+  duration_ms: 0.439333
+  type: 'test'
+  ...
+# Subtest: edge errors retain the alert code and HTTP status without logging response contents
+ok 138 - edge errors retain the alert code and HTTP status without logging response contents
+  ---
+  duration_ms: 0.742959
+  type: 'test'
+  ...
+# Subtest: invalid JSON remains an alert with a distinct safe reason
+ok 139 - invalid JSON remains an alert with a distinct safe reason
+  ---
+  duration_ms: 0.763667
+  type: 'test'
+  ...
+# Subtest: HTTP success without leaderboard entries remains an alert
+ok 140 - HTTP success without leaderboard entries remains an alert
+  ---
+  duration_ms: 0.971541
+  type: 'test'
+  ...
+# Subtest: network exceptions and timeouts do not leak error details into logs
+ok 141 - network exceptions and timeouts do not leak error details into logs
+  ---
+  duration_ms: 0.287291
+  type: 'test'
+  ...
+# Subtest: missing R2 entries still alert and do not skip the leaderboard check
+ok 142 - missing R2 entries still alert and do not skip the leaderboard check
+  ---
+  duration_ms: 0.3295
+  type: 'test'
+  ...
+# Subtest: R2 exceptions and leaderboard failures produce independent alerts
+ok 143 - R2 exceptions and leaderboard failures produce independent alerts
+  ---
+  duration_ms: 0.691334
+  type: 'test'
+  ...
+# Subtest: consented gameplay events write bounded v1 fields without populating legacy counters
+ok 144 - consented gameplay events write bounded v1 fields without populating legacy counters
+  ---
+  duration_ms: 16.413209
+  type: 'test'
+  ...
+# Subtest: event endpoint rejects identity, free text, invalid totals, and foreign browser origins
+ok 145 - event endpoint rejects identity, free text, invalid totals, and foreign browser origins
+  ---
+  duration_ms: 2.55625
+  type: 'test'
+  ...
+# Subtest: endpoint accepts native requests without Origin, honors rate limit, and checks bindings
+ok 146 - endpoint accepts native requests without Origin, honors rate limit, and checks bindings
+  ---
+  duration_ms: 0.493708
+  type: 'test'
+  ...
+# Subtest: health requires both public entry documents in R2
+ok 147 - health requires both public entry documents in R2
+  ---
+  duration_ms: 0.436875
+  type: 'test'
+  ...
+# Subtest: scheduled monitor checks web entries and bound leaderboard query
+ok 148 - scheduled monitor checks web entries and bound leaderboard query
+  ---
+  duration_ms: 0.536667
+  type: 'test'
+  ...
+# Subtest: large release packs stream ordered bytes without client-side assembly
+ok 149 - large release packs stream ordered bytes without client-side assembly
+  ---
+  duration_ms: 16.267542
+  type: 'test'
+  ...
+# Subtest: large pack HEAD and revalidation do not fetch any parts
+ok 150 - large pack HEAD and revalidation do not fetch any parts
+  ---
+  duration_ms: 0.861875
+  type: 'test'
+  ...
+# Subtest: pack manifests cannot cross release paths or declare invalid byte counts
+ok 151 - pack manifests cannot cross release paths or declare invalid byte counts
+  ---
+  duration_ms: 5.486416
+  type: 'test'
+  ...
+# Subtest: missing or truncated pack parts fail the stream instead of returning corrupt success
+ok 152 - missing or truncated pack parts fail the stream instead of returning corrupt success
+  ---
+  duration_ms: 3.127042
+  type: 'test'
+  ...
+# Subtest: closing a download while R2 lookup is pending cancels the arriving part
+ok 153 - closing a download while R2 lookup is pending cancels the arriving part
+  ---
+  duration_ms: 0.810208
+  type: 'test'
+  ...
+# Subtest: public home, game aliases, and canonical redirect keep their routes
+ok 154 - public home, game aliases, and canonical redirect keep their routes
+  ---
+  duration_ms: 1.342542
+  type: 'test'
+  ...
+# Subtest: static host keeps MIME, cache, isolation and conditional responses
+ok 155 - static host keeps MIME, cache, isolation and conditional responses
+  ---
+  duration_ms: 1.883375
+  type: 'test'
+  ...
+# Subtest: legacy CTA endpoint is retired on apex and never records without v1 consent
+ok 156 - legacy CTA endpoint is retired on apex and never records without v1 consent
+  ---
+  duration_ms: 0.381125
+  type: 'test'
+  ...
+# Subtest: feedback is routed only on apex and accepts game preflight without touching R2
+ok 157 - feedback is routed only on apex and accepts game preflight without touching R2
+  ---
+  duration_ms: 0.565167
+  type: 'test'
+  ...
+# Subtest: anonymous and retention consent enforce identifier boundary
+ok 158 - anonymous and retention consent enforce identifier boundary
+  ---
+  duration_ms: 6.983916
+  type: 'test'
+  ...
+# Subtest: schema rejects arbitrary fields, PII, URLs, unknown events and numeric overflow
+ok 159 - schema rejects arbitrary fields, PII, URLs, unknown events and numeric overflow
+  ---
+  duration_ms: 0.331416
+  type: 'test'
+  ...
+# Subtest: run and CTA events require meaningful denominator fields
+ok 160 - run and CTA events require meaningful denominator fields
+  ---
+  duration_ms: 0.603417
+  type: 'test'
+  ...
+# Subtest: verification pending distinguishes reconciliation from payment outcome with bounded fields
+ok 161 - verification pending distinguishes reconciliation from payment outcome with bounded fields
+  ---
+  duration_ms: 12.798708
+  type: 'test'
+  ...
+# Subtest: endpoint stores once, does not store IP and rejects QA
+ok 162 - endpoint stores once, does not store IP and rejects QA
+  ---
+  duration_ms: 0.989959
+  type: 'test'
+  ...
+# Subtest: fail closed when disabled, unprovisioned, rate limited or database unavailable
+ok 163 - fail closed when disabled, unprovisioned, rate limited or database unavailable
+  ---
+  duration_ms: 0.70075
+  type: 'test'
+  ...
+# Subtest: HTTP boundaries reject hostile origins, oversized and malformed requests
+ok 164 - HTTP boundaries reject hostile origins, oversized and malformed requests
+  ---
+  duration_ms: 1.106167
+  type: 'test'
+  ...
+# Subtest: verified commerce requires trusted validated server data; duplicates idempotent
+ok 165 - verified commerce requires trusted validated server data; duplicates idempotent
+  ---
+  duration_ms: 0.509834
+  type: 'test'
+  ...
+# Subtest: retention purge schedules both expiry windows
+ok 166 - retention purge schedules both expiry windows
+  ---
+  duration_ms: 0.3235
+  type: 'test'
+  ...
+# Subtest: fresh SQLite migration enforces consent and production-only rows
+ok 167 - fresh SQLite migration enforces consent and production-only rows
+  ---
+  duration_ms: 52.85825
+  type: 'test'
+  ...
+# Subtest: real SQLite executes retention ingestion and duplicate retries without changing cohort
+ok 168 - real SQLite executes retention ingestion and duplicate retries without changing cohort
+  ---
+  duration_ms: 30.927333
+  type: 'test'
+  ...
+# Subtest: Worker routes telemetry before static lookup and preserves static hosting
+ok 169 - Worker routes telemetry before static lookup and preserves static hosting
+  ---
+  duration_ms: 7.682583
+  type: 'test'
+  ...
+# Subtest: verified transaction counts allow explicitly unknown amounts without fake zero revenue
+ok 170 - verified transaction counts allow explicitly unknown amounts without fake zero revenue
+  ---
+  duration_ms: 0.096584
+  type: 'test'
+  ...
+# Subtest: legacy CTA route is retired and legacy telemetry cannot write v1 rows
+ok 171 - legacy CTA route is retired and legacy telemetry cannot write v1 rows
+  ---
+  duration_ms: 0.275208
+  type: 'test'
+  ...
+1..171
+# tests 171
+# suites 0
+# pass 171
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8403.452833

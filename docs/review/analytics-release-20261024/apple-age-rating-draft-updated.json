@@ -1,0 +1,44 @@
+{
+  "data": {
+    "type": "ageRatingDeclarations",
+    "id": "7bd783d0-d44a-4505-b2d0-ed06375789cb",
+    "attributes": {
+      "advertising": false,
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "INFREQUENT_OR_MILD",
+      "gambling": false,
+      "gamblingSimulated": "NONE",
+      "gunsOrOtherWeapons": "INFREQUENT_OR_MILD",
+      "healthOrWellnessTopics": false,
+      "kidsAgeBand": null,
+      "lootBox": false,
+      "medicalOrTreatmentInformation": "NONE",
+      "messagingAndChat": false,
+      "parentalControls": false,
+      "profanityOrCrudeHumor": "NONE",
+      "ageAssurance": false,
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "socialMedia": false,
+      "socialMediaAgeRestricted": false,
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "unrestrictedWebAccess": false,
+      "userGeneratedContent": true,
+      "violenceCartoonOrFantasy": "INFREQUENT_OR_MILD",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "violenceRealistic": "NONE",
+      "ageRatingOverride": "NONE",
+      "ageRatingOverrideV2": "NONE",
+      "koreaAgeRatingOverride": "NONE",
+      "gracRatingClassificationNumber": null,
+      "developerAgeRatingInfoUrl": null
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/7bd783d0-d44a-4505-b2d0-ed06375789cb"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/7bd783d0-d44a-4505-b2d0-ed06375789cb"
+  }
+}

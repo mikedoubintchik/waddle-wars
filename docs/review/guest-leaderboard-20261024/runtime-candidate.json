@@ -1,0 +1,16 @@
+{
+  "state": "final_client43_and_contract80_passed",
+  "files": {
+    "scripts/network/leaderboard_client.gd": "32a399c43e05307f445baa9010139e72eddfe39b18d65d6dc5c08721ef68ef3a",
+    "scripts/network/guest_leaderboard.gd": "951aec0312079babfa4f8f1f0dd5a0a5661d17ae9f07a2d1f2010253aeee1701",
+    "scripts/network/leaderboard_environment.gd": "8af3bf036d850c1a3fccfeacc181578fa5b7cbc7f2f3287ff932c4ac223f7ae3",
+    "scripts/ui/main_menu_premium.gd": "be1e048376fa188678c0a82900f2b8f8d6823fbee261d98eec5f758e4b1666a9",
+    "scripts/ui/account_name_prompt.gd": "0ef58c0f9ac4598660774d6af0db7868e52661634289a0bdd96206f88845bf60",
+    "scripts/ui/settings_premium.gd": "1297e092a1cdbd491308d7d25dcddf0f1bf32892e1c6c369bdfb1240395f2e0f",
+    "scripts/ui/settings_menu.gd": "aa317bd1b2099b03aeb6a23da7864e46698c19d5482cba5afdeb4c13447e25e1",
+    "scripts/ui/leaderboard_premium.gd": "adc63c028e05ead30cda86e83f4d19ee4bef153c46a16852ff474c30ff069302",
+    "scripts/save/settings_manager.gd": "8d37ae2596772fc840469f46120bbae2b11fdd4a7f43f83f0136b7115b239bae",
+    "project.godot": "7c4f7f3aeadc1aef31374fbb49dddef468ac4384f532e23461ed8fa5dbb950b5"
+  },
+  "fingerprint": "0648e119890745becc5a67d4339bf872ef388a1c5207472979d32a03bfc65dd0"
+}

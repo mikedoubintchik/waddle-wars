@@ -52,7 +52,7 @@ func _check_settings_categories() -> void:
 	add_child(menu)
 	await get_tree().process_frame
 	var representative := {
-		"gameplay": "Settings_gameplay_steer_sensitivity",
+		"gameplay": "Settings_gameplay_tutorial_prompts",
 		"accessibility": "Settings_accessibility_camera_shake",
 		"audio": "Settings_audio_master_volume",
 		"online": "SettingsSection_online",

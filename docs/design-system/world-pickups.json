@@ -1,0 +1,31 @@
+{
+  "references": "/Users/ninja/Fun/waddle-wars/docs/design-references/world-pickups-20261028",
+  "status": "Three-axis pickup pivot and pulsing starburst locally verified; not deployed",
+  "source_sha256": {
+    "scripts/runner/runner_track.gd": "0a7c5e4abadbcc073ab539f02dca28c0175997aeea5dfc98b1820d4c4a1220b4",
+    "scripts/runner/runner_expedition_obstacles.gd": "a38fa5dbc9a31b59f7be3b60db96ee49e01a4513dd7684814c508a8363ec55cb",
+    "scripts/runner/runner_pickup_reference_art.gd": "d1aeb783b93cdd33ea78fd151aa31c5872b27bfeeb2db505bb43cd6683425b68",
+    "assets/art/runner/world_pickups/powerups_v1.png": "5612202e7c702a87189f334334cbe24c3dc24d0af6721374d402ce073d81778f",
+    "assets/art/runner/world_pickups/sea_ice_v1.png": "5ced59b10ce40c367f67b8c5890eea536e4563a7b517c52920eabb6c1c4cb837",
+    "tests/runner_world_pickups_test.gd": "ad3ffb0feeb0391bb2a2467aeb100c064b7414af693436eeb11c78ba2fa12c8c",
+    "tests/runner_world_pickups_test.tscn": "f266c6c52fce995c9519f3b98b6cadb0295db411df57c66c24ba2b9585dfcefb",
+    "tools/qa/chrome_reference_bridge.gd": "cc769d4d2c50463f22c4d977f6da0b024af316a8f10d67f9aeb54b108c8bff69",
+    "assets/art/runner/world_pickups/obstacle_surfaces_v2.png": "795829ce576edcfed880506398a8fdc614da9b6e9df95320cefbcc34807d9787",
+    "assets/art/runner/world_pickups/obstacle_objects_v3.png": "4e13b3c9bb32ff768c13e5553d9565ec3f1fb2aea2a6672fecae8f67e8a91f79",
+    "assets/art/runner/materials/runner_ramp_arrows_v1.gdshader": "9db9e401a449356cc48972fa9e64f9a057080fde1433668d2a1c3802bd13e646"
+  },
+  "constraints": {
+    "ramp_width": 2.55,
+    "lane_width": 3.1,
+    "bar_clearance": 0.95,
+    "standing_height": 1.35,
+    "sliding_height": 0.55,
+    "ramp_painted_width": 2.9324999999999997,
+    "ramp_trigger_width": 2.55
+  },
+  "implementation": "Reference-derived pickup faces gently pivot across X/Y/Z; golden alpha-blended twelve-ray starburst pulses behind each icon. Bob and orbiting glints retained; Reduced Motion freezes transforms. Ramp and collision dimensions unchanged.",
+  "latest_comparison": "/Users/ninja/Fun/waddle-wars/qa_shots/guest-leaderboard-20261024/pickup-gold12/comparison/index.html",
+  "ramp_motion": "Soft sequential teal-arrow highlight toward launch edge;1.8s, Reduced Motion static",
+  "latest_ramp_comparison": "/Users/ninja/Fun/waddle-wars/qa_shots/guest-leaderboard-20261024/ramp-motion12/comparison/index.html",
+  "surface_motion_comparison": "/Users/ninja/Fun/waddle-wars/qa_shots/guest-leaderboard-20261024/ice-catch12/comparison/index.html"
+}

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "type": "betaGroups",
+    "id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+    "attributes": {
+      "publicLinkLimit": null,
+      "iosBuildsAvailableForAppleSiliconMac": false,
+      "createdDate": "2026-10-09T12:19:08.399Z",
+      "publicLinkEnabled": null,
+      "publicLink": null,
+      "hasAccessToAllBuilds": false,
+      "publicLinkId": null,
+      "isInternalGroup": true,
+      "name": "Waddle Wars Internal",
+      "feedbackEnabled": true,
+      "publicLinkLimitEnabled": null,
+      "iosBuildsAvailableForAppleVision": false
+    },
+    "relationships": {
+      "app": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/relationships/app",
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/app"
+        }
+      },
+      "builds": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/relationships/builds",
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/builds"
+        }
+      },
+      "betaRecruitmentCriteria": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/relationships/betaRecruitmentCriteria",
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/betaRecruitmentCriteria"
+        }
+      },
+      "betaRecruitmentCriterionCompatibleBuildCheck": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/relationships/betaRecruitmentCriterionCompatibleBuildCheck",
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/betaRecruitmentCriterionCompatibleBuildCheck"
+        }
+      },
+      "betaTesters": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/relationships/betaTesters",
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299/betaTesters"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/fa03421f-a44f-4c24-8207-8bff01b5c299"
+  }
+}

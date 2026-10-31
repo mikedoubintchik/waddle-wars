@@ -1,0 +1,1762 @@
+{
+  "schema": 1,
+  "assignment_id": "WW-NATIVE-VISUAL-MOBILE-WARDROBE",
+  "revision": "r1",
+  "reviewer": "/root/home_nav_review",
+  "completed_at_utc": "2026-10-25T01:15:40.721097+00:00",
+  "scope": "33 mobile customize* and equipment_* original screenshots only; frozen Chrome touch-emulated offline QA export. Coordinator owns gallery acceptance and release gates.",
+  "verdict": "accepted_with_recorded_baseline_differences",
+  "review_complete_percent": 100,
+  "counts": {
+    "routes_inspected": 33,
+    "current_full_originals_visually_inspected": 33,
+    "unique_current_jpgs": 33,
+    "unique_reference_hashes_checked": 22,
+    "phone_full_page_reference_visually_inspected": 1,
+    "identical_item_reference_reviews_reused": 21,
+    "prior_full_frame_pixel_comparisons": 33,
+    "focused_prior_originals_opened": 5,
+    "accepted": 33,
+    "rejected": 0,
+    "new_blocking_visual_defects": 0,
+    "matching_source_pack_ready_dummy_offline_sidecars": 33
+  },
+  "export_build_identity": {
+    "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+    "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+    "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+    "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+    "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "runtime_audio_driver": "Dummy",
+    "qa_auth_isolation": "offline_visual_qa"
+  },
+  "viewport": {
+    "output": [
+      430,
+      932
+    ],
+    "logical": [
+      800,
+      1733
+    ],
+    "touch_points": 1,
+    "safe_insets_logical": [
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "identity_note": "Exporter source fingerprint and PCK verified equal across all33 sidecars. No claim that an independently defined runtime inventory has the same fingerprint scope.",
+  "reference_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/manifest.json",
+    "sha256": "4da18e26287bba9b71239760eaaca9de1c0bb05e9fb313e53d722ff5104a5c13"
+  },
+  "prior_accepted_review": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/mobile-wardrobe-review.json",
+    "sha256": "3a7259bdc73e4d977566b7dcb0282133d177aa1af44413d4e5f8646d5cf8ec67"
+  },
+  "reused_item_reference_review": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-desktop-wardrobe-review.json",
+    "sha256": "5d1fd469842702c6a2f8b265ca29679a5c895762e70cc5993b4d9adb3bcfb51f"
+  },
+  "method": [
+    "Opened all33 current430x932 originals uncropped at readable size; independently checked every route, including exact image aliases.",
+    "Opened pinned full-page phone reference. Verified21 distinct item/body/trail reference hashes equal exact references visually inspected during immediately preceding accepted desktop assignment; reused those art-identity inspections instead of reopening identical media.",
+    "Checked every prior original and reference against accepted manifest hashes and performed same-resolution uncropped RGB comparisons across33 current/prior pairs; values are diagnostic only, never automatic visual acceptance.",
+    "Opened prior full-frame customize, customize_trails, equipment_body_chinstrap, equipment_hat_headset and equipment_hat_crown for focused layout/state comparison. Reused hash-bound prior accepted review for unchanged responsive design decisions.",
+    "Read all33 sidecars: ready, correct route, same source/PCK, Dummy audio, offline_visual_qa,430x932 canvas,800x1733 logical viewport, touchpoint1 and24logical insets. No rerun of coordinator full-gallery validator."
+  ],
+  "observed_checks": {
+    "enclosure": "Shared snow/ivory enclosure remains fully visible within viewport; top/bottom painted edges and lower safe margin preserved.",
+    "categories_divider": "All five icon/label groups and selected coral category material remain inside painted top shelf. Thin warm divider is separated below tabs.",
+    "header": "Back arrow, Penguin icon/title and11-fish balance remain contained within header/pill.",
+    "cards_labels": "Three principal portraits/items and selected border fit. Chinstrap, Rockhopper, Macaroni and Snowflake remain whole words; Ear Warmers/Rainbow Scarf wrap by whole words. Price and ownership/trying-on badges fit. Carousel arrows remain inside enclosure.",
+    "footer": "Large hanger, YOUR OUTFIT/TRYING ON and RESET remain inside footer capsule and outer enclosure with lower margin. No clipped glyphs or overflow.",
+    "art_identity": "Extracted authored body/gear art retains pinned identity; composite equipped accessories vary by current save state. No old coded front-preview rig observed."
+  },
+  "observations_and_differences": [
+    {
+      "id": "approved_responsive_adaptation",
+      "severity": "accepted_baseline_difference",
+      "description": "Pinned phone concept has simpler cards and no shared status footer. Later accepted runtime composition adds names, owned/price badges, shared ivory enclosure, warm divider, compact status and RESET. Current preserves that accepted adaptation; not pixel-identical to original concept."
+    },
+    {
+      "id": "capture_outfit_and_balance",
+      "severity": "capture_state_difference",
+      "description": "Current sample wallet11 versus accepted prior6. Current saved outfit includes crown, aviators, rainbow scarf and rainbow trail; individual previews replace only relevant slot. Prior generally bare Emperor or earlier temporary preview. Owned/equipped/category pages, REMOVE states and NEED n MORE FISH values therefore differ. No inference of a purchase, entitlement or save regression from static differences."
+    },
+    {
+      "id": "unchanged_partial_next_card",
+      "severity": "unchanged_baseline_deviation",
+      "description": "Middle Penguin carousel retains narrow next-card sliver inside its right scissor edge, also visible in accepted prior. Three intended cards, selected border and labels remain complete. Existing imperfection retained; not relabeled intentional."
+    },
+    {
+      "id": "phone_short_card_titles",
+      "severity": "accepted_baseline_difference",
+      "description": "Cards use CROWN/HEADSET and drop TRAIL from trail names on phone; full hero names retained and readable. Long labels remain inside their areas without single-letter splits."
+    },
+    {
+      "id": "art_reference_scope",
+      "severity": "evidence_scope",
+      "description": "Individual references specify body/item appearance, not full-page UI. Phone shared composition checked against pinned full-page concept and accepted actual. Studio backgrounds/glow are omitted in extracted runtime art."
+    },
+    {
+      "id": "trail_motion_limit",
+      "severity": "capture_limitation",
+      "description": "Trail particles vary by sampled animation phase and are small against bright ice. Thumbnails retain pinned identity. These static frames do not establish motion quality or in-game visibility."
+    }
+  ],
+  "entries": [
+    {
+      "id": "customize",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize.jpg",
+      "sha256": "d79bdb949a7d693f4a04224b04454576b21322482c4c13c67bde5c90c0dd3b27",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize.json",
+      "sidecar_sha256": "30b4b943bbb140ce7b56a4b3122f30088d9778e00ed8d8d684243b664717ae3b",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-customize.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/customize.jpg",
+      "prior_sha256": "d050337d34fc4b36dd1ed5d4870f0fb2e6012be4c0ffe621e393586c134bca77",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 10.116969,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "customize_insufficient",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize_insufficient.jpg",
+      "sha256": "070b2b3b86e976342346f4e21a0cf65f11dc37d26a103dc19dc91ef71ef57ad5",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize_insufficient.json",
+      "sidecar_sha256": "e10f3eeff4c90ccf3da0d565e63430a9a313787ba487ee2cfa088fa21da2f55b",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-customize_insufficient.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/customize_insufficient.jpg",
+      "prior_sha256": "07aa9eadff54ae6136c1e7185ebe8242fce1b7ce13e2e4dd3051150d87c94d2b",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 9.377602,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "customize_trails",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize_trails.jpg",
+      "sha256": "edbc11e145e7c1e7bcd6004692d76d3ad0df6a5522c758011d9870ae84c4c203",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/customize_trails.json",
+      "sidecar_sha256": "8cc81f386d1d1172b3bf2c4d6e7bd4cac0e0640ce4211756d36a9f4addeda0f3",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-customize_trails.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/customize_trails.jpg",
+      "prior_sha256": "279a7d23825806d98a3ecaf0ac806f5b01daa274154925d329a3cca06d2fd2aa",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 14.101491,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_adelie",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "048afb69377f0c31457c8ad597909b4c80dbacc0bd956c7c114dcaac29840c50",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_adelie.json",
+      "sidecar_sha256": "04de7f1569a0ab27f8d12591a8f7ce488f745b0144849349a15b5ce9727b7b78",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_adelie.png",
+      "reference_sha256": "f9a5eabb262798e0610d5a55937ec08b34196982e28355e78f15ea3f9a31afe3",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_adelie.jpg",
+      "prior_sha256": "6c711d523a55268599ee7ebf5090f603c9a706de8b9a9bb2beeb364489710db5",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 9.441287,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_chinstrap",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "2b18b53bb214816be6b971055e18468b67ed5f39662202e691ac05368d943c7b",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_chinstrap.json",
+      "sidecar_sha256": "218e7df6e98022a7907979cd210211b46ae905a8c1d86bd5fa6277f83ea8feaa",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_chinstrap.png",
+      "reference_sha256": "df7ed2f02a384484a93d4593dedf2cfb67374d8fda3e3dd78821f10683046c68",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_chinstrap.jpg",
+      "prior_sha256": "07aa9eadff54ae6136c1e7185ebe8242fce1b7ce13e2e4dd3051150d87c94d2b",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 9.370959,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_classic",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "a5e7eb0f4ff5834fa40aebc4ef0cb2bd8350772a7aa7a11f068f54dc8d275c9d",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_classic.json",
+      "sidecar_sha256": "29eed16bd4027c03d36e4801b4a4fa543ab6eff612bdea5fa94fb75c3b28949c",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_classic.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_classic.jpg",
+      "prior_sha256": "d050337d34fc4b36dd1ed5d4870f0fb2e6012be4c0ffe621e393586c134bca77",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.121909,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_gentoo",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "00c6b80383b2fc933165febba32333e587ade51932617064073e1a0fb0660b99",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_gentoo.json",
+      "sidecar_sha256": "fb4b51845be39f5f3a90b2fd1cb110ecd6da228f47ec34428df15e9267b78298",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_gentoo.png",
+      "reference_sha256": "31f39f202d14972928e115fa3d6f06037bdd39b2ccbcf5dcc9308c54d3a7fcd1",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_gentoo.jpg",
+      "prior_sha256": "8c728d4910e46289f321cdefa24ec66eda92a16ad5c1fb48799ac1a845972bb2",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 9.529659,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_macaroni",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "4c449252ec739524070cea949df0c8dfb65858bdc792bc1b6c9139f9e794528e",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_macaroni.json",
+      "sidecar_sha256": "f7da7dffa294279e43c88193aca8358a6e0588793e7092ef51cc0d608351b282",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_macaroni.png",
+      "reference_sha256": "c144bdf0e00a4b954c7da5a83a7b9d798bf9f6b2906f3f9d4b768cf3871ddc37",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_macaroni.jpg",
+      "prior_sha256": "670f983ab05200735a9899555f2c895853b8c21a47067bb870771ea82746c315",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.937232,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_midnight",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "a8b314d10c15f989ee54e78a6f49b7a90f8d174bc450ed544f0918b3ac957c3c",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_midnight.json",
+      "sidecar_sha256": "4a77fd92c6d8654e9fee00c22c3c8b9a1f9c448f1a03491bb593933e36f2e611",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_midnight.png",
+      "reference_sha256": "d3d3ce5a78281ed6b8dc5bedc5ea901c02a1ac8babe64340267676911dde68cc",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_midnight.jpg",
+      "prior_sha256": "9a183797ece1e2f9f39314c4d31871e7a4003dd89e3e7c788b1dc53dc5bd8e40",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 7.174109,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_rockhopper",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "20c38ce83d8602a4e7cce2c2692a3691f3dfb0c937e1eca12ad441cda4a32289",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_rockhopper.json",
+      "sidecar_sha256": "6f1f5a24b40d270e4e42f24aa6d475ef6c29414a7aecdb89efd9f851b444f41a",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_rockhopper.png",
+      "reference_sha256": "90047b65259e28633bc89f6ab68eb51bfe2100a95256a286f3aeadbfcec017f9",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_rockhopper.jpg",
+      "prior_sha256": "3215df0b18ed1fe38daadd0527c53046c37a254ab554a3e7630d092a09e6b013",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.316077,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_body_snowy",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "6faeb6d46ee0478a7b559921ff9d944a6da8ebac69f49f3f526b65590282e5fc",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_body_snowy.json",
+      "sidecar_sha256": "2dd67f4090c46ab9690f77fdbed7293974981ad42fcbd67740c11c779e451b4d",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_body_snowy.png",
+      "reference_sha256": "d1bfc7225788bad322fd1d8eb6a3176707e7aed5e23c1db8b7f2b28da14f6460",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_body_snowy.jpg",
+      "prior_sha256": "cffc941a8c6a150650de6ac834c05910dd1827f7f0e98eaafc3a9517415f9220",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 8.281544,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "unchanged_partial_next_card"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_body",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_body.jpg",
+      "sha256": "0f22bf682e6da8f86652f203b6b8957c478ad0faffe375fef07051f060053853",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_body.json",
+      "sidecar_sha256": "e0b14fbce48c5e483ecc3a8e7ceabd4ffcba709367bc7584aaadbd438458eee7",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_category_body.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_category_body.jpg",
+      "prior_sha256": "d050337d34fc4b36dd1ed5d4870f0fb2e6012be4c0ffe621e393586c134bca77",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.111988,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_goggles",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "68ced07d5d5a8697bb9dc146f65ddb04950c81eca6a7e11c00e590587d69bcf1",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_goggles.json",
+      "sidecar_sha256": "e8c254e0e08112c36e6628faa7f127b94ac7782cf3b1086b39d6168c477897a4",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_category_goggles.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_category_goggles.jpg",
+      "prior_sha256": "edf2addb6a8871991db672c423184bcf1d3ba8fa6f5d4f403bf9bb1ad26e7bfe",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 11.836001,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_hat",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "7b1f5aa50c4293ec6fccf3f54173eae1a7fd6ffb7b65398b582f0baaca16faab",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_hat.json",
+      "sidecar_sha256": "e95567d1411b009e687dd3533bb270e15bbd0661d3eaab24c3ccb5b9d24cc977",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_category_hat.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_category_hat.jpg",
+      "prior_sha256": "69e832f54a9e822943d2504acaae3c937d7396e87b7ea1ae206d544edf04a8f9",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 16.531252,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_scarf",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "b8a803141bf5f3f78e53e382d0c111fe0bbf9be772bc216ede38b2dd81b6d240",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_scarf.json",
+      "sidecar_sha256": "52159bac56f0e42adc1593eef591ad3996edd3c11bdc5a0147b68abca9bffed1",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_category_scarf.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_category_scarf.jpg",
+      "prior_sha256": "95ce14918bf8108129dfda71f154909005bab219353b397ef5e45bd23cc12327",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 16.752562,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_category_trail",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "fc39279d97cd9a48c2cc8d9fd2f422f8acfc1406dcd8dc8136282c7c05506f10",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_category_trail.json",
+      "sidecar_sha256": "2190537a2e2d0627373f97d890ad9ca439b17136108c495ce2c1a688cae69d24",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_category_trail.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": false,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_category_trail.jpg",
+      "prior_sha256": "1a53183cec363626d0ba5da54bda4f4ef22be2f48867f63f3b3c7f3afd8d90df",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 13.610605,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_aviator",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "65147e0f38ae527f0466e48714225c53f425009346af4fe14e5ca382a1ab029e",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_aviator.json",
+      "sidecar_sha256": "8bb70aab50238b5d24968d19c9db141e748e8cbb35e318f5c84e97a1f96bed70",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_goggles_aviator.png",
+      "reference_sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_goggles_aviator.jpg",
+      "prior_sha256": "bd568850584a05fc2016218414896ec00c00eb07a788eedbbe5f36339b4d109c",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 19.437165,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_none",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "57d237402c2c06eac8a00fbf8cd2950ac7a9302021f0a5f1474b4226f2e073cf",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_none.json",
+      "sidecar_sha256": "9ef45ad30a9f6203cb44139afc9760daae5baab5d9615d889aed013fb51fbbee",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_goggles_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_goggles_none.jpg",
+      "prior_sha256": "edf2addb6a8871991db672c423184bcf1d3ba8fa6f5d4f403bf9bb1ad26e7bfe",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 11.951817,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_goggles_ski",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "901d03c5db66c4724a4e5168b567c93336857f41c8a4c6196c1b67ed7a50268e",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_goggles_ski.json",
+      "sidecar_sha256": "4b79b3ef1ebc72e454d2be71d18083888d2084fde3e2ec1a7a72ab203de5f4ab",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_goggles_ski.png",
+      "reference_sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_goggles_ski.jpg",
+      "prior_sha256": "989f413d4e6c03f4b0da7a1468953d494fdb8764771748c468c2458ad29ab8de",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 7.484198,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_beanie",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "179560bae9d4e41566816ff93469ea424768bb57b52f8f8066f70726d8ffa214",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_beanie.json",
+      "sidecar_sha256": "ebbd597957f539a56cefdefdb7a9052899e2b7b8872f393bdf0634f0dd1047a0",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_hat_beanie.png",
+      "reference_sha256": "0a40d5e5a52e6396b99e5a4d7cbf7b53eaa2dcbacc5892ad548b3f5b201ddc17",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_hat_beanie.jpg",
+      "prior_sha256": "e71c18326e133f8dfe9ac2032d98eb11d5941d84281b79495be6f3e3c6b0b1b1",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 7.296328,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_crown",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "5a5af4055f9a5b4a88268494bc97e75112e9d793ce4e18bba55e9f68bf08a519",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_crown.json",
+      "sidecar_sha256": "2f1c0c89c453abe1eaf1a085110fb282e308df6779cd4de08ada5f5f5ed1ec71",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_hat_crown.png",
+      "reference_sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_hat_crown.jpg",
+      "prior_sha256": "13654cf88908fcd2215edcff238eb2a4632fdbc60f3c4f05763f1781a5994633",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 20.300052,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_earwarmers",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "03d5ba34facdbe2be971131483a1e7f7a33fb5a2aa7fc2f996adfd31cfab30ef",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "9976b57366c7ba32e3e6aa478b59084730866a403197cc0a1959a7386e0cb2b9",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_hat_earwarmers.png",
+      "reference_sha256": "7fcda2033b007b10e86655c9b60c3788f67d7f3dfed1537f9678ad9344c9eb5b",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_hat_earwarmers.jpg",
+      "prior_sha256": "677e01cca03ef986362f6770b46b85474f09d0166616c4d86126dbd2132ccf57",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 6.134387,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_headset",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "08aa8add41d5dbc948421c2c452c5bf0300bd12660c28d29beac5f4ced078f27",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_headset.json",
+      "sidecar_sha256": "81e49d143409c2cfea248457feb3df79bed7dc9da258f9e881a97f6970c219e7",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_hat_headset.png",
+      "reference_sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_hat_headset.jpg",
+      "prior_sha256": "cb61109ccc8b519169bea45fcc0a3597e620506f8f2442c2f8c8765d199e77e6",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": true,
+      "prior_comparison_full_frame_rgb_mae": 7.987164,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_hat_none",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "ca33729eb738d755fea11a13f6c81ee75964229c815a1a714d187f1111428da2",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_hat_none.json",
+      "sidecar_sha256": "a32be7bae68bb4e6d0436aefda29a3dc5c739d964ad2723708436800b60438e6",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_hat_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_hat_none.jpg",
+      "prior_sha256": "69e832f54a9e822943d2504acaae3c937d7396e87b7ea1ae206d544edf04a8f9",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 11.065973,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_bowtie",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "25dad6106d489926db22363d690fe0ad683065606f5f5aabe7446f994d981e5a",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "80da0e7e8948e86d2f5518e1746c6ba5970b811cf800828d3ce57765cfdc2dcf",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_scarf_bowtie.png",
+      "reference_sha256": "0b752d676acc0b47a31ab82cbba7c28dae0e8c48d3c3b2785b8a59830ef9549a",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_scarf_bowtie.jpg",
+      "prior_sha256": "7f0db92c86d805e43ecf2db1dff68461fdf09bc3ddbca15e11ab28b05a87de04",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 5.164239,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_none",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "1b64b3008935e9ba592f3effc1d19136847ba60b0dd13bd8672470d9ab140726",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_none.json",
+      "sidecar_sha256": "49031824e8f549fd8ac54d60b59c748dcabbd12119c0ca1e2fd488bbfc00c431",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_scarf_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_scarf_none.jpg",
+      "prior_sha256": "95ce14918bf8108129dfda71f154909005bab219353b397ef5e45bd23cc12327",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 11.016727,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_rainbow",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "c69a3221a807735f7b1bc07fef0354d8f1d4b7850cf887e06c0d2c787da79563",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "5ad2b0055fc1a45793f338076376ad887752f5c8a0e24ecbe08bd4d0e87ae982",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_scarf_rainbow.png",
+      "reference_sha256": "2a547a73fda3a16576bd13abbdb1789357f06a77f2185fe449d9146661a8629a",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_scarf_rainbow.jpg",
+      "prior_sha256": "7d5f6653e32545936b4af179d331d684dd60db8d2b25ba078b6b837b1f8b19b4",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 19.838985,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_scarf_red",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "9b5eee9466d2b2e9a9f8f47efed2428c125022786037186ed3591e11209cb179",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_scarf_red.json",
+      "sidecar_sha256": "f427221fa76d454ea46d7b8dd208e09f373155e7f1d6ac91656dc057b9d40e56",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_scarf_red.png",
+      "reference_sha256": "10edd811ab3258ac25a04efec1fbea1613df90ffb859e8944ea110cce2b11fc1",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_scarf_red.jpg",
+      "prior_sha256": "a9b6e85e03685d6578a7a4c5d17b375d5fd2b3fd19fbce811fbe1a033cfa6307",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 5.800111,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_aurora",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "fdc18562665432fcfaf6957f8c7467e16f98fe7b637f3b50a05e59c34ba4e47c",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_aurora.json",
+      "sidecar_sha256": "5349e1aa92d094daab420aeb478cebba065274c575a2e29b02ef83db1e89d13f",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_trail_aurora.png",
+      "reference_sha256": "2359de571691bb6cf46f69d482a77ac63b8802c3fa75dfa180ecc1ae4937c72d",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_trail_aurora.jpg",
+      "prior_sha256": "931dbe7ea77071bdeab3a8f63d4389dd6761de39d2efd63710fb41bf11f5bf44",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.299819,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_fish",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "7f1a75339093f5ecff02a2f8888b4ff6b4e9ed43dfbb99c1435ca47e7fcee761",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_fish.json",
+      "sidecar_sha256": "8c4105f063af6a4bc831c91f6c639d26c5e8db564b6b450a2dac1f55535c14ce",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_trail_fish.png",
+      "reference_sha256": "5a5df8245686c4a7a3dae6e539f4290c2d6324fa0b27e19bd7ec93a3759b9c1e",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_trail_fish.jpg",
+      "prior_sha256": "c2ca48aa2a508e61d636da0c5000a9380ba142de4ad085016ee1f7e2103595c8",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.172457,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_none",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "d73366dfea2674575b4239394c6b8b5a75683391728afebf40c42411fbda5ff2",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_none.json",
+      "sidecar_sha256": "0228cf685910baab926d2e34e478f79bd2b395fbba8afed1fcba883385c1c68d",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_trail_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_trail_none.jpg",
+      "prior_sha256": "1a53183cec363626d0ba5da54bda4f4ef22be2f48867f63f3b3c7f3afd8d90df",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 11.125779,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_rainbow",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "4e309db9473ab2cbcacb2bed5603591d6edcc87e175770631792ddaeb1c30522",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_rainbow.json",
+      "sidecar_sha256": "7b1db0f2478c87d574e3463913e6fbdfaf096b1c3092dab2e72b6f8a848c36d1",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_trail_rainbow.png",
+      "reference_sha256": "c468cc314fd4b121cb22c1434e333c2f74abf99374d02d7d86eea499d9575d2c",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_trail_rainbow.jpg",
+      "prior_sha256": "b6a44ce84b2952d6aaa7513ee2ae76baedb0916bd9fcd56c9360bf45360cfbad",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 21.362035,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    },
+    {
+      "id": "equipment_trail_snowflake",
+      "orientation": "mobile",
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "f778cea467ae3372f743154a8d0a5d562edabb216e321a52ec16bfc66857f937",
+      "dimensions": [
+        430,
+        932
+      ],
+      "sidecar_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-release/originals/mobile/equipment_trail_snowflake.json",
+      "sidecar_sha256": "69c7b562333f2894148c43f497e9ad9ea6ce226900791d7098a838af25f6af16",
+      "reference_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/gallery/references/mobile-equipment_trail_snowflake.png",
+      "reference_sha256": "bb21b142937e548fe11893579d7ce1ce24f41496ce23ccf0356848a8effc7fcd",
+      "reference_kind": "item_design",
+      "reference_hash_matches_manifest": true,
+      "reference_visual_review_reused_from_desktop": true,
+      "prior_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-integrated-release/originals/mobile/equipment_trail_snowflake.jpg",
+      "prior_sha256": "8be70a2aaa2716b77915004ccc18ebae98a8792c181263c967e07ccf3614d347",
+      "prior_hash_matches_manifest": true,
+      "prior_full_frame_opened_for_focused_comparison": false,
+      "prior_comparison_full_frame_rgb_mae": 10.186008,
+      "pixel_identical_to_prior": false,
+      "full_original_visually_inspected": true,
+      "status": "accepted_with_recorded_baseline_differences",
+      "verdict": "accepted_with_recorded_baseline_differences",
+      "blocking_defects": [],
+      "observed_check_ids": [
+        "enclosure",
+        "categories_divider",
+        "header",
+        "cards_labels",
+        "footer",
+        "art_identity"
+      ],
+      "applicable_deviations": [
+        "approved_responsive_adaptation",
+        "capture_outfit_and_balance",
+        "art_reference_scope",
+        "phone_short_card_titles",
+        "trail_motion_limit"
+      ],
+      "build": {
+        "source_fingerprint": "10b608ce3216594f4ac1959bdca650427885ef736909300dc48d37cb9c1adf64",
+        "production_head_sha256": "cda4ffb329a89ff2e15fdad92f691d0d5a61a6331d01501f8ed94345434105b9",
+        "pack_sha256": "fbbb07368487ee46e31b2e964830c9dae5903ceb0644fc1e90c8e6269e970534",
+        "wasm_sha256": "35116f68540ac41acf7d71ea457added91b5e960a9cca3e2acc72918eaf01277",
+        "engine_js_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+        "runtime_audio_driver": "Dummy",
+        "qa_auth_isolation": "offline_visual_qa"
+      }
+    }
+  ],
+  "limits": [
+    "Chrome touch emulation430x932 with logical800x1733 and24logical insets; not physical iPhone/Android evidence.",
+    "Screenshots establish visible containment/readability at captured state; not hit-target measurement, gesture behavior, audio, account/billing/entitlement, save persistence, analytics or performance acceptance.",
+    "Current saves/outfits differ from prior; no byte/pixel-identical claim. All current originals inspected; focused prior visual comparison plus all-route numeric/hash comparison, not a new behavioral test.",
+    "No browser/engine/tests/captures/runtime edits or regenerated references performed."
+  ],
+  "cleanup": {
+    "originals_modified": false,
+    "source_modified": false,
+    "derived_media_created": false,
+    "only_written_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-mobile-wardrobe-review.json"
+  },
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null
+}

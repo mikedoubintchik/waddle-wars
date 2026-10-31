@@ -163,9 +163,13 @@ func _check_customize(menu: Node) -> void:
 				"species change preserves temporary empty slot: " + category)
 		if not Progression.is_cosmetic_unlocked(id):
 			var note := menu.get("_try_on_note") as Label
-			_customize_check(note != null and "TRY-ON" in note.text
+			_customize_check(note != null and "TRYING ON" in note.text
+				and note.is_visible_in_tree()
+				and note.accessibility_name.contains("Temporary preview:")
+				and note.accessibility_name.contains("Use Equip to save each item.")
+				and note.tooltip_text == note.accessibility_name
 				and (detail.text.begins_with("BUY") or detail.text.begins_with("NEED")),
-				"locked species separates visible try-on from purchase")
+				"locked species separates visible try-on from purchase and explains saving accessibly")
 		_customize_check(menu.get("_buy_dialog") == null and SaveManager.data == saved_before,
 			"species selection neither buys nor writes save")
 

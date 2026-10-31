@@ -1,0 +1,2472 @@
+{
+  "schema": 1,
+  "assignment_id": "WW-20261023-WEB-GATE-AUDIT",
+  "revision": 2,
+  "recorded_utc": "2026-10-23T20:30:46.633994+00:00",
+  "status": "SOURCE_BOUND_WEB_GAME_COVERAGE_SUFFICIENT",
+  "pending_affected_game_groups": [],
+  "candidate": {
+    "production_build_id": "web-20261023-91a893e46aea",
+    "production_source": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/candidate-source.json",
+      "sha256": "615941c4e09ba8bb0504e2381c45082ea73ec18370609648792f022165f92bf2"
+    },
+    "accepted_gallery_runtime": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
+    "metadata_successor_runtime": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+    "all_accepted_runtime_files_equal_production_source_except_registered_manifest": true
+  },
+  "baseline": {
+    "receipt": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "sha256": "88af710dc3831a7ef61d649793ed8bb289463a1e09d8f5fa617d0dbfcd369693"
+    },
+    "runtime": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/release-errors-20261021/runtime-checkpoint-r2.json",
+      "sha256": "49085891da413a679d89b3bcc5d22dc6fb65ccc32bc47538011a967d539bfde3"
+    },
+    "groups": 197,
+    "passing_dispositions": 196,
+    "valid_diagnostic_coverage_false": 1,
+    "engine_groups": 148,
+    "host_groups": 49,
+    "limits": "Complete union of preserved raw and correction receipts; not one all-green single execution. Current evidence reuse does not turn retained results into fresh passes."
+  },
+  "runtime_delta": [
+    {
+      "path": "assets/art/art_manifest.json",
+      "before": "6fcafca727368115f2689b0e2708c8dbb2c3fcab09aa41ea8e6354597d6a807a",
+      "after": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5",
+      "coverage": [
+        "art_foundation_test",
+        "strict_actual_PCK_art"
+      ],
+      "note": null
+    },
+    {
+      "path": "assets/art/ui/runner/daily_trail_title_v2.png",
+      "before": null,
+      "after": "a333c0ff72047604408ce9cefa601b5dac405733920784fb8cc2ab080cc79a63",
+      "coverage": [
+        "accepted_134_gallery_and_18_focused_views",
+        "art_foundation_test",
+        "strict_actual_PCK_art"
+      ],
+      "note": null
+    },
+    {
+      "path": "assets/art/ui/runner/daily_trail_title_v3.png",
+      "before": null,
+      "after": "34b408a08afd637df8db4c40cfa3ab1e692858d6b15c029670bf2024b97bf824",
+      "coverage": [
+        "accepted_134_gallery_and_18_focused_views",
+        "art_foundation_test",
+        "strict_actual_PCK_art"
+      ],
+      "note": null
+    },
+    {
+      "path": "data/art/fragments/legacy_menu_inventory_v11.json",
+      "before": "02bf3b779393296073e587a4e9683eeeb0f30c29f78438d0a8759d59dd7e81ee",
+      "after": "3964bad9c2c3087e4b817f49079d45c750b76ef68ba8f3e5cc3d3e2d8138ed2c",
+      "coverage": [
+        "art_foundation_test",
+        "strict_actual_PCK_art"
+      ],
+      "note": null
+    },
+    {
+      "path": "data/art/fragments/runner_inrun_v4.json",
+      "before": "e1c078c5dd0c9df35602b8793e50bf337a35b845d4b108b9ae8a0b3a3a7698c5",
+      "after": "8ec2ef89adde7a4390283156c92386212d2708d97a2539836a8549d675e99fae",
+      "coverage": [
+        "art_foundation_test",
+        "runner_inrun_art",
+        "strict_actual_PCK_art"
+      ],
+      "note": null
+    },
+    {
+      "path": "data/art/release_scope.json",
+      "before": "d96d51116ea3693bc71bde05c751db5e4eee47d027f95a0d2a257bb07d6e4871",
+      "after": "bb7cf654074bc54b3a9ffac7bca60b3c3faf44b6ece094bfda38afbbc4d6a983",
+      "coverage": [
+        "strict_actual_PCK_art",
+        "production_PCK_exclusions"
+      ],
+      "note": null
+    },
+    {
+      "path": "data/web/ui_import_profile.json",
+      "before": "a39efb789363525b1ac794dd5de27a46db3db18babfaa5ff34115689024a5c73",
+      "after": "a3d8cea19b997b00383695642cec5a2434079f2cdb7a02c5db2469c2b4835874",
+      "coverage": [
+        "web_import_profile_tests",
+        "production_texture_profile"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "before": "2bd2cd4be1d00498b22be591feb1b047d31266f5ae66c67bce813cc4c99a3f57",
+      "after": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea",
+      "coverage": [
+        "shop_functionality",
+        "shop_reference_bounds"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_config.gd",
+      "before": "4791109889b69460014c015217c028ea3efae59c5ab510484b4b7888653c2a0e",
+      "after": "b82bc91d4665eb0f89e2c886d9952644793959a90a83309eb714ba3ba45a76ae",
+      "coverage": [
+        "runner_slide",
+        "runner_obstacle_clearance"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_feedback.gd",
+      "before": "85062f9464b20467cc5c7e11847675a785d9362d7d5a396aa39b1822597d56b7",
+      "after": "c363e3b97af27e0d0903564ca2687a2d743aa2bfc71cbdf26a6d3864a522e4c9",
+      "coverage": [
+        "runner_feedback",
+        "runner_feedback_hud"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_feedback.gd.uid",
+      "before": null,
+      "after": "032aca7d5c8c9f6d522e3d608d35c7b133b5dd5ce4b918cc70dbacc801480fd5",
+      "coverage": [
+        "Godot UID metadata; matching source unchanged or separately mapped; accepted import/export resolves UIDs"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_game.gd",
+      "before": "24a4091db71bba3d2f89d38ef95e017a5f265de39deb50423aa0f11535ca8ada",
+      "after": "5a9f8bb04e19eeeecec32efbd2dae2161bce3dc4fe7e853e8387c898b8829844",
+      "coverage": [
+        "runner_obstacle_clearance",
+        "runner_repeat_play",
+        "runner_repeat_play_ui",
+        "audio_focus_runner",
+        "runner_guidance",
+        "runner_guidance_hud",
+        "runner_end_fidelity"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_guidance.gd",
+      "before": "de8001afb635300ab117bb8778e95e54d8beab2cff5f6617438546ff0c8c915f",
+      "after": "3433af522022713286051478aa9a80c554b5e481e300ae0c1c986b3cd8e64072",
+      "coverage": [
+        "runner_guidance",
+        "runner_guidance_hud"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_guidance.gd.uid",
+      "before": null,
+      "after": "abb7cd82802228267806838a904a1629f2268466bd4e08851dda94b49cfd70c1",
+      "coverage": [
+        "Godot UID metadata; matching source unchanged or separately mapped; accepted import/export resolves UIDs"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_mission_pacing.gd.uid",
+      "before": null,
+      "after": "5e53aa12bd4eecd2464c46feb5966757993918681512731dff9ee16278f1797a",
+      "coverage": [
+        "Godot UID metadata; matching source unchanged or separately mapped; accepted import/export resolves UIDs"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_missions.gd",
+      "before": "d6fe5929acc9eb5f745632585d8f3d228174926d0451564837dc1671c178e159",
+      "after": "ce0a58666562c3bae82a4e0be7dbe4be8e28ce6d836c657dfbe276cdbef65420",
+      "coverage": [
+        "runner_obstacle_clearance",
+        "runner_repeat_play",
+        "runner_repeat_play_ui",
+        "runner_repeat_menu",
+        "cosmetic_target_ui"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/runner/runner_player.gd",
+      "before": "d069433988aacea3af242c94ab40db8b1d4e402995cbdfa975104d12dcd52336",
+      "after": "9cc933bba8bc4bd5f7f36e9d144c3fbbddd1b049d83c2fecb4c3f5a7494ec341",
+      "coverage": [
+        "runner_slide",
+        "runner_obstacle_clearance",
+        "runner_readability"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/save/settings_manager.gd",
+      "before": "b86432363b14e2a9aea61b225c78b226ad4f72e6d2617ec492f8b5afd3f9ada2",
+      "after": "f2ef5b0b1a42dd058d8ba16510b00f431b6cd80905b0128125dfadbe4909efcb",
+      "coverage": [
+        "controls_binding_icons",
+        "settings_governor_state",
+        "settings_tabs_reference"
+      ],
+      "note": "Native zero-keyboard guard: web/headless already take same fallback; no web behavior expansion."
+    },
+    {
+      "path": "scripts/shaders/runner_powder_flow.gdshader.uid",
+      "before": null,
+      "after": "952a4ddc757ed2509d7a5c7cbf35e86bed5f69cd8f273e1d9b80e43bfc29ece1",
+      "coverage": [
+        "Godot UID metadata; matching source unchanged or separately mapped; accepted import/export resolves UIDs"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/account_name_prompt.gd",
+      "before": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+      "after": "39b98ea22a90c9f3eb0554cbed4fed6419e080faea7e520d892721b5eb75b8c5",
+      "coverage": [
+        "account_auth_ui",
+        "settings_account_reference",
+        "leaderboard_post_action"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "before": "ab8afec0e16ff9bafc43ad7fa9a0dad81f77d0a243c86488e473a6498b2048f1",
+      "after": "4edd73d4ddd571c2d3ae1bfe96b4e9fa455ac9a00e371a5ab5522c337c46a071",
+      "coverage": [
+        "achievement_detail_reference"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/controls_menu.gd",
+      "before": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499",
+      "after": "7399fbe8d34b4d13ab2f0ad137935b1113fb99c4db6ded0f19fe0aace925069a",
+      "coverage": [
+        "controls_binding_icons",
+        "utility_frontend_test",
+        "utility_final_bounds"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/credits_premium.gd",
+      "before": "a9f524e187530a631706899d809811530573016a8b89bd5f3f8eab51d754db8c",
+      "after": "5f9349f9973614dfe4943af3844cc86fdee48f5fb30cda6d5e9e131d5c721dc4",
+      "coverage": [
+        "utility_frontend_test",
+        "utility_final_bounds"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "before": "fe5a9faf759097abc9a3bd3323e302b7a5e7b18dcc149e2e1e6c522891fe0472",
+      "after": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac",
+      "coverage": [
+        "frontend_presentation_test",
+        "utility_frontend_test",
+        "menu_composition_fidelity"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/feedback_form.gd",
+      "before": "e7eccf2d5c78220902e7ab1ccf4100831a9f703cf359ef6804fc1f14c89301f1",
+      "after": "4ba2d1927724d8bfad3e4899c6a940f428e4b4b78c616ca49d094e4d27ac664b",
+      "coverage": [
+        "feedback_form",
+        "utility_final_bounds"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/guidance_art.gd.uid",
+      "before": null,
+      "after": "5ad35746ee7300962b84fff2b746f31a1b647f991054814fa8e88410c2f4d80a",
+      "coverage": [
+        "Godot UID metadata; matching source unchanged or separately mapped; accepted import/export resolves UIDs"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "before": "fcea9d0907e5b90879b9553a4b757130e3c49253b7722b195c293cf1998c29d6",
+      "after": "921bae41eec556249f1d4112d0e0342c945847c55105b545839a7ee0811ddfd7",
+      "coverage": [
+        "leaderboard_post_action",
+        "leaderboard_reference",
+        "menu_composition_fidelity"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "before": "d6313130fcd30f83360cf235a5384e0fa4a98a7df41cb9d356f01e2c4b43c5a6",
+      "after": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f",
+      "coverage": [
+        "home_missions_fidelity",
+        "menu_navigation_history",
+        "runner_repeat_menu",
+        "mission_map_progression",
+        "menu_fidelity",
+        "menu_composition_fidelity"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/runner_hud.gd",
+      "before": "8879e2e2c45fb32b8147f8e7ffc548ffd4f3b1f6dd6a457cfbed8af184f7cec4",
+      "after": "3e17e309c8780c40a010b93b4af57eb49a33ac3ca7bbeb69817a819d7ea584a3",
+      "coverage": [
+        "runner_end_fidelity",
+        "runner_feedback_hud",
+        "runner_guidance_hud",
+        "runner_inrun_art",
+        "cosmetic_target_ui",
+        "runner_repeat_play_ui"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/save_progress_prompt.gd",
+      "before": "7622ee99d2580fe17a41d7f386658e8d1e8455fe2fa761f505dc41d0307a7cea",
+      "after": "f63abceae8b94c64797097fbe82018d5d37ee2baa63b99028886a13eac5056be",
+      "coverage": [
+        "save_progress_prompt",
+        "utility_final_bounds"
+      ],
+      "note": null
+    },
+    {
+      "path": "scripts/ui/settings_premium.gd",
+      "before": "681a6c2a718c4a592a3fa030e35511e0c0ca6b6f38d23526ac7830d2d1817be6",
+      "after": "06631af3b9fdba4406750a139408ecf1daca7a1cb8abad10ecdee97aea6d23ee",
+      "coverage": [
+        "settings_account_reference",
+        "settings_tabs_reference",
+        "account_auth_ui",
+        "menu_composition_fidelity"
+      ],
+      "note": null
+    }
+  ],
+  "runtime_delta_count": 31,
+  "earlier_fixture_pin_delta": [
+    {
+      "path": "tests/runner_feedback_test.gd",
+      "earlier_raw_run_sha256": "b9252aa619e8cdc0e6a8d1d7b84deb2f592e0ad07404dfdb986adcd9ff30016c",
+      "current_sha256": "ec9ead0c6882e0003d392567019f25064fbbed85b581988229e2c8a29fdc9c29",
+      "mapped_group": "runner_feedback",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/runner_guidance_hud_test.gd",
+      "earlier_raw_run_sha256": "f298d707354664fa5667c3023949ea955c04e1edf4a6a9982218a48268aecbcd",
+      "current_sha256": "3f26c9a28dcdb8762d9d805dfb0d6151b753d6c00914cff90f4dd799f4c83848",
+      "mapped_group": "runner_guidance_hud",
+      "disposition": "PASS_REUSED_OCT22_FOCUSED_HUD"
+    },
+    {
+      "path": "tests/controls_binding_icons_test.gd",
+      "earlier_raw_run_sha256": "c9460bdc275c8f57378e3cae1450e8097245833ffc9ae3f8c08bc997b0d1e88a",
+      "current_sha256": "7645b8cea01444fcaeb29652d197bf226e8aabaedc08bdf87a46d941e4903d78",
+      "mapped_group": "controls_binding_icons",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/cosmetic_target_ui_test.gd",
+      "earlier_raw_run_sha256": "44d74c644a330b4350e448ac09c6f435749d10c0891295bc165d11f06fa76c6e",
+      "current_sha256": "8482526d3005dc86db328b03cf85c7b7c5c5d14e9fd46ff9c3010066197ab354",
+      "mapped_group": "cosmetic_target_ui",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/shop_reference_bounds_test.gd",
+      "earlier_raw_run_sha256": "5bcf7f9c2de73b7b3b8cebec11be7a83361fe7353bc7c0eed89cf986b6817a7a",
+      "current_sha256": "ad47805a51ae0ef5afd1a726a3047e15c96ffab348cefc2b12a3ccb6ecc64e46",
+      "mapped_group": "shop_reference_bounds",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/utility_frontend_test.gd",
+      "earlier_raw_run_sha256": "5a2badef3a016262e900db5f05399e5d0956e24c82535a20fea300dc5d33b942",
+      "current_sha256": "28434a28362609519dc614e8b8d28497d274ebb2f1a331bb250752975d607fa2",
+      "mapped_group": "utility_frontend_test",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_slide_test.gd",
+      "earlier_raw_run_sha256": "6ee5c319b91cfec08ab6544b186ca5aafc62203a3280f470b6a8de8d2a5a32b4",
+      "current_sha256": "ff41c10d5c93afc6c18d15cdb39d42a11781549a1ae920c1302bc3afb07cfefc",
+      "mapped_group": "runner_slide",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/runner_repeat_menu_test.gd",
+      "earlier_raw_run_sha256": "b474e14ce8eafb8e4bd6b68b187f4af64907e8a15597bce5a669f15c5e9a4ba0",
+      "current_sha256": "b5fb7108887446974ca712e68832f39adb025336fe19b6edbaf4bd390afc5cf4",
+      "mapped_group": "runner_repeat_menu",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_repeat_play_ui_test.gd",
+      "earlier_raw_run_sha256": "b41275a85b6bef9242b5dc5a2b1d412a5f16b618a552b4db8805ea033600cbfc",
+      "current_sha256": "987dea2dd3775c43eb5d6e55c98a70ac4d0962df099dc7e578a0d64c37435d18",
+      "mapped_group": "runner_repeat_play_ui",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/settings_tabs_reference_test.gd",
+      "earlier_raw_run_sha256": "6d0852959f11ac8058d41fa1908a44b7564028dd49c731d7bd8de710bcc043b4",
+      "current_sha256": "4d50f02605ee47167877557c678523de252db1d18108ce76a71152cbf4911b0c",
+      "mapped_group": "settings_tabs_reference",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_repeat_play_test.gd",
+      "earlier_raw_run_sha256": "788ab0a01e27a84faf342bf58220a749db44d17e4718f33ff9c1da407a430ce5",
+      "current_sha256": "bebe8ae0f8cd32679f646f3544596d01e115bd0bc845af9cd5713cdd9188675c",
+      "mapped_group": "runner_repeat_play",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/runner_end_fidelity_test.gd",
+      "earlier_raw_run_sha256": "6c4d3627363482bd0baad05ce1041895f7a19753b1004c2fa678ba02231e88fd",
+      "current_sha256": "77d10238fcba77352fb95d339ab62224dacf6b1b3369c67bed6981a63a508d56",
+      "mapped_group": "runner_end_fidelity",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/chrome_reference_bridge_test.gd",
+      "earlier_raw_run_sha256": "34cc80848a967ee5237b83c389d78a72a87b4b5d8db79c9903c6b789997fee4f",
+      "current_sha256": "a07a9604736119e3ef8158700eb6db91d640cfc938df3f63075bd3b368cf1531",
+      "mapped_group": "chrome_reference_bridge",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/audio_focus_runner_test.gd",
+      "earlier_raw_run_sha256": "3c14ae1729bc4b5479b7990f78067e113d9aa9ce66988198ea2b88b167d77f02",
+      "current_sha256": "ecba95c4d1cad9003a0adb2e6cdc80985428a9c2def892ab2646f85ac5b1bdcb",
+      "mapped_group": "audio_focus_runner",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/achievement_detail_reference_test.gd",
+      "earlier_raw_run_sha256": "e53eeddaf0dc8ebdc667ef1935db30daa91e93b4dc77a7bff41e3af7675367a4",
+      "current_sha256": "f60864e4f9ec7fe03544ad7d626fc206a75313d92a7737818d0d224d88387808",
+      "mapped_group": "achievement_detail_reference",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_golden_slice.gd",
+      "earlier_raw_run_sha256": "7e5b080c8cf7ec6fb2bd350c1f6d06aa323c5c95d7afe5f228d4baa22c34bc3b",
+      "current_sha256": "dcc7e23b16157277be8c5ebf0f59b3508f04eaa65bba0e0f45b946b00281085a",
+      "mapped_group": "runner_golden_slice",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/runner_guidance_test.gd",
+      "earlier_raw_run_sha256": "188b5f36bfbe9f0d095c4de6b683419172c27d086a51191224ce485d6d4b0703",
+      "current_sha256": "13afeea965b55f8a22566a47cf0bafc4ccc4ea31928d7b3b82d07138e3257ef2",
+      "mapped_group": "runner_guidance",
+      "disposition": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY"
+    },
+    {
+      "path": "tests/feedback_form_test.gd",
+      "earlier_raw_run_sha256": "9fa08d720341139c1899fd2ac95574cb48cfbb3f47c3804698185c8d5a26cb79",
+      "current_sha256": "be646c1ddabd578d11588fcae9b074931b035ec33a7d6b514e81b14801f3b09d",
+      "mapped_group": "feedback_form",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_banner_timing_test.gd",
+      "earlier_raw_run_sha256": "249a0e95b27a55dd5198d620c20dc600e40afa9fb8bd8a5b1e08f1ac37d8dee4",
+      "current_sha256": "9f8108288b421b98d8b5ad59c9910f5d8382b00d35c1784454629f00a0c528e5",
+      "mapped_group": "runner_banner_timing",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/runner_readability_test.gd",
+      "earlier_raw_run_sha256": "5c4c5762ee591d93250507d2bf9b1cdd8d80d366372562d6a674868dceb7044a",
+      "current_sha256": "d3f617136a5212180ff52d51790396b21ade028c0a56415c971208ca03c3cb04",
+      "mapped_group": "runner_readability",
+      "disposition": "PASS_CURRENT_OCT23_FOCUSED_GAME"
+    },
+    {
+      "path": "tests/runner_feedback_hud_test.gd",
+      "earlier_raw_run_sha256": "d2f8200e87deb2f50f1ef99418939c1066c78b8b50fd5797ec6c3c57ac8290f3",
+      "current_sha256": "18d5db3ac22d74bfae828f2e4a48afa952b633e35ba032e0b317b754e81382e5",
+      "mapped_group": "runner_feedback_hud",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/founder_candidate_browser_test.gd",
+      "earlier_raw_run_sha256": "2b1e11951494cff93177c3ef6cea951a5050b2b4b21e4b5d93e94913e6beb959",
+      "current_sha256": "bbcc1d464eedfafaa0227a6c031b5b157dd2e8714341aca73c9d3526e751ddde",
+      "mapped_group": "founder_candidate_browser",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/runner_audio_warmup_test.gd",
+      "earlier_raw_run_sha256": "552f6573a2c2f7bfb734af404ac37449a534a5cef1d872ff0c34db133c7f6029",
+      "current_sha256": "0986859b39f76c84a808898aa02b588ecfd249197f153c806d9875087d9c9525",
+      "mapped_group": "runner_audio_warmup",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/test_art_tools.py",
+      "earlier_raw_run_sha256": "c36439b6057db897504c9a772008ed40cf9d1dd5a15298955b7a16dc374a1b5d",
+      "current_sha256": "d7cc6d9112ae60bf239999f5932e3f5d213e3f07de12a8f2c447225dfd7c1b7b",
+      "mapped_group": "test_art_tools",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/runner_inrun_art_test.gd",
+      "earlier_raw_run_sha256": "23b69d5fdb65001a752b51b02e905f94bc110430dfc63c00123ca23a996b79e4",
+      "current_sha256": "aeb54a1cb6c0c79bd8b4986fae192b2523194ea19d6d7539498a3783ccc5e84e",
+      "mapped_group": "runner_inrun_art",
+      "disposition": "PASS_REUSED_OCT22_FOCUSED_HUD"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "earlier_raw_run_sha256": "4f1f1d53dad62e65121479780c3ca131496e3fff2f8adeead8eb6715d2e869c0",
+      "current_sha256": "d911abaee2c15cf155f10e01f3aff507ae17ed934953a9ca699b3148583fe437",
+      "mapped_group": "menu_composition_fidelity",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/cloud_save_reconcile_test.gd",
+      "earlier_raw_run_sha256": "c287eb99f9797b41092067f95d74662ef4cd26e60d81003319baacffcf8f69f4",
+      "current_sha256": "bb80f8be4f8c30132ca07b3bf493d9acf8da9f928dd69422d111c528765e6193",
+      "mapped_group": "cloud_save_reconcile",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/phone_safe_header_test.gd",
+      "earlier_raw_run_sha256": "222b4299b24f18d3263e7ee07b22ae3dc4470bd3dbaa70b65acf29ae70234e28",
+      "current_sha256": "5e7bc7ced96279e99afa10e6746b26d16b453bb55dac5188b38e44a3dfec8288",
+      "mapped_group": "phone_safe_header",
+      "disposition": "PASS_REUSED_OCT22_ACCEPTED_UI"
+    },
+    {
+      "path": "tests/runner_pacing_calibration_test.gd",
+      "earlier_raw_run_sha256": "aea02e10104ac8132ab1249ec83619b61d1f24616854dc73d1f41ffc9dbada88",
+      "current_sha256": "ff0e08d2a37fc1c2ef6e9a82463ad6efd422ad339dbf2a6f5eec53c0480f95ab",
+      "mapped_group": "runner_pacing_calibration",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/art_foundation_test.gd",
+      "earlier_raw_run_sha256": "ed6a6d0693d95d1e7e907be7f8cd072aab9fc7728d3f40a8b486851efcea9cd6",
+      "current_sha256": "183fec3dfec6d7560cb9b9a72ef5068cb1fefeb4b454baa07b17891f7b33e85f",
+      "mapped_group": "art_foundation_test",
+      "disposition": "PASS_CURRENT_OCT23_FOCUSED_GAME"
+    },
+    {
+      "path": "tests/page_fidelity_corrections_test.gd",
+      "earlier_raw_run_sha256": "1c4ca91e462794edaa462b089974f7a2f708f1d3f0a89b6361779c26f2517ece",
+      "current_sha256": "26af9a788d1fdd67c7c5668969edad3638b5417e3fdbee33d43544ea5de93478",
+      "mapped_group": "page_fidelity_corrections",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/runner_reference_walls_test.gd",
+      "earlier_raw_run_sha256": "f86cc08cf5220c48b0abee7877ec6c43ff24c2cd5040a4cf9f63850304df254f",
+      "current_sha256": "4b9b460bc8eaf0cfc2604043f7710074c8eba3c8b274806e6cfb570eab7d7a72",
+      "mapped_group": "runner_reference_walls",
+      "disposition": "Compare against final Oct21 reconciled disposition, not this earlier raw-run pin. Runtime changes since final matrix mapped separately; retained test is not claimed newly executed."
+    },
+    {
+      "path": "tests/menu_fidelity_test.gd",
+      "earlier_raw_run_sha256": "982f61cad838693baf24736a84e5dae822c8662e514bb61bb3d7d11cb3fdf6c5",
+      "current_sha256": "8e4dfc519d96ab3063ae050ba215e8ebd13688feb53837a41d2382284fd9abb0",
+      "mapped_group": "menu_fidelity",
+      "disposition": "PASS_REUSED_OCT23_ACCEPTED_UI"
+    },
+    {
+      "path": "tools/release/web_import_profile.py",
+      "earlier_raw_run_sha256": "887499b0978ae77fba1f30a4ca576fbcd1f04851604a175cc25aa9db6359378b",
+      "current_sha256": "2d65b2d49d835a19c728e51f0c8f95c21066f9d7a947e006eccaf250b3ecd678",
+      "mapped_group": "web_import_profile",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/native_release.py",
+      "earlier_raw_run_sha256": "825acfcc113365c10c05a63b37593dd0467c2514b17af1140b149b93ec00217f",
+      "current_sha256": "063dc0d42edbc1a371c1d7b85a330f5a07b6db848f654a121cdd780fc60ecf95",
+      "mapped_group": "native_release",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/ios_account_release_audit.py",
+      "earlier_raw_run_sha256": "0a4bf148c7d9394d70da261c7dafb58ec9519991286e11d841d9b378e41b0ab4",
+      "current_sha256": "0761db7886bedfc99854b3c7001806b01974a0c559a54d42dfe4883c0ce39c2e",
+      "mapped_group": "ios_account_release_audit",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_native_release.py",
+      "earlier_raw_run_sha256": "3bf9109917feaf66e735575afafcf85d21e64da664841a0e7cc49dafbd6dbf57",
+      "current_sha256": "f61fa746daefc624a5a56f0abb51e91bfcaa3fb8a5d41ec9b30f859705f99c88",
+      "mapped_group": "test_native_release",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_android_upload.py",
+      "earlier_raw_run_sha256": "15a1dd8ae42a28f198a609791b33423bb96e1acb99d56005ec8c1ff9bb139811",
+      "current_sha256": "0be30e8ce039185f112fff8821d851aa9c131d34fa1f0987294d19ddcfe45b8f",
+      "mapped_group": "test_android_upload",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/prepare_web_release.py",
+      "earlier_raw_run_sha256": "3ac3cecc961902cf28fa26053533d4b04644bcb9fc1bb9fd39584eb1406fb97d",
+      "current_sha256": "6ed319435b0b745b53089863b431b592aa4cb92b304c5727a4b31710ee62f8f0",
+      "mapped_group": "prepare_web_release",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_private_artifacts.py",
+      "earlier_raw_run_sha256": "4cfc0ac491078757e190f311d59389f245adbcb73379108521906e543e6f7c7b",
+      "current_sha256": "60367304ee7d11612e6bc63b9b09000d415b64849b09d35a7365aa2811fb14ee",
+      "mapped_group": "test_private_artifacts",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_web_import_profile.py",
+      "earlier_raw_run_sha256": "3650b5236bbfb6f8b0e14a1a0a81b05e9b80343e314356380b846c0feb30c646",
+      "current_sha256": "93976fe7f20ccbd78b9bc3cebadf37246341ceb92998f4a6fa10e7bd607a068c",
+      "mapped_group": "test_web_import_profile",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_android_debug.py",
+      "earlier_raw_run_sha256": "4539bad458e36983c40599de40b7fd12074ba1245521cd94e3b70005c481185c",
+      "current_sha256": "577fd93ab879a3e4e3fa9df075dc5f89ee3094134588aac4b0053aff57b9e9bf",
+      "mapped_group": "test_android_debug",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    },
+    {
+      "path": "tools/release/test_ios_account_release_audit.py",
+      "earlier_raw_run_sha256": "40b91b4a11afaf43f5026d2d6ad1fe79085f8d269cab261addd34190731743a0",
+      "current_sha256": "d22fac28b587ab702e7a2066420c1704fe4caa6125ebbb6d01e5d24379acf694",
+      "mapped_group": "test_ios_account_release_audit",
+      "disposition": "Current coordinator 651 release-helper tests; web production export additionally validates actual candidate. Native-only helpers do not create a new web device/signing gate."
+    }
+  ],
+  "earlier_fixture_pin_delta_count": 43,
+  "fixture_delta_limit": "Pins are from the earlier full-suite-r2-inputs.json, before final Oct21 source-binding/renderer corrections. List is an input audit, not a claim all these changed after final197 matrix. Runtime behavior mapping determines current affected checks.",
+  "current_matrix": [
+    {
+      "group": "cloud_save_privacy_backend",
+      "scope": "host",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "achievement_detail_reference",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "controls_binding_icons",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "cosmetic_trail",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "equipment_art",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "feedback_form",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "glacier_gauntlet_art",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "home_missions_fidelity",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "item_cache_art",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "leaderboard_post_action",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "menu_composition_fidelity",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "menu_navigation_history",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "native_ios_auth_v2",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "page_fidelity_corrections",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "phone_safe_header",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/owner-ui-challenges-20261022/local-acceptance.json",
+        "sha256": "86e1cbca4a72cc23aa9a0433dda5b2b0ef7b56b070ed036d75ee7a8fab874cd5"
+      },
+      "assertions_passed": 500,
+      "failed": 0,
+      "limits": "Later full accepted catalogue and Oct23 shared-style suite evidence supplement this prior header contract."
+    },
+    {
+      "group": "runner_apparel",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_camera_motion",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_course_reference",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_covered_world",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_end_fidelity",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_reference_ice",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_reference_pose",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "save_progress_prompt",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "settings_account_reference",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "shop_functionality",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "shop_reference_bounds",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "threaded_resource_lifetime",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "wardrobe_outfit_catalog",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "wardrobe_preview_flow",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "reviewed_runner_penguin",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "revenuecat_contract",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "founder_candidate",
+      "scope": "engine",
+      "baseline_disposition": "PASS_FOCUSED_SOURCE_BINDING_CORRECTION",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "founder_candidate_browser",
+      "scope": "engine",
+      "baseline_disposition": "PASS_FOCUSED_SOURCE_BINDING_CORRECTION",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "unit_tests",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "blizzard_lifetime",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "menu_load_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "native_offline_mvp",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "commerce_contract",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "online_auth_contract",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "native_accounts_client",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_auth_ui",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "cloud_save_privacy",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_cache",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_client",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_retry",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_bridge_lifetime",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_ui",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "frontend_presentation_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "customize_orientation_reflow_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "touch_scroll_gesture",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "utility_frontend_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "settings_governor_state",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 70,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "perf_ticker_clock",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "visual_library_live_detail",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "course_poster_wave1_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "course_poster_wave2_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "art_foundation_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_CURRENT_OCT23_FOCUSED_GAME",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/focused-game.log",
+        "sha256": "05f9b776eaca2972266ac95a3db20e7401d74a71fcfbbf705e8f7ea0fde5b142"
+      },
+      "assertions_passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "executor": "coordinator"
+    },
+    {
+      "group": "penguin_visual_contract",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "penguin_authored_only",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_penguin_asset_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_penguin_motion_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_penguin_controller_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_release_scope_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "deferred_race_release_scope_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_penguin_transition_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_atlas_shader",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_platform_tests",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_guidance",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 52,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_guidance_hud",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_FOCUSED_HUD",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/local-checks-r6.log",
+        "sha256": "769dd01fe61dce0ebefb18d68325f8eb0b864fc34738320208a778e4fad79be1"
+      },
+      "assertions_passed": 320,
+      "failed": 0,
+      "limits": "Later RunnerHUD changes are covered by Oct23 end/feedback/controls UI and accepted full gallery; no claim this older fixture was rerun Oct23."
+    },
+    {
+      "group": "runner_end_save",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_feedback",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 44,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_feedback_hud",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_daily_challenge",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": null,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_route_sequences",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "cosmetic_target",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "cosmetic_target_ui",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_one_more_run",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "one_more_run_bridge",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "chrome_reference_bridge",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_progression",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "mission_map_progression",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_death_boundary",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_catch_pose",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_retry_hud",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_stream_staging",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_live_quality",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_slide",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 57,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_sky_uniform",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_web_clock",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_audio_warmup",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "audio_focus_runner",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 43,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "settings_tabs_reference",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_hud_shader_warmup",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "scene_router_presentation",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "scene_router_recovery",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "scene_router_initial_warmup",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "scene_router_recovery_capture_parse",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_presentation_gate",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "tutorial_presentation_gate",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_warmup_boundary",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_presentation_capture_parse",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_biome_readability",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_camera_composition",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_posed_mesh_bounds",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_perf_metadata",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_dusk_warmup",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_dusk_warmup_raster",
+      "scope": "engine",
+      "baseline_disposition": "VALID_RETAINED_DIAGNOSTIC_COVERAGE_FALSE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_VALID_DIAGNOSTIC_COVERAGE_FALSE",
+      "production_surface_coverage_pass": false,
+      "limits": "Dusk diagnostic remains valid but incomplete; verge_crown/drop coverage unresolved. No new complete production-surface, physical-device, hitch-elimination or performance claim."
+    },
+    {
+      "group": "runner_peak_replay_contract",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_shader_warmup_geometry",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_shader_warmup_scope",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_initial_visual_warmup",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_golden_slice",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_day_kit_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_day_scoped_candidate_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_start_apron_test",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_banner_timing",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "loader_style",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "menu_fidelity",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "leaderboard_reference",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "utility_final_bounds",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_powder_bounds",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_inrun_art",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_FOCUSED_HUD",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/local-checks-r6.log",
+        "sha256": "769dd01fe61dce0ebefb18d68325f8eb0b864fc34738320208a778e4fad79be1"
+      },
+      "assertions_passed": 292,
+      "failed": 0,
+      "limits": "Later RunnerHUD changes are covered by Oct23 end/feedback/controls UI and accepted full gallery; no claim this older fixture was rerun Oct23."
+    },
+    {
+      "group": "runner_readability",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_CURRENT_OCT23_FOCUSED_GAME",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/focused-game.log",
+        "sha256": "05f9b776eaca2972266ac95a3db20e7401d74a71fcfbbf705e8f7ea0fde5b142"
+      },
+      "assertions_passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "executor": "coordinator"
+    },
+    {
+      "group": "runner_life_pressure",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_rear_pressure",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_mobile_whiteout",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_results_rows",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_powerup_countdown",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "texture_format",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "orientation_recovery",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "mobile_ui_audit",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_hud_touch_layout",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACTUAL_RENDERER_REPLACEMENT",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_sim",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_churn",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_sim glacier",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_sim aurora",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_sim iceberg",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_sim cinder",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "race_sim hollow",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "time_trial ghost",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "endless_sim",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "tutorial_sim",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "grand_prix_sim",
+      "scope": "engine",
+      "baseline_disposition": "PASS_CURRENT_FULL_AFFECTED_RUN",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_repeat_play",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 103,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_repeat_play_ui",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT22_MATCHING_GAMEPLAY",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/isolated-focused.log",
+        "sha256": "e494ade84b1f73740d05665bbf2c0a7e0aa93239f3e44f077ac84da35da33693"
+      },
+      "assertions_passed": 40,
+      "failed": 0,
+      "limits": "Named group pass only; unrelated failures in this earlier batch are preserved and superseded by their dedicated correction receipts."
+    },
+    {
+      "group": "runner_repeat_menu",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "PASS_REUSED_OCT23_ACCEPTED_UI",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      }
+    },
+    {
+      "group": "runner_pacing_calibration",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "cloud_save_reconcile",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_reference_walls",
+      "scope": "engine",
+      "baseline_disposition": "PASS_ACCEPTED_FOCUSED_CURRENT_SOURCE",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "art_review_integrity",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_AFFECTED_HOST_R1",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "art_tool_tests",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_AFFECTED_HOST_R1",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "loader_presentation_source",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_AFFECTED_HOST_R1",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_candidate_tools",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_runner_review_tools",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_atlas_runner_review_tools",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_atlas_material_diagnostic",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_runner_rim_study",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_atlas_tools",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_mouth_projection",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_atlas_export",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_v12_shared_texture_package",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_eye_pigment",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_feather_detail_recipe",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_source_study",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_face_z07",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_face_z08_scope",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_face_z08_field",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_face_z09_scope",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_face_z09_field",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_juvenile_sculpt",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_juvenile_socket_geometry",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_orbital_saddle",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "hero_source_study_provenance",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_day_geometry",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_radar_lod1_candidate",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_shell",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_shell_behaviour",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_auth_identity",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_web_transport",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_api_lifetime",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_audio_keepalive",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "web_audio_focus",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_deletion_page",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "commerce_backend",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "commerce_revenuecat_backend",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "commerce_sandbox_preflight",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "android_integration_qa_helper",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "android_fullgame_debug_helper",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "android_relro_structural",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "android_release_signature",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "android_release_build_gate",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "leaderboard_name_privacy",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "account_retirement_backend",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_web_probe_shell",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "runner_web_probe_collector",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "perf_browser_context",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    },
+    {
+      "group": "scheduler_trace_parser",
+      "scope": "host",
+      "baseline_disposition": "PASS_RETAINED_UNAFFECTED_HOST_TOOL",
+      "baseline_receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+      "kind": "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING",
+      "limits": "Prior complete matrix disposition retained for unchanged behavior; changed shared dependencies are covered by mapped current/focused results. This is evidence reuse, not a current all-suite execution."
+    }
+  ],
+  "matrix_disposition_counts": {
+    "RETAIN_BASELINE_WITH_SOURCE_CHANGE_MAPPING": 160,
+    "PASS_REUSED_OCT23_ACCEPTED_UI": 23,
+    "PASS_REUSED_OCT22_ACCEPTED_UI": 1,
+    "PASS_REUSED_OCT22_MATCHING_GAMEPLAY": 8,
+    "PASS_CURRENT_OCT23_FOCUSED_GAME": 2,
+    "PASS_REUSED_OCT22_FOCUSED_HUD": 2,
+    "RETAIN_VALID_DIAGNOSTIC_COVERAGE_FALSE": 1
+  },
+  "additional_new_gameplay_contract": {
+    "group": "runner_obstacle_clearance",
+    "assertions_passed": 23,
+    "failed": 0,
+    "receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/runner-obstacle_clearance_test.log",
+      "sha256": "8ccadffebf5d84b925995eebf525cbfc47ab6bcee9c7393ec63c3fde190f45ea"
+    },
+    "accepted_checkpoint": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/owner-ui-challenges-20261022/local-acceptance.json",
+      "sha256": "86e1cbca4a72cc23aa9a0433dda5b2b0ef7b56b070ed036d75ee7a8fab874cd5"
+    },
+    "all_scripts_runner_hashes_match_oct23_accepted_gallery": true
+  },
+  "shared_behavior_review": {
+    "runner_player": "Finite slide expiry and new once-per-cleared-obstacle signal; shared near-miss scanner regression closed by current56/0 readability checks; slide57 and obstacle23 source-identical prior passes retained.",
+    "runner_game": "Mission counts moved from jump/slide input handlers to obstacle_cleared; guidance/audio calls retained. Retry/progression/guidance/audio covered by current mapped fixtures; unchanged course/camera/warmup logic keeps prior matrix.",
+    "runner_missions": "Copy and event semantics now describe obstacle completion; save/progression/count logic otherwise retained. Obstacle23+repeat103+repeatUI40 plus current challenge/UI evidence.",
+    "runner_hud": "Layout and typography covered by23 accepted UI suites plus full134 and18 focused verified views; prior guidance320/inrun292 supplemented, not mislabeled as new executions.",
+    "unaffected_domains": "Track geometry, character controllers/art pixels (apart from approved Daily title assets), networking, saving contracts, billing backend and native signing behavior have no new functional edits in listed runtime delta."
+  },
+  "metadata_gallery_bridge": {
+    "receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/art-registration.json",
+      "sha256": "4c094a941798d7744df8b0e797bf0c711c775d2f8bd54713cd5e0680134ee2db"
+    },
+    "exact_changed_runtime_path": "assets/art/art_manifest.json",
+    "old_sha256": "0f7514812ad57a8be7c2c4933656ad0ad0431ab5bdac5b6477ad4cc43bafd163",
+    "new_sha256": "8fbd419dfd77a6bfba3bcdf9646b65d89b021b5c90a23468083581fb01d127f5",
+    "prior_entries": 628,
+    "current_entries": 630,
+    "exact_new_ids": [
+      "daily_trail_title_v2",
+      "daily_trail_title_v3"
+    ],
+    "independently_verified_all_prior_entries_and_other_fields_equal": true,
+    "all_other_runtime_hashes_unchanged": true,
+    "new_ids_referenced_by_game": [],
+    "game_route_group_preload_calls": [],
+    "loading": "ArtCatalog indexes metadata then loads only requested IDs; current RunnerGame requests fixed RunnerArtSet IDs. RunnerHUD directly loads unchanged daily_trail_title_v3.png at unchanged region Rect2(40,80,2115,595).",
+    "pixels_and_import_parameters_unchanged": true,
+    "catalog_runtime_test": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/focused-game.log",
+      "sha256": "05f9b776eaca2972266ac95a3db20e7401d74a71fcfbbf705e8f7ea0fde5b142"
+    },
+    "gallery_method": "New successor iteration with per-release dependency file preserving every existing rule and adding only exact assets/art/art_manifest.json => routes:[] with this bridge. Zero requested captures; carry all134 accepted originals with their original capture identity. Do not alter old screenshot sources or unknown-dependency fallback. Coordinator must record actual successor plan/delivery receipt."
+  },
+  "limits": [
+    "No new full197-group run asserted.",
+    "Dusk production_surface_coverage_pass remains false (verge_crown/drop incomplete). No new performance or physical-device claim.",
+    "Web-only source-bound local game coverage; does not approve native releases, billing, or live publication by itself.",
+    "Production export/PCK/tool/galleries/staging/live checks remain coordinator gates."
+  ],
+  "actions": {
+    "tests_executed_by_auditor": 0,
+    "engine_runs": 0,
+    "browser_runs": 0,
+    "runtime_edits": 0,
+    "remote_writes": 0,
+    "resources_owned": []
+  },
+  "cleanup": "Only two small audit JSONs written; no outputs or caches created."
+}

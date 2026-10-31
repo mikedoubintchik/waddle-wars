@@ -1,0 +1,29 @@
+{
+  "state": "deployed_read_verified",
+  "version_id": "8fe5f0e5-fb0c-4888-b642-f6bf916ffde8",
+  "worker_sha256": "53fd614bd566fc7f8673ffa8b3cc8cffb5379f9d1c2641322a24cbcbe9bd9750",
+  "public_reads": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "ok": true
+      },
+      "sha256": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93"
+    },
+    {
+      "path": "/api/leaderboard?mode=runner&course=runner",
+      "status": 200,
+      "body": {
+        "mode": "runner",
+        "course": "runner",
+        "entries": [],
+        "me": null
+      },
+      "sha256": "e2e7825e39db19632996e11d3cbe8ad8a69eea10a91ff5ca130a2e9177673315"
+    }
+  ],
+  "live_synthetic_writes": false,
+  "production_unchanged": true,
+  "initial_probe": "Python user agent rejected1010 for existingproduction andstaging; curl normalCLI health200"
+}

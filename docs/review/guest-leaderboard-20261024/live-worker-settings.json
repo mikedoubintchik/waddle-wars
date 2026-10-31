@@ -1,0 +1,66 @@
+{
+  "result": {
+    "placement": {},
+    "compatibility_date": "2026-08-01",
+    "compatibility_flags": [],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    },
+    "bindings": [
+      {
+        "name": "ACCOUNT_DELETION_LIMITER",
+        "namespace_id": "2042",
+        "simple": {
+          "limit": 10,
+          "period": 60
+        },
+        "type": "ratelimit"
+      },
+      {
+        "name": "CLERK_ISSUER",
+        "text": "https://stunning-hen-13.clerk.accounts.dev",
+        "type": "plain_text"
+      },
+      {
+        "name": "CLERK_SECRET_KEY",
+        "type": "secret_text"
+      },
+      {
+        "name": "COMMERCE_AUTH_LIMITER",
+        "namespace_id": "2041",
+        "simple": {
+          "limit": 120,
+          "period": 60
+        },
+        "type": "ratelimit"
+      },
+      {
+        "database_id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+        "id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "NATIVE_ACCOUNTS_ENABLED",
+        "text": "true",
+        "type": "plain_text"
+      },
+      {
+        "name": "NATIVE_CLERK_ISSUER",
+        "text": "https://clerk.waddlewars.io",
+        "type": "plain_text"
+      },
+      {
+        "name": "NATIVE_CLERK_SECRET_KEY",
+        "type": "secret_text"
+      }
+    ]
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

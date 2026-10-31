@@ -124,7 +124,21 @@ func _test_runner_inventory_and_boundary() -> void:
 		and warm_source.count("await _stage()") == 1)
 	_check("ordinary_retry_does_not_rewarm", not _function_source(game_source, "restart").contains("_warm_runner_audio"))
 	_check("hit_uses_existing_collision_sound", _function_source(game_source, "_on_hit_taken").contains('play_sfx("sfx_impact")'))
-	_check("death_uses_existing_snow_impact_sound", _function_source(game_source, "_on_death").contains('play_sfx("sfx_snowball_hit")'))
+	# Death and a completed daily course share one guarded end-run path. Keep
+	# the catch sound for deaths without mistaking a successful finish for one.
+	var death_source := _function_source(game_source, "_on_death")
+	var finish_source := _function_source(game_source, "_finish_run")
+	_check("death_delegates_unsuccessful_finish", death_source.contains("_finish_run(false)")
+		and not death_source.contains("play_sfx("))
+	_check("finish_success_requires_daily_completion", finish_source.contains("_daily_completed = completed and _is_daily()"))
+	var end_sound := 'AudioManager.play_sfx("sfx_finish" if _daily_completed else "sfx_snowball_hit")'
+	_check("death_uses_existing_snow_impact_sound", finish_source.contains(end_sound)
+		and finish_source.count("AudioManager.play_sfx(") == 1)
+	var dead_guard := finish_source.find("if _dead:\n\t\treturn")
+	var dead_latch := finish_source.find("_dead = true")
+	_check("end_sound_guarded_against_reentrant_death", dead_guard >= 0
+		and dead_guard < dead_latch and dead_latch < finish_source.find("player.kill()")
+		and finish_source.find("player.kill()") < finish_source.find(end_sound))
 	_check("preload_uses_existing_exact_one_shot_path", _function_source(audio_source, "preload_sfx").contains("_one_shot_stream(name_key)")
 		and not _function_source(audio_source, "preload_sfx").contains(".play("))
 

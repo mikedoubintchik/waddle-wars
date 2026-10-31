@@ -16,6 +16,7 @@ extends Node3D
 ## still render full species markings), else falls back to Emperor.
 
 const Apparel = preload("res://scripts/characters/penguin_apparel.gd")
+const RunnerPenguin = preload("res://scripts/characters/reviewed_runner_penguin.gd")
 
 enum Pose { RUN, SLIDE, AIR, SWIM, STUN, IDLE, CELEBRATE, DEFEAT }
 ## Stable presentation roles shared by runner, racing, ghosts and lightweight
@@ -206,6 +207,8 @@ var _neck_anchor: Node3D
 var _face_anchor: Node3D
 var _trail_anchor: Node3D
 var _authored_backend: Node3D = null
+var _runner_backend: ReviewedRunnerPenguin = null
+var _runner_front_fallback := false
 var _authored_sockets: Dictionary = {}
 var _look: CharacterLook = null
 var _setup_look_in_progress: bool = false
@@ -938,6 +941,8 @@ func setup(config: Dictionary) -> void:
 	if not _setup_look_in_progress:
 		_look = null
 	_authored_backend = null
+	_runner_backend = null
+	_runner_front_fallback = false
 	_authored_sockets.clear()
 	_apparel_tails.clear()
 	_authored_lod_visible = true
@@ -1346,6 +1351,61 @@ func setup_look(look: CharacterLook) -> void:
 	set_render_role(look.render_role as RenderRole)
 
 
+## Runner-only selection. All eight catalog species share the reviewed body
+## with their own reference-backed plumage/crest variants and fitted apparel.
+## Front-facing race/menu/catch presentations retain their existing renderer.
+func setup_runner_look(look: CharacterLook) -> void:
+	setup_look(look)
+	if not RunnerPenguin.supports_look(look) or is_instance_valid(_authored_backend):
+		return
+	var candidate := RunnerPenguin.new()
+	candidate.name = "ReviewedRunnerPenguin"
+	add_child(candidate)
+	if not candidate.initialize(look):
+		remove_child(candidate)
+		candidate.queue_free()
+		push_warning("Reviewed runner penguin unavailable; preserving procedural look")
+		return
+	_runner_backend = candidate
+	_runner_backend.set_pose(int(pose))
+	_apply_runner_visibility()
+
+
+func has_reviewed_runner_backend() -> bool:
+	return is_instance_valid(_runner_backend)
+
+
+func is_reviewed_runner_visible() -> bool:
+	return has_reviewed_runner_backend() and _runner_backend.visible
+
+
+func set_runner_floor_height(height: float) -> void:
+	if has_reviewed_runner_backend():
+		_runner_backend.set_floor_height(height)
+
+
+func _apply_runner_visibility() -> void:
+	if not has_reviewed_runner_backend():
+		return
+	var supported := _render_role == RenderRole.HERO and not _runner_front_fallback \
+		and RunnerPenguin.supports_pose(int(pose))
+	_runner_backend.visible = supported
+	if is_instance_valid(_scale_root):
+		_scale_root.visible = not supported
+
+
+func reviewed_runner_snapshot() -> Dictionary:
+	var result := {"active": has_reviewed_runner_backend(), "visible": is_reviewed_runner_visible(),
+		"pose": int(pose), "front_fallback": _runner_front_fallback, "procedural_visible_meshes": 0}
+	if is_instance_valid(_scale_root):
+		for raw: Node in _scale_root.find_children("*", "MeshInstance3D", true, false):
+			if (raw as MeshInstance3D).is_visible_in_tree():
+				result.procedural_visible_meshes += 1
+	if has_reviewed_runner_backend():
+		result["renderer"] = _runner_backend.snapshot()
+	return result
+
+
 ## Supplies motion intent without moving this node. Gameplay remains the sole
 ## transform/root-motion authority; this method only selects locomotion pose,
 ## cadence and local presentation lean for authored and procedural backends.
@@ -1353,6 +1413,11 @@ func present_catch_face(lift: float, camera: Camera3D = null) -> void:
 	# Catch-only presentation, after tick(): the prone torso points its face at
 	# the floor. Counter-pitch the head so desktop's camera-facing tumble reads.
 	# No gameplay root motion, pose enum, collision dimensions or RNG changes.
+	# The reviewed candidate is rear-only and has no authored face. Preserve
+	# the existing desktop face-first catch until its front design is complete.
+	if has_reviewed_runner_backend():
+		_runner_front_fallback = true
+		_apply_runner_visibility()
 	if _head_anchor == null:
 		return
 	var amount := clampf(lift, 0.0, 1.0)
@@ -1376,7 +1441,10 @@ func drive_motion(speed_ratio: float, turn: float, slope: float,
 	_driven_grounded = grounded
 	anim_speed = _driven_speed_ratio
 	rotation.z = deg_to_rad(18.0) * -_driven_turn
-	rotation.x = _driven_slope if grounded else clampf(vertical_speed * 0.028, -0.34, 0.26)
+	# The reviewed jump already owns its forward pitch. A second velocity tilt
+	# would cancel that approved lean during takeoff and alter the slide outline.
+	rotation.x = (_driven_slope if grounded else 0.0) if is_reviewed_runner_visible() \
+		else (_driven_slope if grounded else clampf(vertical_speed * 0.028, -0.34, 0.26))
 	if not grounded and pose in [Pose.RUN, Pose.IDLE]:
 		set_pose(Pose.AIR)
 	elif grounded and pose == Pose.AIR:
@@ -1384,6 +1452,8 @@ func drive_motion(speed_ratio: float, turn: float, slope: float,
 	if _authored_backend != null and _authored_backend.has_method("drive_motion"):
 		_authored_backend.call("drive_motion", _driven_speed_ratio, _driven_turn,
 				_driven_slope, _driven_vertical_speed, _driven_grounded)
+	if has_reviewed_runner_backend():
+		_runner_backend.drive_motion(_driven_speed_ratio, _driven_vertical_speed)
 
 
 ## Stable semantic one-shot API used by presentation directors. Context is
@@ -1394,6 +1464,10 @@ func trigger_event(event_id: StringName, context: Dictionary = {}) -> void:
 	var side := signf(float(context.get("side", 1.0)))
 	if is_zero_approx(side):
 		side = 1.0
+	# Supply launch timing before the facade pose changes. set_pose then keeps
+	# the selected jump instead of restarting the same clip/blend twice.
+	if has_reviewed_runner_backend():
+		_runner_backend.trigger_event(event_id, context)
 	match event_id:
 		&"jumped", &"jump_takeoff", &"ramp_launched", &"ramp_launch":
 			set_pose(Pose.AIR)
@@ -1434,6 +1508,10 @@ func get_socket(socket_id: StringName) -> Node3D:
 			authored_name = "neck_socket"
 		&"trail":
 			authored_name = "trail_socket"
+	if is_reviewed_runner_visible():
+		var runner_socket := _runner_backend.get_socket(StringName(authored_name))
+		if runner_socket != null:
+			return runner_socket
 	if _authored_sockets.has(authored_name):
 		return _authored_sockets[authored_name] as Node3D
 	match socket_id:
@@ -1456,7 +1534,8 @@ func _try_enable_authored_backend(config: Dictionary, species_id: String) -> voi
 	# Legacy direct setup and CROWD stay on cached low-cost procedural geometry.
 	# Authored contract-budget LOD0 is reserved for HERO/RACER/GHOST looks;
 	# distant racers additionally use render-role visibility ranges below.
-	if not use_authored_backend_for_qa or disable_authored_backend_for_tests \
+	if not HeroPenguinRig.authored_qa_resources_allowed() \
+			or not use_authored_backend_for_qa or disable_authored_backend_for_tests \
 			or (not _setup_look_in_progress or _look == null
 			or _look.render_role == CharacterLook.RenderRole.CROWD):
 		return
@@ -1497,6 +1576,8 @@ func _try_enable_authored_backend(config: Dictionary, species_id: String) -> voi
 ## Small injection seam for missing/invalid asset lifetime tests. Ordinary
 ## callers retain the same registered wrapper path and ResourceLoader cache.
 func _instantiate_authored_backend() -> Node3D:
+	if not HeroPenguinRig.authored_qa_resources_allowed():
+		return null
 	if not ResourceLoader.exists(AUTHORED_HERO_SCENE_PATH):
 		return null
 	var packed := load(AUTHORED_HERO_SCENE_PATH) as PackedScene
@@ -1651,6 +1732,7 @@ func _apply_authored_lod_blend() -> void:
 		var opacity := (_authored_lod_blend if authored else 1.0 - _authored_lod_blend) \
 			if has_authored else 1.0
 		geometry.transparency = 1.0 - opacity * (1.0 - _render_role_transparency)
+	_apply_runner_visibility()
 
 
 func is_authored_lod_visible() -> bool:
@@ -1721,6 +1803,9 @@ func set_pose(new_pose: Pose) -> void:
 	_pose_blend = 0.0
 	if _authored_backend != null and _authored_backend.has_method("set_pose"):
 		_authored_backend.call("set_pose", int(new_pose))
+	if has_reviewed_runner_backend():
+		_runner_backend.set_pose(int(new_pose))
+		_apply_runner_visibility()
 
 
 func trigger_squash(amount: float = 0.72) -> void:
@@ -1752,6 +1837,8 @@ func tick(delta: float, speed_ratio: float) -> void:
 	# Forward only speed: calling drive_motion would overwrite their banking and
 	# could trigger presentation transitions from a legacy animation tick.
 	_driven_speed_ratio = clampf(speed_ratio, 0.0, 1.5)
+	if has_reviewed_runner_backend():
+		_runner_backend.tick(delta)
 	if _authored_backend != null and _authored_backend.has_method("set_cadence"):
 		_authored_backend.call("set_cadence", _driven_speed_ratio)
 	_authored_lod_clock += delta

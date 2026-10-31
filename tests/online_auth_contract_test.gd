@@ -3,6 +3,7 @@ extends Node
 
 const MenuScript = preload("res://scripts/ui/main_menu.gd")
 const BoardScript = preload("res://scripts/ui/leaderboard_menu.gd")
+const ClientScript = preload("res://scripts/network/leaderboard_client.gd")
 
 class OnlineFixture extends "res://scripts/network/leaderboard_client.gd":
 	var requests: Array[Dictionary] = []
@@ -11,8 +12,23 @@ class OnlineFixture extends "res://scripts/network/leaderboard_client.gd":
 		auth_changed.connect(_on_auth_changed_sync)
 	func _dispatch_request(method: String, url: String, body: String, cb: Callable) -> void:
 		requests.append({"method": method, "url": url, "body": body, "callback": cb})
+	func _automatic_leaderboard_allowed() -> bool:
+		# Mock transport only; guest automation has its own offline fixture.
+		return signed_in
 	func _local_save_is_pristine() -> bool:
 		return false
+
+class TestAccessFixture extends "res://scripts/network/leaderboard_client.gd":
+	var requests: Array[Dictionary] = []
+	func _ready() -> void:
+		set_process(false)
+	func _configured_board_environment() -> String:
+		return "production"
+	func _request_via_http(method: String, url: String, body: String, cb: Callable,
+			request_token: Variant = null, test_token: String = "") -> void:
+		var bearer := _token if request_token == null else String(request_token)
+		requests.append({"method": method, "url": url, "body": body, "callback": cb,
+			"headers": _http_headers(bearer, body, test_token)})
 
 var _passed: int = 0
 var _failed: int = 0
@@ -79,8 +95,137 @@ func _ready() -> void:
 	_test_invisible_session_switch()
 	_test_score_boards_and_save_prompt()
 	_test_score_outbox()
+	_test_native_test_access()
 	print("[online_auth_contract] DONE: %d passed, %d failed" % [_passed, _failed])
 	get_tree().quit(1 if _failed else 0)
+
+
+func _test_native_test_access() -> void:
+	var now := int(Time.get_unix_time_from_system())
+	var code := "wwt1." + "a".repeat(48) + "." + "b".repeat(43)
+	var access := ClientScript.TesterAccess.new("user://online_contract_test_access.json")
+	access.persist_enabled = false
+	_check("tester token syntax is strict", ClientScript.TesterAccess.safe_token(code)
+		and not ClientScript.TesterAccess.safe_token(code + "\r\nX-Evil: 1")
+		and not ClientScript.TesterAccess.safe_token("short"))
+	var denied := ClientScript._decode_http_reply(HTTPRequest.RESULT_SUCCESS, 401,
+		'{"error":"test_access_invalid"}'.to_utf8_buffer())
+	_check("server revocation code survives native transport", not denied["ok"]
+		and denied["payload"].get("error") == "test_access_invalid")
+	_check("server expiry must be integral and bounded", ClientScript.TesterAccess.valid_expiry(
+		{"ok": true, "expires_at": now + 3600}, now) == now + 3600
+		and ClientScript.TesterAccess.valid_expiry({"ok": true, "expires_at": float(now) + 0.5}, now) == 0
+		and ClientScript.TesterAccess.valid_expiry({"ok": true, "expires_at": now + 31 * 86400}, now) == 0)
+	var store_path := "user://online_contract_test_access_persist.json"
+	var persisted := ClientScript.TesterAccess.new(store_path)
+	_check("only validated reply saves code", persisted.accept_server_reply(code,
+		{"ok": true, "expires_at": now + 3600}, now) and FileAccess.file_exists(store_path)
+		and persisted.ever_used)
+	var restored := ClientScript.TesterAccess.new(store_path)
+	restored.load_state(now)
+	_check("test access survives relaunch locally", restored.active_token(now) == code)
+	restored.leave()
+	var after_leave := ClientScript.TesterAccess.new(store_path)
+	after_leave.load_state(now)
+	_check("tester-use marker survives leave and relaunch", after_leave.ever_used
+		and after_leave.active_token(now).is_empty())
+	DirAccess.remove_absolute(store_path)
+	var client := TestAccessFixture.new()
+	client._test_access = access
+	add_child(client)
+	_check("release default production board", client._board_environment() == "production"
+		and client._score_api_base() == ClientScript.API_BASE)
+	var delivered: Array[bool] = []
+	client.activate_test_access(code, func(ok: bool) -> void: delivered.append(ok))
+	_check("activation is server gated and sends no bearer", client.requests.size() == 1
+		and client.requests[0]["url"] == ClientScript.STAGING_V2 + "/api/test-access"
+		and client.requests[0]["headers"] == PackedStringArray(["X-WW-Test-Access: " + code])
+		and not client.test_access_active() and delivered.is_empty())
+	client.requests[0]["callback"].call(false, {"error": "test_access_invalid"})
+	_check("server rejection preserves production", delivered == [false]
+		and client._board_environment() == "production")
+	client.activate_test_access(code, func(ok: bool) -> void: delivered.append(ok))
+	client.requests[1]["callback"].call(true, {"ok": true, "expires_at": now + 3600})
+	_check("validated code activates isolated board", delivered == [false, true]
+		and client._board_environment() == "staging-v2"
+		and client._score_api_base() == ClientScript.STAGING_V2)
+	var stage_scope := client._score_scope("owner-a")
+	var stage_guest := client._guest_client()
+	_check("test guest outbox is staging scoped", stage_guest.environment == "staging")
+	var ignore_reply := func(_ok: bool, _reply: Dictionary) -> void: pass
+	client._score_request("GET", "/api/leaderboard?mode=runner&course=runner&limit=5", "",
+		ignore_reply, "wwg_" + "c".repeat(64))
+	_check("guest board read keeps both credentials separate", client.requests[2]["url"].begins_with(ClientScript.STAGING_V2)
+		and client.requests[2]["headers"] == PackedStringArray([
+			"Authorization: Bearer wwg_" + "c".repeat(64), "X-WW-Test-Access: " + code]))
+	client._score_request("POST", "/api/scores", "{}", ignore_reply, "clerk-test-token")
+	_check("signed score carries QA header and account bearer", client.requests[3]["url"] == ClientScript.STAGING_V2 + "/api/scores"
+		and client.requests[3]["headers"] == PackedStringArray([
+			"Authorization: Bearer clerk-test-token", "X-WW-Test-Access: " + code,
+			"Content-Type: application/json"]))
+	client._score_request("POST", "/api/guests", "{}", ignore_reply, "")
+	_check("guest registration carries only QA header", client.requests[4]["url"] == ClientScript.STAGING_V2 + "/api/guests"
+		and client.requests[4]["headers"] == PackedStringArray([
+			"X-WW-Test-Access: " + code, "Content-Type: application/json"]))
+	client._score_request("DELETE", "/api/guests/me", "", ignore_reply,
+		"wwg_" + "c".repeat(64))
+	_check("guest removal stays isolated", client.requests[5]["method"] == "DELETE"
+		and client.requests[5]["url"] == ClientScript.STAGING_V2 + "/api/guests/me"
+		and client.requests[5]["headers"].has("X-WW-Test-Access: " + code))
+	var rejected: Array[bool] = []
+	client._request("GET", ClientScript.API_BASE + "/api/leaderboard", "",
+		func(ok: bool, _reply: Dictionary) -> void: rejected.append(ok), "", code)
+	_check("QA header cannot target production endpoint", rejected == [false] and client.requests.size() == 6)
+	client.leave_test_access()
+	var production_guest := client._guest_client()
+	_check("leaving restores production without moving stage identity", client._board_environment() == "production"
+		and client._score_api_base() == ClientScript.API_BASE and client._score_scope("owner-a") != stage_scope
+		and access.token.is_empty() and production_guest.environment == "production"
+		and production_guest != stage_guest and production_guest.path != stage_guest.path)
+	var ignore_activation := func(_ok: bool) -> void: pass
+	client.activate_test_access(code, ignore_activation)
+	client.requests[6]["callback"].call(true, {"ok": true, "expires_at": now + 3600})
+	client._score_request("GET", "/api/leaderboard?mode=runner&course=runner&limit=5", "", ignore_reply)
+	client.requests[7]["callback"].call(false, {"error": "test_access_invalid"})
+	_check("server revocation immediately returns to production", client._board_environment() == "production"
+		and access.token.is_empty())
+	access.token = code
+	access.expires_at = now - 1
+	_check("expired local code never routes to staging", client._board_environment() == "production"
+		and access.token.is_empty())
+	client.queue_free()
+	var saved_available := ClientScript.force_available
+	var saved_native := GameConfig.force_native_offline_mvp
+	ClientScript.force_available = true
+	GameConfig.force_native_offline_mvp = false
+	var completed := OnlineFixture.new()
+	var used_access := ClientScript.TesterAccess.new()
+	used_access.persist_enabled = false
+	used_access.ever_used = true
+	completed._test_access = used_access
+	completed._token = _token("test-use-owner", "current")
+	completed._auth_owner_id = "test-use-owner"
+	completed.signed_in = true
+	add_child(completed)
+	var historical_error: Array[String] = []
+	completed.submit_score("runner", "runner", 99999,
+		func(ok: bool, reply: Dictionary) -> void:
+			if not ok: historical_error.append(String(reply.get("error", ""))))
+	_check("tester-used install rejects historical local best on either board",
+		not completed.can_post_historical_local_best()
+		and historical_error == ["test_local_score_not_public"]
+		and completed.requests.is_empty() and completed._score_submissions.is_empty())
+	completed.submit_completed_run("runner", "runner", 500,
+		completed.current_board_environment())
+	_check("new completed run still posts after tester use", completed.requests.size() == 1)
+	if completed.requests.size() == 1:
+		completed.requests[0]["callback"].call(false, {"error": "network"})
+	var retry_allowed := completed.retry_pending_score("runner", "runner")
+	_check("only fresh completed run pending score retries", retry_allowed
+		and completed.requests.size() == 2)
+	completed.free()
+	ClientScript.force_available = saved_available
+	GameConfig.force_native_offline_mvp = saved_native
 
 
 func _test_auth_loader_feedback() -> void:
@@ -234,7 +379,12 @@ func _test_score_boards_and_save_prompt() -> void:
 	online._auth_owner_id = "synthetic-score-owner"
 	online.signed_in = true
 	online.display_name = "Private Fixture Name"
-	online.submit_completed_run("runner", "runner", 12345)
+	var run_environment := online.current_board_environment()
+	var other_environment := "production" if run_environment != "production" else "staging-v2"
+	online.submit_completed_run("runner", "runner", 12345, other_environment)
+	_check("changed_board_environment_discards_completed_run_before_save_or_post",
+		online.requests.is_empty() and online._score_submissions.is_empty())
+	online.submit_completed_run("runner", "runner", 12345, run_environment)
 	var body: Variant = JSON.parse_string(online.requests[0]["body"])
 	var posted_value: Variant = body.get("value") if body is Dictionary else null
 	# JSON numbers decode as floats. Validate exact fields and scalar types,
@@ -377,9 +527,13 @@ func _test_score_outbox() -> void:
 	online.requests[4].callback.call(true, _score_ack(7000))
 	_check("score_newer_run_not_lost_when_older_request_succeeds", online.pending_score_value("runner", "runner") == 9000
 		and online.score_submission_status("runner", "runner") == "pending" and online.requests.size() == 5)
+	var before_excluded := online.requests.size()
+	online.submit_completed_run("daily", "daily", 12345)
 	online.submit_completed_run("time", "glacier", 60000)
-	online.submit_completed_run("time", "glacier", 55000)
-	online.submit_completed_run("time", "glacier", 65000)
+	_check("completed_daily_and_time_runs_do_not_auto_publish", online.requests.size() == before_excluded)
+	online.submit_score("time", "glacier", 60000, Callable())
+	online.submit_score("time", "glacier", 55000, Callable())
+	online.submit_score("time", "glacier", 65000, Callable())
 	online.requests[5].callback.call(false, {})
 	_check("score_time_board_keeps_fastest_not_largest", online.pending_score_value("time", "glacier") == 55000)
 	online.retry_pending_score("time", "glacier")
@@ -393,7 +547,7 @@ func _test_score_outbox() -> void:
 		["time", "glacier", 1800001], ["endless", "endless", 1000001]]:
 		online.submit_score(invalid[0], invalid[1], invalid[2], Callable())
 	_check("score_invalid_boards_and_bounds_never_allocate_or_send", online.requests.size() == before
-		and online._score_submissions["score-a".sha256_text()].size() == 2)
+		and online._score_submissions[online._score_scope("score-a")].size() == 2)
 	GameConfig.force_native_offline_mvp = true
 	_check("score_native_cannot_retry_pending_web_score", not online.retry_pending_score("runner", "runner")
 		and online.score_submission_status("runner", "runner") == "idle" and online.requests.size() == before)
@@ -435,13 +589,13 @@ func _test_score_outbox() -> void:
 		online.submit_completed_run("runner", "runner", 100 + index)
 		online.requests[-1].callback.call(false, {})
 	_check("score_outbox_keeps_at_most_four_accounts", online._score_submissions.size() == 4
-		and online._score_account_order.size() == 4 and not online._score_submissions.has("score-a".sha256_text()))
+		and online._score_account_order.size() == 4 and not online._score_submissions.has(online._score_scope("score-a")))
 	_check("score_outbox_contains_no_credential_or_raw_owner", not JSON.stringify(online._score_submissions).contains("signature")
 		and not JSON.stringify(online._score_submissions).contains("bounded-9"))
 	# Retiring an account erases its pending scores as well as credentials.
 	LeaderboardClient.force_available = false
 	online.retire_account_subject("bounded-9")
-	_check("score_account_retirement_erases_pending", not online._score_submissions.has("bounded-9".sha256_text()))
+	_check("score_account_retirement_erases_pending", not online._score_submissions.has(online._score_scope("bounded-9")))
 	online.free()
 	LeaderboardClient.force_available = saved_available
 	GameConfig.force_native_offline_mvp = saved_native

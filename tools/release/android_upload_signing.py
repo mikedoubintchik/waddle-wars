@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import getpass
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,21 @@ import re
 import stat
 import subprocess
 import sys
+
+
+def _adjacent_native_release():
+    # Fastlane runs this privileged launcher with Python -I. Load only the
+    # reviewed sibling helper; never restore cwd/PYTHONPATH module discovery.
+    path = Path(__file__).with_name("native_release.py")
+    spec = importlib.util.spec_from_file_location("_waddle_native_release_channels", path)
+    if spec is None or spec.loader is None:
+        raise ImportError("Adjacent native release helper unavailable")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+native = _adjacent_native_release()
 
 APP = "Waddle Wars: Penguin Panic"
 BUNDLE = "com.blubberandbyte.waddlewars"
@@ -231,14 +247,24 @@ def load_signing_receipt() -> tuple[Path, dict]:
     helper = regular(destination / "keychain-helper", executable=True)
     if helper.stat().st_uid != os.getuid() or stat.S_IMODE(helper.stat().st_mode) != 0o700 or digest(helper) != receipt.get("helper_sha256"):
         raise SigningError("Retained Keychain helper changed or permissions unsafe")
-    if digest(SWIFT_SOURCE) != receipt.get("tool_sha256", {}).get(str(SWIFT_SOURCE)):
+    # A worktree relocates the source path without changing the helper. Keep
+    # the original private receipt intact and require its unique exact byte pin.
+    source_pins = [(Path(name), value) for name, value in receipt["tool_sha256"].items()
+                   if Path(name).name == SWIFT_SOURCE.name]
+    if (len(source_pins) != 1 or not source_pins[0][0].is_absolute()
+            or ".." in source_pins[0][0].parts
+            or source_pins[0][0].parts[-3:] != ("tools", "release", SWIFT_SOURCE.name)
+            or not isinstance(source_pins[0][1], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", source_pins[0][1])
+            or digest(SWIFT_SOURCE) != source_pins[0][1]):
         raise SigningError("Keychain helper source changed; review signing workflow before reuse")
     return destination, receipt
 
 
 def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Path,
           python: Path, version: str, build_number: int,
-          vault_passphrase: str | None = None) -> dict:
+          vault_passphrase: str | None = None, leaderboard_environment: str = "staging") -> dict:
+    channel = native.leaderboard_release_fields(leaderboard_environment)
     outside_checkout(candidate)
     destination, signing = load_signing_receipt()
     if candidate.exists() or candidate == destination or destination in candidate.parents:
@@ -251,6 +277,7 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
     if bundletool.suffix != ".jar" or not safe_path(sdk).is_dir():
         raise SigningError("Explicit installed bundletool JAR and Android SDK required")
     sources = [OWN_SOURCE, SWIFT_SOURCE, BUILD_SCRIPT, Path(__file__).with_name("native_release.py").absolute(),
+               Path(__file__).with_name("serial_import.py").absolute(),
                Path(__file__).with_name("verify_android_release.py").absolute(),
                Path(__file__).with_name("check_android_artifact.py").absolute()]
     vault = None
@@ -279,6 +306,7 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
                "signing_password_transport": ("encrypted_local_vault_to_jarsigner_child_environment"
                                               if vault is not None else "jarsigner_child_environment_only"),
                "gradle_user_home": str(cache), "off_device_recovery": False}
+    receipt.update(channel)
     if vault_sha256 is not None:
         receipt["encrypted_vault_sha256"] = vault_sha256
     write_receipt(launcher_receipt_path, receipt, first=True)
@@ -287,13 +315,15 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
     proof = ["--jdk", str(jdk), "--bundletool", str(bundletool), "--upload-certificate-sha256", signing["upload_certificate_sha256"]]
     try:
         export = run_public([*common, "export", str(candidate), "--version", version, "--build-number", str(build_number),
-                             "--godot", str(godot), "--android-sdk", str(sdk), *proof], environment, "Unsigned Android export")
+                             "--godot", str(godot), "--android-sdk", str(sdk),
+                             "--leaderboard-environment", leaderboard_environment, *proof], environment, "Unsigned Android export")
         if export.returncode:
             raise SigningError("Unsigned Android export failed; preserve candidate logs")
         build_receipt = json.loads(regular(candidate / "receipt.json").read_text())
         if (not isinstance(build_receipt, dict)
                 or build_receipt.get("state") != "android_unsigned_awaiting_upload_signature"
-                or build_receipt.get("bundle_id") != BUNDLE or build_receipt.get("app_name") != APP):
+                or build_receipt.get("bundle_id") != BUNDLE or build_receipt.get("app_name") != APP
+                or any(build_receipt.get(key) != value for key, value in channel.items())):
             raise SigningError("Unsigned candidate identity/state mismatch")
         private_directory(cache)
         unsigned = regular(candidate / "project/build/waddle-wars.aab")
@@ -320,12 +350,14 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
             raise SigningError("Unsigned payload changed during signing")
         receipt["state"] = "verifying_signed_candidate"
         write_receipt(launcher_receipt_path, receipt)
-        verified = run_public([*common, "verify", str(candidate), *proof], environment, "Android offline release verification")
+        verified = run_public([*common, "verify", str(candidate), "--leaderboard-environment", leaderboard_environment,
+                               *proof], environment, "Android offline release verification")
         if verified.returncode:
             raise SigningError("Offline Android release verification failed; preserve candidate logs")
         final = json.loads(regular(candidate / "receipt.json").read_text())
         if (not isinstance(final, dict) or final.get("state") != "android_upload_artifact_verified_offline"
-                or final.get("store_ready") is not False):
+                or final.get("store_ready") is not False
+                or any(final.get(key) != value for key, value in channel.items())):
             raise SigningError("Android final verification state mismatch")
         unchanged(before)
         load_signing_receipt()
@@ -350,6 +382,7 @@ def main() -> int:
         release.add_argument("--" + name, type=Path, required=True)
     release.add_argument("--version", required=True)
     release.add_argument("--build-number", type=int, required=True)
+    release.add_argument("--leaderboard-environment", choices=native.LEADERBOARD_ENVIRONMENTS, default="staging")
     release.add_argument("--direct-p12-vault", action="store_true",
                          help="Prompt for local encrypted vault passphrase; no Keychain password read")
     args = parser.parse_args()
@@ -364,7 +397,8 @@ def main() -> int:
                                 if args.direct_p12_vault else None)
             receipt = build(args.candidate, jdk=args.jdk, bundletool=args.bundletool, godot=args.godot,
                             sdk=args.android_sdk, python=args.python, version=args.version,
-                            build_number=args.build_number, vault_passphrase=vault_passphrase)
+                            build_number=args.build_number, vault_passphrase=vault_passphrase,
+                            leaderboard_environment=args.leaderboard_environment)
         print(json.dumps({key: receipt[key] for key in ("state", "app_name", "bundle_id", "play_registered", "off_device_recovery")}, indent=2))
         return 0
     except SigningError as error:

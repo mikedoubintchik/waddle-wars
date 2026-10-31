@@ -1,0 +1,10 @@
+{
+  "approved_at": "2026-10-24T23:40:07.008736+00:00",
+  "owner_message": "yes all look good",
+  "scope": "Rendered browser privacy, mobile privacy and deletion notices",
+  "files": {
+    "web/oauth-privacy.html": "d043811ab05ec84b49866734cd4cd7f48bdf93b5951ebd8d965a6d7a45d6e411",
+    "web/native/privacy.html": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2",
+    "web/native/delete-data.html": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9"
+  }
+}

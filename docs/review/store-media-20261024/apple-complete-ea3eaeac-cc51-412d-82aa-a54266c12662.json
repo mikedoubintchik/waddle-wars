@@ -1,0 +1,238 @@
+{
+  "data": [
+    {
+      "type": "appScreenshots",
+      "id": "ad837742-2273-4758-aa01-61a1a4e62339",
+      "attributes": {
+        "fileSize": 3667657,
+        "fileName": "apple-iphone-menu-1206x2622.png",
+        "sourceFileChecksum": "253296de4f309b85480178208d38694b",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/PkkecD3wRmns-qkC2VXuog/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/0a/cd/19/0acd19a4-2621-0afb-d08d-7cd4e67aacf8/apple-iphone-menu-1206x2622.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/ad837742-2273-4758-aa01-61a1a4e62339"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "9a8d171f-280a-42a4-84d5-8fbb09436d58",
+      "attributes": {
+        "fileSize": 2740166,
+        "fileName": "apple-iphone-runner_1.png",
+        "sourceFileChecksum": "523fc45955d086e5fe6303cacf3ba27e",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/ff4EhHJg0xTKdjlhLlapOg/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/d8/29/ab/d829abc5-05cd-251a-6a03-4ea274b2464a/apple-iphone-runner_1.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/9a8d171f-280a-42a4-84d5-8fbb09436d58"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe",
+      "attributes": {
+        "fileSize": 3305608,
+        "fileName": "apple-iphone-customize-1206x2622.png",
+        "sourceFileChecksum": "07f328c87be88376edf7f68d221f8734",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/EfwxwcK5k0k0bS_C0mY_7A/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/a2/a6/57/a2a657e6-0d81-0119-3c52-6719d1dcd8aa/apple-iphone-customize-1206x2622.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/6a8cf7d9-35fb-4d2d-9af0-9539a0976cbe"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "6a08c193-8531-43c8-9e53-43ffe24bcbb0",
+      "attributes": {
+        "fileSize": 3283637,
+        "fileName": "apple-iphone-results-v2-1206x2622.png",
+        "sourceFileChecksum": "a40d33656283fd4eb17480019b9a9037",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/YCqLssFoRGqDZPcaA06J4A/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource221/v4/03/eb/0a/03eb0a4d-4f2a-1903-dd69-a2ed5174fe19/apple-iphone-results-v2-1206x2622.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/6a08c193-8531-43c8-9e53-43ffe24bcbb0"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "363ab071-d270-4102-a205-1aa5f1efc973",
+      "attributes": {
+        "fileSize": 2699118,
+        "fileName": "apple-iphone-achievements-1206x2622.png",
+        "sourceFileChecksum": "018df5b8ff4030569aa2f7132da02d48",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/4cK3_-VG1MdLZs-wcMv2Wg/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource221/v4/56/16/7f/56167f0d-320a-fa50-3d40-fd23dbb16cfb/apple-iphone-achievements-1206x2622.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/363ab071-d270-4102-a205-1aa5f1efc973"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+      "attributes": {
+        "fileSize": 3485931,
+        "fileName": "phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "sourceFileChecksum": "0244a200f432d8ecb1909332182ebf92",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/R4jwIjBOKSyAb3YkDzPf8A/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/67/a4/a7/67a4a7bd-5403-dac1-e739-0c7b4426df33/phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/6dc00019-668c-85b0-8009-6e4bc934b4c8"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "c0c00019-668c-85b0-8004-094589fcc871",
+      "attributes": {
+        "fileSize": 3048463,
+        "fileName": "phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "sourceFileChecksum": "d4d851dc5097a6e7e3b39534f9cbddea",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/L-361oloyzYxJKKA77FuIg/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/6a/53/aa/6a53aa82-a992-5e36-c89e-771618cd2453/phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/c0c00019-668c-85b0-8004-094589fcc871"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "87800019-668c-85b0-802d-0c9de1b1003c",
+      "attributes": {
+        "fileSize": 3478335,
+        "fileName": "phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "sourceFileChecksum": "0c36ea1607c83679c4497a5a06e401ee",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/QhZKZtwP7Frj5IZuTRk5NA/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/ce/1a/1c/ce1a1c72-52ba-acf2-c85f-4a6e6253a667/phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/87800019-668c-85b0-802d-0c9de1b1003c"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "63800019-668c-85b0-8010-cfd6694165f4",
+      "attributes": {
+        "fileSize": 2868436,
+        "fileName": "phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "sourceFileChecksum": "80d342e8eeb180fea918df4b04d29884",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Lr8HJphMW8lImYY6OeeU_g/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/32/0f/fe/320ffe38-03d9-840b-e6a5-cda95d07cc53/phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/63800019-668c-85b0-8010-cfd6694165f4"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ea3eaeac-cc51-412d-82aa-a54266c12662/appScreenshots"
+  },
+  "meta": {
+    "paging": {
+      "total": 9,
+      "limit": 50
+    }
+  }
+}

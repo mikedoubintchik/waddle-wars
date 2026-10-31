@@ -111,7 +111,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/controls_background_landscape_v3.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "01e8551db4aee7b266fc8b057a1ddd0d495f19e3819a1fdf940ca12ca83485f7",
       "source_export_id": "imagegen_controls_background_landscape_v3"
     },
@@ -125,7 +125,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/credits_background_landscape_v3.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "13295cd26f1095f70cebf9159f974361dc9b4b0d794e752715384237b38d9db0",
       "source_export_id": "imagegen_credits_background_landscape_v3"
     },
@@ -139,7 +139,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/loader_background_portrait_v3.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "fcd8d16770ffcc88dc240c23bb198b20af6fde75650a33ca6bf6ab61c93da596",
       "source_export_id": "imagegen_loader_background_portrait_v3"
     },

@@ -1,0 +1,17 @@
+# Game analytics integration
+
+The premium home screen overrides the base menu `_ready`; the premium menu now calls `Telemetry.menu_ready` at its existing first-draw/router-uncovered boot-ready boundary; the legacy base menu calls it after layout. Browser loader owns app/session starts and shares its consent/session with Godot through `window.WaddleAnalytics`. This closes the previously bypassed menu-open hook.
+
+Settings → Account & Progress offers Off, Basic and Return Visits where collection is available. Browser Basic has session-only identity; Return Visits explicitly enables the origin-local installation ID. Off removes that ID and clears queued events. A retained JavaScript callback synchronizes cross-tab consent changes into Godot and its visible settings, immediately censoring an old active run when browser session identity changes; same-choice callbacks are no-ops. Native collection requires the independent explicit `analytics/native_enabled=true` release gate; defaults retain no native collection. Store privacy disclosures and a native release remain rollout prerequisites.
+
+A consent change clears the active analytics run and its unsent events. A run already in progress is censored until the next actual start; it is never reconstructed under a different identity. Backgrounding native preserves the process session and run pairing and excludes background time from fallback durations. Runner end/restart/quit use actual gameplay elapsed time, excluding countdown and paused time. A killed process can leave an unmatched run; it is not classified as a confirmed crash or quit.
+
+Runner, race, Grand Prix, time trial, endless and tutorial have lifecycle hooks. Replays mean subsequent starts in the same consent/session scope. Tutorial completion is distinct. Run-end reasons distinguish completion, death, quit, restart and timeout. Native graceful-close session end remains best effort; abrupt process termination cannot be reliably reported.
+
+Shop product views are recorded once per opened premium shop instance, after a valid product is selected. Purchase attempts are recorded only after purchase eligibility passes. RevenueCat typed cancellation and native platform response/state cancellation are distinguished from failure. No free-form error text or transaction receipt is sent. Web checkout initiation failure is recorded; simply returning from checkout is not falsely labelled cancellation. Verified purchases and refunds belong to the server implementation.
+
+Tests: `./run_tests.sh telemetry` exercises consent censoring, ephemeral/retention identity fields, matched run lifecycle, retries, queue bounds, QA exclusion and client refusal of verified-purchase events. Wider runner, commerce and settings fixtures validate integration. Debug/editor/headless/dev builds never send analytics.
+
+Commerce view dedup records only accepted events and resets on consent changes, immediately recording the currently visible product. `purchase_verification_pending` denotes receipt/reconciliation uncertainty, never payment failure or verified revenue. Restore enumeration cannot classify a pending purchase as cancelled/failed. Native analytics availability is independent of paid commerce/account export flags; existing releases remain off until explicitly enabled with disclosures.
+
+Native consent changes after menu readiness preserve the menu funnel event but emit neither a synthetic load start nor a load duration. Only the initial readiness callback measures boot time.

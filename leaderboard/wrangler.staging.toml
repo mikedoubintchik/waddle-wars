@@ -1,0 +1,24 @@
+# Deploy only after preparing/verifying the pinned scoped backend candidate.
+# Dedicated test scoreboard. Account/cloud APIs remain on existing production host.
+name = "waddle-wars-leaderboard-staging"
+main = "../qa_shots/guest-leaderboard-20261024/backend-candidate/worker.mjs"
+compatibility_date = "2026-08-01"
+account_id = "592217b354c4f0813d17c0818429ef93"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "waddle-wars-leaderboard-staging"
+database_id = "e85dfb21-319f-4daf-be7a-a2e4b3deb159"
+
+[vars]
+CLERK_ISSUER = "https://stunning-hen-13.clerk.accounts.dev"
+NATIVE_ACCOUNTS_ENABLED = "true"
+NATIVE_CLERK_ISSUER = "https://clerk.waddlewars.io"
+COMMERCE_ENABLED = "false"
+ANALYTICS_ENABLED = "false"
+
+[[ratelimits]]
+name = "GUEST_RATE_LIMITER"
+namespace_id = "2026102402"
+simple = { limit = 60, period = 60 }

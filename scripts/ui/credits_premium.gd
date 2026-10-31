@@ -38,8 +38,8 @@ func _build() -> void:
 	_page.add_child(back)
 	var journal := PanelContainer.new()
 	journal.name = "CreditsJournal"
-	journal.position = safe.position + Vector2((safe.size.x - width) * 0.5 if portrait else safe.size.x * 0.505, safe.size.y * (0.237 if portrait else 0.04))
-	journal.size = Vector2(width, safe.size.y * (0.595 if portrait else 0.80))
+	journal.position = safe.position + Vector2((safe.size.x - width) * 0.5 if portrait else safe.size.x * 0.505, safe.size.y * (0.212 if portrait else 0.04))
+	journal.size = Vector2(width, safe.size.y * (0.635 if portrait else 0.80))
 	var parchment := StyleBoxTexture.new()
 	parchment.texture = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/credits_journal_v2.webp")
 	parchment.texture_margin_left = 35.0
@@ -79,10 +79,10 @@ func _build() -> void:
 	scroll.add_child(content)
 	var main := VBoxContainer.new()
 	main.name = "CreditsMainSections"
-	main.add_theme_constant_override("separation", roundi(4 * unit))
+	main.add_theme_constant_override("separation", roundi((8 if portrait else 4) * unit))
 	content.add_child(main)
 	_credit_section(main, "MADE WITH CARE", "Waddle Wars: Penguin Panic\nSlide. Shove. Snack. Repeat.", unit)
-	_credit_section(main, "TEAM", "Game design · Programming · Course design\n%s" % GameConfig.STUDIO_NAME, unit)
+	_credit_section(main, "TEAM", ("Game & course design · Programming\n%s" if portrait else "Game design · Programming · Course design\n%s") % GameConfig.STUDIO_NAME, unit)
 	_credit_section(main, "ART & MUSIC", "OpenAI ImageGen · Original game audio\nGodot Engine · Blender", unit)
 	_credit_section(main, "SPECIAL THANKS", "Ninja Consulting\nOur players and testers", unit)
 	var fit := func() -> void: main.custom_minimum_size.y = scroll.size.y
@@ -130,7 +130,7 @@ func _journal_label(text: String, font_size: int) -> Label:
 func _credit_section(parent: Control, title: String, body: String, unit: float = 1.0) -> void:
 	var section := VBoxContainer.new()
 	section.name = "CreditsSection_" + title.replace("&", "").to_pascal_case()
-	section.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	section.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if LayoutProfile.for_viewport(get_viewport()).is_portrait() else Control.SIZE_EXPAND_FILL
 	section.add_theme_constant_override("separation", roundi(4 * unit))
 	parent.add_child(section)
 	var divider := HBoxContainer.new()
@@ -157,10 +157,12 @@ func _credit_section(parent: Control, title: String, body: String, unit: float =
 			line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			divider.add_child(line)
-	section.add_child(_journal_label(title, roundi(30 * unit)))
-	var text := _journal_label(body, roundi(22 * unit))
+	var portrait := LayoutProfile.for_viewport(get_viewport()).is_portrait()
+	var phone_unit := get_viewport_rect().size.x / 360.0
+	section.add_child(_journal_label(title, ceili(16 * phone_unit) if portrait else roundi(30 * unit)))
+	var text := _journal_label(body, ceili(14 * phone_unit) if portrait else roundi(22 * unit))
 	text.add_theme_font_override("font", UITheme.ui_font())
-	text.add_theme_color_override("font_color", ExpeditionMenuStyle.INK_MUTED)
+	text.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
 	section.add_child(text)
 
 

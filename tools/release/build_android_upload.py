@@ -23,6 +23,7 @@ import build_android_integration_qa as integration
 import native_release as native
 from build_android_debug import bounded_properties
 from build_native import android_verification_inputs, apply_android_release_policy, run_checked, verify_snapshot
+from serial_import import isolated_serial_import
 from verify_android_release import verify, regular_file
 
 OUTPUT = Path("project/build/waddle-wars.aab")
@@ -72,7 +73,7 @@ def tools_hashes(jdk: Path, bundletool: Path, *, include_billing: bool = True) -
     paths = [jdk / "bin" / n for n in ("java", "keytool", "jarsigner")]
     paths += [bundletool, Path(__file__).resolve(), *[
         Path(__file__).with_name(n) for n in (
-            "native_release.py", "build_native.py", "build_android_debug.py",
+            "native_release.py", "build_native.py", "serial_import.py", "build_android_debug.py",
             "build_android_integration_qa.py", "verify_android_release.py",
             "check_android_artifact.py", "native_release.json")]]
     if include_billing:
@@ -130,10 +131,13 @@ def runtime_unchanged(candidate: Path, receipt: dict) -> None:
         current = regular_file(project / path, "Prepared runtime")
         if native.sha256(current) != receipt["prepared_files"].get(name):
             raise ValueError("Prepared runtime changed during release operation")
+    native.verify_leaderboard_environment_binding(project, receipt)
 
 
 def export(candidate: Path, *, version: str, build: int, jdk: Path,
-           bundletool: Path, pin: str, sdk: Path, templates: Path, godot: str) -> dict:
+           bundletool: Path, pin: str, sdk: Path, templates: Path, godot: str,
+           leaderboard_environment: str = "staging") -> dict:
+    native.checked_leaderboard_environment(leaderboard_environment)
     if not candidate.is_absolute() or ".." in candidate.parts:
         raise ValueError("Explicit absolute candidate path required")
     candidate = integration.validate_destination(candidate)
@@ -144,7 +148,8 @@ def export(candidate: Path, *, version: str, build: int, jdk: Path,
     if inputs["config"] != config or inputs["include_billing"] is not include_billing:
         raise ValueError("Release configuration changed during input validation")
     hashes = tools_hashes(jdk, bundletool, include_billing=include_billing)
-    receipt = native.prepare(native.ROOT, candidate, inputs["config"], "android", version, build, "", templates)
+    receipt = native.prepare(native.ROOT, candidate, inputs["config"], "android", version, build, "", templates,
+                             leaderboard_environment=leaderboard_environment)
     receipt.update({"purpose": PURPOSE, "state": "android_unsigned_preparing",
                     "signed": False, "upload_certificate_sha256": public["upload_certificate_sha256"],
                     "tool_sha256": hashes, "pinned_input_hashes": inputs["pinned_input_hashes"],
@@ -175,16 +180,11 @@ def export(candidate: Path, *, version: str, build: int, jdk: Path,
         version_result = subprocess.run([godot, "--version"], env=env, text=True, capture_output=True, check=False)
         if version_result.returncode or version_result.stdout.strip() != ENGINE:
             raise ValueError("Exact reviewed Godot engine required")
-        settings = project / "project.godot"
-        original = settings.read_text()
-        isolated = native.replace_setting(original, "application", "config/use_custom_user_dir", "true")
-        isolated = native.replace_setting(isolated, "application", "config/custom_user_dir_name",
-                                         native.godot_string("WaddleWarsUploadImport/" + receipt["source_sha256"][:16]))
-        settings.write_text(isolated)
-        try:
+        import_receipt = logs / "serial-import.json"
+        with isolated_serial_import(project, native.ROOT, import_receipt,
+                                    user_dir_name="WaddleWarsUploadImport/" + receipt["source_sha256"][:16]):
             run_checked([godot, "--headless", "--editor", "--path", str(project), "--import"], logs / "import.log", env=env)
-        finally:
-            settings.write_text(original)
+        receipt["serial_import"] = json.loads(import_receipt.read_text())
         output = candidate / OUTPUT
         output.parent.mkdir(parents=True, exist_ok=True)
         run_checked([godot, "--headless", "--editor", "--path", str(project), "--export-release",
@@ -206,10 +206,12 @@ def export(candidate: Path, *, version: str, build: int, jdk: Path,
         raise
 
 
-def verify_candidate(candidate: Path, *, jdk: Path, bundletool: Path, pin: str) -> dict:
+def verify_candidate(candidate: Path, *, jdk: Path, bundletool: Path, pin: str,
+                     leaderboard_environment: str | None = None) -> dict:
     if not candidate.is_absolute() or candidate.is_symlink() or not candidate.is_dir():
         raise ValueError("Explicit regular candidate directory required")
     receipt = json.loads(regular_file(candidate / "receipt.json", "Candidate receipt").read_text())
+    native.verify_leaderboard_environment_binding(candidate / "project", receipt, expected=leaderboard_environment)
     if (receipt.get("purpose") != PURPOSE or receipt.get("state") != "android_unsigned_awaiting_upload_signature"
             or receipt.get("store_ready") is not False or receipt.get("signed") is not False
             or receipt.get("host_paths") != {"jdk": str(jdk), "bundletool": str(bundletool)}):
@@ -260,6 +262,7 @@ def main() -> int:
     parser.add_argument("--upload-certificate-sha256", required=True)
     parser.add_argument("--version", default="1.0.0")
     parser.add_argument("--build-number", type=int, default=3)
+    parser.add_argument("--leaderboard-environment", choices=native.LEADERBOARD_ENVIRONMENTS, default="staging")
     parser.add_argument("--godot", default=shutil.which("godot") or "godot")
     parser.add_argument("--android-sdk", type=Path, default=Path.home() / "Library/Android/sdk")
     parser.add_argument("--templates", type=Path, default=Path.home() / "Library/Application Support/Godot/export_templates/4.7.1.stable")
@@ -270,10 +273,10 @@ def main() -> int:
         if args.mode == "export":
             receipt = export(args.candidate, version=args.version, build=args.build_number, jdk=args.jdk,
                              bundletool=args.bundletool, pin=args.upload_certificate_sha256, sdk=args.android_sdk,
-                             templates=args.templates, godot=args.godot)
+                             templates=args.templates, godot=args.godot, leaderboard_environment=args.leaderboard_environment)
         else:
             receipt = verify_candidate(args.candidate, jdk=args.jdk, bundletool=args.bundletool,
-                                       pin=args.upload_certificate_sha256)
+                                       pin=args.upload_certificate_sha256, leaderboard_environment=args.leaderboard_environment)
         print(json.dumps({"state": receipt["state"], "store_ready": False,
                           "unsigned_path": receipt.get("unsigned_path"), "artifact": receipt.get("artifact")}))
         return 0

@@ -1,0 +1,242 @@
+[
+  {
+    "path": "tools/art/.gitignore",
+    "bytes": 33,
+    "analytics_exists": false,
+    "sha256": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+    "analytics_sha256": "235f1fb09aff391a0d326e977a7675cafd2aee644c75928fdb3e3aa125b7998e"
+  },
+  {
+    "path": "tools/qa/runner_day_course_game.gd.in",
+    "bytes": 360,
+    "analytics_exists": false,
+    "sha256": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+    "analytics_sha256": "4adcaef1764c6433d499112bcca83d4969ff6c69727960fc5cabbbc7c46cc52f"
+  },
+  {
+    "path": "tools/qa/runner_day_course_game.tscn.in",
+    "bytes": 191,
+    "analytics_exists": false,
+    "sha256": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+    "analytics_sha256": "172e2d480b5aecd2cc5b908b2e86f8ffb4292af0876bed9755e5e744c47de5cc"
+  },
+  {
+    "path": "tools/qa/runner_day_course_bridge.gd.in",
+    "bytes": 11857,
+    "analytics_exists": false,
+    "sha256": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Required template assembled by runner_day_browser_export.py using dynamic .in suffix.",
+    "analytics_sha256": "9a4f7c14bee73da22384ccbb6ac3d4c816d2277c21e4cdcb7be4c974964a1e05"
+  },
+  {
+    "path": "tools/qa/studio_viewer/.gdignore",
+    "bytes": 1,
+    "analytics_exists": false,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+    "analytics_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "path": "tools/release/verify_ios_profile_cms.c",
+    "bytes": 4769,
+    "analytics_exists": false,
+    "sha256": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+    "analytics_sha256": "05a876779a47e70f502a24bf419b28cf3ed4d4a195df9303e65cc5eeb4d39cd4"
+  },
+  {
+    "path": "tools/release/android_read_upload_password.swift",
+    "bytes": 1400,
+    "analytics_exists": false,
+    "sha256": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+    "analytics_sha256": "67f7de9ebbe205475a81f7db8d1cc88b88177c03d2fbb151869796e87ca595ce"
+  },
+  {
+    "path": "tools/release/.gitignore",
+    "bytes": 19,
+    "analytics_exists": false,
+    "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Preserve artifact ignore/import isolation policy alongside copied support tooling.",
+    "analytics_sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+  },
+  {
+    "path": "tools/release/android_upload_keychain.swift",
+    "bytes": 13071,
+    "analytics_exists": false,
+    "sha256": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+    "analytics_sha256": "37963bdf09a8fa811e505e527a938bd27526752e5970b38c5bee554780b425eb"
+  },
+  {
+    "path": "tools/release/android_keychain_preflight.swift",
+    "bytes": 1449,
+    "analytics_exists": false,
+    "sha256": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+    "analytics_sha256": "1af992a75497e9b0cbe1866f8172bb725a0ec17fce33f488fabc3dd0bc1e36f0"
+  },
+  {
+    "path": "tools/release/android_upload_access_diagnostic.swift",
+    "bytes": 2701,
+    "analytics_exists": false,
+    "sha256": "6b6db52f8337a20b23f0e1aece0e72989ab21fe85a466ec701f5fe9e42e63d43",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "preserve_R_only",
+    "reason": "Standalone access diagnostic; no current release/test caller. Retained unchanged in R.",
+    "analytics_sha256": null
+  },
+  {
+    "path": "tools/release/engine_patches/emscripten-4.0.11-scissor-is-enabled.patch",
+    "bytes": 491,
+    "analytics_exists": false,
+    "sha256": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+    "analytics_sha256": "93113fa70ac0aaa4a5f4e8f71c29bc16aa1b243fe4210c698c1933690d07a792"
+  },
+  {
+    "path": "tools/release/engine_patches/godot-4.7.1-ios-disable-disk-capacity.patch",
+    "bytes": 3449,
+    "analytics_exists": false,
+    "sha256": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+    "analytics_sha256": "5f95505eff9b0fe1c3a29cba658c6d7c25912b4b8680f89d8440432983c45f88"
+  },
+  {
+    "path": "tools/release/engine_patches/godot-4.7.1-webgl-readback-current-context.patch",
+    "bytes": 700,
+    "analytics_exists": false,
+    "sha256": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+    "analytics_sha256": "2b75800098620b582f299a3e07f9ec16fcf9f67c5e47bb0e86fb41756d0509ea"
+  },
+  {
+    "path": "tools/release/engine_patches/godot-4.7.1-eval-main-thread.patch",
+    "bytes": 645,
+    "analytics_exists": false,
+    "sha256": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Pinned engine build provenance/recreation dependency; no patch applied.",
+    "analytics_sha256": "72850310dbb07e436b4ef9b1bd43a82ed3ba5e6d072859b92cda671d5975e6d8"
+  },
+  {
+    "path": "tools/release/review_patches/android-upload-osstatus-diagnostics.patch",
+    "bytes": 4282,
+    "analytics_exists": false,
+    "sha256": "35d57f1b3906b8f0670255ac04f7ca9972eab0a6ed991818336193b2bfdf2206",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "preserve_R_only",
+    "reason": "Historical review patch; do not apply or duplicate into active release tooling.",
+    "analytics_sha256": null
+  },
+  {
+    "path": "tools/dev/test_ios_simulator_scene_router.tscn",
+    "bytes": 205,
+    "analytics_exists": false,
+    "sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+    "analytics_sha256": "75573b7dfe2b8208a801d4f31272412410eb2e6b46266eb9ebefc257dc0c63f2"
+  },
+  {
+    "path": "tools/dev/test_ios_simulator_raster_profile.tscn",
+    "bytes": 208,
+    "analytics_exists": false,
+    "sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+    "analytics_sha256": "b079b981a3e19f4a7c19e36979d0f4f094e7d3c1e2d62627b476b1403c4e3523"
+  },
+  {
+    "path": "tools/dev/ios_webview_host/Host.swift",
+    "bytes": 4576,
+    "analytics_exists": false,
+    "sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Existing signing/preflight or simulator-host tooling source dependency; source copied only, no credentials accessed or execution.",
+    "analytics_sha256": "78fa6921857866bbed53ca9a362fb7c2e727065e7584fc25dc9ddea8e1a4696b"
+  },
+  {
+    "path": "tools/dev/android_emulator_driver/metal_argument_buffers.c",
+    "bytes": 891,
+    "analytics_exists": false,
+    "sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+    "analytics_sha256": "492c993fc092ecde68a74d6ffbda2f5317e5e5c9b30591a081b9118324546ff9"
+  },
+  {
+    "path": "tools/dev/android_emulator_driver/setenv_fixture.c",
+    "bytes": 1682,
+    "analytics_exists": false,
+    "sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+    "analytics_sha256": "6d2b4b5a133f9aba50c445fe088b71b118781fcc92bbdd4d2ad93a180de38c57"
+  },
+  {
+    "path": "tools/dev/tests/local_commerce_test.tscn",
+    "bytes": 193,
+    "analytics_exists": false,
+    "sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "copy_dependency_exact",
+    "reason": "Companion source/scene for already imported development or local test tooling; source copied only.",
+    "analytics_sha256": "ebeec4128582a0322f5b0f348f722fc343ed20c72ae294d4fcf4a8705e534659"
+  },
+  {
+    "path": "tools/dev/ios_simulator_metal/probe_capabilities.m",
+    "bytes": 3755,
+    "analytics_exists": false,
+    "sha256": "b50594d6b6f96abc795e9272e7826b84f9bf807840cc4d03c80e3a31b335c85c",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "preserve_R_only",
+    "reason": "Standalone simulator research probe; no current release/test caller. Retained in R.",
+    "analytics_sha256": null
+  },
+  {
+    "path": "tools/dev/ios_simulator_metal/probe_render_features.m",
+    "bytes": 14781,
+    "analytics_exists": false,
+    "sha256": "6b99f5fd33f46168516d73d76ecb1d57d29244637d6fd223f75f702cfb55e27b",
+    "disposition": "preserve_in_R; classify_dependency_before_copying_to_integration",
+    "action": "preserve_R_only",
+    "reason": "Standalone simulator research probe; no current release/test caller. Retained in R.",
+    "analytics_sha256": null
+  }
+]

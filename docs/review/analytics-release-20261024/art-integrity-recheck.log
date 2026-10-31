@@ -1,0 +1,3 @@
+[art] NOTE review integrity only; unresolved production_ready=false assets=127; release readiness is not evaluated as passed
+[art] PASS assets=757 exports=43 generated=661 concepts=129
+[art] REVIEW_INTEGRITY_ONLY unresolved_review_assets=127 release_ready=false

@@ -1,0 +1,1514 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":2081,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":2082,"phase":"disabled_non_web"}
+[settings-tabs-reference] PASS accessibility card within (941, 1672)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (941, 1672)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (941, 1672)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (941, 1672) scroll=[P: (40.90213, 604.5947), S: (859.0, 813.0)] finalcard=[P: (40.90213, 1189.595), S: (851.0, 113.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (941, 1672)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (941, 1672)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(941, 1672) insets=(24.0, 24.0, 24.0, 24.0) card=[P: (18.82, 476.52), S: (903.36, 1163.712)] scroll=[P: (40.90213, 604.5947), S: (859.0, 890.0)] panel_min=(775.1642, 273.1493)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (40.90213, 604.5947), S: (851.0, 326.0)] actual_height=326.000 min_height=326.000 custom_min_height=291.083 overflow_bottom=-564.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (40.90213, 936.5947), S: (851.0, 155.0)] actual_height=155.000 min_height=154.105 custom_min_height=0.000 overflow_bottom=-403.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (40.90213, 1097.595), S: (851.0, 347.0)] actual_height=347.000 min_height=346.105 custom_min_height=0.000 overflow_bottom=-50.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (1672, 941)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (1672, 941)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (1672, 941)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (1672, 941) scroll=[P: (523.6, 270.87), S: (1026.0, 493.0)] finalcard=[P: (523.6, 680.87), S: (1018.0, 75.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (1672, 941)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS desktop Controls fits two-column first view: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS desktop Controls fits two-column first view: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS desktop Controls fits two-column first view: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS desktop Controls fits two-column first view: gamepad_deadzone
+[settings-tabs-reference] PASS desktop Controls slider caption remains one line: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS complete desktop bindings action has clearance above fixed footer
+[settings-tabs-reference] PASS online card within (1672, 941)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] Account geometry viewport=(1672, 941) insets=(0.0, 0.0, 0.0, 0.0) card=[P: (501.6, 65.87), S: (1070.08, 828.08)] scroll=[P: (523.6, 260.87), S: (1026.0, 523.0)] panel_min=(708.0, 305.0)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (523.6, 260.87), S: (1026.0, 138.0)] actual_height=138.000 min_height=138.000 custom_min_height=138.000 overflow_bottom=-385.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (523.6, 404.87), S: (1026.0, 106.0)] actual_height=106.000 min_height=106.000 custom_min_height=0.000 overflow_bottom=-273.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (523.6, 556.87), S: (1026.0, 124.0)] actual_height=124.000 min_height=124.000 custom_min_height=0.000 overflow_bottom=-103.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS desktop Account footer has readable bottom breathing room
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (444, 792)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (444, 792)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (444, 792)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (444, 792) scroll=[P: (24.0, 283.192), S: (396.0, 396.0)] finalcard=[P: (24.0, 623.192), S: (388.0, 54.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (444, 792)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (444, 792)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(444, 792) insets=(24.0, 24.0, 24.0, 24.0) card=[P: (8.88, 225.72), S: (426.24, 551.2321)] scroll=[P: (24.0, 286.192), S: (396.0, 420.0)] panel_min=(398.24, 130.944)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (24.0, 286.192), S: (388.0, 163.0)] actual_height=163.000 min_height=163.000 custom_min_height=137.344 overflow_bottom=-257.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (24.0, 452.192), S: (388.0, 74.0)] actual_height=74.000 min_height=73.261 custom_min_height=0.000 overflow_bottom=-180.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (24.0, 529.192), S: (388.0, 171.0)] actual_height=171.000 min_height=170.261 custom_min_height=0.000 overflow_bottom=-6.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (800, 1422)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (800, 1422)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (800, 1422)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (800, 1422) scroll=[P: (34.77333, 514.3367), S: (730.0, 691.0)] finalcard=[P: (34.77333, 1014.337), S: (722.0, 96.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (800, 1422)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (800, 1422)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(800, 1422) insets=(24.0, 24.0, 24.0, 24.0) card=[P: (16.0, 405.27), S: (768.0, 989.7119)] scroll=[P: (34.77333, 514.3367), S: (730.0, 756.0)] panel_min=(666.5467, 233.1333)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (34.77333, 514.3367), S: (722.0, 276.0)] actual_height=276.000 min_height=276.000 custom_min_height=247.467 overflow_bottom=-480.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (34.77333, 795.3367), S: (722.0, 131.0)] actual_height=131.000 min_height=130.893 custom_min_height=0.000 overflow_bottom=-344.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (34.77333, 931.3367), S: (722.0, 293.0)] actual_height=293.000 min_height=292.893 custom_min_height=0.000 overflow_bottom=-46.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (941, 1672)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (941, 1672)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (941, 1672)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (941, 1672) scroll=[P: (64.0, 604.5947), S: (813.0, 801.0)] finalcard=[P: (64.0, 1189.595), S: (805.0, 113.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (941, 1672)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (941, 1672)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(941, 1672) insets=(64.0, 64.0, 64.0, 64.0) card=[P: (18.82, 476.52), S: (903.36, 1163.712)] scroll=[P: (64.0, 604.5947), S: (813.0, 878.0)] panel_min=(821.36, 285.3067)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (64.0, 604.5947), S: (805.0, 326.0)] actual_height=326.000 min_height=326.000 custom_min_height=291.083 overflow_bottom=-552.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (64.0, 936.5947), S: (805.0, 155.0)] actual_height=155.000 min_height=154.105 custom_min_height=0.000 overflow_bottom=-391.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (64.0, 1097.595), S: (805.0, 347.0)] actual_height=347.000 min_height=346.105 custom_min_height=0.000 overflow_bottom=-38.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (800, 1733)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (800, 1733)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (800, 1733)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (800, 1733) scroll=[P: (34.77333, 602.9717), S: (730.0, 894.0)] finalcard=[P: (34.77333, 1102.972), S: (730.0, 96.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (800, 1733)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (800, 1733)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(800, 1733) insets=(24.0, 110.0, 24.0, 64.0) card=[P: (16.0, 493.905), S: (768.0, 1206.168)] scroll=[P: (34.77333, 602.9717), S: (730.0, 959.0)] panel_min=(658.5467, 247.1397)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (34.77333, 602.9717), S: (730.0, 276.0)] actual_height=276.000 min_height=276.000 custom_min_height=247.467 overflow_bottom=-683.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (34.77333, 883.9717), S: (730.0, 131.0)] actual_height=131.000 min_height=130.893 custom_min_height=0.000 overflow_bottom=-547.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (34.77333, 1019.972), S: (730.0, 293.0)] actual_height=293.000 min_height=292.893 custom_min_height=0.000 overflow_bottom=-249.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (430, 932)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (430, 932)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (430, 932)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (430, 932) scroll=[P: (18.69067, 320.7933), S: (392.0, 491.0)] finalcard=[P: (18.69067, 660.7933), S: (384.0, 52.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (430, 932)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (430, 932)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(430, 932) insets=(12.0, 59.0, 12.0, 34.0) card=[P: (8.6, 265.62), S: (412.8, 648.672)] scroll=[P: (18.69067, 323.7933), S: (392.0, 513.0)] panel_min=(380.1813, 135.4653)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (18.69067, 323.7933), S: (384.0, 156.0)] actual_height=156.000 min_height=156.000 custom_min_height=133.013 overflow_bottom=-357.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (18.69067, 482.7933), S: (384.0, 71.0)] actual_height=71.000 min_height=70.843 custom_min_height=0.000 overflow_bottom=-283.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (18.69067, 556.7933), S: (384.0, 164.0)] actual_height=164.000 min_height=163.843 custom_min_height=0.000 overflow_bottom=-116.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] PASS accessibility card within (360, 780)
+[settings-tabs-reference] PASS accessibility reference header illustration contract
+[settings-tabs-reference] PASS accessibility portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS accessibility interactive content respects actual safe insets
+[settings-tabs-reference] PASS accessibility footer clears actual bottom safe inset
+[settings-tabs-reference] PASS accessibility reset keeps full reference-height action
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS accessibility reference icon-label gutter retained
+[settings-tabs-reference] PASS accessibility autosave note stays visible
+[settings-tabs-reference] PASS accessibility phone autosave caption readable at360px output
+[settings-tabs-reference] PASS accessibility phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting label retains readable16px full text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS accessibility setting option retains readable14px text
+[settings-tabs-reference] PASS all eight Comfort controls visible: camera_shake
+[settings-tabs-reference] PASS all eight Comfort controls visible: reduced_flashing
+[settings-tabs-reference] PASS all eight Comfort controls visible: high_contrast_pickups
+[settings-tabs-reference] PASS all eight Comfort controls visible: colorblind_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: audio_visual_cues
+[settings-tabs-reference] PASS all eight Comfort controls visible: pause_on_disconnect
+[settings-tabs-reference] PASS all eight Comfort controls visible: hud_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: hud_scale
+[settings-tabs-reference] PASS all eight Comfort controls visible: ui_scale
+[settings-tabs-reference] PASS Comfort percent stays whole and enclosed through maximum140%: ui_scale
+[settings-tabs-reference] PASS audio card within (360, 780)
+[settings-tabs-reference] PASS audio reference header illustration contract
+[settings-tabs-reference] PASS audio portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS audio interactive content respects actual safe insets
+[settings-tabs-reference] PASS audio footer clears actual bottom safe inset
+[settings-tabs-reference] PASS audio reset keeps full reference-height action
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS audio reference icon-label gutter retained
+[settings-tabs-reference] PASS audio autosave note stays visible
+[settings-tabs-reference] PASS audio phone autosave caption readable at360px output
+[settings-tabs-reference] PASS audio phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS audio setting label retains readable16px full text
+[settings-tabs-reference] PASS sound slider fully visible: master_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: master_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: master_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: master_volume
+[settings-tabs-reference] PASS sound slider fully visible: music_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: music_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: music_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: music_volume
+[settings-tabs-reference] PASS sound slider fully visible: sfx_volume
+[settings-tabs-reference] PASS sound numeric domain preserved: sfx_volume
+[settings-tabs-reference] PASS percent presentation writes normalized value: sfx_volume
+[settings-tabs-reference] PASS coral rail and illustrated ivory thumb: sfx_volume
+[settings-tabs-reference] PASS sound switch fully visible: muted
+[settings-tabs-reference] PASS sound switch writes value: muted
+[settings-tabs-reference] PASS sound switch fully visible: mute_unfocused
+[settings-tabs-reference] PASS sound switch writes value: mute_unfocused
+[settings-tabs-reference] PASS reset first press only arms
+[settings-tabs-reference] PASS second reset restores genuine sound defaults
+[settings-tabs-reference] PASS display card within (360, 780)
+[settings-tabs-reference] PASS display reference header illustration contract
+[settings-tabs-reference] PASS display portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS display interactive content respects actual safe insets
+[settings-tabs-reference] PASS display footer clears actual bottom safe inset
+[settings-tabs-reference] PASS display reset keeps full reference-height action
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS display reference icon-label gutter retained
+[settings-tabs-reference] PASS display autosave note stays visible
+[settings-tabs-reference] PASS display phone autosave caption readable at360px output
+[settings-tabs-reference] PASS display phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting label retains readable16px full text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS display setting option retains readable14px text
+[settings-tabs-reference] PASS all graphics options presented: quality_preset
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: quality_preset
+[settings-tabs-reference] PASS choice writes exact typed value: quality_preset
+[settings-tabs-reference] PASS all graphics options presented: shadow_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: shadow_quality
+[settings-tabs-reference] PASS choice writes exact typed value: shadow_quality
+[settings-tabs-reference] PASS all graphics options presented: particle_quality
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: particle_quality
+[settings-tabs-reference] PASS choice writes exact typed value: particle_quality
+[settings-tabs-reference] PASS all graphics options presented: msaa
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: msaa
+[settings-tabs-reference] PASS choice writes exact typed value: msaa
+[settings-tabs-reference] PASS all graphics options presented: fps_limit
+[settings-tabs-reference] PASS shared Web graphics choices fully visible: fps_limit
+[settings-tabs-reference] PASS choice writes exact typed value: fps_limit
+[settings-tabs-reference] graphics (360, 780) scroll=[P: (15.648, 268.98), S: (328.0, 411.0)] finalcard=[P: (15.648, 583.98), S: (320.0, 44.0)]
+[settings-tabs-reference] PASS V-Sync fits shared six-row graphics view
+[settings-tabs-reference] PASS complete V-Sync card stays above fixed footer
+[settings-tabs-reference] PASS gameplay card within (360, 780)
+[settings-tabs-reference] PASS gameplay reference header illustration contract
+[settings-tabs-reference] PASS gameplay portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS gameplay interactive content respects actual safe insets
+[settings-tabs-reference] PASS gameplay footer clears actual bottom safe inset
+[settings-tabs-reference] PASS gameplay reset keeps full reference-height action
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay row type stays crisp without inherited shadow
+[settings-tabs-reference] PASS gameplay reference icon-label gutter retained
+[settings-tabs-reference] PASS gameplay autosave note stays visible
+[settings-tabs-reference] PASS gameplay phone autosave caption readable at360px output
+[settings-tabs-reference] PASS gameplay phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay setting label retains readable16px full text
+[settings-tabs-reference] PASS gameplay phone control explanation uses full readable wrapped text
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: steer_sensitivity
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: slide_toggle_mode
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_scale
+[settings-tabs-reference] PASS race-only Controls setting visibility follows mode: touch_opacity
+[settings-tabs-reference] PASS real Controls setting retained: tutorial_prompts
+[settings-tabs-reference] PASS real Controls setting retained: vibration
+[settings-tabs-reference] PASS real Controls setting retained: touch_controls
+[settings-tabs-reference] PASS real Controls setting retained: gamepad_deadzone
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_steering
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_sensitivity
+[settings-tabs-reference] PASS tilt controls follow mode and genuine platform availability: tilt_invert
+[settings-tabs-reference] PASS online card within (360, 780)
+[settings-tabs-reference] PASS online reference header illustration contract
+[settings-tabs-reference] PASS online portrait painted card follows full-viewport reference
+[settings-tabs-reference] PASS online interactive content respects actual safe insets
+[settings-tabs-reference] PASS online footer clears actual bottom safe inset
+[settings-tabs-reference] Account geometry viewport=(360, 780) insets=(12.0, 49.0, 12.0, 29.0) card=[P: (7.2, 222.3), S: (345.6, 542.88)] scroll=[P: (15.648, 271.98), S: (328.0, 429.0)] panel_min=(319.896, 113.86)
+[settings-tabs-reference] Account geometry node=SettingsAccountIdentity rect=[P: (15.648, 271.98), S: (320.0, 131.0)] actual_height=131.000 min_height=131.000 custom_min_height=111.360 overflow_bottom=-298.000
+[settings-tabs-reference] Account geometry node=SettingsAccountName rect=[P: (15.648, 404.98), S: (320.0, 59.0)] actual_height=59.000 min_height=58.752 custom_min_height=0.000 overflow_bottom=-237.000
+[settings-tabs-reference] Account geometry node=SettingsAccountPrivacy rect=[P: (15.648, 465.98), S: (320.0, 136.0)] actual_height=136.000 min_height=135.752 custom_min_height=0.000 overflow_bottom=-99.000
+[settings-tabs-reference] PASS online autosave note stays visible
+[settings-tabs-reference] PASS online phone autosave caption readable at360px output
+[settings-tabs-reference] PASS online phone autosave uses approved blue display caption
+[settings-tabs-reference] PASS Account shows designated support address
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountIdentity
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountName
+[settings-tabs-reference] PASS Account reference card fully visible: SettingsAccountPrivacy
+[settings-tabs-reference] PASS Account Change Name keeps20px action text and48px target
+[settings-tabs-reference] PASS Account name caption keeps whole words clear of Change Name action
+[settings-tabs-reference] PASS Account auth body uses readable navy ink
+[settings-tabs-reference] PASS Account opens explicit enclosed Change Name action
+[settings-tabs-reference] PASS phone privacy and support keep navigation indicators
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS phone navigation chevron has positive enclosed bounds
+[settings-tabs-reference] PASS Account deletion title uses shared heading face
+[settings-tabs-reference] PASS Guest generated name does not offer an ineffective rename
+[settings-tabs-reference] PASS Guest rename guard preserves generated public name
+[settings-tabs-reference] PASS Account rebuild preserves live deletion confirmation
+[settings-tabs-reference] PASS Account Back closes confirmation first
+[settings-tabs-reference] DONE: 1469/1469 passed

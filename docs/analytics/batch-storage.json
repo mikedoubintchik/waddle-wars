@@ -1,0 +1,20 @@
+{
+  "free_bytes_before": 15732232192,
+  "current_output": "build/analytics-funnel/export-final",
+  "fallback": "Rejected causal web exports and source snapshots retained; obsolete import caches retired",
+  "warm_cache": "build/analytics-funnel/export-final/project/.godot after successor succeeds",
+  "qa_restore": "Existing shared QA restore retained; no replacement restore created",
+  "cleanup_scope": [
+    "Harness-owned temporary test workspace removed by EXIT trap",
+    "Only exact regenerable analytics batch intermediates after verification"
+  ],
+  "protected": [
+    "All source files and commits",
+    "All test logs and receipts",
+    "All new original screenshots and sidecars",
+    "External selected-checkout outputs and canonical releases"
+  ],
+  "status": "completed",
+  "free_bytes_before_successor": 14280167424,
+  "cleanup_receipt": "docs/analytics/cache-retirement-completed.json"
+}

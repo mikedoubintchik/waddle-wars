@@ -24,6 +24,7 @@ test('large release packs stream ordered bytes without client-side assembly', as
   const f = splitFixture();
   const response = await worker.fetch(f.request, f.env);
   assert.equal(response.headers.get('Content-Length'), '7');
+  assert.equal(response.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
   assert.equal(response.headers.get('Content-Type'), 'application/octet-stream');
   assert.equal(response.headers.get('Cross-Origin-Embedder-Policy'), 'require-corp');
   assert.equal(await response.text(), 'abcdefg');
@@ -36,6 +37,7 @@ test('large pack HEAD and revalidation do not fetch any parts', async () => {
     const response = await worker.fetch(new Request(f.request, conditional
       ? { headers: { 'If-None-Match': '"manifest"' } } : { method: 'HEAD' }), f.env);
     assert.equal(response.status, conditional ? 304 : 200);
+    assert.equal(response.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
     assert.equal(await response.text(), '');
     assert.equal(f.calls.length, 2);
   }
@@ -108,7 +110,7 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   for (const [name, mime] of Object.entries({ 'app.css': 'text/css; charset=utf-8',
     'favicon.ico': 'image/x-icon', 'sitemap.xml': 'application/xml; charset=utf-8',
     'loader.webp': 'image/webp', 'oauth-feature-6828d07a.avif': 'image/avif',
-    'app-store-badge-a26fc5b3.svg': 'image/svg+xml',
+    'app-store-badge-1234abcd.svg': 'image/svg+xml', 'plain.svg': 'image/svg+xml',
     'index.wasm': 'application/wasm' })) {
     const response = await worker.fetch(new Request(`https://play.waddlewars.io/${name}`), env);
     assert.equal(response.headers.get('Content-Type'), mime);
@@ -118,8 +120,21 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   const index = await worker.fetch(new Request('https://play.waddlewars.io/'), env);
   const hero = await worker.fetch(new Request('https://waddlewars.io/oauth-feature-6828d07a.avif'), env);
   assert.equal(hero.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
-  const appStoreBadge = await worker.fetch(new Request('https://waddlewars.io/app-store-badge-a26fc5b3.svg'), env);
-  assert.equal(appStoreBadge.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
+  for (const [name, cache] of [
+    ['app-store-badge-1234abcd.svg', 'public, max-age=31536000, immutable'],
+    ['plain.svg', 'public, max-age=0, must-revalidate'],
+    ['app-store-badge-1234abc.svg', 'public, max-age=0, must-revalidate'],
+    ['nested/app-store-badge-1234abcd.svg', 'public, max-age=0, must-revalidate'],
+  ]) {
+    const request = new Request(`https://waddlewars.io/${name}`);
+    assert.equal((await worker.fetch(request, env)).headers.get('Cache-Control'), cache, name);
+    const revalidated = await worker.fetch(new Request(request, {
+      headers: { 'If-None-Match': '"fixture"' },
+    }), { SITE: { get: async () => ({ httpEtag: '"fixture"' }) } });
+    assert.equal(revalidated.status, 304, name);
+    assert.equal(revalidated.headers.get('Cache-Control'), cache, name);
+    assert.equal(await revalidated.text(), '', name);
+  }
   assert.equal(index.headers.get('Cache-Control'), 'no-store');
   assert.equal(index.headers.get('Link'), '<https://play.waddlewars.io/>; rel="canonical"');
   const staged = await worker.fetch(new Request('https://play.waddlewars.io/releases/web-test/index.html'), env);
@@ -131,30 +146,56 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   assert.equal(missing.status, 404);
 });
 
-test('CTA analytics records allowlisted clicks without visitor data', async () => {
+test('versioned public game assets stay immutable on GET, HEAD and conditional responses', async () => {
+  const immutable = 'public, max-age=31536000, immutable';
+  for (const name of ['index.wasm', 'index.pck', 'index.js', 'app.css', 'index.png',
+    'loader.webp', 'hero.avif', 'favicon.ico', 'icon.svg', 'manifest.webmanifest']) {
+    for (const method of ['GET', 'HEAD']) {
+      const request = new Request(`https://play.waddlewars.io/releases/web-20261026-abcdef123456/${name}`, { method });
+      const response = await worker.fetch(request, { SITE: { get: async () => ({ body: 'asset', httpEtag: '"asset"' }) } });
+      assert.equal(response.status, 200, `${method} ${name}`);
+      assert.equal(response.headers.get('Cache-Control'), immutable, `${method} ${name}`);
+      const unchanged = await worker.fetch(new Request(request, {
+        headers: { 'If-None-Match': '"asset"' },
+      }), { SITE: { get: async () => ({ httpEtag: '"asset"' }) } });
+      assert.equal(unchanged.status, 304);
+      assert.equal(unchanged.headers.get('Cache-Control'), immutable);
+      assert.equal(await unchanged.text(), '');
+    }
+  }
+});
+
+test('immutable game policy excludes entrypoints, mutable assets, metadata and nested paths', async () => {
+  const env = { SITE: { get: async () => ({ body: 'asset', httpEtag: '"asset"' }) } };
+  const revalidate = 'public, max-age=0, must-revalidate';
+  for (const [path, cache] of [
+    ['/', 'no-store'], ['index.html', 'no-store'],
+    ['index.pck', revalidate], ['index.wasm', revalidate], ['index.js', revalidate],
+    ['releases/web-fixture/index.html', revalidate],
+    ['releases/web-fixture/index.pck.parts.json', revalidate],
+    ['releases/web-fixture/index.pck.part0', revalidate],
+    ['releases/web-fixture/api/profile.json', revalidate],
+    ['releases/web-fixture/private/secret.js', revalidate],
+    ['releases/web-fixture/auth', revalidate],
+  ]) {
+    const url = `https://play.waddlewars.io/${path.replace(/^\//, '')}`;
+    const response = await worker.fetch(new Request(url), env);
+    assert.equal(response.headers.get('Cache-Control'), cache, path);
+  }
+});
+
+test('legacy CTA endpoint is retired on apex and never records without v1 consent', async () => {
   const points = [];
   const env = { CTA_CLICKS: { writeDataPoint: point => points.push(point) },
     CTA_LIMITER: { limit: async () => ({ success: true }) } };
-  const post = (body, headers = {}) => worker.fetch(new Request('https://waddlewars.io/api/analytics', {
-    method: 'POST', headers: { Origin: 'https://waddlewars.io', 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify(body),
-  }), env);
-  assert.equal((await post({ event: 'google_play', placement: 'hero' })).status, 204);
-  assert.equal((await post({ event: 'app_store', placement: 'mobile' })).status, 204);
-  assert.deepEqual(points, [
-    { blobs: ['google_play', 'hero'], indexes: ['google_play'] },
-    { blobs: ['app_store', 'mobile'], indexes: ['app_store'] },
-  ]);
-  assert.equal((await post({ event: 'google_play', placement: 'nav' })).status, 400);
-  assert.equal((await post({ event: 'play_browser', placement: 'hero' }, { Origin: 'https://other.example' })).status, 403);
-  assert.equal((await post({ event: 'play_browser', placement: 'hero' }, { 'Content-Type': 'text/plain' })).status, 415);
-  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/api/analytics'), env)).status, 404);
-  assert.equal(points.length, 2);
-  assert.equal((await worker.fetch(new Request('https://waddlewars.io/api/analytics', {
-    method: 'POST', headers: { Origin: 'https://waddlewars.io', 'Content-Type': 'application/json' },
-    body: '{"event":"google_play","placement":"hero"}',
-  }), { ...env, CTA_LIMITER: { limit: async () => ({ success: false }) } })).status, 429);
-  assert.equal(points.length, 2);
+  for (const body of [{event:'google_play',placement:'hero'},{event:'play_browser',placement:'hero'},{event:'made_up'}]) {
+    const response = await worker.fetch(new Request('https://waddlewars.io/api/analytics', {
+      method:'POST',headers:{Origin:'https://waddlewars.io','Content-Type':'application/json'},body:JSON.stringify(body)
+    }),env);
+    assert.equal(response.status,410);assert.equal(response.headers.get('Cache-Control'),'no-store');
+  }
+  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/api/analytics'),env)).status,404);
+  assert.deepEqual(points,[]);
 });
 
 test('feedback is routed only on apex and accepts game preflight without touching R2', async () => {

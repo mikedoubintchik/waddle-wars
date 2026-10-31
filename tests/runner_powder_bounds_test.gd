@@ -39,6 +39,7 @@ func _ready() -> void:
 				_check(label + "_bottom_below_view", bottom.y >= float(size.y) * 1.04 - 0.01)
 				_check(label + "_crest_preserved", is_equal_approx(
 					spray.global_position.y + height * (0.5 - RunnerHUDArt.POWDER_CREST), crests[index]))
+		_test_running_motion(chaser, size)
 		_test_catch_handoff(chaser, camera, size)
 		viewport.queue_free()
 	await get_tree().process_frame
@@ -50,14 +51,61 @@ func _height(spray: Sprite3D) -> float:
 	return spray.texture.get_height() * spray.pixel_size * spray.scale.y
 
 
+func _test_running_motion(chaser: RunnerChaser, size: Vector2i) -> void:
+	var label := "%dx%d_running_motion" % [size.x, size.y]
+	var original := bool(SettingsManager.get_setting("accessibility", "reduced_flashing"))
+	var shared_clock: Variant = RunnerChaser._surround_blend.get_shader_parameter("flow_clock")
+	SettingsManager.set_setting("accessibility", "reduced_flashing", false)
+	chaser._time = 1.0
+	chaser.gap = RunnerConfig.CHASER_BASE_GAP
+	chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.1)
+	var flow := chaser._catch_surround.material as ShaderMaterial
+	var clock := float(flow.get_shader_parameter("flow_clock"))
+	var bank_position := chaser._catch_surround.position
+	var distant_alpha := chaser._catch_surround.modulate.a
+	chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.2)
+	_check(label + "_snow_churn_advances_with_active_time", is_equal_approx(
+		float(flow.get_shader_parameter("flow_clock")) - clock, 0.2)
+		and float(flow.get_shader_parameter("flow_strength")) > 0.0)
+	_check(label + "_banks_drift_during_running", not bank_position.is_equal_approx(chaser._catch_surround.position))
+	clock = float(flow.get_shader_parameter("flow_clock"))
+	bank_position = chaser._catch_surround.position
+	chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.0)
+	_check(label + "_zero_delta_freezes_motion", is_equal_approx(float(flow.get_shader_parameter("flow_clock")), clock)
+		and bank_position.is_equal_approx(chaser._catch_surround.position))
+	chaser.gap = 2.0
+	chaser.set_intro_preview(chaser.chase_preview_strength(120.0), 0.0, 0.1)
+	_check(label + "_snow_builds_as_gap_closes", chaser._catch_surround.modulate.a > distant_alpha
+		and distant_alpha < 0.5 and chaser._catch_surround.modulate.a < 0.75)
+	SettingsManager.set_setting("accessibility", "reduced_flashing", true)
+	chaser.set_intro_preview(1.0, 0.0, 0.1)
+	clock = float(flow.get_shader_parameter("flow_clock"))
+	bank_position = chaser._catch_surround.position
+	var spray_position := chaser._intro_front.position
+	chaser.set_intro_preview(1.0, 0.0, 0.3)
+	_check(label + "_reduced_motion_stops_drift_and_churn", is_equal_approx(float(flow.get_shader_parameter("flow_clock")), clock)
+		and is_zero_approx(float(flow.get_shader_parameter("flow_strength")))
+		and bank_position.is_equal_approx(chaser._catch_surround.position)
+		and spray_position.is_equal_approx(chaser._intro_front.position))
+	_check(label + "_uniforms_do_not_mutate_shared_warm_material", flow != RunnerChaser._surround_blend
+		and RunnerChaser._surround_blend.get_shader_parameter("flow_clock") == shared_clock)
+	SettingsManager.set_setting("accessibility", "reduced_flashing", original)
+	chaser.reset()
+
+
 func _test_catch_handoff(chaser: RunnerChaser, camera: Camera3D, size: Vector2i) -> void:
 	var label := "%dx%d_catch" % [size.x, size.y]
 	chaser._time = 1.0
 	chaser.set_intro_preview(1.0, 0.0, 0.01)
 	var crest := camera.unproject_position(chaser._intro_front.global_position \
 		+ Vector3.UP * _height(chaser._intro_front) * (0.5 - RunnerHUDArt.POWDER_CREST))
-	var expected_crest := clampf(crest.y / float(size.y), 0.90, 0.98)
+	var expected_crest := clampf(crest.y / float(size.y), RunnerChaser.RUNNING_CREST_CLOSE, 0.98)
+	var bank_top := chaser._catch_surround.position
+	var bank_alpha := chaser._catch_surround.modulate.a
 	chaser.overrun()
+	_check(label + "_banks_keep_position_and_opacity_at_contact_handoff",
+		chaser._catch_surround.position.is_equal_approx(bank_top)
+		and is_equal_approx(chaser._catch_surround.modulate.a, bank_alpha))
 	_check(label + "_retires_moving_3d_preview", not chaser._intro_wave.visible)
 	_check(label + "_canvas_is_immediately_opaque", chaser._catch_canvas.visible
 		and is_equal_approx(chaser._catch_snow.modulate.a, 1.0))

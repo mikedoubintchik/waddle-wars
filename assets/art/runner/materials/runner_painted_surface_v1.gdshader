@@ -13,6 +13,9 @@ uniform vec4 paint_reference : source_color = vec4(0.3778, 0.7594, 0.9547, 1.0);
 uniform float tile_metres = 16.0;
 uniform float paint_strength : hint_range(0.0, 1.0) = 0.72;
 uniform float roughness_base : hint_range(0.0, 1.0) = 0.44;
+// Existing paint supplies the frost mask too: clear ice catches the sky,
+// pale veins stay rough. Zero keeps snow matte with no extra texture sample.
+uniform float roughness_variation : hint_range(0.0, 0.3) = 0.0;
 uniform float specular_amount : hint_range(0.0, 1.0) = 0.26;
 uniform float emission_lift : hint_range(0.0, 0.15) = 0.055;
 
@@ -38,7 +41,10 @@ void fragment() {
 	float far = smoothstep(22.0, 75.0, view_dist);
 	vec3 body = tint.rgb * mix(vec3(1.0), paint, paint_strength * (1.0 - far * 0.28));
 	ALBEDO = clamp(body, vec3(0.0), vec3(1.0));
-	ROUGHNESS = min(roughness_base + far * 0.12, 0.96);
+	float frost = smoothstep(0.93, 1.22, dot(paint, vec3(0.2126, 0.7152, 0.0722)));
+	// Calm the material contrast as well as the paint in the obstacle distance.
+	float surface_roughness = roughness_base + roughness_variation * mix(frost, 0.5, far);
+	ROUGHNESS = min(surface_roughness + far * 0.12, 0.96);
 	SPECULAR = specular_amount;
 	METALLIC = 0.0;
 	EMISSION = ALBEDO * emission_lift;

@@ -9,7 +9,7 @@ enabled = true
 head_sampling_rate = 1
 
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/5 * * * *", "0 12 * * *"]
 
 # Same-account workers.dev URLs cannot be called with global fetch (1042).
 [[services]]
@@ -29,6 +29,10 @@ binding = "CTA_CLICKS"
 dataset = "waddle_wars_cta_clicks"
 
 [vars]
+# Provision ANALYTICS_DB and ANALYTICS_LIMITER before enabling consented v1.
+ANALYTICS_ENABLED = "false"
+ANALYTICS_CAMPAIGNS = ""
+ANALYTICS_PRODUCTS = ""
 AWS_REGION = "us-east-1"
 SES_FROM_EMAIL = "support@waddlewars.io"
 FEEDBACK_TO_EMAIL = "support@waddlewars.io"

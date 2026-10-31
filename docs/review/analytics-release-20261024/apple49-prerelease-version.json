@@ -1,0 +1,30 @@
+{
+  "data": {
+    "type": "preReleaseVersions",
+    "id": "6fa46d58-ede1-4ea5-9a90-cefe0e489d0c",
+    "attributes": {
+      "version": "1.1.0",
+      "platform": "IOS"
+    },
+    "relationships": {
+      "builds": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/relationships/builds",
+          "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/builds"
+        }
+      },
+      "app": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/relationships/app",
+          "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/app"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds/a3d50e6d-636e-41ba-b53e-3de4762b2095/preReleaseVersion"
+  }
+}

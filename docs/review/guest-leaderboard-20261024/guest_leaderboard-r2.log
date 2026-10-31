@@ -1,0 +1,8 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: The member "Environment" shadows a native class.
+          at: GDScript::reload (res://tests/guest_leaderboard_test.gd:3)
+ERROR: Failed to load script "res://tests/guest_leaderboard_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":1753,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":1753,"phase":"disabled_non_web"}

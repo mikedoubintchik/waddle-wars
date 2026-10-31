@@ -1,5 +1,5 @@
 extends Node
-## Real visual facade + perspective projection; no raster/performance claim.
+## Real visual facade and catch clock; browser captures verify final composition.
 class GameFixture:
 	extends RunnerGame
 	func _ready() -> void: pass
@@ -44,10 +44,14 @@ func _ready() -> void:
 			var rng_start := game._rng.state
 			game._dead = true
 			game._pending_results = {"score":1460}
+			var visual_start := game.player._visual.position
+			var carry_positions: Array[Vector3] = []
 			for frame: int in 36:
 				game.player.tick(0.05,15.0)
 				game._settle_camera(0.05)
 				game._advance_catch(0.05)
+				if frame in [11,23,35]:
+					carry_positions.append(game.player._visual.position)
 			var tag := str(shape) + (" reduced" if reduced else " normal")
 			_check(game.player.state == RunnerPlayer.State.DEAD and not game.player._input_enabled
 				and game.player.hits_left == 0 and game.player.distance == 245.0, "dead authority " + tag)
@@ -55,94 +59,104 @@ func _ready() -> void:
 				and game.player._shape.transform.is_equal_approx(shape_start), "collision/root unchanged " + tag)
 			_check(game._rng.state == rng_start and is_equal_approx(game._catch_elapsed,1.8)
 				and not game._pending_results.is_empty(), "timing/RNG/result boundary " + tag)
-			_check(game.player._visual.visible and game.player._visual.pose == PenguinVisual.Pose.SLIDE,
-				"real prone visual visible " + tag)
+			_check(game.player._visual.visible and game.player._visual.pose == PenguinVisual.Pose.AIR,
+				"real upright lifted visual visible " + tag)
+			_check(game.player._visual.is_reviewed_runner_visible()
+				and not game.player._visual.reviewed_runner_snapshot().front_fallback,
+				"catch keeps Emperor instead of legacy front fallback " + tag)
+			_check(is_zero_approx(game.chaser.gap), "contact reads zero metres at1.8s " + tag)
 			if reduced:
 				_check(game.camera.transform.is_equal_approx(camera_start) and game.camera.fov == 74.0,
 					"reduced camera fixed " + tag)
-				_check(game.player._visual.rotation.is_zero_approx(), "reduced no turn/tip " + tag)
+				_check(game.player._visual.rotation.is_zero_approx()
+					and game.player._visual.position.is_equal_approx(visual_start),
+					"reduced no turn, tip or carried translation " + tag)
 			else:
-				var forward := -game.player._visual.global_basis.z
-				var portrait := shape.y >= shape.x
-				_check(forward.dot(Vector3.FORWARD if portrait else Vector3.BACK) > 0.99,
-					"orientation matches approved catch reference " + tag)
-				if not portrait:
-					var face_forward := -game.player._visual._head_anchor.global_basis.z.normalized()
-					var to_camera := (game.camera.global_position - game.player._visual._head_anchor.global_position).normalized()
-					_check(face_forward.dot(to_camera) > 0.995
-						and game.player._visual._hat_anchor.get_child_count() > 0,
-						"equipped desktop catch face aims at actual elevated camera, not horizon " + tag)
-				var rect := _projected_bounds(game.player._visual,game.camera)
-				var height := rect.size.y / shape.y
-				var center := rect.get_center().y / shape.y
-				print("[catch-pose] projection ",JSON.stringify({"shape":str(shape),"rect":str(rect),"height_fraction":height,"center_y_fraction":center}))
-				_check(height >= (0.10 if portrait else 0.14) and height <= (0.15 if portrait else 0.21)
-					and center >= 0.66 and center <= 0.76,
-					"face/body readable below title above gauge " + tag)
-				_check(Rect2(Vector2.ZERO,Vector2(shape)).encloses(rect), "whole hero in viewport " + tag)
-				var coverage := _snow_coverage(game.chaser._catch_snow,rect)
-				print("[catch-pose] snow coverage ",JSON.stringify({"shape":str(shape),"mean_alpha":coverage.x,"opaque_fraction":coverage.y}))
-				_check(coverage.x < 0.08 and coverage.y < 0.12,
-					"authored powder keeps hero readable at1.8s " + tag)
+				_check(carry_positions[0].y > visual_start.y + 0.5
+					and carry_positions[1].y > visual_start.y + 1.2
+					and carry_positions[2].y > visual_start.y + 1.0,
+					"snow visibly lifts equipped model and holds it above ground " + tag)
+				_check(carry_positions[2].z > visual_start.z - 1.5,
+					"lift remains near camera instead of disappearing down-course " + tag)
+
+				_check(absf(game.player._visual.rotation.y) < 0.01,
+					"catch keeps approved rear model without old front rig " + tag)
 			var surround := game.chaser._catch_surround
 			_check(surround.texture == RunnerHUDArt.catch_surround(shape.y > shape.x)
 				and surround.modulate.a > 0.95, "orientation-specific curling snow surrounds catch " + tag)
-			if not reduced:
-				var body_rect := _projected_bounds(game.player._visual,game.camera)
-				var wrap_coverage := _snow_coverage(surround,body_rect)
-				print("[catch-pose] surround coverage ",str(wrap_coverage)," ",tag)
-				if shape.y > shape.x:
-					var upper_coverage := _snow_coverage(surround,Rect2(body_rect.position,
-						Vector2(body_rect.size.x,body_rect.size.y * 0.5)))
-					_check(wrap_coverage.y > 0.15 and wrap_coverage.y < 0.40
-						and upper_coverage.x < 0.08 and upper_coverage.y < 0.12,
-						"portrait snow reaches feet while head and most body remain readable " + tag)
-				else:
-					_check(wrap_coverage.x < 0.08 and wrap_coverage.y < 0.12,
-						"desktop curling snow aperture leaves face visible " + tag)
-			else:
-				var fixed_position := surround.position
-				game.chaser.present_overrun(0.85)
+			var fixed_position := surround.position
+			for frame: int in 10:
+				game._advance_catch(0.05)
+			_check(not game._pending_results.is_empty() and is_equal_approx(game._catch_elapsed,2.3),
+				"results wait through the full snow hold " + tag)
+			_check(is_equal_approx(game.chaser._catch_mist.color.a,1.0)
+				and is_zero_approx(game.chaser._catch_illustration.modulate.a),
+				"opaque full-screen powder precedes static caught art " + tag)
+			if reduced:
 				_check(surround.position.is_equal_approx(fixed_position),
 					"reduced curling snow dissolves in a fixed position " + tag)
+			for frame: int in 3:
+				game._advance_catch(0.05)
+			_check(game._pending_results.is_empty() and is_equal_approx(game._catch_elapsed,RunnerGame.CATCH_TIME)
+				and game.player.transform.is_equal_approx(root_start)
+				and game.player.distance == 245.0, "results follow catch without gameplay drift " + tag)
 			game.chaser.reset()
 			_check(is_zero_approx(surround.modulate.a) and not game.chaser._catch_canvas.visible,
 				"retry clears curling snow " + tag)
 			viewport.queue_free()
 			await get_tree().process_frame
+	await _test_shoulder_weather(access)
 	access["reduced_flashing"] = original
 	print("[catch-pose] %d/%d passed" % [passed,passed+failed])
 	get_tree().quit(1 if failed else 0)
 
-func _projected_bounds(visual: Node3D,camera: Camera3D) -> Rect2:
-	var points := PackedVector2Array()
-	for node: Node in visual.find_children("*","MeshInstance3D",true,false):
-		var mesh := node as MeshInstance3D
-		if mesh.mesh == null or not mesh.is_visible_in_tree(): continue
-		var bounds := mesh.mesh.get_aabb()
-		for corner: int in 8:
-			points.append(camera.unproject_position(mesh.global_transform * bounds.get_endpoint(corner)))
-	if points.is_empty(): return Rect2()
-	var rect := Rect2(points[0],Vector2.ZERO)
-	for point: Vector2 in points: rect = rect.expand(point)
-	return rect
-## Sample the real authored alpha at the real projected body, rather than a
-## nominal crest constant: irregular painted plumes can extend above that line.
-func _snow_coverage(snow: TextureRect, body: Rect2) -> Vector2:
-	var pixels := snow.texture.get_image()
-	var alpha_sum := 0.0
-	var opaque := 0
-	var samples := 0
-	for x: int in range(int(body.position.x),int(body.end.x),4):
-		for y: int in range(int(body.position.y),int(body.end.y),4):
-			var uv := (Vector2(x,y) - snow.position) / snow.size
-			var alpha := 0.0
-			if Rect2(Vector2.ZERO,Vector2.ONE).has_point(uv):
-				alpha = pixels.get_pixel(int(uv.x*pixels.get_width()),int(uv.y*pixels.get_height())).a * snow.modulate.a
-			alpha_sum += alpha
-			if alpha > 0.3: opaque += 1
-			samples += 1
-	return Vector2(alpha_sum / maxf(samples,1.0),float(opaque) / maxf(samples,1.0))
+func _test_shoulder_weather(access: Dictionary) -> void:
+	var display: Dictionary = SettingsManager.settings.get("display", {})
+	var old_quality: Variant = display.get("particle_quality", "high")
+	display["particle_quality"] = "high"
+	var game := GameFixture.new()
+	add_child(game)
+	game.player = RunnerPlayer.new()
+	game.add_child(game.player)
+	game.player.position = Vector3(2.5, 0.0, -245.0)
+	game._add_weather()
+	var drift := game._spindrift.process_material as ParticleProcessMaterial
+	var points := drift.emission_point_texture.get_image()
+	var normals := drift.emission_normal_texture.get_image()
+	var shoulders := true
+	for i: int in 32:
+		var point := points.get_pixel(i, 0)
+		var normal := normals.get_pixel(i, 0)
+		shoulders = shoulders and absf(point.r) > RunnerConfig.DECK_HALF_WIDTH \
+			and point.r * normal.r > 0.0
+	_check(shoulders, "all spindrift emission points outside deck and directed outward")
+	_check(game._near_snow.amount == 54 and game._spindrift.amount == 46,
+		"weather retains original high-quality particle budgets")
+	access["reduced_flashing"] = false
+	game._presentation_time = 0.0
+	game._update_follow_fx(1.0)
+	var quiet_strength := game._spindrift.amount_ratio
+	game._presentation_time = PI / 1.5
+	game._update_follow_fx(1.0)
+	_check(game._spindrift.amount_ratio > quiet_strength,
+		"shoulder gust increases gently with presentation clock")
+	_check(is_zero_approx(game._spindrift.global_position.x),
+		"lane changes do not drag shoulder emission over playable lanes")
+	access["reduced_flashing"] = true
+	game._update_follow_fx(1.0)
+	var calm_strength := game._spindrift.amount_ratio
+	var flakes := game._near_snow.process_material as ParticleProcessMaterial
+	_check(game._near_snow.amount_ratio < 0.25 and flakes.initial_velocity_max <= 1.0,
+		"Reduced Motion immediately reduces near flakes and speed")
+	game._presentation_time += 4.0
+	game._update_follow_fx(1.0)
+	_check(is_equal_approx(calm_strength, game._spindrift.amount_ratio)
+		and drift.initial_velocity_max <= 2.0,
+		"Reduced Motion keeps shoulder gusts quiet and steady")
+	game.queue_free()
+	await get_tree().process_frame
+	display["particle_quality"] = old_quality
+
 
 func _check(ok: bool,label: String) -> void:
 	if ok: passed += 1

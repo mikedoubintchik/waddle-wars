@@ -5,11 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 import json
 import hashlib
+import re
 import shutil
 import struct
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 import zlib
 import xml.etree.ElementTree as ET
@@ -20,7 +22,8 @@ from build_native import verify_snapshot
 from check_android_artifact import elf_failures, check
 from install_ios_billing import ARTIFACTS, verify_plugin
 from build_web_worker import validate_template, verify_source_variant
-from native_release import sha256
+from native_release import sha256, release_art_exclusion_paths, EXCLUDE_FILTER, ROOT
+from native_release import native_analytics_enabled, verify_native_analytics_binding
 
 
 def elf(alignment: int = 16384, address: int = 0, file_offset: int = 0, relro: bool = False) -> bytes:
@@ -36,6 +39,64 @@ def elf(alignment: int = 16384, address: int = 0, file_offset: int = 0, relro: b
 
 
 class NativeReleaseTests(unittest.TestCase):
+    def test_snapshot_real_independence_and_metadata(self):
+        from native_release import snapshot_file
+        import os
+        with tempfile.TemporaryDirectory() as temp:
+            source, target = Path(temp) / "source", Path(temp) / "target"
+            source.write_bytes(b"original")
+            source.chmod(0o640)
+            os.utime(source, ns=(1700000000000000000, 1700000000000000000))
+            snapshot_file(source, target)
+            self.assertNotEqual(source.stat().st_ino, target.stat().st_ino)
+            self.assertEqual(source.stat().st_mtime_ns, target.stat().st_mtime_ns)
+            self.assertEqual(source.stat().st_mode, target.stat().st_mode)
+            target.write_bytes(b"target edit")
+            self.assertEqual(source.read_bytes(), b"original")
+            source.write_bytes(b"source edit")
+            self.assertEqual(target.read_bytes(), b"target edit")
+
+    @unittest.skipUnless(__import__("sys").platform == "darwin", "Darwin clonefile only")
+    def test_actual_clonefile_mutation_independence(self):
+        from native_release import _clone_snapshot_file
+        with tempfile.TemporaryDirectory() as temp:
+            source, target = Path(temp) / "source", Path(temp) / "target"
+            source.write_bytes(b"original")
+            _clone_snapshot_file(source, target)
+            self.assertNotEqual(source.stat().st_ino, target.stat().st_ino)
+            target.write_bytes(b"target edit")
+            self.assertEqual(source.read_bytes(), b"original")
+            source.write_bytes(b"source edit")
+            self.assertEqual(target.read_bytes(), b"target edit")
+
+    def test_snapshot_clone_fallback(self):
+        from native_release import snapshot_file
+        import errno
+        for error in (errno.EXDEV, errno.ENOTSUP):
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as temp:
+                source, target = Path(temp) / "source", Path(temp) / "target"
+                source.write_bytes(b"exact bytes")
+                with patch("native_release.sys.platform", "darwin"), patch("native_release._clone_snapshot_file", side_effect=OSError(error, "unsupported")) as clone:
+                    snapshot_file(source, target)
+                clone.assert_called_once_with(source, target)
+                self.assertEqual(source.read_bytes(), target.read_bytes())
+                self.assertNotEqual(source.stat().st_ino, target.stat().st_ino)
+
+    def test_snapshot_portable_copy_and_symlinks(self):
+        from native_release import snapshot_file
+        with tempfile.TemporaryDirectory() as temp:
+            source, target = Path(temp) / "source", Path(temp) / "target"
+            source.write_bytes(b"contents")
+            with patch("native_release.sys.platform", "linux"), patch("native_release._clone_snapshot_file") as clone:
+                snapshot_file(source, target)
+                clone.assert_not_called()
+            link = Path(temp) / "link"
+            link.symlink_to(source)
+            with self.assertRaises(ValueError):
+                snapshot_file(link, Path(temp) / "rejected")
+            with self.assertRaises(ValueError):
+                snapshot_file(source, target)
+
     def setUp(self) -> None:
         self.config = read_config()
         # Historical free-offline fixture remains a distinct release contract.
@@ -280,8 +341,43 @@ class NativeReleaseTests(unittest.TestCase):
         self.assertTrue(deletion_observation["public_body_exact_match"])
         self.assertEqual(delta["pages"]["deletion"]["prior_published_sha256"],
                          deletion_observation["source_sha256"])
+        # Preserve the historical account preparation pin; current guest draft
+        # source has its own preparation receipt, not a fabricated publication.
+        self.assertRegex(delta["pages"]["deletion"]["prepared_sha256"], r"^[0-9a-f]{64}$")
+        guest = json.loads(Path(__file__).with_name("native_guest_policy_delta.json").read_text())
         self.assertEqual(hashlib.sha256(deletion_path.read_bytes()).hexdigest(),
-                         delta["pages"]["deletion"]["prepared_sha256"])
+                         guest["pages"]["deletion"]["prepared_sha256"])
+
+    def test_guest_policy_delta_pins_current_source_without_claiming_publication(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        guest = json.loads(Path(__file__).with_name("native_guest_policy_delta.json").read_text())
+        predecessor = root / guest["predecessor_receipt"]
+        self.assertEqual(predecessor, Path(__file__).with_name("native_account_policy_delta.json"))
+        self.assertEqual(hashlib.sha256(predecessor.read_bytes()).hexdigest(), guest["predecessor_receipt_sha256"])
+        account = json.loads(predecessor.read_text())
+        self.assertEqual(guest["state"], "prepared_guest_leaderboard_policy_delta")
+        self.assertIs(guest["publication_verified_at_preparation"], False)
+        self.assertIs(account["publication_verified_at_preparation"], False)
+        for name, filename in (("privacy", "privacy.html"), ("deletion", "delete-data.html")):
+            with self.subTest(page=name):
+                page = guest["pages"][name]
+                self.assertEqual(page["path"], "web/native/" + filename)
+                self.assertEqual(page["url"], "https://waddlewars.io/native/" + filename)
+                self.assertEqual(page["prepared_sha256"], hashlib.sha256((root / page["path"]).read_bytes()).hexdigest())
+                self.assertEqual(page["predecessor_prepared_sha256"], account["pages"][name]["prepared_sha256"])
+                self.assertRegex(account["pages"][name]["prepared_sha256"], r"^[0-9a-f]{64}$")
+        privacy = (root / guest["pages"]["privacy"]["path"]).read_text()
+        deletion = (root / guest["pages"]["deletion"]["path"]).read_text()
+        for text in ("automatic guest score posting on iOS and Android", "participation starts enabled",
+                     "private posting credential stays in app storage",
+                     "Guest identity is separate for production and testing boards",
+                     "Daily Trail results do not post"):
+            self.assertIn(text, privacy)
+        for text in ("turn Leaderboard off in Settings to stop future posts",
+                     "does not erase an existing public score",
+                     "Deleting an account or turning analytics off does not automatically delete a separate guest entry",
+                     "Do not send account tokens or the private guest posting credential"):
+            self.assertIn(text, deletion)
 
     def test_ios_account_policy_describes_sync_and_retention_without_changing_android(self) -> None:
         root = Path(__file__).resolve().parents[2]
@@ -350,7 +446,7 @@ class NativeReleaseTests(unittest.TestCase):
             "Our Workers logging settings do not give us control over every provider-held record",
             "do not promise a fixed retention period or immediate deletion",
             "assistance to the extent it is able and in line with applicable law",
-            "Mobile privacy policy effective October 11, 2026.",
+            "Mobile privacy policy effective October 24, 2026.",
             "We do not sell personal information",
             "A parent or guardian can contact us",
         ):
@@ -507,6 +603,47 @@ console.log('10 local static-host cases passed; no network/R2 writes');
         self.assertNotIn("privacy/file_timestamp_access_reasons=", android)
         self.assertNotIn("privacy/system_boot_time_access_reasons=", android)
 
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_native_analytics_is_source_bound_and_off_by_default(self, _scope) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            source = base / "source"
+            source.mkdir()
+            for index, setting in enumerate(("", "[analytics]\nnative_enabled=false\n", "[analytics]\nnative_enabled=true\n")):
+                settings = source / "project.godot"
+                settings.write_text('[application]\nconfig/name="Waddle Wars"\n' + setting)
+                before = settings.read_bytes()
+                enabled = index == 2
+                candidate = base / str(index)
+                receipt = prepare(source, candidate, self.config, "ios", "1.0.0", 17, "ABCDE12345", None)
+                self.assertIs(receipt["native_analytics_enabled"], enabled)
+                self.assertEqual(receipt["source_files"]["project.godot"], hashlib.sha256(before).hexdigest())
+                self.assertEqual(settings.read_bytes(), before)
+                self.assertIs(native_analytics_enabled(candidate / "project"), enabled)
+                self.assertIs(verify_native_analytics_binding(candidate / "project", receipt), enabled)
+                preset = (candidate / "project/export_presets.cfg").read_text()
+                declarations = [line for line in preset.splitlines() if line.startswith("privacy/collected_data/")]
+                expected = {f"privacy/collected_data/{name}/{field}" for name in (
+                    "product_interaction", "device_id", "performance_data", "other_diagnostic_data")
+                    for field in ("collected=true", "linked_to_user=true", "used_for_tracking=false", "collection_purposes=1")}
+                self.assertEqual(set(declarations), expected if enabled else set())
+                self.assertEqual(len(declarations), 16 if enabled else 0)
+                for line in ("privacy/file_timestamp_access_reasons=2", "privacy/system_boot_time_access_reasons=1", "privacy/tracking_enabled=false"):
+                    self.assertEqual(preset.splitlines().count(line), 1)
+                self.assertNotIn("privacy/collected_data/", export_preset(self.config, "android", "1.0.0", 17, source=source))
+                receipt["native_analytics_enabled"] = not enabled
+                with self.assertRaisesRegex(ValueError, "receipt differs"):
+                    verify_native_analytics_binding(candidate / "project", receipt)
+
+    def test_native_analytics_rejects_ambiguous_settings(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            for setting in ('native_enabled="false"', 'native_enabled=1', 'native_enabled=true\nnative_enabled=false',
+                            'native_enabled.ios=true', '"native_enabled.ios"=true'):
+                (project / "project.godot").write_text('[analytics]\n' + setting + '\n')
+                with self.subTest(setting=setting), self.assertRaises(ValueError):
+                    native_analytics_enabled(project)
+
     def test_free_mvp_disables_native_billing_without_changing_legacy_contract(self) -> None:
         self.assertEqual(launch_edition(self.config), "free_offline_mvp")
         self.assertEqual(launch_edition({}), "commerce")
@@ -528,7 +665,8 @@ console.log('10 local static-host cases passed; no network/R2 writes');
         self.assertIn('custom_features="native_commerce"',
                       export_preset(legacy, "android", "1.0.0", 17))
 
-    def test_mvp_snapshot_omits_only_deferred_sdks_and_preserves_source(self) -> None:
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_mvp_snapshot_omits_only_deferred_sdks_and_preserves_source(self, _scope) -> None:
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
             source = base / "source"
@@ -561,7 +699,8 @@ console.log('10 local static-host cases passed; no network/R2 writes');
                 verify_snapshot(project, receipt)
             self.assertEqual({str(path.relative_to(source)): sha256(path) for path in runtime_files(source)}, original)
 
-    def test_custom_ios_template_is_copied_pinned_and_bound_to_preset(self) -> None:
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_custom_ios_template_is_copied_pinned_and_bound_to_preset(self, _scope) -> None:
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder).resolve()
             source = base / "source"
@@ -605,7 +744,8 @@ console.log('10 local static-host cases passed; no network/R2 writes');
             with self.assertRaises(ValueError):
                 verify_ios_template_binding(candidate, receipt)
 
-    def test_custom_ios_template_rejects_bad_pins_and_non_ios_before_copy(self) -> None:
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_custom_ios_template_rejects_bad_pins_and_non_ios_before_copy(self, _scope) -> None:
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder).resolve()
             source = base / "source"
@@ -646,7 +786,8 @@ console.log('10 local static-host cases passed; no network/R2 writes');
         self.assertIn('window/handheld/orientation=6', after)
         self.assertEqual(after.count("config/version="), 1)
 
-    def test_prepare_isolated_and_source_unchanged(self) -> None:
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_prepare_isolated_and_source_unchanged(self, _scope) -> None:
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
             source = base / "source"
@@ -805,6 +946,203 @@ console.log('10 local static-host cases passed; no network/R2 writes');
             fixture_lock["qa_variants"]["eval_main_thread"]["patch_sha256"] = "0" * 64
             with self.assertRaises(ValueError):
                 verify_source_variant(source, fixture_lock, "eval_main_thread")
+
+
+class NativeReleaseArtScopeTests(unittest.TestCase):
+    """Real scope validation against tiny, independently pinned source trees."""
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory(prefix="ww-native-art-scope-")
+        self.addCleanup(folder.cleanup)
+        self.base = Path(folder.name)
+        self.source = self.base / "source"
+        self.source.mkdir()
+        self.config = read_config()
+        (self.source / "project.godot").write_text('[application]\nconfig/name="Waddle Wars"\n')
+
+    def write_scope_fixture(self) -> dict:
+        # Preserve the reviewed schema/family/path inventory, but use tiny
+        # synthetic media with independent matching hashes. Real guard code is
+        # retained because its exact policy and blocked-path set are validated.
+        # No validator is mocked in this class.
+        scope = json.loads((ROOT / "data/art/release_scope.json").read_text())
+        pins = {}
+        for entry in scope["exclusions"]:
+            path = self.source / entry["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic scoped resource: " + entry["path"])
+            entry["sha256"] = pins[entry["id"]] = sha256(path)
+        for family in {entry["family"] for entry in scope["exclusions"]}:
+            name = f"data/art/fragments/{family}.json"
+            fragment = json.loads((ROOT / name).read_text())
+            for entry in fragment["runtime_assets"]:
+                if entry["id"] in pins:
+                    entry["sha256"] = pins[entry["id"]]
+            target = self.source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(fragment))
+        for guard in scope["guarded_sources"]:
+            path = self.source / guard["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((ROOT / guard["path"]).read_bytes())
+            guard["sha256"] = sha256(path)
+        (self.source / "data/art/release_scope.json").write_text(json.dumps(scope))
+        return scope
+
+    def test_all_saved_and_generated_presets_keep_exact_exclusions(self) -> None:
+        paths = set(release_art_exclusion_paths(ROOT))
+        self.assertEqual(len(paths), 127)
+        saved = re.findall(r"(?m)^exclude_filter=(.*)$", (ROOT / "export_presets.cfg").read_text())
+        self.assertEqual(len(saved), 5)
+        for raw in saved:
+            filters = json.loads(raw).split(",")
+            self.assertTrue(paths <= set(filters))
+            self.assertTrue({"tests/*", "qa_shots/*", "art_src/*"} <= set(filters))
+            self.assertTrue(all(filters.count(path) == 1 for path in paths))
+        self.assertIn("assets/art/courses/*", json.loads(saved[-1]).split(","))
+        for platform in ("android", "ios"):
+            preset = export_preset(self.config, platform, "1.1.0", 47,
+                                   "ABCDE12345" if platform == "ios" else "")
+            filters = set(json.loads(re.search(r"(?m)^exclude_filter=(.*)$", preset)[1]).split(","))
+            self.assertTrue(paths <= filters)
+            self.assertTrue(set(EXCLUDE_FILTER.split(",")) <= filters)
+            self.assertIn("addons/GodotGooglePlayBilling/*", filters)
+
+    def test_prepare_uses_selected_source_not_tool_checkout(self) -> None:
+        scope = self.write_scope_fixture()
+        paths = set(release_art_exclusion_paths(self.source))
+        self.assertNotEqual(scope["exclusions"][0]["sha256"],
+                            sha256(ROOT / scope["exclusions"][0]["path"]))
+        before = {str(path.relative_to(self.source)): sha256(path) for path in runtime_files(self.source)}
+        for platform in ("android", "ios"):
+            destination = self.base / platform
+            receipt = prepare(self.source, destination, self.config, platform, "1.1.0", 47,
+                              "ABCDE12345" if platform == "ios" else "", None)
+            preset = (destination / "project/export_presets.cfg").read_text()
+            filters = set(json.loads(re.search(r"(?m)^exclude_filter=(.*)$", preset)[1]).split(","))
+            self.assertTrue(paths <= filters)
+            self.assertEqual(receipt["source_files"], before)
+            verify_snapshot(destination / "project", receipt)
+        self.assertEqual({str(path.relative_to(self.source)): sha256(path) for path in runtime_files(self.source)}, before)
+
+    def test_missing_scope_fails_before_copy_even_with_valid_tool_checkout(self) -> None:
+        destination = self.base / "candidate"
+        with self.assertRaisesRegex(ValueError, "Invalid or missing release art scope:.*release_scope.json"):
+            prepare(self.source, destination, self.config, "android", "1.1.0", 47, "", None)
+        self.assertFalse(destination.exists())
+
+    def test_stale_and_missing_scoped_media_fail_before_copy(self) -> None:
+        scope = self.write_scope_fixture()
+        asset = self.source / scope["exclusions"][0]["path"]
+        asset.write_text("changed after reviewed hash")
+        destination = self.base / "candidate"
+        with self.assertRaisesRegex(ValueError, "hash/path mismatch"):
+            prepare(self.source, destination, self.config, "android", "1.1.0", 47, "", None)
+        self.assertFalse(destination.exists())
+        asset.unlink()
+        with self.assertRaisesRegex(ValueError, "Invalid or missing release art scope:.*" + re.escape(asset.name)):
+            prepare(self.source, destination, self.config, "android", "1.1.0", 47, "", None)
+        self.assertFalse(destination.exists())
+
+    def test_unknown_scope_and_stale_dependency_guard_rejected(self) -> None:
+        scope = self.write_scope_fixture()
+        document = self.source / "data/art/release_scope.json"
+        scope["exclusions"].append({"id": "unknown", "path": "assets/unknown.png"})
+        document.write_text(json.dumps(scope))
+        with self.assertRaisesRegex(ValueError, "exactly"):
+            export_preset(self.config, "android", "1.1.0", 47, source=self.source)
+        scope["exclusions"].pop()
+        document.write_text(json.dumps(scope))
+        (self.source / scope["guarded_sources"][0]["path"]).write_text("changed guard")
+        with self.assertRaisesRegex(ValueError, "dependency guard changed"):
+            export_preset(self.config, "android", "1.1.0", 47, source=self.source)
+
+
+
+class LeaderboardChannelTests(unittest.TestCase):
+    def setUp(self):
+        import native_release as native
+        self.native = native
+        self.temp = tempfile.TemporaryDirectory(prefix="ww-release-channel-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source = self.root / "source"
+        (self.source / "scripts/utilities").mkdir(parents=True)
+        (self.source / "project.godot").write_text('[application]\nconfig/name="Waddle Wars"\n[leaderboard]\nenvironment="staging"\n')
+        (self.source / "scripts/utilities/game_config.gd").write_text('const BUILD_ID: String = "dev"\n')
+
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_prepare_staging_default_and_explicit_production_are_separate_frozen_artifacts(self, _scope):
+        original = (self.source / "project.godot").read_bytes()
+        config = self.native.read_config()
+        receipts = []
+        for number, environment in [(50, "staging"), (51, "production")]:
+            candidate = self.root / environment
+            kwargs = {} if environment == "staging" else {"leaderboard_environment": environment}
+            receipt = self.native.prepare(self.source, candidate, config, "android", "1.1.0", number, "", None, **kwargs)
+            self.assertEqual(receipt["leaderboard_environment"], environment)
+            self.assertEqual(self.native.verify_leaderboard_environment_binding(candidate / "project", receipt, expected=environment), environment)
+            verify_snapshot(candidate / "project", receipt)
+            self.assertIn("-" + environment + "-", (candidate / "project/scripts/utilities/game_config.gd").read_text())
+            receipts.append(receipt)
+        self.assertEqual((self.source / "project.godot").read_bytes(), original)
+        self.assertEqual(receipts[0]["source_sha256"], receipts[1]["source_sha256"])
+        self.assertNotEqual(receipts[0]["prepared_files"]["project.godot"], receipts[1]["prepared_files"]["project.godot"])
+        receipts[1]["leaderboard_environment"] = "staging"
+        with self.assertRaisesRegex(ValueError, "channel differs"):
+            self.native.verify_leaderboard_environment_binding(self.root / "production/project", receipts[1])
+
+    def test_distribution_role_rejects_cross_channel_promotion_and_unknown_history(self):
+        for env, role in [("staging", "internal_testing"), ("production", "public_release")]:
+            receipt = self.native.leaderboard_release_fields(env)
+            self.assertEqual(self.native.verify_leaderboard_distribution(receipt, role), env)
+            other = "public_release" if role == "internal_testing" else "internal_testing"
+            with self.assertRaisesRegex(ValueError, "channel promotion refused"):
+                self.native.verify_leaderboard_distribution(receipt, other)
+        with self.assertRaises(ValueError):
+            self.native.verify_leaderboard_distribution({}, "public_release")
+        with self.assertRaises(ValueError):
+            self.native.verify_leaderboard_distribution(self.native.leaderboard_release_fields("staging"), "guessed-store-track")
+
+    def test_production_artifact_can_be_tested_then_promoted_unchanged(self):
+        candidate = self.native.leaderboard_release_fields("production")
+        frozen = json.dumps(candidate, sort_keys=True)
+        self.assertEqual(self.native.verify_leaderboard_distribution(
+            candidate, "internal_testing", test_production_candidate=True), "production")
+        self.assertEqual(self.native.verify_leaderboard_distribution(candidate, "public_release"), "production")
+        self.assertEqual(json.dumps(candidate, sort_keys=True), frozen)
+        with self.assertRaisesRegex(ValueError, "channel promotion refused"):
+            self.native.verify_leaderboard_distribution(
+                self.native.leaderboard_release_fields("staging"), "public_release",
+                test_production_candidate=True)
+
+    def test_duplicate_feature_override_and_nonliteral_channels_are_rejected(self):
+        for setting in ['environment="staging"\nenvironment="production"', 'environment.ios="production"',
+                        'environment=true', 'environment="preview"']:
+            with self.subTest(setting=setting):
+                (self.source / "project.godot").write_text('[leaderboard]\n' + setting + '\n')
+                with self.assertRaises(ValueError):
+                    self.native.stamp_leaderboard_environment(self.source, "production")
+
+    def test_historical_receipt_not_silently_reclassified(self):
+        (self.source / "project.godot").write_text('[application]\nconfig/name="Waddle Wars"\n')
+        self.assertIsNone(self.native.verify_leaderboard_environment_binding(self.source, {}))
+        with self.assertRaises(ValueError):
+            self.native.verify_leaderboard_environment_binding(self.source, {}, expected="production")
+        self.native.stamp_leaderboard_environment(self.source, "staging")
+        with self.assertRaises(ValueError):
+            self.native.verify_leaderboard_environment_binding(self.source, {})
+
+    def test_receipt_role_and_request_must_match_project(self):
+        receipt = self.native.leaderboard_release_fields("staging")
+        with self.assertRaises(ValueError):
+            self.native.verify_leaderboard_environment_binding(self.source, receipt, expected="production")
+        for key, value in [("leaderboard_distribution_role", "public_release"),
+                           ("leaderboard_channel_policy", "unknown")]:
+            with self.subTest(key=key):
+                changed = {**receipt, key: value}
+                with self.assertRaises(ValueError):
+                    self.native.verify_leaderboard_environment_binding(self.source, changed)
 
 
 if __name__ == "__main__":

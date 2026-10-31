@@ -1,0 +1,45 @@
+{
+  "state": "read_only_diagnosis_complete",
+  "observed_utc": "2026-10-25T03:19:50.771974+00:00",
+  "shared_board": {
+    "api": "https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev",
+    "database": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+    "separation": "scores keyeduser/mode/course; no releasechannel/environment column orscorepayloadfield",
+    "native49_and_web": "sameendpoint",
+    "native_platforms": "native accounts/sign-in permitted on iOS only; Android46production/49internal accountsdisabled"
+  },
+  "participation_rules": [
+    "Authenticatedaccount needed for scorePOST",
+    "Only completed ordinaryWaddleRun auto-posts; DailyTrail excluded",
+    "Guesthistoricalbest needs explicit Postlocalbest aftersignin; signin alone doesnotbackfill",
+    "Android currentnative editions cannotpost"
+  ],
+  "live_observation": {
+    "ranked_accounts": 3,
+    "score_rows": 3,
+    "public_api_rows": 3,
+    "all_boards": "runner/runner only",
+    "people_identity": "Not established; accountcount isnotdistincthumancount",
+    "failures": "No historical rejected-submission logs inspected; do notclaimnorejections"
+  },
+  "account_identity_split": {
+    "web": "Publishedroot usespk_test/devClerk instance stunning-hen-13.clerk.accounts.dev",
+    "native_ios": "Productionclerk.waddlewars.io",
+    "impact": "Sameperson canholdseparateaccounts acrossweb/native; noautomergeclaim"
+  },
+  "evidence": [
+    "live-aggregate-readback.json",
+    "public-api-summary.json",
+    "live-auth-issuer.json",
+    "apple-live-build.json"
+  ],
+  "source_locations": {
+    "post_gate": "scripts/network/leaderboard_client.gd:424",
+    "completed_run": "scripts/network/leaderboard_client.gd:501",
+    "daily_exclusion": "scripts/runner/runner_game.gd:1207",
+    "android_gate": "scripts/utilities/game_config.gd:89",
+    "public_query": "leaderboard/src/worker.js:117"
+  },
+  "mutations": "No runtime/backend/store/datawrites; no syntheticproduction scores",
+  "recommendation_pending_owner_scope": "EnableAndroidparticipation +clearoptionalguestJoinleaderboard flow; sharedidentitymigrationneedsseparateboundeddesign preservingprogress"
+}

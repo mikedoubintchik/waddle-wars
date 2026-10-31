@@ -1,0 +1,47 @@
+{
+  "kind": "androidpublisher#tracksListResponse",
+  "tracks": [
+    {
+      "track": "production",
+      "releases": [
+        {
+          "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+          "versionCodes": [
+            "46"
+          ],
+          "releaseNotes": [
+            {
+              "language": "en-US",
+              "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+            }
+          ],
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "track": "beta"
+    },
+    {
+      "track": "alpha"
+    },
+    {
+      "track": "internal",
+      "releases": [
+        {
+          "name": "1.1.0 (47) First-run and challenge update",
+          "versionCodes": [
+            "47"
+          ],
+          "releaseNotes": [
+            {
+              "language": "en-US",
+              "text": "Clearer controls and first-run guidance, more meaningful challenge goals, improved avalanche visibility, fish, and results presentation."
+            }
+          ],
+          "status": "completed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1882 @@
+{
+  "assignment": "WW-20261023-FINAL-VISUAL-MENU",
+  "revision": "r3-final",
+  "updated_at": "2026-10-23T19:58:51.953542+00:00",
+  "status": "accepted; requested85view menu review complete",
+  "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+  "method": "Read-only native-size original image review; all32unique desktop images inspected,9additional desktop views accepted only through exact SHA256 identity. Mobile original review and23byte-identical carry-forward checks retained. No image modification, browser, engine or capture actions.",
+  "reviewed_count": 85,
+  "accepted_count": 85,
+  "defects": [],
+  "reviewed": [
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/missions.jpg",
+      "sha256": "a8119112df785ebba37b4eff5d5f830b12cc5f88a1f8b54efcba8eda55cf09fb",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/missions.json",
+      "sidecar_sha256": "04a0763b5515c0c57dbba2bb356b1eaf182e5f299d9c31982c46450bf728db79",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:45:55.405Z",
+      "verdict": "accept",
+      "observations": "All three goals, scope/count lines, board reward and Run action visible. Reward keeps two complete lines on opaque cream; no painted-rim collision.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "a768c82b1470f759590b8bbf10288a52552c1c458359f64b4ba71e761315731f",
+        "capture_utc": "2026-10-23T19:31:23.062Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/achievements.jpg",
+      "sha256": "8380666ebcda7875d336024c8c30627c7f386b57d856e23ab076deba1bad14e2",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/achievements.json",
+      "sidecar_sha256": "85da41ba5bbc7f4b405b9328deceaede06b2228d093f6c79e2ed5fe4741cd078",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:03.675Z",
+      "verdict": "accept",
+      "observations": "Selected title/objective/progress have clear readable hierarchy; badge and gift leave text width. Full selected cream detail and next-tier line visible. Initial Fish Finder state only.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "756c0af1a75f913bf496d2c680a96b4b3ed6ed0c37c63e3f23e4b3fadbdfeaa7",
+        "capture_utc": "2026-10-23T19:32:47.087Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/cosmetic_shop.jpg",
+      "sha256": "6dabc9c430bdc728764323c0adc9dd8723ca44b58970e0f159aeb87a40c8824e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/cosmetic_shop.json",
+      "sidecar_sha256": "eeddfc734e0fb401ae6bfe90f0d906d8e2bb7ae85ded84fc4469e3a3205107b9",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:45:58.173Z",
+      "verdict": "accept",
+      "observations": "Bundle contents and fish balance now match rounded support type; names and action fully enclosed. Content hierarchy remains distinct from decorative hero.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "077e4dc32c75da3e0e3e818e07f75fb4654b084f3ba6ebfe4a7b8b412e1c008b",
+        "capture_utc": "2026-10-23T19:32:49.171Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/leaderboard.jpg",
+      "sha256": "e5e1906b1880276af8be39c2ab4084eb37b40642ccd4195aba212fe5d2f59d10",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/leaderboard.json",
+      "sidecar_sha256": "0766540440606b66d0679deccceb6f0be15bb6b803e396f235da31368d312fcb",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:06.213Z",
+      "verdict": "accept",
+      "observations": "Recovery status readable on opaque cream, separated from coral action and retry/refresh controls; complete local-best card.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "4648de763623ba960bdba7ae9968b0eb887dd5bc3ac7418df7b2fb3821df9771",
+        "capture_utc": "2026-10-23T19:32:51.618Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/account.jpg",
+      "sha256": "445370d7b701b726f70525c52c47a2f3741c3477790d24e6166f3a48a9e1d4ff",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/account.json",
+      "sidecar_sha256": "ad053cbebbffc8fe89ea3f350f6f591b5fa5d895d33cc154906863e57145c432",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:00.798Z",
+      "verdict": "accept",
+      "observations": "Approved collectible fish, values and captions remain grouped in journal columns. Profile/actions and privacy controls fit.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "eae877af60f90e84e178d87d550dc522e7822645525f07745bce5e839276018b",
+        "capture_utc": "2026-10-23T19:32:53.619Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize.jpg",
+      "sha256": "b9b0c7d3603c268b12605ea51e01266353d1f34a82c6de460a9f17fabf6b09d9",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize.json",
+      "sidecar_sha256": "e7e91ab627df30cf2b2803ba0b83a341ba8fe4689d6880b8bb84158e0b3fc9e1",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:25.284Z",
+      "verdict": "accept",
+      "observations": "Empty saving strip uses readable game type with real cream inset; category rail/gallery/footer fit.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "5f8e178b414de6ec32039756f9ab06e2f3932619f94985001dfd366d0f4262a0",
+        "capture_utc": "2026-10-23T19:33:42.342Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_trails.jpg",
+      "sha256": "99fe1333236cde4dd75e66e67f238dc7f81800d1e446816e36946001a19b1a41",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_trails.json",
+      "sidecar_sha256": "f8b482c95c904c6d4e4c0867a9892dd7370bc8fa5e04eefe175c6f9de8f6e71d",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:26.408Z",
+      "verdict": "accept",
+      "observations": "Empty saving strip and selected Trails category remain clear; no item preview overflow.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "7400d69d5b835b470013de18e6870e2147d0e1a22dd30b870ceef2d509256f4a",
+        "capture_utc": "2026-10-23T19:33:43.417Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_insufficient.jpg",
+      "sha256": "63db07d449784f63e3c23e4793743756a84e9135007850f5140181dac4e51a4d",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/customize_insufficient.json",
+      "sidecar_sha256": "91651c10eb03e7f1e1593387f4c245dae6714c83d73291edfa745f8fa15e4541",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:27.539Z",
+      "verdict": "accept",
+      "observations": "Complete goal prompt and Save For action share cream strip without collision; cost and preview remain clear.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "70179d6f98abfb259f6da65101360e1bc96b558280fc80b39a830abef66b1dd1",
+        "capture_utc": "2026-10-23T19:33:44.520Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_body.jpg",
+      "sha256": "b9b0c7d3603c268b12605ea51e01266353d1f34a82c6de460a9f17fabf6b09d9",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_body.json",
+      "sidecar_sha256": "bf8ed3ba1c3ccb47998341751a34a4db3d634058638107205015feb93ed0fcb0",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:28.679Z",
+      "verdict": "accept",
+      "observations": "Body category, empty saving prompt and carousel remain enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "ad9f1fd01b8cf6a0a5e81121a158b2cd158cf0a77a17215bcb103f2348624017",
+        "capture_utc": "2026-10-23T19:33:45.755Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_classic.jpg",
+      "sha256": "b9b0c7d3603c268b12605ea51e01266353d1f34a82c6de460a9f17fabf6b09d9",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_classic.json",
+      "sidecar_sha256": "49987be9db033b2a5bd8e62f035e621376f406255dd90d11780b421fa49a5e98",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:29.801Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "51beef90fd880bdefcd3ee198af746a648851727637e0dc07aa7a990fca1843c",
+        "capture_utc": "2026-10-23T19:33:46.798Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_adelie.jpg",
+      "sha256": "c08a07a166fbdff1e117c5514770155a2773d62f8542732fd0a031a84ab18ac3",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_adelie.json",
+      "sidecar_sha256": "31855ae7c8fc42c5956fb455f7514ff5bb175706f20d6721d26405df63500f87",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:31.152Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "1823ad4b9289dbae3072629c002ca60a21eb544c14b02045d1105095ffba84f5",
+        "capture_utc": "2026-10-23T19:33:48.111Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_gentoo.jpg",
+      "sha256": "879d7290d2f9a04ed8bc0fba1e5956d2ba82364a3ffa0b8817d720d2d2b41fc0",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_gentoo.json",
+      "sidecar_sha256": "974b3dc42f139195fa53f3020e7ec5489ba809656d43ac2a932caa6f4f4e7632",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:32.516Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "d40fb0a5f078c46ef5023c3b46d4ced254175d5f674ae1a91c9ec91cccf54f7e",
+        "capture_utc": "2026-10-23T19:33:49.528Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_chinstrap.jpg",
+      "sha256": "63db07d449784f63e3c23e4793743756a84e9135007850f5140181dac4e51a4d",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_chinstrap.json",
+      "sidecar_sha256": "ef581e6328052e8d03250e678894b2f9c44334908a625618b5ab781289018630",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:33.634Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "4eaf4eeb9ba0e2123182cc0cc2a47f987be2d7d7d5b5b6fd8b7de6e6738ee567",
+        "capture_utc": "2026-10-23T19:33:50.625Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_snowy.jpg",
+      "sha256": "3576896ad08d113e331cf567d1b52da27d01fec4becb277e469dc31512fb6efa",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_snowy.json",
+      "sidecar_sha256": "cf734765475b3fd73bc59a244d06ac9b1ad4b7d369bb544eed4f47b457e052e3",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:35.000Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "7e9b43e10222dd1ff44f36294829c8438233fb12c3323995d485c5169a83977b",
+        "capture_utc": "2026-10-23T19:33:51.818Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_midnight.jpg",
+      "sha256": "2807a86fb1d6e92037173dc2eab64927a63ca4f406cf2485a72be485c547767e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_midnight.json",
+      "sidecar_sha256": "e264671bad02c9987e59a3d05a0c39118d020299bb9168e36a0075c424f752bf",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:36.371Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "84c97bd43d5baea2792c848d3f7f1e1672d1b75f390b24c16dfb2aabe5080df1",
+        "capture_utc": "2026-10-23T19:33:53.290Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "482b0395ef59156f0fab0e7b39d0592043e1082ff3e18f30a5def1aa587473c9",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_rockhopper.json",
+      "sidecar_sha256": "6d89e7fb9555abba48900d0298da5efb63a25fc139579e4228ea7be36be544c7",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:56.674Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "642c231f93e553b5278371f764def60237f355e8fdf9b2264fdca0330de8b93b",
+        "capture_utc": "2026-10-23T19:33:54.493Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "488b9175b42fc3df4fc699bea39e3b42b94ab459a001d0e2ac40c26cfc1480c4",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_body_macaroni.json",
+      "sidecar_sha256": "45ddd4184b8b64b1be32c3fbf8ce28694e3caccd033c938d6d9fc8fa4d9dc54e",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:58.050Z",
+      "verdict": "accept",
+      "observations": "Named body artwork visually inspected; title/cost or Equip state, cream saving prompt, Save For when present, category rail and footer remain fully legible and enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "a238f646568617379533131020f32f01ae65442270de9618201a36bf0eceee56",
+        "capture_utc": "2026-10-23T19:33:55.610Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "c4536e9e0bc73dd765b4b44d76dd0351a415af6f2bde62c64683c59f7c161111",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_hat.json",
+      "sidecar_sha256": "0554ab3d40b8792617167f0898329136eb260a3c763f28c7b2aaa4a1029ed3f9",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:59.272Z",
+      "verdict": "accept",
+      "observations": "Hat category, empty saving prompt and carousel remain enclosed.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "e64a67f9f9767e829841868a284ded99d9579097d5a1d839211c00b088272a8d",
+        "capture_utc": "2026-10-23T19:33:56.669Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "c4536e9e0bc73dd765b4b44d76dd0351a415af6f2bde62c64683c59f7c161111",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_none.json",
+      "sidecar_sha256": "bb6c85348f404596bb1f0944ad2396a2df0c0f1a63ef592a993bd5ba591b6551",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:00.419Z",
+      "verdict": "accept",
+      "observations": "No Hats state keeps empty goal prompt, selected tile and footer clear.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "b4cc5de2a6491b1cba857db81d905a4316d9310a48f34a3740207cba97ab6179",
+        "capture_utc": "2026-10-23T19:33:57.743Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "10e172a554c6ec5fdf8549106448bbb9480f85eaff6809e41e81118f4cbdc777",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_beanie.json",
+      "sidecar_sha256": "a2b29eb2456fd6b75c896700d723c731718b018cef418aa04baf2ae847f1e7c2",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:01.587Z",
+      "verdict": "accept",
+      "observations": "Beanie preview,350-fish need, goal prompt and Save For control clear; art unchanged.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "cdb6eee144c97b6315c4365450aadd9ebccdfb63aad431f086b7397eb2587655",
+        "capture_utc": "2026-10-23T19:33:58.865Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/main_menu.jpg",
+      "sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/main_menu.json",
+      "sidecar_sha256": "b4a8890f1d8f1954be8ac9ab66ae4a486d82f6d41703bd848202e2617da99046",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:45:52.153Z",
+      "verdict": "accept",
+      "observations": "Daily Trail type/action, primary Run action and bottom navigation visible; accepted composition retained.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "e809961ee5dc994ea0d25e71e99291f1450e1c0f9456b9e944d7752a693a256d",
+        "capture_utc": "2026-10-23T19:33:36.095Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/base_camp.jpg",
+      "sha256": "4071fd1eec9a2ebd59037343adf2789a19f1261df374d95c524ba0ee4f2af3eb",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/base_camp.json",
+      "sidecar_sha256": "bf91cd2033596f6c33c047833c289d04cd50095144850c190e65d33a9ac40496",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:45:53.900Z",
+      "verdict": "accept",
+      "observations": "Profile and six navigation rows remain fully visible and readable on cream.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "622fe5d24eda01b0415aa42ceb5641d7d0e506079d232ad2acf380e09675bced",
+        "capture_utc": "2026-10-23T19:33:37.751Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/mode_select.jpg",
+      "sha256": "1b37bcf381c9826b6cef3861792b07df014a2edb8567f03c9dc6fd3ed8e9bc2f",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/mode_select.json",
+      "sidecar_sha256": "786a32c2874f80c70889021273682e6cd781214632f43f926c6bf468b93d626d",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:46:13.320Z",
+      "verdict": "accept",
+      "observations": "Actual route redirects to Home; image accepted as redirect evidence, not an active Mode Select screen.",
+      "prior_acceptance": {
+        "source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+        "sidecar_sha256": "8a042ea5bdeb042e3400db4583e0b717416e3f4e6aafa2e29351bd9bbe81561f",
+        "capture_utc": "2026-10-23T19:33:38.782Z"
+      },
+      "r2_equivalence": "exact JPEG bytes unchanged; final-source sidecar verified"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "c97d63f64c91f2497911f974d35b8a60bfae99b783194b6f3c1242059cd05b3b",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_goggles.json",
+      "sidecar_sha256": "95498754a0b6683b3d6047383e4337164212ea7fcb52e17701a3bed67471c466",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:06.823Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_scarf.jpg",
+      "sha256": "596a439197a09535ecf7af6f9f9b87e932adf730dc89deec7512f10a3afb5bdc",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_scarf.json",
+      "sidecar_sha256": "04efa465468073e1a86a6816bcd64497dfe3da56c5e3f0acebe5a020093b1f50",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:11.590Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_trail.jpg",
+      "sha256": "99fe1333236cde4dd75e66e67f238dc7f81800d1e446816e36946001a19b1a41",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_category_trail.json",
+      "sidecar_sha256": "21a62729b1eddc06be30a2f6b56972ca943f512be6741e0c409b856e2ead96bb",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:19.504Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "07bd8e3174838c856cc6b49fbd17ae4ae2bd813edf9f1b4dc4e326fad7f10cfb",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_aviator.json",
+      "sidecar_sha256": "b74b0b8e6d4ac30106beca72119d203579968defd681477f8df00a4fcf896e03",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:10.346Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "c97d63f64c91f2497911f974d35b8a60bfae99b783194b6f3c1242059cd05b3b",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_none.json",
+      "sidecar_sha256": "267479212e574cdc9c9288d84b70abc5fa3483ecf9a3b54530147a2a9cf6451f",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:07.975Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "339948367493871e4f8db57611785ab60587cea3c23738e3f02f054db5947475",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_goggles_ski.json",
+      "sidecar_sha256": "74c30fde24e9cf69f0a3bb9828d4e32c0689630f03229ee0eede2a2dd0732d1c",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:09.139Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "55681039d9bf6f21b2d48df038e80135f8908f42f631d2c596a3fc9ef7e6b550",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_crown.json",
+      "sidecar_sha256": "0e88cd1f2c09ebea451152b9c9e76ea3b95a7c968e2702b53f848aed97939b51",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:05.685Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "fc0b2eaf274f7c795880c7874385eae65398ca517e064ba3771e6636ea2881ec",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "5221f4f561b5866b5ca68c89ecbecb46b60f8b8f1f9ee926bc158cce8e864943",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:03.100Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "980925170618a75eb88fa38917a394178b80cc5659c3c9cdf1f1650c1e50145a",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_hat_headset.json",
+      "sidecar_sha256": "bae51609d74088154f1c7cd4f466aff32630860a5629d4d7bdad05a4f994ea82",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:04.445Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_bowtie.jpg",
+      "sha256": "9440e9fa74a80b790b667496b8510532aa26587415c224091a40409cf1f29112",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "acbc7a24063b2b10215adeceeb93bb9ae52b4818e3840e74e50a45de0150ab28",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:17.415Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_none.jpg",
+      "sha256": "596a439197a09535ecf7af6f9f9b87e932adf730dc89deec7512f10a3afb5bdc",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_none.json",
+      "sidecar_sha256": "df05655712b37894fe394f1978917e56a3f29ed526e133dc2513fcf177124193",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:12.813Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_rainbow.jpg",
+      "sha256": "568d7cd118006574468b677d6a52e3bfd23981f68eeb2f6a0a522c1e4e1f60bd",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "af9b27506e8f9c42a8b79a819b9183e04fecd564f61762a2484677d87b6c1140",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:15.743Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_red.jpg",
+      "sha256": "2889b7ea271779df305a800cb6df82970109e5ed4d061a69336f7c644f94706d",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_scarf_red.json",
+      "sidecar_sha256": "80004ecc53023ab7056dda06bd61f46aac5d46ccffe905bf76cd67b57a678b3a",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:14.161Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_aurora.jpg",
+      "sha256": "78363b1487cfa594435e01c0df1bff96a86a873b6f723b5a6f6d42aef3bbcd2e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_aurora.json",
+      "sidecar_sha256": "0f43722148ec43c5a42299905ef869c6e0e7a830daf10cb9e961e8808aa6de2d",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:25.356Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_fish.jpg",
+      "sha256": "85313d0e1399d895263c763d3a1a93fd0e11511e165f11aeb67db073f1f7ec93",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_fish.json",
+      "sidecar_sha256": "07abf3b47287d0d3417836dad9542034d2aa58ac93f3b9aa906dce8b8ef548df",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:23.898Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_none.jpg",
+      "sha256": "99fe1333236cde4dd75e66e67f238dc7f81800d1e446816e36946001a19b1a41",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_none.json",
+      "sidecar_sha256": "c1729232ee6543a2a2bc1d823bee882aafbb2e7b4047e76d3733c8ad227fbcbd",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:20.898Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_rainbow.jpg",
+      "sha256": "73d618f69a975b3ce145bbb60abf5e40e35a7ba3d21ce97abc4feeca3dbc0dba",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_rainbow.json",
+      "sidecar_sha256": "621fa4a1d07338671ee0d6878f05286baf333479ee6a9a20b069e1a4c5464d92",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:26.667Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_snowflake.jpg",
+      "sha256": "7851800d02efa07177788eac9fbda453e8e35bce7f2f98f95d2c2f2d19b372ae",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/mobile/equipment_trail_snowflake.json",
+      "sidecar_sha256": "6ad17abdf6ef85ce645e168323120301fe1fe28759dd0d3bb6111617ca4da886",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:22.469Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state visually inspected at native430x932. Preview, name/cost or equipped state, opaque saving strip, category rail, gallery and footer remain enclosed and legible."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/wardrobe_goal_pinned.jpg",
+      "sha256": "a7f3f6319873746017b1b06afa55d64a8900794eec5b1b8feb810146b3538e8c",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/wardrobe_goal_pinned.json",
+      "sidecar_sha256": "5d1a8fe0464df31d9315fce43f4664f31a6a0e990ddc2fabbeaba10661d1ee8c",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:47:27.976Z",
+      "verdict": "accept",
+      "observations": "Saving For This /80 Fish To Go remains complete on two readable lines; Clear Goal has separate inset action space.270wallet/350cost/80remaining fixture differences are truthful, not visual defects."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/wardrobe_goal_elsewhere.jpg",
+      "sha256": "3ff227f19eb46299210553cad239e09bc89ffb8347a314efea56f35928ac6d2b",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/supplemental/mobile/wardrobe_goal_elsewhere.json",
+      "sidecar_sha256": "15268fb5630c5039be13ce3b4ff3e6435903714532d1104c903c59de7db89d46",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        430,
+        932
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:48:41.204Z",
+      "verdict": "accept",
+      "observations": "Saving For Cozy Beanie /80 Fish To Go remains complete and readable with No Hats selected. Named saved goal stays distinct from current preview and fully on cream."
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/missions.jpg",
+      "sha256": "a18cbc43264c567954b697ef7f32d1f3c31c1ee9a135e17ba0982f8503b57d3c",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/missions.json",
+      "sidecar_sha256": "b2afc21f180d5e6c9e094c5f9a772fd7e7b1193ca6303182e854501eea658a1f",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:10.273Z",
+      "verdict": "accept",
+      "observations": "Three complete goal cards including wrapped jump title, two-line reward and Run action fit at1280x720; text stays within opaque card faces. Completion count differs from mobile fixture, not a visual defect.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/missions.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/achievements.jpg",
+      "sha256": "f5e740b8f146b7631b599cf34b86ddf24b6bd800fa37005d406cd1a5c9515fba",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/achievements.json",
+      "sidecar_sha256": "5b41326b18bf048030ba8f98e1c597a8de16f936ef726155eeeeea407a2c8de1",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:20.766Z",
+      "verdict": "accept",
+      "observations": "Guide, first badge row and complete selected Fish Finder detail fit the scroll viewport. Objective/progress legible; explanation and next tier enclosed; lower badge rows intentionally scroll.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/achievements.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/cosmetic_shop.jpg",
+      "sha256": "5eb8eb2992dc462bacc6645a01b68b29755d2d26dba0af70657462fc63747b8e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/cosmetic_shop.json",
+      "sidecar_sha256": "94a3107186cb39fac7faa8f81edb6b2e2fbe88c227a993c438dffd4a581d05ec",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:14.368Z",
+      "verdict": "accept",
+      "observations": "Bundle selector, items, balance/price, View Bundle and account/restore strip fit. Desktop intentionally omits the portrait-only BundleContents line; source confirms contents.visible=_portrait_page.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/cosmetic_shop.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/leaderboard.jpg",
+      "sha256": "5cc6f3e9c40bae072c8e474bb5fd56f84a46393d514f8b038b6a9f016ec09cbf",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/leaderboard.json",
+      "sidecar_sha256": "23265bdbbbadc3ce8214da24fbd8f90607893f73bb5119d1e9edbaedcc0127da",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:24.928Z",
+      "verdict": "accept",
+      "observations": "Cream local-best panel, recovery status and retry/refresh controls remain separated; rounded recovery copy legible against opaque inset.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/leaderboard.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/account.jpg",
+      "sha256": "68b0b950e2c3e7a4ee7fceed6b9f371bc34303fec46994d402fa8ae6b48d012d",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/account.json",
+      "sidecar_sha256": "900ab7bc98131b5c7c695d26c5552f12c0dacb69d1e65680f7e496c9378f5943",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:17.405Z",
+      "verdict": "accept",
+      "observations": "Approved collectible fish/value aligned in journal; profile/action card and privacy controls fully enclosed.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/account.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize.jpg",
+      "sha256": "f6573abb81d0e15e34b08f5b2b6e4377d895731ce362d6f40c2877318b886369",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize.json",
+      "sidecar_sha256": "f0ac6f8293f9102298ad197e861a851d95686526d41c06accabca954cf8f3f3c",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:46.425Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_trails.jpg",
+      "sha256": "162b2cc14ebf6ca9d5b74053b26d3887bbb7bffae141126a34bbb23d92251ac5",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_trails.json",
+      "sidecar_sha256": "e87633082557807169f64eaf0fe700faff6c1e9c5c954cf194d1787b988e9425",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:47.622Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_trails.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_insufficient.jpg",
+      "sha256": "5b45a134f44637332b16e066c4b59b808e1ab8dd8e29962f05d8fa072875e6cb",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_insufficient.json",
+      "sidecar_sha256": "81d118f0841c4221c8b147c1b071069f0434bead38af6c927b7b59966684d3c7",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:49.956Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_insufficient.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_body.jpg",
+      "sha256": "f6573abb81d0e15e34b08f5b2b6e4377d895731ce362d6f40c2877318b886369",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_body.json",
+      "sidecar_sha256": "1d1fd14ddc8b25d05e73623dfca20ceaca20f80443bec36baa36e4c98ae801fc",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:51.075Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_classic.jpg",
+      "sha256": "f6573abb81d0e15e34b08f5b2b6e4377d895731ce362d6f40c2877318b886369",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_classic.json",
+      "sidecar_sha256": "06bf5ecccd9f982fbb2e6ab091113b6617a83fa874069b4d736102b564f79393",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:52.214Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_adelie.jpg",
+      "sha256": "92870ee6e44bb3bfabb1fa2b364ed96bbb78e2f6fa45fbd69ec6e95247450e7c",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_adelie.json",
+      "sidecar_sha256": "b37fcf16991a835ed5314d659a8aa7ce2d36b35288a40ef464a9cd1a162d9d95",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:53.475Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_adelie.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_gentoo.jpg",
+      "sha256": "61834173088ec513724f9a788e60e2a94daebbc48d4d5a0dad30557d2cd9f931",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_gentoo.json",
+      "sidecar_sha256": "a3b8283e1a906faff8921b6d8b50c471fca778795b82722997492eaa0ce82f57",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:54.763Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_gentoo.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_chinstrap.jpg",
+      "sha256": "5b45a134f44637332b16e066c4b59b808e1ab8dd8e29962f05d8fa072875e6cb",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_chinstrap.json",
+      "sidecar_sha256": "f7ad2e1524d4bc2dc3c048b474455bee1a369a5ccc1bf1bdf4e607f8e799d4df",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:55.999Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_insufficient.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_snowy.jpg",
+      "sha256": "e32d1d52a954cac0e7be92d8df73a77c7218b6709f75b954c8ab2b79d4ae79c3",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_snowy.json",
+      "sidecar_sha256": "f3b5757849bbb1f8303b9e0f5833105c537e736c1fbbc8e685f7914717bf7f04",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:22.130Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_snowy.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_midnight.jpg",
+      "sha256": "629aca737ded0af3abbd8173584a7324b9ac6a952b13fef0a65c23917a9b11b3",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_midnight.json",
+      "sidecar_sha256": "c9394f40213db115e85cca6acd5f6c6d8386cfe2f979b9465afb258fb788f0f6",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:23.440Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_midnight.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_rockhopper.jpg",
+      "sha256": "3934f16d5b95ae95bf3ac07b28ef14a660ecbaa81af94abd4f0ebb98b2d1ef62",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_rockhopper.json",
+      "sidecar_sha256": "78bd1dbbe45ce99d414d91dc8a7fe2818112116f79f9fb0744b12845732b5b6b",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:24.666Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_rockhopper.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_macaroni.jpg",
+      "sha256": "d7b208c6738433b34d2a2738d8148719c859f46778987c8dbd3e5b980566548e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_macaroni.json",
+      "sidecar_sha256": "7d15c448629c8f5ad01e7b7308c9d52c332e0ce6cfe224b5cc527c103cc51141",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:25.922Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_body_macaroni.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_hat.jpg",
+      "sha256": "5e0edb39cc5d5abfff6875e7dcbae3ad4b58cccb72fe7a418c4c221fd1e2eb83",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_hat.json",
+      "sidecar_sha256": "55e786932ddbcfcd1a90cf3d96e3100598d9a42180db11a2b69daad6a32e81eb",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:27.117Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_hat.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_none.jpg",
+      "sha256": "5e0edb39cc5d5abfff6875e7dcbae3ad4b58cccb72fe7a418c4c221fd1e2eb83",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_none.json",
+      "sidecar_sha256": "813e9e584da39e612df10e18ebf5fa7a841252c11d1481f39a2195d080c9e287",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:28.248Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_hat.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_beanie.jpg",
+      "sha256": "e73166d3ce892dd41a457fb44a391af6ed3b0e2f25a08e419fc85eeed08f614d",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_beanie.json",
+      "sidecar_sha256": "ba476868f4a25d64c02522c359643bcf64dbd4e8e110e645c7dfb52236026557",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:29.630Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_beanie.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/main_menu.jpg",
+      "sha256": "22a5037181fb0d95f58b1e789b9d3ff832db047b05299afca7bfc8849b9605b6",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/main_menu.json",
+      "sidecar_sha256": "de28568acf8b0c94415d2bbd0846711fc941e42bdc729f85cbceb093e63bac14",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:53:51.762Z",
+      "verdict": "accept",
+      "observations": "Hero/brand, primary Run, Daily Trail and navigation retain accepted hierarchy; all action faces visible.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/main_menu.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/base_camp.jpg",
+      "sha256": "14f1eddedf2ce033eb3a7505a3eb717e89308113984cf4046851a4017a232e24",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/base_camp.json",
+      "sidecar_sha256": "8f3aa87b14dd1759eec7e28098596021e6a4b1849ba728c0e46741ee42c51f65",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:08.698Z",
+      "verdict": "accept",
+      "observations": "All navigation rows and profile action fit at native1280x720, with legible navy text on cream.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/base_camp.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/mode_select.jpg",
+      "sha256": "22a5037181fb0d95f58b1e789b9d3ff832db047b05299afca7bfc8849b9605b6",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/mode_select.json",
+      "sidecar_sha256": "a070bf5319aaecd171192ab4f26dee89c0250817252ef67252e6745b9dfea3db",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:54:31.991Z",
+      "verdict": "accept",
+      "observations": "Exact image duplicate of Home, matching intentional Mode Select redirect. Not accepted as an independently active Mode Select UI.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/main_menu.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_goggles.jpg",
+      "sha256": "685938172adc4ea737fc1c5cc244135af2d3392a021122c2449e98f42f862ba2",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_goggles.json",
+      "sidecar_sha256": "3b4303d444633413ec2357992c54e84e844bb2dce02a44e08e19362bc07d21e1",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:35.588Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_scarf.jpg",
+      "sha256": "42c3b66490d0e11626a2ad44fb1f1d788de7ac8da977b815a69fc68e4bc16075",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_scarf.json",
+      "sidecar_sha256": "0dde87fd39e4cdaa4a3d6c2c1d303e86a505951b0c8b21d1eb108a01ec0f1285",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:40.881Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_trail.jpg",
+      "sha256": "162b2cc14ebf6ca9d5b74053b26d3887bbb7bffae141126a34bbb23d92251ac5",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_trail.json",
+      "sidecar_sha256": "a3b5f75cc8d343adafe3dfcb6daa4acf89549a5916a6b2a192ecb152f45f0816",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:47.015Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_trails.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_aviator.jpg",
+      "sha256": "198b072d618ab13d3fc9ad7af5fbbb1e96d95171f6ba543edfeae90cf6481235",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_aviator.json",
+      "sidecar_sha256": "63de5fb9e02360a6144bbe47561a2bf10766d17598fc4738730ee7c723ce6032",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:39.782Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_aviator.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_none.jpg",
+      "sha256": "685938172adc4ea737fc1c5cc244135af2d3392a021122c2449e98f42f862ba2",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_none.json",
+      "sidecar_sha256": "1eeff71e2dfac066b0e84307d96ce0b36904d97b90e38d91dc37c6ef55d09915",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:36.925Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_goggles.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_ski.jpg",
+      "sha256": "698c7f2cbb2d7cf4063ab1e55e2dd96714e9b7fa7d881f2db5da3c9235c765d3",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_ski.json",
+      "sidecar_sha256": "5943cf1546642040c0b1a6ba750bbcab202aac9e29ea7b0742a91267fc1ed856",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:38.265Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_goggles_ski.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_crown.jpg",
+      "sha256": "284b23c59d4e3213b459887170cdef13b8f35cd583cc2e731e3c1350d442f13e",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_crown.json",
+      "sidecar_sha256": "aaf8355074a366c0b7f91d24c40a568d44c36b73646d22843a532a308744d92d",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:34.132Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_crown.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_earwarmers.jpg",
+      "sha256": "f593bad02264fd0146cc5508611ad4d9137467a9e40214947f347f24e031e6e0",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_earwarmers.json",
+      "sidecar_sha256": "16b14d2c86c293105b3aef2b664d009c49026da5901a128c847ba1b8be9c5338",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:31.165Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_earwarmers.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_headset.jpg",
+      "sha256": "020b186bfaa49ec4a7fe539c1aac09c8f901536ed2ab355f8c05139575f2c062",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_headset.json",
+      "sidecar_sha256": "dc15a829367d5f4ef15d84e7a262e343575a5300491a8a0428276a489000c752",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:32.672Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_hat_headset.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_bowtie.jpg",
+      "sha256": "8b8dfbbef3fbce939afdf77a0924d41eef1500ead755da836a090a00b1883c50",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_bowtie.json",
+      "sidecar_sha256": "a0b485c0038330b63d4496d0aa15316758e596651d512c51a2c10ff843532315",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:45.833Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_bowtie.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_none.jpg",
+      "sha256": "42c3b66490d0e11626a2ad44fb1f1d788de7ac8da977b815a69fc68e4bc16075",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_none.json",
+      "sidecar_sha256": "cc3efc2ba5692745bf2e03c87f3a62f780a41f310fc1ce61f4e584c7a427b1ed",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:41.990Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_category_scarf.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_rainbow.jpg",
+      "sha256": "c0c46123a7b3eef05d7d98657b7f34178f34bc2a67508a9418592462774f3fa4",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_rainbow.json",
+      "sidecar_sha256": "c7b9336e1c075502de820d993ec4644b2e0096eb5e774e51948d004ecbaf5f85",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:44.643Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_rainbow.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_red.jpg",
+      "sha256": "d65855ee343740f62a3cc274d78dcc2faba318a068f40728438bbb843a421f21",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_red.json",
+      "sidecar_sha256": "9b4d56124d27736c187a80045aa97393fccfe9681ebbe434023d8efe1a158143",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:43.195Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_scarf_red.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_aurora.jpg",
+      "sha256": "f7ea5260fbfbbf1ff4ed22c1db73f96138adb6d8688b679885dd986e785e4d8a",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_aurora.json",
+      "sidecar_sha256": "8515a31d975ec6223b609445c14c9156f9d844fbc99a3e3e681654031c079a99",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:51.522Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_aurora.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_fish.jpg",
+      "sha256": "87576dc8752ef3771b5043095cfae5940f76992c2c8101018ed1cf4925c77c52",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_fish.json",
+      "sidecar_sha256": "dfccf515682c2d4789aeac5a7b017fde9a4436a0bedbe7e2e07a98cc01732bf0",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:50.396Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_fish.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_none.jpg",
+      "sha256": "162b2cc14ebf6ca9d5b74053b26d3887bbb7bffae141126a34bbb23d92251ac5",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_none.json",
+      "sidecar_sha256": "833520a79aec9731621425f6888accaab641004b78d70b404860e6931da9d618",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:48.142Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "exact SHA256 duplicate of inspected original",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/customize_trails.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_rainbow.jpg",
+      "sha256": "b8da3bc69f07dedb3692f388c5eac1485d6e90b55577e8d9cfc7c338a81540b2",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_rainbow.json",
+      "sidecar_sha256": "9d4c2d98a1e433e81185e250d4706284edcfefdab7d48fcf11f977041cfd35fe",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:52.655Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_rainbow.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_snowflake.jpg",
+      "sha256": "4b326e2598c59ed774af44484739e16e1eb6a8d3699e6ecdccdc1e73cf86a21a",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_snowflake.json",
+      "sidecar_sha256": "d1eec39b0bdc498658225d161f3fe9bc049d28ee66e7a2a38d660ae9d09d56d0",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        1280,
+        720
+      ],
+      "logical_viewport": [
+        1920,
+        1080
+      ],
+      "capture_utc": "2026-10-23T19:55:49.269Z",
+      "verdict": "accept",
+      "observations": "Named equipment/category state inspected at native1280x720. Preview, name/action, cream saving strip, category rail and footer fit. Blue price badges retain approved gold fish and complete white values, including long names and four-digit prices.",
+      "inspection": "direct original at native size",
+      "inspected_representative": "qa_shots/design-system-rollout-20261023/originals/desktop/equipment_trail_snowflake.jpg"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/missions.jpg",
+      "sha256": "3278490891967ea297b33af70995b6317fb0d8cdd4ad1113c4d6042b12c40bc0",
+      "sidecar_path": "qa_shots/design-system-rollout-20261023/supplemental/phone360/missions.json",
+      "sidecar_sha256": "5000ed79993352ce15b294e240cae027d120ee9f5a061c4bbfda00b247a907ce",
+      "capture_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+      "canvas_css": [
+        360,
+        780
+      ],
+      "logical_viewport": [
+        800,
+        1733
+      ],
+      "capture_utc": "2026-10-23T19:52:49.555Z",
+      "verdict": "accept",
+      "observations": "At360x780 all three complete goal cards, count/scope rows, two-line reward and Run action fit. No title clipping, footer overflow or painted-rim text collision.",
+      "inspection": "direct original at native size"
+    }
+  ],
+  "frozen_references_inspected": [
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-missions-reward-430.png",
+      "sha256": "9a052b6f4213a685567ce27568fa1e4d10c9ed016b12b4b9542cf4f207c8103a"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-achievement-objective-430.png",
+      "sha256": "f33d2c26684886e957b28c11850eecf690983910091900e7f0e8fa78b914349b"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-shop-support-430.png",
+      "sha256": "8034a46171c7ae1ea8212de48467f417a90911409f7fb38ca67ef79bb2b3b0f5"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-leaderboard-status-430.png",
+      "sha256": "1df752483bdf51b533be62e96e5f5a85031ef39f8b5951ad75e21d6a0c4deddf"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-empty-430.png",
+      "sha256": "b22dcba7c723b6b2a10bc54a60efcd35e0efe4a9bfd97169ed833d5a97874a55"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-select-430.png",
+      "sha256": "87fc92e2977297ec5a0c9fa361196bac1a46e1f116378b221b5d7cd3d3291004"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-progress-430.png",
+      "sha256": "551d04fa885ebb4cd69322cb5004ac9185f39eb9a161158f68a8546b35c9bdbc"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-status-named-430.png",
+      "sha256": "551527f5f1470cebc6afed9a2e9bbf65f9a47cf13f7516e0276d6217e944f117"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-350-desktop.png",
+      "sha256": "4aa65d584cd96e84fe2686c6dacdcc058a0ef9a794f0682ece16f88e2d8c8421"
+    },
+    {
+      "path": "qa_shots/design-system-rollout-20261023/references/menu-wardrobe-price-2600-desktop.png",
+      "sha256": "9fd581e10ea1dd1368d21fe379d00969488132dac1261cc0e084f1418bed69a5"
+    }
+  ],
+  "current_menu_runtime_hashes_at_review": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "4edd73d4ddd571c2d3ae1bfe96b4e9fa455ac9a00e371a5ab5522c337c46a071"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac"
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "sha256": "921bae41eec556249f1d4112d0e0342c945847c55105b545839a7ee0811ddfd7"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea"
+    }
+  ],
+  "carry_forward": "Earlier23 acceptances retained after exact image-byte equality and unchanged owned menu runtime hashes; sidecar identity refreshed to final75afsource. Additional20 images directly inspected.",
+  "limits": [
+    "Chrome desktop and simulated phone screenshots; not physical-device evidence.",
+    "Component targets govern changed typography/material; retained full-page compositions are not asserted pixel-identical to standalone specimens.",
+    "Native catalog tests cover long achievement copy; visual review includes initial Fish Finder detail only.",
+    "Mode Select catalogue entries depict intentional Home redirect.",
+    "Saved-goal dynamic states visually reviewed on430phone; desktop catalogue covers empty/select-goal states.",
+    "Gameplay/Results and utility pages belong to their assigned reviewers and are not covered here.",
+    "Captures contain differing legitimate fixture values, including19desktop fish and2completed Missions; this is not a cross-orientation data comparison."
+  ],
+  "prior_review_receipt_sha256": "100c315affe286dc5830cc93517bef1557306ff062db010ac36ecc65db2ad122",
+  "r2_source_equivalence": {
+    "old_source_fingerprint": "f61fb29af525949c5d6eafd1bffd1ae0f6286311d812eb97fbf9c88ccd561dff",
+    "final_source_fingerprint": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+    "earlier_images_rechecked": 23,
+    "identical_image_bytes": 23,
+    "core_menu_files_rechecked": [
+      {
+        "path": "scripts/ui/main_menu_premium.gd",
+        "sha256": "c4fed0af5fa8a22f74a55fa287491826e6b2a000fb4c2fbb33c1d63e9a158c5f"
+      },
+      {
+        "path": "scripts/ui/achievements_premium.gd",
+        "sha256": "4edd73d4ddd571c2d3ae1bfe96b4e9fa455ac9a00e371a5ab5522c337c46a071"
+      },
+      {
+        "path": "scripts/ui/customize_premium.gd",
+        "sha256": "b07cd00605d5666b018007dee3ae3e65da5f10986972383b35e88284d37595ac"
+      },
+      {
+        "path": "scripts/ui/leaderboard_premium.gd",
+        "sha256": "921bae41eec556249f1d4112d0e0342c945847c55105b545839a7ee0811ddfd7"
+      },
+      {
+        "path": "scripts/commerce/premium_cosmetic_shop.gd",
+        "sha256": "16df3983415054b676cc1391d527d82f1c8f8459d79dc289eeadbd58589a37ea"
+      }
+    ],
+    "result": "All5 owned menu runtime files exactly unchanged; all23 prior image bytes exactly unchanged. Current sidecars independently identify final75afsource. No repeated full visual critique necessary.",
+    "limitation": "Five owned source files are direct evidence; coordinator owns the complete build dependency diff."
+  },
+  "completion_percent": 100,
+  "rejected_count": 0,
+  "pending_count": 0,
+  "coverage": {
+    "mobile_catalogue": 41,
+    "desktop_catalogue": 41,
+    "mobile_goal_supplemental": 2,
+    "phone360_missions": 1,
+    "desktop_unique_images_directly_inspected": 32,
+    "desktop_exact_duplicate_views": 9,
+    "applicable_frozen_menu_reference_components": 10
+  },
+  "conclusion": "Accept all85requested views. Changed support type, opaque insets, fish/count grouping, title hierarchy and page fit satisfy scoped frozen reference intent. No material clipping, overlap, unreadable changed copy or art regression found."
+}

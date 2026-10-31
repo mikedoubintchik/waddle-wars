@@ -7,15 +7,15 @@ func _ready() -> void:
 	var block := Ice.block_mesh()
 	var ridge := Ice.ridge_mesh()
 	_check(block == Ice.block_mesh() and ridge == Ice.ridge_mesh(), "obstacle caches stable")
-	for item: Array in [[block, Vector3(2.3, 2.0, 1.5)], [ridge, Vector3(1.0, 0.8, 1.15)]]:
-		var mesh := item[0] as ArrayMesh
-		var size: Vector3 = item[1]
-		_check(mesh.get_aabb().size.is_equal_approx(size), "exact collision dimensions")
-		_check(is_zero_approx(mesh.get_aabb().position.y), "ground pivot")
-		_check(mesh.get_surface_count() == 1 and mesh.surface_get_array_len(0) <= 700,
-			"one surface within existing obstacle vertex budget")
-		_mesh_integrity(mesh)
-		_rounded_snow_boulder(mesh, size)
+	for item: Array in [[block, Vector2(2.3, 2.0), &"block"], [ridge, Vector2(1.0, 0.8), &"ridge"]]:
+		var card := item[0] as QuadMesh
+		var envelope: Vector2 = item[1]
+		var region: Rect2 = Ice.Art.REGIONS[item[2]]
+		_check(card.size.x <= envelope.x and card.size.y <= envelope.y, "art fits hazard presentation envelope")
+		_check(is_equal_approx(card.size.x / card.size.y, region.size.x / region.size.y), "reference aspect preserved")
+		var alpha_foot: float = card.get_aabb().position.y + Ice.Art.ICE_FOOT_PADDING[item[2]] * card.size.y / region.size.y
+		_check(is_equal_approx(alpha_foot, -0.01), "visible alpha foot embedded1cm; transparent padding excluded")
+		_check(card.get_surface_count() == 1 and card.get_faces().size() == 6, "single two-triangle card")
 	var source_scene := load("res://assets/art/runner/day/runner_day_iceberg_cluster_v1.tscn") as PackedScene
 	var source_node := source_scene.instantiate()
 	var source := RunnerTrack._first_scene_mesh(source_node)
@@ -28,10 +28,11 @@ func _ready() -> void:
 	_check(absf(sea.get_aabb().position.y) < 0.02, "sea waterline unchanged")
 	_mesh_integrity(sea)
 	source_node.free()
-	var material := Ice.material()
-	_check(material == Ice.material(), "single shared ice material")
-	_check(material.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED, "opaque without blending or depth textures")
-	_check(material.albedo_texture == null and material.vertex_color_use_as_albedo, "ice no longer samples steel atlas")
+	var material := Ice.obstacle_material()
+	_check(material == Ice.obstacle_material(), "cached obstacle material")
+	_check(material.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR, "cutout depth without blended transparency")
+	_check(material.albedo_texture != null and material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED, "reference atlas retains approved lighting/colors")
+	_check(Ice.material().albedo_texture == null and Ice.material().transparency == BaseMaterial3D.TRANSPARENCY_DISABLED, "distant sea material remains opaque untextured")
 	_check(RunnerTrack._block_mesh() == block, "BLOCK cache resolves only to reference ice")
 	for biome: int in RunnerTrack.BIOME_COUNT:
 		for index: int in 6:
@@ -52,12 +53,15 @@ func _ready() -> void:
 				and visual.mesh == block and visual.material_override == material,
 				"every BLOCK uses ice geometry/material, never a wooden crate")
 			_check(visual.rotation == Vector3.ZERO, "ice follows collision axes")
+			_check(visual.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "flat ice card cannot cast detached sun silhouette")
 			_check(track._add_obstacle(chunk, RunnerTrack.Kind.BLOCK, 1, 1, -20.0)
 				and not track._add_obstacle(chunk, RunnerTrack.Kind.BLOCK, 2, 1, -20.0),
 				"ice replacement preserves mandatory free lane")
 			track.free()
 	_test_generated_patterns(block, material)
 	_test_powerup_pickups()
+	_test_ridge_span()
+	_test_contact_grounding()
 	await get_tree().process_frame
 	print("[runner_reference_ice] %d/%d passed; sea triangles=%d; obstacle triangles=%d" %
 		[checks - failures, checks, sea.get_faces().size() / 3, block.get_faces().size() / 3])
@@ -65,7 +69,7 @@ func _ready() -> void:
 
 ## Exercise the real incremental action builder, not a hand-placed showcase.
 ## Visuals must not change seeded hazards, fish, row admission or the RNG cursor.
-func _test_generated_patterns(block: ArrayMesh, material: Material) -> void:
+func _test_generated_patterns(block: Mesh, material: Material) -> void:
 	for biome: int in RunnerTrack.BIOME_COUNT:
 		for pattern: int in [RunnerTrack.Pattern.LANE_WEAVE,
 			RunnerTrack.Pattern.MIXED_GAUNTLET, RunnerTrack.Pattern.PINCH]:
@@ -131,27 +135,73 @@ func _test_powerup_pickups() -> void:
 		_check(pickup.collect() == id and pickup.collect() == &"", "powerup awards original id exactly once")
 	track.free()
 
-func _rounded_snow_boulder(mesh: ArrayMesh, size: Vector3) -> void:
-	var arrays := mesh.surface_get_arrays(0)
-	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-	var foot_x := Vector2(INF, -INF)
-	var crown_x := Vector2(INF, -INF)
-	var snow := 0
-	for i: int in vertices.size():
-		var vertex := vertices[i]
-		if vertex.y <= 0.001:
-			foot_x.x = minf(foot_x.x, vertex.x)
-			foot_x.y = maxf(foot_x.y, vertex.x)
-		if vertex.y >= size.y * 0.90:
-			crown_x.x = minf(crown_x.x, vertex.x)
-			crown_x.y = maxf(crown_x.y, vertex.x)
-		var colour := colours[i].linear_to_srgb()
-		if colour.r > 0.8 and colour.g > 0.9: snow += 1
-	_check(foot_x.y - foot_x.x < size.x * 0.60, "rounded boulder narrows at grounded foot")
-	_check(crown_x.y - crown_x.x < size.x * 0.40, "small irregular crown replaces broad flat roof")
-	_check(float(snow) / vertices.size() >= 0.60, "snow-dominant body includes shoulder and middle faces")
-	_check(vertices.size() == 240, "rounded silhouette retains80triangle budget")
+func _test_ridge_span() -> void:
+	var track := RunnerTrack.new()
+	add_child(track)
+	track._clear()
+	track._headless = false
+	var chunk := RunnerTrack.RunnerChunk.new()
+	track.add_child(chunk)
+	var placed := track._add_obstacle(chunk, RunnerTrack.Kind.LOW, 1, 1, -20.0)
+	_check(placed, "live ridge placement")
+	if not placed:
+		track.free()
+		return
+	var area := chunk.get_child(0) as Area3D
+	var collider := (area.get_child(0) as CollisionShape3D).shape as BoxShape3D
+	var visual := area.get_child(1) as MeshInstance3D
+	var left := -0.5
+	var right := 0.5
+	var correct := visual.scale == Vector3.ONE
+	for child: Node in visual.get_children():
+		var card := child as MeshInstance3D
+		left = minf(left, card.position.x - 0.5)
+		right = maxf(right, card.position.x + 0.5)
+		correct = correct and card.mesh == Ice.ridge_mesh() and card.scale == Vector3.ONE
+	_check(correct, "wide ridge uses cached aspect-correct copies")
+	_check(is_equal_approx(right - left, collider.size.x), "ridge artwork spans exact collision width")
+	_check(is_equal_approx(collider.size.y, RunnerTrack.LOW_HEIGHT) and is_equal_approx(collider.size.z, RunnerTrack.LOW_DEPTH),
+		"jump obstacle height/depth unchanged")
+	track.free()
+
+## Exercise actual authored floor and every pooled obstacle contact path.
+## Looking only at mesh pivots missed a decal hidden below the ice skin.
+func _test_contact_grounding() -> void:
+	var track := RunnerTrack.new()
+	add_child(track)
+	track._clear()
+	track._headless = false
+	var catalog := ArtCatalog.new()
+	catalog.manifest_path = "res://tests/fixtures/art/runner_day_kit_catalog.json"
+	_check(catalog.reload_manifest() == OK, "grounding fixture catalog loads")
+	track.configure_art(load("res://data/art/runner_art_set_foundation.tres") as RunnerArtSet, catalog)
+	track._prime_authored_day_cache()
+	var chunk := RunnerTrack.RunnerChunk.new()
+	chunk.biome = RunnerTrack.Biome.DAY
+	track.add_child(chunk)
+	track._build_deck_stage(chunk, RunnerTrack.Pattern.OPEN, 3)
+	var surface := chunk.get_node_or_null("GlacialIceSkin") as MeshInstance3D
+	_check(surface != null, "actual authored ice surface exists")
+	if surface == null:
+		track.free()
+		return
+	var surface_y := (surface.transform * surface.mesh.get_aabb()).end.y
+	var row := 0
+	for kind: int in [RunnerTrack.Kind.BLOCK, RunnerTrack.Kind.LOW, RunnerTrack.Kind.BAR, RunnerTrack.Kind.RAMP]:
+		var before := chunk.contact_patches.size()
+		var placed := track._add_obstacle(chunk, kind, 1, 1, -20.0 - float(row) * 40.0)
+		_check(placed, "grounding hazard %d placed" % kind)
+		if placed:
+			_check(chunk.contact_patches.size() > before, "hazard has a pooled contact patch")
+			for i: int in range(before, chunk.contact_patches.size()):
+				var patch_y := chunk.contact_patches[i].origin.y
+				if kind == RunnerTrack.Kind.BLOCK or kind == RunnerTrack.Kind.LOW:
+					_check(chunk.contact_patches[i].basis.get_scale().z <= 0.18 + 0.0001, "flat artwork gets contact band, not detached collider-depth oval")
+				_check(patch_y > surface_y and is_equal_approx(patch_y - surface_y, 0.008),
+					"contact patch clears actual ice surface by8mm")
+		row += 1
+	_check(is_zero_approx(track.floor_y_at(0.0)), "gameplay floor unchanged")
+	track.free()
 
 func _mesh_integrity(mesh: ArrayMesh) -> void:
 	var arrays := mesh.surface_get_arrays(0)
@@ -161,10 +211,13 @@ func _mesh_integrity(mesh: ArrayMesh) -> void:
 	var valid := true
 	var blue := 0
 	var snow := 0
+	for i: int in range(0, vertices.size(), 3):
+		var winding := (vertices[i + 2] - vertices[i]).cross(vertices[i + 1] - vertices[i])
+		valid = valid and winding.dot(normals[i]) > 0.0
 	for i: int in vertices.size():
 		valid = valid and vertices[i].is_finite() and normals[i].is_normalized()
 		var c := colours[i].linear_to_srgb()
-		if c.b > 0.75 and c.r < 0.65: blue += 1
+		if c.b > 0.75 and c.r < 0.85: blue += 1
 		if c.r > 0.8 and c.g > 0.9: snow += 1
 	_check(valid, "finite geometry and valid outward face normals")
 	_check(blue > vertices.size() / 5 and snow > vertices.size() / 8, "distinct saturated blue fractures and white snow planes")

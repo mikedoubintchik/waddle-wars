@@ -1,0 +1,31 @@
+{
+  "state": "published_exact_https_readback_verified",
+  "observed_utc": "2026-10-25T04:27:04.340786+00:00",
+  "pages": [
+    {
+      "path": "web/oauth-privacy.html",
+      "url": "https://waddlewars.io/oauth-privacy.html",
+      "status": 200,
+      "source_sha256": "b87d64feff49316240cbfa921757e55299105b71f99695e442568fdb44ffab7b",
+      "public_exact_match": true,
+      "prior_published_sha256": "d043811ab05ec84b49866734cd4cd7f48bdf93b5951ebd8d965a6d7a45d6e411"
+    },
+    {
+      "path": "web/native/privacy.html",
+      "url": "https://waddlewars.io/native/privacy.html",
+      "status": 200,
+      "source_sha256": "0c4a341d70a586c909b2cc7cd3a064b29876317fdba013141f4a87c4016d0f25",
+      "public_exact_match": true,
+      "prior_published_sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2"
+    },
+    {
+      "path": "web/native/delete-data.html",
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "status": 200,
+      "source_sha256": "405fb6e2a318f73dfe584c9f97ed8efcbc3b54597f2d0e92b1357137040b2f4d",
+      "public_exact_match": true,
+      "prior_published_sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9"
+    }
+  ],
+  "qualification": "New builds with Leaderboard setting; existing old binaries keep prior score behavior."
+}

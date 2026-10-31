@@ -25,14 +25,18 @@ signal powerup_expired(id: StringName)
 ## tells the player they were good rather than lucky.
 signal near_miss
 signal ramp_launched
-## Move signals exist for the mission system: what the player DID is data the
-## run wants, and polling state every frame would miss a jump that started and
-## ended between two samples.
+## Move signals drive feedback and guidance. Only cleared-obstacle signals
+## award jump/slide missions; an input alone does not prove a dodge.
 signal jumped
 signal slid
+## A real low ridge/barrier passed in its lane with the matching manoeuvre and
+## no contact. Input alone never awards a mission.
+signal obstacle_cleared(action: StringName)
 signal lane_changed
 signal shield_spent
 signal died
+## Touch tracking must end even when input is disabled and re-enabled between events.
+signal input_enabled_changed(enabled: bool)
 ## Stable presentation bus. Existing narrow signals above remain authoritative
 ## for gameplay/HUD consumers; this additive seam gives cameras, VFX, capture
 ## harnesses and future animation systems one typed event plus canonical context.
@@ -67,8 +71,12 @@ var invulnerable_for: float = 0.0
 ## the authoritative "how far" and drives score, difficulty and the camera.
 var distance: float = 0.0
 var speed: float = RunnerConfig.START_SPEED
+## Only the accepted lethal contact owns a loss cause. Earlier damage,
+## protection and the subsequent avalanche animation cannot supply one.
+var _final_damage: Dictionary = {}
 
 var _visual: PenguinVisual = null
+var _visual_floor_clock := 0.0
 var _area: Area3D = null
 var _shape: CollisionShape3D = null
 var _capsule: CapsuleShape3D = null
@@ -79,9 +87,8 @@ var _lane_to: float = 0.0
 var _lane_t: float = 1.0
 var _vertical: float = 0.0
 var _slide_left: float = 0.0
-## A fresh keyboard/gamepad press may hold a slide until release. Jumping or
-## launching cancels that intent, so a held button cannot restart it on landing.
-var _slide_held: bool = false
+## Jumping or launching cancels a pending landing slide. Keyboard holds only
+## have their initial just-pressed edge, so they cannot restart an expired slide.
 var _slide_on_land: bool = false
 var _height: float = RunnerConfig.STAND_HEIGHT
 var _input_enabled: bool = true
@@ -111,8 +118,9 @@ func setup(visual_config: Dictionary) -> void:
 	_visual = PenguinVisual.new()
 	var look := CharacterLook.from_legacy_config(
 			visual_config, CharacterLook.RenderRole.HERO)
-	_visual.setup_look(look)
+	_visual.setup_runner_look(look)
 	add_child(_visual)
+	_visual_floor_clock = 0.0
 	_area = Area3D.new()
 	_area.name = "Hitbox"
 	# The player detects; it is never detected. Hazards and pickups sit on the
@@ -138,14 +146,24 @@ func setup(visual_config: Dictionary) -> void:
 		if _cosmetic_trail != null:
 			add_child(_cosmetic_trail)
 	position = Vector3(RunnerConfig.lane_x(lane), 0.0, 0.0)
+	# Countdown intentionally does not tick locomotion. Seat the neutral model
+	# before its first visible frame, using the same floor lookup as live play.
+	_sync_visual_floor()
 
 
 ## Input is disabled during the countdown and after death so a held key cannot
 ## queue a move into the game-over screen.
 func set_input_enabled(enabled: bool) -> void:
+	var changed := _input_enabled != enabled
 	_input_enabled = enabled
 	if not enabled:
 		_clear_slide_input()
+	if changed:
+		input_enabled_changed.emit(enabled)
+
+
+func accepts_input() -> bool:
+	return _input_enabled and state != State.DEAD
 
 
 func _emit_presentation(event_id: StringName, extra: Dictionary = {}) -> void:
@@ -208,8 +226,6 @@ func tick(delta: float, run_speed: float) -> void:
 ## --- Input ------------------------------------------------------------------
 
 func _read_input() -> void:
-	if not Input.is_action_pressed(&"slide"):
-		_slide_held = false
 	if Input.is_action_just_pressed(&"steer_left"):
 		move_lane(-1)
 	if Input.is_action_just_pressed(&"steer_right"):
@@ -217,12 +233,13 @@ func _read_input() -> void:
 	if Input.is_action_just_pressed(&"jump"):
 		jump()
 	if Input.is_action_just_pressed(&"slide"):
-		_slide_held = Input.is_action_pressed(&"slide")
 		slide()
 
 
 ## Public so touch controls and the autopilot drive the same path as a keyboard.
 func move_lane(direction: int) -> void:
+	if not accepts_input():
+		return
 	var target := clampi(lane + direction, 0, RunnerConfig.LANE_COUNT - 1)
 	if target == lane:
 		return
@@ -238,7 +255,7 @@ func move_lane(direction: int) -> void:
 
 
 func jump() -> void:
-	if state == State.JUMP:
+	if not accepts_input() or state == State.JUMP:
 		return
 	# A jump out of a slide is allowed and feels good; it is the standard
 	# "cancel the slide early" move in every runner.
@@ -255,12 +272,11 @@ func jump() -> void:
 
 
 func slide() -> void:
-	if not _input_enabled or state == State.DEAD:
+	if not accepts_input():
 		return
 	if state == State.SLIDE:
-		# Another swipe/press belongs to the next bar, even if the previous
-		# slide has not finished. Refresh in place: no upright collision frame
-		# or duplicate entry event/animation between consecutive obstacles.
+		# A second deliberate press refreshes the finite window for the next
+		# close-spaced bar. Holding one press cannot keep crouch alive.
 		_slide_left = RunnerConfig.SLIDE_TIME
 		return
 	# Sliding in mid-air is a fast-fall: it slams the penguin down and starts
@@ -283,7 +299,6 @@ func _begin_slide() -> void:
 
 
 func _clear_slide_input() -> void:
-	_slide_held = false
 	_slide_on_land = false
 
 
@@ -324,7 +339,7 @@ func _advance_slide(delta: float) -> void:
 	if state != State.SLIDE:
 		return
 	_slide_left = maxf(0.0, _slide_left - delta)
-	if _slide_left <= 0.0 and not _slide_held:
+	if _slide_left <= 0.0:
 		state = State.RUN
 		_set_height(RunnerConfig.STAND_HEIGHT)
 		_emit_presentation(PRESENT_SLIDE_EXIT)
@@ -404,9 +419,9 @@ func _advance_magnet(delta: float) -> void:
 
 ## --- Near miss --------------------------------------------------------------
 
-## Measure the real capsule against each hazard while passing, then award only
-## after its trailing edge clears the player. A centre-line/lane-width check
-## called almost every jump, slide and ramp a near miss.
+## Measure the real capsule against each hazard while passing. Award an
+## obstacle-clearing action only after its trailing edge passes without contact;
+## near-miss feedback remains separate and has its own cooldown.
 func _scan_near_miss(delta: float) -> void:
 	_near_miss_cooldown = maxf(0.0, _near_miss_cooldown - delta)
 	var tree := get_tree()
@@ -431,10 +446,26 @@ func _scan_near_miss(delta: float) -> void:
 			continue
 		if cleared_by <= 0.0:
 			var candidate: Dictionary = _near_miss_candidates.get(id,
-				{"ratio": INF, "blocked": false, "side": 0.0})
+				{"ratio": INF, "blocked": false, "side": 0.0,
+					"obstacle_action": &"", "obstacle_invalid": false})
 			var clearance := _near_miss_clearance(bounds)
 			candidate["blocked"] = bool(candidate["blocked"]) \
 				or clearance.x <= 0.0 or invulnerable_for > 0.0
+			var kind := String(hazard.get_meta("kind", "block"))
+			if (kind == "low" or kind == "bar") \
+					and global_position.x >= bounds.position.x \
+					and global_position.x <= bounds.end.x \
+					and global_position.z - radius <= bounds.end.z \
+					and global_position.z + radius >= bounds.position.z:
+				var action: StringName = &"jump" if kind == "low" else &"slide"
+				var matching := state == (State.JUMP if kind == "low" \
+						else State.SLIDE) and clearance.x > 0.0 \
+						and invulnerable_for <= 0.0 \
+						and (kind != "low" or not _launched)
+				if matching:
+					candidate["obstacle_action"] = action
+				else:
+					candidate["obstacle_invalid"] = true
 			var ratio := clearance.x / clearance.y
 			if ratio < float(candidate["ratio"]):
 				candidate["ratio"] = ratio
@@ -445,6 +476,12 @@ func _scan_near_miss(delta: float) -> void:
 		_passed[id] = true
 		var candidate: Dictionary = _near_miss_candidates.get(id, {})
 		_near_miss_candidates.erase(id)
+		# Near-miss clearance samples the three-metre approach too. A jump
+		# rising there is allowed if the actual obstacle footprint is clear.
+		if not candidate.is_empty() and not bool(candidate.get("obstacle_invalid", true)) \
+				and StringName(candidate.get("obstacle_action", &"")) != &"" \
+				and invulnerable_for <= 0.0:
+			obstacle_cleared.emit(StringName(candidate["obstacle_action"]))
 		if candidate.is_empty() or bool(candidate["blocked"]) \
 				or float(candidate["ratio"]) > 1.0 \
 				or invulnerable_for > 0.0 or _near_miss_cooldown > 0.0:
@@ -578,15 +615,16 @@ func _resolve_overlaps() -> void:
 					launch(RunnerConfig.RAMP_LAUNCH)
 				continue
 			take_hit(area.global_position.x - global_position.x,
-					area.global_position)
+					area.global_position, String(area.get_meta("kind", "")))
 			if state == State.DEAD:
 				# Later contacts in this same query must not collect rewards or
 				# launch a ramp that replaces DEAD with JUMP during the catch.
 				return
 
 
-func take_hit(side: float = 0.0, presentation_position: Variant = null) -> void:
-	if invulnerable_for > 0.0 or state == State.DEAD:
+func take_hit(side: float = 0.0, presentation_position: Variant = null,
+		hazard_kind: String = "") -> void:
+	if invulnerable_for > 0.0 or state == State.DEAD or hazard_kind == "ramp":
 		return
 	var hit_context: Dictionary = {"side": side}
 	if presentation_position is Vector3:
@@ -620,18 +658,29 @@ func take_hit(side: float = 0.0, presentation_position: Variant = null) -> void:
 	damage_context.merge({
 		"strength": 1.0,
 		"hits_left": hits_left,
+		"hazard_kind": hazard_kind,
 	}, true)
 	_emit_presentation(PRESENT_HIT_TAKEN, damage_context)
 	if hits_left <= 0:
-		kill()
+		_die({"kind": hazard_kind, "distance": distance,
+			"known": hazard_kind in ["low", "bar", "block", "seal"]})
 
 
 func kill() -> void:
+	# Simulations, QA and non-contact endings must not reuse an earlier hit.
+	_die({})
+
+
+func final_damage_context() -> Dictionary:
+	return _final_damage.duplicate(true)
+
+
+func _die(damage: Dictionary) -> void:
 	if state == State.DEAD:
 		return
+	_final_damage = damage.duplicate(true)
 	state = State.DEAD
-	_input_enabled = false
-	_clear_slide_input()
+	set_input_enabled(false)
 	if _cosmetic_trail != null:
 		_cosmetic_trail.emitting = false
 	died.emit()
@@ -640,9 +689,23 @@ func kill() -> void:
 
 ## --- Presentation -----------------------------------------------------------
 
+func _sync_visual_floor() -> void:
+	if _visual == null or not _visual.has_reviewed_runner_backend():
+		return
+	var game := get_parent() as RunnerGame
+	if game != null and game.track != null:
+		_visual.set_runner_floor_height(ReviewedRunnerPenguin.floor_height_at(game.track,
+				ReviewedRunnerPenguin.relative_transform(self).origin))
+
+
 func _drive_visual(delta: float) -> void:
 	if _visual == null:
 		return
+	if _visual.has_reviewed_runner_backend():
+		_visual_floor_clock -= delta
+		if _visual_floor_clock <= 0.0:
+			_visual_floor_clock = 0.10
+			_sync_visual_floor()
 	# Lean into the lane change: the penguin banks toward the direction it is
 	# moving, which is most of what sells a lane change as a decision rather
 	# than a teleport.
@@ -724,6 +787,12 @@ func _autopilot(delta: float) -> void:
 		# Anything that spans the deck is in EVERY lane by definition.
 		if int(hazard.get_meta("span", 1)) >= RunnerConfig.LANE_COUNT:
 			hazard_lane = lane
+		if kind == "seal":
+			# Wide moving body can cover two lanes; nearest-lane metadata is insufficient.
+			for candidate_lane: int in RunnerConfig.LANE_COUNT:
+				if absf(RunnerConfig.lane_x(candidate_lane) - hazard.global_position.x) < RunnerTrack.SEAL_COLLISION_WIDTH * 0.5 + _capsule.radius:
+					lane_block[candidate_lane] = minf(lane_block[candidate_lane], ahead)
+			continue
 		match kind:
 			"ramp":
 				if ahead < ramp_at:
@@ -755,12 +824,12 @@ func _autopilot(delta: float) -> void:
 		move_lane(1 if ramp_lane > lane else -1)
 		return
 	# Otherwise hold the lane unless it is about to end, then take whichever
-	# neighbour is clearest.
+	# lane is clearest, taking successive steps through the center when needed.
 	if lane_block[lane] > reaction * 1.6:
 		return
 	var best_lane := lane
 	var best_clear := lane_block[lane]
-	for candidate: int in [lane - 1, lane + 1]:
+	for candidate: int in RunnerConfig.LANE_COUNT:
 		if candidate < 0 or candidate >= RunnerConfig.LANE_COUNT:
 			continue
 		if lane_block[candidate] > best_clear:

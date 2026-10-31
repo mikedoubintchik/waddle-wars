@@ -1,12 +1,20 @@
 extends RefCounted
-## Reference-blue barrier bays. Source deck, snow caps and warning tabs survive
-## unchanged; only the old pale wall and raised coral strip are replaced.
+## Reference-blue barrier bays. Visible deck, snow caps and warning tabs survive
+## unchanged; old pale walls are replaced and covered interior faces omitted.
 ## Cached once per imported mesh. One opaque surface, no frame callback/RNG.
 
 const INNER_X := 5.40
 const OUTER_X := 5.95
 const BAY_LENGTH := 6.0
 const SOURCE_BODY_TOP := 1.44
+# GlacialIceSkin is opaque at world y=0.022; its source cassette sits at
+# y=-0.245. Keep all boundary faces, including cassette end caps. Only faces
+# strictly inside that cover can be omitted from this runtime derivative.
+const ICE_COVER_LOCAL_Y := 0.267
+# Vector3 stores 32-bit components in the shipped engine. A vertex authored at
+# exactly 0.267 can round just below the 64-bit scalar; preserve that boundary
+# and a one-micrometre band rather than accidentally classifying it as covered.
+const ICE_COVER_CLEARANCE := 0.000001
 static var _decks: Dictionary = {}
 static var _material: StandardMaterial3D
 
@@ -43,6 +51,8 @@ static func deck_mesh(source: Mesh) -> ArrayMesh:
 			if _old_wall_triangle(vertices[ids[0]], vertices[ids[1]], vertices[ids[2]],
 					colours[ids[0]], colours[ids[1]], colours[ids[2]]):
 				continue
+			if _covered_deck_triangle(vertices[ids[0]], vertices[ids[1]], vertices[ids[2]]):
+				continue
 			for index: int in ids:
 				st.set_color(colours[index])
 				st.set_normal(normals[index])
@@ -55,6 +65,13 @@ static func deck_mesh(source: Mesh) -> ArrayMesh:
 	result.set_meta("runner_reference_walls", true)
 	_decks[key] = result
 	return result
+
+static func _covered_deck_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
+	for point: Vector3 in [a, b, c]:
+		if absf(point.x) >= INNER_X or point.y >= ICE_COVER_LOCAL_Y - ICE_COVER_CLEARANCE \
+				or absf(point.z) >= BAY_LENGTH * 0.5:
+			return false
+	return true
 
 static func _old_wall_triangle(a: Vector3, b: Vector3, c: Vector3,
 		ca: Color, cb: Color, cc: Color) -> bool:

@@ -1,0 +1,22 @@
+{
+  "name": "WaddleWarsReleaseQA",
+  "creation_command": [
+    "/Users/ninja/Library/Android/sdk/cmdline-tools/latest/bin/avdmanager",
+    "create",
+    "avd",
+    "--name",
+    "WaddleWarsReleaseQA",
+    "--package",
+    "system-images;android-35;google_apis_playstore;arm64-v8a",
+    "--device",
+    "pixel_9_pro"
+  ],
+  "system_image": "android-35/google_apis_playstore/arm64-v8a",
+  "virtual_data_bytes": 12884901888,
+  "old_avd": "WaddleWarsPlayBillingQA_20261011",
+  "old_avd_and_main_app_data_preserved": true,
+  "old_sdk_test_app_removed_by_explicit_owner_approval": true,
+  "no_old_userdata_backup_created": true,
+  "purpose": "Release49 native analytics smoke after existing6GiBAVD could notstageupgrade",
+  "retirement": "Keep original until its owner data migration is decided; do not delete it"
+}

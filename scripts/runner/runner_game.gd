@@ -16,7 +16,8 @@ extends Node3D
 
 const HitDistortion = preload("res://scripts/runner/runner_hit_distortion.gd")
 const SkyBirds = preload("res://scripts/runner/runner_sky_birds.gd")
-const COUNTDOWN_TIME: float = 1.6
+const COUNTDOWN_TIME: float = 3.0
+const GUIDANCE_CONFIRM_TIME: float = 1.6
 ## Let the last impact read, then let snow catch the penguin before results.
 ## Results are banked immediately; this interval is presentation only.
 const CATCH_TIME: float = 2.4
@@ -59,7 +60,16 @@ var _catch_elapsed: float = 0.0
 var _catch_camera_captured := false
 var _catch_camera_start := Transform3D.IDENTITY
 var _catch_camera_start_fov := 74.0
+var _catch_visual_origin := Vector3.ZERO
+var _catch_visual_captured := false
 var _pending_results: Dictionary = {}
+## Keep a run on its starting scoreboard even if tester access changes mid-run.
+var _run_board_environment := ""
+# A retry keeps this exact UTC/versioned context, including across midnight.
+var daily_context: Dictionary = {}
+var _daily_completed := false
+var _feedback := RunnerFeedback.new()
+var _distance_marker: Node3D = null
 var _camera_shake: float = 0.0
 var _shake_roll: float = 0.0
 var _fov_kick: float = 0.0
@@ -77,6 +87,10 @@ var _presentation_time: float = 0.0
 ## animation keeps running while the track builds — on the single-threaded web
 ## build, a synchronous build freezes every frame including the spinner.
 var build_finished: bool = false
+## Count completed construction/render stages, not elapsed frames. The router
+## uses these milestones outside geometry warmup to distinguish slow progress
+## from a stalled build without extending its absolute loading budget.
+var completed_setup_stages: int = 0
 var _startup_warmup: ShaderWarmup = null
 ## Native Compatibility can redraw a costly sky for every covered warmup item.
 ## Keep its lighting/cubemap and the exact mesh workload, deferring only the
@@ -88,8 +102,8 @@ var _covered_fog_aerial_perspective: float = 0.0
 ## Countdown belongs to the visible run, never to asynchronous construction or
 ## the opaque transition. Retried runs retain this latch and their warm assets.
 var _presentation_started: bool = false
-## Opt-in, stage-only Android load trace. QA snapshots enable this project
-## setting; ordinary exports do no logging and keep their normal workload.
+## Stage-only native load trace in debug builds or explicit QA snapshots.
+## Ordinary release exports do no logging and keep their normal workload.
 var _qa_native_load_trace: bool = false
 var _qa_native_load_started_msec: int = 0
 var _near_snow: GPUParticles3D = null
@@ -126,6 +140,10 @@ var _covered_viewport: Viewport = null
 const COVER_RENDER_LEASE := &"waddle_opaque_3d_cover"
 var _runner_settings_panel: Control = null
 var _touch: RunnerTouch = null
+var _guidance := RunnerGuidance.new()
+var _guidance_confirmed: String = ""
+var _guidance_confirm_left: float = 0.0
+var _guidance_input_family: String = ""
 var _layout: LayoutProfile = null
 var _camera_hero_height: float = 0.0
 ## Foundation resources are advisory while procedural fallback is enabled.
@@ -154,7 +172,12 @@ var generation_seed: int = -1
 
 
 func _ready() -> void:
-	_qa_native_load_trace = OS.has_feature("android") and (OS.is_debug_build() or bool(ProjectSettings.get_setting(
+	_run_board_environment = LeaderboardClient.current_board_environment()
+	if Game.mode == Game.Mode.RUNNER and Game.course_id == "runner_daily" \
+			and RunnerDailyChallenge.is_valid_context(Game.runner_daily_context):
+		daily_context = Game.runner_daily_context.duplicate(true)
+	_qa_native_load_trace = (OS.has_feature("android") or OS.has_feature("ios")) \
+			and (OS.is_debug_build() or bool(ProjectSettings.get_setting(
 		"application/qa/native_load_trace", false)))
 	_qa_native_load_started_msec = Time.get_ticks_msec()
 	_qa_load_mark("ready_start")
@@ -162,20 +185,29 @@ func _ready() -> void:
 		_rng.randomize()
 	else:
 		_rng.seed = generation_seed
+	# Resolve guidance before track setup, not after its resident opening is built.
+	# Daily courses never consume replay requests or change their seeded layouts.
+	if not _is_daily() and _guidance.begin(SaveManager.data):
+		_persist_guidance()
 	_refresh_layout()
 	if not SettingsManager.setting_changed.is_connected(_on_runner_setting_changed):
 		SettingsManager.setting_changed.connect(_on_runner_setting_changed)
+	if not SaveManager.save_loaded.is_connected(_on_guidance_save_loaded):
+		SaveManager.save_loaded.connect(_on_guidance_save_loaded)
 	var viewport := get_viewport()
 	if viewport != null and not viewport.size_changed.is_connected(_refresh_layout):
 		viewport.size_changed.connect(_refresh_layout)
 	await _initialize_art_foundation()
+	completed_setup_stages += 1
 	_qa_load_mark("art_foundation_done")
 	# Do this before world/camera construction: yielding after those exist but
 	# before InitialVisualWarmup would submit the entire cold 3D world at once.
 	await _warm_runner_audio()
+	completed_setup_stages += 1
 	_qa_load_mark("audio_done")
 	_build_environment()
 	await _stage()
+	completed_setup_stages += 1
 	_qa_load_mark("environment_drawn")
 
 	missions = RunnerMissions.new()
@@ -192,14 +224,16 @@ func _ready() -> void:
 	# not advance hazards while the gameplay clock and countdown are frozen.
 	track.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(track)
-	track.setup(_rng.randi(), _runner_dressing_density(RunnerTrack.Biome.DAY))
+	track.setup(_rng.randi(), _runner_dressing_density(_starting_biome()), -1, daily_context, _use_guided_opening())
 	await _stage()
+	completed_setup_stages += 1
 	_qa_load_mark("track_drawn")
 
 	player = RunnerPlayer.new()
 	player.name = "RunnerPlayer"
 	add_child(player)
 	player.setup(_player_visual_config())
+	completed_setup_stages += 1
 	_qa_load_mark("player_setup_done")
 	_camera_hero_height = RunnerCameraComposition.authored_height(player._visual)
 	player.set_input_enabled(false)
@@ -222,6 +256,7 @@ func _ready() -> void:
 		_hit_distortion.setup()
 	await _stage()
 	_hit_distortion.finish_warmup()
+	completed_setup_stages += 1
 	_qa_load_mark("chaser_drawn")
 	chaser.caught.connect(func() -> void:
 		if player != null:
@@ -241,47 +276,43 @@ func _ready() -> void:
 		add_child(hud)
 		hud.setup()
 		hud.pause_pressed.connect(_on_hud_pause_pressed)
+		hud.guidance_skipped.connect(_on_guidance_skipped)
 		hud.restart_pressed.connect(restart)
+		hud.cosmetic_target_pressed.connect(func() -> void:
+			if not SceneRouter.is_busy():
+				SceneRouter.go_to(Game.SCENE_CUSTOMIZE))
 		hud.results_cover_changed.connect(_on_results_cover_changed)
 		hud.menu_pressed.connect(func() -> void:
 			if not SceneRouter.is_busy():
 				SceneRouter.go_to(Game.SCENE_MAIN_MENU))
 		if hud != null:
 			hud.set_missions(missions.rows())
-		if SettingsManager.touch_controls_enabled():
-			_touch = RunnerTouch.new()
-			_touch.name = "RunnerTouch"
-			add_child(_touch)
-			_touch.setup(player)
+		_sync_touch_controls()
 		AudioManager.play_music("music_race")
+	completed_setup_stages += 1
 	_qa_load_mark("hud_done")
+	_begin_distance_feedback()
 
 	# A Canvas loader does not prevent the first 3D frame from submitting the
 	# entire cold world. Native covered loading first hides original geometry,
-	# warms its resource inventory with tiny probes, then reveals the unchanged
-	# real instances (including skin/MultiMesh). Web keeps its proven order.
+	# then draws the unchanged real instances (including skin/MultiMesh). Web
+	# keeps its proven order. iOS isolates batches to avoid repeatedly drawing
+	# already-warmed scenery through its simulator's software GLES renderer.
 	var deferred_background := _begin_covered_background_warmup()
 	_qa_load_mark("initial_visual_start")
-	var initial_warmup := InitialVisualWarmup.warm(self, deferred_background)
-	# Android emulator traces show the generic 128-probe pass can occupy the
-	# render thread for longer than the entire loading deadline, even with host
-	# graphics. Reveal actual scene instances in bounded batches instead; this
-	# still uploads the resources the opening gameplay needs, without warming
-	# absent-at-start variants before the player can enter the run. Keep the
-	# existing probe pass on iOS until native timings justify the same policy.
+	var initial_warmup := InitialVisualWarmup.warm(self, deferred_background,
+			deferred_background and OS.has_feature("ios"))
+	# Native Compatibility traces show the generic 128-probe pass consumes the
+	# loading budget before original geometry draws. Android and iOS both warm
+	# actual scene instances here; exact HUD/contact-pair and final sky draws
+	# below still complete before gameplay or the loader can be exposed.
 	if deferred_background and initial_warmup != null:
-		if not OS.has_feature("android"):
-			_startup_warmup = ShaderWarmup.warm(self, {}, RunnerTrack.SHADER_WARMUP_SCOPE,
-					initial_warmup.originally_visible_ids())
-			_qa_load_mark("shader_warm_start")
-			if is_instance_valid(_startup_warmup):
-				await _startup_warmup.tree_exited
-			_qa_load_mark("shader_warm_done")
 		if not _covered_warmup_can_finish():
 			return
 		initial_warmup.begin_reveal()
 	if initial_warmup != null:
 		await initial_warmup.completed
+		completed_setup_stages += 1
 		_qa_load_mark("initial_visual_done")
 		# Completion is emitted after draw. Start the next pass on a new process
 		# frame so it cannot mistake that same signal for its own first draw.
@@ -290,6 +321,7 @@ func _ready() -> void:
 		# Hidden Canvas shaders are outside both 3D warmup inventories. Submit
 		# the speed overlay invisibly while build_finished still holds countdown.
 		await hud.warm_render_resources()
+		completed_setup_stages += 1
 		await _stage()
 		_qa_load_mark("hud_warm_done")
 	# Contact patches first meet PlayerRim farther down the course. Their
@@ -298,13 +330,14 @@ func _ready() -> void:
 	if not GameConfig.is_headless():
 		await ShaderWarmup.warm_instanced_pair(self, VisualLibrary.contact_patch_mesh(),
 				VisualLibrary.contact_shadow_material(0.22))
+		completed_setup_stages += 1
 		await _stage()
 		_qa_load_mark("instanced_warm_done")
 	if not deferred_background:
 		build_finished = true
 		_qa_load_mark("build_finished_no_deferred_sky")
-	# Native covered loading already submitted this exact inventory before
-	# revealing original geometry. Avoid a duplicate serial probe pass.
+	# Native covered loading already drew original instances. Keep the generic
+	# resource-inventory pass on the existing non-covered path only.
 	if not deferred_background:
 		# Select only runner late-content probes. Shared cached materials,
 		# visible nodes, feature probes and particles remain unchanged on web.
@@ -319,6 +352,7 @@ func _ready() -> void:
 		# sky. Full resolution, MSAA, fog, lights and geometry remain unchanged.
 		await _stage()
 		await RenderingServer.frame_post_draw
+		completed_setup_stages += 1
 		await _stage()
 		if not _covered_warmup_can_finish():
 			return
@@ -481,20 +515,34 @@ func _connect_player() -> void:
 	player.ramp_launched.connect(_on_ramp)
 	player.jumped.connect(_on_player_jumped)
 	player.slid.connect(_on_player_slid)
-	player.lane_changed.connect(func() -> void: missions.note_lane_change())
+	player.obstacle_cleared.connect(_on_obstacle_cleared)
+	player.lane_changed.connect(_on_player_lane_changed)
 	player.presentation_event.connect(_on_presentation_event)
 
 
+func _on_player_lane_changed() -> void:
+	missions.note_lane_change()
+	_note_guidance_action(&"lane_changed")
+
+
 func _on_player_jumped() -> void:
-	missions.note_jump()
 	if running:
 		AudioManager.play_sfx("sfx_jump", 1.0, -1.0)
 
 
 func _on_player_slid() -> void:
-	missions.note_slide()
 	if running:
 		AudioManager.play_sfx("sfx_slide", 1.0, -2.0)
+
+
+func _on_obstacle_cleared(action: StringName) -> void:
+	match action:
+		&"jump":
+			missions.note_jump()
+			_note_guidance_action(&"jump_cleared")
+		&"slide":
+			missions.note_slide()
+			_note_guidance_action(&"slide_cleared")
 
 
 func _player_visual_config() -> Dictionary:
@@ -533,7 +581,7 @@ func _process(delta: float) -> void:
 		return
 	_presentation_time += delta
 	if _dead:
-		if player != null:
+		if player != null and not _daily_completed:
 			player.tick(delta, player.speed)
 		_update_follow_fx(0.0)
 		if vfx != null:
@@ -558,14 +606,19 @@ func _process(delta: float) -> void:
 		if vfx != null:
 			vfx.tick(delta)
 		return
+	_tick_guidance_feedback(delta)
 	elapsed += delta
 	var speed := RunnerConfig.speed_at(elapsed) - float(hits_taken) * RunnerConfig.HIT_SPEED_LOSS \
 		* maxf(0.0, 1.0 - clean_metres / 180.0)
 	speed = maxf(speed, RunnerConfig.START_SPEED * 0.6)
 
 	var before := player.distance
-	_begin_activity_tick(delta)
-	player.tick(delta, speed)
+	# Finish at the course boundary. Never tick through hazards beyond its end.
+	var step := delta
+	if _is_daily():
+		step = minf(step, maxf(0.0, float(daily_context["target_distance"]) - before) / speed)
+	_begin_activity_tick(step)
+	player.tick(step, speed)
 	_commit_activity_tick()
 	# A collision can emit died synchronously inside tick(). The saved result
 	# is already final then; do not add another score/mission tick behind it.
@@ -580,6 +633,12 @@ func _process(delta: float) -> void:
 	_score += gained * RunnerConfig.POINTS_PER_METRE * float(multiplier)
 	missions.note_distance(player.distance)
 	_update_biome_milestone(player.distance)
+	if _feedback.advance(player.distance) and hud != null:
+		hud.set_personal_target(_feedback.target_model())
+		hud.celebrate_distance_record()
+	if _is_daily() and player.distance >= float(daily_context["target_distance"]):
+		_finish_run(true)
+		return
 
 	# Difficulty is distance-driven rather than time-driven: a player who dies
 	# early and restarts should always see the same gentle opening, however
@@ -624,12 +683,21 @@ func _commit_activity_tick() -> void:
 	var seconds := _activity_seconds
 	_activity_seconds = 0.0
 	var gained := maxf(0.0, player.distance - _activity_distance)
-	Progression.record_runner_activity(seconds, gained, player.distance, _activity_clean + gained)
+	# Daily activity counts toward cumulative achievements, while its distance
+	# and clean-run records remain separate from ordinary Waddle Run records.
+	Progression.record_runner_activity(seconds, gained,
+		0.0 if _is_daily() else player.distance,
+		0.0 if _is_daily() else _activity_clean + gained)
 
 
 func _enter_running(retry: bool) -> void:
+	# Enroll before the first activity tick can identify this as a returning save.
+	if not _is_daily() and _guidance.begin(SaveManager.data):
+		_persist_guidance()
+	if _touch != null and is_instance_valid(_touch):
+		_touch.cancel_gesture()
 	running = true
-	Telemetry.run_started()
+	Telemetry.run_started("runner")
 	if not retry:
 		missions.begin_run()
 	player.set_input_enabled(true)
@@ -637,6 +705,7 @@ func _enter_running(retry: bool) -> void:
 		hud.set_missions(missions.rows())
 		hud.set_pause_available(true)
 		hud.show_message("GO!")
+	_refresh_guidance()
 	_emit_lifecycle("runner_running", {
 		"retry": retry,
 		"max_fps": Engine.max_fps,
@@ -646,6 +715,119 @@ func _enter_running(retry: bool) -> void:
 		"viewport_width": get_viewport().get_visible_rect().size.x,
 		"viewport_height": get_viewport().get_visible_rect().size.y,
 	})
+
+
+## --- Optional opening-run guidance -----------------------------------------
+
+func _sync_touch_controls() -> void:
+	if player == null or hud == null:
+		return
+	if SettingsManager.touch_controls_enabled():
+		if not is_instance_valid(_touch):
+			_touch = RunnerTouch.new()
+			_touch.name = "RunnerTouch"
+			add_child(_touch)
+			_touch.setup(player)
+	elif is_instance_valid(_touch):
+		_touch.cancel_gesture()
+		_touch.set_process_unhandled_input(false)
+		_touch.queue_free()
+		_touch = null
+
+
+func _input(event: InputEvent) -> void:
+	# Presentation only: observing a device never performs or confirms a move.
+	var family := _guidance_input_family
+	if event is InputEventScreenTouch and event.pressed and is_instance_valid(_touch):
+		family = "touch"
+	elif event is InputEventKey and event.pressed and not event.echo:
+		family = "key"
+	elif (event is InputEventJoypadButton and event.pressed) \
+			or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
+		family = "joy"
+	if family != _guidance_input_family:
+		_guidance_input_family = family
+		_refresh_guidance()
+
+
+func _guidance_active() -> bool:
+	return not _is_daily() and running and not _dead and is_instance_valid(player) and player.accepts_input() \
+		and not _world_covered and (not is_inside_tree() or not get_tree().paused) \
+		and (bool(SettingsManager.get_setting("gameplay", "tutorial_prompts")) or _guidance.is_replay)
+
+
+## Read-only model seam shared by the HUD, regression checks and gallery states.
+func guidance_model() -> Dictionary:
+	if not _guidance_active():
+		return {"visible": false}
+	var family := _guidance_input_family
+	if family.is_empty():
+		family = "touch" if is_instance_valid(_touch) else "key"
+	var bindings: Dictionary = {}
+	if family != "touch":
+		for action: String in ["steer_left", "steer_right", "jump", "slide"]:
+			bindings[action] = SettingsManager.describe_action_binding(action, family)
+	return _guidance.model(family == "touch", bindings, _guidance_confirmed)
+
+
+func _refresh_guidance() -> void:
+	if hud != null:
+		hud.set_guidance(guidance_model())
+
+
+func _persist_guidance() -> void:
+	if _guidance.is_replay:
+		return
+	SaveManager.set_value(RunnerGuidance.SAVE_KEY, _guidance.state.duplicate(true))
+	SaveManager.save_now()
+
+
+func _on_guidance_save_loaded() -> void:
+	if _guidance.is_replay:
+		return
+	_guidance.load_state(SaveManager.get_value(RunnerGuidance.SAVE_KEY))
+	_clear_guidance_confirmation()
+	_refresh_guidance()
+
+
+func _note_guidance_action(action: StringName) -> void:
+	if not _guidance_active():
+		return
+	# A cloud adoption can have moved this checkpoint forward since entry.
+	_guidance.load_state(SaveManager.get_value(RunnerGuidance.SAVE_KEY))
+	if not _guidance.observe(action):
+		return
+	_guidance_confirmed = _guidance.confirmation()
+	_guidance_confirm_left = GUIDANCE_CONFIRM_TIME
+	_persist_guidance()
+	_refresh_guidance()
+
+
+func _on_guidance_skipped() -> void:
+	if not _guidance_active():
+		return
+	_guidance.load_state(SaveManager.get_value(RunnerGuidance.SAVE_KEY))
+	if not _guidance.skip():
+		return
+	if _touch != null and is_instance_valid(_touch):
+		_touch.cancel_gesture()
+	_clear_guidance_confirmation()
+	_persist_guidance()
+	_refresh_guidance()
+
+
+func _clear_guidance_confirmation() -> void:
+	_guidance_confirmed = ""
+	_guidance_confirm_left = 0.0
+
+
+func _tick_guidance_feedback(delta: float) -> void:
+	if not _guidance_active() or _guidance_confirm_left <= 0.0:
+		return
+	_guidance_confirm_left = maxf(0.0, _guidance_confirm_left - delta)
+	if _guidance_confirm_left <= 0.0:
+		_clear_guidance_confirmation()
+		_refresh_guidance()
 
 
 ## --- Camera -----------------------------------------------------------------
@@ -682,7 +864,7 @@ func _place_camera(delta: float, snap: bool) -> void:
 	var chase_height := fit.y
 	var look_ahead := _layout.runner_look_ahead if _layout != null else 11.0
 	var lift := 0.32 if player.position.y < 1.6 else 0.72
-	var intro := smoothstep(0.0, 1.0, _intro_t)
+	var intro := 0.0 if UITheme.reduced_motion() else smoothstep(0.0, 1.0, _intro_t)
 	_land_dip = move_toward(_land_dip, 0.0, delta * 2.8)
 	var target := Vector3(player.position.x * 0.55, chase_height + player.position.y * lift,
 		player.position.z + chase_distance)
@@ -728,7 +910,7 @@ func _place_authored_camera(delta: float, snap: bool) -> void:
 	var fit := RunnerCameraComposition.reference_fit(_camera_hero_height, speed_fov, portrait)
 	var pitch := fit.z
 	var lift := 0.32 if player.position.y < 1.6 else 0.72
-	var intro := smoothstep(0.0, 1.0, _intro_t)
+	var intro := 0.0 if UITheme.reduced_motion() else smoothstep(0.0, 1.0, _intro_t)
 	_land_dip = move_toward(_land_dip, 0.0, delta * 2.8)
 	var target := Vector3(player.position.x * 0.75,
 		maxf(fit.y - _land_dip, 2.95) + player.position.y * lift + intro * fit.y * 0.75,
@@ -778,8 +960,12 @@ func _settle_camera(delta: float) -> void:
 	var lens := 58.0
 	# Fit the prone body above the powder/gauge. Portrait preserves more course
 	# above its rear-facing slide; desktop presents the face-first tumble.
+	# The rear Emperor's prone silhouette sits higher than the old front
+	# fallback inside the same authored bounds. Lower its desktop frame into
+	# the reference powder aperture while preserving its full mesh and outfit.
+	var sole := 0.73 if portrait else (0.79 if player._visual.has_reviewed_runner_backend() else 0.71)
 	var fit := RunnerCameraComposition.solve(height, lens,
-		0.13 if portrait else 0.19, 0.73 if portrait else 0.71, 5.0)
+		0.13 if portrait else 0.19, sole, 5.0)
 	var target := Transform3D(Basis.from_euler(Vector3(deg_to_rad(-5.0), 0.0, 0.0)),
 		Vector3(player.position.x, player.position.y + fit.y, player.position.z + fit.x))
 	var blend := smoothstep(0.10, 1.05, _catch_elapsed + minf(delta, 0.05))
@@ -919,27 +1105,74 @@ func _on_hit_taken(hits_left: int) -> void:
 	if hud != null:
 		hud.flash_hit()
 		if hits_left > 0:
-			hud.show_message("%d left" % hits_left)
+			hud.show_message("Avalanche closing in!" if hits_left > 1 else "Avalanche right behind!")
+
+
+func _starting_biome() -> int:
+	return RunnerDailyChallenge.starting_biome(daily_context)
+
+
+func _use_guided_opening() -> bool:
+	return not _is_daily() and _guidance.pending() and (
+		_guidance.is_replay or bool(SettingsManager.get_setting("gameplay", "tutorial_prompts")))
+
+
+func _is_daily() -> bool:
+	return not daily_context.is_empty()
+
+
+func _run_mode() -> Dictionary:
+	return {"id": "daily", "label": "DAILY TRAIL", "best_label": "DAILY BEST",
+		"date": daily_context.get("day", ""), "completed": _daily_completed,
+		"target_distance": daily_context.get("target_distance", 1200.0)} if _is_daily() else {"id": "endless"}
+
+
+func _begin_distance_feedback() -> void:
+	if is_instance_valid(_distance_marker):
+		_distance_marker.queue_free()
+	_distance_marker = null
+	var previous := Progression.runner_best_distance()
+	if _is_daily():
+		previous = float(RunnerDailyChallenge.summary(SaveManager.data, daily_context)["best_distance"])
+	_feedback.begin_run(previous, _run_mode())
+	if not GameConfig.is_headless():
+		_distance_marker = _feedback.create_distance_marker()
+		if _distance_marker != null:
+			add_child(_distance_marker)
+	if hud != null:
+		hud.set_personal_target(_feedback.target_model())
 
 
 func _on_death() -> void:
+	_finish_run(false)
+
+
+func _finish_run(completed: bool = false) -> void:
 	if _dead:
 		return
 	_commit_activity_tick()
+	_daily_completed = completed and _is_daily()
 	_dead = true
 	running = false
+	if _touch != null and is_instance_valid(_touch):
+		_touch.cancel_gesture()
+	_clear_guidance_confirmation()
+	_refresh_guidance()
 	if _hit_distortion != null:
 		_hit_distortion.reset()
 	_catch_elapsed = 0.0
 	_catch_camera_captured = false
-	_emit_lifecycle("runner_death")
+	_catch_visual_captured = false
+	_emit_lifecycle("runner_daily_completed" if _daily_completed else "runner_death")
 	if player != null:
 		# Natural third-hit deaths already entered DEAD. Forced/sim endings use
 		# the same frozen player state rather than accumulating distance here.
 		if player.state != RunnerPlayer.State.DEAD:
 			player.kill()
 		player.set_input_enabled(false)
-	if chaser != null:
+		if _daily_completed and player._visual != null:
+			player._visual.set_pose(PenguinVisual.Pose.CELEBRATE)
+	if chaser != null and not _daily_completed:
 		chaser.overrun(UITheme.reduced_motion())
 	if hud != null:
 		hud.set_pause_available(false)
@@ -954,9 +1187,9 @@ func _on_death() -> void:
 		_camera_shake = 0.0
 		_shake_roll = 0.0
 		_fov_kick = 0.0
-	AudioManager.play_sfx("sfx_snowball_hit")
+	AudioManager.play_sfx("sfx_finish" if _daily_completed else "sfx_snowball_hit")
 	var score := int(_score)
-	Telemetry.run_ended(player.distance if player != null else 0.0, score, fish)
+	Telemetry.run_ended("completed" if completed else "death", player.distance if player != null else 0.0, score, fish, roundi(elapsed * 1000.0))
 	# Bank the whole result in one synchronous save below. Mission completion
 	# can award currency and stage the next board; saving here used to write an
 	# incomplete result and force another autosave after score/fish were added.
@@ -964,10 +1197,20 @@ func _on_death() -> void:
 	if hud != null:
 		hud.set_missions(missions.rows())
 	var previous := Progression.runner_high_score()
-	var is_best := Progression.submit_runner_score(score, player.distance if player != null else 0.0)
+	var is_best := false
+	if _is_daily():
+		previous = int(RunnerDailyChallenge.summary(SaveManager.data, daily_context)["best_score"])
+		var updated := RunnerDailyChallenge.record_result(SaveManager.data, daily_context,
+			player.distance if player != null else 0.0, score, fish, _daily_completed)
+		SaveManager.set_value(RunnerDailyChallenge.SAVE_KEY, updated.get(RunnerDailyChallenge.SAVE_KEY, {}))
+		is_best = score > previous
+	else:
+		is_best = Progression.submit_runner_score(score, player.distance if player != null else 0.0)
 	Progression.evaluate_runner_achievements()
+	var fish_before := Progression.get_fish()
 	if fish > 0:
 		Progression.add_fish(fish)
+	var fish_banked := maxi(Progression.get_fish() - fish_before, 0)
 	_pending_results = {
 		"distance": player.distance if player != null else 0.0,
 		"fish": fish,
@@ -976,36 +1219,61 @@ func _on_death() -> void:
 		"is_new_best": is_best,
 		"missions": missions.completed_this_run(),
 		"mission_rows": missions.rows().duplicate(true),
+		"board": missions.board_summary(),
+		"mission_rewards": missions.rewards_this_run(),
+		"fish_banked": fish_banked,
+		"run_mode": _run_mode(),
+		"feedback": _feedback.result(player.distance if player != null else 0.0,
+			player.final_damage_context() if player != null else {}, UITheme.is_touch(),
+			RunnerFeedback.current_bindings()),
+		"cosmetic_target": CosmeticTarget.summary(),
 	}
 	SaveManager.save_now()
-	LeaderboardClient.submit_completed_run("runner", "runner", score)
+	if not _is_daily():
+		LeaderboardClient.submit_completed_run("runner", "runner", score, _run_board_environment)
 
 
 func _advance_catch(delta: float) -> void:
 	if not _dead or _pending_results.is_empty():
+		return
+	if _daily_completed:
+		# Success has no avalanche wipeout or fabricated failure instruction.
+		_catch_elapsed += minf(delta, 0.05)
+		if _catch_elapsed < 0.35:
+			return
+		var completed_summary := _pending_results
+		_pending_results = {}
+		if hud != null:
+			hud.show_game_over(completed_summary)
+		_emit_lifecycle("runner_results_ready")
 		return
 	# A stalled frame must not skip the entire visible catch. This clock owns
 	# only the animation; distance, awards and the saved result stay frozen.
 	_catch_elapsed = minf(CATCH_TIME, _catch_elapsed + minf(delta, 0.05))
 	if _catch_elapsed >= 0.15 and player != null and player._visual != null:
 		# Presentation only: retain DEAD/input-off, frozen distance and collision
-		# authority while the existing belly-slide pose falls into the powder.
-		player._visual.set_pose(PenguinVisual.Pose.SLIDE)
+		# authority while the existing authored model is lifted by the powder.
+		if not _catch_visual_captured:
+			_catch_visual_origin = player._visual.position
+			_catch_visual_captured = true
+		# Use the same equipped authored model upright as the snow picks it up.
+		# A camera-facing turn awaits an authored front; never substitute the old rig.
+		player._visual.set_pose(PenguinVisual.Pose.AIR)
 		if not UITheme.reduced_motion():
-			# Turn only the visual facade: root yaw, hitbox, distance and lane
-			# authority remain untouched. One bounded tip resolves into the pose.
-			var viewport_size := get_viewport().get_visible_rect().size
-			var portrait := viewport_size.y >= viewport_size.x
-			var turn := smoothstep(0.18, 0.72, _catch_elapsed)
-			var tip := sin(PI * smoothstep(0.15, 1.10, _catch_elapsed))
-			player._visual.rotation = Vector3(0.0, 0.0 if portrait else PI * turn, -0.16 * tip)
-			if not portrait:
-				player._visual.present_catch_face(smoothstep(0.30, 0.85, _catch_elapsed), camera)
+			var lift := smoothstep(0.20, 0.95, _catch_elapsed)
+			var carry := smoothstep(1.05, 2.05, _catch_elapsed)
+			player._visual.position = _catch_visual_origin + Vector3(
+				0.30 * carry, 1.35 * lift - 0.25 * carry, 0.30 * lift - 1.40 * carry)
+			var tip := sin(PI * smoothstep(0.20, 1.95, _catch_elapsed))
+			player._visual.rotation = Vector3(0.0, 0.0, -0.18 * tip)
+
 	if chaser != null:
 		chaser.present_overrun(_catch_elapsed / CATCH_TIME)
 		if hud != null and player != null:
 			hud.set_stats(player.distance, fish, int(_score), _last_multiplier,
 				player.hits_left, chaser.gap)
+	if hud != null:
+		hud.set_catch_progress(_catch_elapsed / CATCH_TIME)
 	if _catch_elapsed < CATCH_TIME:
 		return
 	var summary := _pending_results
@@ -1022,14 +1290,23 @@ func restart() -> void:
 	# not reset the covered world or consume a seed during scene navigation.
 	if SceneRouter.is_busy():
 		return
+	_run_board_environment = LeaderboardClient.current_board_environment()
+	Telemetry.run_ended("restart", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
 	_emit_lifecycle("runner_retry_started")
+	if _touch != null and is_instance_valid(_touch):
+		_touch.cancel_gesture()
+	_clear_guidance_confirmation()
+	if hud != null:
+		hud.set_guidance({"visible": false})
 	if hud != null:
 		hud.set_pause_available(false)
 		hud.hide_game_over()
 	_dead = false
+	_daily_completed = false
 	_catch_elapsed = 0.0
 	_catch_camera_captured = false
+	_catch_visual_captured = false
 	_pending_results.clear()
 	running = false
 	elapsed = 0.0
@@ -1054,7 +1331,7 @@ func restart() -> void:
 	missions.begin_run()
 	if hud != null:
 		hud.set_missions(missions.rows())
-	track.reset(_rng.randi(), _runner_dressing_density(RunnerTrack.Biome.DAY))
+	track.reset(_rng.randi(), _runner_dressing_density(_starting_biome()), daily_context, _use_guided_opening())
 	remove_child(player)
 	player.queue_free()
 	player = RunnerPlayer.new()
@@ -1075,10 +1352,10 @@ func restart() -> void:
 		_sky_birds.reset()
 	if _painted_sea != null:
 		_painted_sea.follow_z(0.0)
-		_painted_sea.blend_environment(_runner_environment(RunnerTrack.Biome.DAY), 1.0)
+		_painted_sea.blend_environment(_runner_environment(_starting_biome()), 1.0)
 	if _painted_clouds != null:
 		_painted_clouds.follow_z(0.0)
-		_painted_clouds.blend_environment(_runner_environment(RunnerTrack.Biome.DAY), 1.0)
+		_painted_clouds.blend_environment(_runner_environment(_starting_biome()), 1.0)
 	# The results panel covered these readouts, so the live HUD still contains
 	# the completed run until gameplay feeds it again. Reset
 	# it in this same retry callback: the first live frame must never show stale score,
@@ -1087,6 +1364,7 @@ func restart() -> void:
 		hud.set_stats(0.0, 0, 0, 1, player.hits_left, chaser.gap)
 		hud.set_powerups(player.powerups)
 		hud.set_speed_ratio(0.0)
+	_begin_distance_feedback()
 	_place_camera(0.0, true)
 	# Retry stays in the warm scene. Do not add a second first-run countdown:
 	# input and gameplay authority become live before this callback returns.
@@ -1144,13 +1422,25 @@ func _update_follow_fx(pace: float) -> void:
 		_painted_clouds.follow_z(player.position.z)
 	if vfx != null:
 		vfx.set_cull_centre(player.global_position + Vector3.UP)
+	var calm := UITheme.reduced_motion()
 	if _near_snow != null:
 		_near_snow.global_position = player.global_position + Vector3(
 				player.position.x * -0.5, 3.4, -4.0)
-		_near_snow.amount_ratio = 0.72 + pace * 0.28
+		_near_snow.amount_ratio = 0.22 if calm else 0.72 + pace * 0.28
+		var flakes := _near_snow.process_material as ParticleProcessMaterial
+		flakes.initial_velocity_min = 0.5 if calm else 2.0
+		flakes.initial_velocity_max = 1.0 if calm else 4.5
+		flakes.gravity = Vector3(0.1, -1.0, 1.0) if calm else Vector3(0.6, -3.4, 9.0)
 	if _spindrift != null:
-		_spindrift.global_position = player.global_position + Vector3(0.0, 0.65, -5.0)
-		_spindrift.amount_ratio = 0.42 + pace * 0.58
+		# Gentle, multi-second gust envelope; fixed quiet strength in Reduced Motion.
+		# Emission points stay outside the lane deck and normals blow outward.
+		var gust := 0.5 + 0.5 * sin(_presentation_time * 0.75)
+		_spindrift.global_position = Vector3(0.0, 0.40, player.global_position.z - 5.0)
+		_spindrift.amount_ratio = 0.20 if calm else (0.30 + 0.35 * gust) * (0.65 + 0.35 * pace)
+		var wind := _spindrift.process_material as ParticleProcessMaterial
+		wind.initial_velocity_min = 1.0 if calm else 3.0 + gust
+		wind.initial_velocity_max = 2.0 if calm else 5.0 + gust * 2.0
+
 	if _rim != null:
 		_rim.global_position = player.global_position + Vector3(-1.5, 2.35, 1.7)
 
@@ -1192,7 +1482,7 @@ func _active_powerup_vfx_color() -> Color:
 func _build_environment() -> void:
 	if GameConfig.is_headless():
 		return
-	var day := _runner_environment(RunnerTrack.Biome.DAY)
+	var day := _runner_environment(_starting_biome())
 	var world_env := WorldEnvironment.new()
 	var env := Environment.new()
 	var sky := Sky.new()
@@ -1324,7 +1614,9 @@ func _runner_environment(biome: int) -> Dictionary:
 		RunnerTrack.Biome.DAY:
 			values.merge({"ambient_color": Color(0.90, 0.96, 1.0),
 				"sky_contribution": 0.55, "fill": Color(0.84, 0.94, 1.0),
-				"fill_energy": 0.40, "rim_energy": 0.95}, true)
+				"fill_energy": 0.40, "rim_energy": 0.95,
+				"water_tint": Color(0.008, 0.44, 0.75), "water_haze": Vector2(110.0, 600.0),
+				"water_crest_tint": Vector3(0.08, 0.75, 1.0), "water_detail_weight": 1.0}, true)
 		RunnerTrack.Biome.DUSK:
 			values.merge({"ambient": maxf(ambient, 0.50),
 				"ambient_color": Color(0.78, 0.84, 1.0), "sky_contribution": 0.32,
@@ -1359,10 +1651,14 @@ func _runner_dressing_density(biome: int) -> float:
 
 
 func _on_runner_setting_changed(key: String, _value: Variant) -> void:
+	if key == "gameplay/touch_controls":
+		_sync_touch_controls()
+		_guidance_input_family = "touch" if is_instance_valid(_touch) else "key"
+	if key == "gameplay/tutorial_prompts" or key == "gameplay/touch_controls":
+		_refresh_guidance()
 	if key == "display/quality_preset" and track != null:
-		# Runner profiles currently choose density at setup from DAY. Keep that
-		# same contract while making an in-run governor change effective now.
-		track.set_dressing_density(_runner_dressing_density(RunnerTrack.Biome.DAY))
+		var biome := track.biome_at_z(player.position.z) if player != null else _starting_biome()
+		track.set_dressing_density(_runner_dressing_density(biome))
 
 
 func _environment_blend_target(biome: int) -> Dictionary:
@@ -1483,13 +1779,26 @@ func _add_weather() -> void:
 	drift.name = "Spindrift"
 	drift.local_coords = false
 	var wind := ParticleProcessMaterial.new()
-	wind.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	wind.emission_box_extents = Vector3(10.5, 0.48, 7.0)
-	wind.direction = Vector3(0.55, 0.02, 1.0).normalized()
-	wind.spread = 14.0
-	wind.initial_velocity_min = 8.0
-	wind.initial_velocity_max = 16.0
-	wind.gravity = Vector3(1.8, -0.7, 7.0)
+	# One existing emitter, same particle budget: distribute its points along
+	# both shoulders instead of a box that fills all three playable lanes.
+	wind.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_DIRECTED_POINTS
+	var points := Image.create(32, 1, false, Image.FORMAT_RGBAF)
+	var normals := Image.create(32, 1, false, Image.FORMAT_RGBAF)
+	for i: int in 32:
+		var side := -1.0 if i < 16 else 1.0
+		var z := -7.0 + float(i % 16) * 14.0 / 15.0
+		points.set_pixel(i, 0, Color(side * (RunnerConfig.DECK_HALF_WIDTH + 0.75), 0.0, z, 1.0))
+		var outward := Vector3(side * 0.60, 0.02, 1.0).normalized()
+		normals.set_pixel(i, 0, Color(outward.x, outward.y, outward.z, 1.0))
+	wind.emission_point_texture = ImageTexture.create_from_image(points)
+	wind.emission_normal_texture = ImageTexture.create_from_image(normals)
+	wind.emission_point_count = 32
+	wind.direction = Vector3(0.0, 0.0, 1.0)
+	wind.spread = 10.0
+	wind.initial_velocity_min = 3.0
+	wind.initial_velocity_max = 7.0
+	wind.gravity = Vector3(0.0, -0.25, 2.0)
+
 	wind.scale_min = 0.45
 	wind.scale_max = 1.35
 	drift.process_material = wind
@@ -1499,13 +1808,13 @@ func _add_weather() -> void:
 			Color(0.86, 0.95, 1.0, 0.42), 32, 0.78).duplicate() as StandardMaterial3D
 	mote.material = _drift_mat
 	drift.draw_pass_1 = mote
-	drift.amount = (20 if UITheme.reduced_motion() else 46) if quality == "high" \
-			else (14 if UITheme.reduced_motion() else 30)
+	drift.amount = 46 if quality == "high" else 30
 	drift.lifetime = 1.25
 	drift.preprocess = 1.2
 	drift.visibility_aabb = AABB(Vector3(-24, -8, -18), Vector3(48, 16, 42))
 	add_child(drift)
 	_spindrift = drift
+	_update_follow_fx(0.0)
 
 
 ## --- Pause ------------------------------------------------------------------
@@ -1529,7 +1838,10 @@ func _toggle_pause() -> void:
 		return
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
+	if player != null:
+		player.set_input_enabled(false)
 	tree.paused = true
+	_refresh_guidance()
 	_pause_layer = CanvasLayer.new()
 	_pause_layer.layer = 90
 	_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -1674,6 +1986,7 @@ func _close_runner_settings() -> void:
 		_runner_settings_panel = null
 	if _pause_layer != null and is_instance_valid(_pause_layer):
 		(_pause_layer.get_child(0) as Control).show()
+	_refresh_guidance()
 
 
 func _on_hud_pause_pressed() -> void:
@@ -1698,6 +2011,11 @@ func _close_pause() -> void:
 	if _pause_layer != null and is_instance_valid(_pause_layer):
 		_pause_layer.queue_free()
 	_pause_layer = null
+	if _touch != null and is_instance_valid(_touch):
+		_touch.cancel_gesture()
+	if player != null:
+		player.set_input_enabled(running and not _dead)
+	_refresh_guidance()
 
 
 func _on_results_cover_changed(covered: bool) -> void:
@@ -1747,6 +2065,7 @@ func _restore_covered_viewport() -> void:
 
 
 func _exit_tree() -> void:
+	Telemetry.run_ended("quit", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
 	if running and not _dead and missions != null:
 		missions.checkpoint()

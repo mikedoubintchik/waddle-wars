@@ -22,6 +22,10 @@ func _process(delta: float) -> void:
 	if _remaining > 0.0 or SceneRouter.is_busy():
 		return
 	_remaining = 0.5
+	# Restoring a menu before the first main-menu draw skips its boot-cover
+	# completion callback. Wait for the real ready signal before routing.
+	if JavaScriptBridge.eval("window.__wwBootReady === null ? 'ready' : 'waiting'", true) != "ready":
+		return
 	var current := get_tree().current_scene
 	if current == null or not current.scene_file_path.begins_with("res://scenes/menus/"):
 		return

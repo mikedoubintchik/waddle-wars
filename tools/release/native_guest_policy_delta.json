@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "state": "prepared_guest_leaderboard_policy_delta",
+  "prepared_date": "2026-10-24",
+  "scope": "Automatic generated guest leaderboard participation on supported iOS and Android builds; production/testing identities and analytics choices separate. Prepared source is not proof of publication or runtime acceptance.",
+  "predecessor_receipt": "tools/release/native_account_policy_delta.json",
+  "predecessor_receipt_sha256": "5f3b8cc0f31f422976547448ef383c8c3f18f790f8011af1b128997ac1523872",
+  "predecessor_scope": "Immutable historical account-policy preparation receipt; its original prepared/publication hashes remain unchanged.",
+  "publication_verified_at_preparation": false,
+  "pages": {
+    "privacy": {
+      "path": "web/native/privacy.html",
+      "url": "https://waddlewars.io/native/privacy.html",
+      "predecessor_prepared_sha256": "08f71acfa206a0f6bf9c7ac68ab68323a4ed47bd6c8d00217d1c3b4321be69b7",
+      "prepared_sha256": "0c4a341d70a586c909b2cc7cd3a064b29876317fdba013141f4a87c4016d0f25"
+    },
+    "deletion": {
+      "path": "web/native/delete-data.html",
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "predecessor_prepared_sha256": "ba7b2c248bb5b95aa75f37e39e45e957ad01a0d6c354b30ce3b31236eb268adf",
+      "prepared_sha256": "405fb6e2a318f73dfe584c9f97ed8efcbc3b54597f2d0e92b1357137040b2f4d"
+    }
+  }
+}

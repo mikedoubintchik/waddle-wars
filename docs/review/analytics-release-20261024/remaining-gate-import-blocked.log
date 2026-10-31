@@ -1,0 +1,287 @@
+Using Godot binary: godot
+Case filter: art_review_integrity art_tool_tests runner_day_geometry commerce_backend commerce_revenuecat_backend leaderboard_name_privacy cloud_save_privacy_backend account_retirement_backend glacier_gauntlet_art item_cache_art page_fidelity_corrections runner_covered_world founder_candidate founder_candidate_browser menu_load_test customize_orientation_reflow_test course_poster_wave2_test cosmetic_target_ui runner_progression runner_repeat_menu runner_results_rows runner_sim runner_churn race_sim time_trial ghost endless_sim tutorial_sim grand_prix_sim
+run_tests.sh: isolated project import reported errors
+Import failure evidence: /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/tests/waddle-wars-tests-33237-24536
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__goggles_ski__none.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__goggles_ski__scarf_bowtie.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__goggles_ski__scarf_rainbow.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__goggles_ski__scarf_red.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__none__none.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__none__scarf_bowtie.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__none__scarf_rainbow.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__hat_headset__none__scarf_red.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_aviator__none.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_aviator__scarf_bowtie.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_aviator__scarf_rainbow.webp[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_aviator__scarf_red.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_ski__none.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_ski__scarf_bowtie.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_ski__scarf_rainbow.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__goggles_ski__scarf_red.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__none__none.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__none__scarf_bowtie.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__none__scarf_rainbow.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | body_snowy__none__none__scarf_red.webp[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | loader_penguin_expedition_v1.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | title_expedition_landscape_v1.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | title_expedition_portrait_v1.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | waddle_wars_wordmark_v2.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | waddle_wars_wordmark_v3.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | waddle_wars_wordmark_v4.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | music_aurora.ogg[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | music_final.ogg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | music_iceberg.ogg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | music_race.ogg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | music_title.ogg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_boost.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_checkpoint.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_chirp.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_countdown.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_finish.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_fish.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_go.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_impact.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_jump.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_land.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_powerup.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | sfx_powerup_use.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_respawn.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_shield_break.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_shove.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_slide.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_snowball_hit.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_splash.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_stumble.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_swim.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_throw.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_ui_hover.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_ui_select.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_unlock.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | sfx_victory.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | AtkinsonHyperlegibleNext-wght.ttf[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | LilitaOne-Regular.ttf[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | icon.svg[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | waddle_wars_app_icon_v2.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | waddle_wars_app_icon_v3.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | waddle_wars_app_icon_v4.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | avalanche-catch-chrome-941x1672.jpg[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | customize.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | menu.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | missions.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | play-phone-achievements-1080x1920.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | play-phone-results-1080x1920.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | feature-graphic-1024x500-v2.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | feature-graphic-1024x500.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | feature_graphic.template.svg[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | icon-512-v4.png[39m[0m
+[  99% ] [90m[1m_update_scan_actions[22m | icon-1024-v4.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+ERROR: Blender path is invalid or not set, check your Editor Settings. Cannot configure blender path in headless mode.
+   at: query (modules/gltf/editor/editor_scene_importer_blend.cpp:552)
+cannot connect to daemon at tcp:5037: Connection refused
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registering global classes... (416 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | BillingClient
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | AIController
+[   0% ] update_scripts_classes | DifficultyDB
+[   1% ] update_scripts_classes | PersonalitiesDB
+[   1% ] update_scripts_classes | ArtCatalog
+[   1% ] update_scripts_classes | CharacterLook
+[   1% ] update_scripts_classes | CourseVisualProfile
+[   2% ] update_scripts_classes | RunnerArtSet
+[   2% ] update_scripts_classes | ChaseCamera
+[   2% ] update_scripts_classes | HeroPenguinRig
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | PenguinVisual
+[   3% ] update_scripts_classes | Racer
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | ReviewedRunnerPenguin
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | TrailEffect
+[   5% ] update_scripts_classes | CommerceCatalog
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | CosmeticShop
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | WaddleNativeBilling
+[   6% ] update_scripts_classes | PremiumCosmeticShop
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | CoursesDB
+[   6% ] update_scripts_classes | CourseAurora
+[   7% ] update_scripts_classes | CourseBase
+[   7% ] update_scripts_classes | CourseCinder
+[   7% ] update_scripts_classes | CourseEndless
+[   7% ] update_scripts_classes | CourseGlacier
+[   8% ] update_scripts_classes | CourseHollow
+[   8% ] update_scripts_classes | CourseIceberg
+[   8% ] update_scripts_classes | CourseTutorial
+[   8% ] update_scripts_classes | PathGuide
+[   9% ] update_scripts_classes | TrackBuilder
+[   9% ] update_scripts_classes | TrackBuildResult
+[   9% ] update_scripts_classes | EndlessManager
+[   9% ] update_scripts_classes | FishPickup
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | GhostSystem
+[  10% ] update_scripts_classes | HazardCrackingIce
+[  10% ] update_scripts_classes | HazardGeyser
+[  11% ] update_scripts_classes | HazardIcicle
+[  11% ] update_scripts_classes | HazardPlatform
+[  11% ] update_scripts_classes | HazardSeal
+[  11% ] update_scripts_classes | HazardSnowball
+[  11% ] update_scripts_classes | HazardWindZone
+[  12% ] update_scripts_classes | ItemBox
+[  12% ] update_scripts_classes | PolarBear
+[  12% ] update_scripts_classes | PowerupsDB
+[  12% ] update_scripts_classes | PowerupSystem
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | RaceManager
+[  13% ] update_scripts_classes | SkyAnchor
+[  13% ] update_scripts_classes | Snowball
+[  14% ] update_scripts_classes | SnowballPickup
+[  14% ] update_scripts_classes | SnowDriftField
+[  14% ] update_scripts_classes | SnowTrail
+[  14% ] update_scripts_classes | SunShafts
+[  15% ] update_scripts_classes | SurfacesDB
+[  15% ] update_scripts_classes | TutorialManager
+[  15% ] update_scripts_classes | PlayerController
+[  15% ] update_scripts_classes | RacerController
+[  16% ] update_scripts_classes | TiltSteering
+[  16% ] update_scripts_classes | TouchControls
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | FeedbackClient
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | ShareManager
+[  17% ] update_scripts_classes | AchievementsDB
+[  17% ] update_scripts_classes | CosmeticsDB
+[  17% ] update_scripts_classes | CosmeticTarget
+[  18% ] update_scripts_classes | DailyChallenge
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | RunnerCameraComposition
+[  18% ] update_scripts_classes | RunnerChaser
+[  19% ] update_scripts_classes | RunnerConfig
+[  19% ] update_scripts_classes | RunnerDailyChallenge
+[  19% ] update_scripts_classes | RunnerFeedback
+[  19% ] update_scripts_classes | RunnerGame
+[  20% ] update_scripts_classes | RunnerGuidance
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | RunnerMissions
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | RunnerPaintedClouds
+[  21% ] update_scripts_classes | RunnerPaintedSea
+[  21% ] update_scripts_classes | RunnerPlayer
+[  21% ] update_scripts_classes | RunnerReferenceIce
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | RunnerRouteSequences
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | RunnerTouch
+[  23% ] update_scripts_classes | RunnerTrack
+[  23% ] update_scripts_classes | RunnerVfx
+[  23% ] update_scripts_classes | CloudSaveReconciler
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | AccountAuthPresentation
+[  24% ] update_scripts_classes | AccountDeletionPanel
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | ExpeditionMenuStyle
+[  27% ] update_scripts_classes | ExpeditionSubmenuShell
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | FrontEndBackdrop
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | LayoutProfile
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | RaceMinimap
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | PauseMenu
+[  31% ] update_scripts_classes | PenguinLoader
+[  31% ] update_scripts_classes | PortraitSceneFraming
+[  32% ] update_scripts_classes | RaceHUD
+[  32% ] update_scripts_classes | ReferenceSceneSidecar
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | RotateOverlay
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | RunnerHUD
+[  33% ] update_scripts_classes | RunnerHUDArt
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | SettingsAccountArt
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | TitleScreen
+[  35% ] update_scripts_classes | TouchScroll
+[  35% ] update_scripts_classes | UITheme
+[  35% ] update_scripts_classes | UtilityReferenceArt
+[  35% ] update_scripts_classes | UtilityScreenLayout
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | BootProfiler
+[  38% ] update_scripts_classes | BootWarmup
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | InitialVisualWarmup
+[  38% ] update_scripts_classes | PerfTicker
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | ShaderWarmup
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | VisualLibrary
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 

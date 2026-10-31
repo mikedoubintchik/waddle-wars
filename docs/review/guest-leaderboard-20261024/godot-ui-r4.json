@@ -1,0 +1,44 @@
+{
+  "state": "failed",
+  "cases": [
+    {
+      "case": "account_auth_ui",
+      "exit": 0,
+      "error": false,
+      "seconds": 5.779,
+      "results": [
+        "[account-auth-ui] DONE: 104/104 passed"
+      ]
+    },
+    {
+      "case": "leaderboard_post_action",
+      "exit": 0,
+      "error": false,
+      "seconds": 2.723,
+      "results": [
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] DONE: 219 passed, 0 failed"
+      ]
+    },
+    {
+      "case": "settings_account_reference",
+      "exit": 0,
+      "error": false,
+      "seconds": 3.533,
+      "results": [
+        "[settings-account-reference] DONE: 585/585 passed"
+      ]
+    },
+    {
+      "case": "settings_tabs_reference",
+      "exit": 1,
+      "error": false,
+      "seconds": 4.787,
+      "results": [
+        "[settings-tabs-reference] DONE: 1454/1469 passed"
+      ]
+    }
+  ]
+}

@@ -79,7 +79,7 @@ var _base_camp_overlay: Control = null
 
 
 func _ready() -> void:
-	Telemetry.app_open_once()
+	Telemetry.menu_ready.call_deferred()
 	UITheme.make_background(self)
 	UITheme.apply_ui_scale(self)
 	_profile = LayoutProfile.for_viewport(get_viewport())

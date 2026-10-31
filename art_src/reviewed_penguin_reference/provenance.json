@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "preserved_at": "2026-10-19T20:01:17.244425+00:00",
+  "purpose": "Source-only copies of independent historical pose-oracle recipes; no rendered evidence regenerated or replaced",
+  "files": [
+    {
+      "version": "v3",
+      "original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v3/render_reference.py",
+      "retained_source": "art_src/reviewed_penguin_reference/v3/render_reference.py",
+      "sha256": "1989c9d7b27ead1c1e96106de2cd49ffefd7d868f8d5712c6baa27b4eeac2083",
+      "bytes": 11602,
+      "original_preserved": true
+    },
+    {
+      "version": "v6",
+      "original": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/penguin-waddle-reference-20261016/v6/render_reference.py",
+      "retained_source": "art_src/reviewed_penguin_reference/v6/render_reference.py",
+      "sha256": "0631036064378b8bca939f30f82bfeb83393a6e6f950bf856fbbce2a97933a9d",
+      "bytes": 11263,
+      "original_preserved": true
+    }
+  ],
+  "model_sha256": "206632fc655b49dc590caa621b01f2ce83ccd3108ff4a4c82787e0e8a016eef2",
+  "verification": "exact byte readback and extractor pin parity; no Blender run"
+}

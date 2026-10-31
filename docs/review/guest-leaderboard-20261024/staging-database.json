@@ -1,0 +1,8 @@
+{
+  "state": "created_empty_not_deployed",
+  "created": true,
+  "database_name": "waddle-wars-leaderboard-staging",
+  "database_id": "e85dfb21-319f-4daf-be7a-a2e4b3deb159",
+  "production_database_unchanged": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+  "no_production_data_copied": true
+}

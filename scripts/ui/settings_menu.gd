@@ -1107,34 +1107,36 @@ func _build_audio_section() -> void:
 
 func _build_gameplay_section() -> void:
 	var body := _section("gameplay", "Controls")
-	_add_slider_row(body, "gameplay", "steer_sensitivity", "Steer Sensitivity",
-		0.5, 1.5, 0.05, true, "How sharply the penguin answers a turn.")
-	# Tilt only appears where a lean can actually be read. On a desktop it
-	# would be a control that does nothing, which is worse than an absent one.
-	if TiltSteering.supported():
-		_add_toggle_row(body, "gameplay", "tilt_steering", "Tilt Steering",
-			"Lean the phone left and right to steer. Dragging still works and "
-			+ "takes over whenever your finger is down.")
-		_add_slider_row(body, "gameplay", "tilt_sensitivity", "Tilt Sensitivity",
-			0.4, 2.0, 0.05, true, "How far you have to lean for a full turn.")
-		_add_toggle_row(body, "gameplay", "tilt_invert", "Invert Tilt",
-			"Swap which way the lean steers.")
-		_add_tilt_status_row(body)
-
-	_add_toggle_row(body, "gameplay", "slide_toggle_mode", "Slide: Toggle Mode",
-		"On: press once to keep sliding. Off: hold the button.")
-	_add_toggle_row(body, "gameplay", "tutorial_prompts", "Tutorial Prompts",
-		"Control hints during a race.")
+	var runner := not GameConfig.RACE_VISIBLE_IN_MVP or Game.mode == Game.Mode.RUNNER
+	if not runner:
+		_add_slider_row(body, "gameplay", "steer_sensitivity", "Steer Sensitivity",
+			0.5, 1.5, 0.05, true, "How sharply the penguin answers a turn.")
+		if TiltSteering.supported():
+			_add_toggle_row(body, "gameplay", "tilt_steering", "Tilt Steering",
+				"Lean the phone left and right to steer. Dragging still works and "
+				+ "takes over whenever your finger is down.")
+			_add_slider_row(body, "gameplay", "tilt_sensitivity", "Tilt Sensitivity",
+				0.4, 2.0, 0.05, true, "How far you have to lean for a full turn.")
+			_add_toggle_row(body, "gameplay", "tilt_invert", "Invert Tilt",
+				"Swap which way the lean steers.")
+			_add_tilt_status_row(body)
+		_add_toggle_row(body, "gameplay", "slide_toggle_mode", "Slide: Toggle Mode",
+			"On: press once to keep sliding. Off: hold the button.")
+	_add_toggle_row(body, "gameplay", "tutorial_prompts", "Opening Run Guidance" if runner else "Tutorial Prompts",
+		"Optional lane, jump and slide hints during your opening runs." if runner else "Control hints during a race.")
 	_add_toggle_row(body, "gameplay", "vibration", "Vibration")
+	_add_toggle_row(body, "online", "leaderboard_enabled", "Leaderboard",
+		"Waddle Run best scores post automatically while online. Guests get a generated public name. Off stops future posts.")
 	_add_slider_row(body, "gameplay", "gamepad_deadzone", "Gamepad Deadzone",
 		0.05, 0.6, 0.05, false, "Ignores stick movement this close to centre.")
 	_add_link_row(body, "Key Bindings", "Rebind keyboard and gamepad controls.",
 		"Customise", "res://scenes/menus/controls.tscn")
 	_add_choice_row(body, "gameplay", "touch_controls", "Touch Controls", [
 		["auto", "Auto"], ["on", "On"], ["off", "Off"],
-	], "Auto shows the on-screen pad on touchscreens only.")
-	_add_slider_row(body, "gameplay", "touch_scale", "Touch Button Size", 0.7, 1.4, 0.05, true)
-	_add_slider_row(body, "gameplay", "touch_opacity", "Touch Button Opacity", 0.2, 1.0, 0.05, true)
+	], "Auto enables swipes and tap-to-jump on touchscreens." if runner else "Auto shows the on-screen pad on touchscreens only.")
+	if not runner:
+		_add_slider_row(body, "gameplay", "touch_scale", "Touch Button Size", 0.7, 1.4, 0.05, true)
+		_add_slider_row(body, "gameplay", "touch_opacity", "Touch Button Opacity", 0.2, 1.0, 0.05, true)
 
 
 func _build_accessibility_section() -> void:
@@ -1159,6 +1161,11 @@ func _build_accessibility_section() -> void:
 
 func _build_online_section() -> void:
 	var body := _section("online", "Account & Progress")
+	if Telemetry.collection_available():
+		_add_choice_row(body, "online", "analytics", "Help Improve Waddle Wars", [
+			["off", "Off"], ["anonymous", "Basic"], ["retention", "Return Visits"]],
+			"Basic shares gameplay counts. Return Visits adds a random device ID to measure repeat play. No account name or email.")
+		_note(body, "Choose Off to stop collection and remove the local analytics ID.")
 	if not AccountAuthPresentation.account_surface_enabled():
 		_account_status_label = _note(body, _account_status())
 		# There are no editable account settings in the offline mobile edition.

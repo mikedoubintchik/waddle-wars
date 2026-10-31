@@ -1,0 +1,43 @@
+{
+  "state": "google_production_track_51_readback_verified",
+  "before": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+        "versionCodes": [
+          "46"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "after": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (51) Daily Trail and challenges",
+        "versionCodes": [
+          "51"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "New in 1.1: Daily Trail is a fixed 1,200 m course with unlimited retries. Rebalanced challenges start with obstacle jumps; timed slides and optional guidance make controls clearer. Refreshed menus, HUD, retry screens and outfit previews. Optional analytics controls in Settings. Core play remains free and works offline."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "release_notes_en_us": "New in 1.1: Daily Trail is a fixed 1,200 m course with unlimited retries. Rebalanced challenges start with obstacle jumps; timed slides and optional guidance make controls clearer. Refreshed menus, HUD, retry screens and outfit previews. Optional analytics controls in Settings. Core play remains free and works offline.",
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "artifact_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "utc": "2026-10-25T14:55:47.554730+00:00"
+}

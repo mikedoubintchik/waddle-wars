@@ -1,0 +1,13 @@
+{
+  "state": "bounded_harness_cleanup_complete_media_retained",
+  "removed_capture_harness_files": 8,
+  "retained_recipe": "capture-recipe.json",
+  "runtime_override_removed": true,
+  "production_source_edited": false,
+  "free_before_bytes": 13972406272,
+  "free_after_bytes": 13972426752,
+  "actual_available_gain_bytes": 20480,
+  "retained": "all unique raw/stills/video/currentuploads/originals/attemptlogs",
+  "archive": "Newunique media pending Drive preservation; no archiveCURRENT or worktree cleanup",
+  "broad_cleanup": "Not expanded; prior known-cache set exhausted, uniqueoldbatches need preservation"
+}

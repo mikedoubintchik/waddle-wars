@@ -1,0 +1,26 @@
+{
+  "state": "passed",
+  "seconds": 11.214,
+  "cases": [
+    {
+      "case": "guest_leaderboard",
+      "exit": 0,
+      "error": false,
+      "results": [
+        "[guest-leaderboard] 43 passed, 0 failed"
+      ]
+    },
+    {
+      "case": "online_auth_contract",
+      "exit": 0,
+      "error": false,
+      "results": [
+        "[online_auth_contract] DONE: 80 passed, 0 failed"
+      ]
+    }
+  ],
+  "isolated_workspace_removed": true,
+  "isolated_userdata_removed": true,
+  "fresh_global_class_and_uid_discovery": true,
+  "unchanged_asset_import_cache": "accepted export-final retained; resource bytes/settings unchanged; editor revalidated"
+}

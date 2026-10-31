@@ -1,0 +1,3564 @@
+{
+  "assignment": "WW-IOS49-DERIVEDDATA-RETIRE",
+  "status": "obsolete_DerivedData_retired_cache_only_partial",
+  "retired_root": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData",
+  "root_absent": true,
+  "completed_utc": "2026-10-25T05:30:11Z",
+  "elapsed_seconds": 1.19240403175354,
+  "files": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/info.plist",
+      "relative_path": "info.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156819,
+        "bytes": 429,
+        "mtime_ns": 1792890403400858813,
+        "ctime_ns": 1792890403401105857
+      },
+      "sha256": "1b37bee16f57d887ac22f372e03103f5777fd0501534fd5d91f9892fd2891c06",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/info.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-32daed1954a7d5dd0789fcaf2a9bb78b.sdkstatcache",
+      "relative_path": "SDKStatCaches.noindex/iphoneos26.5-23F81a-32daed1954a7d5dd0789fcaf2a9bb78b.sdkstatcache",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157301,
+        "bytes": 1489900,
+        "mtime_ns": 1792890406593056600,
+        "ctime_ns": 1792890406627635598
+      },
+      "sha256": "8a8f852db49f790d5cdbb767568e4d4a9aba2214d8d72d55edccf59c173e31a0",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Test/LogStoreManifest.plist",
+      "relative_path": "Logs/Test/LogStoreManifest.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156760,
+        "bytes": 266,
+        "mtime_ns": 1792890403059240158,
+        "ctime_ns": 1792890403059349950
+      },
+      "sha256": "60eaf88f4906667e989d9df09f7083654c974ee360cb1c06bf5c83d00d087f90",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Test/LogStoreManifest.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Launch/LogStoreManifest.plist",
+      "relative_path": "Logs/Launch/LogStoreManifest.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156722,
+        "bytes": 266,
+        "mtime_ns": 1792890402531569669,
+        "ctime_ns": 1792890402531672003
+      },
+      "sha256": "60eaf88f4906667e989d9df09f7083654c974ee360cb1c06bf5c83d00d087f90",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Launch/LogStoreManifest.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Build/655CD2B4-65B8-4E9A-AD12-FF5F3B6E9492.xcactivitylog",
+      "relative_path": "Logs/Build/655CD2B4-65B8-4E9A-AD12-FF5F3B6E9492.xcactivitylog",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158316,
+        "bytes": 30188,
+        "mtime_ns": 1792890432209635253,
+        "ctime_ns": 1792890432209635253
+      },
+      "sha256": "9f620dbfb5e8d7a584c008cf629e985fbabaf23f024f1a9cb6f6f72f22937e0e",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Build/655CD2B4-65B8-4E9A-AD12-FF5F3B6E9492.xcactivitylog"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Build/LogStoreManifest.plist",
+      "relative_path": "Logs/Build/LogStoreManifest.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158317,
+        "bytes": 1697,
+        "mtime_ns": 1792890432210199715,
+        "ctime_ns": 1792890432210538218
+      },
+      "sha256": "19bdd0c850434d316127b0d818b6c7c0f57c3eac6194a42e44a541dd09edd4e3",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Build/LogStoreManifest.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Package/LogStoreManifest.plist",
+      "relative_path": "Logs/Package/LogStoreManifest.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156751,
+        "bytes": 266,
+        "mtime_ns": 1792890403020437338,
+        "ctime_ns": 1792890403020545755
+      },
+      "sha256": "60eaf88f4906667e989d9df09f7083654c974ee360cb1c06bf5c83d00d087f90",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Package/LogStoreManifest.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Logs/Localization/LogStoreManifest.plist",
+      "relative_path": "Logs/Localization/LogStoreManifest.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156720,
+        "bytes": 266,
+        "mtime_ns": 1792890402529951241,
+        "ctime_ns": 1792890402530073242
+      },
+      "sha256": "60eaf88f4906667e989d9df09f7083654c974ee360cb1c06bf5c83d00d087f90",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Logs/Localization/LogStoreManifest.plist"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/UIKit-B02THY138W83RRZNU7J0LZCRN.pcm",
+      "relative_path": "ModuleCache.noindex/UIKit-B02THY138W83RRZNU7J0LZCRN.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158009,
+        "bytes": 10783568,
+        "mtime_ns": 1792890415237759867,
+        "ctime_ns": 1792890415241886855
+      },
+      "sha256": "00a29594b39d18d2d01d5524ca42ba6616dd9528f2a2cc53d3cddaf18b888c60",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_stdarg-5QXK1AI9K9FHUWIKW8UOYE3UT.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_stdarg-5QXK1AI9K9FHUWIKW8UOYE3UT.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157709,
+        "bytes": 41400,
+        "mtime_ns": 1792890410676834566,
+        "ctime_ns": 1792890410677111401
+      },
+      "sha256": "656e6a8251ba8b3c0b083c55911c9139e54ba01e8229b2e68dae77b6dc60561d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/UIUtilities-6LMPNF33MXZTGATNEMXCQEPXH.pcm",
+      "relative_path": "ModuleCache.noindex/UIUtilities-6LMPNF33MXZTGATNEMXCQEPXH.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157889,
+        "bytes": 71032,
+        "mtime_ns": 1792890414052316583,
+        "ctime_ns": 1792890414052570960
+      },
+      "sha256": "b4f04725616f6470b9ef392993bd6f63257e37ce7730aaebdc4ce0eaa8147bcd",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_stdint-4MII0GZDICQ7QDBQLKSVD6T7J.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_stdint-4MII0GZDICQ7QDBQLKSVD6T7J.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157734,
+        "bytes": 43632,
+        "mtime_ns": 1792890411317800033,
+        "ctime_ns": 1792890411318101077
+      },
+      "sha256": "21eb407111053e7eb2b592a062ee96723db28f1043a1b838ab674dcafabc302f",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/ImageIO-4RFG7X6DJSIHDBIASBB3YBRXJ.pcm",
+      "relative_path": "ModuleCache.noindex/ImageIO-4RFG7X6DJSIHDBIASBB3YBRXJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157770,
+        "bytes": 948360,
+        "mtime_ns": 1792890412988568378,
+        "ctime_ns": 1792890412989183174
+      },
+      "sha256": "f725356ea8aafc5357f5be75b101795fa2773f6bd32d99e792141ed21515af9d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreTransferable-5S8TPZA922W54FE6YUS6OSV31.pcm",
+      "relative_path": "ModuleCache.noindex/CoreTransferable-5S8TPZA922W54FE6YUS6OSV31.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157810,
+        "bytes": 53264,
+        "mtime_ns": 1792890413561014604,
+        "ctime_ns": 1792890413561252731
+      },
+      "sha256": "9c770e851e436e393e750777890821569887a8f876b1f2b9cdc81b2bbeff1e6a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CFNetwork-6UK7JUDU24K2DOQBULDCQ98BB.pcm",
+      "relative_path": "ModuleCache.noindex/CFNetwork-6UK7JUDU24K2DOQBULDCQ98BB.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157758,
+        "bytes": 343208,
+        "mtime_ns": 1792890412708628664,
+        "ctime_ns": 1792890412708948167
+      },
+      "sha256": "831ef290156c1ddeaf70d9af20d855411a0e25eaa914965c0cabc05dfa276da7",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Session.modulevalidation",
+      "relative_path": "ModuleCache.noindex/Session.modulevalidation",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157206,
+        "bytes": 211,
+        "mtime_ns": 1792890406100584155,
+        "ctime_ns": 1792890406100584155
+      },
+      "sha256": "06c6205173f40a3ad0bd98304205e881157f2a6b03be5153fd6098ee6f6c7231",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/IOSurface-6VKGAAGEAH2X8AXDSVHZQAERZ.pcm",
+      "relative_path": "ModuleCache.noindex/IOSurface-6VKGAAGEAH2X8AXDSVHZQAERZ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157814,
+        "bytes": 223720,
+        "mtime_ns": 1792890413708486911,
+        "ctime_ns": 1792890413708915664
+      },
+      "sha256": "08d186cd34475ef53197973586aa557ddbd72a27d0cfa561a335e300e9b2d822",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Metal-BY1WE9EJ11S1ZFDQZJCGTPPUC.pcm",
+      "relative_path": "ModuleCache.noindex/Metal-BY1WE9EJ11S1ZFDQZJCGTPPUC.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157854,
+        "bytes": 2720896,
+        "mtime_ns": 1792890413988135081,
+        "ctime_ns": 1792890413992359237
+      },
+      "sha256": "6cec12d446c666ac7b18db85f36cce984a850344e852e42e665c203070e0f636",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_inttypes-D1A1BE34382C3R3JVM70QDDNP.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_inttypes-D1A1BE34382C3R3JVM70QDDNP.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157737,
+        "bytes": 44248,
+        "mtime_ns": 1792890411583138726,
+        "ctime_ns": 1792890411583364228
+      },
+      "sha256": "c92bdf19d9c2f2af253a7b54c9e38d536c9a048d673bc03d727bbe1a9ec94fb4",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/SwiftUI-DACZRMPD0GIEAHQ5SYGU68V7H.pcm",
+      "relative_path": "ModuleCache.noindex/SwiftUI-DACZRMPD0GIEAHQ5SYGU68V7H.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158084,
+        "bytes": 55832,
+        "mtime_ns": 1792890415300698277,
+        "ctime_ns": 1792890415300933070
+      },
+      "sha256": "072c62c41af6b201490a529c237cd8be5edfda0c81f0960dcc61b5a73aba0f87",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/UserNotifications-36EUNKFR1PVML7IMZQ9WJDO9D.pcm",
+      "relative_path": "ModuleCache.noindex/UserNotifications-36EUNKFR1PVML7IMZQ9WJDO9D.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157829,
+        "bytes": 290776,
+        "mtime_ns": 1792890413786227093,
+        "ctime_ns": 1792890413787216725
+      },
+      "sha256": "42ea2672eb818791d8977d3c0acdb51016ac3cf2d591b8fa51b5f001c36e7955",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/FileProvider-7T8XCHSE27KHNQXE2S468PL0Y.pcm",
+      "relative_path": "ModuleCache.noindex/FileProvider-7T8XCHSE27KHNQXE2S468PL0Y.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157778,
+        "bytes": 528552,
+        "mtime_ns": 1792890413428672865,
+        "ctime_ns": 1792890413429104076
+      },
+      "sha256": "f1498dbe556ea4b9c0b01491c8741cd623b15bef407f050b7dde93bec6daed0f",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Darwin-66J52RSXG9UGD17IFDKJMPY9P.pcm",
+      "relative_path": "ModuleCache.noindex/Darwin-66J52RSXG9UGD17IFDKJMPY9P.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157742,
+        "bytes": 3969760,
+        "mtime_ns": 1792890412047152884,
+        "ctime_ns": 1792890412050159697
+      },
+      "sha256": "bcdaba33e25a5c8dda9dd12f0bcb4a3be1af55fd03a925309c0b9502586dbc70",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/os_workgroup-46Z2J5YR82LCJ2Y9U1ZTE5UY3.pcm",
+      "relative_path": "ModuleCache.noindex/os_workgroup-46Z2J5YR82LCJ2Y9U1ZTE5UY3.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157748,
+        "bytes": 96152,
+        "mtime_ns": 1792890412449736810,
+        "ctime_ns": 1792890412450048812
+      },
+      "sha256": "314d527a5f400208b0828d3cb1e8e30925175320aed4f9fa039bf3aae91f2684",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/ptrcheck-2OBOMQM0LVWRS0WXJG8VJYWY3.pcm",
+      "relative_path": "ModuleCache.noindex/ptrcheck-2OBOMQM0LVWRS0WXJG8VJYWY3.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157715,
+        "bytes": 41464,
+        "mtime_ns": 1792890410921862988,
+        "ctime_ns": 1792890410927268235
+      },
+      "sha256": "f291d63975a7f849057709e73e74b88b45d6e9211bb38866629845b785a2ac85",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-3AN3M4X3LPTXHCNBLNET7ZRC0.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_intrinsics-3AN3M4X3LPTXHCNBLNET7ZRC0.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157736,
+        "bytes": 3271784,
+        "mtime_ns": 1792890411538322030,
+        "ctime_ns": 1792890411541676304
+      },
+      "sha256": "127a064ee1f869336301bcf9e3b42d7efbd4fb515fd1046a641f366fdd14c081",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreFoundation-5B1OYTROGS8URBPMYS73A7UK3.pcm",
+      "relative_path": "ModuleCache.noindex/CoreFoundation-5B1OYTROGS8URBPMYS73A7UK3.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157750,
+        "bytes": 1334552,
+        "mtime_ns": 1792890412594413638,
+        "ctime_ns": 1792890412595486437
+      },
+      "sha256": "9908e451520c8bbfa6055ed2a990f0809204c91aaa33821dc6c4b9f4b49b9d6b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_stddef-1MTSGV6COFUKXGHYBCW58DQSE.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_stddef-1MTSGV6COFUKXGHYBCW58DQSE.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157712,
+        "bytes": 43176,
+        "mtime_ns": 1792890410799104276,
+        "ctime_ns": 1792890410799477695
+      },
+      "sha256": "68683f63969e095ca439c739362886a23b3c7c1b0dd8297012e89675ad9ed3af",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_DarwinFoundation3-8MS6RFCSB51QFFL577ZZGH42V.pcm",
+      "relative_path": "ModuleCache.noindex/_DarwinFoundation3-8MS6RFCSB51QFFL577ZZGH42V.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157735,
+        "bytes": 629496,
+        "mtime_ns": 1792890411385524519,
+        "ctime_ns": 1792890411386573568
+      },
+      "sha256": "a010ed76dd551acb19c51b76ebe6a70aaf3843fd1af48cdd8df06d8b3da0f661",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-5NIAC4GJMSS7F6B1UWLAC7VOO.pcm",
+      "relative_path": "ModuleCache.noindex/_SwiftConcurrencyShims-5NIAC4GJMSS7F6B1UWLAC7VOO.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157708,
+        "bytes": 38640,
+        "mtime_ns": 1792890410636272817,
+        "ctime_ns": 1792890410636509361
+      },
+      "sha256": "e4c0601124dc164227938677183e7969cceaba7d5374838a3385980f61b80c48",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-3HWNCIB7EM0QH3PBJJUP29W3W.pcm",
+      "relative_path": "ModuleCache.noindex/UniformTypeIdentifiers-3HWNCIB7EM0QH3PBJJUP29W3W.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157811,
+        "bytes": 229240,
+        "mtime_ns": 1792890413617943638,
+        "ctime_ns": 1792890413618704601
+      },
+      "sha256": "31497b20f7223b5a71edc4070325488d15c9373be4f72b18db56bd21e9e80e17",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreVideo-ANGWMED6A94Z13EMJLC1LO9EO.pcm",
+      "relative_path": "ModuleCache.noindex/CoreVideo-ANGWMED6A94Z13EMJLC1LO9EO.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157976,
+        "bytes": 401184,
+        "mtime_ns": 1792890414379281759,
+        "ctime_ns": 1792890414379645178
+      },
+      "sha256": "779e9f41d546db4cb122f56b26f08d1684da6e3beefa45c0bb419a39dc0f0be8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/ptrauth-4JQ9IUG542EPVOAQQBAADL9IG.pcm",
+      "relative_path": "ModuleCache.noindex/ptrauth-4JQ9IUG542EPVOAQQBAADL9IG.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157716,
+        "bytes": 50440,
+        "mtime_ns": 1792890410966472308,
+        "ctime_ns": 1792890410966680101
+      },
+      "sha256": "db0f24fda787bf7edd4d3da9244fc796c63ebed773e2a9e14315e6a0e08f0dbf",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Spatial-1OKOBZLNOO6IQNJMHFAKRYWVB.pcm",
+      "relative_path": "ModuleCache.noindex/Spatial-1OKOBZLNOO6IQNJMHFAKRYWVB.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157743,
+        "bytes": 2016768,
+        "mtime_ns": 1792890412181243178,
+        "ctime_ns": 1792890412182276227
+      },
+      "sha256": "d95f9c3030ed5b1fd00cc94b3d648d5c39bdebb685b015a32d387a2a530a676d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Foundation-5LBVI75RV54OA3UBU3B358USW.pcm",
+      "relative_path": "ModuleCache.noindex/Foundation-5LBVI75RV54OA3UBU3B358USW.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157772,
+        "bytes": 5818456,
+        "mtime_ns": 1792890413298047054,
+        "ctime_ns": 1792890413301238243
+      },
+      "sha256": "40b3c6a6f917ae1c43dd69b50962ddab18f032994dd359ef14eefd8bf5d07545",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/OSLog-76MKB9Z60VZC257JAAYUD9KT5.pcm",
+      "relative_path": "ModuleCache.noindex/OSLog-76MKB9Z60VZC257JAAYUD9KT5.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157915,
+        "bytes": 153416,
+        "mtime_ns": 1792890414109911496,
+        "ctime_ns": 1792890414110251206
+      },
+      "sha256": "98fe440af62d4d18526996b42f2a316e7a3fa9a09387203f81676e7a050109a4",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/ObjectiveC-9EPEKKIWCY4TS4SVLCPVGNKH9.pcm",
+      "relative_path": "ModuleCache.noindex/ObjectiveC-9EPEKKIWCY4TS4SVLCPVGNKH9.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157745,
+        "bytes": 303912,
+        "mtime_ns": 1792890412306626743,
+        "ctime_ns": 1792890412306972578
+      },
+      "sha256": "1331bf301360e22075ad70f7f1d0d825676b5f67fb3d4703c47d5a919f9b0cba",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Accessibility-995AQB8P8JAG1SYPJSQJ3IZQ8.pcm",
+      "relative_path": "ModuleCache.noindex/Accessibility-995AQB8P8JAG1SYPJSQJ3IZQ8.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157776,
+        "bytes": 281760,
+        "mtime_ns": 1792890413365470245,
+        "ctime_ns": 1792890413365809664
+      },
+      "sha256": "0001081e5074246f7c07e9215d3a20531269a393853889b413714745dcd73d9c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_DarwinFoundation2-1UUPLFGR5WR6DLXFQ9PZ2EXR2.pcm",
+      "relative_path": "ModuleCache.noindex/_DarwinFoundation2-1UUPLFGR5WR6DLXFQ9PZ2EXR2.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157724,
+        "bytes": 492992,
+        "mtime_ns": 1792890411151194798,
+        "ctime_ns": 1792890411151948720
+      },
+      "sha256": "adef4757adae42c150560eb851a95a9a826751b3210249c371c7bb83fe67b13e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/MachO-CJVHC3QR1SCN5KBGJN0HAAEE2.pcm",
+      "relative_path": "ModuleCache.noindex/MachO-CJVHC3QR1SCN5KBGJN0HAAEE2.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157744,
+        "bytes": 474504,
+        "mtime_ns": 1792890412243918252,
+        "ctime_ns": 1792890412244349838
+      },
+      "sha256": "fd0c9ffba459957c7ce59173c8b8f86b2f308e1ee1fdca1cec58dd297c37c76a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/SwiftUICore-59GIS0S7TA0K2PT6JBXA3XIM5.pcm",
+      "relative_path": "ModuleCache.noindex/SwiftUICore-59GIS0S7TA0K2PT6JBXA3XIM5.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157992,
+        "bytes": 58528,
+        "mtime_ns": 1792890414618721599,
+        "ctime_ns": 1792890414621605995
+      },
+      "sha256": "c112b649c0f121ba4b58e277f86ee2e1078557e57b9a840c81da9846e1a5a7ee",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/XPC-5ESLV0R08EIV11W04GO401BF0.pcm",
+      "relative_path": "ModuleCache.noindex/XPC-5ESLV0R08EIV11W04GO401BF0.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157751,
+        "bytes": 293696,
+        "mtime_ns": 1792890412651192128,
+        "ctime_ns": 1792890412651683465
+      },
+      "sha256": "2513402f9387a7c03ecde8296134eabd8beeec141aed0c1f01de153b5a49826f",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Symbols-682L400O32LI473B0SRATO4WB.pcm",
+      "relative_path": "ModuleCache.noindex/Symbols-682L400O32LI473B0SRATO4WB.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157945,
+        "bytes": 136840,
+        "mtime_ns": 1792890414249731122,
+        "ctime_ns": 1792890414250571836
+      },
+      "sha256": "d5c193210cd96814e46bec274d5776d831c539db7f44943ee9b2579d3c10e9f7",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreData-DQ8GU6TBSCR1CCCZ1DK1DOV06.pcm",
+      "relative_path": "ModuleCache.noindex/CoreData-DQ8GU6TBSCR1CCCZ1DK1DOV06.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157791,
+        "bytes": 857872,
+        "mtime_ns": 1792890413514786815,
+        "ctime_ns": 1792890413515338444
+      },
+      "sha256": "efa1121e6641b0673cd656555485c6b5490f7f5528a1daeac43341c5077a7e31",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/os-3AEIUX6XSX81Q2RXFWMQFKY7F.pcm",
+      "relative_path": "ModuleCache.noindex/os-3AEIUX6XSX81Q2RXFWMQFKY7F.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157765,
+        "bytes": 170176,
+        "mtime_ns": 1792890412767242043,
+        "ctime_ns": 1792890412767717713
+      },
+      "sha256": "eec8e90f95f838de0cefb04c27943609378ffcb353dad0c0490c45e80a975023",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Security-B1LXMBGUYU68ZS092PTVBJJCK.pcm",
+      "relative_path": "ModuleCache.noindex/Security-B1LXMBGUYU68ZS092PTVBJJCK.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157767,
+        "bytes": 872040,
+        "mtime_ns": 1792890412921868901,
+        "ctime_ns": 1792890412922513113
+      },
+      "sha256": "0010fcc75c7b22d0d2627d088d10b1e3b1d97a944d5c2c7c03c631dd77d5edfe",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreImage-CLUNKCAZRMOLV8FV9D0G1XQ2P.pcm",
+      "relative_path": "ModuleCache.noindex/CoreImage-CLUNKCAZRMOLV8FV9D0G1XQ2P.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157983,
+        "bytes": 1294704,
+        "mtime_ns": 1792890414561893984,
+        "ctime_ns": 1792890414563283577
+      },
+      "sha256": "d3f4fafcdee552e9ff78d9ab89d60b67a6964fe3bd8e7a94726599ae93083df2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_tgmath-33HV3FC5L51HI5UNF2HIRJUHH.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_tgmath-33HV3FC5L51HI5UNF2HIRJUHH.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157732,
+        "bytes": 44440,
+        "mtime_ns": 1792890411277230409,
+        "ctime_ns": 1792890411277461953
+      },
+      "sha256": "927fd065db6994c2d65b96f181af224718015c088627bab5e1b18d0e4399e21a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/modules.timestamp",
+      "relative_path": "ModuleCache.noindex/modules.timestamp",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157623,
+        "bytes": 0,
+        "mtime_ns": 1792890409506579224,
+        "ctime_ns": 1792890409506606766
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-BIRAUBPOOTYH24QCPWWZ41ME2.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_stdatomic-BIRAUBPOOTYH24QCPWWZ41ME2.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157746,
+        "bytes": 72184,
+        "mtime_ns": 1792890412352760907,
+        "ctime_ns": 1792890412353213076
+      },
+      "sha256": "a0117e69acbc56184929e9fe0dc5546fcdc7322c0fb0d5839773c8e75d78afee",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_stdbool-4CUTYSG4XOPGBFXOY8SV5BBGG.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_stdbool-4CUTYSG4XOPGBFXOY8SV5BBGG.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157710,
+        "bytes": 38440,
+        "mtime_ns": 1792890410716842436,
+        "ctime_ns": 1792890410717071438
+      },
+      "sha256": "76fa247f03f12a852fc8d53b0786a5f2c094f8448f93337f2a9c8e545188ea2e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-4DMBGPCG3OQYUD18XKXX1Q00W.pcm",
+      "relative_path": "ModuleCache.noindex/DeveloperToolsSupport-4DMBGPCG3OQYUD18XKXX1Q00W.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157711,
+        "bytes": 36344,
+        "mtime_ns": 1792890410757087683,
+        "ctime_ns": 1792890410757331726
+      },
+      "sha256": "892f927fa4da8d13933c9b885f8b1f7ac80b94a0327430cea94e18794bcd6909",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/QuartzCore-B7DRFGYHV8X94JZ88CG4LDFC7.pcm",
+      "relative_path": "ModuleCache.noindex/QuartzCore-B7DRFGYHV8X94JZ88CG4LDFC7.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157979,
+        "bytes": 717880,
+        "mtime_ns": 1792890414461951393,
+        "ctime_ns": 1792890414463154776
+      },
+      "sha256": "5735c99b7174fbc57a092f93b64643fd03f2d7664cf5f964555243d1662c99ba",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/SwiftShims-8VV2N2TBLHHW861ABAC49AZDW.pcm",
+      "relative_path": "ModuleCache.noindex/SwiftShims-8VV2N2TBLHHW861ABAC49AZDW.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157713,
+        "bytes": 153816,
+        "mtime_ns": 1792890410879633894,
+        "ctime_ns": 1792890410881320823
+      },
+      "sha256": "f68f3a953cfef655f7133cd85a2c4b795e44a46f5c7e090c0dc779ff6f9d3ae7",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/DataDetection-6EZRXNZ6AO526WHHXLAVML8O3.pcm",
+      "relative_path": "ModuleCache.noindex/DataDetection-6EZRXNZ6AO526WHHXLAVML8O3.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157970,
+        "bytes": 80704,
+        "mtime_ns": 1792890414308978630,
+        "ctime_ns": 1792890414309254965
+      },
+      "sha256": "ca950b4cd326f5106e1a2913293ea379082ddf759471e4df631c21105cf02468",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreGraphics-140US39VFK6SD5AYZ9U84UMU7.pcm",
+      "relative_path": "ModuleCache.noindex/CoreGraphics-140US39VFK6SD5AYZ9U84UMU7.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157766,
+        "bytes": 964376,
+        "mtime_ns": 1792890412847833870,
+        "ctime_ns": 1792890412849185796
+      },
+      "sha256": "c2cc7b735c64fe750001bfc9a50b775412bbb2db800f2d80fa7b47b076a127c4",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/simd-AUDOGH0B58LKZ4BNCP53PD8CD.pcm",
+      "relative_path": "ModuleCache.noindex/simd-AUDOGH0B58LKZ4BNCP53PD8CD.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157738,
+        "bytes": 3961208,
+        "mtime_ns": 1792890411855798305,
+        "ctime_ns": 1792890411859267704
+      },
+      "sha256": "58038975e395a202265dcd5ec7e53c0f266ce992952cff02ebc0dc00daf60ce5",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_float-C2X29SM38E3LFY8N4JFEF8RFY.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_float-C2X29SM38E3LFY8N4JFEF8RFY.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157707,
+        "bytes": 45680,
+        "mtime_ns": 1792890410588369641,
+        "ctime_ns": 1792890410589921152
+      },
+      "sha256": "1a78b3fe22be9f7a2ffbe653110ffea6921f4e4f1e0bd4ece72b7eb56dd278af",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_Builtin_limits-8DGV0VZJYSIMI1RNI7VUKHHWS.pcm",
+      "relative_path": "ModuleCache.noindex/_Builtin_limits-8DGV0VZJYSIMI1RNI7VUKHHWS.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157728,
+        "bytes": 44400,
+        "mtime_ns": 1792890411193068681,
+        "ctime_ns": 1792890411193529768
+      },
+      "sha256": "86ce00a55d256efdceed87c5041c2d5dce26e5b31fd44c56a63446b2b22aa037",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_DarwinFoundation1-AKS43EI1UHR9IUA9DU4AAO2A.pcm",
+      "relative_path": "ModuleCache.noindex/_DarwinFoundation1-AKS43EI1UHR9IUA9DU4AAO2A.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157718,
+        "bytes": 466320,
+        "mtime_ns": 1792890411074172663,
+        "ctime_ns": 1792890411074820168
+      },
+      "sha256": "ecbd1d88dd14fda4d0d2e61042ef5eae725b1d1cf52ed11b35f2304b03100798",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/Dispatch-5VIFFTHF3PS9OXRA53CTXNLKY.pcm",
+      "relative_path": "ModuleCache.noindex/Dispatch-5VIFFTHF3PS9OXRA53CTXNLKY.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157749,
+        "bytes": 309784,
+        "mtime_ns": 1792890412508093811,
+        "ctime_ns": 1792890412508410688
+      },
+      "sha256": "ec385f14e97e06bed279b2a73bcf230e3176ce47636dd64a2227afee3538cf3e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/OpenGLES-C4LYGP6RQO1F9B0ZZ89RARMSO.pcm",
+      "relative_path": "ModuleCache.noindex/OpenGLES-C4LYGP6RQO1F9B0ZZ89RARMSO.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157925,
+        "bytes": 1083152,
+        "mtime_ns": 1792890414186826380,
+        "ctime_ns": 1792890414188130931
+      },
+      "sha256": "03294e0b35cefa15f09cc68b7789ccf9dd4f19f4623a04f3ff55475456a4c362",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/CoreText-2DURNMRVAKMQWRIK4POQ8N9DJ.pcm",
+      "relative_path": "ModuleCache.noindex/CoreText-2DURNMRVAKMQWRIK4POQ8N9DJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157771,
+        "bytes": 1025048,
+        "mtime_ns": 1792890413076382508,
+        "ctime_ns": 1792890413077328556
+      },
+      "sha256": "dc7858dedd0d321f54e492b0fef0c374dde843dc3a53072590115e2a026e1e59",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/_AvailabilityInternal-9MEAQH3EO5H4PYLWR7WCQNTMU.pcm",
+      "relative_path": "ModuleCache.noindex/_AvailabilityInternal-9MEAQH3EO5H4PYLWR7WCQNTMU.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157717,
+        "bytes": 595832,
+        "mtime_ns": 1792890411013312685,
+        "ctime_ns": 1792890411013845814
+      },
+      "sha256": "082be3aac1c4efa590a11e3c4ce045ee61477ec1976affbf9b7d91b6c0553b99",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/os_object-6APFQM3KIOKYHWU97LNKOINKL.pcm",
+      "relative_path": "ModuleCache.noindex/os_object-6APFQM3KIOKYHWU97LNKOINKL.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157747,
+        "bytes": 62336,
+        "mtime_ns": 1792890412400045370,
+        "ctime_ns": 1792890412400311289
+      },
+      "sha256": "fc68a8c651b1c740e465e901f8c19a930d9317ec064a9159430de6bf658e4da5",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/sys_types-AMKDO84546CF6KBKHTT0FT3MY.pcm",
+      "relative_path": "ModuleCache.noindex/sys_types-AMKDO84546CF6KBKHTT0FT3MY.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157729,
+        "bytes": 43368,
+        "mtime_ns": 1792890411235422068,
+        "ctime_ns": 1792890411235702153
+      },
+      "sha256": "163c3bf03ed4a04ff5625321890c9707e1041fadf70b5a4a3741e454d9f3e8a0",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreVideo-Y9NN4HRX4EA6.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreVideo-Y9NN4HRX4EA6.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157697,
+        "bytes": 38876,
+        "mtime_ns": 1792890410075081463,
+        "ctime_ns": 1792890410075220131
+      },
+      "sha256": "6f977bfc672d8146442bd1c36edcc1846fb0c4bc53b5fed3f2b8272c6ec16ed3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/QuartzCore-Y7GOSU46RGS6.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/QuartzCore-Y7GOSU46RGS6.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157643,
+        "bytes": 41336,
+        "mtime_ns": 1792890410078578780,
+        "ctime_ns": 1792890410078698239
+      },
+      "sha256": "7801407d9976e96135ae8d74da31e36def6e7d8eb39f6b420b33d4d08799c364",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_SwiftConcurrencyShims-2T96M38N78LYI.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_SwiftConcurrencyShims-2T96M38N78LYI.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157638,
+        "bytes": 23924,
+        "mtime_ns": 1792890409699878109,
+        "ctime_ns": 1792890409701555537
+      },
+      "sha256": "4ca97928a5e214aa41dcb1ba20d43e8dac6d1a9b61236fa2fb166c76cc89dceb",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation1-3D4U9ULTH0M7F.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation1-3D4U9ULTH0M7F.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157648,
+        "bytes": 197000,
+        "mtime_ns": 1792890409746952821,
+        "ctime_ns": 1792890409747087863
+      },
+      "sha256": "943cbf6419dba1f78d8a6b63939d29a40ef18f619c8cdfd6de5d6655d3ac41ca",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreImage-3L9CQQ6A7TCR0.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreImage-3L9CQQ6A7TCR0.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157693,
+        "bytes": 38140,
+        "mtime_ns": 1792890410092162544,
+        "ctime_ns": 1792890410092318254
+      },
+      "sha256": "b698d14bae2ff9e9bb5fe09916c2b95e90411b1a18741353fa69672c474a5b10",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/DataDetection-FPOLXKI2VN5P.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/DataDetection-FPOLXKI2VN5P.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157652,
+        "bytes": 25276,
+        "mtime_ns": 1792890410005933843,
+        "ctime_ns": 1792890410006184761
+      },
+      "sha256": "6de2ef1bb19a3424e296c5bdd11c3eb75f4640fc5c2560ff646106ed313419b3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Darwin-1OFLEA9ZNG66V.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Darwin-1OFLEA9ZNG66V.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157647,
+        "bytes": 949844,
+        "mtime_ns": 1792890409873491811,
+        "ctime_ns": 1792890409874036523
+      },
+      "sha256": "0c06ac393450ac945cdc9de0bfec574947c6971250357be052d692fef280cae1",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/UIKit-20DMB2SBYC6QF.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/UIKit-20DMB2SBYC6QF.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157682,
+        "bytes": 148928,
+        "mtime_ns": 1792890410204335139,
+        "ctime_ns": 1792890410204635892
+      },
+      "sha256": "625af4702d9fe94d0d15e5b96ac908f4fca001e3a60cac004012321178d568fe",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/simd-13M3YWLLAT6AX.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/simd-13M3YWLLAT6AX.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157639,
+        "bytes": 48120,
+        "mtime_ns": 1792890409809808313,
+        "ctime_ns": 1792890409809936189
+      },
+      "sha256": "9fab46a3344bd9c78684513651938b932a88de7131b23e753c75a678d05d1b45",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreText-2W4I4866F1XUU.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreText-2W4I4866F1XUU.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157661,
+        "bytes": 36352,
+        "mtime_ns": 1792890409946426333,
+        "ctime_ns": 1792890409946644585
+      },
+      "sha256": "7b44c4ab2a02cabbf109fc273513a7a9c33f2dfe3bbb0572b07eef62f75074ad",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/SwiftUICore-3JB4L0XNR41M.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/SwiftUICore-3JB4L0XNR41M.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157689,
+        "bytes": 26920,
+        "mtime_ns": 1792890410083137729,
+        "ctime_ns": 1792890410083289105
+      },
+      "sha256": "420e13ff1911cecccb1fde2078ea267ed04020abacad4292531baba66b63cda8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_AvailabilityInternal-3D4U9ULTH0M7F.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_AvailabilityInternal-3D4U9ULTH0M7F.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157651,
+        "bytes": 448608,
+        "mtime_ns": 1792890409729862823,
+        "ctime_ns": 1792890409730195451
+      },
+      "sha256": "70c4f896fbb8f129395ee0e9f8ace366ce4b3dcf565ebb9afd58479d1abc1b63",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/ptrcheck-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/ptrcheck-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157655,
+        "bytes": 26708,
+        "mtime_ns": 1792890409738539511,
+        "ctime_ns": 1792890409738684303
+      },
+      "sha256": "985147958b2332d0708440a2931c4d693d09dca15f8e64806fa6e735f39e49bd",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreGraphics-25IP4C82UPPLD.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreGraphics-25IP4C82UPPLD.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157672,
+        "bytes": 46220,
+        "mtime_ns": 1792890409936515012,
+        "ctime_ns": 1792890409936666180
+      },
+      "sha256": "fec2f0e33f083e2e59eef8582e9d38185e57752c873451f6ef114850dfee027b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_stdatomic-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_stdatomic-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157673,
+        "bytes": 30656,
+        "mtime_ns": 1792890409879455603,
+        "ctime_ns": 1792890409879574604
+      },
+      "sha256": "9476af222487a46a9adfd22833845c622dba2a90d35d0d8737f0d1596bf0c764",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/ptrauth-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/ptrauth-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157674,
+        "bytes": 29528,
+        "mtime_ns": 1792890409879211143,
+        "ctime_ns": 1792890409879344769
+      },
+      "sha256": "dc0ed3905aa43e29824a57fc4bb257fb64f4ae9dccfbf1587a7d726a36ad048d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation3-2IM218WH22V57.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation3-2IM218WH22V57.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157660,
+        "bytes": 122388,
+        "mtime_ns": 1792890409792188562,
+        "ctime_ns": 1792890409792531522
+      },
+      "sha256": "6209b72380109a1b7f38a440b742c57248e2492e9877e908f7621e72c6cbca99",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Metal-3LH43RI0LKAY2.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Metal-3LH43RI0LKAY2.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157696,
+        "bytes": 54896,
+        "mtime_ns": 1792890410072568362,
+        "ctime_ns": 1792890410072736113
+      },
+      "sha256": "42fa7bd933f184a1600156154ea635ea276dfb7304741ace05eb2b168cd7f16d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/OpenGLES-JKMY7ULN98NY.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/OpenGLES-JKMY7ULN98NY.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157688,
+        "bytes": 148212,
+        "mtime_ns": 1792890410040678925,
+        "ctime_ns": 1792890410040993636
+      },
+      "sha256": "b60c103c60b4c3787893a416ae450ea7c16dd5082f4f98f205b72c615220ead9",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/SwiftUI-25BYL3T0ZY6OS.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/SwiftUI-25BYL3T0ZY6OS.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157695,
+        "bytes": 25560,
+        "mtime_ns": 1792890410213233578,
+        "ctime_ns": 1792890410213399121
+      },
+      "sha256": "ffa7eb46511b97293a4f1399a043906ffb61c2e14de52ebff4254e6ec15be9c3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Spatial-1YJJ97VK0KQQD.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Spatial-1YJJ97VK0KQQD.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157664,
+        "bytes": 37804,
+        "mtime_ns": 1792890409830038458,
+        "ctime_ns": 1792890409830168042
+      },
+      "sha256": "b29f882bac87ab37886e95feeabddcc0af83e6e958f038ed960ef83f9e89088b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_inttypes-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_inttypes-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157662,
+        "bytes": 24520,
+        "mtime_ns": 1792890409797980770,
+        "ctime_ns": 1792890409798275980
+      },
+      "sha256": "90868d0746fbf38ce120e59b687205d118ef857836561172ca2e4e3dfd86651a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/SwiftShims-2T96M38N78LYI.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/SwiftShims-2T96M38N78LYI.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157687,
+        "bytes": 44484,
+        "mtime_ns": 1792890409989622893,
+        "ctime_ns": 1792890409989751144
+      },
+      "sha256": "d9ba23fa40a96710a17af20bccce927411a43e76e8eef7eea257cc103d9ebfb8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Security-214O5KQZCOW3N.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Security-214O5KQZCOW3N.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157685,
+        "bytes": 34804,
+        "mtime_ns": 1792890409971513221,
+        "ctime_ns": 1792890409971681223
+      },
+      "sha256": "623c8ebe57a7bf3b1a70df6830176564f84892bdc01111aaf217be65dea1711c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/OSLog-1KNQL9EL8FTS4.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/OSLog-1KNQL9EL8FTS4.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157694,
+        "bytes": 27036,
+        "mtime_ns": 1792890410044761704,
+        "ctime_ns": 1792890410045092207
+      },
+      "sha256": "845379a6b8d64494bc5656bdf7c9f4c2967bf53fb6c3fc58c35cd903c09c814a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_limits-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_limits-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157659,
+        "bytes": 26352,
+        "mtime_ns": 1792890409778381671,
+        "ctime_ns": 1792890409778519630
+      },
+      "sha256": "c600821095521ab491b5afb1adecdfae1ff7ed21dca6017ec9f516c1653a8e05",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/DeveloperToolsSupport-36OU6Y0XAG0KU.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/DeveloperToolsSupport-36OU6Y0XAG0KU.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157699,
+        "bytes": 23760,
+        "mtime_ns": 1792890410059639978,
+        "ctime_ns": 1792890410059782937
+      },
+      "sha256": "638f0e3b243303824fb3069bf607915de96ff11782ff1d0cd6ad426f4a26f888",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/UniformTypeIdentifiers-NIJJOGSJVL5K.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/UniformTypeIdentifiers-NIJJOGSJVL5K.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157641,
+        "bytes": 27892,
+        "mtime_ns": 1792890410009227117,
+        "ctime_ns": 1792890410009348659
+      },
+      "sha256": "d59279fcd651efd341734d90442f97789173308da62345b856b289f8ca40d989",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreTransferable-1FV9BTC0RO92Y.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreTransferable-1FV9BTC0RO92Y.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157640,
+        "bytes": 24704,
+        "mtime_ns": 1792890409998019286,
+        "ctime_ns": 1792890409998187912
+      },
+      "sha256": "691aa544f22fe89c3c0bf17242aedd2ad12033e371a2b97a2999b3d9a7e29b65",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/MachO-9495KAFXRAS3.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/MachO-9495KAFXRAS3.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157675,
+        "bytes": 67340,
+        "mtime_ns": 1792890409889903595,
+        "ctime_ns": 1792890409890313056
+      },
+      "sha256": "dc532b169d31e9b2b1a65245428ed09ced7c034083faca075f0ee67618f0091a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_stdint-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_stdint-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157654,
+        "bytes": 24124,
+        "mtime_ns": 1792890409771404538,
+        "ctime_ns": 1792890409771520747
+      },
+      "sha256": "704a4c82754d30ea357431a9162998365a05ffe85c49120963ce885f162e5fe6",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_stdbool-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_stdbool-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157649,
+        "bytes": 24164,
+        "mtime_ns": 1792890409719528666,
+        "ctime_ns": 1792890409719718751
+      },
+      "sha256": "f721f808665a838a2ee068b3aa2d9a7ddbdca30776c60be080a209b62ac839ea",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/ImageIO-3C4G1THIQO10A.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/ImageIO-3C4G1THIQO10A.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157700,
+        "bytes": 33628,
+        "mtime_ns": 1792890410084963867,
+        "ctime_ns": 1792890410085151744
+      },
+      "sha256": "d5b699e903040022a19fd13c3d0559295b4c658b2c5b7036ac3c477d13302217",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/os-37IYMT9ECYAT.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/os-37IYMT9ECYAT.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157642,
+        "bytes": 62848,
+        "mtime_ns": 1792890409920557440,
+        "ctime_ns": 1792890409920681190
+      },
+      "sha256": "fc878be8972791e0ea4d3bce7a4eca65f80b74bd53121ce9dbcc969a4ed3def5",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/UserNotifications-3LNW6BZ5467YU.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/UserNotifications-3LNW6BZ5467YU.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157702,
+        "bytes": 28564,
+        "mtime_ns": 1792890410183671158,
+        "ctime_ns": 1792890410183820409
+      },
+      "sha256": "e5cf10b2e0d4b7607b66574e79c6da7d99252da742d1a5a0465765cf388b72d9",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_float-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_float-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157658,
+        "bytes": 29612,
+        "mtime_ns": 1792890409773578095,
+        "ctime_ns": 1792890409773685179
+      },
+      "sha256": "d739ff0d09d072e4c838abf6938534ed8d53768203a2acef3deafed559ef2de6",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Dispatch-1X6URTB9E8RUM.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Dispatch-1X6URTB9E8RUM.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157676,
+        "bytes": 55268,
+        "mtime_ns": 1792890409913174012,
+        "ctime_ns": 1792890409913288721
+      },
+      "sha256": "dcf347d72f787d9fb9c09e4b898fafcd87abd12f07b3795b038ceea0064fd175",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_stdarg-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_stdarg-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157657,
+        "bytes": 26060,
+        "mtime_ns": 1792890409751469312,
+        "ctime_ns": 1792890409751611646
+      },
+      "sha256": "d5d3b037015ed3e65d5670177bd4b0fe86d860adcddf02606301706268dd9579",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_stddef-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_stddef-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157653,
+        "bytes": 26932,
+        "mtime_ns": 1792890409724377576,
+        "ctime_ns": 1792890409724561452
+      },
+      "sha256": "3f86a3c85690daf82e1f060db67809800efe1161d74d3a1b7aaeec025ebbe692",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreFoundation-37X8IICWG4GXC.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreFoundation-37X8IICWG4GXC.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157650,
+        "bytes": 88732,
+        "mtime_ns": 1792890409919585391,
+        "ctime_ns": 1792890409919843393
+      },
+      "sha256": "f663837ebbe169cbd535d809a5e156cd4aa88f3b0c2560ce61a7b1798c15baaa",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/XPC-1MMP28LPSD7RZ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/XPC-1MMP28LPSD7RZ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157680,
+        "bytes": 46244,
+        "mtime_ns": 1792890409917991130,
+        "ctime_ns": 1792890409918093880
+      },
+      "sha256": "c42e9e24a156e63255e3cc95ed4db6f2601a6cb1e486bce4811bd2d187d8433b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation2-14SXWNMU3ZLCS.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_DarwinFoundation2-14SXWNMU3ZLCS.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157644,
+        "bytes": 112088,
+        "mtime_ns": 1792890409768919187,
+        "ctime_ns": 1792890409769073563
+      },
+      "sha256": "a0039d74b43397b5c51892f01c55cc77ead7b13173637c857eb9c1a34d760859",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Accessibility-VYIYGZ1KCPTG.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Accessibility-VYIYGZ1KCPTG.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157681,
+        "bytes": 28356,
+        "mtime_ns": 1792890410003269532,
+        "ctime_ns": 1792890410003427783
+      },
+      "sha256": "8a9126444eccc7bdc1cfff1e5dcec360d437012749578126e692a0ef403465b0",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CoreData-XJQ92PAYABTK.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CoreData-XJQ92PAYABTK.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157645,
+        "bytes": 44064,
+        "mtime_ns": 1792890410036937857,
+        "ctime_ns": 1792890410037305276
+      },
+      "sha256": "36d9d622c497b2ae2b88b540f19814926a21ce7a6284bf42052aa66357cc8bce",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/os_object-37IYMT9ECYAT.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/os_object-37IYMT9ECYAT.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157677,
+        "bytes": 32104,
+        "mtime_ns": 1792890409901197343,
+        "ctime_ns": 1792890409901302218
+      },
+      "sha256": "192f4dc5a17ae2b9292d42aa5775294ca27628806a8d1ce077067ba32362923b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_tgmath-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_tgmath-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157663,
+        "bytes": 24520,
+        "mtime_ns": 1792890409803843812,
+        "ctime_ns": 1792890409803961354
+      },
+      "sha256": "614e24a31d3b2b61be68f8cdb9c6239299587023ff00f9de0a105caf68f25831",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/sys_types-14SXWNMU3ZLCS.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/sys_types-14SXWNMU3ZLCS.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157698,
+        "bytes": 23996,
+        "mtime_ns": 1792890410059932355,
+        "ctime_ns": 1792890410060051647
+      },
+      "sha256": "2a959d023d5ca92af5e554206f9e1afe715e3044b8b6268539dfac40574927cd",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/CFNetwork-3VZ00SBW9UDLT.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/CFNetwork-3VZ00SBW9UDLT.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157686,
+        "bytes": 29064,
+        "mtime_ns": 1792890409980952872,
+        "ctime_ns": 1792890409981126290
+      },
+      "sha256": "278c3eb9e263bbd3cd9dee117abbafecf09e047a7851c6931eef192e139415cd",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/ObjectiveC-1UEBW0A0EREAA.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/ObjectiveC-1UEBW0A0EREAA.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157678,
+        "bytes": 41252,
+        "mtime_ns": 1792890409899817249,
+        "ctime_ns": 1792890409899948667
+      },
+      "sha256": "d362a306a3085f5315039647d23e2650fad501dcbdae1777d5112ac600e2c141",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/_Builtin_intrinsics-2OQWMRBVRD4OJ.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/_Builtin_intrinsics-2OQWMRBVRD4OJ.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157656,
+        "bytes": 1050088,
+        "mtime_ns": 1792890409795672045,
+        "ctime_ns": 1792890409795911005
+      },
+      "sha256": "51872af0506b994a9a974de656e85e3f003d0e526e534fcf2f8c9401aebe7c79",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/IOSurface-2B2LL3EZFNKGD.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/IOSurface-2B2LL3EZFNKGD.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157691,
+        "bytes": 30004,
+        "mtime_ns": 1792890410028753673,
+        "ctime_ns": 1792890410028902757
+      },
+      "sha256": "2b7cf8a0054e1b0e41dfa7e13f943e930cb24a56f6490471313eef704ed8d773",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/FileProvider-T774CZ3W5EC4.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/FileProvider-T774CZ3W5EC4.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157701,
+        "bytes": 35648,
+        "mtime_ns": 1792890410140785559,
+        "ctime_ns": 1792890410141186937
+      },
+      "sha256": "5e7e9e1d2755b3e3a9a8784a4f4070bef0bd30d9c200e3069dd6661b7eb3ff12",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/UIUtilities-QI5IHAMY5FF5.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/UIUtilities-QI5IHAMY5FF5.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157690,
+        "bytes": 26084,
+        "mtime_ns": 1792890410027820291,
+        "ctime_ns": 1792890410028178877
+      },
+      "sha256": "417789cdf5930761b4be0a560054e80425d8474d6135358f3cc29c1c0a4a9485",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/os_workgroup-37IYMT9ECYAT.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/os_workgroup-37IYMT9ECYAT.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157679,
+        "bytes": 31184,
+        "mtime_ns": 1792890409907009634,
+        "ctime_ns": 1792890409907150094
+      },
+      "sha256": "47ff185b5af4b19fe8480706206aed58b76bbae0f39775a541b2f7ccfbbc3432",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Foundation-2F3RS29RVO43N.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Foundation-2F3RS29RVO43N.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157646,
+        "bytes": 103260,
+        "mtime_ns": 1792890409992764207,
+        "ctime_ns": 1792890409992921458
+      },
+      "sha256": "8916651b6161514900688438d54d3db073820e6493982e39080d3713eebfcda7",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/ModuleCache.noindex/4POGHH0L298F/Symbols-1ISEBPMDXMM84.pcm",
+      "relative_path": "ModuleCache.noindex/4POGHH0L298F/Symbols-1ISEBPMDXMM84.pcm",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157692,
+        "bytes": 24864,
+        "mtime_ns": 1792890410041964101,
+        "ctime_ns": 1792890410042114144
+      },
+      "sha256": "dd83a1f6d123b8226b3121d62d01d6d6c3612d1a770a0209e4c6ba98bbebc8cb",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/lock",
+      "relative_path": "CompilationCache.noindex/generic/lock",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157213,
+        "bytes": 0,
+        "mtime_ns": 1792890406112612325,
+        "ctime_ns": 1792890406112629367
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v3.actions",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v3.actions",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157219,
+        "bytes": 8304,
+        "mtime_ns": 1792890432435113327,
+        "ctime_ns": 1792890432435373620
+      },
+      "sha256": "d84ad455b07c52377cf36f8dd38f5aae683ad24ca3b26411c0e5738acf8ff6f4",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v8.index.shared",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v8.index.shared",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157216,
+        "bytes": 0,
+        "mtime_ns": 1792890406113165370,
+        "ctime_ns": 1792890406113180245
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v8.data.shared",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v8.data.shared",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157218,
+        "bytes": 0,
+        "mtime_ns": 1792890406113328538,
+        "ctime_ns": 1792890406113342413
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v8.index",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v8.index",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157215,
+        "bytes": 8288,
+        "mtime_ns": 1792890432436257168,
+        "ctime_ns": 1792890432436454794
+      },
+      "sha256": "187564af2c259bf0e71772c7d00bf7ea36185513802af96698be398994746295",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v8.data",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v8.data",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157217,
+        "bytes": 96,
+        "mtime_ns": 1792890432435510038,
+        "ctime_ns": 1792890432435695956
+      },
+      "sha256": "550dd74254232937f6bd8b60e4d1c573b968505cb8436773cc2bf9f465827959",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/CompilationCache.noindex/generic/v1.1/v3.actions.shared",
+      "relative_path": "CompilationCache.noindex/generic/v1.1/v3.actions.shared",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157220,
+        "bytes": 0,
+        "mtime_ns": 1792890406113437331,
+        "ctime_ns": 1792890406113450831
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.xcframework-ios.signature",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.xcframework-ios.signature",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157256,
+        "bytes": 442,
+        "mtime_ns": 1792890406209664562,
+        "ctime_ns": 1792890406209664562
+      },
+      "sha256": "e2b49a17233250cb7654ef7d6d5b5ba7479ed91f5c52a88ef245a897e8d0bd24",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libMoltenVK.a",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libMoltenVK.a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157270,
+        "bytes": 6917632,
+        "mtime_ns": 1792890244256393458,
+        "ctime_ns": 1792890406275724493
+      },
+      "sha256": "3f0aba9dac0779b09950824b392469b62f8b1621691d646b44ab1c231a88e1fb",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/MoltenVK.xcframework-ios.signature",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/MoltenVK.xcframework-ios.signature",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157258,
+        "bytes": 394,
+        "mtime_ns": 1792890406219288756,
+        "ctime_ns": 1792890406219288756
+      },
+      "sha256": "9e0cd851e00ba4f8507bb6620589b3c36479d4fb276fc30829c600d7515e769c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157269,
+        "bytes": 180885008,
+        "mtime_ns": 1792890245594897338,
+        "ctime_ns": 1792890406259038332
+      },
+      "sha256": "f984f822c2f504d347b63452cfff264eb6546a75c564e83eb3bc7eb294265b0e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Info.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Info.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158299,
+        "bytes": 661,
+        "mtime_ns": 1792890428880404234,
+        "ctime_ns": 1792890428880404234
+      },
+      "sha256": "b22f244fcee348cef952dd8c46ada0b540b8a76ac7a895084e580e0a1283c595",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Resources/Relocations/aarch64/waddlewars.yml",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Resources/Relocations/aarch64/waddlewars.yml",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158304,
+        "bytes": 2850,
+        "mtime_ns": 1792890428928902998,
+        "ctime_ns": 1792890428928902998
+      },
+      "sha256": "e20eb7a54e21189a52d79d79d373a5f7e0d7bb59af3fe7b7f2af092a228543eb",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Resources/DWARF/waddlewars",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Resources/DWARF/waddlewars",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158301,
+        "bytes": 23102488,
+        "mtime_ns": 1792890429029626428,
+        "ctime_ns": 1792890429029626428
+      },
+      "sha256": "903399dad2e6115b5257cfa7ec4572bb29246f85698a46ee6e3ba6e6bd3da75c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.swiftdoc",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.swiftdoc",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158184,
+        "bytes": 412,
+        "mtime_ns": 1792890416230239145,
+        "ctime_ns": 1792890416230239145
+      },
+      "sha256": "0f478b6de1f8381bbca79f03ed045ed4c0ccec23c3fa38b99bf6a5ec69ee16c0",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.swiftmodule",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.swiftmodule",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158183,
+        "bytes": 49884,
+        "mtime_ns": 1792890416228953302,
+        "ctime_ns": 1792890416228953302
+      },
+      "sha256": "c50a9b8f3127362a072612fba5c7e2517896dfeb6c8a03a6a83d8b52b8e58671",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.abi.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.swiftmodule/arm64-apple-ios.abi.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158185,
+        "bytes": 149,
+        "mtime_ns": 1792890416231484404,
+        "ctime_ns": 1792890416231484404
+      },
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.app.xcent.der",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.app.xcent.der",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157295,
+        "bytes": 175,
+        "mtime_ns": 1792890406290830060,
+        "ctime_ns": 1792890406290830060
+      },
+      "sha256": "5060fdcda820d73918ebc3d5e81fe580d9ff88f93dfacae66808fe749203b376",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.app.xcent",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.app.xcent",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157294,
+        "bytes": 437,
+        "mtime_ns": 1792890406286287277,
+        "ctime_ns": 1792890406286287277
+      },
+      "sha256": "fd57242418d3dea75d66b20b6560a01a246becafa470f860921406ad4f11f7e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_generated_info.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_generated_info.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158278,
+        "bytes": 713,
+        "mtime_ns": 1792890428578828949,
+        "ctime_ns": 1792890428578828949
+      },
+      "sha256": "b974a0c3f00694693d4ddb401741c237e3d93399e0ec4092524a998bfab95c2a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-generated-files.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-generated-files.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157277,
+        "bytes": 448,
+        "mtime_ns": 1792890406279737856,
+        "ctime_ns": 1792890406279737856
+      },
+      "sha256": "37bf26440b5233beaf1c2d8a558a2fb68c1df08ea79d950492c2bb749024174b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-own-target-headers.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-own-target-headers.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157276,
+        "bytes": 121,
+        "mtime_ns": 1792890406279274394,
+        "ctime_ns": 1792890406279274394
+      },
+      "sha256": "12ed03f05477a53a9fdc4a0af4e10c3954d23c914d83548dc9176139cfa66bd8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_generated_info.plist_thinned",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_generated_info.plist_thinned",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158268,
+        "bytes": 713,
+        "mtime_ns": 1792890428529649138,
+        "ctime_ns": 1792890428529649138
+      },
+      "sha256": "b974a0c3f00694693d4ddb401741c237e3d93399e0ec4092524a998bfab95c2a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/SwiftStdLibToolInputDependencies.dep",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/SwiftStdLibToolInputDependencies.dep",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158288,
+        "bytes": 473,
+        "mtime_ns": 1792890428767972720,
+        "ctime_ns": 1792890428767972720
+      },
+      "sha256": "15a91033a8cdcc097170ba97902f7ff17d674f552635546e27e594dbf7e8e76d",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_dependencies_thinned",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_dependencies_thinned",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158269,
+        "bytes": 1348,
+        "mtime_ns": 1792890428530694687,
+        "ctime_ns": 1792890428530694687
+      },
+      "sha256": "25817ff8052b6f78a33c84b9335fc8b29f02f53b2313243c90bbcca8b6edfb71",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.DependencyStaticMetadataFileList",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.DependencyStaticMetadataFileList",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157273,
+        "bytes": 0,
+        "mtime_ns": 1792890406277802092,
+        "ctime_ns": 1792890406277820092
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_signature",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_signature",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157299,
+        "bytes": 5,
+        "mtime_ns": 1792890406292114527,
+        "ctime_ns": 1792890406292114527
+      },
+      "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-project-headers.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-project-headers.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157275,
+        "bytes": 253,
+        "mtime_ns": 1792890406278815099,
+        "ctime_ns": 1792890406278815099
+      },
+      "sha256": "20009e8c383d26b1048a558f57c3c35fc86fa32ee606b0ea45c67c3f906d85ca",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen-SBPartialInfo.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen-SBPartialInfo.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157403,
+        "bytes": 181,
+        "mtime_ns": 1792890407078696496,
+        "ctime_ns": 1792890407078696496
+      },
+      "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157272,
+        "bytes": 121,
+        "mtime_ns": 1792890406277439964,
+        "ctime_ns": 1792890406277439964
+      },
+      "sha256": "12ed03f05477a53a9fdc4a0af4e10c3954d23c914d83548dc9176139cfa66bd8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-all-non-framework-target-headers.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-all-non-framework-target-headers.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157279,
+        "bytes": 121,
+        "mtime_ns": 1792890406280556736,
+        "ctime_ns": 1792890406280556736
+      },
+      "sha256": "12ed03f05477a53a9fdc4a0af4e10c3954d23c914d83548dc9176139cfa66bd8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_dependencies",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_dependencies",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158277,
+        "bytes": 1348,
+        "mtime_ns": 1792890428530694687,
+        "ctime_ns": 1792890428577931484
+      },
+      "sha256": "25817ff8052b6f78a33c84b9335fc8b29f02f53b2313243c90bbcca8b6edfb71",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-all-target-headers.hmap",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars-all-target-headers.hmap",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157278,
+        "bytes": 121,
+        "mtime_ns": 1792890406280187734,
+        "ctime_ns": 1792890406280187734
+      },
+      "sha256": "12ed03f05477a53a9fdc4a0af4e10c3954d23c914d83548dc9176139cfa66bd8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.DependencyMetadataFileList",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/waddlewars.DependencyMetadataFileList",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157274,
+        "bytes": 0,
+        "mtime_ns": 1792890406278138761,
+        "ctime_ns": 1792890406278158344
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158177,
+        "bytes": 16986,
+        "mtime_ns": 1792890416106308298,
+        "ctime_ns": 1792890416106400007
+      },
+      "sha256": "99437c570d00d8cb2467b4a8aea0b225951708251fd48c138b0528d2595c56a3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.o",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.o",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158188,
+        "bytes": 2720,
+        "mtime_ns": 1792890416511026406,
+        "ctime_ns": 1792890416511754620
+      },
+      "sha256": "830f14ae70f6a75509b6420764d0280a84386a576e6412f1f532caf468e17e27",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.d",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158170,
+        "bytes": 17003,
+        "mtime_ns": 1792890415911499319,
+        "ctime_ns": 1792890415911615695
+      },
+      "sha256": "dd14a26597ac718aa0eb5f5129828a22665406dd2f9f3c21d60f1e6a1c8832a7",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.dia",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.dia",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158190,
+        "bytes": 268,
+        "mtime_ns": 1792890416511991330,
+        "ctime_ns": 1792890416511991330
+      },
+      "sha256": "192c4145081532fab0120396de48f4387722d619b9a2a4ff6c6bf64e0052ef10",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars_dependency_info.dat",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars_dependency_info.dat",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158194,
+        "bytes": 453296,
+        "mtime_ns": 1792890417492498771,
+        "ctime_ns": 1792890417492498771
+      },
+      "sha256": "a3c4a3a487f2b5474dc310a4aceb55dac5857f37077a802608e382723997d4fb",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.dia",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.dia",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158173,
+        "bytes": 268,
+        "mtime_ns": 1792890415931034834,
+        "ctime_ns": 1792890415931034834
+      },
+      "sha256": "2c72d5afff8cce441f2f8299a18215b0bf79605aa7eb05839e38f7949b46c0e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.SwiftConstValuesFileList",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.SwiftConstValuesFileList",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157284,
+        "bytes": 643,
+        "mtime_ns": 1792890406281646411,
+        "ctime_ns": 1792890406281646411
+      },
+      "sha256": "d0b5c814ea36bda85449dcaf44a307764a25c3dcd3a40eb84adec62ccf1d2239",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.swiftconstvalues",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.swiftconstvalues",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158171,
+        "bytes": 2,
+        "mtime_ns": 1792890415912492077,
+        "ctime_ns": 1792890415912607661
+      },
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.abi.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.abi.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158160,
+        "bytes": 149,
+        "mtime_ns": 1792890415710290378,
+        "ctime_ns": 1792890415710373628
+      },
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-Bridging-header.pch",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-Bridging-header.pch",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158096,
+        "bytes": 838008,
+        "mtime_ns": 1792890415362962514,
+        "ctime_ns": 1792890415363586102
+      },
+      "sha256": "06c7bdd00de21fec561f060cae7136d6d16e644af07e03ce8cfcd621168d9fbc",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.LinkFileList",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.LinkFileList",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157285,
+        "bytes": 925,
+        "mtime_ns": 1792890406282701793,
+        "ctime_ns": 1792890406282701793
+      },
+      "sha256": "754efe4b72e74f7ed66e066cecba062333407ec0c093121bfd0591833860e56e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.dependency-scan.dia",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.dependency-scan.dia",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157703,
+        "bytes": 268,
+        "mtime_ns": 1792890410426835525,
+        "ctime_ns": 1792890410426835525
+      },
+      "sha256": "2c72d5afff8cce441f2f8299a18215b0bf79605aa7eb05839e38f7949b46c0e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-linker-args.resp",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-linker-args.resp",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157706,
+        "bytes": 7708,
+        "mtime_ns": 1792890410460183931,
+        "ctime_ns": 1792890410460297223
+      },
+      "sha256": "86b72b7e7c23635f1981188bb5b2e70a2f7b060a8898dc8df36bdfe1012ff640",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.swiftdeps",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.swiftdeps",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158169,
+        "bytes": 18164,
+        "mtime_ns": 1792890415911124650,
+        "ctime_ns": 1792890415911308068
+      },
+      "sha256": "347d5b0bf3859c840936d2574d765415b4de84f2ff444b770145c1e8cafaff49",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158283,
+        "bytes": 86,
+        "mtime_ns": 1792890428766468084,
+        "ctime_ns": 1792890428766602252
+      },
+      "sha256": "f236de766fc1c4f3baf7553831ef9f4c67840409d56aa745b15b3c076cfa9c4a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftmodule",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftmodule",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158157,
+        "bytes": 49884,
+        "mtime_ns": 1792890415708849826,
+        "ctime_ns": 1792890415709021452
+      },
+      "sha256": "c50a9b8f3127362a072612fba5c7e2517896dfeb6c8a03a6a83d8b52b8e58671",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftsourceinfo",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftsourceinfo",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158159,
+        "bytes": 1796,
+        "mtime_ns": 1792890415709398580,
+        "ctime_ns": 1792890415709492122
+      },
+      "sha256": "493cfa4f076bf1816016661bed21ce395855b0e557fa85d53dc47f7ae41e2ea1",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftdoc",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.swiftdoc",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158158,
+        "bytes": 412,
+        "mtime_ns": 1792890415709147161,
+        "ctime_ns": 1792890415709248120
+      },
+      "sha256": "0f478b6de1f8381bbca79f03ed045ed4c0ccec23c3fa38b99bf6a5ec69ee16c0",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary.priors",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary.priors",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158315,
+        "bytes": 29176,
+        "mtime_ns": 1792890432096515234,
+        "ctime_ns": 1792890432097064488
+      },
+      "sha256": "993fd1a3c3434baf334ca6ff4cb86a71d19cd2547e9dd9283f13c4e34b06cc3b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.d",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-bd25f82a8ffe2fcec9168f07374e4300.d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158189,
+        "bytes": 152,
+        "mtime_ns": 1792890416511449409,
+        "ctime_ns": 1792890416511538493
+      },
+      "sha256": "145f453c8688c1b090515c3942881ff799acab4ecfe4d22521df35ab28694c95",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-OutputFileMap.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-OutputFileMap.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157286,
+        "bytes": 7098,
+        "mtime_ns": 1792890406283134713,
+        "ctime_ns": 1792890406283134713
+      },
+      "sha256": "1adcd5c0a0cabc7fcead2c5447bb4fcba5afb0454c220bffddb59be69793dd6a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158179,
+        "bytes": 38688,
+        "mtime_ns": 1792890416218567353,
+        "ctime_ns": 1792890416218744354
+      },
+      "sha256": "b6dee157a3aa477c51f3f2155c97591220192fba5ca904a27af9e29098469483",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.o",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/dummy-ff534647c1f95e2c72f2f0377cf5e9da.o",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158172,
+        "bytes": 10000,
+        "mtime_ns": 1792890415930653790,
+        "ctime_ns": 1792890415930850208
+      },
+      "sha256": "af17e849eb73b70ebb98ec85ff45ddabd08a6eef520964e9cedaf56b8a54eb16",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars_const_extract_protocols.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars_const_extract_protocols.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157282,
+        "bytes": 386,
+        "mtime_ns": 1792890406280930947,
+        "ctime_ns": 1792890406280930947
+      },
+      "sha256": "deb34a50c6dd08a80341a6229940a0cc38dbc93f989afd9897d76ebe392625b3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158176,
+        "bytes": 28164,
+        "mtime_ns": 1792890416105909712,
+        "ctime_ns": 1792890416106089797
+      },
+      "sha256": "410c974914a437c2529929a390196da94d56ad7181a7cfa670dacd80f20f3c34",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-Swift.h",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-Swift.h",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158161,
+        "bytes": 12780,
+        "mtime_ns": 1792890415711493761,
+        "ctime_ns": 1792890415711683596
+      },
+      "sha256": "d6b61ba97e8a9eb900d89393497e49eabafa1f4fcd5624cf72e80e88f1da9e3b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.SwiftFileList",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars.SwiftFileList",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157283,
+        "bytes": 432,
+        "mtime_ns": 1792890406281288950,
+        "ctime_ns": 1792890406281288950
+      },
+      "sha256": "a14dae3a3b445234ea3c5aa7a061cf959d344371513c267f2a443377c5a76b32",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-dependencies-1.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-dependencies-1.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157704,
+        "bytes": 39295,
+        "mtime_ns": 1792890410456696906,
+        "ctime_ns": 1792890410456696906
+      },
+      "sha256": "6740d858f1471035fb89aabb5b59c4310290710908528e11142dfc32c83c5f65",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-emit-module.dia",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-emit-module.dia",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158163,
+        "bytes": 268,
+        "mtime_ns": 1792890415712468060,
+        "ctime_ns": 1792890415712468060
+      },
+      "sha256": "2c72d5afff8cce441f2f8299a18215b0bf79605aa7eb05839e38f7949b46c0e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-emit-module.d",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/waddlewars-primary-emit-module.d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158162,
+        "bytes": 67937,
+        "mtime_ns": 1792890415711964098,
+        "ctime_ns": 1792890415712205767
+      },
+      "sha256": "ae653e5b5aa3e02cbf73674065b4464038403d7760ae0f85a3adc72e104644e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158178,
+        "bytes": 2,
+        "mtime_ns": 1792890416106573675,
+        "ctime_ns": 1792890416106678551
+      },
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158180,
+        "bytes": 268,
+        "mtime_ns": 1792890416219180774,
+        "ctime_ns": 1792890416219180774
+      },
+      "sha256": "2c72d5afff8cce441f2f8299a18215b0bf79605aa7eb05839e38f7949b46c0e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157287,
+        "bytes": 2994,
+        "mtime_ns": 1792890406283522758,
+        "ctime_ns": 1792890406283522758
+      },
+      "sha256": "63a8cff3dea16154bbde989a3327951aaf26f676da7079239806ad5233bc9cba",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/Entitlements.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/Entitlements.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157289,
+        "bytes": 437,
+        "mtime_ns": 1792890406284057511,
+        "ctime_ns": 1792890406284057511
+      },
+      "sha256": "fd57242418d3dea75d66b20b6560a01a246becafa470f860921406ad4f11f7e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols.h",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols.h",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157303,
+        "bytes": 324,
+        "mtime_ns": 1792890406628017601,
+        "ctime_ns": 1792890406628246852
+      },
+      "sha256": "72c51ef3763f61d62145c50bc76c7ca0656e5ade41010285a2bc582878c2e27a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols.swift",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols.swift",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157300,
+        "bytes": 3630,
+        "mtime_ns": 1792890406318328424,
+        "ctime_ns": 1792890406627613223
+      },
+      "sha256": "578936aa0931804832ee8593c05548bb9d823567281cdfa79d5f2949a18d6065",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/waddlewars-Swift.h",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/waddlewars-Swift.h",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158181,
+        "bytes": 12876,
+        "mtime_ns": 1792890416225168483,
+        "ctime_ns": 1792890416225168483
+      },
+      "sha256": "b592d44337938ea3e134078cf34e6e675f04a8d74b892ed4be4df815bbd22d39",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols-Index.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/DerivedSources/GeneratedAssetSymbols-Index.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157304,
+        "bytes": 680,
+        "mtime_ns": 1792890406628414978,
+        "ctime_ns": 1792890406628529688
+      },
+      "sha256": "2b623e6d3f5ab01f1205107394469662081d719ec633ede94a46149d4398127a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon60x60@2x.png",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon60x60@2x.png",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157476,
+        "bytes": 44113,
+        "mtime_ns": 1792890407432302863,
+        "ctime_ns": 1792890407432302863
+      },
+      "sha256": "8b1705d8ef13d9b6276b08179320adff5393b5487d380ae37cab8994c29bb071",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/Assets.car",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/Assets.car",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158266,
+        "bytes": 14238408,
+        "mtime_ns": 1792890428474668785,
+        "ctime_ns": 1792890428502228358
+      },
+      "sha256": "26539543a49877775cc01d7388196495bf196d2b018659b1a6fd7bc363c11305",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157473,
+        "bytes": 68576,
+        "mtime_ns": 1792890407406183634,
+        "ctime_ns": 1792890407406183634
+      },
+      "sha256": "35b0c650b264a0e4fd77380b41cb6049fa73af38662709a8f388fcebc67c9093",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157608,
+        "bytes": 2104,
+        "mtime_ns": 1792890409390310000,
+        "ctime_ns": 1792890409403256192
+      },
+      "sha256": "0135ff615a5f2a681b5269c617dcaa7315616a733509005a25f54abad4f8bba3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/UIViewController-01J-lp-oVM.nib",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/UIViewController-01J-lp-oVM.nib",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157609,
+        "bytes": 924,
+        "mtime_ns": 1792890409398981000,
+        "ctime_ns": 1792890409403437568
+      },
+      "sha256": "54f3637f671feba5f19e82ec4f4a7fb448bb3cfc0fb180f089aa571fc8f053e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/Info.plist",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/Launch Screen.storyboardc/Info.plist",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157610,
+        "bytes": 258,
+        "mtime_ns": 1792890409399151000,
+        "ctime_ns": 1792890409403584611
+      },
+      "sha256": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars-58f7dc9933c4ee7d4f7aa23e322c0c7e-VFS-iphoneos/all-product-headers.yaml",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars-58f7dc9933c4ee7d4f7aa23e322c0c7e-VFS-iphoneos/all-product-headers.yaml",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157263,
+        "bytes": 49,
+        "mtime_ns": 1792890406230293876,
+        "ctime_ns": 1792890406230293876
+      },
+      "sha256": "b7e056c85f6e2f66a633e7400ddda88868fad5ed81b8d4e9d53287984ca925fa",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/build.db",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/build.db",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157222,
+        "bytes": 692224,
+        "mtime_ns": 1792890432090086605,
+        "ctime_ns": 1792890432090086605
+      },
+      "sha256": "7a7212633f51f73e2db1b293fca136e4c93ab4f893376a7e14a0120f101d7a70",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/target-graph.txt",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/target-graph.txt",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157209,
+        "bytes": 96,
+        "mtime_ns": 1792890406107567914,
+        "ctime_ns": 1792890406107567914
+      },
+      "sha256": "973c585df791fd92eb34586922ce653ce787e5f22d3be7aaadee9f22ff90625c",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/target-graph.txt"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/task-store.msgpack",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/task-store.msgpack",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157208,
+        "bytes": 213512,
+        "mtime_ns": 1792890406106094195,
+        "ctime_ns": 1792890406106094195
+      },
+      "sha256": "8453cc366e0986ae732e0b2f3df20699866f4b5bb8686bde2ef835a562bb1e9e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/description.msgpack",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/description.msgpack",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157207,
+        "bytes": 25505,
+        "mtime_ns": 1792890406105432357,
+        "ctime_ns": 1792890406105432357
+      },
+      "sha256": "e65d3d3f953735c6356a0c53e21b086478e45ecebca433aa4973eef4d316758c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/manifest.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/manifest.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157204,
+        "bytes": 283188,
+        "mtime_ns": 1792890406098910060,
+        "ctime_ns": 1792890406099142145
+      },
+      "sha256": "c88b8c5a266b90ae846e5a568738b61d4fb5f23fabd6bfec7e51712bb59e4778",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/build-request.json",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/build-request.json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157210,
+        "bytes": 5968,
+        "mtime_ns": 1792890406107823665,
+        "ctime_ns": 1792890406107823665
+      },
+      "sha256": "35b61e71d27445498ae79d84e87ff2a7153cacab2d90c9e83ae2ad0d5eb67b5b",
+      "action": "preserve_small_build_log_or_recipe",
+      "retained_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/retirement/ios49-deriveddata-support/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/build-request.json"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/fd8314defc70a8778956f026c0ddfd19",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/fd8314defc70a8778956f026c0ddfd19",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156845,
+        "bytes": 121,
+        "mtime_ns": 1792890403969524221,
+        "ctime_ns": 1792890403969524221
+      },
+      "sha256": "12ed03f05477a53a9fdc4a0af4e10c3954d23c914d83548dc9176139cfa66bd8",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/cedfc59995ec23706b89dfa41be2fe40",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/cedfc59995ec23706b89dfa41be2fe40",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156847,
+        "bytes": 253,
+        "mtime_ns": 1792890403969131176,
+        "ctime_ns": 1792890403969131176
+      },
+      "sha256": "20009e8c383d26b1048a558f57c3c35fc86fa32ee606b0ea45c67c3f906d85ca",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/d41d8cd98f00b204e9800998ecf8427e",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/d41d8cd98f00b204e9800998ecf8427e",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157200,
+        "bytes": 0,
+        "mtime_ns": 1792890406084775125,
+        "ctime_ns": 1792890406084775125
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/26419c7176a7b5e23259e4ccec8bcd74",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/26419c7176a7b5e23259e4ccec8bcd74",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157203,
+        "bytes": 211658,
+        "mtime_ns": 1792890406087144142,
+        "ctime_ns": 1792890406087144142
+      },
+      "sha256": "646368b43ad93d1ca450d3bbd33e780c23fae5f5ecd5403734a757482216ca99",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/f01fd96286597db3a19a9a278f7cf8d5",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/f01fd96286597db3a19a9a278f7cf8d5",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157195,
+        "bytes": 432,
+        "mtime_ns": 1792890405952296926,
+        "ctime_ns": 1792890405952296926
+      },
+      "sha256": "a14dae3a3b445234ea3c5aa7a061cf959d344371513c267f2a443377c5a76b32",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/9a2910799639cff85464f3dcb75559c1",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/9a2910799639cff85464f3dcb75559c1",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157197,
+        "bytes": 386,
+        "mtime_ns": 1792890405956283496,
+        "ctime_ns": 1792890405956283496
+      },
+      "sha256": "deb34a50c6dd08a80341a6229940a0cc38dbc93f989afd9897d76ebe392625b3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/679d8c6f9612b4e10d710aad6ab1069b",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/679d8c6f9612b4e10d710aad6ab1069b",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157202,
+        "bytes": 643,
+        "mtime_ns": 1792890406085222920,
+        "ctime_ns": 1792890406085222920
+      },
+      "sha256": "d0b5c814ea36bda85449dcaf44a307764a25c3dcd3a40eb84adec62ccf1d2239",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/8bba4233626f64a7ea772bb94a08a1a9",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/8bba4233626f64a7ea772bb94a08a1a9",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156848,
+        "bytes": 49,
+        "mtime_ns": 1792890403969300678,
+        "ctime_ns": 1792890403969300678
+      },
+      "sha256": "b7e056c85f6e2f66a633e7400ddda88868fad5ed81b8d4e9d53287984ca925fa",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/7df4cec7469a8bdeebca58ecc6f9e3b2",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/7df4cec7469a8bdeebca58ecc6f9e3b2",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157196,
+        "bytes": 7098,
+        "mtime_ns": 1792890405956020036,
+        "ctime_ns": 1792890405956020036
+      },
+      "sha256": "1adcd5c0a0cabc7fcead2c5447bb4fcba5afb0454c220bffddb59be69793dd6a",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/f76a7e23e991b3c2c0d1dd5cb488e2a2",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/f76a7e23e991b3c2c0d1dd5cb488e2a2",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156882,
+        "bytes": 2994,
+        "mtime_ns": 1792890404266121054,
+        "ctime_ns": 1792890404266121054
+      },
+      "sha256": "63a8cff3dea16154bbde989a3327951aaf26f676da7079239806ad5233bc9cba",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/5e654c9fa6d8c294eb0c00530d82ec8a",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/5e654c9fa6d8c294eb0c00530d82ec8a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157198,
+        "bytes": 925,
+        "mtime_ns": 1792890405957840674,
+        "ctime_ns": 1792890405957840674
+      },
+      "sha256": "754efe4b72e74f7ed66e066cecba062333407ec0c093121bfd0591833860e56e",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/b6d45a718e0913c5495d5d659ac04cec",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/b6d45a718e0913c5495d5d659ac04cec",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156846,
+        "bytes": 437,
+        "mtime_ns": 1792890403968109419,
+        "ctime_ns": 1792890403968109419
+      },
+      "sha256": "fd57242418d3dea75d66b20b6560a01a246becafa470f860921406ad4f11f7e2",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/679689bd9e3f8ebeafae0817f6ca0b8d",
+      "relative_path": "Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/XCBuildData/e03c2f0ddd346bfa658c59a58ddd1590.xcbuilddata/attachments/679689bd9e3f8ebeafae0817f6ca0b8d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258157201,
+        "bytes": 448,
+        "mtime_ns": 1792890406084725292,
+        "ctime_ns": 1792890406084725292
+      },
+      "sha256": "37bf26440b5233beaf1c2d8a558a2fb68c1df08ea79d950492c2bb749024174b",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v11_hash=5cefc68336a01f7a8b4d1f74fae45609-json",
+      "relative_path": "Build/Intermediates.noindex/XCBuildData/PIFCache/target/TARGET@v11_hash=5cefc68336a01f7a8b4d1f74fae45609-json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156818,
+        "bytes": 5765,
+        "mtime_ns": 1792890403372581778,
+        "ctime_ns": 1792890403372694070
+      },
+      "sha256": "817bca7491a1e241da0307a333ca70896991c73fd8c378f9e9788b9847dc1ae3",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/XCBuildData/PIFCache/workspace/WORKSPACE@v11_hash=64a792309dc7c400abe63661702ec223_subobjects=021ef3e2cfe3816d73d8caf39e572494-json",
+      "relative_path": "Build/Intermediates.noindex/XCBuildData/PIFCache/workspace/WORKSPACE@v11_hash=64a792309dc7c400abe63661702ec223_subobjects=021ef3e2cfe3816d73d8caf39e572494-json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156816,
+        "bytes": 368,
+        "mtime_ns": 1792890403365277434,
+        "ctime_ns": 1792890403365401476
+      },
+      "sha256": "ef503c3de4fa2fbb8aff85e777f390f7895b34582b394cd7253507d5645b4e2c",
+      "action": "regenerable_cache"
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/XCBuildData/PIFCache/project/PROJECT@v11_mod=35074f670e099f11444d4e2d7f892137_hash=58f7dc9933c4ee7d4f7aa23e322c0c7eplugins=1OJSG6M1FOV3XYQCBH7Z29RZ0FPR9XDE1-json",
+      "relative_path": "Build/Intermediates.noindex/XCBuildData/PIFCache/project/PROJECT@v11_mod=35074f670e099f11444d4e2d7f892137_hash=58f7dc9933c4ee7d4f7aa23e322c0c7eplugins=1OJSG6M1FOV3XYQCBH7Z29RZ0FPR9XDE1-json",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156817,
+        "bytes": 7422,
+        "mtime_ns": 1792890403370392804,
+        "ctime_ns": 1792890403370525096
+      },
+      "sha256": "704764f686ef2630bdaf4c0414ec7043f64ea9bbf1e695d057fec1ef63603cd3",
+      "action": "regenerable_cache"
+    }
+  ],
+  "symlinks": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app",
+      "target": "../../InstallationBuildProductsLocation/Applications/waddlewars.app"
+    }
+  ],
+  "retained_framework_archive_matches": [
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcframework/ios-arm64/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+      "sha256": "f984f822c2f504d347b63452cfff264eb6546a75c564e83eb3bc7eb294265b0e",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258150316,
+        "bytes": 180885008,
+        "mtime_ns": 1792890245594897338,
+        "ctime_ns": 1792890245614894398
+      }
+    },
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/libMoltenVK.a",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/MoltenVK.xcframework/ios-arm64/libMoltenVK.a",
+      "sha256": "3f0aba9dac0779b09950824b392469b62f8b1621691d646b44ab1c231a88e1fb",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258150288,
+        "bytes": 6917632,
+        "mtime_ns": 1792890244256393458,
+        "ctime_ns": 1792890244286122296
+      }
+    },
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/BuildProductsPath/Release-iphoneos/waddlewars.app.dSYM/Contents/Resources/DWARF/waddlewars",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/WaddleWars-build49.xcarchive/dSYMs/waddlewars.app.dSYM/Contents/Resources/DWARF/waddlewars",
+      "sha256": "903399dad2e6115b5257cfa7ec4572bb29246f85698a46ee6e3ba6e6bd3da75c",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258158327,
+        "bytes": 23102488,
+        "mtime_ns": 1792890429029626428,
+        "ctime_ns": 1792890432219317197
+      }
+    },
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon60x60@2x.png",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/WaddleWars-build49.xcarchive/Products/Applications/waddlewars.app/AppIcon60x60@2x.png",
+      "sha256": "8b1705d8ef13d9b6276b08179320adff5393b5487d380ae37cab8994c29bb071",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258158274,
+        "bytes": 44113,
+        "mtime_ns": 1792890407432302863,
+        "ctime_ns": 1792890429233290596
+      }
+    },
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/Assets.car",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/WaddleWars-build49.xcarchive/Products/Applications/waddlewars.app/Assets.car",
+      "sha256": "26539543a49877775cc01d7388196495bf196d2b018659b1a6fd7bc363c11305",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258158276,
+        "bytes": 14238408,
+        "mtime_ns": 1792890428474668785,
+        "ctime_ns": 1792890429233436222
+      }
+    },
+    {
+      "cache_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/waddlewars/IntermediateBuildFilesPath/waddlewars.build/Release-iphoneos/waddlewars.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png",
+      "retained_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/WaddleWars-build49.xcarchive/Products/Applications/waddlewars.app/AppIcon76x76@2x~ipad.png",
+      "sha256": "35b0c650b264a0e4fd77380b41cb6049fa73af38662709a8f388fcebc67c9093",
+      "retained_identity": {
+        "device": 16777234,
+        "inode": 258158275,
+        "bytes": 68576,
+        "mtime_ns": 1792890407406183634,
+        "ctime_ns": 1792890429233452347
+      }
+    }
+  ],
+  "retained_xcode_inputs_hash_verified": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/MoltenVK.xcframework/Info.plist",
+      "sha256": "7d5e5a8725af23cc88623b74a3dc0c93f9ee7d3d871791b3c5726969a465974b",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150286,
+        "bytes": 695,
+        "mtime_ns": 1792890244230008685,
+        "ctime_ns": 1792890244230065811
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/MoltenVK.xcframework/ios-arm64/libMoltenVK.a",
+      "sha256": "3f0aba9dac0779b09950824b392469b62f8b1621691d646b44ab1c231a88e1fb",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150288,
+        "bytes": 6917632,
+        "mtime_ns": 1792890244256393458,
+        "ctime_ns": 1792890244286122296
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/PrivacyInfo.xcprivacy",
+      "sha256": "7791930713242732e31075cb01acd7bef66549a1da9b9046ca2fe8c2da061cac",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150289,
+        "bytes": 2324,
+        "mtime_ns": 1792890244286533715,
+        "ctime_ns": 1792890244286592424
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddle_engine_notices/COPYRIGHT.txt",
+      "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150320,
+        "bytes": 100108,
+        "mtime_ns": 1792890245615719862,
+        "ctime_ns": 1792890245620727231
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddle_engine_notices/LICENSE.txt",
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150321,
+        "bytes": 1149,
+        "mtime_ns": 1792890245620909441,
+        "ctime_ns": 1792890245620961233
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.pck",
+      "sha256": "45a5195fd88927f97ed6aa1d566b872d7224284f4d95a1b5cc1a2814c8c47c4a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150198,
+        "bytes": 402733660,
+        "mtime_ns": 1792890244180837417,
+        "ctime_ns": 1792890244208487740
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcframework/Info.plist",
+      "sha256": "795fee40440b65ef0af9d8960d9589ffae3162bbb5565ab98fd17058eaa5c11b",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150314,
+        "bytes": 791,
+        "mtime_ns": 1792890244292270506,
+        "ctime_ns": 1792890244292340007
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcframework/ios-arm64/libgodot.ios.template_release.arm64.waddle_no_disk_capacity.a",
+      "sha256": "f984f822c2f504d347b63452cfff264eb6546a75c564e83eb3bc7eb294265b0e",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150316,
+        "bytes": 180885008,
+        "mtime_ns": 1792890245594897338,
+        "ctime_ns": 1792890245614894398
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcodeproj/project.pbxproj",
+      "sha256": "ffb1f40ecf11b1dc01e6c2e3656a1030f44111f12d2c88cd6f9f694f2bca431c",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150378,
+        "bytes": 17719,
+        "mtime_ns": 1792890251132163712,
+        "ctime_ns": 1792890251132514881
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "86d26aac535ccc9c9fe228309deff34e8582ec7366fdeec9d553e51c0fcb8583",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150293,
+        "bytes": 156,
+        "mtime_ns": 1792890244288015893,
+        "ctime_ns": 1792890244288075185
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcodeproj/xcshareddata/xcschemes/waddlewars.xcscheme",
+      "sha256": "6860aa5166d6253ebd33c6abfcfabe7ff835a73b7645aebfa32f6bd83e908254",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150296,
+        "bytes": 3468,
+        "mtime_ns": 1792890244288478188,
+        "ctime_ns": 1792890244288542272
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "1b577eabff68aafb3019179eb7607e537fec35c2d76633d324156fbd26cc3040",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150343,
+        "bytes": 1530,
+        "mtime_ns": 1792890246479340424,
+        "ctime_ns": 1792890246479467508
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-1024.png",
+      "sha256": "cfdd4bc6ee25b478a36ba82ae5239b717f0302911dafc8592a0a65950c30678a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150342,
+        "bytes": 1651906,
+        "mtime_ns": 1792890246464822903,
+        "ctime_ns": 1792890246473106837
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-114.png",
+      "sha256": "69b9ff9a6b994c0390883c5ec6c0962452b8ba6ab3e01136ed76e5b49c6103d6",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150328,
+        "bytes": 25697,
+        "mtime_ns": 1792890245799043134,
+        "ctime_ns": 1792890245799131676
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-120-1.png",
+      "sha256": "48a535da97f739eb72a4170c134c12985e69a941dbd4ede2996c5156ff2ee74c",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150331,
+        "bytes": 28304,
+        "mtime_ns": 1792890245884061826,
+        "ctime_ns": 1792890245884159327
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-120.png",
+      "sha256": "48a535da97f739eb72a4170c134c12985e69a941dbd4ede2996c5156ff2ee74c",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150330,
+        "bytes": 28304,
+        "mtime_ns": 1792890245855031160,
+        "ctime_ns": 1792890245855120494
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-128.png",
+      "sha256": "dbf884c387fb3c259a3bdb1e7d969ccb79e96bdf9412f41900748fbdcd0c39c7",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150336,
+        "bytes": 31916,
+        "mtime_ns": 1792890246009888935,
+        "ctime_ns": 1792890246009987186
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-136.png",
+      "sha256": "5fffcaaa8fc4baf270ff3519bb049a80f803b303475b9cc2289fef614e705854",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150338,
+        "bytes": 35537,
+        "mtime_ns": 1792890246073768810,
+        "ctime_ns": 1792890246073864477
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-152.png",
+      "sha256": "21d2a48e17c5fa84ebb1c5ae9179b2bd6c9b25ed911af205eee9ca2231c48989",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150335,
+        "bytes": 43842,
+        "mtime_ns": 1792890245980726643,
+        "ctime_ns": 1792890245980836019
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-167.png",
+      "sha256": "763cdb7f10206c660f2260be1ee54ab212a07662618a4ae586494de3b63a7d7c",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150334,
+        "bytes": 52237,
+        "mtime_ns": 1792890245949218001,
+        "ctime_ns": 1792890245949330001
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-180.png",
+      "sha256": "dd07909e3e5486c37b9ad3c63b4118ca76262f5dc6bb0c0146bdec1f1f7a2ff4",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150333,
+        "bytes": 60079,
+        "mtime_ns": 1792890245917416107,
+        "ctime_ns": 1792890245917511816
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-192.png",
+      "sha256": "803f45ccd9c26013b99185fd4a7e3ad3c24b97077fd687180a169af5d942c138",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150337,
+        "bytes": 67930,
+        "mtime_ns": 1792890246044130472,
+        "ctime_ns": 1792890246044231015
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-40.png",
+      "sha256": "72eb667c09d196448e5ccf3b377db8a22ec7e828a46adb7ed761586d1a1e7f1b",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150325,
+        "bytes": 4083,
+        "mtime_ns": 1792890245712527806,
+        "ctime_ns": 1792890245712595848
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-58.png",
+      "sha256": "bd639f35f7a147c0d7b315ccc742a31cae3e4bb995d70e0bd72376b570776b21",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150323,
+        "bytes": 7778,
+        "mtime_ns": 1792890245656560155,
+        "ctime_ns": 1792890245659031881
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-60.png",
+      "sha256": "1628f7c3d82414056d8127e2aa68f4bd21347be5ddf541b82caacbb51940db4a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150326,
+        "bytes": 8224,
+        "mtime_ns": 1792890245740046253,
+        "ctime_ns": 1792890245743371777
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-76.png",
+      "sha256": "d511a2adf38853f36f0eba9638905b80e758cbaaad3f28907b6b75d2a26187a4",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150327,
+        "bytes": 12456,
+        "mtime_ns": 1792890245770661181,
+        "ctime_ns": 1792890245770815015
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-80.png",
+      "sha256": "f9fb4f77fe24160e20cd027d63ae9bf8c98d07fab7ae0c11fab6d4b08c641d2a",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150329,
+        "bytes": 13656,
+        "mtime_ns": 1792890245825882368,
+        "ctime_ns": 1792890245826297954
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/Icon-87.png",
+      "sha256": "b857141ff102a1256d0e0610f8fc443df7d3685d7d19e46e0873877c42427c98",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150324,
+        "bytes": 15931,
+        "mtime_ns": 1792890245686325493,
+        "ctime_ns": 1792890245686499203
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/AppIcon.appiconset/sizes",
+      "sha256": "db75cd52b175f141143fec5eaba5f83efd322d91723284a08b8b3cd2797ed9cc",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150344,
+        "bytes": 59,
+        "mtime_ns": 1792890246475997483,
+        "ctime_ns": 1792890246478677127
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/Contents.json",
+      "sha256": "e8ea0260d181dd9518055a4de0a3f81d97f2a24d33a97807513973fcce044172",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150299,
+        "bytes": 343,
+        "mtime_ns": 1792890244288794982,
+        "ctime_ns": 1792890244288848815
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/splash@2x.png",
+      "sha256": "e6106cd78852b27bad243303da03bdae02a13ec635825e3734bee50084c44390",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150363,
+        "bytes": 4027745,
+        "mtime_ns": 1792890248560403456,
+        "ctime_ns": 1792890248573261923
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Images.xcassets/SplashImage.imageset/splash@3x.png",
+      "sha256": "e6106cd78852b27bad243303da03bdae02a13ec635825e3734bee50084c44390",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150377,
+        "bytes": 4027745,
+        "mtime_ns": 1792890251129634860,
+        "ctime_ns": 1792890251130248740
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/Launch Screen.storyboard",
+      "sha256": "cd20bb1fa46a2d639594ef492ea5e26b2b704609e936e7868d8f3c197aaf7854",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150302,
+        "bytes": 3034,
+        "mtime_ns": 1792890244290288076,
+        "ctime_ns": 1792890244290338409
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/dummy.cpp",
+      "sha256": "4fff6d75c34573ba4cc575bdf2f341d95e5cc09081525eb9db424a6b4cf09015",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150303,
+        "bytes": 2646,
+        "mtime_ns": 1792890244290539536,
+        "ctime_ns": 1792890244290589078
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/dummy.h",
+      "sha256": "0d8a5d8efb0c35c1ccf44769b2dbe081fe05f2443000d75ac5ee1161bf57b4aa",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150304,
+        "bytes": 2285,
+        "mtime_ns": 1792890244290707204,
+        "ctime_ns": 1792890244290752162
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/dummy.swift",
+      "sha256": "72847ce157a9d7a94493121fbfe4e520e841421d88e2514d294fe041dbd12550",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150305,
+        "bytes": 2252,
+        "mtime_ns": 1792890244290870705,
+        "ctime_ns": 1792890244290915830
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/dylibs/empty",
+      "sha256": "7232fb1dca13c22760a28d6010d54b4726dafc1a3ad66ad45dbea814962245dc",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150307,
+        "bytes": 42,
+        "mtime_ns": 1792890244291104665,
+        "ctime_ns": 1792890244291149207
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/en.lproj/InfoPlist.strings",
+      "sha256": "623d303462a92eac978f506e55443b8546e320d4bdccdd5e946049ff27a86cb6",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150309,
+        "bytes": 44,
+        "mtime_ns": 1792890244291344667,
+        "ctime_ns": 1792890244291390792
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/export_options.plist",
+      "sha256": "43f68215f82ebff1950e9d915d69be7815e68943b9c43d4f38f9b50217e5cc77",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150310,
+        "bytes": 476,
+        "mtime_ns": 1792890244291536126,
+        "ctime_ns": 1792890244291590335
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/ios/plugins/WaddleStoreKit/WaddleStoreKit.a",
+      "sha256": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150284,
+        "bytes": 290384,
+        "mtime_ns": 1792890244224407645,
+        "ctime_ns": 1792890244226894705
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/waddlewars-Info.plist",
+      "sha256": "87c3d7087ff4f0ff00b04377f3e2124a1e421e6d72f64d4462e82f1bf37064d5",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150311,
+        "bytes": 2662,
+        "mtime_ns": 1792890253350559145,
+        "ctime_ns": 1792890253350559145
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars/waddlewars.entitlements",
+      "sha256": "cdfbe71d09e8cf3817487ea7c4403b82ce24d646ded36924f794e3cd3ff78894",
+      "identity": {
+        "device": 16777234,
+        "inode": 258150312,
+        "bytes": 190,
+        "mtime_ns": 1792890244292031213,
+        "ctime_ns": 1792890244292076339
+      }
+    }
+  ],
+  "canonical_files_unchanged": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/archive-invocation.json",
+      "sha256": "e99fd3f0042968c41f4ef8fa572855c5ba821c83af3f2575ec1195a3de6b8e0f",
+      "identity": {
+        "device": 16777234,
+        "inode": 258156473,
+        "bytes": 501509,
+        "mtime_ns": 1792890436861749041,
+        "ctime_ns": 1792890436861749041
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/archive-verification-receipt.json",
+      "sha256": "ad5e65106055541d1779a4f6658fe33397162382b6a4a31710cfb59b3deb5861",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158596,
+        "bytes": 297890,
+        "mtime_ns": 1792890436858939437,
+        "ctime_ns": 1792890436858939437
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+      "sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3",
+      "identity": {
+        "device": 16777234,
+        "inode": 258167531,
+        "bytes": 12587,
+        "mtime_ns": 1792890753556712545,
+        "ctime_ns": 1792890753556712545
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/archive.log",
+      "sha256": "240d34fe0b5c2b3a34bacd2ad4eaa8e0475302245ea8e29c6fda449ed933e8ec",
+      "identity": {
+        "device": 16777234,
+        "inode": 258158344,
+        "bytes": 98122,
+        "mtime_ns": 1792890432508299143,
+        "ctime_ns": 1792890432508299143
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/export-options.plist",
+      "sha256": "ebc8ccaddb96d0ab17db8db2fc016af86fbba1c06cf04df1c763265df4537d13",
+      "identity": {
+        "device": 16777234,
+        "inode": 258165733,
+        "bytes": 768,
+        "mtime_ns": 1792890698629664405,
+        "ctime_ns": 1792890698629664405
+      }
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+      "sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f",
+      "identity": {
+        "device": 16777234,
+        "inode": 258143395,
+        "bytes": 578224,
+        "mtime_ns": 1792890255307102286,
+        "ctime_ns": 1792890255307102286
+      }
+    }
+  ],
+  "rebuild_command": [
+    "/usr/bin/xcodebuild",
+    "-project",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/project/build/ios/waddlewars.xcodeproj",
+    "-scheme",
+    "waddlewars",
+    "-configuration",
+    "Release",
+    "-destination",
+    "generic/platform=iOS",
+    "-jobs",
+    "2",
+    "-archivePath",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/WaddleWars-build49.xcarchive",
+    "-derivedDataPath",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/DerivedData",
+    "-resultBundlePath",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/Archive-build49.xcresult",
+    "archive",
+    "CODE_SIGN_STYLE=Manual",
+    "DEVELOPMENT_TEAM=V8MBW2V2C2",
+    "CODE_SIGN_IDENTITY=FDD4551BC510B9A31794CDA660864E324B883712",
+    "PROVISIONING_PROFILE_SPECIFIER=c3bb1e5e-1a26-4c73-adca-9a7640144116"
+  ],
+  "rebuild_note": "Original invocation preserved as recipe; never overwrite retained archive/result bundle when rebuilding. Generated SDK/module/compilation objects reproduce from retained Xcode inputs and configured SDK.",
+  "open_consumers": 0,
+  "before_free_bytes": 6409093120,
+  "after_free_bytes": 6468468736,
+  "actual_free_gain_bytes": 59375616,
+  "retired_logical_bytes": 284099622,
+  "preserved_log_files": 9,
+  "preserved_log_bytes": 39442,
+  "whole49_fallback_retained": true,
+  "protected": "iOS49 signed xcarchive/IPA/source/inputs/profile/canonical receipts retained; iOS50 DerivedData and all other batches/devices untouched."
+}

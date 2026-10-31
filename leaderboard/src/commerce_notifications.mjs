@@ -1,3 +1,4 @@
+import { recordCommerceOutcome } from './commerce_analytics.mjs';
 import { PRODUCTS } from './commerce_catalog.mjs';
 import { CommerceError, boundedText, sha256, queryGooglePurchase,
   verifyGooglePurchase, verifyApplePurchase } from './commerce_providers.mjs';
@@ -61,6 +62,14 @@ async function recordRevocation(env, provider, transactionId, eventId, signedAt 
     env.DB.prepare('INSERT INTO commerce_events(provider, event_id) VALUES (?1, ?2) ON CONFLICT DO NOTHING')
       .bind(provider, eventId),
   ]);
+  // Read the durable state: stale notifications must not manufacture refunds.
+  if (env.COMMERCE_MODE === 'live' && env.ANALYTICS_ENABLED === 'true') {
+    try {
+      const saved = await env.DB.prepare('SELECT product_id, state FROM commerce_purchases WHERE provider = ?1 AND transaction_id = ?2')
+        .bind(provider, transactionId).first();
+      if (saved?.state === 'refunded') await recordCommerceOutcome(env, provider, transactionId, saved.product_id, saved.state);
+    } catch { console.error('analytics: commerce_write_failed'); }
+  }
 }
 
 async function googleNotification(env, request, persist, fetcher) {

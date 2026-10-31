@@ -1,0 +1,8 @@
+{
+  "method": "CLI restoration after Mirroring input failure; only online.analytics changed",
+  "from": "retention",
+  "to": "off",
+  "all_other_settings_preserved": true,
+  "before_sha256": "cb3516c1cd3a691e58d84209b2abb4ddc79179bad8b89ad3acfe3d88d68b05e1",
+  "after_sha256": "e08ab86c3ac0f4fd0e005970a195bd2a6bea92569a4c0fa59aa89fce31d02007"
+}

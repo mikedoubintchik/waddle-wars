@@ -1,0 +1,20 @@
+{
+  "id": "WW-STORE-MEDIA49",
+  "state": "capture_current_runtime",
+  "owner": "/root",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "source": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "exclusive_scopes": [
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024",
+    "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/native-analytics-qa/export/project/tests",
+    "docs/review/store-media-20261024"
+  ],
+  "screens": [
+    "phone",
+    "ipad",
+    "iphone_duo_outer",
+    "iphone_duo_inner"
+  ],
+  "authority": "Owner requested refreshed screenshots/app previews plus dedicatedDuo",
+  "limits": "Godot actualrender/currentgameplay; not physicaldevice footage; no source/runtimeedits orretesting"
+}

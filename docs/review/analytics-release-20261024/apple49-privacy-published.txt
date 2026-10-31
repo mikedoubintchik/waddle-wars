@@ -1,0 +1,234 @@
+- banner "App Store Connect":
+  - heading "App Store Connect" [level=1]:
+    - link "App Store Connect":
+      - /url: /
+  - navigation "Global":
+    - list:
+      - link "Apps":
+        - /url: /apps
+      - link "Xcode Cloud":
+        - /url: /teams/0b0d4bf6-56ef-424e-83f1-a2679e6410ce/xcode-cloud
+      - link "Trends":
+        - /url: /trends
+      - link "Reports":
+        - /url: /itc/payments_and_financial_reports
+      - link "Business":
+        - /url: /business
+      - link "Users and Access":
+        - /url: /access/users
+  - button "Mike Doubintchik Ninja Consulting, LLC Account name menu":
+    - generic: Mike Doubintchik
+    - generic: Ninja Consulting, LLC
+- 'button "Apps menu, Waddle Wars: Penguin Panic, selected"':
+  - 'generic "Waddle Wars: Penguin Panic"':
+    - 'img "Waddle Wars: Penguin Panic"'
+  - generic: "Waddle Wars: Penguin Panic"
+- navigation "Apps":
+  - list:
+    - link "Distribution":
+      - /url: /apps/6818416048/distribution
+    - link "Analytics":
+      - /url: /apps/6818416048/analytics
+    - link "TestFlight":
+      - /url: /teams/0b0d4bf6-56ef-424e-83f1-a2679e6410ce/apps/6818416048/testflight
+- main:
+  - navigation "Distribution":
+    - list:
+      - heading "iOS App" [level=2]
+      - list:
+        - link "1.1.0 Prepare for Submission":
+          - /url: /apps/6818416048/distribution/ios/version/inflight
+          - text: 1.1.0 Prepare for Submission
+        - link "1.0 Ready for Distribution":
+          - /url: /apps/6818416048/distribution/ios/version/deliverable
+          - text: 1.0 Ready for Distribution
+      - button "Add Platform"
+      - separator
+      - heading "General" [level=2]
+      - list:
+        - link "App Information":
+          - /url: /apps/6818416048/distribution/info
+          - generic: App Information
+        - link "App Review":
+          - /url: /apps/6818416048/distribution/reviewsubmissions
+          - generic: App Review
+        - link "History":
+          - /url: /apps/6818416048/distribution/activity/ios/versions
+          - generic: History
+      - separator
+      - heading "App Store" [level=2]
+      - heading "Trust & Safety" [level=3]
+      - list:
+        - link "App Privacy":
+          - /url: /apps/6818416048/distribution/privacy
+          - generic: App Privacy
+        - link "App Accessibility":
+          - /url: /apps/6818416048/distribution/accessibility
+          - generic: App Accessibility
+        - link "Ratings and Reviews":
+          - /url: /apps/6818416048/distribution/ratings/ios
+          - generic: Ratings and Reviews
+      - heading "Growth & Marketing" [level=3]
+      - list:
+        - link "In-App Events":
+          - /url: /apps/6818416048/distribution/events
+          - generic: In-App Events
+        - link "Custom Product Pages New":
+          - /url: /apps/6818416048/distribution/productpages
+          - generic: Custom Product Pages
+          - paragraph: New
+        - link "Asset Library New":
+          - /url: /apps/6818416048/distribution/asset-library
+          - generic: Asset Library
+          - paragraph: New
+        - link "Product Page Optimization New":
+          - /url: /apps/6818416048/distribution/optimization
+          - generic: Product Page Optimization
+          - paragraph: New
+        - link "Promo Codes":
+          - /url: /apps/6818416048/distribution/promo_codes/generate
+          - generic: Promo Codes
+        - link "Game Center":
+          - /url: /apps/6818416048/distribution/gamecenter
+          - generic: Game Center
+      - heading "Monetization" [level=3]
+      - list:
+        - link "Pricing and Availability":
+          - /url: /apps/6818416048/distribution/pricing
+          - generic: Pricing and Availability
+        - link "In-App Purchases":
+          - /url: /apps/6818416048/distribution/iaps
+          - generic: In-App Purchases
+        - link "Subscriptions":
+          - /url: /apps/6818416048/distribution/subscriptions
+          - generic: Subscriptions
+      - heading "Featuring" [level=3]
+      - list:
+        - link "Nominations":
+          - /url: /apps/6818416048/distribution/nominations
+          - generic: Nominations
+  - heading "App Privacy" [level=2]
+  - paragraph: Published a few seconds ago by Mike Doubintchik
+  - separator
+  - heading "Privacy Policy" [level=3]
+  - button "Edit"
+  - button "English (U.S.)" [disabled]
+  - button "?"
+  - generic: Privacy Policy URL
+  - button "More information": "?"
+  - paragraph: https://waddlewars.io/native/privacy.html
+  - generic: User Privacy Choices URL
+  - paragraph: (Optional)
+  - button "More information": "?"
+  - paragraph: https://waddlewars.io/native/delete-data.html
+  - separator
+  - heading "Product Page Preview" [level=3]
+  - button "See Details"
+  - paragraph: Data Linked to You
+  - paragraph: "The following data may be collected and linked to your identity:"
+  - paragraph: Diagnostics
+  - paragraph: Contact Info
+  - paragraph: User Content
+  - paragraph: Location
+  - paragraph: Identifiers
+  - paragraph: Usage Data
+  - paragraph: Data Not Linked to You
+  - paragraph: "The following data may be collected but is not linked to your identity:"
+  - paragraph: Usage Data
+  - separator
+  - heading "Data Types" [level=3]
+  - button "Edit"
+  - list:
+    - listitem: "11 data types collected from this app: Other Diagnostic Data, Product Interaction, Performance Data, Email Address, Gameplay Content, Coarse Location, Name, Customer Support, Photos or Videos, User ID, Device ID"
+  - separator
+  - paragraph: Contact Info
+  - paragraph: Name
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - paragraph: Email Address
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - separator
+  - paragraph: Location
+  - paragraph: Coarse Location
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - separator
+  - paragraph: User Content
+  - paragraph: Photos or Videos
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - paragraph: Gameplay Content
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - paragraph: Customer Support
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - separator
+  - paragraph: Identifiers
+  - paragraph: User ID
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for App Functionality
+    - listitem: Linked to the user's identity
+  - paragraph: Device ID
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for Analytics
+    - listitem: Linked to the user's identity
+  - separator
+  - paragraph: Usage Data
+  - paragraph: Product Interaction
+  - button "More information": "?"
+  - button "Edit" [active]
+  - list:
+    - listitem: Used for Analytics, and App Functionality
+    - listitem: Linked to the user's identity
+  - separator
+  - paragraph: Diagnostics
+  - paragraph: Performance Data
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for Analytics
+    - listitem: Linked to the user's identity
+  - paragraph: Other Diagnostic Data
+  - button "More information": "?"
+  - button "Edit"
+  - list:
+    - listitem: Used for Analytics
+    - listitem: Linked to the user's identity
+- contentinfo:
+  - list:
+    - link "App Store Connect":
+      - /url: /apps
+  - list:
+    - listitem: Copyright © 2026 Apple Inc. All rights reserved. |
+    - link "Terms of Service":
+      - /url: /WebObjects/iTunesConnect.woa/wa/termsOfService
+    - text: "|"
+    - link "Privacy Policy":
+      - /url: https://www.apple.com/legal/privacy
+    - text: "|"
+    - link "Contact Us":
+      - /url: /contact-us

@@ -3,7 +3,7 @@ extends Node
 ## One-shot first-sight shader compile pass, run behind the loading overlay.
 ##
 ## Cold uploads and pipeline links can stall both native Compatibility and
-## browser renderers. This bounded queue submits one new probe per drawn frame
+## browser renderers. This bounded queue submits a small batch per drawn frame
 ## behind the loader, retaining earlier probes through its final draw. It is
 ## a preparation aid, not proof of complete pipeline coverage: individual links
 ## can still stall, queues can reach their caps, and exact skin/instancing and
@@ -57,8 +57,11 @@ const PARTICLE_SCALE: float = 0.0002
 ## do not interpret queue completion as exhaustive resource coverage.
 const MAX_INSTANCES: int = 128
 ## Keep exact queue coverage, but avoid 128 serial draw frames on native
-## Compatibility. Web and opt-in per-item traces retain one probe per draw.
+## Compatibility. Web adapts from one to four; per-item traces retain one.
 const NATIVE_SUBMISSIONS_PER_DRAW: int = 4
+const WEB_MAX_SUBMISSIONS_PER_DRAW: int = 4
+const WEB_CHEAP_DRAW_MSEC: float = 20.0
+const WEB_COSTLY_DRAW_MSEC: float = 40.0
 ## Ceiling on throwaway particle emitters (web pass only).
 const MAX_PARTICLE_WARMERS: int = 12
 ## Scene systems may register exact mesh/material pairs for content which is
@@ -148,6 +151,8 @@ var _originally_visible_geometry: Dictionary = {}
 var _queue_cursor: int = 0
 var _completed_queue_cursor: int = 0
 var _last_submit_frame: int = -1
+var _web_batch_size: int = 1
+var _batch_started_usec: int = 0
 var _recovery_suspended: bool = false
 var _awaiting_draw: bool = false
 var _render_serial: int = 0
@@ -394,6 +399,10 @@ func _on_frame_post_draw() -> void:
 	if not _awaiting_draw:
 		return
 	_record_trace_item()
+	if _batch_started_usec > 0:
+		_web_batch_size = next_web_batch_size(_web_batch_size,
+				float(Time.get_ticks_usec() - _batch_started_usec) / 1000.0)
+	_batch_started_usec = 0
 	_completed_queue_cursor = _queue_cursor
 	_awaiting_draw = false
 
@@ -426,6 +435,8 @@ func _build_queue() -> void:
 	_completed_queue_cursor = 0
 	_queued_particles = 0
 	_last_submit_frame = -1
+	_web_batch_size = 1
+	_batch_started_usec = 0
 	_awaiting_draw = false
 	var owned := not _inventory.is_empty() and _inventory_is_valid()
 	_inventory_scope = "owned" if owned else "global"
@@ -708,11 +719,35 @@ func _enqueue_surface_materials(mesh: Mesh) -> void:
 		_enqueue_material(mesh.surface_get_material(surface))
 
 
+## Adapt only after an acknowledged draw. Scheduling delays count as cost too,
+## so a throttled/slow browser stays conservative. No queue entries are skipped.
+static func next_web_batch_size(current: int, draw_msec: float) -> int:
+	if not is_finite(draw_msec) or draw_msec < 0.0 or draw_msec > WEB_COSTLY_DRAW_MSEC:
+		return 1
+	if draw_msec <= WEB_CHEAP_DRAW_MSEC:
+		return mini(maxi(current, 1) * 2, WEB_MAX_SUBMISSIONS_PER_DRAW)
+	return clampi(current, 1, WEB_MAX_SUBMISSIONS_PER_DRAW)
+
+
+static func submission_batch_limit(web: bool, native_mobile: bool,
+		tracing: bool, adaptive: int) -> int:
+	if tracing:
+		return 1
+	if web:
+		return clampi(adaptive, 1, WEB_MAX_SUBMISSIONS_PER_DRAW)
+	return NATIVE_SUBMISSIONS_PER_DRAW if native_mobile else 1
+
+
+func _submission_batch_limit() -> int:
+	return submission_batch_limit(OS.has_feature("web"), OS.has_feature("mobile"),
+			perf_trace_enabled, _web_batch_size)
+
+
 func _submit_next_item(require_placement: bool = true) -> bool:
 	if _recovery_suspended or _queue_cursor >= _queue.size() or _awaiting_draw:
 		return false
 	# _ready() can run while another node is processing. Guarding the engine
-	# frame makes the one-new-resource-per-rendered-frame contract explicit even
+	# frame makes the one-batch-per-rendered-frame contract explicit even
 	# if Godot schedules this node's first _process() in that same frame.
 	var frame := Engine.get_process_frames()
 	if frame == _last_submit_frame:
@@ -722,8 +757,8 @@ func _submit_next_item(require_placement: bool = true) -> bool:
 	if _anchor == null or not is_instance_valid(_anchor):
 		return false
 	_last_submit_frame = frame
-	var batch_limit := NATIVE_SUBMISSIONS_PER_DRAW if OS.has_feature("mobile") \
-			and not OS.has_feature("web") and not perf_trace_enabled else 1
+	var batch_limit := _submission_batch_limit()
+	_batch_started_usec = Time.get_ticks_usec()
 	var submitted := false
 	for _batch_index: int in batch_limit:
 		if _queue_cursor >= _queue.size():

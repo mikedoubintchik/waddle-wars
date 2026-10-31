@@ -2,11 +2,18 @@ extends Node
 ## Geometric and recovery-ownership checks. No renderer, save writes or course
 ## builds: these assert actual probe bounds, not merely spawned node counts.
 
+class BatchedWarmup extends ShaderWarmup:
+	func _submission_batch_limit() -> int:
+		return 4
+
+
 var _passes: int = 0
 var _failures: int = 0
 
 
 func _ready() -> void:
+	_test_adaptive_batches()
+	_test_batch_draw_ownership()
 	_test_material_footprints()
 	_test_real_mesh_displacement_and_cells()
 	_test_hidden_scene_resources()
@@ -480,3 +487,41 @@ func _test_instanced_pair_guards() -> void:
 		_check("instanced_pair_headless_skips_even_with_camera",
 				camera.get_child_count() == 0 and camera.cull_mask == original_mask)
 	viewport.free()
+
+
+func _test_adaptive_batches() -> void:
+	_check("web_batch_starts_one", ShaderWarmup.submission_batch_limit(true, false, false, 1) == 1)
+	_check("cheap_draw_doubles_one", ShaderWarmup.next_web_batch_size(1, 10.0) == 2)
+	_check("cheap_draw_doubles_two", ShaderWarmup.next_web_batch_size(2, 20.0) == 4)
+	_check("cheap_draw_bounded_four", ShaderWarmup.next_web_batch_size(4, 1.0) == 4)
+	_check("moderate_draw_holds", ShaderWarmup.next_web_batch_size(2, 30.0) == 2)
+	_check("costly_draw_resets", ShaderWarmup.next_web_batch_size(4, 41.0) == 1)
+	_check("invalid_draw_resets", ShaderWarmup.next_web_batch_size(4, NAN) == 1)
+	_check("native_batch_unchanged", ShaderWarmup.submission_batch_limit(false, true, false, 1) == 4)
+	_check("desktop_batch_unchanged", ShaderWarmup.submission_batch_limit(false, false, false, 4) == 1)
+	_check("web_trace_one", ShaderWarmup.submission_batch_limit(true, true, true, 4) == 1)
+	_check("native_trace_one", ShaderWarmup.submission_batch_limit(false, true, true, 4) == 1)
+	_check("web_mobile_adapts", ShaderWarmup.submission_batch_limit(true, true, false, 2) == 2)
+
+
+func _test_batch_draw_ownership() -> void:
+	var warmup := BatchedWarmup.new()
+	var anchor := Node3D.new()
+	warmup._anchor = anchor
+	for index: int in 6:
+		warmup._enqueue_material(StandardMaterial3D.new())
+	_check("batch_submits_four", warmup._submit_next_item(false)
+			and warmup._queue_cursor == 4 and warmup._instances == 4)
+	_check("batch_waits_actual_draw", not warmup._submit_next_item(false)
+			and warmup._completed_queue_cursor == 0)
+	warmup._on_frame_post_draw()
+	_check("batch_acknowledges_all_four", warmup._completed_queue_cursor == 4)
+	_check("batch_cannot_submit_twice_same_frame", not warmup._submit_next_item(false))
+	warmup._last_submit_frame = -1
+	_check("last_partial_batch_keeps_coverage", warmup._submit_next_item(false)
+			and warmup._queue_cursor == 6 and warmup._instances == 6)
+	warmup._on_frame_post_draw()
+	_check("last_partial_batch_acknowledged", warmup._completed_queue_cursor == 6)
+	warmup._anchor = null
+	anchor.free()
+	warmup.free()

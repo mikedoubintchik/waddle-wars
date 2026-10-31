@@ -1,0 +1,1104 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-UTILITY-AUDIT-r1",
+  "date": "2026-10-23",
+  "status": "read-only audit complete; implementation not started by auditor",
+  "baseline_source_fingerprint": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+  "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "manifest_sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b",
+  "design_system_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/design-system/system.json",
+  "design_system_sha256": "18da705d0043fd1b6a95ea6ba9159e3a4fb6da152b4c2b7f622da8ede739d7fd",
+  "scope": {
+    "routes": [
+      "settings_accessibility",
+      "settings_gameplay",
+      "settings_audio",
+      "settings_display",
+      "settings_online",
+      "controls",
+      "account",
+      "signin",
+      "account_name",
+      "feedback",
+      "credits"
+    ],
+    "actual_views_inspected": 22,
+    "reference_views_inspected": 22,
+    "additional_overlay_routes": "signin and account_name cover assigned account overlays; no deletion/reset/license route exists in the accepted134-view catalogue. Their uncaptured states remain implementation verification gaps, not invented passes."
+  },
+  "findings": [
+    {
+      "id": "U1",
+      "priority": 1,
+      "title": "Desktop timed-slide instruction is wrong",
+      "files": [
+        "scripts/ui/controls_menu.gd"
+      ],
+      "anchor": "ACTION_HINTS slide, line 52",
+      "action": "Use short timed-slide copy consistent with Settings and phone Controls; retain airborne fast-fall explanation. Preserve current rebinding and accessibility semantics.",
+      "verification": "Desktop binding row full text visible at 1280x720; phone unchanged; relevant input-guidance semantic assertions."
+    },
+    {
+      "id": "U2",
+      "priority": 1,
+      "title": "Settings phone helper and footer readability",
+      "files": [
+        "scripts/ui/settings_premium.gd"
+      ],
+      "anchor": "_scale assignment; _font; SettingsSaveNote; _runner_controls_note; _account status/deletion copy",
+      "action": "Add portrait readable role sizes and redistribute empty section space. Use helper font for explanations, display font for short controls. Keep desktop stable. Readability should be measured in physical output, not raw Godot font units.",
+      "verification": "All five tabs at 360x780 and430x932; long row labels/4-way graphics segments; high UI scale; real safe area; no clipped controls, helpers or footer. Preserve accessible semantics and existing scroll where needed."
+    },
+    {
+      "id": "U3",
+      "priority": 1,
+      "title": "Account-name and sign-in phone overlays underscaled",
+      "files": [
+        "scripts/ui/account_name_prompt.gd",
+        "scripts/ui/save_progress_prompt.gd"
+      ],
+      "anchor": "_layout width/941 and unit-based fonts",
+      "action": "Improve phone body/status size and field/action geometry using shared typography roles. Keep natural multiline text and sufficient painted interior padding. Desktop unchanged unless necessary.",
+      "verification": "360/430 safe area, long validation message, focused field and keyboard avoidance, Save/Cancel and Sign In/Not Now visible/reachable; do not claim keyboard behavior from current screenshots."
+    },
+    {
+      "id": "U4",
+      "priority": 2,
+      "title": "Feedback phone inputs and disclosure too small",
+      "files": [
+        "scripts/ui/feedback_form.gd"
+      ],
+      "anchor": "_layout base and _message/_email/status/count font sizes",
+      "action": "Raise readable input/helper sizes; use empty lower panel space rather than expand art. Retain full metadata disclosure and optional-email semantics.",
+      "verification": "360/430 empty, populated, validation and success states; input focus/keyboard still reachable; counter cannot overlap input; category and Send actions remain distinct."
+    },
+    {
+      "id": "U5",
+      "priority": 2,
+      "title": "Account stat hierarchy and fish consistency",
+      "files": [
+        "scripts/ui/main_menu_premium.gd"
+      ],
+      "anchor": "_open_account_reference_overlay; _account_metric",
+      "action": "Replace account-only old blue fish source with approved collectible asset using optical fit; strengthen phone metric values and Change Name action height while preserving journal paper insets and account auth state.",
+      "verification": "Phone and desktop three equal metric columns with grouped large values; long account name and retry state; no leather-binding overlap. Coordinate file ownership with menu worker."
+    },
+    {
+      "id": "U6",
+      "priority": 2,
+      "title": "Credits phone text too small for generous vertical spacing",
+      "files": [
+        "scripts/ui/credits_premium.gd"
+      ],
+      "anchor": "_credit_section font22*unit, section expansion, main.custom_minimum_size.y",
+      "action": "Use real readable body and section-title sizes and compact vertical rhythm. Preserve parchment variant, credit wording, typeface attribution and licenses.",
+      "verification": "360/430 and desktop; credits remain inside parchment; intentional scroll can expose all attribution, links/back remain reachable; do not impose no-scroll by hiding credits."
+    }
+  ],
+  "coverage": [
+    {
+      "route": "settings_accessibility",
+      "keep": "Keep icy Settings title, navy hierarchy, compact cream rows and coral toggles. Desktop fits cleanly.",
+      "concrete_observation": "Phone footer is extremely small and faint; labels/segment values are also small. Reclaim unused lower-card space for readable type without changing accessibility values.",
+      "reference_disposition": "Legacy reference useful for materials and row grouping; not a literal font target at its 941px width.",
+      "findings": [
+        "U2"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-settings_accessibility.jpg",
+          "actual_sha256": "0818d3ad2c8759351234778ae3a1ae056978db114b634c0fdca370d227fe964f",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_accessibility.png",
+          "reference_sha256": "28a5e66af28ccdf7e2188b584b684e38ff3c99ea29098d189dbecaec705a46cc",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-settings_accessibility.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_accessibility",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_accessibility.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_accessibility.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "0818d3ad2c8759351234778ae3a1ae056978db114b634c0fdca370d227fe964f",
+            "sidecar_sha256": "292aac5473b10d14482d198bf7baaa6aa46d48fbcf7e8aeffa0539ca28dc678d",
+            "captured_at": "2026-10-22T17:29:05.304Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-settings_accessibility.jpg",
+          "actual_sha256": "c1f7a62b14f0473e235bdf6d49ca32134103ea32ea5a3593a49e076f565b6572",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_accessibility.png",
+          "reference_sha256": "d31565d7124654c70b5e2b284bc98a2df672180e3e73a0bcb3a53c289bf03442",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-settings_accessibility.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_accessibility",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_accessibility.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_accessibility.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "c1f7a62b14f0473e235bdf6d49ca32134103ea32ea5a3593a49e076f565b6572",
+            "sidecar_sha256": "c394080c444da5f2d2bf968e1a8b284e7853de030341034d92fb31bba3923cd4",
+            "captured_at": "2026-10-22T17:25:43.636Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "settings_gameplay",
+      "keep": "Current opening guidance, vibration, touch selection, deadzone and bindings list is the correct content. Desktop helper copy reads well.",
+      "concrete_observation": "Phone helper copy and autosave footer undersized despite substantial free card height. Preserve timed slide and automatic-touch semantics.",
+      "reference_disposition": "Old reference includes steer sensitivity, slide-toggle, tilt, opacity and other controls not present in current runner. Do not restore them.",
+      "findings": [
+        "U2"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-settings_gameplay.jpg",
+          "actual_sha256": "a29b79cd5a485b12b5cbd81ba5028a872a9a78527e34dc7fed9d9bc7ce94c7c2",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_gameplay.png",
+          "reference_sha256": "6c033502609035296fe21a36dba701b02dedd223c3e971c7162a29b9a05ac56d",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-settings_gameplay.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_gameplay",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_gameplay.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_gameplay.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "a29b79cd5a485b12b5cbd81ba5028a872a9a78527e34dc7fed9d9bc7ce94c7c2",
+            "sidecar_sha256": "29a96a9407c24bfb7a8f10a1fe2299e7cd4c138cc277d6206d9f790272b824db",
+            "captured_at": "2026-10-22T17:29:06.617Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-settings_gameplay.jpg",
+          "actual_sha256": "d3b80e83a98e10ceb05ee74f3bc23d4b91dc21428af24f359a69ac6521126d6d",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_gameplay.png",
+          "reference_sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-settings_gameplay.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_gameplay",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_gameplay.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_gameplay.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "d3b80e83a98e10ceb05ee74f3bc23d4b91dc21428af24f359a69ac6521126d6d",
+            "sidecar_sha256": "5a0128400fc2217dfabc3f89f74623ed2645b82026d58c9b1e888195eac6e4b4",
+            "captured_at": "2026-10-22T17:25:44.940Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "settings_audio",
+      "keep": "Existing sound sliders and muted state are coherent with design system; desktop needs no restyle.",
+      "concrete_observation": "Phone tiny footer and compact labels need same shared scale correction; do not enlarge decorative artwork.",
+      "reference_disposition": "Reference already establishes useful material/icon/slider arrangement.",
+      "findings": [
+        "U2"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-settings_audio.jpg",
+          "actual_sha256": "8af0804093c1f6fe65d648d76846bb71aec19194d19db905016a2b5a315df778",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_audio.png",
+          "reference_sha256": "b3efadad302186ff9fcfd1a018690c0b7610852f5d7ea41e611ddac44f00f205",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-settings_audio.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_audio",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_audio.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_audio.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "8af0804093c1f6fe65d648d76846bb71aec19194d19db905016a2b5a315df778",
+            "sidecar_sha256": "66781d492207eae06594ef6e53f70b55d1ee82090e7bd71f5f6e9c2d362c4445",
+            "captured_at": "2026-10-22T17:29:07.923Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-settings_audio.jpg",
+          "actual_sha256": "5d3eaca74d4b083b69cd97a246ae114bfde69ac73bce46767650cdfeea59e324",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_audio.png",
+          "reference_sha256": "093af8f976d7d8bdd3aef020691430db42313c84b8d557a239444a43a1b1d753",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-settings_audio.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_audio",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_audio.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_audio.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "5d3eaca74d4b083b69cd97a246ae114bfde69ac73bce46767650cdfeea59e324",
+            "sidecar_sha256": "4d94d9e6c3f1a60fa361d5b2e8800b5798b294cc40c938c11da88c013ecb0583",
+            "captured_at": "2026-10-22T17:25:46.234Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "settings_display",
+      "keep": "Keep two-tier phone rows and desktop segmented layout; no observed overflow.",
+      "concrete_observation": "Phone segment labels and autosave footer small. Increase readable minima while preserving 4-way rows and selected-state contrast.",
+      "reference_disposition": "Reference useful for grouping, not literal ON text or typography raster.",
+      "findings": [
+        "U2"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-settings_display.jpg",
+          "actual_sha256": "0adf51e77f93def6434a4fa10eb6c40f995fb7f552e788e439488a585e7fb432",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_display.png",
+          "reference_sha256": "35b391bdfd2b0c0ddb3dbafca4ce280280d7bf74d34577605c1a446a67c25f68",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-settings_display.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_display",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_display.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_display.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "0adf51e77f93def6434a4fa10eb6c40f995fb7f552e788e439488a585e7fb432",
+            "sidecar_sha256": "10f5a5efb85e8a96ff339fe7b12f5d4c2082309036f4f7d16d41932fcf44f448",
+            "captured_at": "2026-10-22T17:29:09.222Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-settings_display.jpg",
+          "actual_sha256": "2bcac25390f05768875e2b2b26c4580d168e27bd3498c206a41d39355a715752",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_display.png",
+          "reference_sha256": "a1c2fff1fb552048731fb260b0885be5c229ab82ca97639444936e5f6da530cc",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-settings_display.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_display",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_display.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_display.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "2bcac25390f05768875e2b2b26c4580d168e27bd3498c206a41d39355a715752",
+            "sidecar_sha256": "8773f6bf2eea935efbfff30fdfe1e96b73b34ebbfa689cebf65414edad1983ef",
+            "captured_at": "2026-10-22T17:25:47.532Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "settings_online",
+      "keep": "Keep current retry sign-in state, auth semantics, deletion availability, privacy and support actions.",
+      "concrete_observation": "Phone deletion explanation/support/footer especially small; shared layout can use blank lower region.",
+      "reference_disposition": "Reference guest state differs from retry state; copy and enabled controls must follow actual auth state.",
+      "findings": [
+        "U2"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-settings_online.jpg",
+          "actual_sha256": "aa4d6ae3f4f05fcdea46f4eab2ede9c26887755061da2247d19bbda38403adaa",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-settings_online.png",
+          "reference_sha256": "59e55c407f3f8f1eb4c8754161cd75be976addadb9b8795ad27d556eeb76d0d5",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-settings_online.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_online",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_online.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/settings_online.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "aa4d6ae3f4f05fcdea46f4eab2ede9c26887755061da2247d19bbda38403adaa",
+            "sidecar_sha256": "3dcb9890021caf56f1f6b5b66b7d337791deaed722e6f7614ff5a0f396ef070e",
+            "captured_at": "2026-10-22T17:29:10.522Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-settings_online.jpg",
+          "actual_sha256": "d87f6f4025a8a3d50ffbc4af28829231b1fb16e606a3231596be5f8426381756",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_online.png",
+          "reference_sha256": "0c038bf1f3839bf0c75c7501a151308b58a42ebecec82859bded6ed45c462c80",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-settings_online.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "settings_online",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_online.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/settings_online.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "d87f6f4025a8a3d50ffbc4af28829231b1fb16e606a3231596be5f8426381756",
+            "sidecar_sha256": "cfbc7ce907d8f661207416146965ed769e30959c5bb2fc9ac8b87be1cf402c2f",
+            "captured_at": "2026-10-22T17:25:48.838Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "controls",
+      "keep": "Phone swipe-to-play cards now clear, correct gestures and timed-slide wording; preserve. Desktop bindings geometry and visual art coherent.",
+      "concrete_observation": "Desktop slide helper still says Hold to stay low, confirmed in current source line 52. Replace with short timed-slide instruction while retaining air-drop behavior and live binding display.",
+      "reference_disposition": "Legacy reference has unsupported Flipper Shove/Use Item and phone keyboard rows. Current phone touch screen is more useful; replace semantic reference, not restore obsolete list.",
+      "findings": [
+        "U1"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-controls.jpg",
+          "actual_sha256": "a020c012a8175c7ecf54c60c4d6a78e1f095f452ba9d800427f2a65bccd15b29",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-controls.png",
+          "reference_sha256": "7de9677bed04f4243be1cd7088919dbb19f55f7259606036c6762f259fabe42b",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-controls.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "controls",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/controls.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/controls.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "a020c012a8175c7ecf54c60c4d6a78e1f095f452ba9d800427f2a65bccd15b29",
+            "sidecar_sha256": "d8c6abd7245295a4985a6f6c3c74cc7096766d943d59d031477284f58020f428",
+            "captured_at": "2026-10-22T17:28:55.233Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-controls.jpg",
+          "actual_sha256": "dfc5062e21725eba8510c8a720955943badfd6cf0e23f216b46c433e438e467f",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-controls.png",
+          "reference_sha256": "92b2ee8a8dfede8c62e37363729b178d296ba811a15d3cd0c7e142c4d9631f63",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-controls.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "controls",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/controls.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/controls.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "dfc5062e21725eba8510c8a720955943badfd6cf0e23f216b46c433e438e467f",
+            "sidecar_sha256": "7347917864c9216c1a53aa24676ea95c69866445cca58858a1eb4c72f68ea22d",
+            "captured_at": "2026-10-22T17:25:33.434Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "account",
+      "keep": "Book/journal and snow cards form accepted account-specific variant; dark snow-capped Account heading should not be regenerated merely to match Settings. Desktop layouts fit.",
+      "concrete_observation": "Phone stat numbers are much smaller than stat labels; account fish still old blue icon instead of approved collectible. Change Name action is visually thin. Readability/inset check required with long name and large values.",
+      "reference_disposition": "Old reference uses same legacy fish; retain composition but use current runtime collectible and live text. Auth state/value differences are legitimate.",
+      "findings": [
+        "U5"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-account.jpg",
+          "actual_sha256": "8c22fb10b9c35a0c9908f1750192d4d6e78794b95939172ad45be22a89360b13",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-account.png",
+          "reference_sha256": "8d9d19942715447d696b280815983dc8815b9265115b1ce0da62702c52c3bf7a",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-account.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "account",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828478+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/account.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/account.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "8c22fb10b9c35a0c9908f1750192d4d6e78794b95939172ad45be22a89360b13",
+            "sidecar_sha256": "470ca8153a188c0524e439071fd0cb496f9cbd697894ce096bce70c297bfb9c2",
+            "captured_at": "2026-10-22T22:02:55.958Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-account.jpg",
+          "actual_sha256": "bbad1dd8f77edcb63d43fdd924a3974ddfc6bba2b60a7d46c65e8798e705b92b",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-account.png",
+          "reference_sha256": "5c41fe4f42a5a582c70644562d94ce006eeff6f4722b490a7fc932d4fa90d41d",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-account.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "account",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828479+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/account.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/account.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "bbad1dd8f77edcb63d43fdd924a3974ddfc6bba2b60a7d46c65e8798e705b92b",
+            "sidecar_sha256": "7586fff2e2ba59f5f1076493c88be2011640701ca9d84f7ad6ee05dbf8cc6574",
+            "captured_at": "2026-10-22T22:06:25.835Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        }
+      ]
+    },
+    {
+      "route": "signin",
+      "keep": "Preserve clear primary sign-in and secondary Not Now, avatar and cream panel. Desktop legible and well bounded.",
+      "concrete_observation": "Phone explanatory text ~13px and warning ~11px visually; panel has capacity to grow modestly. Improve body/note readability without coercive action changes.",
+      "reference_disposition": "Reference useful for typography hierarchy but decorative snow cap/avatar silhouette not justification for new art.",
+      "findings": [
+        "U3"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-signin.jpg",
+          "actual_sha256": "0dba6be5ed57721cf125c50060a8ee1d85576cc7f04671619b4a1e39e581bff6",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-signin.png",
+          "reference_sha256": "6a51ab718c5c68c1d13f192082fd4e615993d15d4e37b4a64e184b183540d858",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-signin.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "signin",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828480+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/signin.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/signin.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "0dba6be5ed57721cf125c50060a8ee1d85576cc7f04671619b4a1e39e581bff6",
+            "sidecar_sha256": "73c36294d410acd575416ad717c1d0610fdf0aa554af514b084b3c5bf60e40d4",
+            "captured_at": "2026-10-22T22:03:02.029Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "Real save reminder opened for design capture; no sign-in request sent",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-signin.jpg",
+          "actual_sha256": "2b95a98f5dd0082a2d78965f8f6edcac1c8614adc3d8062f2088a317697d86d3",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-signin.png",
+          "reference_sha256": "88b19d315c42c9e6dfbda2dcbe1334bca9049140c05597218511eacfd39d1258",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-signin.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "signin",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828481+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/signin.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/signin.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "2b95a98f5dd0082a2d78965f8f6edcac1c8614adc3d8062f2088a317697d86d3",
+            "sidecar_sha256": "918152690696a57ea1883558d6c34b815fdad881ccebc03d22c2628ac5ba7592",
+            "captured_at": "2026-10-22T22:06:31.639Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "Real save reminder opened for design capture; no sign-in request sent",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        }
+      ]
+    },
+    {
+      "route": "account_name",
+      "keep": "Desktop name form clear and contained. Keep exact name validation and account identity semantics.",
+      "concrete_observation": "Phone modal is only about318px wide and244px tall; description/status visually ~10\u201311px and buttons ~32px tall. Responsive source uses width/941 uniformly. Set phone readable sizes and practical hit areas; allow wrapped helper lines.",
+      "reference_disposition": "Reference phone has more generous type/field/action spacing; useful hierarchy target, but generated rounded type must use real fonts.",
+      "findings": [
+        "U3"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-account_name.jpg",
+          "actual_sha256": "9f471d040a692df7543acb6ed502159c202ad4da92e391d9dfe20331aad618c9",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-account_name.png",
+          "reference_sha256": "274ac346cb9c90748d571f1b2a6df531964d14fa5ae8c350912cfcf93683e917",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-account_name.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "account_name",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828482+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/account_name.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/desktop/account_name.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "9f471d040a692df7543acb6ed502159c202ad4da92e391d9dfe20331aad618c9",
+            "sidecar_sha256": "e9502bf027e2ffd10079fa35339c0f4eab85fb3c8622d04d4e74e07dd248eb94",
+            "captured_at": "2026-10-22T22:02:57.065Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "Real name editor opened; no name submitted or account mutation",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-account_name.jpg",
+          "actual_sha256": "e1b26200efe7221298f8af347b58efef314d3c95622d0d8a428e00408f10047f",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-account_name.png",
+          "reference_sha256": "ab2e2977b4f4c1aca6e90eae79f3d75083250a9337f9393f13c71d07f8a3370f",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-account_name.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "typography-polish-20261022",
+          "capture_provenance": {
+            "id": "account_name",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator + design_critique",
+            "reviewed_at": "2026-10-22T22:10:52.828483+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/account_name.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/typography-polish-20261022/originals/mobile/account_name.json",
+            "build_sha256": "9714309e3bfcd8e58314a9cd88153660bed999e4e260f842f6375330df5cc3e2",
+            "source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+            "sha256": "e1b26200efe7221298f8af347b58efef314d3c95622d0d8a428e00408f10047f",
+            "sidecar_sha256": "a3fd06a824209b08ee3d0b25766850ef27849af26a3020f84b1a3c82d5d59b1b",
+            "captured_at": "2026-10-22T22:06:26.899Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "Real name editor opened; no name submitted or account mutation",
+            "url": "http://127.0.0.1:18775/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Final r8 original reviewed in catalogue and native-size changed states against saved design references. No scoped clipping, rim collision, typography or reward-alignment defect. Chrome desktop/touch simulation; no physical-device or motion/input acceptance."
+          }
+        }
+      ]
+    },
+    {
+      "route": "feedback",
+      "keep": "Existing icy title, scene, category tabs, cream form and coral action already aligned. Desktop clean.",
+      "concrete_observation": "Phone placeholders and metadata disclosure visually ~11\u201313px, despite large empty lower panel. Increase input/body/disclosure sizes and reflow long title; retain optional-email/privacy behavior.",
+      "reference_disposition": "Reference useful hierarchy; desktop reference repeats huge art and may use generated type. Do not increase ornamentation.",
+      "findings": [
+        "U4"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-feedback.jpg",
+          "actual_sha256": "12fb4c8cc918f203f19caeda11e7eaa7a0e61f155821e982c67a4f4e299d622b",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-feedback.png",
+          "reference_sha256": "bb26f7ca94794260b4432aae1c0563efbb2b9ee34aa7f60bde804812da136202",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-feedback.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "feedback",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/feedback.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/feedback.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "12fb4c8cc918f203f19caeda11e7eaa7a0e61f155821e982c67a4f4e299d622b",
+            "sidecar_sha256": "b403361c4fae247cd3205e27204eebabd83943efd21e7d6f0c0c4e3509aabaf6",
+            "captured_at": "2026-10-22T17:29:00.683Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-feedback.jpg",
+          "actual_sha256": "e412175448e42e19196cae92dc2446a096df222c374562cb6175328e5a51da1e",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-feedback.png",
+          "reference_sha256": "a9fe5e925e51489811f24d81cd2dbe3d708b4279846e0d096a38b887c9b7efde",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-feedback.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "feedback",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/feedback.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/feedback.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "e412175448e42e19196cae92dc2446a096df222c374562cb6175328e5a51da1e",
+            "sidecar_sha256": "6b1b4b8cbda53ca46d33cc5b6e1b6c1d3be2d9506095461a0ee24ef1f7d64199",
+            "captured_at": "2026-10-22T17:25:38.847Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    },
+    {
+      "route": "credits",
+      "keep": "Preserve parchment journal, native title art, actual credits, licenses and privacy actions. Desktop fits; internal scroll currently holds extra typeface attribution.",
+      "concrete_observation": "Phone body ~9\u201310px while sections spread far apart; title/actions dominate. Increase body/heading readability and reduce expansion gaps. Desktop body can gain modest size if fit remains.",
+      "reference_disposition": "Phone reference contains placeholder grey bars, not accepted content/type size. Desktop reference has different credits wording. Keep truthful runtime credits.",
+      "findings": [
+        "U6"
+      ],
+      "views": [
+        {
+          "orientation": "desktop",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-credits.jpg",
+          "actual_sha256": "86eb335d2ea3807e35c41b0ac4e325f96727096a2ae37154915ee024fec83d31",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-credits.png",
+          "reference_sha256": "e1f24927fa940828c69ee4feb6f3d5d1ee2c2d912bd057f6b3a8bb0a96304af7",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/desktop-credits.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "credits",
+            "orientation": "desktop",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/credits.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/desktop/credits.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "86eb335d2ea3807e35c41b0ac4e325f96727096a2ae37154915ee024fec83d31",
+            "sidecar_sha256": "7d7e13f72ab0b73e811e469d381247673876ba550869664954781cdb004feccf",
+            "captured_at": "2026-10-22T17:28:57.453Z",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "input_mode": "desktop_input",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        },
+        {
+          "orientation": "mobile",
+          "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-credits.jpg",
+          "actual_sha256": "5524ec7a8e5a36e818bfa13504d8d33027fdab8bb9d47a24b389c25d49e31618",
+          "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-credits.png",
+          "reference_sha256": "b04abe0666f23fcbf0b7412d4fe4c9ed5887e8ba77f185fc0f5ee57e3d593590",
+          "pair": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/pairs/mobile-credits.jpg",
+          "actual_inspected_native": true,
+          "reference_inspected": true,
+          "dimensions": [
+            430,
+            932
+          ],
+          "source_iteration": "owner-ui-challenges-20261022",
+          "capture_provenance": {
+            "id": "credits",
+            "orientation": "mobile",
+            "accepted": true,
+            "reviewed_by": "Waddle Wars Orchestrator",
+            "reviewed_at": "2026-10-22T17:35:14.392569+00:00",
+            "browser": "Chrome",
+            "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/credits.jpg",
+            "sidecar": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/owner-ui-challenges-20261022/originals/mobile/credits.json",
+            "build_sha256": "ffad620fde8b63467b487a047663b8db28536a48ea71e31867ac7abfccc0f6b7",
+            "source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+            "sha256": "5524ec7a8e5a36e818bfa13504d8d33027fdab8bb9d47a24b389c25d49e31618",
+            "sidecar_sha256": "62b51eb9839b94411be4dcfa9e9ac4dd262ae02e23e7a44765b099a58c32f2b2",
+            "captured_at": "2026-10-22T17:25:35.649Z",
+            "dimensions": [
+              430,
+              932
+            ],
+            "input_mode": "touch_emulation",
+            "capture_scope": "",
+            "url": "http://127.0.0.1:18771/index.html?qa_route=main_menu&qa_device=iphone15promax",
+            "validation_errors": [],
+            "note": "Original present and valid; reviewed in full-catalogue contact sheets. Affected Daily Trail, Results, race start and challenge HUD also inspected at native size against saved references. QA browser simulation only."
+          }
+        }
+      ]
+    }
+  ],
+  "source_evidence": {
+    "scripts/ui/account_name_prompt.gd": "6bccc59f10b05e2363c012d8595a6864a93e56eaf341eecb68c3415505df29d7",
+    "scripts/ui/controls_menu.gd": "13d8e286d37a2150b6b551d4708712aa50fd6d30ce34d13c799762458e2f5499",
+    "scripts/ui/credits_premium.gd": "a9f524e187530a631706899d809811530573016a8b89bd5f3f8eab51d754db8c",
+    "scripts/ui/feedback_form.gd": "e7eccf2d5c78220902e7ab1ccf4100831a9f703cf359ef6804fc1f14c89301f1",
+    "scripts/ui/main_menu_premium.gd": "562599f43e4f79ee5e10575cfacfef25c49de6c5d72c36111535abab894af7bc",
+    "scripts/ui/save_progress_prompt.gd": "7622ee99d2580fe17a41d7f386658e8d1e8455fe2fa761f505dc41d0307a7cea",
+    "scripts/ui/settings_premium.gd": "3be58e1522f264c0643f8216020b3266f5bfe9433cf5e6c98f6a2c01f566a836"
+  },
+  "implementation_handoff": {
+    "suggested_batches": [
+      "Settings + Controls (settings_premium.gd, controls_menu.gd)",
+      "Account overlays (account_name_prompt.gd, save_progress_prompt.gd; main_menu_premium.gd only under coordinator exclusive ownership)",
+      "Feedback + Credits (feedback_form.gd, credits_premium.gd)"
+    ],
+    "references": "Keep existing art; make code-native readable text/layout references with shared kit for affected phone views and corrected desktop Controls. Existing paired pages remain historical comparisons; do not use obsolete generated copy as current design authority.",
+    "qa": "One final frozen-source capture matrix after edits/checks. Native geometry/role assertions plus affected visual routes; no repeated full catalogue unless dependency plan requires it."
+  },
+  "limitations": [
+    "Font sizes quoted from screenshots are visual estimates, not measured WCAG certification. Source confirms uniform scaling; implementation must measure physical text/contrast.",
+    "Actual gallery contains retained accepted captures with earlier fingerprints and timestamps; provenance copied per view. No claim every image was recaptured on final baseline.",
+    "No360px originals, keyboard interaction, sign-in success, deletion confirmation, license dialog or increased-UI-scale view reviewed here.",
+    "No runtime or asset edits, engine/browser launches, tests, new captures or cleanup performed."
+  ],
+  "cleanup": "none required; no temporary media generated"
+}

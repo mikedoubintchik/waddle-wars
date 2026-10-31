@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "assets": {
+    "be33ac02ed42f7f14f4808103aa93a3f0ab33c412ae6599b67f71cc07707bee6": {
+      "sha256": "572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2",
+      "md5": "de2ae980bc2a656e28ae600db3d81362",
+      "bytes": 36231728,
+      "file": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/store-media-20261024/waddle-wars-app-preview49.mp4",
+      "kind": "preview",
+      "set_id": "eba771e0-3ac0-4c7d-8b49-7118e58fb37f",
+      "remote_name": "waddle-wars-app-preview49-572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2.mp4",
+      "mime_type": "video/mp4",
+      "preview_frame_time_code": null,
+      "resource": "appPreviews",
+      "phase": "committed",
+      "before_ids": [],
+      "uploaded_parts": [
+        {
+          "offset": 0,
+          "length": 5242880,
+          "sha256": "92393e6de5225ed1f38ad8c69da782e194306603c29121697ce3c421382820d3"
+        },
+        {
+          "offset": 5242880,
+          "length": 5242880,
+          "sha256": "56f366100c37eb2f1aba45b360393c1da15723acd54ec8f7e16a6839b2336f6e"
+        },
+        {
+          "offset": 10485760,
+          "length": 5242880,
+          "sha256": "d745f2b6a768609a2520786745c0b7bdecf38764bdbf623272e93434be1524a1"
+        },
+        {
+          "offset": 15728640,
+          "length": 5242880,
+          "sha256": "c1846a6077d87a1b75171de3b07f7734f4bf51dbdbdb621d54f6733d68557709"
+        },
+        {
+          "offset": 20971520,
+          "length": 5242880,
+          "sha256": "439d3d410a01485918b0725e93238036224279c109f547b1aee30627104975b0"
+        },
+        {
+          "offset": 26214400,
+          "length": 5242880,
+          "sha256": "69c020cb656a6a2962214af481cd6e00132610eaffd2c613d9157d920391aa95"
+        },
+        {
+          "offset": 31457280,
+          "length": 4774448,
+          "sha256": "9bd26aa746869f9a1fd941b110f40fdd3460967135270adc97352b7ed93f5578"
+        }
+      ],
+      "id": "e3c00019-668c-85b0-8112-bdac12650a1b",
+      "observation": {
+        "id": "e3c00019-668c-85b0-8112-bdac12650a1b",
+        "state": "UPLOAD_COMPLETE",
+        "source_md5": null,
+        "video_state": "UPLOAD_COMPLETE",
+        "error_codes": [],
+        "observed_at": 1792896929
+      }
+    }
+  },
+  "orders": {}
+}

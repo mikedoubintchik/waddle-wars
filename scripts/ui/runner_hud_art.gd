@@ -4,7 +4,7 @@ extends RefCounted
 ## source pixels intact; all captions, values and progress remain native UI.
 
 const ATLAS := "res://assets/art/ui/runner/runner_hud_icons_v1.webp"
-const FISH := "res://assets/art/ui/menu/home_fish_symbol_clean_v2.png"
+const FISH := "res://assets/art/runner/collectible_fish_v1.png"
 const PAINTED_SURFACE = preload("res://scripts/ui/painted_menu_surface.gd")
 const ART_ROOT := "res://assets/art/ui/runner/inrun_v4/"
 const CHROME := ART_ROOT + "runner_surfaces_v4.webp"
@@ -102,6 +102,8 @@ static func hud_chrome(key: String) -> Texture2D:
 	return _sprites.get(cache_key) as Texture2D
 
 static func hud_sprite(key: String) -> Texture2D:
+	if key == "fish":
+		return sprite("fish")
 	var cache_key := "reference_icon_" + key
 	if key == "heart_spent" and not _sprites.has(cache_key):
 		var region := AtlasTexture.new()
@@ -147,6 +149,9 @@ static func paused_wordmark() -> Texture2D:
 	return _sprites["paused_wordmark"] as Texture2D
 
 static func sprite(key: String) -> Texture2D:
+	# Obsolete atlas remains available in source/debug QA, never in release.
+	if CELLS.has(key) and not GameConfig.preserved_qa_art_allowed():
+		return null
 	if not _sprites.has(key):
 		if END_REGIONS.has(key):
 			var region := AtlasTexture.new()

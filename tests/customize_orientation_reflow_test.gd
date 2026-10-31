@@ -18,6 +18,16 @@ func _run() -> void:
 	var menu := load("res://scenes/menus/customize.tscn").instantiate() as Control
 	window.add_child(menu)
 	await _frames(4)
+	# Reproduce a card retired before its initial deferred mask layout runs.
+	# This used to dereference freed lambda captures during rapid navigation.
+	var retired_card := menu.call("_make_item_tile", "body_classic") as Button
+	var retired_icon := retired_card.find_child("ItemPortrait", true, false) as TextureRect
+	var retired_mask := retired_icon.material as ShaderMaterial
+	retired_mask.set_shader_parameter("card_size", Vector2(13.0, 17.0))
+	retired_card.free()
+	await _frames(2)
+	_check(retired_mask.get_shader_parameter("card_size") == Vector2(13.0, 17.0),
+		"retired portrait card cancels pending mask updates")
 	_check(_fixed_stage(menu) != null,
 		"portrait keeps selected penguin outside wardrobe scroll")
 	var name_plate := menu.find_child("OutfitNamePlate", true, false) as Control
@@ -220,6 +230,9 @@ func _check_reference_insets(menu: Control) -> void:
 	var dots := menu.find_child("WardrobePages", true, false) as Control
 	_check(get_viewport().get_visible_rect().encloses(dots.get_global_rect()), "complete page-dot container stays onscreen")
 	_check(dots.get_global_rect().end.y <= footer_rect.position.y, "page dots leave clearance before footer")
+	_check(not _wardrobe_scroll(menu).is_ancestor_of(footer)
+		and not _wardrobe_scroll(menu).is_ancestor_of(dots),
+		"pagination and Reset remain fixed outside choices at every orientation")
 	for dot: Control in dots.get_children():
 		if not dot.is_queued_for_deletion():
 			_check(dots.get_global_rect().grow(1).encloses(dot.get_global_rect()), "complete circular dot enclosed by pagination row")
@@ -227,8 +240,9 @@ func _check_reference_insets(menu: Control) -> void:
 		_check(not _wardrobe_scroll(menu).is_ancestor_of(footer), "phone footer cannot be clipped by choices scroller")
 		_check(not _wardrobe_scroll(menu).is_ancestor_of(dots), "phone page dots cannot be clipped by choices scroller")
 		var carousel := menu.find_child("WardrobeCarousel", true, false) as Control
-		_check(_wardrobe_scroll(menu).get_global_rect().grow(1).encloses(carousel.get_global_rect()), "entire phone carousel clears outer scroll edge above pagination")
-		_check(carousel.get_global_rect().end.y <= dots.get_global_rect().position.y, "phone cards and halo leave clearance before page dots")
+		var layout := "viewport=%s scroll=%s carousel=%s dots=%s" % [get_viewport().get_visible_rect(), _wardrobe_scroll(menu).get_global_rect(), carousel.get_global_rect(), dots.get_global_rect()]
+		_check(_wardrobe_scroll(menu).get_global_rect().grow(1).encloses(carousel.get_global_rect()), "entire phone carousel clears outer scroll edge above pagination: " + layout)
+		_check(carousel.get_global_rect().end.y <= dots.get_global_rect().position.y, "phone cards and halo leave clearance before page dots: " + layout)
 	for child: Control in [menu.get("_try_on_note"), menu.get("_reset_try_on_button"),
 			menu.find_child("TryOnHanger", true, false)]:
 		_check(footer_rect.encloses(child.get_global_rect()), "try-on footer encloses %s" % child.name)

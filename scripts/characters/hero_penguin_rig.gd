@@ -6,8 +6,8 @@ extends Node3D
 ## armature bones only and keeps root identity, while PenguinVisual remains
 ## movement authority. Semantic palettes and species seams are instance-local.
 
-const MATERIAL_TEMPLATE := preload("res://assets/art/characters/hero_penguin_v1_material.tres")
-const RACER_LOD_SCENE := preload("res://assets/art/characters/hero_penguin_v1_lod1.glb")
+const MATERIAL_TEMPLATE_PATH: String = "res://assets/art/characters/hero_penguin_v1_material.tres"
+const RACER_LOD_SCENE_PATH: String = "res://assets/art/characters/hero_penguin_v1_lod1.glb"
 const REQUIRED_CLIPS: PackedStringArray = [
 	"countdown_idle", "fidget", "run", "lean_left", "lean_right",
 	"jump_takeoff", "jump_air", "jump_land", "slide_enter", "slide_loop",
@@ -81,6 +81,26 @@ static var _placeholder_surface_material: StandardMaterial3D
 static var _racer_lod_mesh_cache: Dictionary = {}
 
 
+static func authored_qa_allowed_for_build(debug_build: bool, editor: bool,
+		release_art_only: bool) -> bool:
+	return (debug_build or editor) and not release_art_only
+
+
+static func authored_qa_resources_allowed() -> bool:
+	return authored_qa_allowed_for_build(OS.is_debug_build(), OS.has_feature("editor"),
+			bool(ProjectSettings.get_setting("application/qa/release_runner_art_only", false)))
+
+
+static func _qa_resource(path: String) -> Resource:
+	# Retained QA art is absent from release packages. A global class may still
+	# be parsed there, so neither preload nor an unconditional load is valid.
+	if not authored_qa_resources_allowed() or path not in [MATERIAL_TEMPLATE_PATH, RACER_LOD_SCENE_PATH]:
+		return null
+	if not ResourceLoader.exists(path):
+		return null
+	return load(path)
+
+
 func _ready() -> void:
 	_ensure_runtime()
 	if not _configured:
@@ -151,10 +171,13 @@ func _set_racer_lod(enabled: bool) -> void:
 
 
 static func _racer_lod_mesh(source: Mesh) -> Dictionary:
+	if not authored_qa_resources_allowed():
+		return {"mesh": null, "triangles": 0}
 	var cache_key := source.get_instance_id()
 	if _racer_lod_mesh_cache.has(cache_key):
 		return _racer_lod_mesh_cache[cache_key] as Dictionary
-	var holder := RACER_LOD_SCENE.instantiate()
+	var scene := _qa_resource(RACER_LOD_SCENE_PATH) as PackedScene
+	var holder: Node = scene.instantiate() if scene != null else null
 	if holder == null:
 		var empty := {"mesh": null, "triangles": 0}
 		_racer_lod_mesh_cache[cache_key] = empty
@@ -407,4 +430,6 @@ func _apply_materials(mesh_instance: MeshInstance3D, palette: Dictionary,
 		mesh_instance.set_instance_shader_parameter(&"mantle_color", palette["mantle"])
 		mesh_instance.set_instance_shader_parameter(&"patch_color", palette["patch"])
 		mesh_instance.set_instance_shader_parameter(&"identity_color", identity_color)
-		mesh_instance.set_surface_override_material(surface_index, MATERIAL_TEMPLATE)
+		var material := _qa_resource(MATERIAL_TEMPLATE_PATH) as Material
+		if material != null:
+			mesh_instance.set_surface_override_material(surface_index, material)

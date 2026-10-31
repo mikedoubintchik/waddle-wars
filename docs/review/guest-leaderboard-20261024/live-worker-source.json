@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "file": "qa_shots/guest-leaderboard-20261024/live-baseline/worker.js",
+      "sha256": "4ea5ee7ca8393925be631683313d12d688509fe8b2e91a269440207eea923569",
+      "bytes": 60355
+    }
+  ],
+  "live_version": "245c2505-dd75-43a5-9568-7ae2303dc321",
+  "scope": "deployed-source preservation for additive guest patch; no baseline reconciliation restart"
+}

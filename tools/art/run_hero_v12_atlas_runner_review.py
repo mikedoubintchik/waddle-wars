@@ -140,7 +140,9 @@ def prepare(source: Path, output: Path, label: str, material_mode: str) -> None:
     before = {name: sha(ROOT / name) for name in common.LIVE_FILES}
     project = output / "isolated_project"
     project.mkdir(parents=True)
-    for name in ("assets", "data", "scenes", "scripts", "tests"):
+    for name in ("assets", "data", "scenes", "scripts", "tests", "addons"):
+        if not (ROOT / name).exists():
+            continue
         shutil.copytree(ROOT / name, project / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     identity = "waddle-v12-atlas-runner-review-" + uuid.uuid4().hex
     config = (ROOT / "project.godot").read_text()
@@ -194,11 +196,14 @@ skins/use_named_skins=true
     common.run_engine(project, output / "import.log", ["--headless", "--import"])
     common.run_engine(project, output / "preflight.log", ["--headless", SCENE, "--", f"output={output / 'preflight'}"])
     validate_report(json.loads((output / "preflight/candidate_review.json").read_text()), state)
+    common.run_engine(project, output / "runner-preflight.log", ["--headless", RUNNER, "--", "mode=preflight", f"output={output / 'runner-preflight'}"])
+    validate_report(json.loads((output / "runner-preflight/candidate_runner_review.json").read_text()), state)
     state["live_files_after_prepare"] = {name: sha(ROOT / name) for name in before}
     state["live_unchanged"] = before == state["live_files_after_prepare"]
     if not state["live_unchanged"]:
         raise ValueError("Live files changed during prepare; inspect concurrent work before continuing")
     state["prepared"] = True
+    state["fixture_hashes"] = common.fixture_hashes(project)
     write_json(output / "review_state.json", state)
     print(f"PREPARED {label}/{material_mode}; headless only, no art approval: {output}", flush=True)
 
@@ -212,6 +217,7 @@ def bound_state(output: Path) -> tuple[dict, Path]:
             or project.resolve() != output / "isolated_project" \
             or not state["identity"].startswith("waddle-v12-atlas-runner-review-"):
         raise ValueError("Not a prepared atlas runner review")
+    common.verify_fixture(project, state)
     if sha(project / "project.godot") != state["project_config_sha256"]:
         raise ValueError("Save/project isolation changed")
     for name, digest in state["fixture_hashes"].items():
@@ -301,7 +307,7 @@ def play(output: Path) -> None:
         raise ValueError("Play requires completed full capture gates")
     # Recheck immutable logs/reports/frames; this does not render completed runs.
     capture(output)
-    command = [common.godot_binary(), "--path", str(project), "--rendering-method", "gl_compatibility", RUNNER, "--", "mode=play"]
+    command = [common.godot_binary(), "--path", str(project), "--audio-driver", "Dummy", "--rendering-method", "gl_compatibility", RUNNER, "--", "mode=play"]
     with (output / "play.log").open("w") as stream:
         process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
     write_json(output / "play_process.json", {"pid": process.pid, "command": command,

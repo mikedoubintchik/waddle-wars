@@ -27,7 +27,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/feedback_penguin_v1.png",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "456a09ee1f8b68d3e77a4e1a1c594c03988481fb795c902ed358e5b038a87ad5",
       "source_export_id": "imagegen_feedback_penguin_v1"
     }

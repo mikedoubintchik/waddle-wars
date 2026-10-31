@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "reviewer": "/root/web_tracking",
+  "reviewed_at": "2026-10-23T23:47:13.580152+00:00",
+  "scope": "Static full-frame mobile originals compared side by side with approved reference images; no engine/browser interaction or runtime edits.",
+  "base_manifest": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+    "sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b"
+  },
+  "limitations": [
+    "430x932 browser touch-emulation evidence, not physical-device validation.",
+    "Reference aspect ratios differ; side-by-side derivatives preserve aspect ratio and normalize height.",
+    "Acceptance covers visible static layout only, not unseen scroll states, interactions or exact reference composition.",
+    "Differences described as current content/fixture/composition; inherited status only asserted where base provenance explicitly establishes it."
+  ],
+  "inspected_count": 11,
+  "accepted_visible_scope_count": 11,
+  "clipping_or_legibility_blockers": 0,
+  "entries": [
+    {
+      "route": "leaderboard",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/leaderboard.jpg",
+        "sha256": "ee987ea9feba19376ca5f80acd74a20bc0a3f1cf1a1919236f9c3ed23c9b4aa9",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-leaderboard.png",
+        "sha256": "0758fbce18bb529b3c37a49f23151781d80ce2094430f3e4edb6b442933a90df",
+        "dimensions": [
+          941,
+          1671
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/leaderboard.jpg",
+        "sha256": "d3a2f5ada5094a4ccb2bcba56e7afa29892e94e0f27fef37ae4903a738096cb9",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Offline/local fixture displays safe local best, retry and refresh controls; populated global ranks in reference are not covered. All visible text and controls fit."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "controls",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/controls.jpg",
+        "sha256": "442d04b36eefe9e1daee7c68a24be6f3aa7d406cdfaac244321e4ae00bf23ecc",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-controls.png",
+        "sha256": "92b2ee8a8dfede8c62e37363729b178d296ba811a15d3cd0c7e142c4d9631f63",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/controls.jpg",
+        "sha256": "723e9d0df00e6d7dcd1cf32d0e8282b9ecb96cef9694b3582d9b75cbb2106aa4",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual touch/swipe instructions differ from keyboard/controller reference. Visible touch cards and Back to Settings fit; keyboard/gamepad alternate view not inspected."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "credits",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/credits.jpg",
+        "sha256": "7400163200acc1beb2e1d2f715f3d1f93b183d69e201f0c18449c1a8797a1d55",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-credits.png",
+        "sha256": "b04abe0666f23fcbf0b7412d4fe4c9ed5887e8ba77f185fc0f5ee57e3d593590",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/credits.jpg",
+        "sha256": "01cd8ef2cbe0dc5e64ff6e0fd2f5d94fd6936d8bcf9fe32dff6d24b6fec1bdca",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual production credit content differs from placeholder reference and is denser. Visible heading, text and footer buttons remain legible. Lower Special Thanks body and scrolled content not inspected."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "mode_select",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/mode_select.jpg",
+        "sha256": "9d299ae55097be14c7acd28c9e4d781dfe0014221a1deffaf6565083fb702a64",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-mode_select.png",
+        "sha256": "613b6ede2fffd8d15d146f2106fa11cf48baeba2074ac02570ebd2375b75ad9e",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/mode_select.jpg",
+        "sha256": "75e712628bf8e7dc72840cdf7ba05fada847bba335e5874762d18af164448534",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "deferred_route_home_redirect_only",
+      "findings": [
+        "Intentional release guard redirects deferred Race mode route to Home; base manifest documents same deferred route scope. Accept Home redirect coverage only, not Choose a Mode reference fidelity."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "feedback",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/feedback.jpg",
+        "sha256": "ebfb62b39681cef1c597ce763d18c166452bfbf83601004ba4a77daade3d0861",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-feedback.png",
+        "sha256": "a9fe5e925e51489811f24d81cd2dbe3d708b4279846e0d096a38b887c9b7efde",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/feedback.jpg",
+        "sha256": "84d75023b1cfd01b85420773c0ced46466c21b15014fab0ffa7c5d98c64ab24c",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Headline wraps and actual responsive form/panel proportions differ from reference. Inputs, counter, optional email and Send control visible and legible. Form submission not exercised."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "signin",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/signin.jpg",
+        "sha256": "a961202acaa418a3af001482b062e7aa5e71e110c80f798526caaab8e981ef62",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-signin.png",
+        "sha256": "88b19d315c42c9e6dfbda2dcbe1334bca9049140c05597218511eacfd39d1258",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/signin.jpg",
+        "sha256": "67d225fd4c60d8599b5f862d02d5db82aa28947c9eaf332140c5fc6efa4a3d51",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual modal headline/body wrap more than reference; both action buttons fit. Background and fish balance fixture differ. Authentication not exercised."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "account_name",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/account_name.jpg",
+        "sha256": "ca378c04c4322756e10fd130a339a140e463159e54cc8f4d5715dc0ddf785b6c",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-account_name.png",
+        "sha256": "ab2e2977b4f4c1aca6e90eae79f3d75083250a9337f9393f13c71d07f8a3370f",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/account_name.jpg",
+        "sha256": "be8cee3c63d00623b9d334f11a9892a5cbe8883dda9560721110f6a16d5d12e0",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual name fixture Guest Explorer differs from reference GuestExplorer. Body wraps more and typography differs; field, requirements, Save Name and Cancel fit. No keyboard-open state inspected."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_accessibility",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/settings_accessibility.jpg",
+        "sha256": "32630081414cb31c5953c5f9c1c0f7447245f2e114c94cc1f3407f5ebc8bf54b",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_accessibility.png",
+        "sha256": "d31565d7124654c70b5e2b284bc98a2df672180e3e73a0bcb3a53c289bf03442",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/settings_accessibility.jpg",
+        "sha256": "d96a44e77dc383cece69ca12928384df4b8fc97e0637c431225d2df571481476",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual compact rows, smaller decoration and larger blank lower panel differ from reference composition. Toggle fixtures differ. All visible labels, sliders, percentage values and reset button legible; Camera Shake wraps intentionally."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_gameplay",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/settings_gameplay.jpg",
+        "sha256": "b83a9ae5bf30b957c97a9b25c4dfa7317435d602158bb920b8a886d1b3277ba0",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_gameplay.png",
+        "sha256": "3e9e36c113d539bd63be886821c2aba5c217a39515c1875007d35338a61820ad",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/settings_gameplay.jpg",
+        "sha256": "14be67f4c274d3e82a9182406394f59d84d6bc61bd5827c0d219e42b114b2fd8",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual current controls include Opening Run Guidance, explanatory text, Vibration, Touch Controls, Gamepad Deadzone and bindings; reference contains different settings. Actual visible controls and reset fit with readable explanatory text."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_audio",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/settings_audio.jpg",
+        "sha256": "fceab3324d94b0e343b40efef3d322e5b37961fe0d32504f0cd8f18ca4cffc00",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_audio.png",
+        "sha256": "093af8f976d7d8bdd3aef020691430db42313c84b8d557a239444a43a1b1d753",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/settings_audio.jpg",
+        "sha256": "9beba9251e6a39cb411c1685dc9ec60ef4cfe91dcfe2d84768ae7d76003a9ab5",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual rows compact with multiline volume labels, smaller decoration and larger lower whitespace than reference. Sliders, values, toggles and reset remain legible and inside viewport."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    },
+    {
+      "route": "settings_display",
+      "orientation": "mobile",
+      "inspected": true,
+      "actual": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/settings_display.jpg",
+        "sha256": "4b6cce1e200c05e9215c84a0f8824d8ce6767ae757023b2306d0861d607fbec1",
+        "dimensions": [
+          430,
+          932
+        ]
+      },
+      "reference": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-settings_display.png",
+        "sha256": "a1c2fff1fb552048731fb260b0885be5c229ab82ca97639444936e5f6da530cc",
+        "dimensions": [
+          941,
+          1672
+        ]
+      },
+      "comparison": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/review-mobile-menus/settings_display.jpg",
+        "sha256": "8e460ae2b1a0ac411f282505b41d758b613290eddf1da4ae91323db6659a08b3",
+        "dimensions": [
+          955,
+          968
+        ]
+      },
+      "accepted": true,
+      "acceptance_scope": "visible_static_layout_with_noted_differences",
+      "findings": [
+        "Actual compact rows and smaller decoration differ from reference. Quality, shadows, particles, anti-aliasing, frame limit and V-sync controls readable; selected values and reset fit."
+      ],
+      "visible_clipping": false,
+      "legibility_blocker": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "changes": [
+    {
+      "binding": "results",
+      "old": "7db0ac9636b645fa9633c8900c36fca71a34248d7616d8e2cb03850b0db5ebef",
+      "new": "63f74ab9058fcd72205ca355d4502a4b3ba65a0a1be18cee99470d9e7ca031a2"
+    },
+    {
+      "binding": "home",
+      "old": "887a7e989495b604223eed11ec2aea34b3dd7ab55cb738f014553b195d39a830",
+      "new": "62abf2f9fe2861a03782c20450218d69b14fd50f215d996b46e404f24f5df637"
+    }
+  ],
+  "review": "Compared against accepted shop-local-purchases source: reward callback WeakRef lifetime guard; native telemetry menu-ready hook; phone Daily copy minimum34->36. Existing style assets/fonts unchanged. Runtime tests pass, final gallery pending."
+}

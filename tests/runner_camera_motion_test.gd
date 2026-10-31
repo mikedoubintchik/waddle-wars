@@ -81,6 +81,8 @@ func _check_motion(size: Vector2i, fps: float, speed: float) -> void:
 	_check(game.camera.position.x > 0.0
 		and game.camera.position.x < game.player.position.x * 0.55,
 		"lane follow still eases " + label)
+	# Intentional gameplay action follows the input-isolated camera checks.
+	game.player.set_input_enabled(true)
 	game.player.jump()
 	game.player.tick(1.0 / fps, speed)
 	var previous_height := game.camera.position.y

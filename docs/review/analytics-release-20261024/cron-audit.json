@@ -1,0 +1,360 @@
+{
+  "assignment": "WW-ANALYTICS-CRON-AUDIT r1",
+  "status": "web_only_rollout_viable_leaderboard_source_blocker_deferred",
+  "completed_at": "2026-10-24T19:29:08.229701+00:00",
+  "scope": "Read-only exact deployed leaderboard content, its export wrapper and four corresponding candidate modules. No runtime changes, live writes, engine, database reads/writes or test execution.",
+  "live": {
+    "worker": "waddle-wars-leaderboard",
+    "version_id": "245c2505-dd75-43a5-9568-7ae2303dc321",
+    "deployment_id": "4f6ada5b-5368-4927-85fa-5ae7183c5f94",
+    "source": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js",
+      "sha256": "4ea5ee7ca8393925be631683313d12d688509fe8b2e91a269440207eea923569"
+    },
+    "script_bytes": 60355,
+    "fetched_at": "2026-10-24T19:24:35.684967+00:00",
+    "read_only_endpoint": "https://api.cloudflare.com/client/v4/accounts/592217b354c4f0813d17c0818429ef93/workers/scripts/waddle-wars-leaderboard/content/v2",
+    "api_documentation": "https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/content/methods/get/",
+    "deployment_identity_before_and_after_content_read_equal": true,
+    "after_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/deployment-after-content-read.json",
+      "sha256": "efc7654e83d68ed1f00cfdbc51573af1e6b9b885dd2b0d0d2c588ab5cba3008e"
+    },
+    "schedule": "17 * * * *",
+    "schedule_evidence": {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/cloudflare-release-before.json",
+      "sha256": "d2d260b47dabf00041ca7327ede4679ba3bb6dcc78cf2e07117c7dfa49edaada"
+    },
+    "credentials": "Existing Wrangler OAuth token used only in Authorization header for two GET requests. Token, secrets and headers not emitted or written to evidence."
+  },
+  "candidate_sources": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/worker.js",
+      "sha256": "70de103f342786612b587984f8cc1ed25f8b043df708778a7fca54faddd67363"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/native_accounts_policy.mjs",
+      "sha256": "0c7145a6fe56576bacaed0291a24b5663a88bcf19b78eb3c8093fef6b0dd97ad"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/account_lifecycle.mjs",
+      "sha256": "a13b25a35c1a42054232a781e2292de6429687b5b6c2fc1d6f568ad346db15d6"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce_native_auth.mjs",
+      "sha256": "f2b52cf3f803777ad9d10a04ef3c87c82f6d6cf12d8859cbc9cad5284cbb75be"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/leaderboard/src/commerce.mjs",
+      "sha256": "c8f032cbe3f102512f8a798c795e65b66b6288c92e9439e76758f23a6571b3d6"
+    }
+  ],
+  "verified_cron_semantics": {
+    "live_lines": [
+      979,
+      983
+    ],
+    "handler": "async scheduled(_event, env, ctx) { const nativeEnv = nativeAccountEnvironment(env); if (nativeEnv) await retryPendingIdentityDeletions(nativeEnv, { limit: 5 }); }",
+    "purpose": "Retry pending native Clerk identity deletions already requested by users. Existing account-maintenance job; not analytics retention or gameplay data cleanup.",
+    "native_environment": "Requires NATIVE_ACCOUNTS_ENABLED=true, exact live Clerk issuer and configured live secret. Derives production issuer/secret, clerk_live: storage prefix, allowed origin and lifecycle/native-auth flags without changing global live bindings.",
+    "queue": "At most 5 rows with clerk_deleted_at IS NULL and user_id LIKE clerk_live:%. Orders by COALESCE(last_identity_attempt_at,retired_at),user_id; records attempt time so failures rotate. Provider deletion uses unprefixed identity and records success without claiming all retained data erased.",
+    "existing_implementation_available": true,
+    "candidate_handler_present": false,
+    "minimal_cron_fix": "Import nativeAccountEnvironment and retryPendingIdentityDeletions in worker entry; restore exact scheduled delegation above; retain verified hourly trigger. Do not add analytics expiry to this handler or broaden queue to development accounts."
+  },
+  "preservation_gaps": [
+    {
+      "id": "native-route-environment",
+      "severity": "blocker",
+      "live_lines": [
+        987,
+        998
+      ],
+      "candidate_lines": [
+        321,
+        328
+      ],
+      "behavior": "Live intercepts /api/commerce/native-auth/* and /api/account/* and calls modules with nativeAccountEnvironment(env). Candidate passes raw env through generic commerce/lifecycle paths. Fresh live bindings omit the derived COMMERCE_NATIVE_AUTH_ENABLED, origin, public-key and ACCOUNT_DELETION_ENABLED values, so native sign-in and account lifecycle would return503.",
+      "correction": "Restore native route adapter before generic commerce/lifecycle routing. Use existing policy helper and fail closed503 when it returns null. Do not persist its derived flags globally or turn on commerce."
+    },
+    {
+      "id": "raw-versus-scoped-claims",
+      "severity": "blocker",
+      "live_lines": [
+        827,
+        842,
+        990,
+        998
+      ],
+      "candidate_lines": [
+        105,
+        115
+      ],
+      "behavior": "Live accepts both existing issuers but prefixes production native subjects with clerk_live: for DB reads/writes. Candidate returns raw claims to all gameplay handlers. Existing native saves/profiles/scores would be read under wrong keys and new writes would lose issuer namespace separation. Native-auth provider callbacks specifically need raw verified production claims; lifecycle/gameplay need scoped storage claims.",
+      "correction": "Restore scoped auth adapter for native issuer or ACCOUNT_SUBJECT_PREFIX mode. Keep a separate raw verifier for native-auth issuance and provider sid/sub validation; do not globally prefix every JWT verifier result."
+    },
+    {
+      "id": "retired-account-retry-auth",
+      "severity": "blocker",
+      "live_lines": [
+        831,
+        842
+      ],
+      "candidate_lines": [
+        105,
+        115,
+        324
+      ],
+      "behavior": "Live allows already-retired native identities to authenticate /api/account/* status/deletion retries while fencing gameplay routes using scoped user id. Candidate generic lifecycle path uses raw verifiedClaimsFromRequest and would address the wrong retirement record; its gameplay auth throws on a retired record rather than returning null as live.",
+      "correction": "Use scoped lifecycle authentication that permits retired status/retry; preserve active-subject fencing for ordinary native gameplay. Do not remove the durable fence or block legitimate recovery."
+    },
+    {
+      "id": "legacy-web-save-compatibility",
+      "severity": "preservation_gap",
+      "live_lines": [
+        947,
+        976,
+        1009,
+        1020
+      ],
+      "candidate_lines": [
+        232,
+        317,
+        345,
+        350
+      ],
+      "behavior": "Live routes only clerk_live: native subjects to revisioned/sanitized/CAS save functions; legacy web subjects retain separate existing save functions. Candidate replaces both branches with the revised handler. Existing native implementation matches revised candidate function normalization, but legacy web behavior would change without this release needing it.",
+      "correction": "Preserve explicit native-versus-legacy save dispatch and retained live legacy handlers, or obtain an intentional separately validated compatibility decision. Do not silently broaden native save rollout as an analytics side effect."
+    },
+    {
+      "id": "hourly-handler",
+      "severity": "blocker",
+      "live_lines": [
+        979,
+        983
+      ],
+      "candidate_lines": [
+        319,
+        356
+      ],
+      "behavior": "Current candidate exports fetch only. Preserving live cron trigger without scheduled method makes hourly native deletion retries unavailable.",
+      "correction": "Restore the bounded native handler and retain17-minute hourly cadence."
+    }
+  ],
+  "related_wrapper_contracts": [
+    "Keep existing development web issuer behavior and production native issuer acceptance separate; acceptedClerkIssuer/nativeAccountEnvironment helpers already exist unchanged.",
+    "Native-auth callback verifier must return provider raw sub and validate sid; prefix only persistence-facing subjects. Existing native modules already perform this distinction when passed scoped environment.",
+    "Keep native /api/account/* lifecycle routing scoped, including capability-based deletion receipts and their existing limiter; generic account-deletion page/new commerce routes must not shadow it.",
+    "Live has global OPTIONS response before route dispatch. Preserve existing native/browser preflight compatibility while retaining narrower origin protections for new commerce handlers; no unreviewed authorization broadening.",
+    "Public board validation, score best-write semantics, chosen-profile names, bounded JWT/JWKS behavior, CORS constants and native revised-save logic compare unchanged apart from formatting/bundler naming. Avoid replacing them during wrapper restoration.",
+    "Analytics commerce remains separately gated off. Correcting existing native routes and retry handler is preservation, not permission to activate new billing, sales or analytics reporting.",
+    "Do not run whole development gameplay-schema migrations on production DB as part of this correction. Existing live native tables/columns already support these live functions; analytics uses its separate new D1."
+  ],
+  "existing_helper_provenance": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_native_auth_release.py",
+    "sha256": "39ce6bb2791813248c6d3804767fac4a65f43eaf55bc2fdf6d554ac6bdb33bc4",
+    "relevant_lines": {
+      "imports": [
+        36,
+        39
+      ],
+      "scoped_auth": [
+        40,
+        49
+      ],
+      "native_route_adapter": [
+        50,
+        63
+      ],
+      "native_save_split": [
+        64,
+        75
+      ],
+      "scheduled_delegate": [
+        76,
+        76
+      ],
+      "live_cron_config": [
+        128,
+        129
+      ]
+    },
+    "historical_input_source_sha256": "aa6a378cb7483673eeb93884ef0e898a9e21b716fed20f8d01771cb2627894e2",
+    "historical_input_version": "1ea99c29-fc08-4ccf-a170-a250372bbb74",
+    "reason_for_gap": "Tracked source was a development Worker; release helper layered native-account wrappers onto an exact previously deployed baseline. Those release-only wrappers were not present in the integrated source entry point.",
+    "use": "Preservation recipe/evidence. Do not execute unchanged helper against current live script: its enforced historical baseline differs. Restore equivalent current live adapter in reviewed source or a bound release adapter."
+  },
+  "static_comparison": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/function-comparison.json",
+    "sha256": "6df409bf7f15a637479b63c05c3bed18491c1e5d7a6f620bba69e320adb12c62",
+    "functions_examined": 45,
+    "normalized_equal": 37,
+    "manual_cosmetic_only": [
+      "json",
+      "retireSubjectData",
+      "reply",
+      "deleteClerkIdentity",
+      "clerkToken"
+    ],
+    "material_existing_function_difference": [
+      "authFromRequest"
+    ],
+    "candidate_only_helpers": [
+      "verifiedClaimsFromRequest",
+      "changedRows (live helper equivalent changedRows2)"
+    ],
+    "normalization_limits": "Read-only syntax normalization, no execution. First generic regex extraction truncated two HTML template literals; complete declaration boundaries corrected those two and equality passed. Five other differences manually verified as comment/formatting/bundler-local-name only. Exact export routing and legacy save split reviewed separately; this is not runtime/device proof."
+  },
+  "bounded_correction_plan": [
+    "One entry-point preservation correction: add missing imports, native environment route adapter, raw/scoped claim separation, retired-account retry exception, legacy/native save dispatch and exact scheduled delegate.",
+    "Reuse existing equivalent native policy/lifecycle/auth modules. No policy redesign, new cron semantics, database migration or production writes needed to implement preservation.",
+    "Add local adapter tests against captured live behavior: scheduled native off/on and cap5; native/dev subject isolation; raw auth callback identity; native sign-in with actual live binding shape; retired status/retry versus fenced gameplay; native CAS versus legacy save routes; native preflights and generic new commerce off.",
+    "Run applicable existing native/accounts/commerce local suites plus bundle check once after the cohesive correction; verify unchanged live vars/secrets and hourly schedule. Deployment remains blocked until accepted."
+  ],
+  "cleanup": {
+    "current_retained": "Exact 60,606-byte multipart response and 60,355-byte module plus small comparison/receipt files in assigned live-source directory. Required release preservation evidence retained. No game-engine cache, test device or production build output created.",
+    "live_mutations": false,
+    "runtime_source_mutations": false
+  },
+  "artifacts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.deleteClerkIdentity.candidate-normalized.js",
+      "sha256": "7043c1c06bec4661a3f9b5d2eeaac60c357a0c3f28b8dcaadc2826310e2ba1b1",
+      "bytes": 1032
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.deleteClerkIdentity.live-normalized.js",
+      "sha256": "6159a9f1b44818b835d1167e2d5475167d077fc5da8a6cff745086a5590f8684",
+      "bytes": 1032
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.reply.candidate-normalized.js",
+      "sha256": "1dcd46847ad392ecd47ec354db54289f415db85f5033c02ccd233ef77c2a4ef1",
+      "bytes": 96
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.reply.live-normalized.js",
+      "sha256": "f89df6e68f0b71970f109337a2812cd9a9f0f9eef072de2a0de76afcb7228d4c",
+      "bytes": 96
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.retireSubjectData.candidate-normalized.js",
+      "sha256": "362686b0c0f96eed0c5db4043b72227a1363144092fa60cf35ee60534997c6a2",
+      "bytes": 885
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/account_lifecycle.mjs.retireSubjectData.live-normalized.js",
+      "sha256": "60d0790d665cbbb748169f8bf03362ab031c2083453194e1df78b72b8e2edfaf",
+      "bytes": 885
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/commerce_native_auth.mjs.clerkToken.candidate-normalized.js",
+      "sha256": "6f734c9bed0a29903fb0ad63a041bf7b038a50931dd88671d8e321631177c670",
+      "bytes": 1177
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/commerce_native_auth.mjs.clerkToken.live-normalized.js",
+      "sha256": "d9df4bcde3ea1cd678300569699671d16fb867c95b005571fa3ef54e50634708",
+      "bytes": 1177
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/deployment-after-content-read.json",
+      "sha256": "efc7654e83d68ed1f00cfdbc51573af1e6b9b885dd2b0d0d2c588ab5cba3008e",
+      "bytes": 509
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/fetch-receipt.json",
+      "sha256": "049d4a99c4c48c3d1a0e5a725b1a485b6b9f7b9a8262ca6b650a4f5f6dde0e5e",
+      "bytes": 1118
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/function-comparison.json",
+      "sha256": "6df409bf7f15a637479b63c05c3bed18491c1e5d7a6f620bba69e320adb12c62",
+      "bytes": 19494
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/leaderboard-content-response.bin",
+      "sha256": "c5aa20b9b8cc16c955979b44addfab34d7210867685170a2550f6df891b7fcc1",
+      "bytes": 60606
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js",
+      "sha256": "4ea5ee7ca8393925be631683313d12d688509fe8b2e91a269440207eea923569",
+      "bytes": 60355
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js.authFromRequest.candidate-normalized.js",
+      "sha256": "dee32fb66782172a2ff70528f5223296b53d45f9341842eda5958a2f335536d6",
+      "bytes": 116
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js.authFromRequest.live-normalized.js",
+      "sha256": "0e9cb185630e15fd8aa81a38b40045e424384281ae9cd03822f104b5411a1f2c",
+      "bytes": 445
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js.json.candidate-normalized.js",
+      "sha256": "b1f5543c8214b9010ec67670bf02df7acc4e197b832feb8d30e38dfa4c45cf5a",
+      "bytes": 123
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/worker.js.json.live-normalized.js",
+      "sha256": "c96b2b2e34a013bb51ef570777a65a3fb4c38a6623d5fd886d2b49367dae153b",
+      "bytes": 123
+    }
+  ],
+  "deployment_scope_decision": {
+    "at": "2026-10-24T19:38:28.321217+00:00",
+    "recommendation": "Deploy only waddle-wars-web backend plus dedicated analytics D1, then separately authorized client/static rollout. Do not deploy, patch, reconfigure or bind analytics DB to live leaderboard for this release.",
+    "endpoint": "https://waddlewars.io/api/telemetry",
+    "browser": {
+      "source": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web/analytics.js",
+        "sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85",
+        "bytes": 9144
+      },
+      "lines": [
+        43,
+        47
+      ],
+      "delivery": "Browser bridge POST, credentials omit; game delegates via WaddleAnalytics.track."
+    },
+    "native": {
+      "source": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/scripts/utilities/telemetry.gd",
+        "sha256": "5a88b7a68cfe6895fd3c76d58f8ad612ac5740d20facaab08f62061a081a1ac1",
+        "bytes": 11147
+      },
+      "lines": [
+        6,
+        246
+      ],
+      "delivery": "Native HTTPRequest POST directly to the same Web endpoint, JSON Content-Type only, no leaderboard account/session dependency. Native project release flag and user choice remain required."
+    },
+    "server": {
+      "source": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/src/worker.js",
+        "sha256": "4a672126a254fb59dbcef09eec092a0b6702c6fed934d60d07c071679ea050f2",
+        "bytes": 11556
+      },
+      "route_lines": [
+        183,
+        185
+      ],
+      "storage_source": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/src/analytics.js",
+        "sha256": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+        "bytes": 10655
+      },
+      "behavior": "Web handler validates v1 events and writes dedicated ANALYTICS_DB; retention events upsert installation cohorts in that DB. No leaderboard call in ingestion/retention."
+    },
+    "leaderboard_dependency": "Existing Web health cron uses LEADERBOARD binding only to query public health evidence. Keeping that live binding does not require a leaderboard deployment.",
+    "commerce": "Verified purchases/refunds require separate leaderboard rollout and explicit server flags. Preserve off/current absence; no binding or flag update there. Client shop intent events remain ordinary Web telemetry if product registry allows them.",
+    "future_blocker": "All recorded missing live leaderboard wrappers remain a blocker for any later leaderboard deployment, not a blocker for this Web-only analytics rollout.",
+    "live_web_preservation": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-preservation-comparison.json",
+      "sha256": "09e26a3670ccd75d26b1acfd0299baf86f994bb2518aa81ea3ba3127e3f29b6f",
+      "bytes": 2300
+    }
+  }
+}

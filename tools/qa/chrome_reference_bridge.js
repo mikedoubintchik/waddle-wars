@@ -4,10 +4,21 @@
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) return;
   const query = new URLSearchParams(location.search);
   if (!query.get('qa_token')) return;
-  let readCallback, commandCallback;
+  let readCallback, commandCallback, handledHash = null;
+  function routeFromHash() {
+    if (typeof commandCallback !== 'function') return;
+    const hash = location.hash || '';
+    if (hash === handledHash) return;
+    handledHash = hash;
+    const names = new URLSearchParams(hash.slice(1)).getAll('qa_route');
+    // Syntax only. The gated GDScript bridge owns the complete route allowlist.
+    if (names.length !== 1 || !/^[a-z][a-z0-9_]{0,95}$/.test(names[0])) return;
+    commandCallback(JSON.stringify({op:'route', name:names[0]}));
+  }
+  window.addEventListener('hashchange', routeFromHash);
   window.__wwQA = {
     _reply: null,
-    bind_callbacks(read, command) { readCallback = read; commandCallback = command; },
+    bind_callbacks(read, command) { readCallback = read; commandCallback = command; routeFromHash(); },
     read() {
       readCallback();
       const canvas = document.getElementById('canvas');

@@ -8,7 +8,7 @@ var failed := 0
 
 func _ready() -> void:
 	LeaderboardClient.set_process(false)
-	for shape: Vector2i in [Vector2i(800,1422), Vector2i(1920,1080)]:
+	for shape: Vector2i in [Vector2i(800,1422), Vector2i(800,1733), Vector2i(1920,1080)]:
 		GameConfig.force_touch = shape.y > shape.x
 		LayoutProfile.forced_insets = Vector4.ONE * (24.0 if GameConfig.force_touch else 0.0)
 		var viewport := SubViewport.new()
@@ -27,7 +27,7 @@ func _ready() -> void:
 			entries.append({"rank":i+1,"name":"Explorer %02d" % (i+1),"value":95000-i*2731,"is_me":i==3})
 		board._receive(board._serial,true,{"entries":entries,"me":{"rank":4,"value":86807}})
 		for i: int in 5: await get_tree().process_frame
-		var expected_rows := 16 if shape.y > shape.x else 19
+		var expected_rows := 19
 		check(board._rows.get_child_count()==expected_rows,"all remote entries retained across podium and scroll; own result pinned separately")
 		for i: int in 3:
 			var podium_rank := board.find_child("PodiumRank%d" % (i+1),true,false) as Label
@@ -70,12 +70,31 @@ func _ready() -> void:
 		tied_entries[1]["rank"] = 1
 		board._receive(board._serial, true, {"entries": tied_entries, "me": {"rank": 4, "value": 86807}})
 		await settle()
-		check(board._rows.get_child_count() == (17 if shape.y > shape.x else 19), "tied podium peer remains represented in scrolling standings")
+		check(board._rows.get_child_count() == 19, "tied podium peer remains represented in scrolling standings")
 		if shape.y > shape.x:
 			check(board._podium_labels[0].text == "Explorer 01" and board._podium_labels[0].is_visible_in_tree(), "first tied leader keeps podium name without being overwritten")
 			check(not board._podium_labels[1].is_visible_in_tree() and board._podium_labels[2].text == "Explorer 03", "competition ranks 1,1,3 leave unassigned second podium empty")
 			check(_has_label(board._rows, "Explorer 02"), "second tied leader remains visible in rank-one list row")
 		check_actions(board, shape, "tied ranks")
+		# Production currently has three posted players. A podium-only board
+		# must still expose every peer's score instead of showing only Local Best.
+		var small_board := entries.slice(0, 3)
+		board._receive(board._serial, true, {"entries": small_board})
+		await settle()
+		check(board._rows.get_child_count() == 3 and list.visible,
+			"three-player board retains all ranked score rows on both layouts")
+		for i: int in 3:
+			check(_has_label(board._rows, "Explorer %02d" % (i + 1)),
+				"top-three peer remains visible in standings: %d" % (i + 1))
+			check(_has_label(board._rows, ["95,000", "92,269", "89,538"][i]),
+				"top-three peer score remains visible: %d" % (i + 1))
+			if shape.y > shape.x:
+				check(not board._podium_labels[i].get_parent().get_global_rect().intersects(list.get_global_rect()),
+					"podium nameplate clears every scrolling score row: %d" % (i + 1))
+			if i == 0:
+				check(list.get_global_rect().grow(2).encloses((board._rows.get_child(i) as Control).get_global_rect()),
+					"three-player board keeps complete leading score row in view")
+		check_actions(board, shape, "three-player board")
 		viewport.free()
 	LayoutProfile.forced_insets = Vector4(-1,-1,-1,-1)
 	for player: AudioStreamPlayer in AudioManager._sfx_pool:

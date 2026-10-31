@@ -2,19 +2,32 @@ extends Node
 ## Real tree/visibility contract checks. Renderer completion is driven manually
 ## so these run headless; they do not claim GPU compilation or performance.
 
+class BatchedVisualWarmup extends InitialVisualWarmup:
+	func _submission_batch_limit() -> int:
+		return 4
+
+
 var _passes: int = 0
 var _failures: int = 0
 
 
 func _ready() -> void:
 	_check("headless_skip", InitialVisualWarmup.warm(self) == null)
+	await _test_batched_visual_completion()
 	await _test_originals_and_completion()
+	await _test_isolated_batches()
+	await _test_isolated_mid_batch_recovery()
 	_test_deferred_probe_inventory()
 	_test_cancellation_restores_flags()
+	_test_cancellation_restores_flags(true)
 	_test_camera_required()
+	_test_camera_required(true)
 	await _test_recovery_suspension(false)
 	await _test_recovery_suspension(true)
+	await _test_recovery_suspension(false, true)
+	await _test_recovery_suspension(true, true)
 	_test_construction_during_recovery()
+	_test_construction_during_recovery(true)
 	print("[initial_visual_warmup] DONE: %d passed, %d failed" % [_passes, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 
@@ -69,12 +82,13 @@ func _fixture(with_camera: bool = true) -> Node3D:
 	return world
 
 
-func _begin_manual(world: Node3D) -> InitialVisualWarmup:
+func _begin_manual(world: Node3D, isolate_batches: bool = false) -> InitialVisualWarmup:
 	# Direct construction intentionally bypasses warm()'s production headless
 	# skip. Disable automatic processing and draw callbacks after synchronous
 	# _ready capture, so tests control each distinct process/draw boundary.
 	var pass_node := InitialVisualWarmup.new()
 	pass_node._world = world
+	pass_node._isolate_batches = isolate_batches
 	world.add_child(pass_node)
 	pass_node.set_process(false)
 	pass_node._disconnect_draw_signal()
@@ -130,11 +144,135 @@ func _test_originals_and_completion() -> void:
 	InitialVisualWarmup.perf_trace_enabled = false
 
 
+func _test_isolated_batches() -> void:
+	InitialVisualWarmup.perf_trace_enabled = true
+	InitialVisualWarmup.clear_perf_trace()
+	var world := _fixture()
+	var parent := world.get_node("ParentGeometry") as MeshInstance3D
+	var child := parent.get_node("ChildMultiMesh") as MultiMeshInstance3D
+	# Ordinary transform nodes between geometry ancestors must not break the
+	# child's inherited visibility when the previous batch has been hidden.
+	var pivot := Node3D.new()
+	pivot.name = "Pivot"
+	parent.add_child(pivot)
+	child.reparent(pivot)
+	var peer := MeshInstance3D.new()
+	peer.name = "UnrelatedPeer"
+	peer.mesh = SphereMesh.new()
+	world.add_child(peer)
+	var leaf := MeshInstance3D.new()
+	leaf.name = "PeerLeaf"
+	leaf.mesh = BoxMesh.new()
+	peer.add_child(leaf)
+	var final_mesh := MeshInstance3D.new()
+	final_mesh.name = "FinalGeometry"
+	final_mesh.mesh = BoxMesh.new()
+	world.add_child(final_mesh)
+	var hidden := world.get_node("HiddenLod/LocallyVisible") as MeshInstance3D
+	var disabled := world.get_node("LocallyHidden") as MeshInstance3D
+	var original_resources := [parent.mesh, parent.skin, parent.material_override,
+		parent.skeleton, parent.transform, child.multimesh, child.transform,
+		peer.mesh, peer.transform, leaf.mesh, leaf.transform, final_mesh.mesh]
+	var ordered: Array[GeometryInstance3D] = [parent, child, peer, leaf, final_mesh]
+	var pass_node := _begin_manual(world, true)
+	_check("isolated_captures_all_five_originals", pass_node._visible_queue.size() == ordered.size())
+	var expected_names: Array[String] = []
+	for index: int in ordered.size():
+		var current := ordered[index]
+		expected_names.append(String(world.get_path_to(current)))
+		_check("isolated_queue_submits_each_original_once_%d" % index,
+			pass_node._cursor == index + 1 and pass_node._revealed_count == index + 1)
+		var correct_visibility := true
+		for geometry: GeometryInstance3D in ordered:
+			var needed := geometry == current or geometry.is_ancestor_of(current)
+			correct_visibility = correct_visibility and geometry.visible == needed \
+				and geometry.is_visible_in_tree() == needed
+		_check("isolated_only_current_and_required_ancestors_%d" % index, correct_visibility)
+		_check("isolated_hidden_lod_never_enabled_%d" % index,
+			not hidden.visible and not disabled.visible)
+		_check("isolated_cannot_hide_pending_batch_%d" % index,
+			not pass_node._submit_next_visual() and current.is_visible_in_tree())
+		pass_node._on_frame_post_draw()
+		_check("isolated_completed_batch_waits_for_next_submission_%d" % index,
+			current.is_visible_in_tree() and pass_node._drawn_count == index + 1)
+		await _next_process_frame(pass_node)
+		_check("isolated_next_batch_or_settle_submits_%d" % index, pass_node._submit_next_visual())
+	_check("isolated_final_settle_restores_every_original",
+		ordered.all(func(geometry: GeometryInstance3D) -> bool: return geometry.is_visible_in_tree())
+		and hidden.visible and not hidden.is_visible_in_tree() and not disabled.visible)
+	_check("isolated_full_scene_requires_its_own_completed_draw",
+		pass_node._settling and pass_node._awaiting_draw and not pass_node.finished)
+	_check("isolated_resources_transforms_skeleton_unchanged", original_resources == [
+		parent.mesh, parent.skin, parent.material_override, parent.skeleton, parent.transform,
+		child.multimesh, child.transform, peer.mesh, peer.transform, leaf.mesh, leaf.transform,
+		final_mesh.mesh])
+	var completions := [0]
+	pass_node.completed.connect(func() -> void: completions[0] += 1)
+	pass_node._on_frame_post_draw()
+	pass_node._on_frame_post_draw()
+	_check("isolated_completes_once_after_full_scene_draw", pass_node.finished and completions[0] == 1)
+	var events := InitialVisualWarmup.drain_perf_trace_events()
+	var actual_names: Array[String] = []
+	var settle_events := 0
+	for event: Dictionary in events:
+		if event["phase"] == "visual":
+			actual_names.append(String(event["name"]))
+		elif event["phase"] == "settle":
+			settle_events += 1
+	_check("isolated_each_original_has_one_acknowledged_submission", actual_names == expected_names)
+	_check("isolated_one_final_full_scene_draw", settle_events == 1)
+	world.free()
+	InitialVisualWarmup.perf_trace_enabled = false
+
+
 func _next_process_frame(pass_node: InitialVisualWarmup) -> void:
 	# The first process_frame signal after _ready can still carry engine frame
 	# zero. Wait for an actual new frame number, not merely a signal emission.
 	while Engine.get_process_frames() <= pass_node._last_submit_frame:
 		await get_tree().process_frame
+
+
+func _test_isolated_mid_batch_recovery() -> void:
+	var saved_recovery := SceneRouter._recovery_active
+	SceneRouter._recovery_active = false
+	InitialVisualWarmup.perf_trace_enabled = true
+	InitialVisualWarmup.clear_perf_trace()
+	var world := _fixture()
+	var parent := world.get_node("ParentGeometry") as MeshInstance3D
+	var child := parent.get_node("ChildMultiMesh") as MultiMeshInstance3D
+	var peer := MeshInstance3D.new()
+	peer.mesh = BoxMesh.new()
+	world.add_child(peer)
+	var hidden := world.get_node("HiddenLod/LocallyVisible") as MeshInstance3D
+	var disabled := world.get_node("LocallyHidden") as MeshInstance3D
+	var pass_node := _begin_manual(world, true)
+	for _index: int in 2:
+		pass_node._on_frame_post_draw()
+		await _next_process_frame(pass_node)
+		pass_node._submit_next_visual()
+	_check("isolated_mid_recovery_has_completed_hidden_branch",
+		not parent.visible and not child.visible and peer.is_visible_in_tree()
+		and pass_node._cursor == 3 and pass_node._drawn_count == 2)
+	SceneRouter._recovery_active = true
+	SceneRouter.loading_recovery_started.emit()
+	pass_node._on_frame_post_draw()
+	pass_node._process(0.0)
+	_check("isolated_mid_recovery_preserves_pending_batch_only",
+		pass_node._recovery_suspended and pass_node._awaiting_draw
+		and pass_node._drawn_count == 2 and not pass_node._settling and not pass_node.finished
+		and not parent.visible and not child.visible and peer.is_visible_in_tree()
+		and not hidden.visible and not disabled.visible)
+	SceneRouter._recovery_active = false
+	await _next_process_frame(pass_node)
+	_check("isolated_mid_recovery_cannot_submit_after_reset", not pass_node._submit_next_visual())
+	pass_node.free()
+	_check("isolated_mid_cancel_restores_completed_and_pending_originals",
+		parent.visible and child.is_visible_in_tree() and peer.is_visible_in_tree()
+		and hidden.visible and not hidden.is_visible_in_tree() and not disabled.visible)
+	world.free()
+	SceneRouter._recovery_active = saved_recovery
+	InitialVisualWarmup.clear_perf_trace()
+	InitialVisualWarmup.perf_trace_enabled = false
 
 
 func _test_deferred_probe_inventory() -> void:
@@ -173,30 +311,32 @@ func _test_deferred_probe_inventory() -> void:
 	world.free()
 
 
-func _test_cancellation_restores_flags() -> void:
+func _test_cancellation_restores_flags(isolate_batches: bool = false) -> void:
 	var world := _fixture()
-	var pass_node := _begin_manual(world)
+	var pass_node := _begin_manual(world, isolate_batches)
+	var label := "isolated_" if isolate_batches else ""
 	var child := world.get_node("ParentGeometry/ChildMultiMesh") as MultiMeshInstance3D
 	var hidden := world.get_node("HiddenLod/LocallyVisible") as MeshInstance3D
 	var disabled := world.get_node("LocallyHidden") as MeshInstance3D
-	_check("cancellation_fixture_has_unrevealed_nodes", not child.visible and not hidden.visible)
+	_check(label + "cancellation_fixture_has_unrevealed_nodes", not child.visible and not hidden.visible)
 	pass_node.free()
-	_check("early_exit_restores_unrevealed_originals", child.visible and hidden.visible)
-	_check("early_exit_preserves_intentionally_hidden_nodes", not hidden.is_visible_in_tree()
+	_check(label + "early_exit_restores_unrevealed_originals", child.visible and hidden.visible)
+	_check(label + "early_exit_preserves_intentionally_hidden_nodes", not hidden.is_visible_in_tree()
 		and not disabled.visible)
 	world.free()
 
 
-func _test_camera_required() -> void:
+func _test_camera_required(isolate_batches: bool = false) -> void:
 	var world := _fixture(false)
-	var pass_node := _begin_manual(world)
-	_check("no_camera_does_not_submit", pass_node._cursor == 0 and not pass_node._awaiting_draw)
+	var pass_node := _begin_manual(world, isolate_batches)
+	var label := "isolated_" if isolate_batches else ""
+	_check(label + "no_camera_does_not_submit", pass_node._cursor == 0 and not pass_node._awaiting_draw)
 	pass_node._on_frame_post_draw()
-	_check("canvas_only_frame_does_not_advance", pass_node._cursor == 0 and not pass_node.finished)
+	_check(label + "canvas_only_frame_does_not_advance", pass_node._cursor == 0 and not pass_node.finished)
 	world.free()
 
 
-func _test_recovery_suspension(during_settle: bool) -> void:
+func _test_recovery_suspension(during_settle: bool, isolate_batches: bool = false) -> void:
 	# This headless fixture controls actual process/draw callbacks. The real
 	# autoload signal exercises the helper's production connection, not a mock.
 	var saved_recovery := SceneRouter._recovery_active
@@ -214,7 +354,7 @@ func _test_recovery_suspension(during_settle: bool) -> void:
 	var original_skin := parent.skin
 	var original_material := parent.material_override
 	var original_transform := parent.transform
-	var pass_node := _begin_manual(world)
+	var pass_node := _begin_manual(world, isolate_batches)
 	var completion := [0]
 	pass_node.completed.connect(func() -> void: completion[0] += 1)
 	if during_settle:
@@ -225,6 +365,8 @@ func _test_recovery_suspension(during_settle: bool) -> void:
 		await _next_process_frame(pass_node)
 		pass_node._submit_next_visual()
 	var label := "settle_recovery" if during_settle else "visual_recovery"
+	if isolate_batches:
+		label = "isolated_" + label
 	var saved_cursor := pass_node._cursor
 	var saved_revealed := pass_node._revealed_count
 	var saved_settling := pass_node._settling
@@ -286,6 +428,7 @@ func _test_recovery_suspension(during_settle: bool) -> void:
 	_check(label + "_scene_exit_restores_local_hidden_flags", parent.visible and child.visible
 		and hidden.visible and not hidden.is_visible_in_tree() and not disabled.visible)
 	_check(label + "_scene_exit_releases_references_and_connections", pass_node._originals.is_empty()
+		and pass_node._originals_by_id.is_empty() and pass_node._batch_visible.is_empty()
 		and pass_node._visible_queue.is_empty() and pass_node._world == null
 		and not SceneRouter.loading_recovery_started.is_connected(pass_node.suspend_for_recovery)
 		and not RenderingServer.frame_post_draw.is_connected(pass_node._on_frame_post_draw)
@@ -299,12 +442,13 @@ func _test_recovery_suspension(during_settle: bool) -> void:
 	SceneRouter._recovery_back_armed = saved_back_armed
 
 
-func _test_construction_during_recovery() -> void:
+func _test_construction_during_recovery(isolate_batches: bool = false) -> void:
 	var saved_recovery := SceneRouter._recovery_active
 	SceneRouter._recovery_active = true
 	var world := _fixture()
-	var pass_node := _begin_manual(world)
-	_check("active_recovery_construction_captures_without_submission", pass_node._recovery_suspended
+	var pass_node := _begin_manual(world, isolate_batches)
+	var label := "isolated_" if isolate_batches else ""
+	_check(label + "active_recovery_construction_captures_without_submission", pass_node._recovery_suspended
 		and pass_node._cursor == 0 and pass_node._revealed_count == 0
 		and pass_node._originals.size() == 4 and pass_node._visible_queue.size() == 2
 		and not pass_node._awaiting_draw and not pass_node.finished)
@@ -312,8 +456,39 @@ func _test_construction_during_recovery() -> void:
 	pass_node._last_submit_frame = -1
 	pass_node._process(0.0)
 	pass_node._on_frame_post_draw()
-	_check("active_recovery_helper_stays_latched_after_reset", pass_node._recovery_suspended
+	_check(label + "active_recovery_helper_stays_latched_after_reset", pass_node._recovery_suspended
 		and not pass_node._submit_next_visual() and pass_node._cursor == 0
 		and not pass_node._settling and not pass_node.finished)
 	world.free()
 	SceneRouter._recovery_active = saved_recovery
+
+
+func _test_batched_visual_completion() -> void:
+	var world := _fixture()
+	for index: int in 4:
+		var geometry := MeshInstance3D.new()
+		geometry.mesh = BoxMesh.new()
+		world.add_child(geometry)
+	var pass_node := BatchedVisualWarmup.new()
+	pass_node._world = world
+	world.add_child(pass_node)
+	pass_node.set_process(false)
+	pass_node._disconnect_draw_signal()
+	_check("batch_reveals_four_originals", pass_node._revealed_count == 4
+			and pass_node._drawn_count == 0 and pass_node._visible_queue.size() == 6)
+	_check("batch_cannot_advance_without_draw", not pass_node._submit_next_visual())
+	pass_node._on_frame_post_draw()
+	_check("batch_acknowledges_four_originals", pass_node._drawn_count == 4)
+	await _next_process_frame(pass_node)
+	_check("partial_batch_reveals_remaining_originals", pass_node._submit_next_visual()
+			and pass_node._revealed_count == 6 and not pass_node.finished)
+	pass_node._on_frame_post_draw()
+	await _next_process_frame(pass_node)
+	_check("batch_still_requires_final_settle", pass_node._submit_next_visual()
+			and pass_node._settling and not pass_node.finished)
+	_check("batch_restores_hidden_local_flags", world.get_node("HiddenLod/LocallyVisible").visible
+			and not world.get_node("LocallyHidden").visible)
+	pass_node._on_frame_post_draw()
+	_check("batch_finishes_after_settle_draw", pass_node.finished and pass_node._drawn_count == 6)
+	world.queue_free()
+	await get_tree().process_frame

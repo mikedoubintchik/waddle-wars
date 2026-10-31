@@ -1,0 +1,232 @@
+{
+  "assignment": "WW-GUEST-NATIVE-RECIPE r1",
+  "state": "read_only_execution_preparation_complete",
+  "execution_performed": false,
+  "version": "1.1.0",
+  "build_number": 50,
+  "environment": "staging",
+  "distribution_role": "internal_testing",
+  "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "head": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "source_binding": "Freeze current dirty runtime before prepare; use newly generated receipt.source_sha256. HEAD alone is not candidate identity. No build50 source fingerprint asserted here.",
+  "prior49": {
+    "ios": {
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/receipt.json",
+      "receipt_sha256": "1661a2659d51da4507e594d7125e701ced34ead8b92f084c3f9ce6a4c42c5f4f",
+      "state": "exported_unverified",
+      "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+      "version": "1.1.0",
+      "build_number": 49
+    },
+    "android": {
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b49/receipt.json",
+      "receipt_sha256": "8b9acf371cac44bad2d13235d2c188ae1748a23e738ab43de53fd153402eccaa",
+      "state": "android_upload_artifact_verified_offline",
+      "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+      "version": "1.1.0",
+      "build_number": 49
+    },
+    "ios_ipa": {
+      "receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-verification-receipt.json",
+      "receipt_sha256": "c451d9a6017c222159dfe2a8b237b12dd1d3996bd42127856ef4bdd21ac7edc3",
+      "state": "ipa_verified",
+      "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+      "version": "1.1.0",
+      "build_number": 49,
+      "ipa_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-export/waddlewars.ipa",
+      "ipa_sha256": "414b57ff1fec41b75460604bf5939b88eaf9e440a6eddb279bee01e444f69685"
+    }
+  },
+  "commands": [
+    {
+      "step": "ios_prepare",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py",
+        "prepare",
+        "ios",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50",
+        "--source",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "--version",
+        "1.1.0",
+        "--build-number",
+        "50",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--ios-template",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-current-b49/inputs/ios-template.zip",
+        "--ios-template-sha256",
+        "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5",
+        "--leaderboard-environment",
+        "staging"
+      ]
+    },
+    {
+      "step": "ios_export",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_native.py",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--leaderboard-environment",
+        "staging"
+      ]
+    },
+    {
+      "step": "ios_archive",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_distribution.py",
+        "archive",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+        "--receipt-sha256",
+        "<sha256 of fresh exported ios50/receipt.json>",
+        "--source-sha256",
+        "<fresh ios50 receipt.source_sha256>",
+        "--team-id",
+        "V8MBW2V2C2",
+        "--certificate-sha1",
+        "FDD4551BC510B9A31794CDA660864E324B883712",
+        "--certificate-sha256",
+        "7ad1acf0fafea0b8988ef21250f3b5ed8e688032b0eda42b75075542bad33ebc",
+        "--installed-profile",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/Waddle_Wars_App_Store.mobileprovision",
+        "--profile-sha256",
+        "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ]
+    },
+    {
+      "step": "ios_ipa",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/build_ios_distribution.py",
+        "ipa",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+        "--archive-receipt-sha256",
+        "<sha256 of fresh run50/archive-verification-receipt.json>",
+        "--cms-helper",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-signing-profile-20261009-siwa/verify_ios_profile_cms",
+        "--cms-helper-sha256",
+        "c8402668603f0a2d48d8a0de418bed7af7017d6a807dbaa0404b5882b3ca246f",
+        "--xcodebuild",
+        "/usr/bin/xcodebuild"
+      ]
+    },
+    {
+      "step": "ios_account_audit",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/ios_account_release_audit.py",
+        "--root",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+        "--ios",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-current-b50",
+        "--ios-run",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50",
+        "--acceptance",
+        "<fresh source/IPA-bound acceptance JSON>"
+      ]
+    },
+    {
+      "step": "android_export_sign_verify",
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-B",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/android_upload_signing.py",
+        "build",
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-staging-current-b50",
+        "--jdk",
+        "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+        "--bundletool",
+        "/Users/ninja/Library/Application Support/WaddleWarsBuildTools.8QEveb/bundletool-all-1.18.3.jar",
+        "--godot",
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--android-sdk",
+        "/Users/ninja/Library/Android/sdk",
+        "--python",
+        "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "--version",
+        "1.1.0",
+        "--build-number",
+        "50",
+        "--leaderboard-environment",
+        "staging"
+      ]
+    }
+  ],
+  "guard_before_each_upload_and_target_assignment": {
+    "module": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/native_release.py",
+    "python_calls": [
+      "receipt=json.loads((candidate / \"receipt.json\").read_text())",
+      "verify_leaderboard_environment_binding(candidate / \"project\", receipt, expected=\"staging\")",
+      "verify_leaderboard_distribution(receipt, \"internal_testing\")"
+    ],
+    "additional_bindings": [
+      "verified signed artifact SHA256 and version/build50",
+      "intended Google track internal or Apple internal beta group fa03421f-a44f-4c24-8207-8bff01b5c299",
+      "record source/channel/artifact/target guard receipt before network action"
+    ],
+    "limitation": "Current native upload entrypoints do not automatically enforce these calls. Coordinator must perform and retain target guard; staging50 never promoted to public production. Later public release requires distinct production artifact/build number."
+  },
+  "cache_reuse": {
+    "reused": [
+      "installed Android SDK/JDK/Godot/bundletool",
+      "existing Android signing Keychain setup",
+      "retained ios49 custom template",
+      "existing iOS certificate/profile/CMS helper"
+    ],
+    "retain": [
+      "android-analytics-current-b49/gradle-user",
+      "ios-analytics-current-b49/project/.godot",
+      "all current49 signed artifacts/source/receipts"
+    ],
+    "unsupported": "Helpers require fresh candidate and candidate-local Gradle/import cache. No supported CLI option reuses49 cache; do not precreate destinations, symlink, or silently copy full cache. Serial fresh exports incur import cost."
+  },
+  "upload_recipes": {
+    "secrets_directory": "/Users/ninja/Library/Application Support/WaddleWarsSecrets/release",
+    "apple": {
+      "credential_metadata": "apple-release.json",
+      "app_id": "6818416048",
+      "procedure": [
+        "Use existing build49 API-key upload procedure with fresh verified50 IPA; load metadata/private-key path locally, never print key/JWT. No new credential setup.",
+        "Wait boundedly for processed build50; then assign only internal group fa03421f-a44f-4c24-8207-8bff01b5c299 using App Store Connect API. Record processed build ID and read back group membership.",
+        "Do not submit App Store version or select staging50 for public release."
+      ],
+      "exact_upload_cli_status": "Existing upload command not established from reviewed source; resolve retained49 upload invocation rather than inventing altool private-key lookup flags."
+    },
+    "google": {
+      "credential_file": "google-play-release.json",
+      "package": "com.blubberandbyte.waddlewars",
+      "procedure": [
+        "Reuse scoped service-account token in memory; create Android Publisher edit.",
+        "Upload fresh verified50 signed AAB to edit; verify returned versionCode50.",
+        "Set only internal track release versionCodes=[50], validate edit, commit exact edit; retain sanitized response and read back internal track.",
+        "No production track promotion."
+      ]
+    }
+  },
+  "gaps_before_delivery": [
+    "Confirm50 unused by fresh read-only store lookup at execution; not checked here.",
+    "Frozen current source must be stamped staging and freshly source-bound; old49 historical receipts cannot be reclassified.",
+    "Fresh iOS acceptance must bind50 IPA/source and required checks/evidence; old49 acceptance does not automatically satisfy identity. Audit requires exact current native privacy.html/delete-data.html published HTTPS200 bodies, timestamps, source-equivalent hashes.",
+    "Prepared guest policy delta publication_verified_at_preparation=false is not proof current guest notice published; verify current notice/disclosures once before release.",
+    "Reuse existing accepted browser/shared-gameplay evidence; native additional smoke only changed native boundary, owner budget max5min. No new platform QA matrix/physical Android requirement.",
+    "Native signing/offline artifact checks are mandatory; actual store upload/processing/internal availability remain separate results.",
+    "No paid activation/billing scope changed; this staging delivery does not close actual billing gates."
+  ],
+  "cleanup_plan": "After successful batch, bounded cleanup known50 intermediates/superseded49 only under parent ownership and preservation gate; do not delete useful49 fallback/warm caches during preparation."
+}

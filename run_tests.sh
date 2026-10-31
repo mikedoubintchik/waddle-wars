@@ -2,12 +2,32 @@
 # Waddle Wars automated test suite (headless).
 # Usage: ./run_tests.sh            — run everything available
 #        ./run_tests.sh runner     — run labels containing "runner"
+#        ./run_tests.sh controls_binding_icons runner_guidance — union of filters
 #        GODOT=/path/to/godot ./run_tests.sh — use a specific Godot binary
+#        WW_TEST_IMPORT_TIMEOUT=1800 ./run_tests.sh — bound a slow fresh import
 # Exits nonzero if any test case fails.
 
 set -u
 cd "$(dirname "$0")"
 WW_PROJECT_ROOT="$PWD"
+
+# Keep fresh isolated imports bounded; extend only explicitly for observed slow
+# imports. Validate before snapshotting resources or launching any Godot process.
+if ! WW_TEST_IMPORT_TIMEOUT="$(python3 - "${WW_TEST_IMPORT_TIMEOUT-600}" <<'PY_IMPORT_TIMEOUT'
+import math
+import sys
+try:
+    seconds = float(sys.argv[1])
+except ValueError:
+    seconds = math.nan
+if not math.isfinite(seconds) or not 0 < seconds <= 1800:
+    print("run_tests.sh: WW_TEST_IMPORT_TIMEOUT must be a finite number greater than 0 and at most 1800 seconds", file=sys.stderr)
+    raise SystemExit(2)
+print(format(seconds, ".15g"))
+PY_IMPORT_TIMEOUT
+)"; then
+    exit 2
+fi
 
 GODOT_BIN="${GODOT:-}"
 if [ -z "$GODOT_BIN" ]; then
@@ -25,7 +45,12 @@ if [ -z "$GODOT_BIN" ]; then
     exit 2
 fi
 echo "Using Godot binary: $GODOT_BIN"
-WW_TEST_FILTER="${1:-}"
+WW_TEST_FILTER="$*"
+WW_TEST_FILTERS=("$@")
+WW_TEST_FILTER_MATCHES=()
+for WW_FILTER_VALUE in "$@"; do
+    WW_TEST_FILTER_MATCHES+=(0)
+done
 WW_TEST_WINDOW_ONLY="${WW_TEST_WINDOW_ONLY:-0}"
 if [ -n "$WW_TEST_FILTER" ]; then
     echo "Case filter: $WW_TEST_FILTER"
@@ -33,6 +58,41 @@ fi
 if [ "$WW_TEST_WINDOW_ONLY" = "1" ]; then
     echo "Visible-window fixtures only (isolated test project)"
 fi
+
+# Batch affected cases in one isolated import; each filter retains the existing
+# literal-substring semantics. No arguments (or an empty filter) still runs all.
+case_matches_filter() {
+    local label="$1"
+    local filter
+    local index=0
+    local matched=1
+    if [ "${#WW_TEST_FILTERS[@]}" -eq 0 ]; then
+        return 0
+    fi
+    for filter in "${WW_TEST_FILTERS[@]}"; do
+        if [[ "$label" == *"$filter"* ]]; then
+            WW_TEST_FILTER_MATCHES[$index]=1
+            matched=0
+        fi
+        index=$((index + 1))
+    done
+    return "$matched"
+}
+
+filters_all_matched() {
+    local index=0
+    local filter
+    if [ "${#WW_TEST_FILTERS[@]}" -eq 0 ]; then
+        return 0
+    fi
+    for filter in "${WW_TEST_FILTERS[@]}"; do
+        if [ -n "$filter" ] && [ "${WW_TEST_FILTER_MATCHES[$index]}" -ne 1 ]; then
+            return 1
+        fi
+        index=$((index + 1))
+    done
+    return 0
+}
 
 # Every Godot project with the same identity shares user://. Tests exercise
 # save corruption, runner mission progress and settings persistence, so running
@@ -53,7 +113,10 @@ if [ ! -d "$WW_TEST_PROJECT" ]; then
     exit 2
 fi
 WW_TEST_RUN_ID="waddle-wars-tests-$$-${RANDOM:-0}"
-WW_TEST_EVIDENCE="$WW_PROJECT_ROOT/qa_shots/tests/$WW_TEST_RUN_ID"
+WW_TEST_EVIDENCE="${WW_TEST_EVIDENCE_DIR:-$WW_PROJECT_ROOT/qa_shots/tests/$WW_TEST_RUN_ID}"
+if [ -n "${WW_TEST_EVIDENCE_DIR:-}" ]; then
+    python3 "$WW_PROJECT_ROOT/tools/storage/build_batch.py" check-lease --output "$WW_TEST_EVIDENCE" || exit 2
+fi
 mkdir -p "$WW_TEST_EVIDENCE"
 WW_GODOT_DIAGNOSTICS=()
 if [ "${WW_TEST_VERBOSE:-0}" = "1" ]; then
@@ -64,6 +127,80 @@ clean_test_user_data() {
     "$GODOT_BIN" --headless --path "$WW_TEST_PROJECT" \
         --log-file "$WW_TEST_PROJECT/clean.log" \
         --script res://tests/test_user_data_cleaner.gd >/dev/null 2>&1
+}
+
+set_case_user_identity() {
+    local label="$1"
+    local identity="$WW_TEST_RUN_ID"
+    local suffix="${WW_TEST_RUN_ID#waddle-wars-tests-}"
+    case "$label" in
+        one_more_run_bridge|chrome_reference_bridge) identity="waddle-chrome-reference-tests-$suffix" ;;
+        cosmetic_trail) identity="waddle-wars-trail-$suffix" ;;
+        equipment_art) identity="waddle-wars-equipment-$suffix" ;;
+        runner_apparel) identity="waddle-wars-apparel-$suffix" ;;
+        menu_composition_fidelity|wardrobe_preview_flow)
+            identity="waddle-wars-wardrobe-$suffix" ;;
+        shop_functionality) identity="waddle-wars-shop-$suffix" ;;
+        revenuecat_contract) identity="waddle-revenuecat-contract-$suffix" ;;
+        founder_candidate|founder_candidate_browser) identity="waddle-wars-founder-$suffix" ;;
+    esac
+    # The previous identity must be cleaned before this copied project changes.
+    # Keep each fixture's own strict prefix guard and never change the source.
+    if ! awk -v identity="$identity" '
+        /^config\/custom_user_dir_name=/ {
+            printf "config/custom_user_dir_name=\"%s\"\n", identity
+            seen++
+            next
+        }
+        { print }
+        END { if (seen != 1) exit 1 }
+    ' "$WW_TEST_PROJECT/project.godot" > "$WW_TEST_PROJECT/project.godot.next"; then
+        return 1
+    fi
+    mv "$WW_TEST_PROJECT/project.godot.next" "$WW_TEST_PROJECT/project.godot"
+}
+
+run_test_process() {
+    local seconds="$1"
+    shift
+    if [ "$seconds" = "0" ]; then
+        "$@"
+        return $?
+    fi
+    python3 - "$seconds" "$@" <<'PYWATCH'
+import os
+import signal
+import subprocess
+import sys
+
+seconds = float(sys.argv[1])
+process = subprocess.Popen(sys.argv[2:], start_new_session=True)
+
+def stop():
+    if process.poll() is not None:
+        return
+    os.killpg(process.pid, signal.SIGTERM)
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait()
+
+def interrupted(signum, _frame):
+    stop()
+    raise SystemExit(128 + signum)
+
+signal.signal(signal.SIGINT, interrupted)
+signal.signal(signal.SIGTERM, interrupted)
+try:
+    code = process.wait(timeout=seconds)
+except subprocess.TimeoutExpired:
+    print("run_tests.sh: fixture exceeded %.0fs; terminating isolated process" % seconds,
+          file=sys.stderr, flush=True)
+    stop()
+    code = 124
+raise SystemExit(code if code >= 0 else 128 - code)
+PYWATCH
 }
 
 cleanup_test_workspace() {
@@ -94,6 +231,12 @@ for WW_TEST_PROJECT_FILE in .gitattributes export_presets.cfg; do
         exit 2
     fi
 done
+# Copy the isolated reference bridge without installing its autoload in tests.
+mkdir -p "$WW_TEST_PROJECT/_qa_local"
+for WW_BRIDGE_SUFFIX in gd js; do
+    cp "$WW_PROJECT_ROOT/tools/qa/chrome_reference_bridge.$WW_BRIDGE_SUFFIX" \
+        "$WW_TEST_PROJECT/_qa_local/chrome_reference_bridge.$WW_BRIDGE_SUFFIX" || exit 2
+done
 # Backend host fixtures need only source, schema and migrations, never deployment
 # credentials, local databases, Wrangler state or node_modules.
 mkdir -p "$WW_TEST_PROJECT/leaderboard"
@@ -103,6 +246,13 @@ for WW_BACKEND_DIR in src migrations; do
         exit 2
     fi
 done
+# Commerce uses the shared analytics sink. Snapshot that exact source dependency,
+# without copying the host's credentials, Wrangler state or local databases.
+mkdir -p "$WW_TEST_PROJECT/web-host/src"
+if ! cp "$WW_PROJECT_ROOT/web-host/src/analytics.js" "$WW_TEST_PROJECT/web-host/src/analytics.js"; then
+    echo "run_tests.sh: could not snapshot shared web analytics source" >&2
+    exit 2
+fi
 if ! cp "$WW_PROJECT_ROOT/leaderboard/schema.sql" "$WW_TEST_PROJECT/leaderboard/schema.sql"; then
     echo "run_tests.sh: could not snapshot leaderboard schema.sql" >&2
     exit 2
@@ -137,7 +287,7 @@ awk -v ww_test_id="$WW_TEST_RUN_ID" '
 # Prime imports and global class discovery once. `--import` waits for the scan
 # to finish before quitting; `--quit-after 1` can leave a partial class cache.
 preserve_import_failure() {
-    local evidence="$WW_PROJECT_ROOT/qa_shots/tests/$WW_TEST_RUN_ID"
+    local evidence="$WW_TEST_EVIDENCE"
     mkdir -p "$evidence"
     local filename
     for filename in import.log import.stdout import.stderr; do
@@ -152,7 +302,10 @@ preserve_import_failure() {
     sed -n '1,160p' "$WW_TEST_PROJECT/import.stderr" >&2
 }
 
-if ! "$GODOT_BIN" --headless --import --path "$WW_TEST_PROJECT" \
+if ! python3 "$WW_PROJECT_ROOT/tools/release/serial_import.py" \
+        --project "$WW_TEST_PROJECT" --source-project "$WW_PROJECT_ROOT" \
+        --receipt "$WW_TEST_EVIDENCE/serial-import.json" --timeout "$WW_TEST_IMPORT_TIMEOUT" -- \
+        "$GODOT_BIN" --headless --import --path "$WW_TEST_PROJECT" \
         --log-file "$WW_TEST_PROJECT/import.log" \
         >"$WW_TEST_PROJECT/import.stdout" 2>"$WW_TEST_PROJECT/import.stderr"; then
     echo "run_tests.sh: isolated project import failed" >&2
@@ -181,6 +334,36 @@ echo "Isolated test project: $WW_TEST_PROJECT"
 echo "Test evidence: $WW_TEST_EVIDENCE"
 cp "$WW_TEST_PROJECT/import.log" "$WW_TEST_EVIDENCE/import.log"
 
+# Historical recipe fixtures retain their original class_name declarations.
+# Their .gdignore must keep them out of this fresh engine class cache.
+if ! python3 - "$WW_TEST_PROJECT/.godot/global_script_class_cache.cfg" \
+        > "$WW_TEST_EVIDENCE/runner-class-cache.json" <<'PYCLASSES'
+import json
+from pathlib import Path
+import re
+import sys
+
+expected = {
+    "RunnerGame": "res://scripts/runner/runner_game.gd",
+    "RunnerTrack": "res://scripts/runner/runner_track.gd",
+    "RunnerPaintedSea": "res://scripts/runner/runner_painted_sea.gd",
+}
+source = Path(sys.argv[1]).read_text()
+observed = {name: [] for name in expected}
+for block in re.findall(r"\{([^{}]*)\}", source, re.S):
+    fields = dict(re.findall(r'"(class|path)"\s*:\s*&?"([^"]+)"', block))
+    if fields.get("class") in observed:
+        observed[fields["class"]].append(fields.get("path"))
+passed = all(observed[name] == [path] for name, path in expected.items())
+print(json.dumps({"passed": passed, "expected": expected, "observed": observed}, indent=2))
+raise SystemExit(0 if passed else 1)
+PYCLASSES
+then
+    echo "run_tests.sh: fresh class cache does not resolve production runner scripts" >&2
+    cat "$WW_TEST_EVIDENCE/runner-class-cache.json" >&2
+    exit 2
+fi
+
 overall=0
 summary=""
 selected=0
@@ -192,7 +375,7 @@ run_case() {
             && [[ ! "$label" =~ ^(hero_v12_atlas_shader|orientation_recovery|mobile_ui_audit|race_hud_touch_layout)$ ]]; then
         return
     fi
-    if [ -n "$WW_TEST_FILTER" ] && [[ "$label" != *"$WW_TEST_FILTER"* ]]; then
+    if ! case_matches_filter "$label"; then
         return
     fi
     selected=$((selected + 1))
@@ -201,6 +384,11 @@ run_case() {
     if ! clean_test_user_data; then
         overall=1
         summary="${summary}FAIL  ${label} (could not reset isolated user data)\n"
+        return
+    fi
+    if ! set_case_user_identity "$label"; then
+        overall=1
+        summary="${summary}FAIL  ${label} (could not set isolated user identity)\n"
         return
     fi
     local log_path="$WW_TEST_PROJECT/${label// /_}.log"
@@ -216,10 +404,13 @@ run_case() {
     fi
     # Engine log files omit some final stderr diagnostics. Retain both streams
     # and preserve the engine's status rather than trusting tee's exit code.
+    # Bash 3.2 with nounset treats an empty array as unset. Expand optional
+    # arrays only when populated, preserving zero arguments and quoted values.
     if (
         set -o pipefail
-        "$GODOT_BIN" "${display_mode[@]}" "${WW_GODOT_DIAGNOSTICS[@]}" --path "$WW_TEST_PROJECT" \
-            --log-file "$log_path" "$@" "${fixture_args[@]}" 2>&1 | tee "$stdout_path"
+        run_test_process "${WW_TEST_CASE_TIMEOUT:-0}" \
+            "$GODOT_BIN" ${display_mode[@]+"${display_mode[@]}"} ${WW_GODOT_DIAGNOSTICS[@]+"${WW_GODOT_DIAGNOSTICS[@]}"} --path "$WW_TEST_PROJECT" \
+            --log-file "$log_path" "$@" ${fixture_args[@]+"${fixture_args[@]}"} 2>&1 | tee "$stdout_path"
     ); then
         code=0
     else
@@ -231,6 +422,23 @@ run_case() {
         return
     fi
     cp "$log_path" "$WW_TEST_EVIDENCE/${label// /_}.log"
+    local diagnostic_inputs=("$log_path" "$stdout_path")
+    if [ "$label" = "threaded_resource_lifetime" ]; then
+        # ControlledLoader intentionally returns ERR_CANT_OPEN for these three
+        # exact paths. Preserve raw logs; allow each expected line once per
+        # stream only. A duplicate, different resource, or other error survives.
+        local filtered_path="$WW_TEST_EVIDENCE/threaded_resource_lifetime.diagnostics.txt"
+        awk '
+            BEGIN {
+                expected["ERROR: Failed loading resource: res://tests/fixtures/failure_catalog.wwlifetest."] = 1
+                expected["ERROR: Failed loading resource: res://tests/fixtures/failure_wardrobe.wwlifetest."] = 1
+                expected["ERROR: Failed loading resource: res://tests/fixtures/failure_abandoned.wwlifetest."] = 1
+            }
+            expected[$0] && !seen[FILENAME SUBSEP $0]++ { next }
+            { print }
+        ' "${diagnostic_inputs[@]}" > "$filtered_path"
+        diagnostic_inputs=("$filtered_path")
+    fi
     local engine_errors
     # Godot can return zero after engine-level errors, including invalid string
     # formatting. Keep only explicit, already-known diagnostic exceptions:
@@ -242,8 +450,8 @@ run_case() {
             if (test_label == "unit_tests" && $0 == "ERROR: Parse JSON failed. Error at line 0: Expected key") next
             print
         }
-    ' "$log_path" "$stdout_path")
-    if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed loading resource' "$log_path" "$stdout_path"; then
+    ' "${diagnostic_inputs[@]}")
+    if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed loading resource' "${diagnostic_inputs[@]}"; then
         overall=1
         summary="${summary}FAIL  ${label} (runtime script/resource error)\n"
         sed -n '1,200p' "$log_path" >&2
@@ -270,7 +478,7 @@ skip_case() {
     if [ "$WW_TEST_WINDOW_ONLY" = "1" ]; then
         return
     fi
-    if [ -n "$WW_TEST_FILTER" ] && [[ "$label" != *"$WW_TEST_FILTER"* ]]; then
+    if ! case_matches_filter "$label"; then
         return
     fi
     selected=$((selected + 1))
@@ -283,7 +491,7 @@ run_host_case() {
     if [ "$WW_TEST_WINDOW_ONLY" = "1" ]; then
         return
     fi
-    if [ -n "$WW_TEST_FILTER" ] && [[ "$label" != *"$WW_TEST_FILTER"* ]]; then
+    if ! case_matches_filter "$label"; then
         return
     fi
     selected=$((selected + 1))
@@ -360,6 +568,7 @@ run_host_case "web_audio_keepalive" node --test tests/web_audio_keepalive.test.m
 run_host_case "web_audio_focus" node --test tests/web_audio_focus.test.mjs
 run_host_case "account_deletion_page" node --test tests/account_deletion_page.test.mjs
 run_host_case "commerce_backend" node --test tests/commerce_backend.test.mjs tests/commerce_notifications.test.mjs tests/commerce_native_auth.test.mjs
+run_host_case "commerce_revenuecat_backend" node --test tests/commerce_revenuecat.test.mjs
 run_host_case "commerce_sandbox_preflight" python3 -m unittest discover -s tools/commerce -p 'test_*.py'
 run_host_case "android_integration_qa_helper" python3 -m unittest discover -s tools/release -p test_android_integration_qa.py
 run_host_case "android_fullgame_debug_helper" python3 -m unittest discover -s tools/release -p test_android_debug.py
@@ -374,6 +583,47 @@ run_host_case "runner_web_probe_collector" python3 -m unittest tests.test_runner
 run_host_case "perf_browser_context" node tests/test_perf_browser_context.mjs
 run_host_case "loader_presentation_source" python3 -m unittest tests.test_loader_presentation_boundary
 run_host_case "scheduler_trace_parser" python3 -m unittest tests.test_scheduler_trace
+# Main development regressions and production reviewed-runner integration.
+# Bound newly registered fixtures; timeout remains a failed case, never a skip.
+WW_TEST_CASE_TIMEOUT=240
+run_case "achievement_detail_reference" res://tests/achievement_detail_reference_test.tscn
+run_case "controls_binding_icons" res://tests/controls_binding_icons_test.tscn
+run_case "cosmetic_trail" res://tests/cosmetic_trail_test.tscn
+run_case "equipment_art" res://tests/equipment_art_test.tscn
+run_case "feedback_form" res://tests/feedback_form_test.tscn
+run_case "glacier_gauntlet_art" res://tests/glacier_gauntlet_art_test.tscn
+run_case "home_missions_fidelity" res://tests/home_missions_fidelity_test.tscn
+run_case "item_cache_art" res://tests/item_cache_art_test.tscn
+run_case "leaderboard_post_action" res://tests/leaderboard_post_action_test.tscn
+run_case "guest_leaderboard" res://tests/guest_leaderboard_test.tscn
+run_case "menu_composition_fidelity" res://tests/menu_composition_fidelity_test.tscn
+run_case "menu_navigation_history" res://tests/menu_navigation_history_test.tscn
+run_case "native_ios_auth_v2" res://tests/native_ios_auth_v2_test.tscn
+run_case "page_fidelity_corrections" res://tests/page_fidelity_corrections_test.tscn
+run_case "phone_safe_header" res://tests/phone_safe_header_test.tscn
+run_case "runner_apparel" res://tests/runner_apparel_test.tscn
+run_case "runner_camera_motion" res://tests/runner_camera_motion_test.tscn
+run_case "runner_course_reference" res://tests/runner_course_reference_test.tscn
+run_case "runner_covered_world" res://tests/runner_covered_world_test.tscn
+run_case "runner_end_fidelity" res://tests/runner_end_fidelity_test.tscn
+run_case "runner_pacing_calibration" res://tests/runner_pacing_calibration_test.tscn
+run_case "runner_reference_ice" res://tests/runner_reference_ice_test.tscn
+run_case "runner_reference_pose" res://tests/runner_reference_pose_test.tscn
+run_case "runner_reference_walls" res://tests/runner_reference_walls_test.tscn
+run_case "save_progress_prompt" res://tests/save_progress_prompt_test.tscn
+run_case "settings_account_reference" res://tests/settings_account_reference_test.tscn
+run_case "shop_functionality" res://tests/shop_functionality_test.tscn
+run_case "shop_reference_bounds" res://tests/shop_reference_bounds_test.tscn
+run_case "threaded_resource_lifetime" res://tests/threaded_resource_lifetime_test.tscn
+run_case "wardrobe_outfit_catalog" res://tests/wardrobe_outfit_catalog_test.tscn
+run_case "wardrobe_preview_flow" res://tests/wardrobe_preview_flow_test.tscn
+run_case "reviewed_runner_penguin" res://tests/reviewed_runner_penguin_test.tscn
+run_case "reviewed_penguin_variants" res://tests/reviewed_penguin_variants_test.tscn
+run_case "revenuecat_contract" res://tests/revenuecat_contract_test.tscn
+run_case "founder_candidate" res://tests/founder_candidate_test.tscn
+run_case "founder_candidate_browser" res://tests/founder_candidate_browser_test.tscn
+WW_TEST_CASE_TIMEOUT=0
+run_case "telemetry" res://tests/telemetry_test.tscn
 run_case "unit_tests" res://tests/unit_tests.tscn
 run_case "blizzard_lifetime" res://tests/blizzard_lifetime_test.tscn
 run_case "menu_load_test" res://tests/menu_load_test.tscn
@@ -404,13 +654,29 @@ run_case "penguin_authored_only" res://tests/penguin_authored_only_test.tscn
 run_case "hero_penguin_asset_test" res://tests/hero_penguin_asset_test.tscn
 run_case "hero_penguin_motion_test" res://tests/hero_penguin_motion_test.tscn
 run_case "hero_penguin_controller_test" res://tests/hero_penguin_controller_test.tscn
+run_case "hero_release_scope_test" res://tests/hero_release_scope_test.tscn
+run_case "deferred_race_release_scope_test" res://tests/deferred_race_release_scope_test.tscn
 run_case "hero_penguin_transition_test" res://tests/hero_penguin_transition_test.tscn
 # Quantitative atlas shader proof needs a real window; headless explicitly
 # skips. Run its isolated fixture in Compatibility and Mobile for visual gates.
 run_case "hero_v12_atlas_shader" res://tests/hero_v12_atlas_shader_test.tscn
 run_case "runner_platform_tests" res://tests/runner_platform_tests.tscn
+run_case "runner_guidance" res://tests/runner_guidance_test.tscn
+run_case "runner_guidance_hud" res://tests/runner_guidance_hud_test.tscn
 run_case "runner_end_save" res://tests/runner_end_save_test.tscn
+run_case "runner_feedback" res://tests/runner_feedback_test.tscn
+run_case "runner_feedback_hud" res://tests/runner_feedback_hud_test.tscn
+run_case "runner_daily_challenge" res://tests/runner_daily_challenge_test.tscn
+run_case "runner_route_sequences" res://tests/runner_route_sequences_test.tscn
+run_case "cosmetic_target" res://tests/cosmetic_target_test.tscn
+run_case "cosmetic_target_ui" res://tests/cosmetic_target_ui_test.tscn
+run_case "runner_one_more_run" res://tests/runner_one_more_run_test.tscn
+run_case "one_more_run_bridge" res://tests/one_more_run_bridge_test.tscn
+run_case "chrome_reference_bridge" res://tests/chrome_reference_bridge_test.tscn
 run_case "runner_progression" res://tests/runner_progression_test.tscn
+run_case "runner_repeat_play" res://tests/runner_repeat_play_test.tscn
+run_case "runner_repeat_play_ui" res://tests/runner_repeat_play_ui_test.tscn
+run_case "runner_repeat_menu" res://tests/runner_repeat_menu_test.tscn
 run_case "mission_map_progression" res://tests/mission_map_progression_test.tscn
 run_case "runner_death_boundary" res://tests/runner_death_boundary_test.tscn
 run_case "runner_catch_pose" res://tests/runner_catch_pose_test.tscn
@@ -521,6 +787,15 @@ run_case "grand_prix_sim" res://tests/gp_sim.tscn
 if [ "$selected" -eq 0 ]; then
     overall=1
     summary="${summary}FAIL  no cases matched filter '${WW_TEST_FILTER}'\n"
+elif ! filters_all_matched; then
+    overall=1
+    WW_FILTER_INDEX=0
+    for WW_FILTER_VALUE in "${WW_TEST_FILTERS[@]}"; do
+        if [ -n "$WW_FILTER_VALUE" ] && [ "${WW_TEST_FILTER_MATCHES[$WW_FILTER_INDEX]}" -ne 1 ]; then
+            summary="${summary}FAIL  no cases matched filter '${WW_FILTER_VALUE}'\n"
+        fi
+        WW_FILTER_INDEX=$((WW_FILTER_INDEX + 1))
+    done
 fi
 
 echo ""

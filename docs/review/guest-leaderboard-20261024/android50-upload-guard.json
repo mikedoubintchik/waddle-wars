@@ -1,0 +1,9 @@
+{
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "artifact_sha256": "f3ced0ef09f3e645967a9691dd41b33040bc19b59e08268cb6df0021fe02a536",
+  "environment": "staging",
+  "role": "internal_testing",
+  "target": "Google internal only",
+  "version": "1.1.0",
+  "build": 50
+}

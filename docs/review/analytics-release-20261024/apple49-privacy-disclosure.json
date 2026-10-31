@@ -1,0 +1,19 @@
+{
+  "state": "published_verified_in_store_console",
+  "new_types": [
+    "Device ID",
+    "Performance Data",
+    "Other Diagnostic Data"
+  ],
+  "analytics_purpose_added": [
+    "Product Interaction",
+    "Device ID",
+    "Performance Data",
+    "Other Diagnostic Data"
+  ],
+  "existing_eight_types": "preserved",
+  "linked": true,
+  "tracking": false,
+  "evidence": "apple49-privacy-published.txt",
+  "method": "authorized existing Chrome session; public API does not support questionnaire"
+}

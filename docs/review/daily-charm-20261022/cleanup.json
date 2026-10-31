@@ -1,0 +1,26 @@
+{
+  "assignment": "WW-20261022-CHARM-CLEANUP-r1",
+  "free_after_bytes": 8702799872,
+  "free_before_bytes": 8554201088,
+  "free_delta_bytes": 148598784,
+  "preservation_checks": {
+    "daily_charm_qa_originals_dir_retained": true,
+    "export_final_manifest_sha256_before_after": "e445177a21eb663ac97797267e293e5d8616b3aacf404df02b4ed0f76fa37b21",
+    "export_final_retained": true,
+    "profile_absent": true,
+    "profile_processes": [],
+    "qa_port_18771_listening": false
+  },
+  "removed": [
+    {
+      "allocated_file_bytes": 147902464,
+      "files": 568,
+      "logical_file_bytes": 155637588,
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/daily-charm-20261022/chrome-profile",
+      "regenerable_reason": "Isolated daily-charm QA Chrome profile. Capture/gallery finished; no process referenced exact profile; QA server port 18771 was stopped."
+    }
+  ],
+  "safe_boundary": "No other scan or deletion. Preserve export/imports/source, QA media/references/logs, user Chrome and device state; stop even though free space remains below 15GB.",
+  "timestamp_local": "2026-10-22T15:25:17-0400",
+  "trigger_threshold_bytes": 15000000000
+}

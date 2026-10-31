@@ -1,0 +1,13 @@
+{
+  "commit": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+  "remote": "origin",
+  "branch": "main",
+  "previous": "f06658a2ba673b2748c988ce1732958f3619823b",
+  "fast_forward": true,
+  "ls_remote_verified": true,
+  "lfs_objects_uploaded": 797,
+  "push_exit_code": 0,
+  "ci_dispatched": false,
+  "production_client_unchanged": true,
+  "analytics_enabled": false
+}

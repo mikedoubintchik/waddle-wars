@@ -1,0 +1,17 @@
+{
+  "state": "deployed_read_verified",
+  "version_id": "f223c17c-4ac1-442c-9bcd-f2e2cdc0bc41",
+  "candidate_sha256": "53fd614bd566fc7f8673ffa8b3cc8cffb5379f9d1c2641322a24cbcbe9bd9750",
+  "health": {
+    "ok": true
+  },
+  "existing_public_entry_count": 3,
+  "board_body_sha256": "b5558850be79ef796b198bde91a8e70a5c310ab99797879afb9a33cfcc4c2fa7",
+  "all_existing_bindings_exactly_preserved": true,
+  "new_binding": "GUEST_RATE_LIMITER60/60 namespace2026102401",
+  "old_secret_names_preserved": true,
+  "logpush": false,
+  "routes_cron_retained": "native-auth route +17*hourly readback/CLIreceipt",
+  "live_test_score_writes": false,
+  "new_client_not_yet_released": true
+}

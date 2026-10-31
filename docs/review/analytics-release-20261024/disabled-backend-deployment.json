@@ -1,0 +1,360 @@
+{
+  "started_at": "2026-10-24T19:43:02.027108+00:00",
+  "state": "disabled_backend_content_settings_schedules_verified",
+  "before_version": "b152efb0-649a-4006-ab77-b662013d3fab",
+  "metadata_sha256": "3d7a1a281ca152975470e432ef80d9142884c584f2573d6a4dbe78b970e42d77",
+  "collection_enabled": false,
+  "upload_result": {
+    "created_on": "2026-08-06T18:07:29.530673Z",
+    "modified_on": "2026-10-24T19:43:02.459121Z",
+    "id": "waddle-wars-web",
+    "tag": "b64b54f3db6f4837ae2d596888924272",
+    "entry_point": "worker.js",
+    "tags": [],
+    "deployment_id": "51cecd6be7c94f5ba8ae13af5a99c065",
+    "tail_consumers": null,
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "has_assets": false,
+    "has_modules": true,
+    "etag": "c0b2dfc242a125c2dba7ee0d582f9183db1b1aa36a456b4a3d638be7bde2a299",
+    "handlers": [
+      "scheduled",
+      "fetch"
+    ],
+    "last_deployed_from": "api",
+    "compatibility_date": "2026-01-01",
+    "usage_model": "standard",
+    "startup_time_ms": 0
+  },
+  "after_settings": {
+    "placement": {},
+    "compatibility_date": "2026-01-01",
+    "compatibility_flags": [],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/triggered_by": "upload"
+    },
+    "bindings": [
+      {
+        "name": "ANALYTICS_CAMPAIGNS",
+        "text": "",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "e1a8c064-8970-4691-bba7-6e9345411a38",
+        "id": "e1a8c064-8970-4691-bba7-6e9345411a38",
+        "name": "ANALYTICS_DB",
+        "type": "d1"
+      },
+      {
+        "name": "ANALYTICS_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "name": "ANALYTICS_LIMITER",
+        "namespace_id": "2719084",
+        "simple": {
+          "limit": 120,
+          "period": 60
+        },
+        "type": "ratelimit"
+      },
+      {
+        "name": "ANALYTICS_PRODUCTS",
+        "text": "",
+        "type": "plain_text"
+      },
+      {
+        "name": "AWS_ACCESS_KEY_ID",
+        "type": "secret_text"
+      },
+      {
+        "name": "AWS_REGION",
+        "text": "us-east-1",
+        "type": "plain_text"
+      },
+      {
+        "name": "AWS_SECRET_ACCESS_KEY",
+        "type": "secret_text"
+      },
+      {
+        "dataset": "waddle_wars_cta_clicks",
+        "name": "CTA_CLICKS",
+        "type": "analytics_engine"
+      },
+      {
+        "name": "CTA_LIMITER",
+        "namespace_id": "2719083",
+        "simple": {
+          "limit": 30,
+          "period": 60
+        },
+        "type": "ratelimit"
+      },
+      {
+        "name": "FEEDBACK_LIMITER",
+        "namespace_id": "2719081",
+        "simple": {
+          "limit": 5,
+          "period": 60
+        },
+        "type": "ratelimit"
+      },
+      {
+        "name": "FEEDBACK_TO_EMAIL",
+        "text": "support@waddlewars.io",
+        "type": "plain_text"
+      },
+      {
+        "dataset": "waddle_wars_game_events",
+        "name": "GAME_EVENTS",
+        "type": "analytics_engine"
+      },
+      {
+        "environment": "production",
+        "name": "LEADERBOARD",
+        "service": "waddle-wars-leaderboard",
+        "type": "service"
+      },
+      {
+        "name": "SES_FROM_EMAIL",
+        "text": "support@waddlewars.io",
+        "type": "plain_text"
+      },
+      {
+        "bucket_name": "waddle-wars-web",
+        "name": "SITE",
+        "type": "r2_bucket"
+      },
+      {
+        "name": "TELEMETRY_LIMITER",
+        "namespace_id": "2719082",
+        "simple": {
+          "limit": 30,
+          "period": 60
+        },
+        "type": "ratelimit"
+      }
+    ]
+  },
+  "after_deployments": {
+    "deployments": [
+      {
+        "id": "31632973-8325-4798-8024-e9db79de50d3",
+        "source": "api",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/message": "Automatic deployment on upload.",
+          "workers/triggered_by": "upload"
+        },
+        "versions": [
+          {
+            "version_id": "51cecd6b-e7c9-4f5b-a8ae-13af5a99c065",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-24T19:43:02.459121Z"
+      },
+      {
+        "id": "60c0b823-a95d-4787-83d2-6b6a4dacd0a6",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "b152efb0-649a-4006-ab77-b662013d3fab",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-22T14:22:07.151573Z"
+      },
+      {
+        "id": "1cbe36f0-9df4-4e6d-ad3f-24cb4576cb4b",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "733f9c4f-d317-4a6d-84e9-b62d39b0a57b",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-15T19:48:48.351144Z"
+      },
+      {
+        "id": "c2b368a4-61ee-4e11-92cf-1646deb65594",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "d6a126d0-d0e9-4212-9d11-1a7033551ef6",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-11T16:44:24.285456Z"
+      },
+      {
+        "id": "c26ef036-e48a-438a-8105-6a5cb2d1ba19",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "fd1b650a-6374-462e-b7f8-f09c03925d77",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-11T16:32:20.108783Z"
+      },
+      {
+        "id": "b3df9e6e-def5-44a1-8788-d51a95b9c006",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "5eeecf84-d695-48e3-90a1-98e0e2699ab2",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-11T16:23:50.937183Z"
+      },
+      {
+        "id": "0fda642d-8112-4e11-9194-0af60305892e",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "6c18a8bc-e3e2-4d25-9e6d-5c296bc44b67",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-09T03:16:01.751688Z"
+      },
+      {
+        "id": "78ed95c0-87da-433f-97aa-3823184fcef2",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "224ee915-4e6d-4ef1-8ab9-731fba8a1f32",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-07T16:33:33.148267Z"
+      },
+      {
+        "id": "8707667e-887c-4c02-86d6-bbd4986ba3b5",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "85a5071a-818d-4d85-b662-a79674bfcf7a",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-07T15:05:25.614149Z"
+      },
+      {
+        "id": "32d66ebd-6115-4996-9190-87783b6dc18e",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "ninjaconsultingllc@gmail.com",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "d10b11d3-dd7c-4c7b-a01c-8ec5926d1f32",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-10-07T15:03:31.02754Z"
+      }
+    ]
+  },
+  "content_readback_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+  "readback_attempts": [
+    "GET /content returned405; no mutation",
+    "GET /content/v2 from audited API endpoint verified exact bytes"
+  ],
+  "schedule_update": "about_to_add_expiry",
+  "schedules": [
+    {
+      "cron": "0 12 * * *",
+      "created_on": "2026-10-24T19:44:13.236389Z",
+      "modified_on": "2026-10-24T19:44:13.236389Z"
+    },
+    {
+      "cron": "*/5 * * * *",
+      "created_on": "2026-10-11T16:32:22.044385Z",
+      "modified_on": "2026-10-11T16:44:25.981966Z"
+    }
+  ],
+  "leaderboard_unchanged": true
+}

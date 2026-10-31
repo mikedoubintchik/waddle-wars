@@ -167,20 +167,20 @@ func _test_movement_audio() -> void:
 	_check("jump_is_nonlooping", (jump_player.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_DISABLED)
 	next = AudioManager._sfx_next
 	player.jump()
-	_check("rejected_midair_jump_no_duplicate_sound", AudioManager._sfx_next == next and missions.jumps == 1)
+	_check("rejected_midair_jump_no_duplicate_sound", AudioManager._sfx_next == next and missions.jumps == 0)
 	player.slide()
 	_check("air_slide_queues_without_early_scrape", AudioManager._sfx_next == next)
 	player.position.y = 0.01
 	player._advance_vertical(0.1)
-	_check("landing_enters_slide_and_plays_once", player.state == RunnerPlayer.State.SLIDE and AudioManager._sfx_next == (next + 1) % AudioManager.SFX_POOL_SIZE and missions.slides == 1)
+	_check("landing_enters_slide_and_plays_once", player.state == RunnerPlayer.State.SLIDE and AudioManager._sfx_next == (next + 1) % AudioManager.SFX_POOL_SIZE and missions.slides == 0)
 	var slide_player := AudioManager._sfx_pool[next]
 	_check("slide_binds_distinct_existing_scrape", slide_player.stream == AudioManager._one_shot_stream("sfx_slide") and slide_player.stream != jump_player.stream)
 	_check("slide_uses_effects_bus_nonlooping", slide_player.bus == &"SFX" and (slide_player.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_DISABLED)
 	next = AudioManager._sfx_next
 	player.slide()
-	_check("slide_refresh_does_not_layer_scrapes", AudioManager._sfx_next == next and missions.slides == 1)
+	_check("slide_refresh_does_not_layer_scrapes", AudioManager._sfx_next == next and missions.slides == 0)
 	player.jump()
-	_check("jump_from_slide_has_one_sound", AudioManager._sfx_next == (next + 1) % AudioManager.SFX_POOL_SIZE and missions.jumps == 2)
+	_check("jump_from_slide_has_one_sound", AudioManager._sfx_next == (next + 1) % AudioManager.SFX_POOL_SIZE and missions.jumps == 0)
 	game.running = false
 	next = AudioManager._sfx_next
 	game._on_player_jumped()

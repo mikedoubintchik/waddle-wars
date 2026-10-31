@@ -3,7 +3,7 @@
   "updated_utc": "2026-10-27T16:58:14.683786+00:00",
   "coordinator_thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772",
   "ledger_writer": "coordinator only",
-  "selected_checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+  "selected_checkout": "/Users/ninja/Fun/waddle-wars",
   "assignments": [
     {
       "id": "WW12-PACING",
@@ -1043,5 +1043,7 @@
     ],
     "reason": "Close render shows remaining transparent-foot padding. Preserve r1 rejected images; exclude padding from ice ground pivot and fix seal telemetry mesh selection.",
     "status": "accepted_closed"
-  }
+  },
+  "checkout_policy": "One authoritative main checkout; temporary overlap worktrees integrate/validate/preserve/remove; parked analytics branch only",
+  "consolidation_status": "validation_and_retirement"
 }

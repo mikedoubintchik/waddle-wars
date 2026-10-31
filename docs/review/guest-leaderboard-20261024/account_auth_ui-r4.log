@@ -1,0 +1,109 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[chrome-qa-gate] {"details":{"web_feature":false},"engine_ms":2228,"phase":"autoload_ready"}
+[chrome-qa-gate] {"details":{},"engine_ms":2229,"phase":"disabled_non_web"}
+[account-auth-ui] PASS native pending remains cancellable
+[account-auth-ui] PASS native error enables explicit retry
+[account-auth-ui] PASS provider/internal error codes never rendered
+[account-auth-ui] PASS cancel explains result and permits later sign-in
+[account-auth-ui] PASS connected account yields to sync status
+[account-auth-ui] PASS iOS account capability remains available in offline-first edition
+[account-auth-ui] PASS Android/older offline edition remains account-free
+[account-auth-ui] PASS existing web account capability remains available
+[account-auth-ui] PASS account offers account action (800, 1734)
+[account-auth-ui] PASS account tap starts exactly one sign-in
+[account-auth-ui] PASS account keeps page/action mounted while auth opens
+[account-auth-ui] PASS account pending status visible
+[account-auth-ui] PASS account web pending prevents duplicate starts
+[account-auth-ui] PASS account error changes button to retry
+[account-auth-ui] PASS account error shows authored reason
+[account-auth-ui] PASS account retry caption fits illustrated button
+[account-auth-ui] PASS account cancel status remains visible
+[account-auth-ui] PASS account sign-in completion changes action
+[account-auth-ui] PASS account sign-out preserves page and updates state
+[account-auth-ui] PASS settings offers account action (800, 1734)
+[account-auth-ui] PASS settings tap starts exactly one sign-in
+[account-auth-ui] PASS settings keeps page/action mounted while auth opens
+[account-auth-ui] PASS settings pending status visible
+[account-auth-ui] PASS settings web pending prevents duplicate starts
+[account-auth-ui] PASS settings error changes button to retry
+[account-auth-ui] PASS settings error shows authored reason
+[account-auth-ui] PASS settings retry caption fits button
+[account-auth-ui] PASS settings cancel status remains visible
+[account-auth-ui] PASS settings sign-in completion changes action
+[account-auth-ui] PASS settings sign-out preserves page and updates state
+[account-auth-ui] PASS board offers account action (800, 1734)
+[account-auth-ui] PASS board tap starts exactly one sign-in
+[account-auth-ui] PASS board keeps page/action mounted while auth opens
+[account-auth-ui] PASS board pending status visible
+[account-auth-ui] PASS board web pending prevents duplicate starts
+[account-auth-ui] PASS board error changes button to retry
+[account-auth-ui] PASS board error shows authored reason
+[account-auth-ui] PASS auth status alone does not refetch leaderboard
+[account-auth-ui] PASS board retry caption fits button
+[account-auth-ui] PASS board cancel status remains visible
+[account-auth-ui] PASS account offers account action (1734, 800)
+[account-auth-ui] PASS account tap starts exactly one sign-in
+[account-auth-ui] PASS account keeps page/action mounted while auth opens
+[account-auth-ui] PASS account pending status visible
+[account-auth-ui] PASS account web pending prevents duplicate starts
+[account-auth-ui] PASS account error changes button to retry
+[account-auth-ui] PASS account error shows authored reason
+[account-auth-ui] PASS account retry caption fits illustrated button
+[account-auth-ui] PASS account cancel status remains visible
+[account-auth-ui] PASS account sign-in completion changes action
+[account-auth-ui] PASS account sign-out preserves page and updates state
+[account-auth-ui] PASS settings offers account action (1734, 800)
+[account-auth-ui] PASS settings tap starts exactly one sign-in
+[account-auth-ui] PASS settings keeps page/action mounted while auth opens
+[account-auth-ui] PASS settings pending status visible
+[account-auth-ui] PASS settings web pending prevents duplicate starts
+[account-auth-ui] PASS settings error changes button to retry
+[account-auth-ui] PASS settings error shows authored reason
+[account-auth-ui] PASS settings retry caption fits button
+[account-auth-ui] PASS settings cancel status remains visible
+[account-auth-ui] PASS settings sign-in completion changes action
+[account-auth-ui] PASS settings sign-out preserves page and updates state
+[account-auth-ui] PASS board offers account action (1734, 800)
+[account-auth-ui] PASS board tap starts exactly one sign-in
+[account-auth-ui] PASS board keeps page/action mounted while auth opens
+[account-auth-ui] PASS board pending status visible
+[account-auth-ui] PASS board web pending prevents duplicate starts
+[account-auth-ui] PASS board error changes button to retry
+[account-auth-ui] PASS board error shows authored reason
+[account-auth-ui] PASS auth status alone does not refetch leaderboard
+[account-auth-ui] PASS board retry caption fits button
+[account-auth-ui] PASS board cancel status remains visible
+[account-auth-ui] PASS account offers account action (1280, 720)
+[account-auth-ui] PASS account tap starts exactly one sign-in
+[account-auth-ui] PASS account keeps page/action mounted while auth opens
+[account-auth-ui] PASS account pending status visible
+[account-auth-ui] PASS account web pending prevents duplicate starts
+[account-auth-ui] PASS account error changes button to retry
+[account-auth-ui] PASS account error shows authored reason
+[account-auth-ui] PASS account retry caption fits illustrated button
+[account-auth-ui] PASS account cancel status remains visible
+[account-auth-ui] PASS account sign-in completion changes action
+[account-auth-ui] PASS account sign-out preserves page and updates state
+[account-auth-ui] PASS settings offers account action (1280, 720)
+[account-auth-ui] PASS settings tap starts exactly one sign-in
+[account-auth-ui] PASS settings keeps page/action mounted while auth opens
+[account-auth-ui] PASS settings pending status visible
+[account-auth-ui] PASS settings web pending prevents duplicate starts
+[account-auth-ui] PASS settings error changes button to retry
+[account-auth-ui] PASS settings error shows authored reason
+[account-auth-ui] PASS settings retry caption fits button
+[account-auth-ui] PASS settings cancel status remains visible
+[account-auth-ui] PASS settings sign-in completion changes action
+[account-auth-ui] PASS settings sign-out preserves page and updates state
+[account-auth-ui] PASS board offers account action (1280, 720)
+[account-auth-ui] PASS board tap starts exactly one sign-in
+[account-auth-ui] PASS board keeps page/action mounted while auth opens
+[account-auth-ui] PASS board pending status visible
+[account-auth-ui] PASS board web pending prevents duplicate starts
+[account-auth-ui] PASS board error changes button to retry
+[account-auth-ui] PASS board error shows authored reason
+[account-auth-ui] PASS auth status alone does not refetch leaderboard
+[account-auth-ui] PASS board retry caption fits button
+[account-auth-ui] PASS board cancel status remains visible
+[account-auth-ui] DONE: 104/104 passed

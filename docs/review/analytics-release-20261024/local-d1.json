@@ -1,0 +1,744 @@
+{
+  "assignment": "WW-ANALYTICS-LOCAL-D1",
+  "revision": "r1",
+  "started_utc": "2026-10-24T19:06:59.217958+00:00",
+  "finished_utc": "2026-10-24T19:07:08.087197+00:00",
+  "status": "passed",
+  "wrangler_version": "4.119.0",
+  "source_sha256": {
+    "web-host/src/analytics.js": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+    "web-host/src/worker.js": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+    "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+    "web-host/migrations/0001_analytics.sql": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7"
+  },
+  "checks": [
+    {
+      "name": "fresh isolated local state",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "fresh migration creates three analytics tables",
+      "passed": true,
+      "evidence": [
+        [
+          "analytics_commerce"
+        ],
+        [
+          "analytics_events"
+        ],
+        [
+          "analytics_installations"
+        ]
+      ]
+    },
+    {
+      "name": "fresh analytics database empty",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "anonymous POST accepted",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "CORS and no-store headers",
+      "passed": true,
+      "evidence": {
+        "access-control-allow-origin": "https://play.waddlewars.io",
+        "cache-control": "no-store",
+        "vary": "Origin",
+        "access-control-allow-headers": "Content-Type",
+        "access-control-allow-methods": "POST, OPTIONS"
+      }
+    },
+    {
+      "name": "anonymous real D1 row preserves identifier boundary",
+      "passed": true,
+      "evidence": [
+        [
+          "11111111111111111111111111111111",
+          "22222222222222222222222222222222",
+          null,
+          "anonymous",
+          "web",
+          "local-d1-smoke",
+          "production"
+        ]
+      ]
+    },
+    {
+      "name": "anonymous duplicate accepted idempotently",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "anonymous duplicate stores once",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "retention POST accepted",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "real D1 cohort created",
+      "passed": true,
+      "evidence": [
+        [
+          "web",
+          "33333333333333333333333333333333",
+          "2026-10-24T19:07:03.677Z",
+          "2026-10-24T19:07:03.677Z"
+        ]
+      ]
+    },
+    {
+      "name": "retention duplicate accepted",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "duplicate leaves cohort dates unchanged",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "conflicting duplicate retry accepted idempotently",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "conflicting retry does not manufacture cohort",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "anonymous QA discarded",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "retention QA discarded",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "QA does not persist events or cohorts",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "arbitrary PII rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "anonymous install ID rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "retention without install ID rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "off consent cannot be collected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "unregistered campaign rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "malformed JSON rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "expected": 400,
+        "body": ""
+      }
+    },
+    {
+      "name": "wrong content type rejected",
+      "passed": true,
+      "evidence": {
+        "status": 415,
+        "expected": 415,
+        "body": ""
+      }
+    },
+    {
+      "name": "oversized request rejected",
+      "passed": true,
+      "evidence": {
+        "status": 413,
+        "expected": 413,
+        "body": ""
+      }
+    },
+    {
+      "name": "hostile origin rejected",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "expected": 403,
+        "body": ""
+      }
+    },
+    {
+      "name": "GET rejected",
+      "passed": true,
+      "evidence": {
+        "status": 405,
+        "expected": 405,
+        "body": ""
+      }
+    },
+    {
+      "name": "allowed preflight accepted",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "originless preflight rejected",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "expected": 403,
+        "body": ""
+      }
+    },
+    {
+      "name": "wrong host route rejected",
+      "passed": true,
+      "evidence": {
+        "status": 404,
+        "expected": 404,
+        "body": "Not found"
+      }
+    },
+    {
+      "name": "legacy endpoint retired",
+      "passed": true,
+      "evidence": {
+        "status": 410,
+        "expected": 410,
+        "body": ""
+      }
+    },
+    {
+      "name": "rejected requests do not add events",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "run_end numeric fields accepted",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "real D1 typed run fields stored",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "stored schema excludes IP URL account and email columns",
+      "passed": true,
+      "evidence": [
+        "event_id",
+        "received_at",
+        "event",
+        "session_id",
+        "install_id",
+        "consent",
+        "platform",
+        "build",
+        "environment",
+        "run_id",
+        "mode",
+        "source",
+        "medium",
+        "campaign",
+        "placement",
+        "destination",
+        "duration_ms",
+        "distance",
+        "score",
+        "fish",
+        "reason",
+        "code",
+        "product"
+      ]
+    },
+    {
+      "name": "real scheduled handler invoked",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "expected": 200,
+        "body": "Ran scheduled event"
+      }
+    },
+    {
+      "name": "scheduled 35-day event purge",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "scheduled 90-day cohort purge",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "scheduled 400-day commerce purge",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "disabled fails closed",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "expected": 503,
+        "body": ""
+      }
+    },
+    {
+      "name": "disabled writes nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing-db fails closed",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "expected": 503,
+        "body": ""
+      }
+    },
+    {
+      "name": "missing-db writes nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing-limiter fails closed",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "expected": 503,
+        "body": ""
+      }
+    },
+    {
+      "name": "missing-limiter writes nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unavailable D1 schema fails closed",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "expected": 503,
+        "body": ""
+      }
+    },
+    {
+      "name": "unavailable D1 does not mutate main local DB",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "local rate limiter first request",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "local rate limiter second request",
+      "passed": true,
+      "evidence": {
+        "status": 204,
+        "expected": 204,
+        "body": ""
+      }
+    },
+    {
+      "name": "local rate limiter rejects third",
+      "passed": true,
+      "evidence": {
+        "status": 429,
+        "expected": 429,
+        "body": ""
+      }
+    },
+    {
+      "name": "local rate test persists no QA data",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "implementation source unchanged",
+      "passed": true,
+      "evidence": {
+        "web-host/src/analytics.js": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+        "web-host/src/worker.js": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+        "web-host/src/feedback.js": "cbb58409d820da9a55478b468505ddbd6c5162561368bb81af1c733066a40a83",
+        "web-host/migrations/0001_analytics.sql": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7"
+      }
+    }
+  ],
+  "counts": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "d1",
+        "execute",
+        "ANALYTICS_TEST_DB",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/enabled.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--file",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/migrations/0001_analytics.sql"
+      ],
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/fresh-migration.log"
+    },
+    {
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "d1",
+        "execute",
+        "ANALYTICS_TEST_DB",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/enabled.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--file",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/expiry-fixture.sql"
+      ],
+      "exit_code": 0,
+      "log": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/expiry-fixture.log"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 23512,
+      "port": 51163,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/enabled.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/enabled.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51163",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    },
+    {
+      "pid": 23520,
+      "port": 51220,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/disabled.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/disabled.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51220",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    },
+    {
+      "pid": 23542,
+      "port": 51245,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/missing-db.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/missing-db.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51245",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    },
+    {
+      "pid": 23552,
+      "port": 51275,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/missing-limiter.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/missing-limiter.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51275",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    },
+    {
+      "pid": 23557,
+      "port": 51301,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/unavailable-schema.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/unavailable-schema.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/empty-state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51301",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    },
+    {
+      "pid": 23562,
+      "port": 51329,
+      "config": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/rate-limited.json",
+      "argv": [
+        "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/leaderboard/node_modules/.bin/wrangler",
+        "dev",
+        "--local",
+        "--config",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/rate-limited.json",
+        "--persist-to",
+        "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "51329",
+        "--inspector-port",
+        "0",
+        "--test-scheduled",
+        "--show-interactive-dev-session=false"
+      ],
+      "exit_code": 143,
+      "stopped": true
+    }
+  ],
+  "failure": null,
+  "cleanup": {
+    "free_before_bytes": 19736748032,
+    "paths": [
+      {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/state",
+        "bytes": 2309848,
+        "files": 24,
+        "reason": "isolated synthetic local state/cache; recipe and final SQL dump retained"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/empty-state",
+        "bytes": 414800,
+        "files": 21,
+        "reason": "isolated synthetic local state/cache; recipe and final SQL dump retained"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/.wrangler",
+        "bytes": 2066,
+        "files": 1,
+        "reason": "isolated synthetic local state/cache; recipe and final SQL dump retained"
+      },
+      {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-local-d1/local-config",
+        "bytes": 55,
+        "files": 1,
+        "reason": "isolated synthetic local state/cache; recipe and final SQL dump retained"
+      }
+    ],
+    "free_after_bytes": 19740102656,
+    "available_delta_bytes": 3354624,
+    "all_owned_dev_processes_stopped": true,
+    "post_stop_port_checks": [
+      {
+        "pid": 23512,
+        "port": 51163,
+        "connection_refused": true
+      },
+      {
+        "pid": 23520,
+        "port": 51220,
+        "connection_refused": true
+      },
+      {
+        "pid": 23542,
+        "port": 51245,
+        "connection_refused": true
+      },
+      {
+        "pid": 23552,
+        "port": 51275,
+        "connection_refused": true
+      },
+      {
+        "pid": 23557,
+        "port": 51301,
+        "connection_refused": true
+      },
+      {
+        "pid": 23562,
+        "port": 51329,
+        "connection_refused": true
+      }
+    ],
+    "owned_pids_still_present": []
+  },
+  "scope": "Real local Wrangler/workerd HTTP worker + isolated D1, unchanged worker/analytics source, fresh migration0001. All test HTTP requests targeted 127.0.0.1 and all Wrangler resource commands used --local. No production D1, cloud provisioning/deployment, engine, browser or remote CI.",
+  "limitations": [
+    "Local rate-limit binding was exercised; Cloudflare edge distribution/configuration remains a separate production gate.",
+    "Server verified-commerce ingestion/billing not exercised; only expiry of synthetic commerce fixtures. Root already owns separate commerce tests.",
+    "This credential-free config intentionally excludes production SITE, service, analytics-engine and secret bindings. This is not deployment or physical-device evidence."
+  ],
+  "proof_files": {
+    "missing-db.json": "094a96aece36c27d86b4f0e142508bec5cd070bd6d451d6df468a554161eeeb6",
+    "unavailable-schema-dev.log": "7bb38fcccf1a64f07a5d847e597a3091fec313f478c0c07d7d55b3dff1e0677f",
+    "disabled-dev.log": "a1153278d127fbdf13dd41e00ba3cbccef16099744c668f90ba3a1d2715e91d3",
+    "enabled-dev.log": "d467b27b0156bbc70977505b896fe37d6e500b01b543643406e2810e3a8a36e6",
+    "fresh-migration.log": "8e8e74da7b88515f8718d4265e321bfabd0adf421b54bcb497370aa0ff25edbc",
+    "missing-limiter.json": "70a39ac50df828aa00c1f20d4af1b9eed51eeb94c736156e34ee0be5fd2b6bed",
+    "rate-limited-dev.log": "2d01954ec2f528f548b3e693b213a6f6638da8f6177b9d1d5ad3217ea46c7533",
+    "missing-db-dev.log": "17916bf3a09cbacf04743e7a7755d5d8561984a93309ede12837599c6c97d2a0",
+    "expiry-fixture.log": "fc1d999baf484d2f22fa2d372388307dd4b583db5ea8bce22c6f8bee4a2f0ab5",
+    "missing-limiter-dev.log": "50fa4bb4c5845c448a3262f56da916b5f0786ff2f35faad25a35921fda24d362",
+    "final-local-db.sql": "7c48536c16fff229cb4494a1cbf9f3d17a3aa7eae6e6070c74ceac71613b6b31",
+    "rate-limited.json": "c060345a5e922ffbd900dafb2d1e5b25b32cf63f396b7f2437006e7af941870a",
+    "enabled.json": "f3d0fd9e846b91d3187f9a0b6bc224c351c26e9cce4129923374d4f49d1a3a67",
+    "disabled.json": "e7231ac2a5d89b8ce9bfba18684145a79cd644f069306bbe76bedd49d052b2ce",
+    "expiry-fixture.sql": "968bdba451db0d9a76260e888f0645863c8aa470d9fd4ad6cfe34eff83d1f493",
+    "unavailable-schema.json": "a3dd0af105fc126e2c4ba5515310b8bc76ddd17ab7ff8540a6c23a5d0409a205",
+    "smoke.py": "6e442f7aa7995f34faf52e6daf3b713ca786f38f8914c0c7ff999f1f9cb61ccd",
+    "wrangler-logs/wrangler-2026-10-24_19-06-59_646.log": "51ebbfb3126964c97c29cfe7c892b6af761af26147bd1a5107c3770065d6ae8f",
+    "wrangler-logs/wrangler-2026-10-24_19-07-03_133.log": "eb2a81a4b454a9801ec5a27eb4561f26e6a248a20e7e9b7e274f4f4ca1be637e",
+    "wrangler-logs/wrangler-2026-10-24_19-07-06_272.log": "731b8259f475bf0ad432ec7251b61090563c23769e164cb8dba73fc7a1ff7619",
+    "wrangler-logs/wrangler-2026-10-24_19-07-06_945.log": "7a6e1e2bd36c7db47a9173fc5663996447cce30c00c7a3cc93f2dcfc8c684ed6",
+    "wrangler-logs/wrangler-2026-10-24_19-07-05_501.log": "8225cfa0bb4263c0605ff05dd97e995b2c1ade38ad4dd8efe1ccfd1cf76ce10e",
+    "wrangler-logs/wrangler-2026-10-24_19-07-07_743.log": "df386671f84c84de584bc17bb35688b28be26fce571a5685837d7a30ea459bf2",
+    "wrangler-logs/wrangler-2026-10-24_19-07-04_093.log": "983f6ec08279b72eef58f8edb3f4061ce27af6503286c5e941394397dd92869a",
+    "wrangler-logs/wrangler-2026-10-24_19-07-04_811.log": "56263981c1c1de8eab3ad119b67970f2d0e110128bc60fcf76fb324ac20c93c0"
+  }
+}

@@ -107,15 +107,30 @@ func _test_golden_content() -> void:
 	track.setup_golden_slice(GOLDEN_SEED, 0)
 	_check("golden_exactly_360m", track._chunks.size() == RunnerTrack.GOLDEN_SLICE_CHUNKS
 			and is_equal_approx(RunnerTrack.GOLDEN_SLICE_LENGTH, 360.0))
-	var patterns: Dictionary = {}
+	# The frozen 360m showcase covers the original ten archetypes. Authored
+	# routes enter ordinary runs at432m and have their own safe-branch suite.
+	var expected_patterns: Array[int] = [
+		RunnerTrack.Pattern.OPEN, RunnerTrack.Pattern.LANE_WEAVE,
+		RunnerTrack.Pattern.SLIDE_GALLERY, RunnerTrack.Pattern.JUMP_STUTTER,
+		RunnerTrack.Pattern.FISH_ARC, RunnerTrack.Pattern.MIXED_GAUNTLET,
+		RunnerTrack.Pattern.PINCH, RunnerTrack.Pattern.SEAL_SLIDE,
+		RunnerTrack.Pattern.TUNNEL, RunnerTrack.Pattern.RAMP_RUN,
+	]
+	var patterns: Array[int] = []
 	var all_day := true
 	var safe_rows := true
+	var before_authored_routes := true
 	for chunk: RunnerTrack.RunnerChunk in track._chunks:
-		patterns[int(chunk.get_meta("golden_pattern", -1))] = true
+		patterns.append(int(chunk.get_meta("golden_pattern", -1)))
+		before_authored_routes = before_authored_routes \
+				and RunnerRouteSequences.for_chunk(GOLDEN_SEED, chunk.index).is_empty()
 		all_day = all_day and chunk.biome == RunnerTrack.Biome.DAY
 		for blocked: Variant in chunk.rows.values():
 			safe_rows = safe_rows and int(blocked) < RunnerConfig.LANE_COUNT
-	_check("golden_all_patterns", patterns.size() == RunnerTrack.Pattern.size(), str(patterns.keys()))
+	_check("golden_original_ten_patterns_in_order", patterns == expected_patterns, str(patterns))
+	_check("golden_precedes_authored_route_opening", before_authored_routes
+			and RunnerTrack.GOLDEN_SLICE_LENGTH < RunnerRouteSequences.FIRST_CHUNK * RunnerConfig.CHUNK_LENGTH
+			and not patterns.has(RunnerTrack.Pattern.AUTHORED_ROUTE))
 	_check("golden_day_locked", all_day)
 	_check("golden_never_blocks_all_lanes", safe_rows)
 
@@ -295,9 +310,13 @@ func _test_layout_and_retry() -> void:
 	var actual_size := game.camera.get_viewport().get_visible_rect().size
 	var sole := game.camera.unproject_position(Vector3.ZERO) / actual_size
 	var crown := game.camera.unproject_position(Vector3.UP * authored_height) / actual_size
+	# Current rear-view reference targets are 11.5% portrait / 12.5% landscape;
+	# 15.5% belonged to the retired high-angle camera composition.
+	var expected_fraction := 0.115 if actual_size.y >= actual_size.x else 0.125
 	_check("camera_matches_active_hero_backend",
-		(authored_height > 0.0 and absf(sole.y - crown.y - 0.155) < 0.005)
-		or (authored_height == 0.0 and not game.player._visual.is_authored_backend_active()),
+		(authored_height > 0.0 and absf(sole.y - crown.y - expected_fraction) < 0.005)
+		or (authored_height == 0.0 and not game.player._visual.is_authored_backend_active()
+			and not game.player._visual.is_reviewed_runner_visible()),
 		"height=%.6f frame=%.6f" % [authored_height, sole.y - crown.y])
 	_check("authored_camera_preserves_tunnel_clearance", game.camera.position.y >= 2.95)
 	var authored_ground := game.camera.position

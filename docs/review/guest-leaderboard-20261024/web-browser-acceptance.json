@@ -1,0 +1,19 @@
+{
+  "build_id": "web-20261025-94074ceb2eba",
+  "accepted": true,
+  "source_fingerprint": "486d7310807e0f8e20f938b62ec15e1c5ddc65d3671868ba9a08ecb49019fbb6",
+  "manifest_sha256": "44aa90632d45a97d0731018af1b816e42d70d1a3d0f406e301f3b071cba92622",
+  "url": "https://play.waddlewars.io/releases/web-20261025-94074ceb2eba/index.html?sound=off&qa_no_scores=1",
+  "normal_production_engine": true,
+  "qa_bridge": false,
+  "automatic_score_uploads_suppressed_for_smoke": "explicit qa_no_scores query; no synthetic data/actualruns",
+  "observed": "Home/basecamp/real3-entry production leaderboard render; automatic-post notice visible; BackUpProgress separate; no auth error",
+  "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/guest-leaderboard-20261024/live/staged-web-leaderboard.jpg",
+  "screenshot_sha256": "69faeb0fa048a294027e88102a003b3d7a391525d0cd6e0ec8bae36dfbc186ad",
+  "viewport": [
+    1440,
+    900
+  ],
+  "reviewed_by": "Waddle Wars Orchestrator",
+  "utc": "2026-10-25T04:45:54.409495+00:00"
+}

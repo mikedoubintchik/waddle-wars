@@ -6,7 +6,7 @@ const SCHEMA_VERSION: int = 1
 const DEFAULT_MANIFEST_PATH: String = "res://assets/art/art_manifest.json"
 const REQUEST_DRAIN = preload("res://scripts/utilities/threaded_resource_drain.gd")
 const ALLOWED_KINDS: PackedStringArray = [
-	"scene", "animation_library", "material", "texture", "mesh", "resource",
+	"scene", "animation_library", "material", "texture", "mesh", "resource", "metadata",
 ]
 const PREVIEW_FRAGMENT_KEYS: PackedStringArray = [
 	"concepts", "generated_assets", "runtime_assets", "source_exports",

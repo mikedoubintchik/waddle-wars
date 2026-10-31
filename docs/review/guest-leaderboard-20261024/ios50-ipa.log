@@ -1,0 +1,13 @@
+Local Xcode process PID: 32432
+{
+  "state": "ios_ipa_verified_offline",
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "build_number": 50,
+  "artifact": {
+    "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-guest-staging-archive-current-b50/ipa-export/waddlewars.ipa",
+    "sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+    "bytes": 432979368
+  },
+  "store_ready": false,
+  "uploaded": false
+}

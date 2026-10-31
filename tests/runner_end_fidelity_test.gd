@@ -11,6 +11,7 @@ var _passed := 0
 var _failed := 0
 
 func _ready() -> void:
+	var original_window_size := get_window().size
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for key: String in ["caught_background_desktop_v5", "caught_background_portrait_v5",
 		"avalanche_wordmark_v5", "avalanche_wordmark_desktop_v5", "pause_blank_card_v5"]:
@@ -19,13 +20,21 @@ func _ready() -> void:
 			"new end-state art decodes with mipmaps: " + key)
 	for shape: Vector2i in [Vector2i(1920,1080), Vector2i(1080,1920), Vector2i(792,1408)]:
 		var viewport := SubViewport.new()
+		# These native geometry fixtures represent1:1 output. A SubViewport
+		# has no physical window of its own; synchronize its host explicitly.
+		get_window().size = shape
 		viewport.size = shape
+		await get_tree().process_frame
+		_check(get_window().size == shape, "geometry fixture physical window matches logical canvas " + str(shape))
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		add_child(viewport)
 		var bounds := Rect2(Vector2.ZERO, Vector2(shape))
 		var hud := RunnerHUD.new()
 		viewport.add_child(hud)
 		hud.setup()
+		_check(hud._compact_mission_caption("Collect 150 fish in total") == "150 FISH TOTAL"
+			and hud._compact_mission_caption("Collect 90 fish in one run") == "90 FISH THIS RUN",
+			"completed fish receipts preserve total versus current-run scope")
 		for count: int in [1,2,3]:
 			var missions := ["Collect 15 fish"]
 			if count >= 2: missions.append("Run 150 m at x2 or better in one run")
@@ -35,23 +44,42 @@ func _ready() -> void:
 			for frame: int in 6: await get_tree().process_frame
 			var label := str(shape) + " / " + str(count) + " completed"
 			_check_result_paints(hud, label)
+			var outcome := hud._results_card.find_child("ResultsOutcomeTitle", true, false) as Label
+			_check(outcome != null and outcome.text == "RUN COMPLETE"
+				and hud._results_detail_scroll == null, "compact normal result has one page scroll " + label)
+			_check(hud._results_card.get_theme_stylebox("panel") is StyleBoxEmpty
+				and outcome.get_theme_constant("outline_size") >= 4,
+				"floating title stays legible without outer slab " + label)
+			var score_caption := hud._results_card.find_child("ResultsScoreCaption", true, false) as Label
+			var score_value := hud._results_card.find_child("ResultsScoreValue", true, false) as Label
+			_check(score_caption.get_theme_color("font_color") == Color("126d9d")
+				and score_value.get_theme_color("font_color") == ExpeditionMenuStyle.INK,
+				"muted score caption separates from prominent navy value " + label)
 			_check(bounds.encloses(hud._results_card.get_global_rect()), "results all controls fit first view " + label)
-			_check(hud._results_mission_labels.size() == count, "every completed mission retained " + label)
+			var challenge_panel := hud._results_card.find_child("ResultsChallengePanel", true, false) as PanelContainer
+			_check(challenge_panel != null and challenge_panel.accessibility_name.contains(missions.back())
+				and hud._results_mission_labels.size() == mini(count, 2),
+				"every completed mission retained accessibly " + label)
+			var cleared_heading := challenge_panel.find_child("ResultsChallengeHeading", true, false) as Label
+			_check(cleared_heading.text == "%d GOAL%s CLEARED" % [count, "" if count == 1 else "S"]
+				and challenge_panel.find_child("ResultsAdditionalGoals", true, false) == null
+				and challenge_panel.find_child("ResultsGoalsStatus", true, false) == null,
+				"completed receipt counts all goals without redundant status rows " + label)
 			for mission: Label in hud._results_mission_labels:
 				_check(mission.get_visible_line_count() == mission.get_line_count()
 					and bounds.encloses(mission.get_global_rect()), "full mission label visible " + label)
-				var tile := mission.get_parent().get_parent().get_parent() as PanelContainer
-				var face := tile.get_global_rect()
-				var safe := Rect2(face.position + Vector2(face.size.x * 0.04, face.size.y * 0.18),
-					Vector2(face.size.x * 0.92, face.size.y * 0.70))
-				var progress := mission.get_parent().get_child(1) as Control
-				_check(safe.encloses(mission.get_global_rect()) and safe.encloses(progress.get_global_rect())
-					and mission.get_line_count() <= 2 and mission.text in missions,
-					"exact completed goal and bar fit painted ivory interior " + label + " " + mission.text)
-			var rows := hud._results_card.find_child("ResultsCompletedMissions", true, false).get_children()
-			for index: int in range(1, rows.size()):
-				_check(rows[index].get_global_rect().position.y > rows[index - 1].get_global_rect().end.y,
-					"completed goal tiles keep separate visible gaps " + label)
+				var chip := mission.get_parent() as PanelContainer
+				_check(chip.get_global_rect().encloses(mission.get_global_rect())
+					and mission.accessibility_name.begins_with("Goal completed: "),
+					"visible goal fits compact chip and retains full accessible label " + label + " " + mission.text)
+			if hud._results_mission_labels.size() > 1:
+				var first := hud._results_mission_labels[0]
+				var second := hud._results_mission_labels[1]
+				_check(first.get_theme_font_size("font_size") == second.get_theme_font_size("font_size")
+					and first.get_theme_font("font") == second.get_theme_font("font")
+					and first.vertical_alignment == VERTICAL_ALIGNMENT_CENTER
+					and second.vertical_alignment == VERTICAL_ALIGNMENT_CENTER,
+					"equal-role completed chips retain matching type and centering " + label)
 			for button: Button in hud._game_over_buttons.get_children():
 				_check(bounds.encloses(button.get_global_rect()) and button.get_global_rect().size.y > 70,
 					"result action touch target enclosed " + label + " " + button.accessibility_name)
@@ -61,6 +89,7 @@ func _ready() -> void:
 			if count == 2:
 				var card_id := hud._results_card.get_instance_id()
 				var rotated := Vector2i(shape.y,shape.x)
+				get_window().size = rotated
 				viewport.size = rotated
 				hud._relayout() # Headless setup intentionally omits resize subscriptions.
 				for frame: int in 6: await get_tree().process_frame
@@ -70,6 +99,7 @@ func _ready() -> void:
 				_check(hud._results_card.get_instance_id() == card_id and hud._results_mission_labels.size() == 2
 					and Rect2(Vector2.ZERO,Vector2(rotated)).encloses(hud._results_card.get_global_rect()),
 					"rotation retains results nodes/data and enclosed actions " + str(shape))
+				get_window().size = shape
 				viewport.size = shape
 				hud._relayout()
 				for frame: int in 6: await get_tree().process_frame
@@ -81,10 +111,12 @@ func _ready() -> void:
 			"mission_rows":[{"text":"Collect 300 fish in total","current":300,"target":300,"progress":1.0,"done":true},
 				{"text":"Run 8,000 m in total","current":2000,"target":8000,"progress":0.25,"done":false}]})
 		for frame: int in 6: await get_tree().process_frame
+		_check_result_goal_inset(hud, str(shape))
 		var partial_rows := hud._results_card.find_child("ResultsCompletedMissions",true,false)
 		var partial_bar := partial_rows.find_children("*","ProgressBar",true,false)[0] as ProgressBar
 		var amount := partial_rows.find_child("ResultMissionProgress",true,false) as Label
-		_check(hud._results_mission_labels[0].text == "Run 8,000 m in total"
+		_check(hud._results_mission_labels[0].text == "Run 8,000 m"
+			and hud._results_mission_labels[0].accessibility_name == "Run 8,000 m in total"
 			and is_equal_approx(partial_bar.value,0.25) and amount.text == "2,000 / 8,000"
 			and partial_rows.find_child("CompletionCheck",true,false) == null,
 			"prior-run completion excluded; unfinished goal retains real label/count/progress " + str(shape))
@@ -103,7 +135,7 @@ func _ready() -> void:
 				{"text":"Jump 40 times in total","current":40,"target":40,"progress":1.0,"done":true}]})
 		for frame: int in 6: await get_tree().process_frame
 		var status := hud._results_card.find_child("ResultsGoalsStatus",true,false) as Label
-		_check(status != null and status.text == "New goals on your next run"
+		_check(status != null and status.text == "New goals next run"
 			and hud._results_mission_labels.is_empty()
 			and hud._results_card.find_child("CompletionCheck",true,false) == null,
 			"previously completed board shows neutral next-run status without duplicate completion " + str(shape))
@@ -140,10 +172,13 @@ func _ready() -> void:
 			chaser.present_overrun(fraction)
 			_check(chaser._catch_title.modulate.a >= 0.95
 				and bounds.encloses(chaser._catch_title.get_global_rect()), "sustained headline fits " + str(shape))
-		for fraction: float in [0.5, 1.7 / RunnerGame.CATCH_TIME]:
+		for fraction: float in [0.25, 0.5]:
 			chaser.present_overrun(fraction)
 			var crest := (chaser._catch_snow.position.y + chaser._catch_snow.size.y * RunnerHUDArt.POWDER_CREST) / shape.y
 			_check(crest >= 0.73, "early painted crest stays below hero region " + str(shape) + " / " + str(fraction))
+		chaser.present_overrun(0.94)
+		_check(is_equal_approx(chaser._catch_mist.color.a,1.0)
+			and is_zero_approx(chaser._catch_illustration.modulate.a), "full-screen snow holds before caught illustration " + str(shape))
 		chaser.present_overrun(1.0)
 		_check(is_zero_approx(chaser.gap) and is_zero_approx(chaser._catch_title.modulate.a)
 			and is_equal_approx(chaser._catch_illustration.modulate.a,1.0), "catch ends in complete illustration " + str(shape))
@@ -173,7 +208,22 @@ func _ready() -> void:
 		audio_player.stream = null
 	await get_tree().create_timer(0.25).timeout
 	print("[runner_end_fidelity] DONE: %d passed, %d failed" % [_passed,_failed])
+	get_window().size = original_window_size
 	get_tree().quit(1 if _failed > 0 else 0)
+
+func _check_result_goal_inset(hud: RunnerHUD, detail: String) -> void:
+	var panel := hud._results_card.find_child("ResultsChallengePanel", true, false) as PanelContainer
+	var face := panel.get_theme_stylebox("panel")
+	var position := panel.global_position + Vector2(face.get_content_margin(SIDE_LEFT), face.get_content_margin(SIDE_TOP))
+	var extent := panel.size - Vector2(face.get_content_margin(SIDE_LEFT) + face.get_content_margin(SIDE_RIGHT),
+		face.get_content_margin(SIDE_TOP) + face.get_content_margin(SIDE_BOTTOM))
+	var inner := Rect2(position, extent).grow(1.0)
+	for name: String in ["ResultsNextGoalHeading", "CompletedMissionText", "ResultsGoalScope", "ResultMissionProgress", "ResultsGoalProgressTrack"]:
+		var child := panel.find_child(name, true, false) as Control
+		_check(child != null and inner.encloses(child.get_global_rect()), "goal content stays inside painted cream inset " + name + " " + detail)
+	_check(panel.find_child("ResultsChallengeHeading", true, false) == null
+		and (panel.find_child("ResultsGoalScope", true, false) as Label).text == "ACROSS RUNS",
+		"single Next Goal hierarchy keeps cumulative scope " + detail)
 
 func _check(ok: bool, detail: String) -> void:
 	if ok: _passed += 1
@@ -184,13 +234,23 @@ func _check_result_paints(hud: RunnerHUD, detail: String) -> void:
 	var panels: Array[Node] = [hud._results_card.find_child("ResultsScorePanel", true, false)]
 	panels.append_array(hud._results_card.find_child("ResultsStats", true, false).get_children())
 	panels.append_array(hud._results_card.find_child("ResultsCompletedMissions", true, false).get_children())
-	var intact := panels.size() == 4 + hud._results_mission_labels.size()
+	var intact := panels.size() == 5
+	var portrait := hud._view_size.y >= hud._view_size.x
+	var result_unit := hud._view_size.x / 600.0 if portrait else hud._view_size.y / 1560.0
 	for panel: Node in panels:
 		var face := (panel as Control).get_theme_stylebox("panel")
-		intact = intact and face.get("texture") is Texture2D
-	_check(intact, "all score/stat/mission painted textures survive layout " + detail)
-	if hud._view_size.y >= hud._view_size.x:
-		var unit := hud._view_size.x / 1080.0
+		if panel.name in ["ResultsScorePanel", "ResultsChallengePanel"]:
+			var authored_top := 40.0 if panel.name == "ResultsScorePanel" else 66.0
+			intact = intact and face is RunnerHUD.ResultsSnowFace \
+				and face.get("texture") is Texture2D \
+				and face.get_content_margin(SIDE_TOP) + 0.5 >= authored_top * result_unit
+		else:
+			intact = intact and face is StyleBoxFlat \
+				and (face as StyleBoxFlat).bg_color.a > 0.99 \
+				and (face as StyleBoxFlat).corner_radius_top_left <= 20
+	_check(intact, "score/challenges keep small snow; stats keep moderate ivory corners " + detail)
+	if portrait:
+		var unit := result_unit
 		var captions_safe := true
 		for panel: Node in panels.slice(0, 4):
 			var score := panel.name == "ResultsScorePanel"
@@ -199,6 +259,6 @@ func _check_result_paints(hud: RunnerHUD, detail: String) -> void:
 			captions_safe = captions_safe and caption != null
 			if caption != null:
 				var caption_rect := caption.get_global_rect()
-				captions_safe = captions_safe and caption_rect.position.y >= rect.position.y + (34.0 if score else 26.0) * unit \
+				captions_safe = captions_safe and caption_rect.position.y >= rect.position.y + (12.0 if score else 8.0) * unit \
 					and rect.encloses(caption_rect) and caption.get_line_count() == 1
-		_check(captions_safe, "portrait SCORE and metric captions clear painted snow crest " + detail)
+		_check(captions_safe, "portrait SCORE and metric captions fit inset faces " + detail)

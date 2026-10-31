@@ -1,0 +1,57 @@
+{
+  "acceptance_receipt": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/iteration-20261020/one-more-run-local-acceptance.json",
+    "scope": "Saved design references and actual runtime comparison accepted locally; no automatic production-art/device/performance approval.",
+    "sha256": "ecb1dddefe9fdc9de9613545649422cb783905f904f56e11006f735801232aa3"
+  },
+  "generation_day": "2026-10-20",
+  "generation_day_evidence": "October20 One more run delivery package; retained reference files and accepted comparison receipt date agree. Exact generation-call timestamps were not retained in the local reference receipt.",
+  "generator": "Codex built-in ImageGen",
+  "model_identifier": null,
+  "original_generation_timestamp": null,
+  "prompt_status": "Reconstructed summaries from the saved boards, their recorded roles and the accepted October20 scope; not verbatim original ImageGen prompts.",
+  "recorded_at_utc": "2026-10-21T05:20:13.558854+00:00",
+  "references": [
+    {
+      "dimensions": [
+        1373,
+        1145
+      ],
+      "original_generation_source_path": null,
+      "original_prompt": null,
+      "path": "art_src/ui/one_more_run/menu-target-reference-v1.png",
+      "prompt_summary_reconstructed": "Reconstructed brief: maintain Waddle Wars painted snow/ivory/navy menu style. Show one chosen earned cosmetic, its actual preview, wallet and remaining fish. Keep Waddle Run primary and Daily Trail secondary; show wardrobe Saving for state. No paid offer or automatic purchase.",
+      "reference_only": true,
+      "sha256": "df730aef1e20ad7c9cd15a95d94122e9f40390c8c022ab65e3962f2e349314ae"
+    },
+    {
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "original_generation_source_path": null,
+      "original_prompt": null,
+      "path": "art_src/ui/one_more_run/results-daily-reference-v1.png",
+      "prompt_summary_reconstructed": "Reconstructed brief: readable results hierarchy with actual failure reason/input hint, prior personal distance target, fish receipt and earned reward target. Keep Run Again primary and Base Camp secondary. Distinguish Daily Trail progress/completion and its personal record from ordinary endless results. Reference values illustrative.",
+      "reference_only": true,
+      "sha256": "8ea22acec14e686fbbc8343bf7793daff5bf84acf497e5903a461dd656f85b78"
+    },
+    {
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "original_generation_source_path": null,
+      "original_prompt": null,
+      "path": "art_src/ui/one_more_run/routes-reference-v1.png",
+      "prompt_summary_reconstructed": "Reconstructed brief: illustrate three runner risk/reward arrangements using existing ridge, switchback and ramp vocabulary after safe opening. Clear safer outer lane and optional richer fish path; preserve chase readability and painted icy style. Design guide, not collision/traversability evidence.",
+      "reference_only": true,
+      "sha256": "0ce6129ebdebfebbd2f7cc10a151524000d37e5b9c0f7d2160a71d21ec83324b"
+    }
+  ],
+  "schema": 1,
+  "source_receipt": {
+    "path": "qa_shots/one-more-run-20261020/reference-receipt.json",
+    "sha256": "098f5370869b5496f4192fea744833125aee53fb3359466c4b0fb4835f4d6152"
+  }
+}

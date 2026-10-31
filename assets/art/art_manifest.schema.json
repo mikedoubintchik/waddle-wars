@@ -50,7 +50,8 @@
               "material",
               "texture",
               "mesh",
-              "resource"
+              "resource",
+              "metadata"
             ]
           },
           "license_id": {

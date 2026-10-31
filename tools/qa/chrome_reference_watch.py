@@ -13,7 +13,7 @@ from pathlib import Path
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('counters',ROOT/'qa_shots/tests/web-memory-20261007-v6/process_sampler.py')
+spec=importlib.util.spec_from_file_location('counters',ROOT/'tools/qa/chrome_process_sampler.py')
 counters=importlib.util.module_from_spec(spec);spec.loader.exec_module(counters)
 
 def run(out, renderer_pid, seconds, interval):

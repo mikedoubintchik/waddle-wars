@@ -1,0 +1,84 @@
+======================================================================
+ERROR: test_new_copied_static_asset_during_export_cannot_freeze_manifest (test_web_publication.PreparationTests.test_new_copied_static_asset_during_export_cannot_freeze_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 161, in test_new_copied_static_asset_during_export_cannot_freeze_manifest
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 105, in prepare
+    prepare.prepare(out or self.out, 'fixture-godot')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 66, in prepare
+    web_inputs=static_inputs(analytics)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 41, in static_inputs
+    raise ValueError(f'Missing or unsafe Web static input: {path}')
+ValueError: Missing or unsafe Web static input: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/tmpk1cf2hhi/source/web/native/delete-data.html
+
+======================================================================
+ERROR: test_notice_change_during_export_cannot_freeze_manifest (test_web_publication.PreparationTests.test_notice_change_during_export_cannot_freeze_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 155, in test_notice_change_during_export_cannot_freeze_manifest
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 105, in prepare
+    prepare.prepare(out or self.out, 'fixture-godot')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 66, in prepare
+    web_inputs=static_inputs(analytics)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 41, in static_inputs
+    raise ValueError(f'Missing or unsafe Web static input: {path}')
+ValueError: Missing or unsafe Web static input: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/tmp1vqbafju/source/web/native/delete-data.html
+
+======================================================================
+ERROR: test_notice_edit_changes_identity_even_with_same_game_fingerprint (test_web_publication.PreparationTests.test_notice_edit_changes_identity_even_with_same_game_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 135, in test_notice_edit_changes_identity_even_with_same_game_fingerprint
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 105, in prepare
+    prepare.prepare(out or self.out, 'fixture-godot')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 66, in prepare
+    web_inputs=static_inputs(analytics)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 41, in static_inputs
+    raise ValueError(f'Missing or unsafe Web static input: {path}')
+ValueError: Missing or unsafe Web static input: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/tmpwhnowp1o/source/web/native/delete-data.html
+
+======================================================================
+ERROR: test_notices_staged_and_recursively_frozen_with_exact_build_identity (test_web_publication.PreparationTests.test_notices_staged_and_recursively_frozen_with_exact_build_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 108, in test_notices_staged_and_recursively_frozen_with_exact_build_identity
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 105, in prepare
+    prepare.prepare(out or self.out, 'fixture-godot')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 66, in prepare
+    web_inputs=static_inputs(analytics)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 41, in static_inputs
+    raise ValueError(f'Missing or unsafe Web static input: {path}')
+ValueError: Missing or unsafe Web static input: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/tmplvbu6jp2/source/web/native/delete-data.html
+
+======================================================================
+ERROR: test_staging_tool_change_during_export_cannot_freeze_manifest (test_web_publication.PreparationTests.test_staging_tool_change_during_export_cannot_freeze_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 168, in test_staging_tool_change_during_export_cannot_freeze_manifest
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/test_web_publication.py", line 105, in prepare
+    prepare.prepare(out or self.out, 'fixture-godot')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 66, in prepare
+    web_inputs=static_inputs(analytics)
+  File "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/tools/release/prepare_web_release.py", line 41, in static_inputs
+    raise ValueError(f'Missing or unsafe Web static input: {path}')
+ValueError: Missing or unsafe Web static input: /var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/tmp90pcmsbl/source/web/native/delete-data.html
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.467s
+
+FAILED (errors=5)

@@ -1,0 +1,46 @@
+{
+  "state": "internal_delivered_readback_verified",
+  "version_code": 50,
+  "artifact_sha256": "f3ced0ef09f3e645967a9691dd41b33040bc19b59e08268cb6df0021fe02a536",
+  "environment": "staging",
+  "validation_status": 200,
+  "commit_status": 200,
+  "internal": {
+    "track": "internal",
+    "releases": [
+      {
+        "name": "1.1.0 (50) \u2014 Staging guest leaderboard",
+        "versionCodes": [
+          "50"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Waddle Run scores now post automatically with generated guest names. Internal builds use a separate test leaderboard. Daily Trail stays unranked. Turn leaderboard uploads off in Settings. Existing progress stays on device."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "production_unchanged": true,
+  "production": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+        "versionCodes": [
+          "46"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "utc": "2026-10-25T05:15:17.288453+00:00"
+}

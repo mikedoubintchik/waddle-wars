@@ -135,6 +135,8 @@ static func default_settings() -> Dictionary:
 			"audio_visual_cues": false,
 		},
 		"online": {
+			"leaderboard_enabled": true,
+			"analytics": "off",  # off | anonymous | retention; explicit choice only
 			"display_name": "",  # optional leaderboard name (server-sanitized)
 		},
 		"controls": {},  # action -> array of serialized input events
@@ -246,13 +248,13 @@ func describe_action_binding(action: String, family: String) -> String:
 
 ## Maps a physical key to the label the player's layout actually prints.
 ##
-## The web display server does not implement keyboard_get_keycode_from_physical
-## and pushes an error every call; a HUD hint asking once per frame turned that
-## into hundreds of console errors a second, enough to lock up devtools. Web and
-## headless both fall back to the physical code's own name, which is correct for
-## QWERTY and merely approximate elsewhere.
+## Android, iOS, web and headless display servers do not implement physical-key
+## layout translation. Their layout count is zero; attempting translation emits
+## an error. With no layout available, use the physical code's own name, which
+## is correct for QWERTY and approximate elsewhere. Desktop layouts retain their
+## actual translated labels.
 func _physical_key_name(code: int) -> String:
-	if GameConfig.is_headless() or OS.has_feature("web"):
+	if GameConfig.is_headless() or OS.has_feature("web") or DisplayServer.keyboard_get_layout_count() <= 0:
 		return OS.get_keycode_string(code)
 	return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(code))
 

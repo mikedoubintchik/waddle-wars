@@ -1,0 +1,20 @@
+{
+  "state": "internal_testflight_delivered_readback_verified",
+  "build_id": "b28efc69-7e8b-48d4-8fec-574e84bc42be",
+  "version": "1.1.0",
+  "build_number": 50,
+  "environment": "staging",
+  "distribution_role": "internal_testing",
+  "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+  "assignment_status": 204,
+  "beta_state": {
+    "autoNotifyEnabled": true,
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+  },
+  "ipa_sha256": "56f1ce5ff623a80254b6811e238a6ff1c67db4051e5d8c3c8d7a158240327f5b",
+  "test_notes": "STAGING leaderboard: complete a Waddle Run while signed out. A generated guest name and best score should appear automatically. Reopening preserves the name and retries pending uploads. Settings \u2192 Controls \u2192 Leaderboard stops future uploads. Daily Trail stays unranked. TestFlight and local builds use a separate board from public Web. Existing progress remains on device. No purchases enabled.",
+  "test_notes_exact_readback": true,
+  "app_review_submitted": false,
+  "utc": "2026-10-25T05:27:17.560934+00:00"
+}

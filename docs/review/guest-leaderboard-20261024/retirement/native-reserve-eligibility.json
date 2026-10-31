@@ -1,0 +1,142 @@
+{
+  "assignment": "WW-GUEST-NATIVE-RESERVE-r1",
+  "checked_utc": "2026-10-25T04:35:41Z",
+  "status": "blocked_whole_batch_preservation_not_ready",
+  "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48",
+  "exists": true,
+  "read_only_except_this_receipt": true,
+  "deletions": 0,
+  "uploads": 0,
+  "backups_created": 0,
+  "scope": {
+    "inspected_batch_only": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48",
+    "metadata_search_roots": [
+      "/Users/ninja/Fun/waddle-wars/docs/review/visual-archive",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/visual-archive",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024"
+    ],
+    "retained_out_of_scope": [
+      "android-analytics-current-b49",
+      "current export/browser outputs",
+      "devices",
+      "signing material"
+    ]
+  },
+  "inventory": {
+    "files": 3903,
+    "logical_bytes": 2127696115,
+    "allocated_blocks_bytes_not_exclusive": 2138710016,
+    "actual_recoverable_bytes": null,
+    "reason_actual_unknown": "APFS clones/shared extents and protected unique packages; allocated blocks do not prove physical savings.",
+    "verified_eligible_whole_batch_bytes": 0
+  },
+  "activity": {
+    "lsof_open_files": 0,
+    "lsof_exit_code": 1,
+    "process_consumers_excluding_own_inspection": [],
+    "inactive_observed": true,
+    "cross_batch_dependency_proof": "Not established; no B49/current-output scan within this bounded scope."
+  },
+  "source_blocker": {
+    "frozen_source_sha256": "04c7c32b7c00005dc00828bb4409fcc7e22c6059c5db33c1f5297b4aea92d7e0",
+    "recorded_source_files": 1993,
+    "recorded_prepared_files": 2061,
+    "inventory": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/receipt.json",
+    "blocker": "Existing retention receipts explicitly report distinct B48 frozen source lacks verified Drive readback/CURRENT binding. No complete reused-object coverage or byte-identical retained replacement proof found. Exact unique subset remains unverified; do not treat all source files as unique or disposable."
+  },
+  "package_blockers": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/build/waddle-wars.aab",
+      "identity": {
+        "device": 16777234,
+        "inode": 257992748,
+        "size": 426381105,
+        "mtime_ns": 1792887769279339362,
+        "ctime_ns": 1792887769886698908
+      },
+      "recorded_sha256": "d8681e957586e6f8528343e23ded0c6bde5c6d93b9dac53800e92bf8f54a5dac",
+      "recorded_sha256_source": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/receipt.json",
+      "fresh_hash_performed": false,
+      "verified_remote_preservation_found": false,
+      "blocker": "Exact package bytes have no verified Drive readback/CURRENT binding in inspected receipts; preserve signed artifact and both distinct unsigned/intermediary containers."
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/build/waddle-wars-unsigned.aab",
+      "identity": {
+        "device": 16777234,
+        "inode": 257992560,
+        "size": 426164791,
+        "mtime_ns": 1792887679045578232,
+        "ctime_ns": 1792887684493267539
+      },
+      "recorded_sha256": "49ca8cfdad053cfce4785b5a904631399ed0e429f0a78e7b4d4255b6a4a25f89",
+      "recorded_sha256_source": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/receipt.json",
+      "fresh_hash_performed": false,
+      "verified_remote_preservation_found": false,
+      "blocker": "Exact package bytes have no verified Drive readback/CURRENT binding in inspected receipts; preserve signed artifact and both distinct unsigned/intermediary containers."
+    },
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab",
+      "identity": {
+        "device": 16777234,
+        "inode": 257989142,
+        "size": 483169575,
+        "mtime_ns": 1792887621262826794,
+        "ctime_ns": 1792887621264163552
+      },
+      "recorded_sha256": "ace356075a1a9c747809a0ac500c0a23f86fd1890dba5fd6ccdee3e58f314e2f",
+      "recorded_sha256_source": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-low-space-recovery.json",
+      "fresh_hash_performed": false,
+      "verified_remote_preservation_found": false,
+      "blocker": "Exact package bytes have no verified Drive readback/CURRENT binding in inspected receipts; preserve signed artifact and both distinct unsigned/intermediary containers."
+    }
+  ],
+  "preserved_orphan_cache_paths": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/hero_penguin_v1_orm.png-dc833f8649be6397b370b1d8bc1ef3cb.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/glacier_surface_albedo_v1.png-5d397e3b589ef4153d045fbc3a984f30.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/glacier_surface_orm_v1.png-a25b2ef8e89f427ff9760bcfec83a4e5.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/waddle_wars_wordmark_v2.png-a059706abaf87d9849983edda0e0ea9a.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/hero_penguin_v1_normal.png-d35130388776ef895349eea6d80e94ff.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/runner_day_surface_albedo_v1.png-e3c7f0b4c5b60cc05ada6c61bfb60208.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/runner_day_surface_normal_v1.png-cc663ede2fb7fb7288fe12bb1f62b7fb.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/item_cache_albedo_v1.png-e13982216aebfe4ccdfc79e03883b84d.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/runner_day_surface_orm_v1.png-df45bf0bda7f0b2777e83b93a2f7c2a0.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/glacier_surface_normal_v1.png-51ce6d7624afeacb14e6606432ca31b1.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/waddle_wars_wordmark_v3.png-e38af3fd6d86d1abe4b179d3fa927e17.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/item_cache_normal_v1.png-7f327eb766ada7d372651ac7b548e5c0.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/waddle_wars_wordmark_v4.png-18f38a551d3e0534c6aa751defb43b9a.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/item_cache_orm_v1.png-06e247b2f1377c264342c88bf6d7919c.md5",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/.godot/imported/hero_penguin_v1_albedo.png-b6a225640f24ca86becf5d237513ab0f.md5"
+  ],
+  "small_metadata_required_to_retain": [
+    "receipt.json",
+    "logs",
+    "gradle-user daemon/native metadata"
+  ],
+  "signing_material": {
+    "private_key_extension_candidates": [],
+    "signed_artifact_present": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/build/waddle-wars.aab",
+    "embedded_secret_audit_performed": false,
+    "limitation": "No private-key file extensions observed; configuration contents were not exposed or treated as authorization to delete signing material."
+  },
+  "evidence": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/receipt.json",
+      "sha256": "f43828e9fd176260a8e44c8b7d5b977d01e56896b44145a3ea045a64347a02af"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-b48-batch-retention.json",
+      "sha256": "7710071c82228c5549d8c6d50f68440993e54e5cd39ee0b7bac8a30d2cdc0b89"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/native-low-space-recovery.json",
+      "sha256": "91272d4260e30fc2118e340ee72172a1225dbffdbece54e1db95e72308fde211"
+    },
+    {
+      "path": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/native-build-batch-cleanup.json",
+      "sha256": "0a5482bb7f5e53111d623b1a440479f60cb6d10a1d0de40423432d9809483553"
+    }
+  ],
+  "required_next_action": "Root must assign serialized preservation lease for distinct source/package/metadata using verified existing object coverage plus new unique uploads/readback, exact CURRENT binding, retained B49/dependency check and sealed whole-batch retirement proof. This review does not authorize upload/deletion.",
+  "free_bytes_observed": 10315780096
+}

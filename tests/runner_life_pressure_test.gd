@@ -18,7 +18,7 @@ func _ready() -> void:
 	# AudioServer retires stopped real-hit Dummy playbacks on its own mix
 	# thread; allow one bounded drain before process shutdown.
 	await get_tree().create_timer(0.1).timeout
-	_check(passed + failed == 131, "all clock, signal, projection and resource cases reached")
+	_check(passed + failed == 144, "all clock, signal, projection and resource cases reached")
 	print("[runner_life_pressure] %d/%d passed" % [passed, passed + failed])
 	get_tree().quit(1 if failed else 0)
 
@@ -178,6 +178,36 @@ func _test_water() -> void:
 		if biome == RunnerTrack.Biome.DAY:
 			_check(water.g > 0.38 and water.b > 0.64 and water.r < 0.05,
 				"DAY water is reference cyan blue rather than dark navy")
+
+
+	# Exercise production DAY inputs and the same material interpolation used by
+	# a live run, without requiring a renderer in this behavioral fixture.
+	var game := QuietGame.new()
+	var sea := RunnerPaintedSea.new()
+	sea._water_material = ShaderMaterial.new()
+	sea._water_material.shader = RunnerPaintedSea.SURFACE_SHADER
+	var day := game._runner_environment(RunnerTrack.Biome.DAY)
+	_check(is_equal_approx(float(day.sun_energy), 0.25), "reviewed DAY sun reaches gameplay")
+	_check(day.water_tint == Color(0.008, 0.44, 0.75), "reviewed DAY water reaches gameplay")
+	sea.blend_environment(day, 1.0)
+	_check(is_equal_approx(sea._detail_weight, 1.0), "DAY enables painted facets")
+	_check(sea._water_material.get_shader_parameter("day_detail_weight") == 1.0,
+		"DAY detail reaches actual material")
+	_check(sea._water_tint == day.water_tint, "DAY applies saturated palette without postprocessing")
+	_check(sea._haze_distances == Vector2(110.0, 600.0), "reviewed haze endpoints retained")
+	_check(sea._crest_tint.is_equal_approx(Vector3(0.08, 0.75, 1.0)), "reviewed crest color applied")
+	for biome: int in [RunnerTrack.Biome.DUSK, RunnerTrack.Biome.CAVE, RunnerTrack.Biome.NIGHT]:
+		sea.blend_environment(day, 1.0)
+		var next := game._runner_environment(biome)
+		sea.blend_environment(next, 0.5)
+		_check(is_equal_approx(sea._detail_weight, 0.5), "DAY detail interpolates on exit %d" % biome)
+		sea.blend_environment(next, 1.0)
+		_check(is_zero_approx(sea._detail_weight)
+			and sea._crest_tint.is_equal_approx(Vector3(0.70, 0.91, 1.0))
+			and sea._water_tint.is_equal_approx(RunnerPaintedSea.reference_water_tint(next.ground_horizon, next.ground_bottom)),
+			"other biome restores its original water palette and detail %d" % biome)
+	sea.free()
+	game.free()
 
 func _bounds(visual: Node3D, camera: Camera3D) -> Rect2:
 	var points := PackedVector2Array()

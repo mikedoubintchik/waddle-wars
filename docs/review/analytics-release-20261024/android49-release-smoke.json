@@ -1,0 +1,24 @@
+{
+  "state": "android_release_boot_verified_shared_checks_reused",
+  "version": "1.1.0",
+  "build": 49,
+  "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "device": "WaddleWarsReleaseQA Android35 Play ARM64 emulator",
+  "install": "adb install Success",
+  "ordinary_launch": "GodotAppLauncher started; process6101; actualmenu screenshot inspected",
+  "screenshot": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/native-analytics-device-acceptance/android/release-menu.png",
+  "screenshot_sha256": "7ca00462d6b1098ace4d2823d04c5dcf25898640373036ee42c945e454f084cb",
+  "shared_evidence": [
+    "native49-ios-off-verified.json",
+    "ios49-retention-persistence.json",
+    "native49-basic-observed.json",
+    "challenge-calibration-local-checks.json"
+  ],
+  "limits": [
+    "Fresh install; no in-place-upgrade claim",
+    "Android analytics delivery not separately observed; owner requested shared-Godot evidence reuse and minimal native smoke",
+    "No Android physical-device or real billing claim"
+  ],
+  "scope_basis": "Owner October24: assume sharedGodot behavior portable; screen-size validation mainpath; native SDKboundaries kept separate",
+  "validation_budget": "Bounded install/boot only; full browser/phone tests not repeated"
+}

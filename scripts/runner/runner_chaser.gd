@@ -11,10 +11,10 @@ extends Node3D
 
 signal caught
 
-const PREVIEW_BACK_ALPHA: float = 0.18
-const PREVIEW_FRONT_ALPHA: float = 0.64
-const RUNNING_CREST_FAR: float = 0.96
-const RUNNING_CREST_CLOSE: float = 0.92
+const PREVIEW_BACK_ALPHA: float = 0.30
+const PREVIEW_FRONT_ALPHA: float = 0.92
+const RUNNING_CREST_FAR: float = 0.91
+const RUNNING_CREST_CLOSE: float = 0.84
 const CATCH_SURGE_START: float = 0.18
 const CATCH_SURGE_END: float = 0.84
 static var _surround_blend: ShaderMaterial = null
@@ -34,6 +34,10 @@ var _overrun_start_gap: float = 0.0
 var _overrun_reduced: bool = false
 var _catch_start_crest: float = 0.94
 var _catch_intro_alpha: Vector2 = Vector2.ZERO
+var _catch_bank_start_top := 0.0
+var _catch_bank_start_x := -0.02
+var _catch_bank_start_alpha := 0.0
+var _catch_bank_handoff := false
 var _catch_canvas: CanvasLayer = null
 var _catch_snow: TextureRect = null
 var _catch_surround: TextureRect = null
@@ -158,13 +162,12 @@ func _build_catch_spray(texture: Texture2D) -> void:
 	_catch_surround.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_catch_surround.modulate.a = 0.0
 	if _surround_blend == null:
-		var blend_shader := Shader.new()
-		blend_shader.code = "shader_type canvas_item; void fragment() { COLOR.a *= 1.0 - smoothstep(0.86, 1.0, UV.y); }"
 		_surround_blend = ShaderMaterial.new()
-		_surround_blend.shader = blend_shader
+		_surround_blend.shader = preload("res://scripts/shaders/runner_powder_flow.gdshader")
 	# The raised banks feather into the existing full-height powder lip; their
 	# lower quad boundary must never become a straight snow stripe on the ice.
-	_catch_surround.material = _surround_blend
+	# Share the warmed shader, but keep animation uniforms local to this run.
+	_catch_surround.material = _surround_blend.duplicate()
 	_catch_canvas.add_child(_catch_surround)
 	_catch_mist = ColorRect.new()
 	_catch_mist.name = "PowderMist"
@@ -172,6 +175,9 @@ func _build_catch_spray(texture: Texture2D) -> void:
 	_catch_mist.color = Color(0.88, 0.95, 0.98, 0.0)
 	_catch_mist.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_catch_canvas.add_child(_catch_mist)
+	# Opaque powder closes holes in the authored banks without washing their
+	# painted billows into a flat white rectangle during the final hold.
+	_catch_canvas.move_child(_catch_mist, 0)
 	# Cache both orientations before gameplay. The fatal hit only changes
 	# opacity; it never loads or decodes a new scene image in the catch frame.
 	RunnerHUDArt.caught_background(true)
@@ -205,7 +211,8 @@ func set_intro_preview(strength: float, player_distance: float, delta: float) ->
 	_intro_wave.visible = amount > 0.01
 	if not _intro_wave.visible:
 		return
-	_wave_time += delta
+	if not UITheme.reduced_motion():
+		_wave_time += delta
 	_intro_back.position.y = 0.88 + sin(_wave_time * 2.4) * 0.10
 	_intro_front.position.y = 0.96 + sin(_wave_time * 3.0 + 1.2) * 0.12
 	_intro_back.position.x = sin(_wave_time * 0.75) * 0.22
@@ -214,6 +221,11 @@ func set_intro_preview(strength: float, player_distance: float, delta: float) ->
 	_intro_front.scale.y = 0.47 + sin(_wave_time * 2.8 + 0.4) * 0.035
 	_intro_back.modulate.a = amount * PREVIEW_BACK_ALPHA
 	_intro_front.modulate.a = amount * PREVIEW_FRONT_ALPHA
+	if _time > 0.0:
+		# Retain a substantial snow body after GO; the authored alpha still
+		# feathers the crest without turning the whole bank into thin mist.
+		_intro_back.modulate.a *= 0.80
+		_intro_front.modulate.a *= 0.82
 	var wave_y := sin(_wave_time * 2.8) * 0.06
 	var preview_gap := 3.2
 	var camera := get_viewport().get_camera_3d()
@@ -241,6 +253,33 @@ func set_intro_preview(strength: float, player_distance: float, delta: float) ->
 	_intro_wave.global_position = Vector3(0.0, wave_y, -player_distance + preview_gap)
 	if camera != null:
 		_extend_powder_below_frame(camera)
+	_present_running_banks(amount)
+
+
+## Keep curling banks subtle at a safe gap, with churn behind the soft mist lip.
+## Reuse the already warmed catch quad: no hit-time allocation or new shader.
+func _present_running_banks(amount: float) -> void:
+	if _catch_canvas == null or _overrunning:
+		return
+	var view := get_viewport().get_visible_rect().size
+	var portrait := view.y >= view.x
+	var pressure := clampf(1.0 - gap / RunnerConfig.CHASER_BASE_GAP, 0.0, 1.0)
+	_catch_canvas.visible = amount > 0.01
+	_catch_snow.visible = false
+	_catch_mist.visible = false
+	_catch_illustration.visible = false
+	_catch_title.visible = false
+	_catch_surround.texture = RunnerHUDArt.catch_surround(portrait)
+	var reduced := UITheme.reduced_motion()
+	var drift := 0.0 if reduced else sin(_wave_time * 1.3) * 0.005
+	var swell := 0.0 if reduced else sin(_wave_time * 2.1) * 0.004
+	_catch_surround.size = Vector2(view.x * 1.04, view.y * (0.90 if portrait else 0.80))
+	_catch_surround.position = Vector2(view.x * (-0.02 + drift),
+		view.y * (lerpf(0.22 if portrait else 0.28, 0.08 if portrait else 0.10, pressure) + swell))
+	_catch_surround.modulate.a = amount * lerpf(0.60, 0.82, pressure)
+	var flow := _catch_surround.material as ShaderMaterial
+	flow.set_shader_parameter("flow_clock", _wave_time)
+	flow.set_shader_parameter("flow_strength", 0.0 if reduced else 0.009)
 
 
 ## Extend only the lower powder body when the opening camera can see its quad
@@ -271,7 +310,7 @@ func chase_preview_strength(elapsed: float) -> float:
 	# Keep powder low behind the feet, leaving the obstacle horizon readable.
 	# Hits tighten its leading edge; the HUD continues to show the true wall gap.
 	var pressure := clampf(1.0 - gap / RunnerConfig.CHASER_BASE_GAP, 0.0, 1.0)
-	return lerpf(1.0, 0.55 + pressure * 0.20, clampf(elapsed / 3.2, 0.0, 1.0))
+	return lerpf(1.0, 0.70 + pressure * 0.20, clampf(elapsed / 3.2, 0.0, 1.0))
 
 
 ## `player_distance` is how far the player has run; `pressure` is 0..1, how
@@ -285,11 +324,12 @@ func tick(delta: float, player_distance: float, pressure: float) -> void:
 	if pressure > _last_pressure:
 		gap = maxf(0.0, gap - (pressure - _last_pressure) * RunnerConfig.CHASER_GAP_PER_HIT)
 	_last_pressure = pressure
-	# Slowly advancing, breathing storm pressure makes a clean run still read
-	# as a chase. Six metres maximum cannot catch a clean runner or change the
-	# three-hit limit. No gameplay RNG consumed.
-	var storm := smoothstep(0.0, 1200.0, player_distance) * \
-		(4.5 + sin(_time * 0.24) * 1.5)
+	# Build real separation pressure during the opening hundred metres, then
+	# let the front surge and recede. The old 1200m ramp rounded to 33m through
+	# most early runs. Ten metres maximum still leaves 2m after two hits, so
+	# this changes the visible chase without adding a fourth death rule/RNG.
+	var storm := (1.0 - exp(-maxf(player_distance, 0.0) / 80.0)) * \
+		(7.0 + sin(_time * 0.45) * 3.0)
 	var target := maxf(0.0, RunnerConfig.CHASER_BASE_GAP \
 		- pressure * RunnerConfig.CHASER_GAP_PER_HIT - storm)
 	gap = move_toward(gap, target, RunnerConfig.CHASER_RECOVER * delta)
@@ -334,14 +374,26 @@ func overrun(reduced_motion: bool = false) -> void:
 			var height := _intro_front.texture.get_height() * _intro_front.pixel_size * _intro_front.scale.y
 			var crest := camera.unproject_position(_intro_front.global_position
 				+ Vector3.UP * height * (0.5 - RunnerHUDArt.POWDER_CREST))
-			_catch_start_crest = clampf(crest.y / maxf(get_viewport().get_visible_rect().size.y, 1.0), 0.90, 0.98)
+			_catch_start_crest = clampf(crest.y / maxf(get_viewport().get_visible_rect().size.y, 1.0), RUNNING_CREST_CLOSE, 0.98)
 		_catch_intro_alpha = Vector2(_intro_back.modulate.a, _intro_front.modulate.a)
 		# Moving the distant chaser also moves this child. Retire the near 3D
 		# preview before that movement can expose its underside as a snow ribbon.
 		# Reduced motion keeps it stationary while the fixed catch layer dissolves.
 		_intro_wave.visible = _overrun_reduced and _intro_wave.visible
 	if _catch_canvas != null:
+		var view := get_viewport().get_visible_rect().size
+		var target_top := 0.04 if view.y >= view.x else 0.06
+		_catch_bank_handoff = _catch_canvas.visible and _catch_surround.texture != null
+		_catch_bank_start_top = _catch_surround.position.y / maxf(view.y, 1.0) \
+			if _catch_bank_handoff else target_top + 0.30
+		_catch_bank_start_x = _catch_surround.position.x / maxf(view.x, 1.0) \
+			if _catch_bank_handoff else -0.02
+		_catch_bank_start_alpha = _catch_surround.modulate.a if _catch_bank_handoff else 0.0
 		_catch_canvas.visible = true
+		_catch_snow.visible = true
+		_catch_mist.visible = true
+		_catch_illustration.visible = true
+		_catch_title.visible = true
 	present_overrun(0.0)
 
 
@@ -357,9 +409,12 @@ func present_overrun(progress: float) -> void:
 	# A slower first half leaves the falling hero readable inside the curl;
 	# the same end time still fully closes the snow before the caught scene.
 	surge *= surge
-	gap = lerpf(_overrun_start_gap, 0.0, surge)
+	# Contact is reached before the readable 1.8s catch tableau. The final
+	# powder sweep is presentation after contact, not metres still to travel.
+	var contact := smoothstep(0.05, 0.65, amount)
+	gap = lerpf(_overrun_start_gap, 0.0, contact)
 	global_position.z = _overrun_start_z if _overrun_reduced \
-		else _overrun_start_z - (_overrun_start_gap + 6.0) * surge
+		else _overrun_start_z - (_overrun_start_gap + 6.0) * contact
 	if _puffs != null:
 		_puffs.scale = Vector3.ONE if _overrun_reduced \
 			else Vector3.ONE.lerp(Vector3(1.5, 1.6, 1.5), surge)
@@ -377,12 +432,11 @@ func present_overrun(progress: float) -> void:
 	var snow_width := maxf(viewport_size.x * 1.2,
 		snow_height * _catch_snow.texture.get_width() / _catch_snow.texture.get_height())
 	_catch_snow.size = Vector2(snow_width, snow_height)
-	# Hold the foreground curl below the prone hero through the 1.8-second
-	# catch tableau. Its irregular painted billows rise above the nominal crest.
-	# The final sweep still fills the screen before the 2.4-second result beat;
-	# the physical gap above remains authoritative and independent of this art.
+	# The live penguin drifts into the powder first, then the front sweeps over
+	# the camera. Hold full-screen snow before revealing the caught illustration;
+	# otherwise the late crossfade reads like a static pose, not a wipeout.
 	var readable_crest := lerpf(_catch_start_crest, 0.82, smoothstep(0.0, 0.70, amount))
-	var crest := -0.30 if _overrun_reduced else lerpf(readable_crest, -0.30, smoothstep(0.80, 0.96, amount))
+	var crest := -0.30 if _overrun_reduced else lerpf(readable_crest, -0.30, smoothstep(0.60, 0.88, amount))
 	_catch_snow.position = Vector2((viewport_size.x - snow_width) * 0.5,
 		viewport_size.y * crest - snow_height * RunnerHUDArt.POWDER_CREST)
 	# Reduced motion uses a steady dissolve, with no translating wall or camera
@@ -394,16 +448,20 @@ func present_overrun(progress: float) -> void:
 		# Authored U-shaped powder banks wrap the live hero instead of lifting a
 		# solid wall across its face. Only presentation pixels move; no route RNG.
 		var wrap := smoothstep(0.12, 0.68, amount)
-		var lift := 0.0 if _overrun_reduced else (1.0 - wrap) * 0.30
+		var target_top := 0.04 if portrait else 0.06
+		var bank_top := (_catch_bank_start_top if _catch_bank_handoff else target_top) \
+			if _overrun_reduced else lerpf(_catch_bank_start_top, target_top, wrap)
 		var drift := 0.0 if _overrun_reduced else sin(amount * TAU) * 0.008 * wrap
 		_catch_surround.size = Vector2(viewport_size.x * 1.04, viewport_size.y * (0.90 if portrait else 0.80))
-		_catch_surround.position = Vector2(viewport_size.x * (-0.02 + drift),
-			viewport_size.y * ((0.04 if portrait else 0.15) + lift))
-		_catch_surround.modulate.a = wrap * (1.0 - smoothstep(0.86, 1.0, amount))
-	_catch_mist.color.a = smoothstep(0.72, 1.0, amount) * 0.58
+		var bank_x := _catch_bank_start_x if _overrun_reduced \
+			else lerpf(_catch_bank_start_x, -0.02 + drift, wrap)
+		_catch_surround.position = Vector2(viewport_size.x * bank_x,
+			viewport_size.y * bank_top)
+		_catch_surround.modulate.a = lerpf(_catch_bank_start_alpha, 1.0, wrap) * (1.0 - smoothstep(0.86, 1.0, amount))
+	_catch_mist.color.a = smoothstep(0.76, 0.90, amount)
 	if _catch_illustration != null:
 		_catch_illustration.texture = RunnerHUDArt.caught_background(viewport_size.y >= viewport_size.x)
-		_catch_illustration.modulate.a = smoothstep(0.80, 1.0, amount)
+		_catch_illustration.modulate.a = smoothstep(0.96, 1.0, amount)
 	if _catch_title != null:
 		var portrait := viewport_size.y >= viewport_size.x
 		_catch_title.texture = preload("res://scripts/ui/runner_end_art.gd").catch_title(portrait)
@@ -422,6 +480,10 @@ func reset() -> void:
 	_overrun_reduced = false
 	_catch_start_crest = 0.94
 	_catch_intro_alpha = Vector2.ZERO
+	_catch_bank_start_top = 0.0
+	_catch_bank_start_x = -0.02
+	_catch_bank_start_alpha = 0.0
+	_catch_bank_handoff = false
 	_time = 0.0
 	_wave_time = 0.0
 	gap = RunnerConfig.CHASER_BASE_GAP

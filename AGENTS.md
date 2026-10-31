@@ -2,7 +2,7 @@
 
 ## Start here
 
-Read the canonical [current checkpoint](/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md), then only the referenced evidence needed for the task. Current runtime is in the analytics-funnel checkout; primary runtime is older. Preserve dirty/untracked source. Never infer the deployed build from Git HEAD.
+Read the canonical [current checkpoint](/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md), then only the referenced evidence needed for the task. Current runtime and canonical coordination are both in `/Users/ninja/Fun/waddle-wars` on `main`. Analytics drafts are parked on `codex/parked-analytics-20261030`. Preserve dirty/untracked source. Never infer the deployed build from Git HEAD.
 
 ## Working and communication
 
@@ -30,3 +30,7 @@ Read the canonical [current checkpoint](/Users/ninja/Fun/waddle-wars/docs/ACTIVE
 The linked policy is binding reference, not retired guidance. Read relevant sections before the operation when the summary above is insufficient. New owner instructions take precedence. Historical cleanup text must be interpreted with the later owner updates preserved there.
 
 [Full project policy](/Users/ninja/Fun/waddle-wars/docs/coordination-history/primary-agent-policy-20261026.md)
+
+## Checkout lifecycle — owner approved October30
+
+Use main as the authoritative checkout. Chats are roles, not permanent worktrees. Coordinator owns integration and serialized build/archive operations; one writer per file. Use temporary worktrees only for overlapping edits, naming owner, files and integration target. Integrate, validate, preserve required evidence, then remove the worktree. Never build from parked analytics by default. Retain original source preservation refs; no duplicate state ledger.

@@ -1,0 +1,9 @@
+{
+  "version": "1.1.0",
+  "build_number": 51,
+  "artifact_environment": "production",
+  "google_internal_notes_en_us": "Production-bound candidate for promotion. Enter your tester code in Settings > Account > Test Access before playing: test scores then use isolated test rankings. Without a code, completed Waddle Runs post to public rankings. Daily Trail is unranked. Test and public records stay separate. No purchases enabled.",
+  "apple_what_to_test_en_us": "This is the production-configured build we intend to promote unchanged. Before a test run, enter your time-limited tester code in Settings > Account > Test Access. Confirm the screen says test rankings are active, then complete a Waddle Run. Your generated guest name and score should appear on the test board. Leave Test Mode to return to public rankings. Without a code, completed Waddle Runs post to public rankings; do not make test runs before activation. Daily Trail remains unranked. Existing progress stays on device. No purchases enabled.",
+  "tester_code_delivery": "Owner-only local file; never include code in store notes or artifact",
+  "public_release_action": "none"
+}

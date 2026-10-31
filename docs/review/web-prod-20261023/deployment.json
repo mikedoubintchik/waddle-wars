@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "web_production_deployed_and_verified",
+  "completed_at": "2026-10-23T20:36:00.452567+00:00",
+  "progress": {
+    "complete": 4,
+    "total": 4,
+    "percent": 100,
+    "milestones": [
+      "source/local gates",
+      "production package",
+      "immutable upload and ordinary browser smoke",
+      "root promotion and public/browser identity"
+    ]
+  },
+  "authorization": "Direct owner: ok, deploy to web prod so I can test",
+  "url": "https://play.waddlewars.io/",
+  "build_id": "web-20261023-91a893e46aea",
+  "source_fingerprint": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "pck_sha256": "e5decd03631d4c82cc2d68a0b49330dd29163408ba66cdb3c5a3f5a56939ee73",
+  "root_sha256": "51539b7bfa8d6a80b3db4912f32dfe9b07e80568fdfcb05b50bc29333175c88c",
+  "local_validation": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/local-validation.json",
+    "sha256": "c09ef7c297a61ab9b9c256b9c996eb5150681d36dbbac94cf1467b6ced13f88d"
+  },
+  "game_coverage": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/game-coverage.json",
+    "sha256": "f4bc58b6cb1923225074301224b7e350b31995de958e59b7a9325e21469bf719"
+  },
+  "asset_registration": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/art-registration.json",
+    "sha256": "4c094a941798d7744df8b0e797bf0c711c775d2f8bd54713cd5e0680134ee2db"
+  },
+  "warm_export_review": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/warm-export-review.json",
+    "sha256": "6f248941e54f99538c96402867a9f3d6912964c314f2e24e9553be4a8963322e"
+  },
+  "stage": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/deployment/verified.json",
+    "sha256": "235130411fb909a91bee4e0c02858779c2fcdae9f33e4282783d0317e66f4b74"
+  },
+  "staged_browser": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/browser-staged.json",
+    "sha256": "4fb96f4ea2af2f07815edb410ec1753e0fa185587ab2b487c988cbb60ded32c7"
+  },
+  "promotion": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/deployment/promoted.json",
+    "sha256": "1ddacf84589dc8318c702cb609c921764bc3f94b87e4f342478e8b2ab5fdcbd1"
+  },
+  "public_readback": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/public-readback.json",
+    "sha256": "73bd3105a9a96e8d436ab07bbbc623295d69107ede20c962bfcfc339a16f4c8c"
+  },
+  "live_browser": {
+    "tab": "356890635",
+    "observed_build": "web-20261023-91a893e46aea",
+    "observed_base": "/releases/web-20261023-91a893e46aea/",
+    "normal_menu_rendered": true,
+    "screenshot": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/web-prod-20261023/live/production-menu.jpg",
+      "sha256": "63f7de7b13a2972e6cbe34ddc776471f0fd8029d016ca3c2234cd2f2e43d8680"
+    },
+    "tab_retained_as_deliverable": true
+  },
+  "rollback": {
+    "previous_build": "web-20261022-e946aae7bfbc",
+    "root": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/deployment/root-before-switch.html",
+      "sha256": "bd65eed8212181b0766038bd47d9a1331da0301905dc57c1c000cd077a81e313"
+    },
+    "previous_versioned_objects_retained": true
+  },
+  "changes_this_turn": "Two titleprovenance registrations and sidecars; no artpixels/gameplay/UI edits. ProductionderivedBUILD_ID only.",
+  "visuals": {
+    "accepted_catalogue_reused": 134,
+    "supplemental_reused": 18,
+    "new_gallery_captures": 0,
+    "new_ordinary_browser_smoke_screenshots": 3,
+    "metadata_bridge_gallery": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/web-prod-20261023/metadata/gallery/manifest.json",
+      "sha256": "21e91851c9c55ac5df11253c0798bd1567d0b58828c62a790562e31de736c5bf"
+    }
+  },
+  "limits": [
+    "Desktop ordinarybrowser smoke; not physicaldevice/billing/audio acceptance.",
+    "Prior Dusk diagnostic remains incomplete; no newperformanceclaim.",
+    "Preexisting devClerk/cloudsync limitations unchanged."
+  ],
+  "cleanup": {
+    "free_bytes": 19487686656,
+    "native_temp_project_removed_by_harness": true,
+    "owned_engine_server_sessions_running": false,
+    "staged_runtime_stopped_before_live_navigation": true,
+    "browser": "Finalproductionmenu retained for owner testing; no QAserver.",
+    "source_logs_media_artifacts_retained": true,
+    "broad_cleanup": "Skipped above15GB perdirectownerinstructions; no archive/CURRENT mutation."
+  },
+  "scope": "Webproductiononly; no Worker/backenddeploy, Gitpush/PR/remoteCI, Android/iOS/store, paid/privacy/reviewqueue change. Applemonitor untouched."
+}

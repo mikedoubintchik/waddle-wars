@@ -35,7 +35,7 @@ func _ready() -> void:
 		viewport.add_child(board)
 		board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		await settle()
-		check(board._post_button == null and not board._post_status.visible, "guest sees no score-post action")
+		check(board._post_button == null and board._post_status.visible and board._post_status.text.contains("automatically"), "guest sees automatic posting notice without manual score-post action")
 		board._post_local_best()
 		check(board.requests.is_empty(), "guest cannot post historical score implicitly")
 		LeaderboardClient.signed_in = true

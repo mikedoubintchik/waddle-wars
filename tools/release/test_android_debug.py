@@ -107,6 +107,9 @@ window/handheld/orientation=6
                    ("version", "sha256", "source_commit", "billing_library")}).encode())
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
+        # Keep the synthetic signing fixture independent of real art data;
+        # test_native_release exercises the actual strict scope validator.
+        self.stack.enter_context(patch.object(native, "release_art_exclusion_paths", return_value=()))
         for module in (debug, integration, native):
             self.stack.enter_context(patch.object(module, "ROOT", self.source))
         self.stack.enter_context(patch.object(native, "read_config", return_value=self.config))

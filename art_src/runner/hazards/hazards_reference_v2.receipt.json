@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "reference_role": "New three-object production design reference; style input is existing approved runner_course_reference_v1.png. Not a game screenshot.",
+  "sha256": "4e9554d59ca31775df2cf6a382d43e0c53737c15e730ac41e1f40812d1657611",
+  "objects": [
+    "large stepped snow-crowned cyan iceberg obstacle",
+    "distinct low jumpable iceberg ridge",
+    "rounded gray-blue harbor seal with cream muzzle/belly and visible flippers"
+  ],
+  "implementation_contract": "Real opaque cached 3D geometry; preserve gameplay colliders, movement and RNG. Compare same angle/scale and full-game desktop/phone context; disclose material/lighting differences.",
+  "prompt": "Create a production art reference sheet for Waddle Wars, matching the existing bright polished whimsical 3D Arctic expedition style: rich cyan-blue ice, white snow, readable rounded sculpted forms, navy shadows, warm sunlight. Three isolated full objects across a wide pale-blue sheet, common baseline, no UI or text. Large2.3x2x1.5 lane blocker with asymmetric cyan fracture planes and thick soft snow crown. Small1x0.8x1.15 jumpable ridge with distinct uneven peaks, same material. Gray-blue harbor seal sliding belly-down, head left, split rear flippers right, glossy dark eyes with catchlights, rounded muzzle/whisker dots, creamy belly, swept front flippers, no orange stripe/clothes. Same elevated three-quarter near-orthographic20degree view; readable gameplay silhouettes; avoid noisy tiny facets.",
+  "production_derivative": {
+    "path": "assets/art/runner/hazards/hazards_reference_atlas_v2.png",
+    "sha256": "357475949e8e2f8691d53ab50147a28b7e853d6db51c0cdd67b34f3cb9adf68e",
+    "method": "built-in image_gen edit; true-alpha background removal",
+    "generated_original": "/Users/ninja/.codex/generated_images/01a15589-e26c-72e3-b957-36a1a08d3772/exec-3f5643a9-0e1f-4a91-b27a-df083a1de2aa.png",
+    "prompt": "Remove only blue background and ground shadows; preserve three subjects appearance, colors, detail, orientation, proportions and side-by-side arrangement; true alpha; no redesign, labels or new subjects."
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "schema": "waddle-wars.reference-worker.v1",
+  "reservation": "WW-REPEAT-REFERENCES r1",
+  "tool": "built-in image_gen",
+  "status": "complete_with_documented_reference_deviations",
+  "created_utc": "2026-10-20T14:20:26.660013+00:00",
+  "assets": [
+    {
+      "id": "desktop_controls_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_controls_reference_v1.prompt.txt",
+      "prompt_sha256": "df5070a779935418dedb160c512c976c2ee4ddd8d30351a9c9e96b5484d5fcf2",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/controls.jpg",
+          "sha256": "2aeac8f584dea337bd854e8dc36d9e74e26295c0846bf6c4ecc8ab48d25f9635",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_controls_reference_v3.png",
+          "sha256": "5334637a7ec1c2edab859791f0801d25f83f8134527be57a811203819c266cb4",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-88b3121f-91f9-428a-8c3f-55a303e151fd.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_controls_reference_v1.png",
+      "output_sha256": "bfe25b26e1e0b92121b6149a4e2893bb53d8bce8d6db4e5a92368cb4c4f147bb",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "inspection_notes": [
+        "All five rows and required labels legible; optical inset improved.",
+        "Back to Settings duplicates top-left back navigation as requested; final runtime responsive fit remains untested."
+      ],
+      "visual_acceptance": false
+    },
+    {
+      "id": "phone_missions_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_missions_reference_v1.prompt.txt",
+      "prompt_sha256": "811f6d2f97cbaee4b4a11e5adbd9bbbbba816632a0fb8266dc3e2715cba5c60a",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/missions.jpg",
+          "sha256": "11b82d98edbfabc53b08493a2a4a3ce77e0f7c425905c9decd5df51c59d904a7",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+          "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-82e8e83d-f29f-46b4-946e-0c97d11ab138.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_missions_reference_v1.png",
+      "output_sha256": "e75457cb7a32654947a775b60926e191e93af34dfefa8f46d20c16a3220c2cdb",
+      "dimensions": [
+        851,
+        1847
+      ],
+      "inspection_notes": [
+        "Correct starter targets, progress, reward and Run Now.",
+        "Generated map/hero uses about half screen, exceeding requested 38 percent; shrink art in implementation.",
+        "Carry-over caption sits over snow and is approximately 12 px at 430 px display width; use quiet ivory and at least 16 px in implementation."
+      ],
+      "visual_acceptance": false
+    },
+    {
+      "id": "desktop_tutorial_start_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.prompt.txt",
+      "prompt_sha256": "d031eaec39eaa85a00564e2068fe28feef21f311f02a675c21bfb54c24f3ad0e",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/guidance-originals/desktop/runner_guidance_jump.jpg",
+          "sha256": "407f9a2a71564ee2e9842aa757ed8bbcf4e4fbe7d36e21e9b8df765e2f553440",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_start_reference_v1.png",
+          "sha256": "e443862b6b9dc3ffc922e378115158dc0775ee6491bf08432324fba4fa319cab",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_tutorial_reference_v3.png",
+          "sha256": "1b9da29cb7d4b7a22300d3b0288c0ee3325cc9c53dcc5f9fe20e2bf040b10ac1",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-1917dd07-faf4-4560-8576-c0da17be6fe1.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_tutorial_start_reference_v1.png",
+      "output_sha256": "d0437543046dad7d4994307d3aabb330c0da335b7e8b4d0b2e1f77f3f1c80370",
+      "inspection_notes": [
+        "Correct starter goals, strong ivory subtitle plaque, separate tutorial and avalanche panels.",
+        "Generation uses coral GO! rather than requested navy; use navy for stronger contrast in implementation.",
+        "Generation omits OR Space keycap; preserve both keyboard alternatives in implementation.",
+        "Still image does not validate motion, timing, or dynamic occlusion."
+      ],
+      "visual_acceptance": false,
+      "dimensions": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "desktop_results_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.prompt.txt",
+      "prompt_sha256": "a1ead723f37afd763f0a18caeac06c604c78a2be55252f1c00aa990cd2fb048d",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/results_completed.jpg",
+          "sha256": "fe4b39ac7b325ca211fb03cd0d5c247ef066ef7a47d0585cf787369af717206b",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/phone_results_reference_v1.png",
+          "sha256": "3940a12aefe225a08ed665172febf1633999f98e581ebd53f4d02d2d088450eb",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-640fca2d-5037-4fe4-9684-06cc9977773b.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/desktop_results_reference_v1.png",
+      "output_sha256": "93883a1ba367609209713a773c444cacf4718081bc8ae0a0382e4113588bbd3e",
+      "inspection_notes": [
+        "Requested text present and legible.",
+        "Banked 12 fish clearly separated from future 25 fish plus 120 XP reward.",
+        "Run Again dominates Base Camp; no observed text/rim collision."
+      ],
+      "visual_acceptance": false,
+      "dimensions": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "wardrobe_desktop_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.prompt.txt",
+      "prompt_sha256": "e2dfa6ed6caf2bb1666e3b60ab54863662044a5e1e1f889764fff972d521df76",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/equipment_hat_headset.jpg",
+          "sha256": "fb187776221c945c4072421300333626ce4e0b0fd131e08cc0122895a71db371",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/menu/penguins_v1.png",
+          "sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-23faa6b7-22ca-45ea-a72e-d090377b5357.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/wardrobe_desktop_reference_v1.png",
+      "output_sha256": "46c6d3a025e59f8742b595b8903ba7272134b391b303031ca4f08e442d2e3055",
+      "inspection_notes": [
+        "Full item names visible without ellipsis; longer names wrap onto two lines.",
+        "Generated character accessories and card art are conceptual; retain actual runtime cosmetics and costs.",
+        "Labels use comfortable inset; no observed text/rim collision."
+      ],
+      "visual_acceptance": false,
+      "dimensions": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "shop_desktop_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_desktop_reference_v1.prompt.txt",
+      "prompt_sha256": "ff840286ec3fa776e7fc43807242048b6d31aafbdb8e9d6cef0d861e53d40c27",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/desktop/cosmetic_shop.jpg",
+          "sha256": "4fe5aa7a62fc8964994a364ae9a5e218c4d85622a80fa422c17dc6434962718c",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/menu/reference_iteration_v3/shop_portrait_v3.png",
+          "sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-9bda1009-26ad-4a00-9b85-7b086784cf36.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_desktop_reference_v1.png",
+      "output_sha256": "dc20a0d97134e5aa66de02b2683e8fec13fb220c42ed64ccf6b9707637b172bd",
+      "inspection_notes": [
+        "Full bundle names use two lines, item names legible, restore status rests on quiet ivory.",
+        "Generated concept omits existing desktop back/currency header; retain runtime navigation and balance affordances.",
+        "Caption is split into individual labels rather than one dot-separated line; all three item names present.",
+        "Existing fish-price fixture only; no paid or Founder strategy."
+      ],
+      "visual_acceptance": false,
+      "dimensions": [
+        1586,
+        992
+      ]
+    },
+    {
+      "id": "shop_phone_reference_v1",
+      "prompt_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_phone_reference_v1.prompt.txt",
+      "prompt_sha256": "65f5eaff7043b9b43e5d6cdcbae0e35cfaa2dd8eb26ac4c95f6c463902fb2059",
+      "sources": [
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/navigation-fish-20261019/originals/mobile/cosmetic_shop.jpg",
+          "sha256": "f33357cda7068f2c09cf04b7c4113663f8fde4b8411d6e03ff8c63f163dddfd3",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        },
+        {
+          "file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/menu/reference_iteration_v3/shop_portrait_v3.png",
+          "sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+          "role": "reference image: existing actual state or approved style direction; not exact pixel preservation"
+        }
+      ],
+      "status": "generated_inspected_reference_only",
+      "generated_source": "/Users/ninja/.codex/generated_images/01a155be-d3b7-79e2-8eed-3a4e780d83c0/exec-96de69e9-6e20-47dc-b12d-39d4f77be1e9.png",
+      "output_file": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/art_src/ui/repeat_play/shop_phone_reference_v1.png",
+      "output_sha256": "5bb69b725afe5ccd7eab028138504fa4ff5f198b6cfa046b0c55bff3008856f8",
+      "inspection_notes": [
+        "Full bundle names are legible on two lines; restore status has quiet ivory background and distinct actions.",
+        "Hero uses about 40 percent rather than requested maximum 35 percent; reduce hero and remove duplicate detail penguin before shrinking text.",
+        "Smallest item captions are approximately 14 px at 430 px display width; raise to at least 16 px during implementation.",
+        "Existing fish-price fixture only; no paid or Founder strategy."
+      ],
+      "visual_acceptance": false,
+      "dimensions": [
+        852,
+        1846
+      ]
+    }
+  ],
+  "acceptance": "Reference concepts only; no automatic visual or runtime acceptance.",
+  "completed_utc": "2026-10-20T14:30:39.764635+00:00",
+  "asset_count": 7,
+  "generation_count": 7,
+  "verification": {
+    "prompt_source_output_hashes": "pass",
+    "copied_bytes_match_generated_originals": true,
+    "all_outputs_opened_for_visual_inspection": true,
+    "runtime_or_browser_validation": "not performed; outside scope",
+    "visual_acceptance": false
+  },
+  "coverage": {
+    "new_families": [
+      "desktop controls",
+      "desktop tutorial and start coexistence",
+      "desktop results and replay",
+      "phone missions starter board",
+      "desktop wardrobe long labels",
+      "desktop cosmetic shop fixture",
+      "phone cosmetic shop fixture"
+    ],
+    "root_supplied_families": [
+      "phone tutorial",
+      "phone controls",
+      "phone start",
+      "phone results"
+    ],
+    "unaffected_families": "Retain existing gallery references; not regenerated.",
+    "omissions": [
+      "No alternate breakpoint or localization variants.",
+      "No separate countdown numeral state: shared start plaque layout only; timing and motion must be checked in runtime.",
+      "No paid purchase, Founder, authentication success, or restore result state; those strategies remain deferred."
+    ]
+  }
+}

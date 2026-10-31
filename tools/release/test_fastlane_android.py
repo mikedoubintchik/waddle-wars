@@ -120,11 +120,42 @@ class FastlaneAndroidTests(unittest.TestCase):
             "--jdk", self.options["jdk"], "--bundletool", self.options["bundletool"],
             "--godot", self.options["godot"], "--android-sdk", self.options["android_sdk"],
             "--python", self.options["python"], "--version", "1.2.3", "--build-number", "17",
+            "--leaderboard-environment", "staging",
         ]
         self.assertEqual(result["calls"], [expected])
         self.assertNotIn("setup", expected)
         self.assertFalse(self.candidate.exists())
         self.assertFalse(self.candidate.with_name(self.candidate.name + "-signing-launch.json").exists())
+
+    def test_explicit_production_channel_forwarded_through_native_build_and_prepare_lanes(self):
+        built = self.evaluate({**self.options, "leaderboard_environment":"production"})
+        self.assertNotIn("error", built)
+        call = built["calls"][0]
+        self.assertEqual(call[call.index("--leaderboard-environment") + 1], "production")
+        for platform in ("android", "ios"):
+            options = {"destination": str(self.candidate), "version":"1.1.0", "build_number":"51",
+                       "leaderboard_environment":"production", "team_id":"ABCDE12345"}
+            prepared = self.evaluate(options, platform=platform, lane="prepare")
+            self.assertNotIn("error", prepared)
+            call = prepared["calls"][0]
+            self.assertEqual(call[call.index("--leaderboard-environment") + 1], "production")
+        self.candidate.mkdir()
+        (self.candidate / "receipt.json").write_text(json.dumps({"platform":"ios"}))
+        ios = self.evaluate({"candidate":str(self.candidate), "leaderboard_environment":"production"}, platform="ios")
+        self.assertNotIn("error", ios)
+        call = ios["calls"][0]
+        self.assertEqual(call[call.index("--leaderboard-environment") + 1], "production")
+
+    def test_invalid_environment_rejected_without_echo_or_helper_invocation(self):
+        for value in ("preview", "production; SYNTHETIC_SECRET_VALUE", "SYNTHETIC_SECRET_VALUE"):
+            rejected = self.reject({**self.options, "leaderboard_environment":value}, "staging or production")
+            self.assertNotIn("SYNTHETIC_SECRET_VALUE", json.dumps(rejected))
+            for platform in ("android", "ios"):
+                result = self.evaluate({"destination":str(self.candidate), "version":"1.1.0", "build_number":"51",
+                                        "leaderboard_environment":value, "team_id":"ABCDE12345"}, platform=platform, lane="prepare")
+                self.assertFalse(result["calls"])
+                self.assertIn("staging or production", result["error"]["message"])
+                self.assertNotIn("SYNTHETIC_SECRET_VALUE", json.dumps(result))
 
     def test_every_tool_and_version_option_is_explicit(self) -> None:
         for name in self.options:
@@ -227,7 +258,8 @@ class FastlaneAndroidTests(unittest.TestCase):
         self.assertNotIn("error", result)
         self.assertEqual(result["calls"], [["python3", str(ROOT / "tools/release/native_release.py"),
                                            "prepare", "android", str(self.candidate), "--version", "1.2.3",
-                                           "--build-number", "17", "--templates", options["templates"]]])
+                                           "--build-number", "17", "--leaderboard-environment", "staging",
+                                           "--templates", options["templates"]]])
         self.assertFalse(self.candidate.exists())
 
     def test_ios_prepare_and_build_keep_existing_helpers(self) -> None:
@@ -241,6 +273,7 @@ class FastlaneAndroidTests(unittest.TestCase):
         built = self.evaluate({"candidate": str(self.candidate), "godot": self.options["godot"]}, platform="ios")
         self.assertNotIn("error", built)
         self.assertEqual(built["calls"], [["python3", str(ROOT / "tools/release/build_native.py"), str(self.candidate),
+                                         "--leaderboard-environment", "staging",
                                          "--godot", self.options["godot"]]])
 
     def test_existing_android_and_ios_verification_helpers_are_preserved(self) -> None:

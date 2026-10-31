@@ -566,6 +566,8 @@ function testForwardOnlyDownloadBar(scripts) {
     disconnect() { this.disconnected = true; }
   };
   let cleared = false;
+  let loaderFailures = 0;
+  world.window.WaddleAnalytics = { loaderFailure: () => { loaderFailures++; } };
   let deadline;
   world.window.setTimeout = callback => { deadline = callback; return 1; };
   world.window.clearTimeout = id => { cleared = id === 1; };
@@ -606,6 +608,7 @@ function testForwardOnlyDownloadBar(scripts) {
   notice.style.display = 'block'; observers[0].callback();
   check('startup_cover_reveals_native_error', layer.parentNode === null &&
     observers[0].disconnected && cleared);
+  check('startup_cover_reports_handled_loader_failure', loaderFailures === 1);
   const ready = makeWorld(DEVICES.find(device => device.name === 'iphone_14_pro'));
   const readyStatus = makeElement('div'); readyStatus.id = 'status';
   const readyBar = makeElement('progress'); readyBar.id = 'status-progress';

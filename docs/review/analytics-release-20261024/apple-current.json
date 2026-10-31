@@ -1,0 +1,21 @@
+{
+  "observed": "2026-10-24",
+  "app_id": "6818416048",
+  "authenticated": true,
+  "published_existing": [
+    "Email Address",
+    "Gameplay Content",
+    "Coarse Location",
+    "Name",
+    "Customer Support",
+    "Photos or Videos",
+    "User ID",
+    "Product Interaction"
+  ],
+  "existing_purpose": "App Functionality",
+  "existing_linked": true,
+  "policy_url": "https://waddlewars.io/native/privacy.html",
+  "choices_url": "https://waddlewars.io/native/delete-data.html",
+  "changes_applied": false,
+  "next": "Preserve existing entries; add reviewed analytics delta after notice/native artifact gates."
+}

@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-23T23:55:22.179252+00:00",
+  "scope": "final analytics verification",
+  "engines": "No owned native process; game navigated to blank and QA tab closed",
+  "servers": "Owned QA54636 and static54637 stopped",
+  "watcher": "Owned20310 watcher stopped after capture",
+  "emulation": "Cleared metrics and touch overrides before tab close",
+  "evidence": "All134accepted originals, supplemental screenshots, rejected originals, source snapshots and logs retained",
+  "free_bytes": 12776402944
+}

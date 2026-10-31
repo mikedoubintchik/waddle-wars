@@ -1,0 +1,37 @@
+{
+  "status": "verified",
+  "build_id": "web-20261024-55941c393525",
+  "files": [
+    {
+      "key": "analytics.js",
+      "sha256": "b9280ecacd497a063a577d2fd0b86456cce19da1699d8698e321d4e2dfc31f85",
+      "r2_verified": true,
+      "public_verified": true
+    },
+    {
+      "key": "oauth-home.html",
+      "sha256": "e86da27803bd5fa9cfa0f52075695d908ad88f8177445e9a05382551de6d6c1f",
+      "r2_verified": true,
+      "public_verified": true
+    },
+    {
+      "key": "oauth-privacy.html",
+      "sha256": "d043811ab05ec84b49866734cd4cd7f48bdf93b5951ebd8d965a6d7a45d6e411",
+      "r2_verified": true,
+      "public_verified": true
+    },
+    {
+      "key": "native/privacy.html",
+      "sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2",
+      "r2_verified": true,
+      "public_verified": true
+    },
+    {
+      "key": "native/delete-data.html",
+      "sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9",
+      "r2_verified": true,
+      "public_verified": true
+    }
+  ],
+  "utc": "2026-10-24T23:44:35.319403+00:00"
+}

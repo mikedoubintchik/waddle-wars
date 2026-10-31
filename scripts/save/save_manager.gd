@@ -69,6 +69,8 @@ static func default_save() -> Dictionary:
 			"endless_best_distance": 0.0,
 		},
 		"tutorial_complete": false,
+		"runner_guidance": {"started": false, "step": 0, "skipped": false},
+		"runner_daily_records": {},
 		"best_times": {},
 		"endless_high_score": 0,
 		# Daily challenge: the UTC day number last completed, that run's time,
@@ -145,7 +147,9 @@ func adopt_cloud_save(cloud_data: Dictionary) -> void:
 	# ownership. Older cloud saves may contain another account's cached grants.
 	# Ignore that field and preserve only this device's existing verified cache.
 	var local_commerce: Variant = data.get("commerce")
+	var local_guidance: Variant = data.get("runner_guidance")
 	data = _merge_defaults(default_save(), cloud_progress_snapshot(cloud_data))
+	data["runner_guidance"] = Reconciler.merge_runner_guidance(local_guidance, data.get("runner_guidance"))
 	if local_commerce is Dictionary:
 		data["commerce"] = local_commerce.duplicate(true)
 	data["version"] = GameConfig.SAVE_VERSION
@@ -662,7 +666,11 @@ func _merge_defaults(defaults: Dictionary, loaded: Dictionary) -> Dictionary:
 	for key: Variant in loaded.keys():
 		var value: Variant = loaded[key]
 		var default_value: Variant = result.get(key)
-		if default_value is Dictionary and value is Dictionary:
+		if key == "runner_guidance" and defaults.has("runner_guidance"):
+			# Sanitize before the generic float-to-int migration, which cannot
+			# safely convert nonfinite or unbounded hand-edited step values.
+			result[key] = Reconciler.normalize_runner_guidance(value)
+		elif default_value is Dictionary and value is Dictionary:
 			result[key] = _merge_defaults(default_value, value)
 		elif default_value is int and value is float:
 			# JSON parses every number as float; restore the int default's type.

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "kind": "Independent code-native HUD schematic design reference on plain icy-blue background; not a game capture",
+  "limitations": "Schematic layout and component targets; blank backdrop deliberately makes no gameplay-world claim. No Across runs label or heart indicators. Actual Godot/browser comparison remains separate.",
+  "inputs": {
+    "surfaces": {
+      "path": "assets/art/ui/runner/inrun_v5/hud_reference_surfaces_v1.webp",
+      "sha256": "14e29fa780d549d8226845ad40ce6d93dbf6092738a626de281d1297717ab62c"
+    },
+    "icons": {
+      "path": "assets/art/ui/runner/inrun_v5/hud_reference_icons_v1.webp",
+      "sha256": "40c2d6adc1a91ff1f7c58e9570483525c91bce72708f9ff9bf639b31bee6889e"
+    },
+    "display_font": {
+      "path": "assets/fonts/LilitaOne-Regular.ttf",
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59"
+    },
+    "renderer": {
+      "path": "scripts/ui/runner_hud_surface.gd",
+      "sha256": "45b635cedf77d0d08a003d734c8e8f6f3b69e8c86a3f1af7ade95c4af848a4a5"
+    }
+  },
+  "regions": {
+    "card": [
+      69,
+      74,
+      515,
+      447
+    ],
+    "gauge": [
+      696,
+      190,
+      857,
+      247
+    ],
+    "powerup": [
+      1767,
+      204,
+      247,
+      237
+    ],
+    "chip": [
+      97,
+      567,
+      463,
+      117
+    ]
+  },
+  "icon_regions": {
+    "pause": [
+      633,
+      607,
+      272,
+      300
+    ],
+    "fish": [
+      1048,
+      612,
+      450,
+      311
+    ]
+  },
+  "rows": [
+    [
+      "Run 600 m",
+      "60 / 600",
+      0.1
+    ],
+    [
+      "80 fish total",
+      "9 / 80",
+      0.1125
+    ],
+    [
+      "Jump over 15 obstacles",
+      "0 / 15",
+      0
+    ]
+  ],
+  "views": {
+    "desktop": {
+      "size": [
+        1600,
+        900
+      ],
+      "scale": 0.7,
+      "challenges": [
+        32,
+        40,
+        410,
+        313
+      ],
+      "score": [
+        560,
+        30,
+        1030,
+        131
+      ],
+      "fish": [
+        666,
+        141,
+        760,
+        185
+      ],
+      "multiplier": [
+        770,
+        141,
+        845,
+        185
+      ],
+      "pause": [
+        1490,
+        30,
+        1570,
+        107
+      ],
+      "avalanche": [
+        530,
+        784,
+        1070,
+        870
+      ],
+      "challenge_metrics": {
+        "pad": 32,
+        "heading": 36,
+        "heading_line": 44,
+        "heading_gap": 8,
+        "title": 22,
+        "count": 20,
+        "line": 28,
+        "gap": 8,
+        "bar_gap": 1,
+        "bar_height": 12,
+        "row_gap": 16,
+        "bottom": 20
+      }
+    },
+    "mobile": {
+      "size": [
+        941,
+        1672
+      ],
+      "scale": 0.85,
+      "challenges": [
+        28,
+        280,
+        154,
+        498
+      ],
+      "score": [
+        130,
+        28,
+        810,
+        151
+      ],
+      "fish": [
+        330,
+        164,
+        446,
+        218
+      ],
+      "multiplier": [
+        460,
+        164,
+        550,
+        218
+      ],
+      "pause": [
+        820,
+        35,
+        913,
+        128
+      ],
+      "avalanche": [
+        130,
+        1534,
+        810,
+        1642
+      ],
+      "challenge_metrics": {
+        "pad": 14,
+        "heading": 16,
+        "heading_line": 20,
+        "heading_gap": 7,
+        "title": 14,
+        "count": 14,
+        "line": 18,
+        "gap": 4,
+        "bar_gap": 1,
+        "bar_height": 5,
+        "row_gap": 10,
+        "bottom": 10
+      }
+    }
+  },
+  "design_rules": {
+    "heading": "LilitaOne navy #112b4d;44 design px; top inset40 design px",
+    "row_layout": "label left, count right; compact progress directly beneath;3 persistent rows",
+    "danger": "AVALANCHE DANGER fills as avalanche closes: teal SAFE, amber CLOSING, red CRITICAL; full means caught. No numeric gap or redundant hearts."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "state": "completed_temporary_upload_capabilities_retired",
+  "removed": [
+    {
+      "asset_id": "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+      "bytes": 1066
+    },
+    {
+      "asset_id": "c0c00019-668c-85b0-8004-094589fcc871",
+      "bytes": 1071
+    },
+    {
+      "asset_id": "87800019-668c-85b0-802d-0c9de1b1003c",
+      "bytes": 1070
+    },
+    {
+      "asset_id": "e8800019-668c-85b0-8012-34888614d008",
+      "bytes": 1065
+    },
+    {
+      "asset_id": "66c00019-668c-85b0-8030-6c843d858619",
+      "bytes": 1070
+    },
+    {
+      "asset_id": "ea800019-668c-85b0-8014-2f446885c0d4",
+      "bytes": 1069
+    },
+    {
+      "asset_id": "93400019-668c-85b0-8007-c67bc83cd667",
+      "bytes": 1070
+    },
+    {
+      "asset_id": "c7000019-668c-85b0-8018-062c7a292079",
+      "bytes": 1075
+    },
+    {
+      "asset_id": "9e800019-668c-85b0-8013-4d537c43121e",
+      "bytes": 1074
+    },
+    {
+      "asset_id": "f8000019-668c-85b0-8030-77912c7304c8",
+      "bytes": 1797
+    },
+    {
+      "asset_id": "d8c00019-668c-85b0-8019-834988754ccb",
+      "bytes": 1075
+    },
+    {
+      "asset_id": "46000019-668c-85b0-8001-5e643fa842fc",
+      "bytes": 1074
+    },
+    {
+      "asset_id": "63800019-668c-85b0-8010-cfd6694165f4",
+      "bytes": 1070
+    },
+    {
+      "asset_id": "78000019-668c-85b0-8006-d326c1ee0349",
+      "bytes": 1069
+    },
+    {
+      "asset_id": "74c00019-668c-85b0-8009-4e0a71d4251b",
+      "bytes": 1074
+    },
+    {
+      "asset_id": "c5000019-668c-85b0-802a-997e970a249a",
+      "bytes": 1074
+    },
+    {
+      "asset_id": "e3c00019-668c-85b0-8112-bdac12650a1b",
+      "bytes": 5458
+    }
+  ],
+  "secret_values_logged": false,
+  "actual_available_gain_bytes": 12288,
+  "free_after_bytes": 12910964736
+}

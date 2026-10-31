@@ -10,6 +10,29 @@ const FADE_TIME: float = 0.35
 ## need more than thirty seconds for *advancing* shader/geometry warmup.
 const WARMUP_TIMEOUT_MSEC: int = 30000
 const WARMUP_MAX_TOTAL_MSEC: int = 120000
+## Browser visibility events keep time even when engine frame callbacks stop.
+## Blur alone does not suspend rendering and must not disable stall recovery.
+const BROWSER_LOADING_CLOCK_JS := """
+(function () {
+  if (window.WaddleLoadingClock) return;
+  var hiddenTotal = 0;
+  var hiddenSince = document.hidden ? performance.now() : null;
+  document.addEventListener('visibilitychange', function () {
+    var now = performance.now();
+    if (document.hidden) {
+      if (hiddenSince === null) hiddenSince = now;
+    } else if (hiddenSince !== null) {
+      hiddenTotal += Math.max(0, now - hiddenSince);
+      hiddenSince = null;
+    }
+  });
+  window.WaddleLoadingClock = {
+    hiddenMillis: function () {
+      return hiddenTotal + (hiddenSince === null ? 0 : Math.max(0, performance.now() - hiddenSince));
+    }
+  };
+})();
+"""
 const LOADING_MESSAGES: PackedStringArray = [
 	"Packing extra fish…",
 	"Checking the penguin map…",
@@ -48,6 +71,8 @@ var _transition_tween: Tween
 var _loading_deadline_msec: int = -1
 var _loading_started_msec: int = -1
 var _loading_work_signature: String = ""
+var _native_loading_paused_msec: int = 0
+var _native_loading_pause_started_msec: int = -1
 var _scene_swapped: bool = false
 var _recovery_active: bool = false
 var _recovery_back_armed: bool = false
@@ -60,6 +85,8 @@ var _perf: PerfTicker = null
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(BROWSER_LOADING_CLOCK_JS)
 	# Latch an expired deadline before the -100 warmup helpers submit another
 	# cold draw. This cannot interrupt a draw/resource call already in flight.
 	process_priority = -200
@@ -188,6 +215,13 @@ func go_to(scene_path: String) -> void:
 	_route_to(scene_path, false)
 
 
+func release_scene_destination(scene_path: String) -> String:
+	if not GameConfig.race_content_allowed() \
+			and scene_path in [Game.SCENE_RACE, Game.SCENE_MODE_SELECT, Game.SCENE_RESULTS]:
+		return Game.SCENE_MAIN_MENU
+	return scene_path
+
+
 func go_back(fallback: String = Game.SCENE_MAIN_MENU) -> void:
 	# Back cannot overtake a loading page or consume two entries from one tap.
 	if is_busy():
@@ -199,6 +233,10 @@ func go_back(fallback: String = Game.SCENE_MAIN_MENU) -> void:
 
 
 func _route_to(scene_path: String, backwards: bool) -> void:
+	var destination := release_scene_destination(scene_path)
+	if destination != scene_path:
+		scene_path = destination
+		backwards = false
 	if _busy:
 		return
 	if _presenting:
@@ -224,6 +262,7 @@ func _route_to(scene_path: String, backwards: bool) -> void:
 		_change_now(scene_path)
 		return
 	_presenting = true
+	_set_background_loading(true)
 	_start_loading_deadline()
 	_fade_rect.visible = true
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -249,6 +288,10 @@ func _is_menu_page(path: String) -> bool:
 
 
 func _begin_navigation(path: String, backwards: bool) -> void:
+	var destination := release_scene_destination(path)
+	if destination != path:
+		path = destination
+		backwards = false
 	_navigation_path = path
 	_navigation_state = {}
 	_pending_menu_history = _menu_history.duplicate(true)
@@ -413,6 +456,7 @@ func _begin_threaded_load(scene_path: String, serial: int = -1) -> void:
 	if not _transition_is_current(serial):
 		return
 	_start_loading_deadline()
+	_set_background_loading(true)
 	# Build texture-backed presentation only after the plain fade is opaque, so
 	# an early boot-skip can never stall the first visible splash frame.
 	_ensure_loading_presentation()
@@ -445,6 +489,7 @@ func _begin_threaded_load(scene_path: String, serial: int = -1) -> void:
 
 
 func _request_threaded_load(scene_path: String) -> void:
+	scene_path = release_scene_destination(scene_path)
 	# Worker-enabled builds can load resource dependencies off the main thread.
 	# No-thread web builds perform this request inline; instantiation is always
 	# main-thread work. Keep the already-presented loader until both are complete.
@@ -506,6 +551,7 @@ func _drain_abandoned_loads() -> void:
 
 
 func _change_now(scene_path: String) -> void:
+	scene_path = release_scene_destination(scene_path)
 	# A pause trigger (Escape, focus loss, controller disconnect) during the
 	# fade would leave the next scene permanently paused; force unpause here
 	# and again after the deferred swap change_scene_to_file performs.
@@ -514,18 +560,22 @@ func _change_now(scene_path: String) -> void:
 	var err := get_tree().change_scene_to_file(scene_path)
 	if err != OK:
 		push_error("SceneRouter: failed to change scene to %s (%d)" % [scene_path, err])
-		_show_loading_recovery("This route could not load. Retry or return to the menu.")
+		_show_loading_recovery("This route could not load. Retry or return to the menu.", "unknown")
 		return
 	_finish_scene_swap(scene_path)
 
 
 func _change_to_packed(packed: PackedScene, scene_path: String) -> void:
+	var destination := release_scene_destination(scene_path)
+	if destination != scene_path:
+		_change_now(destination)
+		return
 	get_tree().paused = false
 	_holds_tree_pause = false
 	var err := get_tree().change_scene_to_packed(packed)
 	if err != OK:
 		push_error("SceneRouter: failed to instantiate %s (%d)" % [scene_path, err])
-		_show_loading_recovery("This route could not load. Retry or return to the menu.")
+		_show_loading_recovery("This route could not load. Retry or return to the menu.", "unknown")
 		return
 	_finish_scene_swap(scene_path)
 
@@ -564,6 +614,11 @@ func _fade_out_when_scene_drawn() -> void:
 	if not _queued_scene_path.is_empty():
 		_restart_under_cover(_queued_scene_path)
 		return
+	# Preparation may finish hidden, but countdown/gameplay must await a real
+	# foreground presentation. Stop the timer driver before leaving cover.
+	_set_background_loading(false)
+	if not await _wait_for_foreground(serial):
+		return
 	_set_loading_stage("Expedition ready", 1.0)
 	_kill_transition_tween()
 	_transition_tween = create_tween()
@@ -582,6 +637,9 @@ func _finish_presentation(serial: int = -1) -> void:
 		return
 	if not _queued_scene_path.is_empty():
 		_restart_under_cover(_queued_scene_path)
+		return
+	# Visibility may change during the fade. Do not release gameplay hidden.
+	if not await _wait_for_foreground(serial):
 		return
 	# Tween completion only changes state; it does not prove that the final
 	# unobscured frame reached the renderer/browser. Keep gameplay gated until
@@ -604,6 +662,8 @@ func _finish_presentation(serial: int = -1) -> void:
 	if not _queued_scene_path.is_empty():
 		_restart_under_cover(_queued_scene_path)
 		return
+	if not await _wait_for_foreground(serial):
+		return
 	_loading_deadline_msec = -1
 	_loading_started_msec = -1
 	_qa_native_load_mark("presentation_complete", _active_scene_path)
@@ -613,6 +673,23 @@ func _finish_presentation(serial: int = -1) -> void:
 	_release_tree_pause()
 	_emit_lifecycle("loading_finished", {
 		"path": _active_scene_path, "serial": serial})
+
+
+func _set_background_loading(enabled: bool) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("if (window.WaddleLoadingScheduler) window.WaddleLoadingScheduler.setLoading(%s)" % ("true" if enabled else "false"))
+
+
+func _browser_is_hidden() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("document.hidden"))
+
+
+func _wait_for_foreground(serial: int) -> bool:
+	while _browser_is_hidden():
+		await get_tree().process_frame
+		if not _transition_is_current(serial):
+			return false
+	return _transition_is_current(serial)
 
 
 func _emit_lifecycle(event_name: String, fields: Dictionary = {}) -> void:
@@ -639,6 +716,29 @@ func _now_msec() -> int:
 	return Time.get_ticks_msec()
 
 
+func _suspended_loading_msec() -> int:
+	if OS.has_feature("web"):
+		var hidden: Variant = JavaScriptBridge.eval("window.WaddleLoadingClock ? window.WaddleLoadingClock.hiddenMillis() : 0")
+		return maxi(0, int(hidden)) if hidden is float or hidden is int else 0
+	var pending := maxi(0, _now_msec() - _native_loading_pause_started_msec) \
+		if _native_loading_pause_started_msec >= 0 else 0
+	return _native_loading_paused_msec + pending
+
+
+func _loading_now_msec() -> int:
+	return maxi(0, _now_msec() - _suspended_loading_msec())
+
+
+func _notification(what: int) -> void:
+	if OS.has_feature("web"):
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED and _native_loading_pause_started_msec < 0:
+		_native_loading_pause_started_msec = _now_msec()
+	elif what == NOTIFICATION_APPLICATION_RESUMED and _native_loading_pause_started_msec >= 0:
+		_native_loading_paused_msec += maxi(0, _now_msec() - _native_loading_pause_started_msec)
+		_native_loading_pause_started_msec = -1
+
+
 func _qa_native_load_mark(stage: String, scene_path: String) -> void:
 	if not OS.has_feature("android") or not (OS.is_debug_build() or bool(ProjectSettings.get_setting(
 		"application/qa/native_load_trace", false))):
@@ -649,7 +749,7 @@ func _qa_native_load_mark(stage: String, scene_path: String) -> void:
 
 func _start_loading_deadline() -> void:
 	if _loading_deadline_msec < 0:
-		_loading_started_msec = _now_msec()
+		_loading_started_msec = _loading_now_msec()
 		_loading_deadline_msec = _loading_started_msec + WARMUP_TIMEOUT_MSEC
 		_loading_work_signature = ""
 		_qa_native_load_mark("deadline_started", _active_scene_path)
@@ -660,7 +760,7 @@ func _note_loading_work(signature: String) -> void:
 		return
 	_loading_work_signature = signature
 	_loading_deadline_msec = mini(_loading_started_msec + WARMUP_MAX_TOTAL_MSEC,
-		_now_msec() + WARMUP_TIMEOUT_MSEC)
+		_loading_now_msec() + WARMUP_TIMEOUT_MSEC)
 
 
 func _refresh_loading_progress() -> void:
@@ -689,9 +789,12 @@ func _refresh_loading_progress() -> void:
 			float(completed) / float(total) if total > 0 else -1.0)
 		_note_loading_work("visual:%d:%d" % [completed, total])
 		return
-	if scene is RunnerGame and not (scene as RunnerGame).build_finished:
-		_set_loading_stage("Assembling the route…", -1.0)
-		_note_loading_work("runner_setup")
+	if scene is RunnerGame:
+		if not (scene as RunnerGame).build_finished:
+			_set_loading_stage("Assembling the route…", -1.0)
+		# The last real draw can finish _ready before this process callback.
+		# Observe its milestone before watchdog polling even when ready flipped.
+		_note_loading_work("runner_setup:%d" % (scene as RunnerGame).completed_setup_stages)
 
 
 func _find_shader_warmup(node: Node) -> ShaderWarmup:
@@ -715,18 +818,18 @@ func _find_initial_visual_warmup(node: Node) -> InitialVisualWarmup:
 
 
 func _poll_loading_watchdog(now_msec: int = -1) -> void:
-	# Draw signals can stop while process callbacks continue (occlusion/device
-	# trouble). This watchdog can latch recovery then; UI still needs a draw to
-	# become visible. It cannot interrupt blocked synchronous resource work.
+	# Visible stalls still recover, including stopped draws. Browser-hidden and
+	# native-background time is excluded even across gaps in process callbacks.
+	# This cannot interrupt blocked synchronous resource work.
 	if not _presenting or _recovery_active or _loading_deadline_msec < 0:
 		return
 	if now_msec < 0:
-		now_msec = _now_msec()
+		now_msec = _loading_now_msec()
 	if now_msec >= _loading_deadline_msec:
-		_show_loading_recovery()
+		_show_loading_recovery("Loading took longer than expected. Retry or return to the menu.", "timeout")
 
 
-func _show_loading_recovery(message: String = "Loading took longer than expected. Retry or return to the menu.") -> void:
+func _show_loading_recovery(message: String = "Loading took longer than expected. Retry or return to the menu.", reason: String = "unknown") -> void:
 	if not is_inside_tree() or _recovery_active:
 		return
 	_qa_native_load_mark("recovery_building=%s_pending=%s" % [
@@ -742,12 +845,17 @@ func _show_loading_recovery(message: String = "Loading took longer than expected
 	if not _queued_scene_path.is_empty():
 		_restart_under_cover(_queued_scene_path)
 		return
+	_set_background_loading(false)
 	_transition_serial += 1
 	_kill_transition_tween()
+	var active_duration := maxi(0, _loading_now_msec() - _loading_started_msec) if _loading_started_msec >= 0 else -1
+	_emit_lifecycle("loading_failed", {"path": _active_scene_path,
+		"reason": reason, "active_duration_ms": active_duration,
+		"last_completed_work": _loading_work_signature})
+	Telemetry.client_error("scene_load", reason, active_duration)
 	_loading_deadline_msec = -1
 	_loading_started_msec = -1
 	_recovery_active = true
-	Telemetry.client_error("scene_load")
 	_recovery_back_armed = false
 	_busy = false
 	_presenting = true
@@ -857,6 +965,7 @@ func _restart_under_cover(scene_path: String) -> void:
 
 
 func _exit_tree() -> void:
+	_set_background_loading(false)
 	_transition_serial += 1
 	_loading_deadline_msec = -1
 	_loading_started_msec = -1
@@ -873,8 +982,8 @@ func _release_tree_pause() -> void:
 
 func _set_loading_stage(text: String, progress: float) -> void:
 	if _loading_label != null:
-		var start_ms := _loading_started_msec if _loading_started_msec >= 0 else _now_msec()
-		var elapsed := maxi(0, _now_msec() - start_ms)
+		var start_ms := _loading_started_msec if _loading_started_msec >= 0 else _loading_now_msec()
+		var elapsed := maxi(0, _loading_now_msec() - start_ms)
 		_loading_label.text = "Ready to waddle!" if text == "Expedition ready" else \
 			LOADING_MESSAGES[floori(float(elapsed) / 3200.0) % LOADING_MESSAGES.size()]
 	if _loading_progress != null:

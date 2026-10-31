@@ -456,6 +456,8 @@ func _begin_authored_art_preload() -> void:
 	_authored_lab_material = null
 	_authored_layout_rows.clear()
 	art_rng.seed = AUTHORED_ART_SEED ^ hash(course_id + "::premium_v1")
+	if not GameConfig.race_content_allowed():
+		return
 	if disable_authored_art_for_tests:
 		return
 	if GameConfig.is_headless() and not force_authored_art_for_tests:

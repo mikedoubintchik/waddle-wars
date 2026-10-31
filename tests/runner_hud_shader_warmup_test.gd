@@ -113,8 +113,14 @@ func _check_build_order() -> void:
 	var subsequent := source.find("\t_startup_warmup = ShaderWarmup.warm(self, {}, RunnerTrack.SHADER_WARMUP_SCOPE)")
 	_check(submission >= 0 and completion > submission and subsequent > completion,
 		"runner cannot release countdown before HUD warmup")
-	_check(source.contains("await hud.warm_render_resources()\n\t\tawait _stage()"),
-		"subsequent warmup begins outside the completed draw callback")
+	_check(source.contains("await hud.warm_render_resources()\n\t\tcompleted_setup_stages += 1\n\t\tawait _stage()"),
+		"HUD completion reports real work before leaving its draw callback")
+	_check(source.contains("await initial_warmup.completed\n\t\tcompleted_setup_stages += 1"),
+		"initial visual completion reports only after the real pass completes")
+	_check(source.contains("VisualLibrary.contact_shadow_material(0.22))\n\t\tcompleted_setup_stages += 1\n\t\tawait _stage()"),
+		"instanced completion reports before leaving its draw callback")
+	_check(source.contains("await RenderingServer.frame_post_draw\n\t\tcompleted_setup_stages += 1\n\t\tawait _stage()"),
+		"restored sky reports only after its actual draw before next-frame readiness")
 
 
 func _check(condition: bool, message: String) -> void:

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-10-25T00:29:13.912983+00:00",
+  "apple": {
+    "key_id": "3965M95M34",
+    "role": "APP_MANAGER",
+    "scope": "Apple team; tooling must pin app6818416048",
+    "api_read_status": 200
+  },
+  "google": {
+    "identity": "waddlewars-release@waddle-wars-penguin-panic.iam.gserviceaccount.com",
+    "scope": "com.blubberandbyte.waddlewars only",
+    "permissions": "13 app permissions including app admin; no account-wide grant",
+    "api_read_status": 200
+  },
+  "secret_storage": "~/Library/Application Support/WaddleWarsSecrets/release (directory0700; files0600)",
+  "credentials_printed": false,
+  "apple_download_copy": "Moved from Downloads to secure directory",
+  "store_release_mutations": false,
+  "owner_authorization": "Dedicated release access; then all permissions for future CLI operations"
+}

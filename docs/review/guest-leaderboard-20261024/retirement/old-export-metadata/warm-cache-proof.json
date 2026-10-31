@@ -1,0 +1,8 @@
+{
+  "state": "copied_verified_unchanged_assets",
+  "seed": "build/native-analytics-qa/export",
+  "seed_build_sha256": "bacf213643e09b75e3a7dc385f94265b0254073602eb847a65fba70c3ea846a7",
+  "asset_and_import_sidecar_files_equal": 1571,
+  "class_cache_refreshed_by_editor_before_execution": true,
+  "scope": "Known network/UI/project-setting changes; no resource import source changes. Existing template engine identical4.7.1. Godot editor still revalidates imports."
+}

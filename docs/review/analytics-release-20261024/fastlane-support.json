@@ -1,0 +1,22 @@
+[
+  {
+    "path": "fastlane/Fastfile",
+    "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/fastlane/Fastfile",
+    "sha256": "f7978615c57575cb4059571831a520741de0b48850b7559e87459546f5eee3c7"
+  },
+  {
+    "path": "fastlane/Appfile",
+    "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/fastlane/Appfile",
+    "sha256": "85f565f8e5594974300b358ee2c3d7cc360fdddd4d2029a7098e0ebc12d56f03"
+  },
+  {
+    "path": "Gemfile",
+    "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/Gemfile",
+    "sha256": "c43ec7974e70c20481b94ad69ddce8a9520b4e012a218d6a1940a411b60e5dac"
+  },
+  {
+    "path": "Gemfile.lock",
+    "retained_source": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/Gemfile.lock",
+    "sha256": "b351881aaf96fa942a98dcdd32813b4076144843c91bb51c43b2333cd621a0c3"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "owner_request": "Release iOS, it is ready",
+  "version_id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+  "build_id": "efb353ba-7043-4ed5-9dbb-4b110fb8e639",
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "ipa_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "before_state": "PENDING_DEVELOPER_RELEASE",
+  "before_release_type": "MANUAL",
+  "utc": "2026-10-26T03:30:04.304776+00:00",
+  "request_status": 201,
+  "request_id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+  "request_response": {
+    "data": {
+      "type": "appStoreVersionReleaseRequests",
+      "id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionReleaseRequests/575d6565-0248-4f0a-8e24-b2fc622940ff"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionReleaseRequests"
+    }
+  },
+  "after_state": "READY_FOR_SALE",
+  "after_release_type": "MANUAL",
+  "utc_after": "2026-10-26T03:30:08.480731+00:00",
+  "us_catalog_check": {
+    "url": "https://itunes.apple.com/lookup?id=6818416048&country=us",
+    "version": "1.0",
+    "release_date": "2026-10-22T10:38:21Z",
+    "checked_utc": "2026-10-26T03:31:19.014649+00:00",
+    "meaning": "App Store catalog propagation pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "reference": "/Users/ninja/Fun/waddle-wars/art_src/runner/hazards/hazards_reference_v2.png",
+  "reference_sha256": "4e9554d59ca31775df2cf6a382d43e0c53737c15e730ac41e1f40812d1657611",
+  "atlas": "assets/art/runner/hazards/hazards_reference_atlas_v2.png",
+  "atlas_sha256": "357475949e8e2f8691d53ab50147a28b7e853d6db51c0cdd67b34f3cb9adf68e",
+  "runtime_authority": "scripts/runner/runner_reference_hazard_art.gd",
+  "treatment": "Reference-derived fixed-Y billboard artwork; alpha scissor; cached atlas/meshes/materials; seal flips UV with travel; LOW tiles preserve aspect and collider width",
+  "evidence": "/Users/ninja/Fun/waddle-wars/qa_shots/guest-leaderboard-20261024/seal-jump12/comparison/index.html",
+  "status": "Seal size/jump correction locally verified; owner review pending; not deployed",
+  "grounding": "Fixed-Y cards do not cast directional sun shadows; ice uses0.18m contact band rather than collider-depth ellipse. Preserve alpha-foot pivots.",
+  "seal_scale": {
+    "card_width_m": 3.0,
+    "opaque_width_approx_m": 2.83,
+    "collision_width_m": 2.6,
+    "sweep_m": 1.55,
+    "encounter_clearance_m": 12.0,
+    "reason": "Compact undistorted seal straddles adjacent lanes during crossing, leaves obvious opposite escape lane, and permits normal jumps. Two full lane widths would make this pose taller than jump apex.",
+    "collision_height_m": 1.25
+  }
+}

@@ -52,11 +52,16 @@ var daily_active: bool = false
 ## {"first_today", "improved", "streak", "fish"}. Empty when the last race was
 ## not a daily.
 var daily_result: Dictionary = {}
+## Runner daily is separate from the legacy race daily. Its identity is frozen
+## on entry; a warm retry keeps that same course even across UTC midnight.
+var runner_daily_context: Dictionary = {}
 var used_item_this_race: bool = false
 var was_last_place_this_race: bool = false
 
 
 func start_quick_race(p_course: String, p_difficulty: String) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	mode = Mode.QUICK_RACE
 	course_id = p_course
 	difficulty_id = p_difficulty
@@ -68,6 +73,8 @@ func start_quick_race(p_course: String, p_difficulty: String) -> void:
 ## tracked by `daily_active` rather than its own Mode, so nothing in the race,
 ## HUD or results pipeline has to learn a new case.
 func start_daily_challenge() -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	var challenge := DailyChallenge.for_day()
 	daily_active = true
 	daily_result = {}
@@ -78,6 +85,8 @@ func start_daily_challenge() -> void:
 
 
 func start_grand_prix(p_difficulty: String) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	mode = Mode.GRAND_PRIX
 	difficulty_id = p_difficulty
 	gp_round = 0
@@ -90,6 +99,8 @@ func start_grand_prix(p_difficulty: String) -> void:
 
 
 func advance_grand_prix() -> bool:
+	if not GameConfig.race_content_allowed():
+		return false
 	# Double-click guard: go_to drops calls while transitioning, but gp_round
 	# must not increment for a dropped call or a fast second press skips a round.
 	if SceneRouter.is_busy():
@@ -107,6 +118,8 @@ func is_final_gp_round() -> bool:
 
 
 func start_endless() -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	mode = Mode.ENDLESS
 	course_id = "endless"
 	SceneRouter.go_to(SCENE_RACE)
@@ -115,18 +128,34 @@ func start_endless() -> void:
 ## Waddle Run. There is no course or difficulty to pick: the run is the run,
 ## and the whole point of the mode is that it starts the instant it is chosen.
 func start_runner() -> void:
+	if SceneRouter.is_busy():
+		return
+	runner_daily_context = {}
 	mode = Mode.RUNNER
 	course_id = "runner"
 	SceneRouter.go_to(SCENE_RUNNER)
 
 
+func start_runner_daily() -> void:
+	if SceneRouter.is_busy():
+		return
+	runner_daily_context = RunnerDailyChallenge.for_day()
+	mode = Mode.RUNNER
+	course_id = "runner_daily"
+	SceneRouter.go_to(SCENE_RUNNER)
+
+
 func start_time_trial(p_course: String) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	mode = Mode.TIME_TRIAL
 	course_id = p_course
 	SceneRouter.go_to(SCENE_RACE)
 
 
 func start_tutorial() -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	mode = Mode.TUTORIAL
 	course_id = "tutorial"
 	SceneRouter.go_to(SCENE_RACE)
@@ -154,6 +183,8 @@ func gp_standings() -> Array[Dictionary]:
 ## out when that round was the last one. Split from finish_race so the scoring
 ## rules can be exercised without navigating to the results scene.
 func award_grand_prix_round(results: Array[Dictionary]) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	for row: Dictionary in results:
 		var key := String(row.get("key", ""))
 		var pos := int(row.get("position", 8))
@@ -168,6 +199,8 @@ func award_grand_prix_round(results: Array[Dictionary]) -> void:
 ## records the player's placement and marks the cup ready for its ceremony.
 ## Idempotent, so a repeated finish cannot write the record twice.
 func _settle_cup() -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	if gp_cup_complete:
 		return
 	var standings := gp_standings()
@@ -185,6 +218,8 @@ func _settle_cup() -> void:
 
 ## Called by the race scene when a standard race completes.
 func finish_race(results: Array[Dictionary]) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	last_race_results = results
 	var player_row: Dictionary = {}
 	for row: Dictionary in results:
@@ -192,6 +227,7 @@ func finish_race(results: Array[Dictionary]) -> void:
 			player_row = row
 			break
 
+	Telemetry.run_ended("timeout" if bool(player_row.get("dnf", false)) else "completed", 0.0, 0, int(player_row.get("fish", 0)))
 	if mode == Mode.GRAND_PRIX:
 		award_grand_prix_round(results)
 
@@ -206,7 +242,10 @@ func finish_race(results: Array[Dictionary]) -> void:
 	SceneRouter.go_to(SCENE_RESULTS)
 
 
-func finish_endless(score: int, distance: float, fish: int) -> void:
+func finish_endless(score: int, distance: float, fish: int, reason: String = "death") -> void:
+	Telemetry.run_ended(reason, distance, score, fish)
+	if not GameConfig.race_content_allowed():
+		return
 	var is_record := Progression.submit_endless_score(score, distance)
 	last_endless_result = {
 		"score": score, "distance": distance, "fish": fish, "is_record": is_record,
@@ -220,6 +259,9 @@ func finish_endless(score: int, distance: float, fish: int) -> void:
 
 
 func finish_time_trial(time_seconds: float, fish: int) -> void:
+	Telemetry.run_ended("completed", 0.0, 0, fish)
+	if not GameConfig.race_content_allowed():
+		return
 	var is_record := Progression.submit_time(course_id, time_seconds)
 	last_race_results = [{
 		"key": "player", "name": "You", "is_player": true, "position": 1,
@@ -232,6 +274,9 @@ func finish_time_trial(time_seconds: float, fish: int) -> void:
 
 
 func finish_tutorial() -> void:
+	Telemetry.run_ended("completed")
+	if not GameConfig.race_content_allowed():
+		return
 	Progression.complete_tutorial()
 	Progression.add_fish(50)
 	last_rewards = {"fish": 50, "xp": 100, "unlocks": []}
@@ -240,6 +285,7 @@ func finish_tutorial() -> void:
 
 
 func quit_race_to_menu() -> void:
+	Telemetry.run_ended("quit")
 	# Abandoning mid-race must not leave the next ordinary race flagged daily.
 	daily_active = false
 	SceneRouter.go_to(SCENE_MAIN_MENU)
@@ -257,6 +303,9 @@ var setup_entry_step: String = "mode"
 
 ## Leaves a race for the setup flow, at whatever step setup_entry_step names.
 func quit_race_to_setup() -> void:
+	Telemetry.run_ended("quit")
+	if not GameConfig.race_content_allowed():
+		return
 	daily_active = false
 	SceneRouter.go_to(SCENE_MODE_SELECT)
 
@@ -269,6 +318,8 @@ func take_setup_entry_step() -> String:
 
 
 func _grant_race_rewards(player_row: Dictionary) -> void:
+	if not GameConfig.race_content_allowed():
+		return
 	var position := int(player_row.get("position", 8))
 	var fish_collected := int(player_row.get("fish", 0))
 	var placement_bonus: int = [60, 45, 35, 25, 18, 12, 8, 5][clampi(position - 1, 0, 7)]

@@ -100,6 +100,8 @@ func _test_jump(game: RunnerGame,size: Vector2i,species: String) -> void:
 	var initial_height := player._capsule.height
 	var accepted := {"count":0}
 	player.jumped.connect(func() -> void: accepted.count += 1)
+	# This segment verifies an accepted action, after input-isolated pose checks.
+	player.set_input_enabled(true)
 	player.jump()
 	_check(accepted.count == 1 and player.state == RunnerPlayer.State.JUMP,
 		"real jump accepted " + species)

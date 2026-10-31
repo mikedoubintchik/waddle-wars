@@ -73,10 +73,28 @@ def difference(before, after):
              'kind':'added' if p not in before else 'deleted' if p not in after else 'modified'}
             for p in sorted(before.keys() | after.keys()) if before.get(p) != after.get(p)]
 def scoped_files(source, scope): return {p:h for p,h in source.items() if within_scope(p,scope)}
-def impacts(changes, pages, dependencies):
+def valid_guard_metadata(root, path, expected):
+    """Only the reviewed contract with current source pins is nonvisual.
+
+    Pin normalization never hides changed exclusions, paths, allowed resources,
+    schema, or unrelated keys. Missing/corrupt/deleted metadata stays unknown.
+    """
+    if root is None: return False
+    try:
+        root = Path(root).resolve(); value = read(root/path)
+        for row in value['guarded_sources']:
+            source = root/row['path']
+            if not source.resolve().is_relative_to(root) or row['sha256'] != sha(source): return False
+            row['sha256'] = '<source-hash>'
+        return digest(value) == expected
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+def impacts(changes, pages, dependencies, root=None):
     ids = {p['id'] for p in pages}; reasons = {}; unknown = []
     for change in changes:
-        matches = [r for r in dependencies['rules'] if any(fnmatch.fnmatchcase(change['path'], pattern) for pattern in r['paths'])]
+        matches = [r for r in dependencies['rules'] if any(fnmatch.fnmatchcase(change['path'], pattern) for pattern in r['paths'])
+                   and ('guard_hash_only' not in r or valid_guard_metadata(root, change['path'], r['guard_hash_only']))]
         if not matches:
             unknown.append(change['path']); matches = [{'routes':['*'],'reason':'Unmapped runtime change; conservative full-catalogue refresh'}]
         for rule in matches:
@@ -134,12 +152,12 @@ def inputs(directory):
 def plan(directory, routes=()):
     directory = Path(directory); c,base,initial,dep = inputs(directory)
     end = snapshot(c['root'],initial['scope']); changes = difference(initial['files'],end['files'])
-    reasons, unknown = impacts(changes,base['pages'],dep)
+    reasons, unknown = impacts(changes,base['pages'],dep,c['root'])
     backlog = []
     if c['base_source_sha256']:
         previous = read(directory/'base-source.json')
         backlog = difference(previous['files'],scoped_files(initial['files'],previous['scope']))
-        inherited, inherited_unknown = impacts(backlog,base['pages'],dep)
+        inherited, inherited_unknown = impacts(backlog,base['pages'],dep,c['root'])
         unknown = sorted(set(unknown+inherited_unknown))
         for route, why in inherited.items(): reasons.setdefault(route,[]).extend([{**r,'carried_from_prior_iteration':True} for r in why])
     # A previously pending route remains pending in later iterations.
@@ -166,6 +184,8 @@ def current_end(directory):
     return c,base,dep,p,end
 def verify_export(export_dir, end=None):
     export_dir = Path(export_dir); m = read(export_dir/'manifest.json'); b = read(export_dir/'build.json')
+    require(not any(key in m or key in b for key in ('hero_candidate', 'hero_shape', 'hero_motion', 'runner_color_review', 'founder_candidate')), 'Candidate-only export cannot be accepted into the shipping gallery')
+    require(not any(path.startswith('qa_founder/') or path in ('tools/qa/founder_candidate.gd', 'tools/qa/founder_candidate_browser.gd', 'tools/qa/founder_candidate_preview.gd') for path in m.get('export_input_sha256', {})), 'Candidate-only export inputs cannot be accepted into the shipping gallery')
     source = exported_source(m)
     require(b['source_fingerprint'] == m['source_fingerprint'], 'Build/export source mismatch')
     pack = b['files']['index.pck']['sha256']
@@ -407,7 +427,7 @@ def main():
     s=sub.add_parser('delivery-delta');s.add_argument('--dir',required=True,type=Path)
     args=vars(parser.parse_args());command=args.pop('command');args['directory']=args.pop('dir')
     if __name__ == '__main__' and command in ('build', 'delivery-delta'):
-        _batch_runpy.run_path(str(Path(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli'](args['directory'], 'qa')
+        _batch_runpy.run_path(str(Path(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli'](args['directory'])  # Gallery may be a declared phase of a web/native release batch.
     try: result={'start':start,'plan':plan,'review':review,'build':build,'delivery-delta':delivery}[command](**args)
     except (ValueError,KeyError,OSError) as error: parser.exit(1,f'ERROR: {error}\n')
     print(json.dumps(result,indent=2))

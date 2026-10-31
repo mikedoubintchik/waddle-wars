@@ -1,6 +1,6 @@
 // Static host for the web export, backed by R2.
 import { handleFeedback } from './feedback.js';
-import { handleTelemetry } from './telemetry.js';
+import { handleAnalytics, purgeExpiredAnalytics } from './analytics.js';
 //
 // Why not Cloudflare Pages: Pages rejects any file over 25 MiB and the Godot
 // WASM blob is ~38 MiB. R2 has no such limit, so the build lives in a bucket
@@ -29,15 +29,15 @@ const CONTENT_TYPES = {
   svg: 'image/svg+xml',
 };
 
-// The engine and its data change on every deploy and carry no version in their
-// names, so every one of them must revalidate. Only images may be held.
-//
-// index.pck used to sit on `max-age=300`, which meant a phone could keep
-// serving a five-minute-old build -- and in practice iOS holds it longer than
-// that. A fix could be deployed, verified against the origin, and still not be
-// what the player was running. Revalidation is only affordable because of the
-// If-None-Match handling below: without it, every reload re-downloads ~38 MB.
+// Release directories bind public game bytes to a unique build identity. Their
+// assets may stay local across visits; the mutable entry document still selects
+// the current release. Publication must never replace bytes at a release URL.
+// Keep the allowlist narrow: no HTML, APIs, manifests with private metadata, or
+// arbitrary nested paths inherit the long-lived game-asset policy.
 function cacheControl(key) {
+  if (/^releases\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(?:wasm|pck|js|css|png|webp|avif|ico|svg|webmanifest)$/.test(key)) {
+    return 'public, max-age=31536000, immutable';
+  }
   if (/^app-store-badge-[0-9a-f]{8}\.svg$/.test(key)) return 'public, max-age=31536000, immutable';
   if (/^oauth-feature(?:-720)?-[0-9a-f]{8}\.(?:avif|webp)$/.test(key)) return 'public, max-age=31536000, immutable';
   if (key.endsWith('.png')) return 'public, max-age=86400';
@@ -50,36 +50,6 @@ function cacheControl(key) {
 function seoHeaders(headers, key) {
   if (key === 'index.html') headers.set('Link', '<https://play.waddlewars.io/>; rel="canonical"');
   if (/^releases\/[a-zA-Z0-9_-]+\/index\.html$/.test(key)) headers.set('X-Robots-Tag', 'noindex');
-}
-
-async function recordCta(request, env) {
-  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
-  if (request.headers.get('Origin') !== 'https://waddlewars.io') return new Response('Forbidden', { status: 403 });
-  if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) {
-    return new Response('Expected JSON', { status: 415 });
-  }
-  if (Number(request.headers.get('Content-Length') || 0) > 256) {
-    return new Response('Too long', { status: 413 });
-  }
-  let data;
-  try {
-    const body = await request.text();
-    if (new TextEncoder().encode(body).length > 256) return new Response('Too long', { status: 413 });
-    data = JSON.parse(body);
-  } catch { return new Response('Invalid JSON', { status: 400 }); }
-  const valid = data && typeof data === 'object' && !Array.isArray(data) &&
-    ((data.event === 'play_browser' && ['nav', 'hero'].includes(data.placement)) ||
-     (['google_play', 'app_store'].includes(data.event) && ['hero', 'mobile'].includes(data.placement)));
-  if (!valid) return new Response('Invalid event', { status: 400 });
-  if (!env.CTA_CLICKS || !env.CTA_LIMITER) return new Response('Analytics unavailable', { status: 503 });
-  try {
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const { success } = await env.CTA_LIMITER.limit({ key: `cta:${ip}` });
-    if (!success) return new Response('Too many events', { status: 429 });
-    // Store only destination and placement. No identity, IP, or user agent.
-    env.CTA_CLICKS.writeDataPoint({ blobs: [data.event, data.placement], indexes: [data.event] });
-  } catch { return new Response('Analytics unavailable', { status: 503 }); }
-  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 
 // A release pack can exceed Wrangler's per-object upload limit. Immutable
@@ -155,7 +125,11 @@ async function splitPack(request, env, key) {
 }
 
 export default {
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    if (event.cron === "0 12 * * *") {
+      await purgeExpiredAnalytics(env);
+      return;
+    }
     // One small probe every five minutes checks both delivery and the public
     // leaderboard's database query. Use a service binding: global fetch to the
     // same-account workers.dev hostname fails at the edge with error 1042.
@@ -203,11 +177,12 @@ export default {
     }
     if (url.pathname === '/api/analytics') {
       if (url.hostname !== 'waddlewars.io') return new Response('Not found', { status: 404 });
-      return recordCta(request, env);
+      // Legacy unconsented counters are retired, never mixed into v1 data.
+      return new Response(null, { status: 410, headers: { 'Cache-Control': 'no-store' } });
     }
     if (url.pathname === '/api/telemetry') {
       if (url.hostname !== 'waddlewars.io') return new Response('Not found', { status: 404 });
-      return handleTelemetry(request, env);
+      return handleAnalytics(request, env);
     }
     if (url.pathname === '/api/health') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });

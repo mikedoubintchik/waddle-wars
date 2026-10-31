@@ -8,9 +8,17 @@ class RouterProbe:
 	var events: Array[String] = []
 	var requested_paths: Array[String] = []
 	var stage_progress: float = -1.0
+	var browser_hidden: bool = false
+	var foreground_results: Array[bool] = []
 
 	func _ready() -> void:
 		set_process(false)
+
+	func _browser_is_hidden() -> bool:
+		return browser_hidden
+
+	func record_foreground_result(serial: int) -> void:
+		foreground_results.append(await _wait_for_foreground(serial))
 
 	func _ensure_loading_presentation() -> void:
 		events.append("presentation")
@@ -86,6 +94,9 @@ func _ready() -> void:
 	await _check_removed_before_draw()
 	await _check_removed_after_draw()
 	await _check_dismissal_boundary()
+	await _check_hidden_foreground_gate()
+	await _check_invalidated_foreground_gate()
+	await _check_hidden_dismissal_boundary()
 	print("[scene_router_presentation] %d checks, %d failures" % [_checks, _failed])
 	get_tree().quit(1 if _failed > 0 else 0)
 
@@ -413,6 +424,79 @@ func _check_dismissal_boundary() -> void:
 		"following process frame releases presentation")
 	_check(probe._fade_rect.mouse_filter == Control.MOUSE_FILTER_IGNORE,
 		"completed overlay no longer intercepts input")
+	probe.free()
+
+
+func _check_hidden_foreground_gate() -> void:
+	var probe := _new_probe()
+	probe.browser_hidden = true
+	probe.record_foreground_result(probe._transition_serial)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check(probe.foreground_results.is_empty(),
+		"hidden preparation cannot pass foreground gate despite process callbacks")
+	_check(probe.is_presenting() and not probe.is_gameplay_ready(self),
+		"hidden foreground wait retains presentation and gameplay gate")
+	probe.browser_hidden = false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check(probe.foreground_results == [true],
+		"visible current transition passes foreground gate exactly once")
+	probe.free()
+
+
+func _check_invalidated_foreground_gate() -> void:
+	for invalidation: String in ["serial", "recovery", "removed"]:
+		var probe := _new_probe()
+		probe.browser_hidden = true
+		probe.record_foreground_result(probe._transition_serial)
+		await get_tree().process_frame
+		match invalidation:
+			"serial":
+				probe._transition_serial += 1
+			"recovery":
+				probe._recovery_active = true
+			"removed":
+				remove_child(probe)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(probe.foreground_results == [false],
+			invalidation + " cancels hidden foreground wait")
+		probe.browser_hidden = false
+		await get_tree().process_frame
+		_check(probe.foreground_results == [false],
+			invalidation + " cannot resume stale transition on return")
+		probe.free()
+
+
+func _check_hidden_dismissal_boundary() -> void:
+	var probe := _new_probe()
+	probe._busy = false
+	probe.browser_hidden = true
+	probe._fade_rect = ColorRect.new()
+	probe._fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	probe.add_child(probe._fade_rect)
+	probe._loading_box = VBoxContainer.new()
+	probe._fade_rect.add_child(probe._loading_box)
+	probe._finish_presentation()
+	RenderingServer.frame_post_draw.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check(probe._fade_rect.visible and probe._loading_box.visible,
+		"hidden completion retains overlay even if draw signal arrives")
+	_check(probe.is_presenting() and not probe.is_gameplay_ready(self),
+		"hidden completion never releases gameplay")
+	probe.browser_hidden = false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check(not probe._fade_rect.visible and probe.is_presenting(),
+		"return uncovers scene but still waits for foreground draw")
+	RenderingServer.frame_post_draw.emit()
+	_check(probe.is_presenting(), "foreground draw alone cannot release gameplay")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check(not probe.is_presenting(),
+		"foreground draw plus following process frame releases gameplay")
 	probe.free()
 
 

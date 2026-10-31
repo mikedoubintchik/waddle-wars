@@ -1,0 +1,112 @@
+{
+  "build_id": "web-20261024-55941c393525",
+  "basic": [
+    {
+      "payload": {
+        "v": 1,
+        "event": "load_start",
+        "event_id": "fc8cee08-95f1-4a7e-af6d-f1b3ad6ba792",
+        "session_id": "af3be2e2-120d-462d-a79d-3516ee7032ff",
+        "consent": "anonymous",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct"
+      },
+      "status": 204
+    },
+    {
+      "payload": {
+        "v": 1,
+        "event": "session_start",
+        "event_id": "4c0ca5b7-32e8-4862-b6bd-bfe5a6fd237f",
+        "session_id": "af3be2e2-120d-462d-a79d-3516ee7032ff",
+        "consent": "anonymous",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct"
+      },
+      "status": 204
+    },
+    {
+      "payload": {
+        "v": 1,
+        "event": "app_open",
+        "event_id": "c9ea64c8-0409-42ea-a76f-352c7aecf617",
+        "session_id": "af3be2e2-120d-462d-a79d-3516ee7032ff",
+        "consent": "anonymous",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct"
+      },
+      "status": 204
+    },
+    {
+      "payload": {
+        "v": 1,
+        "event": "menu_ready",
+        "event_id": "adf95fd0-f735-4148-b174-70b775fc647e",
+        "session_id": "af3be2e2-120d-462d-a79d-3516ee7032ff",
+        "consent": "anonymous",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct",
+        "duration_ms": 109694
+      },
+      "status": 204
+    }
+  ],
+  "retention": [
+    {
+      "payload": {
+        "v": 1,
+        "event": "session_start",
+        "event_id": "70aca744-0227-418e-bca8-0a20b0be1058",
+        "session_id": "62cfe38e-0dd2-4a58-9f33-251b8bb83f71",
+        "consent": "retention",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct",
+        "install_id": "5596c6d7-0224-4bcc-9f2d-72d723a84389"
+      },
+      "status": 204
+    },
+    {
+      "payload": {
+        "v": 1,
+        "event": "app_open",
+        "event_id": "24f4d156-08ef-47df-a9ef-5b3cd5e5f185",
+        "session_id": "62cfe38e-0dd2-4a58-9f33-251b8bb83f71",
+        "consent": "retention",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct",
+        "install_id": "5596c6d7-0224-4bcc-9f2d-72d723a84389"
+      },
+      "status": 204
+    },
+    {
+      "payload": {
+        "v": 1,
+        "event": "menu_ready",
+        "event_id": "8ca182eb-f6c5-4b08-8e20-8e75ebae123b",
+        "session_id": "62cfe38e-0dd2-4a58-9f33-251b8bb83f71",
+        "consent": "retention",
+        "platform": "web",
+        "build": "web-20261024-55941c393525",
+        "environment": "production",
+        "source": "direct",
+        "install_id": "5596c6d7-0224-4bcc-9f2d-72d723a84389"
+      },
+      "status": 204
+    }
+  ],
+  "final_choice": "off",
+  "capture_truncated": false,
+  "utc": "2026-10-24T23:55:38.833Z"
+}

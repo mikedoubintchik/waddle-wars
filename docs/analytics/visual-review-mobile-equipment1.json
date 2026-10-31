@@ -1,0 +1,207 @@
+{
+  "reviewer": "game_tracking",
+  "reviewed_utc": "2026-10-23T23:46:46.811869+00:00",
+  "scope": "12 original430x932 mobile frames and12 exact manifest references inspected directly. No engine/browser/runtime edits.",
+  "reference_manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "entries": [
+    {
+      "id": "equipment_body_rockhopper",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_body_rockhopper.jpg",
+      "sha256": "dda9f5512bcbf534475ee7131fed2a8c7601f51bd9cbf3aa142dc3c33e596970",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_rockhopper.png",
+      "reference_sha256": "90047b65259e28633bc89f6ab68eb51bfe2100a95256a286f3aeadbfcec017f9",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_body_macaroni",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_body_macaroni.jpg",
+      "sha256": "8837693071dea4b0264869a583ecd83925f92d06887ee115d55904c6b5444df2",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_macaroni.png",
+      "reference_sha256": "c144bdf0e00a4b954c7da5a83a7b9d798bf9f6b2906f3f9d4b768cf3871ddc37",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_category_hat",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_category_hat.jpg",
+      "sha256": "32339bea98309e11497d2fbe3bb3f5668d8fe616caf9d1c18da991282801dfdf",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_hat.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "inspected_original_and_reference": true,
+      "reference_kind": "generic full wardrobe composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Equipped empty slot visually clear.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_hat_none",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_hat_none.jpg",
+      "sha256": "32339bea98309e11497d2fbe3bb3f5668d8fe616caf9d1c18da991282801dfdf",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Equipped empty slot visually clear.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_hat_beanie",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_hat_beanie.jpg",
+      "sha256": "c2be345199ccc77de49006c685942a570b97406f089238ae1f169824b7d96d48",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_beanie.png",
+      "reference_sha256": "0a40d5e5a52e6396b99e5a4d7cbf7b53eaa2dcbacc5892ad548b3f5b201ddc17",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_hat_earwarmers",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_hat_earwarmers.jpg",
+      "sha256": "f9211395987e7feba42a3024c555d623ed59d148d62440eff063c4739ff07d72",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_earwarmers.png",
+      "reference_sha256": "7fcda2033b007b10e86655c9b60c3788f67d7f3dfed1537f9678ad9344c9eb5b",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_hat_headset",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_hat_headset.jpg",
+      "sha256": "8b15471e32aceef021b32a2ab23f99c933c54862f2de9c18334f6b3e399860ea",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_headset.png",
+      "reference_sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_hat_crown",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_hat_crown.jpg",
+      "sha256": "cbdc9aea56d6c789728beac9467f643b786bf38fda6cdfa622f852f31c5059ad",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_crown.png",
+      "reference_sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_category_goggles",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_category_goggles.jpg",
+      "sha256": "82fcd0cf10fb81f4d8ffe2a2abeeeaee3139bab6b5a3dc475cc01d94de8d1e53",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_goggles.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "inspected_original_and_reference": true,
+      "reference_kind": "generic full wardrobe composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Equipped empty slot visually clear.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_goggles_none",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_goggles_none.jpg",
+      "sha256": "82fcd0cf10fb81f4d8ffe2a2abeeeaee3139bab6b5a3dc475cc01d94de8d1e53",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Equipped empty slot visually clear.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_goggles_ski",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_goggles_ski.jpg",
+      "sha256": "6b7d8c67cf2cfa273d28efb6729f7e2fd4c3ac1d6cb6c2bf56bb2a13d3b124a8",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_ski.png",
+      "reference_sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    },
+    {
+      "id": "equipment_goggles_aviator",
+      "orientation": "mobile",
+      "original": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/qa_shots/analytics-funnel/originals/mobile/equipment_goggles_aviator.jpg",
+      "sha256": "1421d6f6d7197ed885694c7f8d50bc11f57f63522bc57a7c81aa331d1fced49d",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_aviator.png",
+      "reference_sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+      "inspected_original_and_reference": true,
+      "reference_kind": "character/species/accessory art reference, not full UI composition",
+      "acceptance": "accepted_visible_frame_scoped",
+      "findings": [
+        "Complete character/accessory visible; selected item/category rim coherent with title; title, price/equipped status, reward strip and reset footer stay inside430x932 frame. No clipping/overlap detected.",
+        "Existing TRYING ON / EQUIP EACH ITEM TO KEEP IT footer wraps over three compact lines for unowned choices; text remains within panel.",
+        "Inherited layout differs from generic full-page art: compact header/character, added goal strip and explicit per-item footer."
+      ]
+    }
+  ],
+  "blockers": [],
+  "limitations": [
+    "Acceptance only listed image bytes and visible content; no click/save/purchase/gameplay/physical-device verification.",
+    "Ten supplied references are character art references, two generic full wardrobe compositions. No claim of full-page fidelity from a cutout.",
+    "Existing compact footer typography noted; no new layout blocker observed."
+  ],
+  "completion_percent": 100
+}

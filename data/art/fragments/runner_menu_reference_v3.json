@@ -125,7 +125,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/runner/runner_end_icons_v3.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "209b717767a652fe4e21cc769f50354edbdf01eaf1b172d9c51231056fb5277b",
       "source_export_id": "imagegen_runner_end_icons_v3"
     },
@@ -153,7 +153,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/mission_wood_plaque_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "dcb06484c0376ba72fde484a4a35b1111ff70127dc84bd8415efc7db1c0dbaf6",
       "source_export_id": "imagegen_mission_wood_plaque_v2"
     },
@@ -167,7 +167,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/penguins_background_landscape_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "926a9d0e2dd7ecc2bcac98ccbd9350742104179a95d2b157c9b0a60c9b197301",
       "source_export_id": "imagegen_penguins_background_landscape_v2"
     },
@@ -181,7 +181,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/runner_pause_background_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "72654260e3cebcb2732c0ce6d1fac9dba482cbdad061faee75afb8699b94f1ef",
       "source_export_id": "imagegen_runner_pause_background_v2"
     },
@@ -195,7 +195,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/runner_pause_landscape_background_v2.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "fab463c2295b137ad9af2b78811108a2917f9c8969cd5a6c403afd2e39807e44",
       "source_export_id": "imagegen_runner_pause_landscape_background_v2"
     }

@@ -1,0 +1,94 @@
+{
+  "package": "WW-PROMOTABLE-51",
+  "source": {
+    "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
+    "head": "d821cd28b6ff99eb8c28e231183206ca41d60a8b",
+    "prior_accepted_runtime_fingerprint": "486d7310807e0f8e20f938b62ec15e1c5ddc65d3671868ba9a08ecb49019fbb6",
+    "gallery_start": "qa_shots/promotable-build51-20261025/source-start.json",
+    "dirty_and_untracked_source": "preserve"
+  },
+  "acceptance": "One production-configured native artifact per platform can enter internal testing, then be promoted unchanged. Tester activation uses time-limited server-verified access to isolated staging rankings. No production synthetic scores, no build50 behavior change.",
+  "assignments": [
+    {
+      "id": "WW51-SERVER-r1",
+      "owner": "server_access_agent",
+      "status": "accepted_deployed_verified",
+      "scope": [
+        "leaderboard/src/staging_access.mjs",
+        "leaderboard/src/worker.js",
+        "leaderboard/wrangler.staging-v2.toml",
+        "tools/release/prepare_guest_leaderboard_release.py",
+        "tools/release/mint_staging_access.py",
+        "tests/staging_access.test.mjs",
+        "tools/release/test_prepare_guest_leaderboard_release.py"
+      ],
+      "source_sha256": {
+        "leaderboard/src/worker.js": "96d6334842e7f1abcf274a2675ffdc343a6a98f44d2ae03b3e7788beecebed0d",
+        "tools/release/prepare_guest_leaderboard_release.py": "bdc0f48a79cff17dc9d76634ae1f4e7e2d363f2ffda0c5368e51f597433d5336"
+      },
+      "expected": "Guard new staging-v2 Worker leaderboard routes using X-WW-Test-Access signed short-lived token; /api/test-access validation; mint CLI; separate deploy config preserving old staging Worker/build50; focused Node/real Worker checks; no deploy or secrets mutation. Return changed files, SHA, tests, setup instructions, blockers, cleanup.",
+      "result": "Scoped bundle ca9971fcb309e63ca3f213c614608d3c4bd7b69672b0d38cbe7059685866498c wraps exact deployed guest Worker; 4 Node incl workerd/D1, 2 Python and Wrangler dry run pass, 0 fail/skip. Coordinator accepted local result; no remote mutation yet. Receipt qa_shots/promotable-build51-20261025/backend-candidate-v2/runtime.json."
+    },
+    {
+      "id": "WW51-CLIENT-r1",
+      "owner": "client_access_agent",
+      "status": "accepted_local",
+      "scope": [
+        "scripts/network/leaderboard_environment.gd",
+        "scripts/network/leaderboard_client.gd",
+        "scripts/network/leaderboard_test_access.gd",
+        "scripts/ui/settings_premium.gd",
+        "scripts/ui/settings_menu.gd",
+        "scripts/save/settings_manager.gd",
+        "tests/leaderboard_test_access_test.gd",
+        "tests/online_auth_contract_test.gd",
+        "tests/settings_tabs_reference_test.gd"
+      ],
+      "source_sha256": {
+        "scripts/network/leaderboard_environment.gd": "8af3bf036d850c1a3fccfeacc181578fa5b7cbc7f2f3287ff932c4ac223f7ae3",
+        "scripts/network/leaderboard_client.gd": "32a399c43e05307f445baa9010139e72eddfe39b18d65d6dc5c08721ef68ef3a"
+      },
+      "expected": "Native production default; optional tester code validated at staging-v2 /api/test-access before local activation, expiry returns production; X-WW-Test-Access on every staging leaderboard request; no account/cloud reroute; per-environment guest identity/outbox; unobtrusive tester code UI with clear status/leave; focused Godot checks and side-by-side reference proposal. Do not export/capture/deploy. Return changed files, SHA, tests, blockers, cleanup.",
+      "result": "Four changed files; leaderboard_client SHA 784dcbf8ef1343ce9b18f250a3ee208911531a1c678299198c6ff09e690efd0f; native production default with validated short-lived staging-v2 tester code; independent board state; expired/invalid fail closed; Settings control. Exact-source online/auth 103/103, Settings layout 1493/1493; no failed/skipped final assertions. Cross-device cloud high-score manual-post caveat recorded. No export/capture/deploy; isolated temp cleaned."
+    },
+    {
+      "id": "WW51-STORAGE-r1",
+      "owner": "archive_review",
+      "status": "accepted_reserve_blocked",
+      "scope": [
+        "docs/review/promotable-build51-20261025/storage-review.json"
+      ],
+      "source_sha256": {},
+      "expected": "Current free ~6.49 GB, Android reserve 10 GiB. Target only known inactive proven-regenerable caches/duplicates and existing sealed retirement receipts; preserve active/49 fallback/50 current signed artifacts, source, unique evidence, one warm cache. No builds/exports/browser/Drive publication. Report actual free gained and exact remaining blocker; do not broad-scan repeatedly.",
+      "result": "7805 exact proven files retired, 4.857 GB logical; net observed free gain 3.291 GB. Free 9.766 GB, 971.53 MB below Android 10 GiB reserve. Known bounded cache set exhausted; whole older batches require verified Drive preservation. Receipt docs/review/promotable-build51-20261025/storage-review.json. No repeated scan."
+    },
+    {
+      "id": "WW51-DEVICE-HEADROOM-r1",
+      "owner": "archive_review",
+      "status": "accepted_no_cleanup_needed",
+      "scope": [
+        "docs/review/promotable-build51-20261025/device-headroom.json"
+      ],
+      "source_sha256": {},
+      "expected": "Materially different low-space path after cache exhaustion: inspect only existing simulator/emulator inventory and saved recreation recipes. If a replaced inactive device is clearly safe to retire under the below-15GB policy, preserve its recreation recipe and exact evidence, retire just that device without old app-state backup, measure actual free gain. Preserve active test devices/data and all runtimes needed for current testing. If no safe candidate, record exact blocker and stop. No broad cache rescans, builds, exports, browser, or Drive actions.",
+      "result": "Fresh free 10.946 GB exceeded 10 GiB by 208.58 MB before inspection; no device retirement or data change. Refresh reserve just before Android build. Receipt docs/review/promotable-build51-20261025/device-headroom.json."
+    }
+  ],
+  "coordinator_ownership": [
+    "tools/release/native_release.py and release-pipeline tests",
+    "scripts/runner/runner_game.gd run-start board binding (prior SHA baf92283678f982511bb9edd1c7504ad3d001a6de5f3895e37d104a83fb71cd3)",
+    "scripts/ui/leaderboard_premium.gd explicit historical-score safety and status (prior SHA adc63c028e05ead30cda86e83f4d19ee4bef153c46a16852ff474c30ff069302)",
+    "primary docs/ACTIVE_STATE.md and HANDOFFS.json",
+    "browser, visual review, exports, signed builds, store API, deployment, archive and cleanup serialization"
+  ],
+  "milestones": {
+    "implementation": "verified",
+    "integration_checks": "verified",
+    "visual_review": "verified",
+    "android51_internal": "verified",
+    "testflight51_internal": "verified"
+  },
+  "verified_progress": "5/5 (100%)",
+  "current_source_note": "Both native build51 internal deliveries read back verified; no public promotion or App Review submission.",
+  "completion_receipt": "docs/review/promotable-build51-20261025/completion.json"
+}

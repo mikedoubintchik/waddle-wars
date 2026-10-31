@@ -1,0 +1,52 @@
+{
+  "source_sha256": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "version": "1.1.0",
+  "build_number": 49,
+  "native_clerk_issuer": "https://clerk.waddlewars.io",
+  "ios_ipa": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-analytics-archive-current-b49/ipa-export/waddlewars.ipa",
+  "ipa_sha256": "414b57ff1fec41b75460604bf5939b88eaf9e440a6eddb279bee01e444f69685",
+  "account_acceptance_sha256": "619506f08a99838aab4eca2551331b1793c898245b217cad5aa24bd2b83e2a0f",
+  "ready_for_internal_testflight_upload": true,
+  "store_ready": false,
+  "uploaded": false,
+  "scope": "Receipt/evidence continuity, not independent runtime or App Store verification",
+  "account_behavior_evidence_scope": "Exact frozen Worker in isolated real D1 plus native-client integration",
+  "production_evidence_scope": "Native authentication UI and read-only deployment/configuration observations",
+  "published_policy_comparisons": {
+    "privacy.html": {
+      "matches": true,
+      "method": "exact_bytes",
+      "source_sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2",
+      "raw_https_sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2",
+      "permitted_edge_script_sha256": "6038e14ab937a6870fd9fb62160854c1c8b5046318627dede731e2d52a7bb3e1"
+    },
+    "support.html": {
+      "matches": true,
+      "method": "exact_bytes",
+      "source_sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef",
+      "raw_https_sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef",
+      "permitted_edge_script_sha256": "6038e14ab937a6870fd9fb62160854c1c8b5046318627dede731e2d52a7bb3e1"
+    },
+    "delete-data.html": {
+      "matches": true,
+      "method": "exact_bytes",
+      "source_sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9",
+      "raw_https_sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9",
+      "permitted_edge_script_sha256": "6038e14ab937a6870fd9fb62160854c1c8b5046318627dede731e2d52a7bb3e1"
+    }
+  },
+  "live_production_deletion_verified_by_gate": false,
+  "after_upload": [
+    "Verify Apple processing for this exact version/build and export-compliance answer.",
+    "Save account-specific What to Test and Test Information; assign the exact build to Waddle Wars Internal (automatic distribution is disabled).",
+    "Verify the TestFlight-installed build on iPhone, including production sign-in/cancel UI; inspect deletion entry/status access without submitting a deletion."
+  ],
+  "before_app_review": [
+    "Reconcile and publish App Privacy for optional Clerk identity and synced gameplay, including Name, User ID and Gameplay Content where collected; retain provider/data-flow evidence.",
+    "Verify an equivalent login option meeting guideline 4.8 for the configured Google sign-in, or document an applicable exception; existing Google login alone is not acceptance.",
+    "Finish account-deletion provider/retention review and verify the in-app path on the selected store build.",
+    "Update reviewer access/notes and choose the intended account-enabled build; reconcile screenshots and listing promises against it.",
+    "Obtain App Review acceptance (external TestFlight testing may require Beta App Review first)."
+  ],
+  "errors": []
+}

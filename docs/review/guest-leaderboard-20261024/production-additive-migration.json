@@ -1,0 +1,18 @@
+{
+  "state": "applied",
+  "database_id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+  "migration_sha256": "ff14f498e251d68373bbc3c2073fe8114ab3e657f074ee024cd879dfbe0a7d80",
+  "existing_scores_before": [
+    {
+      "score_rows": 3
+    }
+  ],
+  "existing_scores_after": [
+    {
+      "score_rows": 3
+    }
+  ],
+  "guests_after": 0,
+  "fresh_live_version": "245c2505-dd75-43a5-9568-7ae2303dc321",
+  "only_new_table_added": true
+}

@@ -1,0 +1,19 @@
+{
+  "batch": "android-guest-production-current-b51",
+  "removed": [
+    {
+      "path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/build/waddle-wars-unsigned.aab",
+      "bytes": 426180444,
+      "sha256": "a8adefb7c341b52925c43225958fbd7688a629e838ed3790a53bdf6211064b07",
+      "reason": "unsigned intermediate; signed AAB verified, source and export recipe retained"
+    }
+  ],
+  "free_before_bytes": 10527383552,
+  "free_after_bytes": 10953568256,
+  "observed_free_gain_bytes": 426184704,
+  "retained_signed_artifact": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-guest-production-current-b51/project/build/waddle-wars.aab",
+  "retained_signed_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "recipe": "tools/release/android_upload_signing.py build, version1.1.0 build51 leaderboard_environment=production",
+  "more_cleanup": "defer generated Gradle caches unless reserve requires; no source/media/device retirement"
+}

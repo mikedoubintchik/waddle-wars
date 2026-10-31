@@ -1,0 +1,8 @@
+{
+  "free_bytes": 10823327744,
+  "required_bytes": 10737418240,
+  "leaderboard_environment": "staging",
+  "role": "internal_testing",
+  "command_source": "native50-commands.json#android_export_sign_verify",
+  "snapshot": "APFS independent COW;50 nativeRelease tests passed"
+}

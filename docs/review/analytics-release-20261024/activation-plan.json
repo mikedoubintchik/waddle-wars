@@ -1,0 +1,241 @@
+{
+  "assignment": "WW-ANALYTICS-ACTIVATION-PREP",
+  "revision": "r3-pinned-api-source-map",
+  "prepared_at_utc": "2026-10-24T23:52:03.606670+00:00",
+  "status": "helper_read_only_backend_preflight_passed; coordinator_final_publication_gate_required_before_activation",
+  "helper": {
+    "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py",
+    "sha256": "b04ed2ab5deacf813c197d24ee8d29c4d1c8ebb18d224fdacea11be744f0c3af",
+    "bytes": 20435
+  },
+  "scope": "Web Worker only. One exact ANALYTICS_ENABLED false->true transition; products/campaigns remain empty. No leaderboard, routing, cron, secrets, billing/account feature, model or permission changes.",
+  "inputs": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/deploy-disabled.py",
+      "sha256": "f50edeecb82582a422c4e3695f7f48ac30a461c29e735fe01218180571516071"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/materialized-web-metadata.json",
+      "sha256": "b9c59491a4254668726b0c6a4da4da991205b7abb053cbc368c08a0af411ffa9"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-upload-request.json",
+      "sha256": "134c8ab297d2763302defb129b05708895547fc971cb7315e2c0882b708f5129"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/disabled-backend-deployment.json",
+      "sha256": "ea3911638a8fe17d8e8723ee02b3cb6ad0764bd385c59fcdc68d74a9fbbb2c3e"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/owner-notice-approval.json",
+      "sha256": "e7fd110879cc43e9cdf14107a520a466db7d16a8274252b8d19087950932f367"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/candidate-artifacts.json",
+      "sha256": "4a789e18ce7e7a6c5d24bb1167ba6f50803fa27cac8b255f5d22a6c8814d3636"
+    }
+  ],
+  "bundle_parts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js",
+      "sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718"
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle/worker.js.map",
+      "sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d"
+    }
+  ],
+  "mechanism": {
+    "method": "PUT",
+    "url": "https://api.cloudflare.com/client/v4/accounts/592217b354c4f0813d17c0818429ef93/workers/scripts/waddle-wars-web?bindings_inherit=strict",
+    "metadata": "Exact previously successful materialized disabled metadata; serialized metadata hash must match disabled receipt. Only plain-text ANALYTICS_ENABLED changes.",
+    "secrets": "inherit bindings only, strict inheritance; OAuth read only into process memory. No credential or authenticated response logging.",
+    "preservation": "Fresh complete settings equality to disabled baseline with expected flag; exact active and latest version; exact Worker module bytes and separate pinned uploaded/API source-map bytes plus complete source/mapping equality; full Web schedule identity; leaderboard version/settings/cron checked before and after.",
+    "api_only_fields": "Retains observability.redact_query_string and all prior observability fields via supported API metadata. Does not use reduced Wrangler deploy configuration.",
+    "response_alias": "D1 settings returns duplicate database_id equal to id. Metadata comparison removes only that proven-equal response-only alias; all other binding properties remain exact.",
+    "write_limit": "Client refuses every mutation except one PUT to exact Web upload endpoint. No schedule, D1, route or leaderboard writes.",
+    "versions_not_atomic": "Provider latest-version checks are preflight guards, not atomic compare-and-swap. Coordinator must hold exclusive Worker deployment ownership; final active/latest/settings reads occur immediately before one upload.",
+    "public_readback": "Read-only /usr/bin/curl, HTTPS-only, no authentication/cookies/redirects/output files; require HTTP200, exact effective URL, content-type and byte hash. Authenticated Cloudflare API remains in-memory OAuth urllib."
+  },
+  "read_only_live_preflight": {
+    "status": "passed_after_r3_source_map_correction",
+    "api_mutations": 0,
+    "cloudflare_read_only_requests": 8,
+    "web_active_and_latest_version": "51cecd6b-e7c9-4f5b-a8ae-13af5a99c065",
+    "collection_enabled": false,
+    "settings_sha256": "eebb3b0b7bece8c2e9658f9906d630abe2da42a3057ef296122ad10e938469c0",
+    "schedules_sha256": "7151fb07b4fd9fd5f884869d809c77c71767a8f72061f2a6d4401fc5ec46b25a",
+    "bundle_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+    "leaderboard_version": "245c2505-dd75-43a5-9568-7ae2303dc321",
+    "leaderboard_settings_sha256": "ddbdac4c41ddd4bbac87c79833fc2694d8a38ecaef1da086d59e6d74bea3de72",
+    "leaderboard_schedules_sha256": "2b05444c89560dfefba37ce9aa091ae5a73679cd8bd3434bf4f86e6f07266fe4",
+    "expiry_cron": "0 12 * * *",
+    "health_cron": "*/5 * * * *",
+    "checked_at_utc": "2026-10-24T23:52:03.605793+00:00",
+    "backend": {
+      "version": "51cecd6b-e7c9-4f5b-a8ae-13af5a99c065",
+      "settings_sha256": "eebb3b0b7bece8c2e9658f9906d630abe2da42a3057ef296122ad10e938469c0",
+      "schedules_sha256": "7151fb07b4fd9fd5f884869d809c77c71767a8f72061f2a6d4401fc5ec46b25a",
+      "bundle_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+      "source_map": {
+        "uploaded_sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+        "api_sha256": "5e7ab79a4eb1127dcb648f49ef63c91b2432ef3ff067529e1a10f716affb2d89",
+        "source_and_mappings_equal": true
+      },
+      "leaderboard_settings_sha256": "ddbdac4c41ddd4bbac87c79833fc2694d8a38ecaef1da086d59e6d74bea3de72",
+      "leaderboard_schedules_sha256": "2b05444c89560dfefba37ce9aa091ae5a73679cd8bd3434bf4f86e6f07266fe4"
+    }
+  },
+  "activation_requirements": [
+    "Owner notice approval hashes match exactly three candidate policy/deletion files.",
+    "public-static-publication.json status=verified, same build_id, exactly five expected keys and per-file sha256/r2_verified/public_verified true.",
+    "candidate-artifacts.json production flags true/false/true; immutable verified.json binds manifest+PCK.",
+    "deployment/promoted.json matches manifest/build/root; accepted browser receipt names same build.",
+    "Fresh public HTTPS GET of all five static objects, marketing root and production game root matches candidate bytes/content types; redirects rejected.",
+    "Fresh backend gate equals exact accepted disabled deployment; products/campaigns empty.",
+    "No prior activation attempt receipt. All local input hashes and backend active/latest/settings rechecked immediately before mutation."
+  ],
+  "receipt_schema_expected": {
+    "public_static_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/public-static-publication.json",
+    "public_static": {
+      "status": "verified",
+      "build_id": "same as candidate",
+      "files": [
+        {
+          "key": "one of five exact keys",
+          "sha256": "candidate file hash",
+          "r2_verified": true,
+          "public_verified": true
+        }
+      ]
+    },
+    "promoted_path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-production-candidate/deployment/promoted.json",
+    "browser_receipt": "Caller supplies existing accepted production browser receipt path; accepted must be Boolean true."
+  },
+  "commands": {
+    "inspect_backend_read_only": "python3 -B /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py inspect-backend",
+    "activation_preflight_read_only": "python3 -B /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py activate --browser-receipt /absolute/path/to/accepted-browser-receipt.json",
+    "activation_once_after_review": "python3 -B /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py activate --browser-receipt /absolute/path/to/accepted-browser-receipt.json --execute",
+    "rollback_preflight_read_only": "python3 -B /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py rollback",
+    "rollback_once_after_review": "python3 -B /Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py rollback --execute"
+  },
+  "attempt_journal": {
+    "activate": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/analytics-activation.json",
+    "rollback": "Requires verified activation receipt and exact current activated version/settings. Same exact bundle/metadata, only flag true->false; fresh baseline checks. Does not depend on availability of published pages during emergency disable. Unknown activation outcome must be reconciled first.",
+    "before_write": "Exclusive create and fsync before PUT; existing receipt blocks replay.",
+    "unknown_outcome": "Any failure after dispatch records unknown_outcome_stop_no_retry with only error class/status. Stop. Inspect live versions/settings/content read-only and reconcile receipt before any new approved action; never delete journal and rerun.",
+    "successful_write": "Read back all settings, active/latest version, bundle and cron; verify leaderboard settings/cron unchanged. Receipt state verified only after all checks."
+  },
+  "local_checks": {
+    "syntax": "passed compile() without bytecode output",
+    "passed": 26,
+    "failed_final": 0,
+    "cases": [
+      "activation multipart differs only flag and preserves exact module+map bytes",
+      "rollback multipart differs only flag and preserves exact module+map bytes",
+      "extra binding rejected",
+      "observability change rejected",
+      "literal secret substitution rejected",
+      "nonempty product registry rejected",
+      "default preflight performs no write",
+      "missing publication gate blocks before write",
+      "existing attempt blocks replay",
+      "synthetic unknown network outcome records stop and performs exactly one attempted PUT",
+      "public readback preserves exact body bytes and sends no Authorization",
+      "public redirect rejected",
+      "public effective URL mismatch rejected",
+      "public HTTP403 rejected",
+      "one live public mobile-policy GET matches owner-approved SHA and HTML type",
+      "exact API map identity and semantic equality accepted",
+      "Unreviewed byte serialization rejected",
+      "version semantic drift rejected despite mocked byte pin",
+      "sources semantic drift rejected despite mocked byte pin",
+      "sourcesContent semantic drift rejected despite mocked byte pin",
+      "names semantic drift rejected despite mocked byte pin",
+      "mappings semantic drift rejected despite mocked byte pin",
+      "file metadata drift rejected despite mocked byte pin",
+      "sourcesRoot metadata drift rejected despite mocked byte pin",
+      "extra key rejected despite mocked byte pin",
+      "Original uploaded representation rejected as unexpected API bytes"
+    ],
+    "network_mutations": 0,
+    "mock_receipts_written_to_disk": 0,
+    "initial_correction": "Initial pure-function check caught API response-only D1 alias; exact-equality alias guard added and passing cases rerun. No network mutation attempted.",
+    "public_live_GETs": 1,
+    "root_review_correction": "Coordinator reported public urllib403 versus successful curl. Replaced only public readback transport; bounded five-case validation passed, including real approved mobile privacy page.",
+    "root_source_map_correction": "Coordinator preflight caught API map representation difference before write; exact dual-hash/semantic guard now passes fresh full read-only backend gate and bounded negative fixtures."
+  },
+  "not_performed": [
+    "Activation or rollback",
+    "D1 writes or synthetic production telemetry",
+    "Any new tests of unchanged game/backend implementation",
+    "Final combined publication+activation preflight remains coordinator-owned; no activation/rollback executed by helper author"
+  ],
+  "cleanup": {
+    "writes_only": [
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/activate-web.py",
+      "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/activation-plan.json"
+    ],
+    "no_processes_left_running": true,
+    "no_engine_browser_captures_or_build_started": true,
+    "no_token_values_persisted": true
+  },
+  "primary_documentation": [
+    "https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/"
+  ],
+  "source_map_preflight_correction": {
+    "original_stop": "RuntimeError Live source map differs; no mutation attempted",
+    "diagnosis": "Exact worker.js unchanged. /content/v2 source map differs from uploaded bytes only in JSON serialization and observed metadata rewrite. Authored sources, sourcesContent, names, mappings and version are exactly equal.",
+    "classification": "Provider-returned representation change is supported by observed content equality; not unexplained runtime or authored mapping drift. No general normalization behavior is assumed.",
+    "uploaded_sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+    "api_sha256": "5e7ab79a4eb1127dcb648f49ef63c91b2432ef3ff067529e1a10f716affb2d89",
+    "uploaded_bytes": 45397,
+    "api_bytes": 45753,
+    "metadata_changes": {
+      "remove": "sourceRoot (exact local bundle directory)",
+      "add": {
+        "file": "",
+        "sourcesRoot": null
+      }
+    },
+    "guard": "Pins both complete byte hashes; requires exact separate key sets, exact observed metadata changes, equality of all five shared fields, and both modules present. All post-upload readbacks enforce the same guard.",
+    "validation": {
+      "checked_at_utc": "2026-10-24T23:52:03.605793+00:00",
+      "status": "passed",
+      "cases": [
+        "exact API map identity and semantic equality accepted",
+        "Unreviewed byte serialization rejected",
+        "version semantic drift rejected despite mocked byte pin",
+        "sources semantic drift rejected despite mocked byte pin",
+        "sourcesContent semantic drift rejected despite mocked byte pin",
+        "names semantic drift rejected despite mocked byte pin",
+        "mappings semantic drift rejected despite mocked byte pin",
+        "file metadata drift rejected despite mocked byte pin",
+        "sourcesRoot metadata drift rejected despite mocked byte pin",
+        "extra key rejected despite mocked byte pin",
+        "Original uploaded representation rejected as unexpected API bytes"
+      ],
+      "passed": 11,
+      "network_mutations": 0,
+      "read_only_API_requests": 8,
+      "backend": {
+        "version": "51cecd6b-e7c9-4f5b-a8ae-13af5a99c065",
+        "settings_sha256": "eebb3b0b7bece8c2e9658f9906d630abe2da42a3057ef296122ad10e938469c0",
+        "schedules_sha256": "7151fb07b4fd9fd5f884869d809c77c71767a8f72061f2a6d4401fc5ec46b25a",
+        "bundle_sha256": "b6d29d118702aebaeff79d9a8ebfd8c354ec605637101d4f2103221c54fe8718",
+        "source_map": {
+          "uploaded_sha256": "6d1f3ba4b52d79f35c8c19c4eac6bc11a63e988ffe9dfdbbca0c82e9bc7e5d5d",
+          "api_sha256": "5e7ab79a4eb1127dcb648f49ef63c91b2432ef3ff067529e1a10f716affb2d89",
+          "source_and_mappings_equal": true
+        },
+        "leaderboard_settings_sha256": "ddbdac4c41ddd4bbac87c79833fc2694d8a38ecaef1da086d59e6d74bea3de72",
+        "leaderboard_schedules_sha256": "2b05444c89560dfefba37ce9aa091ae5a73679cd8bd3434bf4f86e6f07266fe4"
+      },
+      "map_bytes": {
+        "uploaded": 45397,
+        "api": 45753
+      },
+      "helper_sha256": "b04ed2ab5deacf813c197d24ee8d29c4d1c8ebb18d224fdacea11be744f0c3af"
+    }
+  }
+}

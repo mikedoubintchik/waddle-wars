@@ -51,6 +51,31 @@ class CommerceFixture:
 		adapters.clear()
 		queue_free()
 
+class RevenueCatSDKFixture extends Node:
+	var calls: Array[Dictionary] = []
+	func request(operation: String, data: Dictionary, complete: Callable) -> void:
+		calls.append({"operation": operation, "data": data.duplicate(true), "complete": complete})
+	func deliver(index: int, ok: bool, payload: Dictionary = {}) -> void:
+		calls[index]["complete"].call(ok, payload)
+
+class RevenueCatCommerceFixture extends CommerceFixture:
+	var target_platform := "web"
+	var revenuecat_adapters: Array[RevenueCatSDKFixture] = []
+	func _uses_revenuecat() -> bool:
+		return true
+	func _revenuecat_platform() -> String:
+		return target_platform
+	func _new_revenuecat_adapter() -> Node:
+		var adapter := RevenueCatSDKFixture.new()
+		revenuecat_adapters.append(adapter)
+		return adapter
+	func dispose() -> void:
+		for adapter: RevenueCatSDKFixture in revenuecat_adapters:
+			if is_instance_valid(adapter):
+				adapter.calls.clear()
+		revenuecat_adapters.clear()
+		super.dispose()
+
 class IOSAuthFixture extends RefCounted:
 	signal auth_session_started(request_id: String)
 	signal auth_session_finished(request_id: String, outcome: String)
@@ -94,6 +119,13 @@ func _ready() -> void:
 	_test_native_events_are_receipts_only()
 	_test_native_auth_cancellation()
 	_test_ios_auth_presentation()
+	var previous_test_mode: Variant = ProjectSettings.get_setting("commerce/revenuecat_test_mode")
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", false)
+	_test_revenuecat_platform_config()
+	_test_revenuecat_platform_sandbox()
+	_test_revenuecat_backend_authority()
+	_test_revenuecat_identity_races()
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", previous_test_mode)
 	SaveManager.data = _saved_data
 	CommerceClient._cache = _saved_cache
 	CommerceClient.configure_native_session("", "")
@@ -455,6 +487,229 @@ func _test_native_restore_reconciliation() -> void:
 	_check("old_restore_snapshot_cannot_overwrite_late_verified_grant", client._cache == latest_cache
 		and client.status == latest_status and client.owns_product("research_crew") and not client.busy
 		and adapter.verified.size() == 2 and client._native_receipts.is_empty())
+	client.dispose()
+
+
+func _revenuecat_fixture(platform: String = "web") -> RevenueCatCommerceFixture:
+	var client := RevenueCatCommerceFixture.new()
+	client.target_platform = platform
+	add_child(client)
+	client.set_identity("revenuecat-account-A")
+	return client
+
+
+func _revenuecat_config(platform: String = "web") -> Dictionary:
+	return {"provider": "revenuecat", "mode": "live", "platform": platform,
+		"app_user_id": "revenuecat-account-A", "offering_id": "fixture_cosmetics",
+		"api_key": String({"apple": "appl_", "google": "goog_", "web": "rcb_"}[platform]) + "fixture_public",
+		"products": {"cozy_expedition": "fixture.cozy_expedition"}}
+
+
+func _prime_revenuecat(client: RevenueCatCommerceFixture) -> RevenueCatSDKFixture:
+	client.refresh_store()
+	client.deliver(0, true, _revenuecat_config(client.target_platform))
+	var sdk := client.revenuecat_adapters[0]
+	sdk.deliver(0, true)
+	sdk.deliver(1, true, {"prices": {"cozy_expedition": "$2.99"}})
+	client.deliver(1, true, {"product_ids": [], "verified_at": "fixture"})
+	return sdk
+
+
+func _test_revenuecat_platform_config() -> void:
+	_check("revenuecat_actual_os_selects_platform", CommerceClient._revenuecat_platform() == \
+		CommerceClient._revenuecat_platform_for_features(OS.has_feature("web"), OS.has_feature("ios"), OS.has_feature("android")))
+	for features: Array in [[true, false, false, "web"], [true, true, true, "web"],
+		[false, true, false, "apple"], [false, false, true, "google"],
+		[false, false, false, ""], [false, true, true, ""]]:
+		_check("revenuecat_feature_selection_%s" % str(features), CommerceClient._revenuecat_platform_for_features(
+			features[0], features[1], features[2]) == features[3])
+	for platform: String in ["apple", "google", "web"]:
+		var client := _revenuecat_fixture(platform)
+		client.refresh_store()
+		_check("revenuecat_requests_exact_platform_" + platform, client.dispatched.size() == 1 \
+			and client.dispatched[0]["method"] == "GET" and client.dispatched[0]["body"].is_empty() \
+			and client.dispatched[0]["path"] == "/revenuecat/config?platform=" + platform)
+		client.deliver(0, true, _revenuecat_config(platform))
+		_check("revenuecat_accepts_matching_public_config_" + platform, client.revenuecat_adapters.size() == 1 \
+			and client.revenuecat_adapters[0].calls[0]["data"]["config"] == _revenuecat_config(platform))
+		client.dispose()
+	var desktop := _revenuecat_fixture("")
+	desktop.refresh_store()
+	_check("revenuecat_unsupported_desktop_never_contacts_production_store", desktop.dispatched.is_empty() \
+		and desktop.revenuecat_adapters.is_empty() and not desktop.busy and not desktop.store_available \
+		and not desktop._valid_revenuecat_config(_revenuecat_config()))
+	desktop.dispose()
+	var malformed: Array[Dictionary] = [
+		{"provider": "other"}, {"provider": []}, {"app_user_id": "another-account"},
+		{"app_user_id": []}, {"mode": "unknown"}, {"mode": []},
+		{"platform": "apple"}, {"platform": null}, {"platform": ["web"]},
+		{"api_key": "appl_fixture_public"}, {"api_key": "goog_fixture_public"},
+		{"api_key": "sk_fixture_secret"}, {"api_key": "unknown_public"}, {"api_key": "rcb_"},
+		{"api_key": "rcb_sb_fixture_sandbox"}, {"api_key": "test_fixture_public"},
+		{"api_key": " rcb_fixture_public"}, {"api_key": 123},
+		{"offering_id": null}, {"offering_id": "  "}, {"products": []}, {"products": {}},
+		{"products": {"unknown": "fixture.unknown"}}, {"products": {"cozy_expedition": 123}},
+		{"products": {"cozy_expedition": "  "}}, {"mode": "test"}]
+	var earned_before := Progression.unlocked_cosmetics().duplicate()
+	var fish_before := Progression.get_fish()
+	for i: int in range(malformed.size() + 1):
+		var client := _revenuecat_fixture()
+		client._accept_entitlements({"product_ids": ["research_crew"], "verified_at": "previous"})
+		var trusted := client._cache.duplicate(true)
+		var config := _revenuecat_config()
+		if i == malformed.size():
+			config.erase("platform")
+		else:
+			config.merge(malformed[i], true)
+		client.refresh_store()
+		client.deliver(0, true, config)
+		_check("revenuecat_invalid_config_fails_closed_%d" % i, client.revenuecat_adapters.is_empty() \
+			and not client.busy and not client.store_available and client.prices.is_empty() \
+			and client._cache == trusted and Progression.unlocked_cosmetics() == earned_before \
+			and Progression.get_fish() == fish_before)
+		client.dispose()
+	var test_config := _revenuecat_config()
+	test_config.erase("platform")
+	test_config["mode"] = "test"
+	test_config["api_key"] = "test_fixture_public"
+	var client := _revenuecat_fixture()
+	_check("revenuecat_test_store_requires_test_build", not client._valid_revenuecat_config(test_config))
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", true)
+	_check("revenuecat_local_test_store_without_platform_remains_valid", client._valid_revenuecat_config(test_config))
+	for key: String in ["appl_fixture_public", "goog_fixture_public", "rcb_fixture_public", "sk_fixture_secret", "test_"]:
+		test_config["api_key"] = key
+		_check("revenuecat_legacy_test_config_rejects_non_test_key_without_platform_" + key, not client._valid_revenuecat_config(test_config))
+	test_config["api_key"] = "test_fixture_public"
+	test_config["platform"] = "google"
+	_check("revenuecat_test_store_rejects_wrong_explicit_platform", not client._valid_revenuecat_config(test_config))
+	test_config.erase("platform")
+	client.dispose()
+	desktop = _revenuecat_fixture("")
+	desktop.refresh_store()
+	desktop.deliver(0, true, test_config)
+	_check("revenuecat_existing_desktop_test_harness_contract_preserved", desktop.dispatched[0]["path"] == "/revenuecat/config" \
+		and desktop.revenuecat_adapters.size() == 1)
+	var sdk := desktop.revenuecat_adapters[0]
+	sdk.deliver(0, true)
+	sdk.deliver(1, true, {"prices": {"cozy_expedition": "$2.99"}})
+	desktop.deliver(1, true, {"product_ids": [], "verified_at": "fixture"})
+	_check("revenuecat_legacy_test_store_label_remains_truthful", desktop.status == "RevenueCat Test Store · no charges")
+	desktop.dispose()
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", false)
+
+
+func _test_revenuecat_platform_sandbox() -> void:
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", true)
+	var sandbox_keys := {"apple": "appl_fixture_public", "google": "goog_fixture_public", "web": "rcb_sb_fixture_public"}
+	for platform: String in ["apple", "google", "web"]:
+		var client := _revenuecat_fixture(platform)
+		var config := _revenuecat_config(platform)
+		config["mode"] = "test"
+		for key: String in ["appl_fixture_public", "goog_fixture_public", "rcb_sb_fixture_public",
+			"rcb_fixture_public", "test_fixture_public", "sk_fixture_secret", "unknown_public"]:
+			config["api_key"] = key
+			var expected: bool = key == sandbox_keys[platform] or key == "test_fixture_public"
+			_check("revenuecat_sandbox_key_pair_%s_%s" % [platform, key], client._valid_revenuecat_config(config) == expected)
+		config["api_key"] = sandbox_keys[platform]
+		for invalid_platform: Variant in [null, [], "", "web" if platform != "web" else "apple"]:
+			config["platform"] = invalid_platform
+			_check("revenuecat_sandbox_rejects_bad_platform_%s_%s" % [platform, str(invalid_platform)],
+				not client._valid_revenuecat_config(config))
+		config.erase("platform")
+		_check("revenuecat_platform_sandbox_requires_echo_" + platform, not client._valid_revenuecat_config(config))
+		config["platform"] = platform
+		ProjectSettings.set_setting("commerce/revenuecat_test_mode", false)
+		_check("revenuecat_production_build_rejects_platform_sandbox_" + platform, not client._valid_revenuecat_config(config))
+		ProjectSettings.set_setting("commerce/revenuecat_test_mode", true)
+		var desktop := _revenuecat_fixture("")
+		_check("revenuecat_platform_sandbox_rejects_unsupported_desktop_" + platform, not desktop._valid_revenuecat_config(config))
+		desktop.dispose()
+		client.refresh_store()
+		client.deliver(0, true, config)
+		var sdk := client.revenuecat_adapters[0]
+		sdk.deliver(0, true)
+		sdk.deliver(1, true, {"prices": {"cozy_expedition": "$2.99"}})
+		client.deliver(1, true, {"product_ids": [], "verified_at": "fixture"})
+		_check("revenuecat_platform_sandbox_uses_truthful_label_" + platform,
+			client.status == "Store sandbox · test purchases" and client.can_purchase("cozy_expedition")
+			and client.dispatched[0]["path"] == "/revenuecat/config?platform=" + platform)
+		client.dispose()
+	ProjectSettings.set_setting("commerce/revenuecat_test_mode", false)
+
+
+func _test_revenuecat_backend_authority() -> void:
+	var client := _revenuecat_fixture()
+	var sdk := _prime_revenuecat(client)
+	client._accept_entitlements({"product_ids": ["research_crew"], "verified_at": "previous"})
+	var trusted := client._cache.duplicate(true)
+	var earned_before := Progression.unlocked_cosmetics().duplicate()
+	var fish_before := Progression.get_fish()
+	for failure: Dictionary in [{"cancelled": true}, {"error": "purchase_pending"}, {"error": "network_unavailable"}]:
+		client.purchase("cozy_expedition")
+		sdk.deliver(sdk.calls.size() - 1, false, failure)
+		_check("revenuecat_sdk_failure_preserves_ownership_" + str(failure), not client.busy \
+			and client.dispatched.size() == 2 and client._cache == trusted \
+			and Progression.unlocked_cosmetics() == earned_before and Progression.get_fish() == fish_before)
+	client.purchase("cozy_expedition")
+	sdk.deliver(sdk.calls.size() - 1, true, {"customer_info": {"product_ids": ["cozy_expedition"]}})
+	_check("revenuecat_sdk_success_cannot_grant_before_backend", client.busy and client._cache == trusted \
+		and not client.owns_product("cozy_expedition") and client.dispatched.back()["path"] == "/revenuecat/reconcile" \
+		and client.dispatched.back()["body"] == {"product_id": "cozy_expedition"})
+	client.deliver(client.dispatched.size() - 1, true, {"product_ids": ["cozy_expedition", "unknown"]})
+	_check("revenuecat_malformed_backend_snapshot_preserves_trusted_cache", not client.busy \
+		and not client.store_available and client._cache == trusted)
+	client.restore_purchases()
+	sdk.deliver(sdk.calls.size() - 1, true, {"customer_info": {"product_ids": []}})
+	_check("revenuecat_sdk_restore_cannot_revoke_trusted_cache", client.busy and client._cache == trusted)
+	client.deliver(client.dispatched.size() - 1, false, {"error": "network_unavailable"})
+	_check("revenuecat_backend_failure_preserves_trusted_cache", not client.busy and client._cache == trusted)
+	client.restore_purchases()
+	sdk.deliver(sdk.calls.size() - 1, true)
+	client.deliver(client.dispatched.size() - 1, true, {"product_ids": ["cozy_expedition"], "verified_at": "server"})
+	_check("revenuecat_only_backend_snapshot_grants_purchase", client.owns_product("cozy_expedition") \
+		and not client.owns_product("research_crew") and not client.can_purchase("cozy_expedition"))
+	client.restore_purchases()
+	sdk.deliver(sdk.calls.size() - 1, true)
+	client.deliver(client.dispatched.size() - 1, true, {"product_ids": [], "verified_at": "server-refund"})
+	_check("revenuecat_backend_refund_preserves_earned_ownership", not client.owns_product("cozy_expedition") \
+		and Progression.unlocked_cosmetics() == earned_before and Progression.get_fish() == fish_before)
+	client.dispose()
+
+
+func _test_revenuecat_identity_races() -> void:
+	var client := _revenuecat_fixture()
+	client.refresh_store()
+	client.set_identity("revenuecat-account-B")
+	client.deliver(0, true, _revenuecat_config())
+	_check("revenuecat_account_switch_rejects_stale_configuration", client.revenuecat_adapters.is_empty() \
+		and not client.busy and not client.store_available)
+	client.dispose()
+	client = _revenuecat_fixture()
+	client.refresh_store()
+	client.auth["session_epoch"] = 2
+	client._on_auth_changed()
+	client.deliver(0, true, _revenuecat_config())
+	_check("revenuecat_same_owner_new_session_rejects_stale_configuration", client.revenuecat_adapters.is_empty())
+	client.dispose()
+	client = _revenuecat_fixture()
+	var sdk := _prime_revenuecat(client)
+	client.purchase("cozy_expedition")
+	client.set_identity("revenuecat-account-B")
+	var replacement_status := client.status
+	sdk.deliver(sdk.calls.size() - 1, true, {"customer_info": {"product_ids": ["cozy_expedition"]}})
+	_check("revenuecat_retired_sdk_success_cannot_start_reconcile", client.dispatched.size() == 2 \
+		and client.status == replacement_status and not client.owns_product("cozy_expedition") and not client.busy)
+	client.dispose()
+	client = _revenuecat_fixture()
+	sdk = _prime_revenuecat(client)
+	client.purchase("cozy_expedition")
+	sdk.deliver(sdk.calls.size() - 1, true)
+	client.set_identity("revenuecat-account-B", "fixture-token", false)
+	client.deliver(2, true, {"product_ids": ["cozy_expedition"], "verified_at": "old-account"})
+	_check("revenuecat_unannounced_account_switch_rejects_backend_grant", client._owner_id == "revenuecat-account-B" \
+		and not client.owns_product("cozy_expedition") and not client.store_available and not client.busy)
+	client.set_identity("revenuecat-account-A")
+	_check("revenuecat_stale_callback_did_not_mutate_old_account_cache", not client.owns_product("cozy_expedition"))
 	client.dispose()
 
 

@@ -24,8 +24,11 @@ func _ready() -> void:
 	AudioManager._one_shot_cache = {}
 	SaveManager.save_written.connect(func() -> void: writes += 1)
 	_test_catalog_and_migration()
+	_test_opportunity_order()
+	_test_slide_calibration_migration()
 	_test_mission_feeds()
 	_test_mission_lifecycle()
+	_test_bridge_preserves_active_board()
 	_test_player_action_wiring()
 	_test_clock_and_real_events()
 	_test_bundle()
@@ -79,6 +82,120 @@ func _test_catalog_and_migration() -> void:
 	SaveManager.load_save()
 	_check(Progression.get_xp() == xp and Progression.is_achievement_unlocked("first_win"), "legacy and new unlocks survive disk reload")
 	_check(Progression.achievement_progress("long_waddle")["current"] == 4500, "legacy distance UI accepts both historic modes")
+
+
+func _test_opportunity_order() -> void:
+	for channels: PackedStringArray in [PackedStringArray(), PackedStringArray(["lane"]),
+			PackedStringArray(["slide"]), PackedStringArray(["lane", "slide"])]:
+		for stars: int in [0, 1, 2]:
+			_reset()
+			SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS, stars)
+			SaveManager.set_value(RunnerMissions.SAVE_KEY_PACING, 3)
+			SaveManager.set_value(RunnerMissions.SAVE_KEY_CHANNELS, Array(channels))
+			SaveManager.set_value("stats", {"runner_best_distance": 1700.0})
+			var m := RunnerMissions.new()
+			m.load_state()
+			var expected_action := "jump_total"
+			var expected_target: int = [15, 20, 30][stars]
+			if stars == 1 and channels.has("lane"):
+				expected_action = "lane_total"
+				expected_target = 50
+			elif stars == 2 and channels.has("slide"):
+				expected_action = "slide_total"
+				expected_target = 6
+			_check(m.rows()[2].id == expected_action and m.rows()[2].target == expected_target,
+				"jump/lane/slide order uses only proven feeds: %d %s" % [stars, channels])
+			_check(m.rows()[0].target == [600, 1200, 1800][stars]
+				and m.rows()[1].target == [80, 150, 250][stars]
+				and m.rows()[0].current == 0 and m.rows()[1].current == 0,
+				"new board budgets unchanged; lifetime distance never credits active-board totals")
+			_check(SaveManager.get_value("runner_biome_milestone", 0) == 0
+				and RunnerMissions.map_progress().current_region == 0,
+				"v4 challenge order does not invent Twilight discovery")
+	# Pin the actual opportunity boundary behind this calibration. Chunk 12 is
+	# authored and contains no bars; introductory chunks never pick a bar pattern.
+	var track := RunnerTrack.new()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 419
+	for index: int in RunnerTrack.INTRO_CHUNKS:
+		var pattern := track._pick_pattern(rng, 0.0, index)
+		_check(pattern not in [RunnerTrack.Pattern.SLIDE_GALLERY, RunnerTrack.Pattern.TUNNEL],
+			"opening chunk %d cannot require an overhead slide" % index)
+	var rows: PackedFloat32Array = track._row_positions(0.0)
+	_check(rows.size() == 2 and rows[0] == -4.5 and rows[1] == -20.5,
+		"six-clear starter budget corresponds to three easy two-row slide galleries")
+	track.free()
+
+
+func _old_slide_board(progress: float, done: bool = false) -> Array:
+	return [
+		{"id": "dist_total", "target": 1200, "progress": 1200.0, "done": true, "param": "", "mult": 0},
+		{"id": "fish_total", "target": 150, "progress": 150.0, "done": true, "param": "", "mult": 0},
+		{"id": "slide_total", "target": 15, "progress": progress, "done": done, "param": "", "mult": 0},
+	]
+
+
+func _test_slide_calibration_migration() -> void:
+	for progress: float in [4.0, 9.0]:
+		_reset()
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS, 1)
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_PACING, 3)
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_CHANNELS, ["slide", "lane"])
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_SET, _old_slide_board(progress))
+		SaveManager.set_value("fish", 100)
+		SaveManager.set_value("xp", 360)
+		var m := RunnerMissions.new()
+		m.load_state()
+		var saved: Array = SaveManager.get_value(RunnerMissions.SAVE_KEY_SET)
+		_check(saved[2].id == "slide_total" and saved[2].target == 6
+			and saved[2].progress == progress and not saved[2].done,
+			"v3 unfinished slide lowers only target, preserving raw successful clears %s" % progress)
+		_check(m.stars() == 1 and Progression.get_fish() == 100 and Progression.get_xp() == 360,
+			"loading calibrated board cannot grant fish, XP or stars")
+		m.begin_run()
+		if progress < 6:
+			m.note_slide()
+			_check(m.stars() == 1 and m.rows()[2].current == 5, "five actual clears still incomplete")
+			m.note_slide()
+		_check(m.stars() == 2 and m.next_set_pending() and m.completed_this_run().size() == 1
+			and m.rewards_this_run() == {"fish": 30, "xp": 120, "stars": 1},
+			"six real clears settle once at actual run start/feed with existing board reward")
+		var saved_count: float = SaveManager.get_value(RunnerMissions.SAVE_KEY_SET)[2].progress
+		_check(saved_count == maxf(progress, 6.0), "completion preserves excess recorded clears")
+		SaveManager.load_save()
+		m = RunnerMissions.new()
+		m.load_state()
+		m.begin_run()
+		_check(m.stars() == 2 and Progression.get_fish() == 130 and Progression.get_xp() == 480
+			and m.rows()[2].id == "slide_total" and m.rows()[2].current == 0
+			and m.rewards_this_run() == {"fish": 0, "xp": 0, "stars": 0},
+			"reload/retry starts next board without re-awarding or carrying prior clears")
+	_reset()
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS, 1)
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_PACING, 3)
+	var earned := _old_slide_board(15.0, true)
+	earned[0].done = false
+	earned[0].progress = 500.0
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_SET, earned)
+	var m := RunnerMissions.new()
+	m.load_state()
+	m.begin_run()
+	_check(m.rows()[2].done and m.rows()[2].target == 15 and m.rows()[2].current == 15
+		and m.rows()[0].current == 500 and m.stars() == 1 and Progression.get_fish() == 0,
+		"earned15-slide row and unrelated partial distance survive calibration without duplicate rewards")
+	# An already-durable reward must also survive recovered pre-completion rows.
+	_reset()
+	Progression.add_fish(30, "runner_board:2")
+	SaveManager.set_value("xp", 120)
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS, 1)
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_PACING, 3)
+	SaveManager.set_value(RunnerMissions.SAVE_KEY_SET, _old_slide_board(9.0))
+	m = RunnerMissions.new()
+	m.load_state()
+	m.begin_run()
+	_check(m.stars() == 2 and Progression.get_fish() == 30 and Progression.get_xp() == 120
+		and m.rewards_this_run() == {"fish": 0, "xp": 0, "stars": 1},
+		"v4 recovered completion honors durable reward identity for fish and XP")
 
 func _test_mission_feeds() -> void:
 	for tpl: Dictionary in RunnerMissions.TEMPLATES:
@@ -145,19 +262,66 @@ func _test_player_action_wiring() -> void:
 	add_child(game)
 	game.player = RunnerPlayer.new()
 	game.add_child(game.player)
+	game.player.setup({})
 	game.missions = _assign(["jump_run","slide_run","lane_run"],1.0)
 	game.running = true
 	game._presentation_started = true
 	game._connect_player()
 	game.player.set_input_enabled(true)
 	game.player.slide()
-	_check(game.missions.rows()[1]["done"], "real player slide action progresses mission through game wiring")
+	_check(not game.missions.rows()[1]["done"] and game.missions.rows()[1]["current"] == 0,
+		"slide input alone never earns an obstacle challenge")
 	game.player.jump()
-	_check(game.missions.rows()[0]["done"], "real player jump action progresses mission through game wiring")
+	_check(not game.missions.rows()[0]["done"] and game.missions.rows()[0]["current"] == 0,
+		"jump input alone never earns an obstacle challenge")
+	# Use the actual player capsule and production clearance scanner. A signal
+	# emitted by the test itself would not prove the obstacle was really dodged.
+	var low := _mission_obstacle(game, "low", 0.0, 0.8)
+	game.player.position = Vector3(0.0, 1.4, 2.0)
+	game.player._scan_near_miss(0.01)
+	game.player.position.z = 0.0
+	game.player._scan_near_miss(0.01)
+	_check(not game.missions.rows()[0]["done"], "jump challenge waits for the obstacle trailing edge")
+	game.player.position.z = -1.4
+	game.player._scan_near_miss(0.01)
+	_check(game.missions.rows()[0]["done"] and not game.missions.rows()[1]["done"],
+		"real low-obstacle clearance advances only jump mission through game wiring")
+	game.player._scan_near_miss(0.01)
+	_check(Progression.get_stat("runner_missions_done") == 1,
+		"repeated scan cannot award the same obstacle twice")
+	low.free()
+	game.player._advance_vertical(2.0)
+	game.player.slide()
+	var bar := _mission_obstacle(game, "bar", 0.95, 1.6)
+	game.player.position = Vector3(0.0, 0.0, 2.0)
+	game.player._scan_near_miss(0.01)
+	game.player.position.z = 0.0
+	game.player._scan_near_miss(0.01)
+	_check(not game.missions.rows()[1]["done"], "slide challenge waits for the obstacle trailing edge")
+	game.player.position.z = -1.4
+	game.player._scan_near_miss(0.01)
+	_check(game.missions.rows()[1]["done"],
+		"real overhead-barrier clearance advances slide mission through game wiring")
+	bar.free()
 	game.player.move_lane(1)
-	_check(game.missions.stars()==1 and Progression.get_stat("runner_missions_done")==3, "real lane action clears set through game wiring")
+	_check(game.missions.stars()==1 and Progression.get_stat("runner_missions_done")==3,
+		"real lane action completes board after both obstacle-clear challenges")
 	game.running = false
 	game.free()
+
+
+func _mission_obstacle(parent: Node3D, kind: String, bottom: float, top: float) -> Area3D:
+	var hazard := Area3D.new()
+	parent.add_child(hazard)
+	hazard.add_to_group(RunnerConfig.GROUP_HAZARD)
+	hazard.set_meta("kind", kind)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.3, top - bottom, 1.6)
+	shape.shape = box
+	shape.position.y = (top + bottom) * 0.5
+	hazard.add_child(shape)
+	return hazard
 
 
 func _test_clock_and_real_events() -> void:
@@ -308,3 +472,41 @@ func _test_collection_ui() -> void:
 	_check(view._progress_for("runner_fish_bronze")=={"current":37.0,"target":750,"unit":" fish"}, "visible trophy progress bound to actual metric")
 	_check((view.find_child("CollectionProgress",true,false) as Control).fraction == 0.0, "collection ring excludes legacy earnings")
 	view.free()
+
+
+func _test_bridge_preserves_active_board() -> void:
+	for stars: int in range(3,8):
+		_reset()
+		var saved := [
+			{"id":"dist_total","target":8000,"progress":2700.0,"done":false,"param":"","mult":0},
+			{"id":"fish_total","target":300,"progress":300.0,"done":true,"param":"","mult":0},
+			{"id":"slide_total","target":30,"progress":9.0,"done":false,"param":"","mult":0}]
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS,stars)
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_PACING,4)
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_SET,saved.duplicate(true))
+		var m := RunnerMissions.new()
+		var fish_before := Progression.get_fish()
+		var xp_before := Progression.get_xp()
+		m.load_state()
+		m._flush_suppression_depth = 1
+		m.begin_run()
+		var restored: Array = SaveManager.get_value(RunnerMissions.SAVE_KEY_SET)
+		for index: int in 3:
+			for key: String in ["id","target","progress","done","param","mult"]:
+				_check(restored[index][key]==saved[index][key],"old active board%d row%d preserves %s" % [stars+1,index,key])
+		_check(m.stars()==stars and Progression.get_fish()==fish_before and Progression.get_xp()==xp_before,"loading old bridge-range board grants nothing")
+		# A completed previous board transitions exactly once, on real run start.
+		for row: Dictionary in saved:
+			row["progress"] = float(row["target"])
+			row["done"] = true
+		SaveManager.set_value(RunnerMissions.SAVE_KEY_SET,saved)
+		var next := RunnerMissions.new()
+		next.load_state()
+		next._flush_suppression_depth = 1
+		_check(next.next_set_pending(),"completed board remains until next run")
+		next.begin_run()
+		var fresh: Array = SaveManager.get_value(RunnerMissions.SAVE_KEY_SET).duplicate(true)
+		_check(next.rows()[0]["target"]==2400+(stars-3)*400,"completed old board rolls new bridge target")
+		next.begin_run()
+		_check(SaveManager.get_value(RunnerMissions.SAVE_KEY_SET)==fresh,"retry does not replace active bridge")
+		_check(next.stars()==stars and Progression.get_fish()==fish_before and Progression.get_xp()==xp_before,"transition/retry does not replay old rewards")

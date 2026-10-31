@@ -1,0 +1,9 @@
+Local Xcode process PID: 31865
+{
+  "state": "ios_archive_verified_offline",
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "build_number": 50,
+  "artifact": null,
+  "store_ready": false,
+  "uploaded": false
+}

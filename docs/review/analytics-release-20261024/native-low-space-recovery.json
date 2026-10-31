@@ -1,0 +1,300 @@
+{
+  "assignment_id": "WW-NATIVE-LOW-SPACE-RECOVERY",
+  "revision": 2,
+  "started_utc": "2026-10-25T01:32:23.530518+00:00",
+  "previous_revision": {
+    "assignment_id": "WW-NATIVE-LOW-SPACE-RECOVERY",
+    "revision": 1,
+    "state": "threshold_already_restored_no_deletion",
+    "available_bytes_before": 15261626368,
+    "available_bytes_after": 15261626368,
+    "actual_available_space_gain_bytes": 0,
+    "completed_utc": "2026-10-25T01:18:29.355628+00:00",
+    "threshold_bytes": 15000000000,
+    "removed_paths": [],
+    "logical_removed_bytes": 0,
+    "scope_checked": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/android/build/build",
+    "activity_check": "lsof exact Gradle output scope: no open files",
+    "stop_reason": "Net available space rose above15GB before deletion, so authorized recovery stopped. No archives, wrappers, .gradle paths, packages or logs changed.",
+    "package_audit_before_stop": [
+      {
+        "path": "B48/project/android/build/build/outputs/bundle/standardRelease/build-standard-release.aab",
+        "sha256": "49ca8cfdad053cfce4785b5a904631399ed0e429f0a78e7b4d4255b6a4a25f89",
+        "bytes": 426164791,
+        "byte_identical_retained": "B48/project/build/waddle-wars-unsigned.aab",
+        "deleted": false
+      },
+      {
+        "path": "B48/project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab",
+        "sha256": "ace356075a1a9c747809a0ac500c0a23f86fd1890dba5fd6ccdee3e58f314e2f",
+        "bytes": 483169575,
+        "byte_identical_retained": null,
+        "deleted": false,
+        "future_policy": "Preserve unless a separately retained exact duplicate is verified or unique-byte Drive preservation completes."
+      }
+    ],
+    "future_eligible_scope_requires_fresh_activity_and_identity_checks": "B48 Gradle generated/intermediate output excluding unmatched package; current audit is not a sealed retirement receipt. Small manifest/reports/mapping/logs should be retained before future retirement.",
+    "whole_batch_blocker": "Distinct B48 frozen source/packages lack verified Drive preservation/CURRENT binding; entire batch stays.",
+    "broader_recovery_or_ios_unpack_verification_performed": false
+  },
+  "threshold_bytes": 15000000000,
+  "available_bytes_before": 12576038912,
+  "steps": [
+    {
+      "scope": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/android/build/build",
+      "operation": "Retire generated/intermediate Gradle files and one exact duplicate unsignedAAB, preserving unmatched intermediaryAAB and copied smallreports",
+      "removed_file_count": 528,
+      "logical_removed_bytes": 1657314659,
+      "allocated_blocks_before_bytes": 1659056128,
+      "inventory_identity_digest_sha256": "81f69de413cd03e27db92d92c75f803bcfadb37deff71c90d1d7757b85db10e4",
+      "open_consumer_checks": 0,
+      "available_bytes_before": 11499524096,
+      "available_bytes_after": 13041786880,
+      "actual_available_space_gain_bytes": 1542262784
+    },
+    {
+      "scope": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/android/build/.gradle",
+      "operation": "Remove inactive regenerable Gradle local state/wrapper distribution; retained original wrapper script/JAR/properties and B49warm distribution",
+      "removed_file_count": 15,
+      "logical_removed_bytes": 1677206,
+      "allocated_blocks_before_bytes": 2658304,
+      "inventory_identity_digest_sha256": "1ae4c40a88d756408fff39787fc78a5d7c3e0e8af22c75f7ed2690e30beff7c9",
+      "open_consumer_checks": 0,
+      "available_bytes_before": 13062406144,
+      "available_bytes_after": 13065048064,
+      "actual_available_space_gain_bytes": 2641920
+    },
+    {
+      "scope": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/gradle-user/wrapper",
+      "operation": "Remove inactive regenerable Gradle local state/wrapper distribution; retained original wrapper script/JAR/properties and B49warm distribution",
+      "removed_file_count": 318,
+      "logical_removed_bytes": 288392850,
+      "allocated_blocks_before_bytes": 303902720,
+      "inventory_identity_digest_sha256": "ebda5088ba8461884bc9a5f4f75fdc98a5ce4d40e8ea5e5f5a05cce3ff04f817",
+      "open_consumer_checks": 0,
+      "available_bytes_before": 13063725056,
+      "available_bytes_after": 13367578624,
+      "actual_available_space_gain_bytes": 303853568
+    },
+    {
+      "scope": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-verification/unpacked",
+      "operation": "Retire only files proven byte-identical to matching entries in retained signed build47 IPA; all outside verification metadata retained",
+      "retained_ipa": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-export/waddlewars.ipa",
+      "retained_ipa_sha256": "85736cd3e787683b22e5acddec8e960516245e4a2032f702a3b141b16451c373",
+      "retained_verification_receipt": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-archive-20261022-b47-r4/ipa-verification-receipt.json",
+      "retained_verification_receipt_sha256": "4043f147f87a10a68caa2f08aa3654eeefcae9f1dc1a2cf6da40d00c76a76e3e",
+      "verified_entry_files": [
+        {
+          "relative_path": "Signatures/waddlewars.xcframework-ios.signature",
+          "bytes": 442,
+          "sha256": "e2b49a17233250cb7654ef7d6d5b5ba7479ed91f5c52a88ef245a897e8d0bd24",
+          "zip_entry": "Signatures/waddlewars.xcframework-ios.signature",
+          "zip_crc32": 2223482268,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Signatures/MoltenVK.xcframework-ios.signature",
+          "bytes": 394,
+          "sha256": "9e0cd851e00ba4f8507bb6620589b3c36479d4fb276fc30829c600d7515e769c",
+          "zip_entry": "Signatures/MoltenVK.xcframework-ios.signature",
+          "zip_crc32": 3927370479,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/waddlewars",
+          "bytes": 63055600,
+          "sha256": "2ad011c625fb4f296d059aa575185bdcfdbb8be64cb79e6c5792ba6de626e17b",
+          "zip_entry": "Payload/waddlewars.app/waddlewars",
+          "zip_crc32": 3218110039,
+          "allocated_blocks_bytes": 63057920
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/AppIcon60x60@2x.png",
+          "bytes": 44113,
+          "sha256": "8b1705d8ef13d9b6276b08179320adff5393b5487d380ae37cab8994c29bb071",
+          "zip_entry": "Payload/waddlewars.app/AppIcon60x60@2x.png",
+          "zip_crc32": 1847718593,
+          "allocated_blocks_bytes": 45056
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/waddlewars.pck",
+          "bytes": 400456260,
+          "sha256": "f663d7d02956178164c1e505550d58b54b8ad5acede15a8b392059b52b21f047",
+          "zip_entry": "Payload/waddlewars.app/waddlewars.pck",
+          "zip_crc32": 3714820129,
+          "allocated_blocks_bytes": 400457728
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/Assets.car",
+          "bytes": 14238408,
+          "sha256": "26539543a49877775cc01d7388196495bf196d2b018659b1a6fd7bc363c11305",
+          "zip_entry": "Payload/waddlewars.app/Assets.car",
+          "zip_crc32": 1387336031,
+          "allocated_blocks_bytes": 14241792
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/AppIcon76x76@2x~ipad.png",
+          "bytes": 68576,
+          "sha256": "35b0c650b264a0e4fd77380b41cb6049fa73af38662709a8f388fcebc67c9093",
+          "zip_entry": "Payload/waddlewars.app/AppIcon76x76@2x~ipad.png",
+          "zip_crc32": 3980921748,
+          "allocated_blocks_bytes": 69632
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/PrivacyInfo.xcprivacy",
+          "bytes": 721,
+          "sha256": "7b856fa8cdbb2d03e861eac7e1ca7531559651ee092b736e49e360345fc08e7f",
+          "zip_entry": "Payload/waddlewars.app/PrivacyInfo.xcprivacy",
+          "zip_crc32": 1876401729,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/embedded.mobileprovision",
+          "bytes": 12364,
+          "sha256": "61edda12bfb12d0c47dd186dd7a5a1e13dc2d8fd6777715af074d95a5cdf42b2",
+          "zip_entry": "Payload/waddlewars.app/embedded.mobileprovision",
+          "zip_crc32": 2833148887,
+          "allocated_blocks_bytes": 16384
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/Info.plist",
+          "bytes": 1913,
+          "sha256": "e541c25129ba7e42f7eeb69c489d36d38c80ce0137e9e0759793c0e2e72a907f",
+          "zip_entry": "Payload/waddlewars.app/Info.plist",
+          "zip_crc32": 2875821638,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/PkgInfo",
+          "bytes": 8,
+          "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+          "zip_entry": "Payload/waddlewars.app/PkgInfo",
+          "zip_crc32": 1535771721,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/_CodeSignature/CodeResources",
+          "bytes": 4420,
+          "sha256": "1d3c55b297098bd475e999c59aaf26f9914bef182c65a9f6c395ee17697ab877",
+          "zip_entry": "Payload/waddlewars.app/_CodeSignature/CodeResources",
+          "zip_crc32": 1161578560,
+          "allocated_blocks_bytes": 8192
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/en.lproj/InfoPlist.strings",
+          "bytes": 42,
+          "sha256": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+          "zip_entry": "Payload/waddlewars.app/en.lproj/InfoPlist.strings",
+          "zip_crc32": 2654179128,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/Launch Screen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib",
+          "bytes": 2104,
+          "sha256": "0135ff615a5f2a681b5269c617dcaa7315616a733509005a25f54abad4f8bba3",
+          "zip_entry": "Payload/waddlewars.app/Launch Screen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib",
+          "zip_crc32": 4416128,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/Launch Screen.storyboardc/UIViewController-01J-lp-oVM.nib",
+          "bytes": 924,
+          "sha256": "54f3637f671feba5f19e82ec4f4a7fb448bb3cfc0fb180f089aa571fc8f053e2",
+          "zip_entry": "Payload/waddlewars.app/Launch Screen.storyboardc/UIViewController-01J-lp-oVM.nib",
+          "zip_crc32": 996540966,
+          "allocated_blocks_bytes": 4096
+        },
+        {
+          "relative_path": "Payload/waddlewars.app/Launch Screen.storyboardc/Info.plist",
+          "bytes": 258,
+          "sha256": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8",
+          "zip_entry": "Payload/waddlewars.app/Launch Screen.storyboardc/Info.plist",
+          "zip_crc32": 1054204808,
+          "allocated_blocks_bytes": 4096
+        }
+      ],
+      "unknown_files_retained": [],
+      "removed_file_count": 16,
+      "logical_removed_bytes": 477886547,
+      "allocated_blocks_before_bytes": 477933568,
+      "open_consumer_checks": 0,
+      "available_bytes_before": 13198204928,
+      "available_bytes_after": 13677481984,
+      "actual_available_space_gain_bytes": 479277056
+    }
+  ],
+  "package_preservation": [
+    {
+      "path": "project/android/build/build/outputs/bundle/standardRelease/build-standard-release.aab",
+      "bytes": 426164791,
+      "sha256": "49ca8cfdad053cfce4785b5a904631399ed0e429f0a78e7b4d4255b6a4a25f89",
+      "retained_byte_identical_copy": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-analytics-current-b48/project/build/waddle-wars-unsigned.aab",
+      "disposition": "delete_verified_duplicate"
+    },
+    {
+      "path": "project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab",
+      "bytes": 483169575,
+      "sha256": "ace356075a1a9c747809a0ac500c0a23f86fd1890dba5fd6ccdee3e58f314e2f",
+      "retained_byte_identical_copy": null,
+      "disposition": "preserve_unmatched_package"
+    }
+  ],
+  "preserved_small_reports": [
+    {
+      "source": "project/android/build/build/kotlinToolingMetadata/kotlin-tooling-metadata.json",
+      "retained": "logs/retired-gradle-build/kotlinToolingMetadata/kotlin-tooling-metadata.json",
+      "bytes": 627,
+      "sha256": "46d648430448ee797dcb192c84d59d67d719a59ce2d1afdaae663a96779d38a5"
+    },
+    {
+      "source": "project/android/build/build/reports/problems/problems-report.html",
+      "retained": "logs/retired-gradle-build/reports/problems/problems-report.html",
+      "bytes": 125636,
+      "sha256": "dc5afa1cf9f45dad9d03b37e11c30a2adc87a2ad99575c189478aa578bc0f5a8"
+    },
+    {
+      "source": "project/android/build/build/outputs/logs/manifest-merger-standard-release-report.txt",
+      "retained": "logs/retired-gradle-build/outputs/logs/manifest-merger-standard-release-report.txt",
+      "bytes": 58624,
+      "sha256": "36b594b5e02df3768f4f55de7efa72cac349b5d5e838b24cf63b62fc513141b6"
+    },
+    {
+      "source": "project/android/build/build/intermediates/java_res/standardRelease/processStandardReleaseJavaRes/out/kotlin-tooling-metadata.json",
+      "retained": "logs/retired-gradle-build/intermediates/java_res/standardRelease/processStandardReleaseJavaRes/out/kotlin-tooling-metadata.json",
+      "bytes": 627,
+      "sha256": "46d648430448ee797dcb192c84d59d67d719a59ce2d1afdaae663a96779d38a5"
+    },
+    {
+      "source": "project/android/build/build/intermediates/manifest_merge_blame_file/standardRelease/processStandardReleaseMainManifest/manifest-merger-blame-standard-release-report.txt",
+      "retained": "logs/retired-gradle-build/intermediates/manifest_merge_blame_file/standardRelease/processStandardReleaseMainManifest/manifest-merger-blame-standard-release-report.txt",
+      "bytes": 26858,
+      "sha256": "bf39b03a7c28f474cc0ad5bf956ba89ccc93fecabeaffdc6dfa5c27679bb47b6"
+    },
+    {
+      "source": "project/android/build/build/intermediates/nested_resources_validation_report/standardRelease/generateStandardReleaseResources/nestedResourcesValidationReport.txt",
+      "retained": "logs/retired-gradle-build/intermediates/nested_resources_validation_report/standardRelease/generateStandardReleaseResources/nestedResourcesValidationReport.txt",
+      "bytes": 15,
+      "sha256": "9c480558a2abf161482051a883120398c77c97be0a2c7a60df38dff324aade96"
+    }
+  ],
+  "scope_policy": "Exact r1-known B48 generated Gradle outputs/wrapper/.gradle plus optional old47 IPA unpacked only; no broad inventory. B49 and all iOS49 paths excluded.",
+  "state": "known_authorized_set_exhausted_below_threshold",
+  "available_bytes_after": 13677481984,
+  "actual_available_space_gain_bytes": 1101443072,
+  "logical_removed_bytes": 2425271262,
+  "preserved_unknown_paths": [
+    "project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab"
+  ],
+  "sum_measured_step_space_gain_bytes": 2328035328,
+  "completed_utc": "2026-10-25T01:34:46.424855+00:00",
+  "remaining_below_threshold_bytes": 1322518016,
+  "stop_reason": "Exact authorized known set exhausted; no broader scope examined or deleted.",
+  "remaining_whole_batch_blocker": "B48 distinct frozen source and unmatched intermediaryAAB plus signed/unsigned packages still require verified Drive preservation/CURRENT before wholebatch retirement. Old47 signed IPA/archive and all verification receipt/report files outside unpacked remain canonical fallback.",
+  "measurement_note": "Actual available-space gain is net end-minus-start during concurrent coordinator iOS/device work; step deltas and logical file bytes are separate observations, not guaranteed exclusive attribution. End availability remains1.322518016GB below15GB.",
+  "regeneration_recipes": {
+    "B48_Gradle": "Retained frozen project, original Android build.gradle/config/gradlew/gradle-wrapper.jar/properties plus pinned SDK/JDK/NDK reconstruct removed build intermediates, .gradle and wrapper cache; B49warm/current retained.",
+    "old47_unpacked": "Use retained signed ipa-export/waddlewars.ipa and retained ipa-verification-receipt.json; every deleted extracted file was SHA256-matched to its exact ZIP entry before deletion. No new extraction/restore was created."
+  },
+  "remaining_protected_unknown_package": "B48/project/android/build/build/intermediates/intermediary_bundle/standardRelease/packageStandardReleaseBundle/intermediary-bundle.aab",
+  "signed_artifacts_and_current_device_data_changed": false
+}

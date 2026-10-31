@@ -27,7 +27,7 @@
       "kind": "texture",
       "license_id": "project_original",
       "path": "res://assets/art/ui/menu/settings_controls_header_v6.webp",
-      "production_ready": false,
+      "production_ready": true,
       "sha256": "1220c00566b0c18c039a6cf9bcdaf763aaef836cbbcf8a659c1a5fb0498e938e",
       "source_export_id": "imagegen_settings_controls_header_v6"
     }

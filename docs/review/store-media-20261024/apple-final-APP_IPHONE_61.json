@@ -1,0 +1,113 @@
+{
+  "data": [
+    {
+      "type": "appScreenshots",
+      "id": "63800019-668c-85b0-8010-cfd6694165f4",
+      "attributes": {
+        "fileSize": 2868436,
+        "fileName": "phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "sourceFileChecksum": "80d342e8eeb180fea918df4b04d29884",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Lr8HJphMW8lImYY6OeeU_g/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/32/0f/fe/320ffe38-03d9-840b-e6a5-cda95d07cc53/phone-gameplay-eef290352fcac2a7a3b3f1e848564962750c52389d11cd86415f5d303e1f6da7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/63800019-668c-85b0-8010-cfd6694165f4"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "6dc00019-668c-85b0-8009-6e4bc934b4c8",
+      "attributes": {
+        "fileSize": 3485931,
+        "fileName": "phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "sourceFileChecksum": "0244a200f432d8ecb1909332182ebf92",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/R4jwIjBOKSyAb3YkDzPf8A/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/67/a4/a7/67a4a7bd-5403-dac1-e739-0c7b4426df33/phone-menu-3b5c56266c73c209d88a7d798479dc87600a7ec90966c40c32b9a4e205668b50.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/6dc00019-668c-85b0-8009-6e4bc934b4c8"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "c0c00019-668c-85b0-8004-094589fcc871",
+      "attributes": {
+        "fileSize": 3048463,
+        "fileName": "phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "sourceFileChecksum": "d4d851dc5097a6e7e3b39534f9cbddea",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/L-361oloyzYxJKKA77FuIg/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/6a/53/aa/6a53aa82-a992-5e36-c89e-771618cd2453/phone-customize-45198885d65c4d3a6f51050eba3e426bd9e76c98c074fd701168c08ad2028b88.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/c0c00019-668c-85b0-8004-094589fcc871"
+      }
+    },
+    {
+      "type": "appScreenshots",
+      "id": "87800019-668c-85b0-802d-0c9de1b1003c",
+      "attributes": {
+        "fileSize": 3478335,
+        "fileName": "phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "sourceFileChecksum": "0c36ea1607c83679c4497a5a06e401ee",
+        "imageAsset": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/QhZKZtwP7Frj5IZuTRk5NA/{w}x{h}bb.{f}",
+          "width": 1206,
+          "height": 2622
+        },
+        "assetToken": "PurpleSource211/v4/ce/1a/1c/ce1a1c72-52ba-acf2-c85f-4a6e6253a667/phone-missions-daff1ccc440eabbd91fd20234386898db2a8b8c5c244a4a01eaf811ddf2b1dd7.png",
+        "assetType": "SortedD73ScreenShot",
+        "uploadOperations": [],
+        "assetDeliveryState": {
+          "errors": [],
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/87800019-668c-85b0-802d-0c9de1b1003c"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ea3eaeac-cc51-412d-82aa-a54266c12662/appScreenshots"
+  },
+  "meta": {
+    "paging": {
+      "total": 4,
+      "limit": 50
+    }
+  }
+}

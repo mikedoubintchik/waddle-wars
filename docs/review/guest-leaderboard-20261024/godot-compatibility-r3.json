@@ -1,0 +1,44 @@
+{
+  "state": "failed",
+  "seconds": 12.121,
+  "cases": [
+    {
+      "case": "native_accounts_client",
+      "exit": 0,
+      "error": false,
+      "results": [
+        "[native_accounts_client] 27 passed, 0 failed"
+      ]
+    },
+    {
+      "case": "leaderboard_post_action",
+      "exit": 0,
+      "error": false,
+      "results": [
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] PASS failed post enables explicit retry and explains local safety",
+        "[leaderboard-post-action] DONE: 219 passed, 0 failed"
+      ]
+    },
+    {
+      "case": "online_auth_contract",
+      "exit": 0,
+      "error": false,
+      "results": [
+        "[online_auth_contract] PASS failed_upload_stops_sync_without_repull_loop",
+        "[online_auth_contract] PASS failed_cloud_read_never_pushes_unknown_remote",
+        "[online_auth_contract] PASS score_retry_uses_best_failed_value",
+        "[online_auth_contract] DONE: 80 passed, 0 failed"
+      ]
+    },
+    {
+      "case": "account_auth_ui",
+      "exit": 1,
+      "error": false,
+      "results": [
+        "[account-auth-ui] DONE: 95/104 passed"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 class_name RunnerHUD
 extends CanvasLayer
+
+const GuidanceArt := preload("res://scripts/ui/guidance_art.gd")
+
+## Small fixed snow corners from shipped HUD art, with real measured insets.
+## The painted source stays independent of card height, so tall results never
+## stretch into the old capsule look.
+class ResultsSnowFace:
+	extends "res://scripts/ui/runner_hud_surface.gd"
+
+	func _get_minimum_size() -> Vector2:
+		return Vector2(get_content_margin(SIDE_LEFT) + get_content_margin(SIDE_RIGHT),
+			get_content_margin(SIDE_TOP) + get_content_margin(SIDE_BOTTOM))
 ## Waddle Run HUD: the headline card (distance + score), a supporting row of
 ## fish / multiplier / lives, the live challenge stack, the power-up rings, the
 ## bottom avalanche gauge, the reward floaters, the centred callout, and the
@@ -40,7 +52,9 @@ extends CanvasLayer
 
 signal restart_pressed
 signal menu_pressed
+signal cosmetic_target_pressed
 signal pause_pressed
+signal guidance_skipped
 signal results_cover_changed(covered: bool)
 
 
@@ -81,6 +95,56 @@ class PauseButton:
 				and event.device == InputEvent.DEVICE_ID_EMULATION:
 			get_viewport().set_input_as_handled()
 
+## Skip can hide its own card synchronously. Ownership must outlive visibility,
+## including the emulated mouse pair delivered after a raw finger press.
+class GuidanceSkipButton:
+	extends Button
+
+	var _touches: Dictionary = {}
+	var _emulated_owner: bool = false
+	var _mouse_owner: bool = false
+
+	func owns_pointer_input() -> bool:
+		return not _touches.is_empty() or _emulated_owner or _mouse_owner
+
+	func _can_claim(event_position: Vector2) -> bool:
+		return not get_tree().paused and not disabled and is_visible_in_tree() \
+			and get_global_rect().has_point(event_position)
+
+	func _input(event: InputEvent) -> void:
+		if event is InputEventScreenTouch:
+			var touch := event as InputEventScreenTouch
+			if touch.pressed and _can_claim(touch.position):
+				_touches[touch.index] = true
+				if touch.index == 0:
+					_emulated_owner = true
+				get_viewport().set_input_as_handled()
+				pressed.emit()
+			elif not touch.pressed and _touches.has(touch.index):
+				_touches.erase(touch.index)
+				get_viewport().set_input_as_handled()
+		elif event is InputEventScreenDrag:
+			if _touches.has((event as InputEventScreenDrag).index):
+				get_viewport().set_input_as_handled()
+		elif event is InputEventMouseButton:
+			var mouse := event as InputEventMouseButton
+			if mouse.button_index != MOUSE_BUTTON_LEFT:
+				return
+			if mouse.device == InputEvent.DEVICE_ID_EMULATION:
+				if _emulated_owner:
+					_emulated_owner = mouse.pressed
+					get_viewport().set_input_as_handled()
+			elif _mouse_owner or (mouse.pressed and _can_claim(mouse.position)):
+				_mouse_owner = mouse.pressed
+				get_viewport().set_input_as_handled()
+				if mouse.pressed:
+					pressed.emit()
+		elif event is InputEventMouseMotion:
+			var emulated := event.device == InputEvent.DEVICE_ID_EMULATION
+			if (_emulated_owner and emulated) or (_mouse_owner and not emulated):
+				get_viewport().set_input_as_handled()
+
+
 ## --- Layout rhythm ----------------------------------------------------------
 const GUTTER: float = 24.0          ## Screen-edge margin (UITheme.SPACE_M).
 const GAP_S: int = 6                ## Inside a group.
@@ -109,7 +173,7 @@ const MISSION_MIN_WIDTH: float = 154.0
 ## --- Avalanche read ---------------------------------------------------------
 ## Gap at which the gauge starts warming toward red, and the gap at which the
 ## HUD commits to the full danger read (red veil, red numerals, pulsing tag).
-const WARN_GAP: float = 18.0
+const WARN_GAP: float = 24.0
 const DANGER_GAP: float = 10.0
 ## Peak opacity of the screen-edge danger veil, reached as the gap hits zero.
 const VEIL_ALPHA: float = 0.22
@@ -122,10 +186,8 @@ const BEAT_SLOW: float = 1.25
 const BEAT_FAST: float = 2.60
 const GAUGE_WIDTH: float = 720.0
 const GAUGE_HEIGHT: float = 42.0
-## Fixed metre scale, so the same absolute gap always has the same visual length.
-const GAUGE_DISPLAY_RANGE: float = 64.0
 
-## Warning red, shared by the gauge fill, the metre readout and the veil.
+## Warning red, shared by the gauge fill and the veil.
 const COLOR_DANGER: Color = Color(1.0, 0.36, 0.30)
 ## Mission-complete / goal-met green. Distinct from both the ice accent (which
 ## means "neutral information") and the gold (which means "score").
@@ -235,6 +297,23 @@ const GLYPH_FALLBACK: Dictionary = {
 ## than waiting for an autopilot run to happen to collect a crate.
 static var demo_feed: bool = false
 
+var _guidance_content: Control = null
+var _guidance_bar: ProgressBar = null
+var _guidance_card: PanelContainer = null
+var _guidance_title: Label = null
+var _guidance_instruction: Label = null
+var _guidance_detail: Label = null
+var _guidance_cues: HBoxContainer = null
+var _guidance_progress: Label = null
+var _guidance_confirmed: Label = null
+var _guidance_skip: GuidanceSkipButton = null
+var _guidance_model: Dictionary = {}
+var _guidance_layout_queued: bool = false
+var _mission_next_labels: Array[Label] = []
+var _mission_footers: Array[BoxContainer] = []
+var _mission_scopes := PackedStringArray()
+var _next_mission_index: int = -1
+
 var _root: Control = null
 ## Accessibility HUD scale. The in-run readouts follow the racing HUD and take
 ## only this; they must NOT also take UITheme's menu touch step, because
@@ -249,6 +328,7 @@ var _headline_column: VBoxContainer = null
 var _top_box: BoxContainer = null
 var _top_divider: ColorRect = null
 var _distance_label: Label = null
+var _distance_caption: Label = null
 var _score_label: Label = null
 var _fish_label: Label = null
 var _fish_pill: PanelContainer = null
@@ -264,6 +344,8 @@ var _chip_quiet: StyleBox = null
 var _chip_hot: StyleBox = null
 var _gauge_holder: PanelContainer = null
 var _gauge_bar: ProgressBar = null
+var _gauge_fills: Array[StyleBoxTexture] = []
+var _gauge_fill_state: int = -1
 var _gauge_tag: Label = null
 var _gauge_value: Label = null
 var _danger_veil: TextureRect = null
@@ -272,6 +354,9 @@ var _speed_lines: ColorRect = null
 var _speed_material: ShaderMaterial = null
 var _message_label: Label = null
 var _objective_label: Label = null
+var _start_card: PanelContainer = null
+var _start_label: Label = null
+var _mission_heading: Label = null
 var _message_tween: Tween = null
 var _message_text: String = ""
 var _game_over: Control = null
@@ -283,6 +368,9 @@ var _results_hero: TextureRect = null
 var _results_art_space: Control = null
 var _results_card: PanelContainer = null
 var _results_summary: PanelContainer = null
+var _results_detail_scroll: ScrollContainer = null
+var _results_mode_header: PanelContainer = null
+var _personal_target: Dictionary = {}
 var _results_inset_margin: MarginContainer = null
 var _results_mission_labels: Array[Label] = []
 var _pause_button: PauseButton = null
@@ -335,6 +423,7 @@ var _float_lane: int = 0
 ## Mission-complete banner.
 var _banner: Control = null
 var _banner_title: Label = null
+var _banner_pending: String = ""
 var _banner_tween: Tween = null
 
 ## Values currently on screen. Every one of them is compared before its Label is
@@ -401,6 +490,7 @@ func setup() -> void:
 	_build_missions()
 	_build_powerups()
 	_build_pause()
+	_build_guidance()
 	_build_floaters()
 	_build_banner()
 	_build_message()
@@ -490,6 +580,297 @@ static func pause_rect_for_profile(profile: LayoutProfile, hud_scale: float = 1.
 		clampf(top, safe.position.y, safe.end.y - button_size.y)), button_size)
 
 
+## One persistent, static card. Confirmation is text, never a flash or pulse;
+## reduced-motion players receive exactly the same actionable information.
+func _build_guidance() -> void:
+	_guidance_card = PanelContainer.new()
+	_guidance_card.name = "RunnerGuidance"
+	_guidance_card.process_mode = Node.PROCESS_MODE_ALWAYS
+	_guidance_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_guidance_card.add_theme_stylebox_override("panel", GuidanceArt.card_face(54.0, 64.0, 48.0))
+	_guidance_card.hide()
+	_root.add_child(_guidance_card)
+	# A free-layout surface lets Skip retain its 44px hitbox without making the
+	# whole title row 44px tall on a phone. Every other child passes input through.
+	_guidance_content = Control.new()
+	_guidance_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_guidance_card.add_child(_guidance_content)
+	_guidance_title = _value_label("", 32.0 * _hud_scale)
+	_guidance_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_guidance_content.add_child(_guidance_title)
+	_guidance_progress = _value_label("", 23.0 * _hud_scale, INK)
+	_guidance_content.add_child(_guidance_progress)
+	_guidance_bar = ProgressBar.new()
+	_guidance_bar.name = "GuidanceStepProgress"
+	_guidance_bar.min_value = 0
+	_guidance_bar.max_value = 3
+	_guidance_bar.show_percentage = false
+	_guidance_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_guidance_bar.add_theme_stylebox_override("background", GuidanceArt.progress_face(false))
+	_guidance_bar.add_theme_stylebox_override("fill", GuidanceArt.progress_face(true))
+	_guidance_content.add_child(_guidance_bar)
+	_guidance_skip = GuidanceSkipButton.new()
+	_guidance_skip.name = "GuidanceSkip"
+	_guidance_skip.text = "Skip"
+	_guidance_skip.accessibility_name = "Skip opening run guidance"
+	_guidance_skip.process_mode = Node.PROCESS_MODE_ALWAYS
+	_guidance_skip.mouse_filter = Control.MOUSE_FILTER_STOP
+	_guidance_skip.add_theme_font_override("font", UITheme.ui_font())
+	_guidance_skip.add_theme_color_override("font_color", INK_MUTED)
+	_guidance_skip.add_theme_color_override("font_hover_color", INK)
+	_guidance_skip.add_theme_color_override("font_pressed_color", INK)
+	for state_name: String in ["normal", "hover", "pressed", "disabled"]:
+		_guidance_skip.add_theme_stylebox_override(state_name, GuidanceArt.quiet_button_face())
+	_guidance_skip.pressed.connect(func() -> void: guidance_skipped.emit())
+	_guidance_content.add_child(_guidance_skip)
+	_guidance_cues = HBoxContainer.new()
+	_guidance_cues.name = "GuidanceInputCues"
+	_guidance_cues.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_guidance_cues.alignment = BoxContainer.ALIGNMENT_CENTER
+	_guidance_cues.add_theme_constant_override("separation", int(10.0 * _hud_scale))
+	_guidance_content.add_child(_guidance_cues)
+	_guidance_instruction = _value_label("", 24.0 * _hud_scale)
+	_guidance_instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_guidance_content.add_child(_guidance_instruction)
+	_guidance_detail = _value_label("", 20.0 * _hud_scale, INK_MUTED)
+	_guidance_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_guidance_detail.add_theme_font_override("font", UITheme.ui_font())
+	_guidance_content.add_child(_guidance_detail)
+	_guidance_confirmed = _value_label("", 21.0 * _hud_scale, COLOR_GOAL)
+	_guidance_confirmed.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_guidance_confirmed.add_theme_font_override("font", UITheme.ui_font())
+	_guidance_content.add_child(_guidance_confirmed)
+	_guidance_card.minimum_size_changed.connect(_queue_guidance_layout)
+	_gauge_holder.resized.connect(_queue_guidance_layout)
+
+
+func set_guidance(model: Dictionary) -> void:
+	if _guidance_card == null:
+		return
+	var next := {
+		"visible": bool(model.get("visible", false)),
+		"title": String(model.get("title", "")),
+		"instruction": String(model.get("instruction", "")),
+		"input_kind": String(model.get("input_kind", "")),
+		"input_cues": model.get("input_cues", []).duplicate(),
+		"detail": String(model.get("detail", "")),
+		"progress": String(model.get("progress", "")),
+		"confirmed": String(model.get("confirmed", "")),
+		"can_skip": bool(model.get("can_skip", false)),
+	}
+	if next == _guidance_model:
+		_flush_pending_banner()
+		return
+	_guidance_model = next
+	_guidance_title.text = font_safe(next["title"])
+	_guidance_instruction.text = font_safe(next["instruction"])
+	_guidance_detail.text = font_safe(next["detail"])
+	# Supporting hint and previous-action confirmation have separate rows.
+	_guidance_detail.visible = not _guidance_detail.text.is_empty()
+	_build_guidance_cues()
+	_guidance_progress.text = font_safe(next["progress"])
+	_guidance_bar.value = clampi(int(next["progress"].get_slice("/", 0)), 0, 3)
+	_guidance_confirmed.text = font_safe(next["confirmed"])
+	_guidance_confirmed.visible = not _guidance_confirmed.text.is_empty()
+	_guidance_skip.visible = next["can_skip"]
+	_guidance_skip.disabled = not next["can_skip"]
+	_guidance_card.visible = next["visible"]
+	if _guidance_card.visible and _banner != null and _banner.visible:
+		_banner_pending = _banner_title.text
+		_banner.hide()
+		if _banner_tween != null and _banner_tween.is_valid():
+			_banner_tween.kill()
+	_update_next_objective()
+	_layout_guidance()
+	_queue_guidance_layout()
+	_flush_pending_banner()
+
+
+func _flush_pending_banner() -> void:
+	if _guidance_card.visible or get_tree().paused or _banner_pending.is_empty():
+		return
+	var pending := _banner_pending
+	_banner_pending = ""
+	show_mission_complete(pending)
+
+
+func _build_guidance_cues() -> void:
+	for child: Node in _guidance_cues.get_children():
+		_guidance_cues.remove_child(child)
+		child.queue_free()
+	var portrait := _layout != null and _layout.is_portrait()
+	var points := int((70.0 if portrait else 52.0) * maxf(_hud_scale, 1.0))
+	for raw: Variant in _guidance_model.get("input_cues", []):
+		var cue := String(raw)
+		if _guidance_model.get("input_kind") == "touch":
+			_guidance_cues.add_child(GuidanceArt.gesture(cue.trim_prefix("arrow:"), Vector2.ZERO))
+		else:
+			if cue in ["Left", "Right", "Up", "Down"]:
+				cue = "arrow:" + cue.to_lower()
+			var cap := RaceHUD.make_keycap(cue, points)
+			cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			_guidance_cues.add_child(cap)
+	_guidance_cues.visible = _guidance_cues.get_child_count() > 0
+
+
+## Bottom peripheral placement leaves the central hazard corridor and upper
+## mission/pause blocks clear. Portrait guidance sits above the avalanche bar.
+static func guidance_rect_for_profile(profile: LayoutProfile, hud_scale: float = 1.0,
+		card_height: float = 174.0) -> Rect2:
+	var safe := profile.safe_rect
+	var s := maxf(hud_scale, 0.1)
+	var gutter := minf(24.0 * s, safe.size.x * 0.025)
+	var width := minf((900.0 if profile.is_portrait() else 560.0) * s,
+		maxf(safe.size.x - gutter * 2.0, 1.0))
+	var height := minf(card_height, maxf(safe.size.y - gutter * 2.0, 1.0))
+	var left := safe.position.x + gutter
+	var bottom := safe.end.y - gutter
+	if profile.is_portrait() or profile.viewport_size.x < 1500.0 * s:
+		left = safe.get_center().x - width * 0.5
+		# Reserve the gauge, its portrait bottom gutter, and the challenge banner.
+		bottom = minf(bottom, profile.viewport_size.y \
+			- maxf((124.0 if profile.is_portrait() else 42.0) * s, profile.safe_insets.w) \
+			- 205.0 * s)
+	return Rect2(Vector2(left, clampf(bottom - height, safe.position.y + gutter,
+		safe.end.y - gutter - height)), Vector2(width, height))
+
+
+func _queue_guidance_layout() -> void:
+	if _guidance_layout_queued:
+		return
+	_guidance_layout_queued = true
+	_layout_guidance.call_deferred()
+
+
+func _guidance_font(control: Control, points: int) -> void:
+	if control.get_theme_font_size("font_size") != points:
+		control.add_theme_font_size_override("font_size", points)
+
+
+func _layout_guidance() -> void:
+	_guidance_layout_queued = false
+	if _guidance_card == null or _layout == null:
+		return
+	var fit := maxf(_reference_fit(_view_size), 0.001)
+	var portrait := _layout.is_portrait()
+	var phone_text_floor := maxf(1.0, 28.0 / (36.0 * fit))
+	var text_scale := maxf(_hud_scale, phone_text_floor) if portrait else _hud_scale
+	_guidance_font(_guidance_title, roundi((44.0 if portrait else 32.0) * text_scale))
+	_guidance_font(_guidance_instruction, roundi((36.0 if portrait else 25.0) * text_scale))
+	_guidance_font(_guidance_detail, roundi((36.0 if portrait else 21.0) * text_scale))
+	_guidance_font(_guidance_progress, roundi((36.0 if portrait else 23.0) * text_scale))
+	_guidance_font(_guidance_confirmed, roundi((36.0 if portrait else 21.0) * text_scale))
+	_guidance_font(_guidance_skip, roundi((36.0 if portrait else 24.0) * text_scale))
+	# These are painted-edge insets, not a fraction of the selected HUD size.
+	# On the 1080-wide phone design, the snow consumes ~25 logical pixels at
+	# the top. Content starts another 39 pixels into clean ivory. Reducing the
+	# surrounding HUD must not collapse that optical padding or readable type.
+	var pad := Vector2(54.0, 64.0) if portrait else Vector2(28.0, 36.0)
+	var bottom_pad := 48.0 if portrait else 28.0
+	var face := _guidance_card.get_theme_stylebox("panel")
+	face.content_margin_left = pad.x
+	face.content_margin_right = pad.x
+	face.content_margin_top = pad.y
+	face.content_margin_bottom = bottom_pad
+	# Keep a readable phone width at 0.8; otherwise large fixed text is squeezed
+	# into the smaller HUD's former 720-unit card. Larger text can use safe width.
+	var rect := guidance_rect_for_profile(_layout, maxf(_hud_scale, 1.0) if portrait else _hud_scale)
+	var inner_width := maxf(rect.size.x - pad.x * 2.0, 1.0)
+	var gap := 12.0 if portrait else 10.0
+	var skip_size := Vector2(maxf((128.0 if portrait else 88.0) * text_scale, 88.0 / fit),
+		maxf(GuidanceArt.text_height(_guidance_title, inner_width), (112.0 if portrait else 56.0)))
+	skip_size.y = maxf(skip_size.y, (88.0 if portrait else 44.0) / fit)
+	_guidance_skip.custom_minimum_size = skip_size
+	_guidance_skip.position = Vector2(inner_width - skip_size.x, 0.0)
+	_guidance_skip.size = skip_size
+	var title_width := maxf(inner_width - (skip_size.x + gap if _guidance_skip.visible else 0.0), 1.0)
+	var title_height := GuidanceArt.text_height(_guidance_title, title_width)
+	var header_height := maxf(title_height, skip_size.y if _guidance_skip.visible else 0.0)
+	_guidance_title.position = Vector2(0.0, (header_height - title_height) * 0.5)
+	_guidance_title.size = Vector2(title_width, title_height)
+	var cue_width := minf((250.0 if portrait else 160.0) * text_scale, inner_width * 0.31)
+	var cue_height := maxf(132.0, 96.0 / fit) if portrait else 100.0
+	# Live rebound keycaps may be wider than their usual two-arrow example.
+	if _guidance_model.get("input_kind") == "keys":
+		cue_width = maxf(cue_width, _guidance_cues.get_combined_minimum_size().x)
+		cue_height = maxf(cue_height, _guidance_cues.get_combined_minimum_size().y)
+	var text_x := cue_width + gap * 2.0 if _guidance_cues.visible else 0.0
+	var copy_width := maxf(inner_width - text_x, 1.0)
+	var instruction_height := GuidanceArt.text_height(_guidance_instruction, copy_width)
+	var detail_height := GuidanceArt.text_height(_guidance_detail, copy_width) if _guidance_detail.visible else 0.0
+	var copy_height := instruction_height + (gap * 0.5 + detail_height if detail_height > 0.0 else 0.0)
+	var body_height := maxf(cue_height if _guidance_cues.visible else 0.0, copy_height)
+	var body_top := header_height + gap
+	_guidance_cues.position = Vector2(0.0, body_top + (body_height - cue_height) * 0.5)
+	_guidance_cues.size = Vector2(cue_width, cue_height)
+	for child: Control in _guidance_cues.get_children():
+		if child is TextureRect:
+			child.custom_minimum_size = Vector2(cue_width, cue_height)
+			child.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_guidance_instruction.position = Vector2(text_x, body_top + (body_height - copy_height) * 0.5)
+	_guidance_instruction.size = Vector2(copy_width, instruction_height)
+	_guidance_detail.position = Vector2(text_x, _guidance_instruction.position.y + instruction_height + gap * 0.5)
+	_guidance_detail.size = Vector2(copy_width, detail_height)
+	var bar_width := (138.0 if portrait else 104.0) * text_scale
+	var progress_width := _guidance_progress.get_theme_font("font").get_string_size(
+		_guidance_progress.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		_guidance_progress.get_theme_font_size("font_size")).x + 4.0
+	var confirmed_width := maxf(inner_width - bar_width - progress_width - gap * 3.0, 1.0)
+	var footer_height := maxf(GuidanceArt.text_height(_guidance_progress, progress_width),
+		GuidanceArt.text_height(_guidance_confirmed, confirmed_width) if _guidance_confirmed.visible else 0.0)
+	var footer_top := body_top + body_height + gap
+	_guidance_confirmed.position = Vector2(0.0, footer_top)
+	_guidance_confirmed.size = Vector2(confirmed_width, footer_height)
+	_guidance_progress.position = Vector2(inner_width - bar_width - progress_width - gap, footer_top)
+	_guidance_progress.size = Vector2(progress_width, footer_height)
+	_guidance_bar.position = Vector2(inner_width - bar_width, footer_top + footer_height * 0.30)
+	_guidance_bar.size = Vector2(bar_width, footer_height * 0.40)
+	var inner_height := footer_top + footer_height
+	rect = guidance_rect_for_profile(_layout, maxf(_hud_scale, 1.0) if portrait else _hud_scale,
+		pad.y + inner_height + bottom_pad)
+	_guidance_content.custom_minimum_size = Vector2(0.0, inner_height)
+	_guidance_card.custom_minimum_size.x = rect.size.x
+	_guidance_card.size = rect.size
+	# The actual gauge, rather than a second hard-coded reservation for it,
+	# defines the lower edge. This makes room for the ivory inset while keeping
+	# the player/hazard approach clear at the ordinary phone size.
+	var gauge_rect := _gauge_holder.get_rect()
+	if portrait or rect.intersects(gauge_rect.grow(GAP_M * _hud_scale)):
+		rect.position.y = maxf(_layout.safe_rect.position.y,
+			gauge_rect.position.y - GAP_M * _hud_scale - rect.size.y)
+	_guidance_card.position = rect.position
+
+
+func _update_next_objective() -> void:
+	var focus := _next_mission_index
+	if focus < 0:
+		for index: int in _mission_ids.size():
+			if not _mission_ids[index].is_empty():
+				focus = index
+				break
+	var teaching := _guidance_card != null and _guidance_card.visible
+	if _mission_heading != null:
+		_mission_heading.text = "BOARD COMPLETE" if _next_mission_index < 0 else "CHALLENGES"
+	var changed := false
+	for index: int in _mission_next_labels.size():
+		var face := _mission_rows[index].get_parent() as Control
+		var show_row := not _mission_ids[index].is_empty()
+		changed = changed or face.visible != show_row
+		face.visible = show_row
+		var marker := _mission_next_labels[index]
+		# Scope remains in the authoritative objective/accessibility wording.
+		# Repeating Across runs on the HUD adds a competing heading and blank row.
+		marker.visible = false
+		if marker.visible:
+			marker.text = _mission_scopes[index]
+			marker.accessibility_name = _mission_scopes[index]
+		_fit_mission_row(index)
+	if _mission_panel != null:
+		_mission_panel.visible = focus >= 0 and not teaching
+		if changed:
+			_mission_panel.reset_size()
+
+
 ## Card face for a HUD panel. Uses the game's shared baked card texture, so a
 ## HUD card costs no bake and is the same material as every menu card; only the
 ## padding is tightened for the smaller surface.
@@ -539,7 +920,7 @@ func _build_headline() -> void:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("gauge", 28.0 * s, 32.0 * s, 20.0 * s))
+	card.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("gauge", 40.0 * s, 44.0 * s, 30.0 * s))
 	_headline_column.add_child(card)
 
 	# A bare BoxContainer, not an HBoxContainer: the H/V subclasses have their
@@ -551,8 +932,12 @@ func _build_headline() -> void:
 	card.add_child(_top_box)
 
 	var view := _hud_design_rect()
-	var stat_width := (200.0 if view.x < NARROW_WIDTH * s else (208.0 if view.y > view.x else 230.0)) * s
+	# 212px fits the full “999 km” extreme in the reference66px type; the
+	# complete portrait card stays within the reserved540px headline width.
+	var stat_width := (212.0 if view.x < NARROW_WIDTH * s or view.y > view.x else 218.0) * s
 	_distance_label = _stat_pair(_top_box, "Distance", 66.0 * s, "0 m", stat_width)
+	_distance_caption = _distance_label.get_parent().get_child(1) as Label
+	_distance_caption.name = "RunnerDistanceCaption"
 	_top_divider = ColorRect.new()
 	_top_divider.color = Color(ICE, 0.20)
 	_top_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -565,7 +950,6 @@ func _build_headline() -> void:
 	row.add_theme_constant_override("separation", int(16.0 * s))
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_headline_column.add_child(row)
-	_build_lives_pill(row)
 	_build_fish_pill(row)
 	_build_multiplier_chip(row)
 
@@ -575,47 +959,25 @@ func _build_headline() -> void:
 func _stat_pair(parent: Control, caption: String, value_size: float,
 		value_text: String, min_width: float, color: Color = INK) -> Label:
 	var stack := VBoxContainer.new()
+	stack.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	stack.add_theme_constant_override("separation", 0)
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(stack)
 	var value := _value_label(value_text, value_size, color)
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value.custom_minimum_size = Vector2(min_width, 0.0)
+	# A long score must not enlarge the shared card into neighbouring HUD.
+	# _set_headline_value selects a complete, readable compact representation.
+	value.clip_text = true
+	value.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	stack.add_child(value)
-	var cap := _caption_label(caption, 21.0 * _hud_scale)
-	cap.add_theme_font_override("font", UITheme.caption_font())
+	var cap := _caption_label(caption, 24.0 * _hud_scale)
+	cap.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.clip_text = true
 	stack.add_child(cap)
 	return value
-
-
-## Hits-left indicator: one chunky pip per RunnerConfig.MAX_HITS, lit while the
-## hit is still available. Reads as "how many more mistakes do I get" at a
-## glance, which a bare number does not.
-func _build_lives_pill(parent: Control) -> void:
-	var s := _indicator_scale()
-	_lives_pill = PanelContainer.new()
-	_lives_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_lives_pill.add_theme_stylebox_override("panel", _pill_style(ICE, Color.WHITE, s))
-	parent.add_child(_lives_pill)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", int(maxf(5.0 * s, 3.0)))
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_lives_pill.add_child(row)
-	var pip := Vector2(44.0, 38.0) * s
-	_pip_alive = StyleBoxTexture.new()
-	_pip_alive.texture = RunnerHUDArt.hud_sprite("heart")
-	_pip_spent = _pip_alive.duplicate() as StyleBoxTexture
-	_pip_spent.texture = RunnerHUDArt.hud_sprite("heart_spent")
-	for i: int in RunnerConfig.MAX_HITS:
-		var dot := Panel.new()
-		dot.custom_minimum_size = pip
-		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		dot.add_theme_stylebox_override("panel", _pip_alive)
-		row.add_child(dot)
-		_life_pips.append(dot)
 
 
 ## Fish counter. Same drawn glyph as the racing HUD and the menu currency chip,
@@ -670,9 +1032,8 @@ func _build_multiplier_chip(parent: Control) -> void:
 	_multiplier_chip.add_child(_multiplier_label)
 
 
-## Avalanche gauge (bottom centre): the cushion of track between the player and
-## the wall, draining as it closes. A draining bar plus a falling metre count
-## says "you are losing ground" without needing to be read.
+## One danger indicator, replacing duplicate lives and a mostly steady metre
+## readout. More fill always means the avalanche is closer.
 func _build_gauge() -> void:
 	var s := _hud_scale
 	var bar_h := GAUGE_HEIGHT * s
@@ -694,16 +1055,15 @@ func _build_gauge() -> void:
 	var caption := HBoxContainer.new()
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(caption)
-	_gauge_tag = _caption_label("Avalanche Gap", 24.0 * s, INK)
+	_gauge_tag = _caption_label("AVALANCHE DANGER", 30.0 * s, INK)
 	_gauge_tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gauge_tag.clip_text = true
 	_gauge_tag.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	caption.add_child(_gauge_tag)
-	_gauge_value = _caption_label("", 24.0 * s, INK)
-	# The countdown freezes the chaser at its real starting gap. Seed that
-	# distance here, before the first running tick feeds set_stats.
+	_gauge_value = _caption_label("", 36.0 * s, INK)
+	# Countdown starts at a safe gap before the first running tick.
 	_shown_gap = maxi(int(RunnerConfig.CHASER_BASE_GAP), 0)
-	_gauge_value.text = "%d m BEHIND" % _shown_gap
+	_gauge_value.text = "SAFE"
 	_gauge_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	caption.add_child(_gauge_value)
 
@@ -730,14 +1090,21 @@ func _build_gauge() -> void:
 	_gauge_bar.offset_bottom = -inset
 	_gauge_bar.max_value = 1.0
 	_gauge_bar.step = 0.0
-	_gauge_bar.value = RunnerConfig.CHASER_BASE_GAP / GAUGE_DISPLAY_RANGE
+	_gauge_bar.value = 0.0
 	_gauge_bar.show_percentage = false
 	_gauge_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_gauge_bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
-	# One neutral fill, tinted through modulate. Re-baking a gradient stylebox as
-	# the danger ramps would be a texture upload per frame; a Color write is free.
-	_gauge_bar.add_theme_stylebox_override("fill", RunnerHUDArt.hud_panel("ice_fill", 0.0, 0.0, 0.0))
+	# Bake each semantic colour once. Multiplying the old blue painted texture
+	# by red only darkened its blue; it could never become an honest red warning.
+	_gauge_fills = [
+		UITheme.make_bar_fill(Color("078899"), Color("42c8d0")),
+		UITheme.make_bar_fill(Color("d4770c"), Color("ffc14d")),
+		UITheme.make_bar_fill(Color("c82727"), Color("ff6654")),
+	]
+	_gauge_fill_state = -1
+	_apply_avalanche_fill(RunnerConfig.CHASER_BASE_GAP)
 	_gauge_bar.modulate = Color.WHITE
+	_gauge_bar.tooltip_text = "Danger fills as the avalanche gets closer. Full means caught."
 	_gauge_bar.step = 0.0
 	groove.add_child(_gauge_bar)
 
@@ -842,17 +1209,21 @@ func _build_missions() -> void:
 	_mission_panel = PanelContainer.new()
 	_mission_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_mission_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mission_panel.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("card", 28.0 * s, 42.0 * s, 22.0 * s))
+	_mission_panel.add_theme_stylebox_override("panel", _result_snow_face(40.0 * s, 40.0 * s, 38.0 * s))
 	_mission_panel.visible = false
 	_root.add_child(_mission_panel)
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", int(maxf(GAP_S * s, 4.0)))
+	column.add_theme_constant_override("separation", int(maxf(16.0 * s, 8.0)))
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mission_panel.add_child(column)
+	# Hidden rows and wrapped titles settle their minimum height after layout.
+	# Shrink the free-standing card then, rather than retaining the old stack.
+	column.minimum_size_changed.connect(_mission_panel.reset_size, CONNECT_DEFERRED)
 
-	var head := _caption_label("Challenges", 36.0 * s, INK)
-	column.add_child(head)
+	_mission_heading = _caption_label("CHALLENGES", 44.0 * s, INK)
+	_mission_heading.autowrap_mode = TextServer.AUTOWRAP_OFF
+	column.add_child(_mission_heading)
 
 	# One baked fill for all three bars; the per-row colour is a modulate write.
 	var fill := UITheme.make_bar_fill(Color("099c2c"), Color("64ed56"))
@@ -863,16 +1234,9 @@ func _build_missions() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.visible = false
 		var row_face := PanelContainer.new()
-		var inset := StyleBoxFlat.new()
-		inset.bg_color = Color("eeeae2")
-		inset.border_color = Color(1.0, 1.0, 1.0, 0.88)
-		inset.border_width_top = 2
-		inset.set_corner_radius_all(int(18.0 * s))
-		inset.content_margin_top = 9.0 * s
-		inset.content_margin_left = 12.0 * s
-		inset.content_margin_right = 12.0 * s
-		inset.content_margin_bottom = 9.0 * s
-		row_face.add_theme_stylebox_override("panel", inset)
+		# One painted face; no nested grey pill competing with the objective.
+		row_face.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		row_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(row_face)
 		row_face.add_child(row)
 
@@ -902,7 +1266,6 @@ func _build_missions() -> void:
 		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		# Leave the painted card's rounded inner edge clear at large counters.
 		pct.add_theme_constant_override("outline_size", 0)
-		head_row.add_child(pct)
 
 		var mark: Control = null
 		if check != null:
@@ -918,6 +1281,23 @@ func _build_missions() -> void:
 			mark = _caption_label("OK", 12.0 * s, COLOR_GOAL)
 		mark.visible = false
 		head_row.add_child(mark)
+
+		var footer := BoxContainer.new()
+		footer.name = "MissionProgressFooter%d" % i
+		footer.add_theme_constant_override("separation", int(10.0 * s))
+		row.add_child(footer)
+		var next_label := _value_label("", 22.0 * s, Color("126d9d"))
+		next_label.name = "MissionNextObjective%d" % i
+		next_label.uppercase = true
+		next_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		next_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		next_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		next_label.hide()
+		footer.add_child(next_label)
+		footer.add_child(pct)
+		_mission_footers.append(footer)
+		_mission_next_labels.append(next_label)
+		_mission_scopes.append("")
 
 		var groove := _thin_bar(MISSION_BAR_HEIGHT * s, fill)
 		row.add_child(groove)
@@ -936,26 +1316,45 @@ func _build_missions() -> void:
 		_mission_done.append(false)
 
 
-## Large real totals must not squeeze an indivisible distance/unit into the
-## counter. Keep the normal reference row, moving its count below only when
-## the longest intact title word cannot fit beside that exact count.
+## Fit whole title and exact count beside each other when desktop has room.
+## Phones and long values retain a readable second line; never squeeze a word
+## or shrink type to force the compact shape. Scope precedes inline rows so
+## their progress bar sits directly beneath title/count without a blank footer.
 func _fit_mission_row(index: int) -> void:
 	if index >= _mission_labels.size(): return
 	var title := _mission_labels[index]
-	var metric := _mission_pcts[index]
 	var head := title.get_parent() as BoxContainer
 	if head.size.x <= 0.0: return
-	var font := title.get_theme_font("font")
-	var font_size := title.get_theme_font_size("font_size")
-	var title_width := font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	# Query current text, not the Label's cached minimum before container sort.
-	# This matters at 999 -> 1,000 while the parent itself keeps the same width.
-	var side_width := metric.get_theme_font("font").get_string_size(metric.text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, metric.get_theme_font_size("font_size")).x if metric.visible else 0.0
-	if _mission_marks[index].visible: side_width += _mission_marks[index].get_combined_minimum_size().x
-	var stack := title_width + side_width + head.get_theme_constant("separation") + 8.0 > head.size.x
-	if head.vertical != stack: head.vertical = stack
-	metric.size_flags_horizontal = Control.SIZE_SHRINK_END if stack else Control.SIZE_FILL
+	var row := _mission_rows[index] as VBoxContainer
+	var counter := _mission_pcts[index]
+	var marker := _mission_next_labels[index]
+	var footer := _mission_footers[index]
+	var portrait := _layout != null and _layout.is_portrait()
+	var separation := float(head.get_theme_constant("separation"))
+	var check_width := _mission_marks[index].get_combined_minimum_size().x if _mission_marks[index].visible else 0.0
+	var count_width := counter.get_combined_minimum_size().x if counter.visible else 0.0
+	var title_width := title.get_theme_font("font").get_string_size(title.text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x
+	var needed := title_width + (count_width + separation if counter.visible else 0.0) \
+		+ (check_width + separation if _mission_marks[index].visible else 0.0)
+	var inline_count := not portrait and needed <= head.size.x
+	var destination: BoxContainer = head if inline_count else footer
+	if counter.get_parent() != destination:
+		counter.reparent(destination, false)
+		if inline_count: head.move_child(counter, 1)
+	counter.size_flags_horizontal = Control.SIZE_SHRINK_END
+	counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER if inline_count else Control.SIZE_SHRINK_END
+	footer.vertical = portrait
+	footer.alignment = BoxContainer.ALIGNMENT_END
+	footer.add_theme_constant_override("separation", roundi((2.0 if portrait else 10.0) * _hud_scale))
+	footer.visible = marker.visible or (counter.visible and not inline_count)
+	var footer_index := 0 if inline_count else 1
+	if footer.get_index() != footer_index: row.move_child(footer, footer_index)
+	var available := head.size.x - (check_width + separation if _mission_marks[index].visible else 0.0)
+	if inline_count and counter.visible: available -= count_width + separation
+	var height := GuidanceArt.text_height(title, maxf(available, 1.0))
+	if not is_equal_approx(title.custom_minimum_size.y, height):
+		title.custom_minimum_size.y = height
 
 
 ## Recessed thin channel with a progress fill inside it, the same material as
@@ -1158,7 +1557,7 @@ func _build_floaters() -> void:
 ## avalanche gauge: a celebration belongs where the player's peripheral vision
 ## already is, and that strip is empty deck rather than track they are reading.
 func _build_banner() -> void:
-	var s := _hud_scale
+	var s := maxf(_hud_scale, 1.0)
 	_banner = PanelContainer.new()
 	_banner.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -1192,8 +1591,10 @@ func _build_banner() -> void:
 	column.add_theme_constant_override("separation", 0)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(column)
-	column.add_child(_caption_label("Challenge Complete", 18.0 * s, COLOR_GOAL))
-	_banner_title = _value_label("", 26.0 * s, INK)
+	column.add_child(_caption_label("Challenge Complete", 36.0 * s, INK))
+	_banner_title = _value_label("", 40.0 * s, INK)
+	_banner_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banner_title.custom_minimum_size.x = 650.0 * s
 	column.add_child(_banner_title)
 
 
@@ -1218,24 +1619,66 @@ func _build_message() -> void:
 	_message_label.add_theme_constant_override("shadow_offset_y", int(5.0 * _hud_scale))
 	_root.add_child(_message_label)
 
-	# A quiet objective under the countdown makes the chase explicit before
-	# the player moves. Built once, then shares the callout's existing fade.
-	_objective_label = _value_label("Stay ahead of the avalanche", 24.0 * _hud_scale)
-	_objective_label.add_theme_constant_override("outline_size", int(6.0 * _hud_scale))
-	_objective_label.add_theme_color_override("font_outline_color", ExpeditionMenuStyle.IVORY)
+	# Countdown copy sits on opaque ivory. Its contrast no longer depends on
+	# the moving snow, and its two live lines never overlap each other.
+	_start_card = PanelContainer.new()
+	_start_card.name = "RunnerStartCard"
+	_start_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_start_card.add_theme_stylebox_override("panel", GuidanceArt.card_face(40.0, 40.0, 32.0))
+	# Painted snow rim surrounds a fully opaque quiet area under both lines.
+	var backing := Panel.new()
+	backing.name = "StartTextBacking"
+	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var face := StyleBoxFlat.new()
+	face.bg_color = Color("fff7e6")
+	face.set_corner_radius_all(10)
+	backing.add_theme_stylebox_override("panel", face)
+	_start_card.add_child(backing)
+	_start_card.hide()
+	_root.add_child(_start_card)
+	var lines := Control.new()
+	lines.name = "StartCardLines"
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_start_card.add_child(lines)
+	_start_label = _value_label("", 86, Color("19334a"))
+	_start_label.name = "RunnerStartCount"
+	_start_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lines.add_child(_start_label)
+	_objective_label = _value_label("Stay ahead of the avalanche", 54, Color("19334a"))
 	_objective_label.name = "RunnerObjective"
-	_objective_label.anchor_left = 0.0
-	_objective_label.anchor_right = 1.0
-	_objective_label.anchor_top = 0.38
-	_objective_label.anchor_bottom = 0.38
-	_objective_label.offset_top = 72.0 * _hud_scale
-	_objective_label.offset_bottom = 72.0 * _hud_scale
-	# Wrapping grows downward, so a narrow portrait line never covers the count.
-	_objective_label.grow_vertical = Control.GROW_DIRECTION_END
 	_objective_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_objective_label.hide()
-	_root.add_child(_objective_label)
+	lines.add_child(_objective_label)
+
+
+func _layout_start_message() -> void:
+	if _start_card == null or _layout == null:
+		return
+	var portrait := _layout.is_portrait()
+	var s := _hud_scale
+	var width := minf((850.0 if portrait else 700.0) * s, _layout.safe_rect.size.x - 48.0)
+	_start_label.add_theme_font_size_override("font_size", roundi((86.0 if portrait else 66.0) * s))
+	_objective_label.add_theme_font_size_override("font_size", roundi((54.0 if portrait else 32.0) * (maxf(s, 1.0) if portrait else s)))
+	# Native label minimums briefly assume a zero-width wrap before first frame.
+	# Keep them inside a fixed-size Control so PanelContainer never inherits that
+	# transient height and flashes a nearly full-screen blank card.
+	var inner_width := maxf(width - 80.0, 1.0)
+	var count_height := ceilf(_start_label.get_theme_font("font").get_height(
+		_start_label.get_theme_font_size("font_size")) + 2.0)
+	var objective_height := GuidanceArt.text_height(_objective_label, inner_width)
+	var height := ceilf(40.0 + count_height + 4.0 + objective_height + 32.0)
+	var lines := _start_card.get_node("StartCardLines") as Control
+	lines.custom_minimum_size = Vector2(inner_width, count_height + 4.0 + objective_height)
+	lines.size = lines.custom_minimum_size
+	_start_label.position = Vector2.ZERO
+	_start_label.size = Vector2(inner_width, count_height)
+	_objective_label.position = Vector2(0.0, count_height + 4.0)
+	_objective_label.size = Vector2(inner_width, objective_height)
+	_start_card.custom_minimum_size = Vector2(width, height)
+	_start_card.position = Vector2((_hud_view_size.x - width) * 0.5,
+		maxf(_hud_view_size.y * 0.24, _headline_column.position.y + _headline_column.size.y + 18.0))
+	_start_card.size = Vector2(width, height)
 
 
 ## Staggered arrival for the whole overlay, so a run opens with the interface
@@ -1275,9 +1718,11 @@ func _relayout() -> void:
 	var safe_bottom := _layout.safe_insets.w
 	var narrow := width < NARROW_WIDTH * s
 	if _distance_label != null:
-		var stat_width := (200.0 if narrow else (208.0 if _layout.is_portrait() else 230.0)) * s
+		var stat_width := (212.0 if narrow or _layout.is_portrait() else 218.0) * s
 		_distance_label.custom_minimum_size.x = stat_width
 		_score_label.custom_minimum_size.x = stat_width
+		_set_headline_value(_distance_label, maxi(_shown_distance, 0), true)
+		_set_headline_value(_score_label, maxi(_shown_score, 0))
 	_resize_indicators()
 	if _top_box != null:
 		_top_box.vertical = narrow
@@ -1304,7 +1749,7 @@ func _relayout() -> void:
 	# readout on the in-between widths (a portrait phone reports ~800).
 	var ring_width := RING_SIZE * s + 34.0 * s
 	var headline_w := (HEADLINE_COLUMN_WIDTH if narrow else HEADLINE_ROW_WIDTH) * s
-	var headline_h := (HEADLINE_COLUMN_HEIGHT if narrow else HEADLINE_ROW_HEIGHT) * s
+	var headline_h := _headline_content_height(narrow, s)
 	var top_margin := maxf((76.0 if _layout.is_portrait() else 56.0) * s, safe_top)
 	var side_room := (width - headline_w) * 0.5 - margin - GAP_M * s
 	var stacked := side_room < maxf(ring_width, MISSION_MIN_WIDTH * s)
@@ -1341,36 +1786,35 @@ func _relayout() -> void:
 		# Desktop-sized counter text was taking half the phone row and leaving
 		# single units on another line. Limit this adjustment to challenge text.
 		for index: int in _mission_labels.size():
-			_mission_labels[index].add_theme_font_size_override("font_size", roundi((22.0 if _layout.is_portrait() else 26.0) * s))
-			_mission_pcts[index].add_theme_font_size_override("font_size", roundi((18.0 if _layout.is_portrait() else 24.0) * s))
+			_mission_labels[index].add_theme_font_size_override("font_size", roundi((40.0 if _layout.is_portrait() else 28.0) * s))
+			_mission_pcts[index].add_theme_font_size_override("font_size", roundi((36.0 if _layout.is_portrait() else 26.0) * s))
+			_mission_next_labels[index].add_theme_font_size_override("font_size", roundi((28.0 if _layout.is_portrait() else 22.0) * s))
 			_fit_mission_row(index)
 	if _banner != null:
 		# Leave a visible gap above the thicker sculpted gauge and its snow cap.
-		_banner.offset_bottom = -(maxf((124.0 if _layout.is_portrait() else 42.0) * s, safe_bottom) + 140.0 * s)
+		_banner.offset_bottom = -(maxf((96.0 if _layout.is_portrait() else 42.0) * s, safe_bottom) + 140.0 * s)
 	if _gauge_holder != null:
-		_gauge_holder.offset_bottom = -maxf((124.0 if _layout.is_portrait() else 42.0) * s, safe_bottom)
+		_gauge_holder.offset_bottom = -maxf((96.0 if _layout.is_portrait() else 42.0) * s, safe_bottom)
 	if _message_label != null:
 		var anchor := 0.42 if narrow else 0.38
 		_message_label.anchor_top = anchor
 		_message_label.anchor_bottom = anchor
-		if _objective_label != null:
-			_objective_label.anchor_top = anchor
-			_objective_label.anchor_bottom = anchor
-			_objective_label.offset_left = margin
-			_objective_label.offset_right = -margin
+
 	if _speed_material != null and _view_size.y > 0.0:
 		_speed_material.set_shader_parameter("aspect", _view_size.x / _view_size.y)
 	if _game_over_buttons != null:
 		_game_over_buttons.vertical = true
 	_relayout_results()
+	_layout_guidance()
+	_layout_start_message()
+	_update_next_objective()
 
 
 func _resize_indicators() -> void:
 	var s := _indicator_scale()
-	if is_equal_approx(s, _indicator_applied_scale) or _lives_pill == null or _fish_pill == null:
+	if is_equal_approx(s, _indicator_applied_scale) or _fish_pill == null:
 		return
 	_indicator_applied_scale = s
-	_lives_pill.add_theme_stylebox_override("panel", _pill_style(ICE, Color.WHITE, s))
 	_fish_pill.add_theme_stylebox_override("panel", _pill_style(ICE, Color.WHITE, s))
 	_chip_quiet = _pill_style(ICE, Color.WHITE, s)
 	_chip_hot = _pill_style(UITheme.COLOR_GOLD, Color("ffdc91"), s)
@@ -1384,16 +1828,28 @@ func _resize_indicators() -> void:
 	_multiplier_label.custom_minimum_size.x = 60.0 * s
 
 
+## Daily target uses the existing caption; account for its measured second line
+## when the mission stack sits below the headline. Normal geometry keeps its floor.
+func _headline_content_height(narrow: bool, s: float) -> float:
+	var floor_height := (HEADLINE_COLUMN_HEIGHT if narrow else HEADLINE_ROW_HEIGHT) * s
+	return maxf(floor_height, _headline_column.get_combined_minimum_size().y) \
+		if _headline_column != null else floor_height
+
+
 ## Rotation changes composition in place: score, focus, and completed challenges
 ## remain the same nodes, so resizing cannot restart a count-up or lose input.
 func _relayout_results() -> void:
 	if _game_over == null or _results_card == null:
 		return
 	var portrait := _view_size.y >= _view_size.x
-	var result_unit := (_view_size.x / 1080.0) if portrait else (_view_size.y / 1080.0)
+	# The portrait reference is a 600-unit phone layout. Scaling its type from
+	# the old 1080-unit art canvas made 430px output read like 10px body copy.
+	var result_unit := (_view_size.x / 600.0) if portrait else (_view_size.y / 1560.0)
+	# Results live outside the scaled in-run root; use viewport-space insets.
+	var bottom_inset := LayoutProfile.for_viewport(get_viewport()).safe_insets.w if portrait else 0.0
 	_scale_result_layout(_results_card, result_unit)
 	(_results_inset_margin.get_parent() as VBoxContainer).alignment = BoxContainer.ALIGNMENT_BEGIN if portrait else BoxContainer.ALIGNMENT_END
-	_results_inset_margin.add_theme_constant_override("margin_bottom", roundi(_view_size.y * 0.04) if not portrait else 16)
+	_results_inset_margin.add_theme_constant_override("margin_bottom", roundi(_view_size.y * 0.04) if not portrait else ceili(16.0 + bottom_inset))
 	if _results_background != null:
 		_results_background.texture = RunnerHUDArt.caught_background(portrait)
 	_results_stage.visible = not portrait
@@ -1401,32 +1857,47 @@ func _relayout_results() -> void:
 	# Reserve the actual card height first. At the touch layout's 792x1408
 	# logical size, a fixed 43% hero spacer hid Base Camp below the first view.
 	var card_height := _results_card.get_combined_minimum_size().y
-	_results_art_space.custom_minimum_size.y = minf(_view_size.y * 0.50,
-		maxf(0.0, _view_size.y - card_height - 64.0)) if portrait else 0.0
+	var holder := _results_inset_margin.get_parent() as VBoxContainer
+	# Include every outer layout cost. The old bottom-safe-area+24 estimate
+	# omitted part of the top/bottom margins and sibling separation, leaving
+	# a thin page scrollbar when the Daily title and new-best receipt grew.
+	var outer_height := float(_results_inset_margin.get_theme_constant("margin_top") +
+		_results_inset_margin.get_theme_constant("margin_bottom") + holder.get_theme_constant("separation"))
+	_results_art_space.custom_minimum_size.y = minf(_view_size.y * 0.025,
+		maxf(0.0, _view_size.y - card_height - outer_height - 2.0)) if portrait else 0.0
 	_results_title.anchor_top = 0.05 if portrait else 0.02
 	_results_title.anchor_left = 0.08 if portrait else 0.035
 	_results_title.anchor_right = 0.92 if portrait else 0.47
 	_results_title.anchor_bottom = 0.28 if portrait else 0.40
-	_results_card.custom_minimum_size.x = _view_size.x * (0.90 if portrait else 0.42)
+	_results_card.custom_minimum_size.x = minf(_view_size.x * 0.94, _view_size.x - 32.0) if portrait else _view_size.x * 0.42
 	_results_inset_margin.add_theme_constant_override("margin_right", 16 if portrait else roundi(_view_size.x * 0.08))
 	if not _results_summary.has_meta("portrait") or _results_summary.get_meta("portrait", not portrait) != portrait \
 			or not is_equal_approx(float(_results_summary.get_meta("result_unit", 0.0)), result_unit):
 		_results_summary.set_meta("portrait", portrait)
 		_results_summary.set_meta("result_unit", result_unit)
-		_results_summary.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if portrait else ExpeditionMenuStyle.material_card(16.0 * result_unit, 16.0 * result_unit))
+		_results_summary.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	for label: Label in _results_mission_labels:
-		# Separate full labels remain readable after rotation; no joined summary,
-		# ellipsis, or fixed line cap can hide a completed challenge.
-		var font_size := roundi(28.0 * result_unit)
+		var compact_chip := bool(label.get_meta("results_completed_chip", false))
+		var font_size := maxi(roundi((26.0 if compact_chip else 35.0) * result_unit),
+			16 if compact_chip else 18)
+		if not portrait:
+			font_size = maxi(font_size, ceili(18.0 / _results_output_scale()))
 		if label.get_theme_font_size("font_size") != font_size:
 			label.add_theme_font_size_override("font_size", font_size)
-		label.custom_minimum_size.y = 34.0 * result_unit
+		label.custom_minimum_size.y = 30.0 * result_unit if compact_chip else 38.0 * result_unit
+
+
+## Desktop reference type is specified at the displayed window size; the
+## game canvas may be1920wide inside a1280px browser. Phone sizing is separate.
+func _results_output_scale() -> float:
+	var window := get_window()
+	return maxf(float(window.size.x) / maxf(_view_size.x, 1.0), 0.001) if window != null else 1.0
 
 
 ## Scale the authored results layout against its logical reference width, not
 ## global UI touch scaling. Keep nodes/data/focus intact when rotating.
 func _scale_result_layout(node: Control, unit: float) -> void:
-	if node.name == "CompletedMissionText":
+	if node.has_meta("results_mission_text"):
 		return # Its full-label metrics are orientation-specific immediately above.
 	if not node.has_meta("results_design_min"):
 		node.set_meta("results_design_min", node.custom_minimum_size)
@@ -1444,14 +1915,43 @@ func _scale_result_layout(node: Control, unit: float) -> void:
 				panel.content_margin_right, panel.content_margin_bottom))
 		if node.name == "IllustratedAction":
 			node.set_meta("results_design_offsets", Vector2(node.offset_left, node.offset_right))
-	if node != _results_card:
-		var minimum: Vector2 = node.get_meta("results_design_min")
-		if not node.custom_minimum_size.is_equal_approx(minimum * unit): node.custom_minimum_size = minimum * unit
+	if node != _results_card and node != _results_detail_scroll:
+		var minimum_unit := unit
+		if _view_size.x > _view_size.y and node.name in ["ResultsBankedOpticalRow", "ResultsBankedUnit"]:
+			# Reserve the same glyph/fish scale before layout; alignment itself
+			# never mutates minima and therefore cannot create a resize loop.
+			minimum_unit = maxf(unit, 28.0 / (44.0 * _results_output_scale()))
+		var minimum: Vector2 = node.get_meta("results_design_min") * minimum_unit
+		if node.has_meta("daily_results_art") and _view_size.x > _view_size.y:
+			# The arched title is taller at the same legible word width. Include
+			# its transparent inset without squeezing the lettering below260px.
+			minimum.y = maxf(minimum.y, 80.0 / _results_output_scale())
+		# Dense desktop summaries scale Base Camp below its touch-target floor
+		# at 1080px height. Keep the authored art/text scale; reserve hit area.
+		if node is Button and node.get_parent() == _game_over_buttons:
+			minimum.y = maxf(minimum.y, 72.0)
+		if not node.custom_minimum_size.is_equal_approx(minimum): node.custom_minimum_size = minimum
 	for key: String in node.get_meta("results_design_constants"):
 		var value := roundi(float(node.get_meta("results_design_constants")[key]) * unit)
 		if node.get_theme_constant(key) != value: node.add_theme_constant_override(key, value)
 	if node.has_meta("results_design_font"):
 		var font_size := maxi(1, roundi(float(node.get_meta("results_design_font")) * unit))
+		if node.name == "ResultsOutcomeTitle":
+			font_size = maxi(font_size, 26)
+		elif node.name in ["ResultsFailureInstruction", "ResultsFishBanked", "ResultsTargetRemaining"]:
+			font_size = maxi(font_size, 18)
+		elif node.name in ["ResultsStatCaption", "ResultsBoardReward", "ResultsNextGoalHeading", "ResultsAdditionalGoals"]:
+			font_size = maxi(font_size, 16)
+		if _view_size.x > _view_size.y:
+			var physical_floor := 0.0
+			if node.name in ["ResultsFailureHeading", "ResultsRecapHeading", "ResultsBankedCaption",
+					"ResultsNextGoalHeading", "ResultsChallengeHeading", "ResultsGoalScope"]:
+				physical_floor = 12.0
+			elif node.name in ["ResultsFailureInstruction", "ResultMissionProgress"]:
+				physical_floor = 18.0
+			elif node.name == "ResultsFishBanked":
+				physical_floor = 28.0
+			font_size = maxi(font_size, ceili(physical_floor / _results_output_scale()))
 		if node.get_theme_font_size("font_size") != font_size: node.add_theme_font_size_override("font_size", font_size)
 	if node.has_meta("results_design_padding"):
 		var padding: Vector4 = node.get_meta("results_design_padding")
@@ -1461,8 +1961,8 @@ func _scale_result_layout(node: Control, unit: float) -> void:
 			# Snow corners keep a fixed logical radius, while phone text scales
 			# down. Reserve the painted ivory interior for portrait captions.
 			if side == SIDE_TOP and _view_size.y >= _view_size.x:
-				if node.name == "ResultsScorePanel": value = 36.0
-				elif String(node.name).begins_with("ResultsStatPanel"): value = 28.0
+				if node.name == "ResultsScorePanel": value = 40.0
+				elif String(node.name).begins_with("ResultsStatPanel"): value = 16.0
 			if value >= 0.0 and not is_equal_approx(panel.get_content_margin(side), value * unit):
 				panel.set_content_margin(side, value * unit)
 	if node.has_meta("results_design_offsets"):
@@ -1516,7 +2016,7 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 	var metres := maxi(int(distance_m), 0)
 	if metres != _shown_distance:
 		_shown_distance = metres
-		_distance_label.text = "%d m" % metres
+		_set_headline_value(_distance_label, metres, true)
 
 	# The score TARGET moves here; the drawn number chases it in _process, so a
 	# +50 fish reads as a surge instead of as a changed digit.
@@ -1527,7 +2027,7 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 		# run-scoped challenge list is reset here.
 		_score_display = _score_target
 		_shown_score = score
-		_score_label.text = group_digits(score)
+		_set_headline_value(_score_label, score)
 		_completed_missions = PackedStringArray()
 
 	if fish != _shown_fish:
@@ -1542,20 +2042,15 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 	if not _demo_blocks():
 		_apply_multiplier(multiplier, multiplier > _shown_multiplier and _shown_multiplier > 0)
 
+	# Collision state remains available to callers, but has one visual meaning:
+	# the avalanche closes. Do not repeat it as an independent heart system.
 	if hits_left != _shown_hits:
 		var lost := _shown_hits >= 0 and hits_left < _shown_hits
 		_shown_hits = hits_left
-		for i: int in _life_pips.size():
-			_life_pips[i].add_theme_stylebox_override("panel",
-				_pip_alive if i < hits_left else _pip_spent)
 		if lost:
-			_punch(_lives_pill, 1.2)
-			# The pip that just went out gets its own collapse, so the loss has a
-			# location on screen and not just a colour change.
-			if hits_left >= 0 and hits_left < _life_pips.size():
-				_punch(_life_pips[hits_left], 1.9)
+			_punch(_gauge_holder, 1.06)
 
-	_gauge_bar.value = clampf(chaser_gap / GAUGE_DISPLAY_RANGE, 0.0, 1.0)
+	_gauge_bar.value = avalanche_danger(chaser_gap)
 	_danger_gap = chaser_gap
 	# Curved rather than linear, and deliberately back-loaded: the wash stays a
 	# hint through the half of the window the player can still run out of, and
@@ -1563,17 +2058,12 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 	# label carry the urgent warning; the edge wash remains a supporting cue.
 	_veil_base = pow(clampf((DANGER_GAP - chaser_gap) / DANGER_GAP, 0.0, 1.0), 1.25) \
 		* VEIL_ALPHA
-	var gap_m := maxi(int(chaser_gap), 0)
-	if gap_m != _shown_gap:
-		_shown_gap = gap_m
-		_gauge_value.text = "%d m BEHIND" % gap_m
-		# Colour is re-derived on the metre tick rather than every frame: a
-		# theme override is a dictionary write, the gauge value is not.
-		var heat := clampf((WARN_GAP - chaser_gap) / maxf(WARN_GAP - DANGER_GAP, 0.001), 0.0, 1.0)
-		var tint := ICE.lerp(COLOR_DANGER, heat)
-		_gauge_bar.modulate = Color.WHITE.lerp(Color(1.0, 0.54, 0.48), heat)
-		_gauge_value.add_theme_color_override("font_color",
-			tint if heat > 0.0 else INK)
+	_shown_gap = maxi(int(chaser_gap), 0)
+	_gauge_value.text = avalanche_status(chaser_gap)
+	_gauge_value.accessibility_name = "Avalanche " + _gauge_value.text.to_lower()
+	_apply_avalanche_fill(chaser_gap)
+	_gauge_bar.accessibility_name = ("Avalanche danger: " + _gauge_value.text.to_lower()
+		+ ". Fills as the avalanche gets closer.")
 
 	var danger := chaser_gap < DANGER_GAP
 	if danger != _in_danger:
@@ -1581,15 +2071,36 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 		_set_danger(danger)
 
 
-## Enters/leaves the committed danger read. The veil and the tag's pulse are
-## driven continuously in _process (their RATE is part of the escalation, which
-## a fixed-duration tween cannot express); this only owns the one-shot swap.
+func _apply_avalanche_fill(gap: float) -> void:
+	var state := 2 if gap < DANGER_GAP else (1 if gap < WARN_GAP else 0)
+	if state == _gauge_fill_state:
+		return
+	_gauge_fill_state = state
+	_gauge_bar.add_theme_stylebox_override("fill", _gauge_fills[state])
+
+
+static func avalanche_danger(gap: float) -> float:
+	return clampf(1.0 - gap / RunnerConfig.CHASER_BASE_GAP, 0.0, 1.0)
+
+
+static func avalanche_status(gap: float) -> String:
+	if gap <= 0.05:
+		return "CAUGHT"
+	if gap < DANGER_GAP:
+		return "CRITICAL"
+	if gap < WARN_GAP:
+		return "CLOSING"
+	return "SAFE"
+
+
+## Enters/leaves the danger read. Text stays dark and opaque; the edge veil
+## and gauge color carry the changing urgency.
 func _set_danger(danger: bool) -> void:
 	if _gauge_tag == null:
 		return
 	_gauge_tag.add_theme_color_override("font_color",
-		COLOR_DANGER if danger else INK_MUTED)
-	_gauge_tag.text = "AVALANCHE CLOSE!" if danger else "AVALANCHE GAP"
+		INK if danger else INK_MUTED)
+	_gauge_tag.text = "AVALANCHE DANGER"
 	_beat_phase = 0.0
 	if danger:
 		_punch(_gauge_holder, 1.06)
@@ -1628,6 +2139,47 @@ static func group_digits(value: int) -> String:
 		if count % 3 == 0 and i > 0:
 			out = "," + out
 	return ("-" + out) if value < 0 else out
+
+
+## Units and precision depend on distance, never the width of individual digits.
+## Otherwise e.g. a narrow1 can switch a growing kilometre reading back to metres.
+static func _distance_readout(metres: int) -> String:
+	if metres < 1000:
+		return "%d m" % metres
+	if metres < 10000:
+		return "%.1f km" % (floorf(float(metres) / 100.0) / 10.0)
+	if metres < 1000000:
+		return "%d km" % int(metres / 1000.0)
+	for scale_info: Array in [[1000000000000.0, "B"], [1000000000.0, "M"], [1000000.0, "K"]]:
+		if metres >= float(scale_info[0]):
+			return "%d%s km" % [int(float(metres) / float(scale_info[0])), scale_info[1]]
+	return "0 m"
+
+
+## Preserve exact ordinary values at the reference type size; compact only
+## values that would escape their fixed stat column. Floor the abbreviated
+## number so the HUD never claims an unearned next milestone. Exact amounts
+## remain in the accessible description and tooltip.
+func _set_headline_value(label: Label, amount: int, distance: bool = false) -> void:
+	var safe_amount := maxi(amount, 0)
+	var exact := group_digits(safe_amount) + (" m" if distance else "")
+	var shown := _distance_readout(safe_amount) if distance else exact
+	var font := label.get_theme_font("font")
+	var points := label.get_theme_font_size("font_size")
+	var width := label.custom_minimum_size.x
+	if not distance and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > width:
+		for scale_info: Array in [[1000.0, "K"], [1000000.0, "M"], [1000000000.0, "B"], [1000000000000.0, "T"]]:
+			var divisor: float = scale_info[0]
+			if safe_amount < divisor: break
+			var number := ("%.1f" % (floorf(float(safe_amount) / divisor * 10.0) / 10.0)).trim_suffix(".0")
+			var suffix := " km" if distance and divisor == 1000.0 else String(scale_info[1]) + (" m" if distance else "")
+			shown = number + suffix
+			if font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x <= width: break
+			shown = str(int(float(safe_amount) / divisor)) + suffix
+			if font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x <= width: break
+	label.text = shown
+	label.tooltip_text = exact
+	label.accessibility_description = exact + (" travelled" if distance else " points")
 
 
 ## Swaps any character the bundled fallback font cannot draw for one it can.
@@ -1684,7 +2236,7 @@ func _tick_score(delta: float) -> void:
 		if _shown_score != int(_score_target):
 			_shown_score = int(_score_target)
 			_score_display = _score_target
-			_score_label.text = group_digits(_shown_score)
+			_set_headline_value(_score_label, _shown_score)
 		return
 	var step := gap * minf(delta * SCORE_CHASE, 1.0)
 	if absf(step) < SCORE_MIN_RATE * delta:
@@ -1693,7 +2245,7 @@ func _tick_score(delta: float) -> void:
 	var drawn := int(_score_display)
 	if drawn != _shown_score:
 		_shown_score = drawn
-		_score_label.text = group_digits(drawn)
+		_set_headline_value(_score_label, drawn)
 
 
 ## Rise / drift / pop / fade for every live floater. Reads and writes only
@@ -1802,8 +2354,7 @@ func _tick_powerups(delta: float) -> void:
 
 
 ## The escalation: the veil deepens with proximity AND beats faster, and the
-## gauge tag beats with it. Two channels moving together is what separates
-## "close" from "about to die"; one of them alone reads as decoration.
+## gauge retains stable readable text while the surrounding veil carries urgency.
 func _tick_danger(delta: float) -> void:
 	if _danger_veil == null:
 		return
@@ -1823,7 +2374,7 @@ func _tick_danger(delta: float) -> void:
 	var beat := pow(0.5 + 0.5 * sin(_beat_phase), 2.2)
 	_danger_veil.modulate.a = _veil_base * (0.80 + 0.42 * beat)
 	if _gauge_tag != null:
-		_gauge_tag.modulate.a = 0.42 + 0.58 * beat
+		_gauge_tag.modulate.a = 1.0
 
 
 ## --- Floaters ---------------------------------------------------------------
@@ -2019,12 +2570,14 @@ static func compact_mission_title(entry: Dictionary) -> String:
 			return "DODGE %s m" % target
 		RunnerMissions.Kind.MULTIPLIER_RUN:
 			return "RUN %s m AT x%d+" % [target, int(entry.get("mult", 2))]
-		RunnerMissions.Kind.FISH_TOTAL, RunnerMissions.Kind.FISH_RUN:
-			return "COLLECT %s FISH" % target
+		RunnerMissions.Kind.FISH_TOTAL:
+			return "%s FISH TOTAL" % target
+		RunnerMissions.Kind.FISH_RUN:
+			return "%s FISH THIS RUN" % target
 		RunnerMissions.Kind.JUMP_TOTAL, RunnerMissions.Kind.JUMP_RUN:
-			return "JUMP %s TIMES" % target
+			return "JUMP OVER %s OBSTACLES" % target
 		RunnerMissions.Kind.SLIDE_TOTAL, RunnerMissions.Kind.SLIDE_RUN:
-			return "SLIDE %s TIMES" % target
+			return "SLIDE UNDER %s BARRIERS" % target
 		RunnerMissions.Kind.LANE_TOTAL, RunnerMissions.Kind.LANE_RUN:
 			return "%s LANE CHANGES" % target
 		RunnerMissions.Kind.NEAR_MISS_TOTAL, RunnerMissions.Kind.NEAR_MISS_RUN:
@@ -2051,6 +2604,7 @@ func set_missions(rows: Array) -> void:
 	if _root == null or _demo_blocks():
 		return
 	var any := false
+	_next_mission_index = -1
 	for i: int in _mission_rows.size():
 		if i >= rows.size():
 			_retire_mission(i)
@@ -2060,13 +2614,17 @@ func set_missions(rows: Array) -> void:
 		var text := String(entry.get("text", ""))
 		var progress := clampf(float(entry.get("progress", 0.0)), 0.0, 1.0)
 		var done := bool(entry.get("done", false))
+		_mission_scopes[i] = String(entry.get("scope", ""))
+		if not done and _next_mission_index == -1:
+			_next_mission_index = i
 		any = true
 		var row := _mission_rows[i]
 		var fresh := id != _mission_ids[i] or text != _mission_labels[i].tooltip_text
 		if fresh:
 			_mission_ids[i] = id
 			# Keep a distance and its unit on the same line at every HUD scale.
-			_mission_labels[i].text = compact_mission_title(entry).replace(" m", "\u00a0m")
+			var caption := compact_mission_title(entry)
+			_mission_labels[i].text = (caption.left(1) + caption.substr(1).to_lower()).replace(" m", "\u00a0m")
 			_mission_labels[i].tooltip_text = text
 			_mission_labels[i].accessibility_name = text
 			# Containers grow for the complete typed title; never hide a third line.
@@ -2103,6 +2661,7 @@ func set_missions(rows: Array) -> void:
 			_fit_mission_row(i)
 	if _mission_panel != null:
 		_mission_panel.visible = any
+	_update_next_objective()
 
 
 ## Finished treatment: the bar goes green and full, the percentage is replaced
@@ -2175,40 +2734,22 @@ func show_mission_complete(text: String) -> void:
 		return
 	# This channel also carries aggregate set rewards. Only set_missions or
 	# the authoritative run summary may register a completed challenge.
+	if _guidance_card != null and _guidance_card.visible:
+		# The lesson owns the lower reading area. Deliver the reward notice once
+		# it closes, instead of covering the instruction that earns the reward.
+		_banner_pending = text
+		return
 	_banner_title.text = font_safe(text)
 	_banner.visible = true
+	_banner.modulate.a = 1.0
+	_banner.scale = Vector2.ONE
 	if _headless:
 		return
 	if _banner_tween != null and _banner_tween.is_valid():
 		_banner_tween.kill()
-	if _reduced:
-		_banner.modulate.a = 1.0
-		_banner.scale = Vector2.ONE
-		_banner_tween = create_tween()
-		_banner_tween.tween_interval(1.8)
-		_banner_tween.tween_property(_banner, "modulate:a", 0.0, 0.4)
-		_banner_tween.tween_callback(func() -> void: _banner.visible = false)
-		return
-	# Squash-and-stretch rather than a slide: the banner is anchor-positioned, so
-	# tweening its `position` would fight _relayout and leave it displaced if a
-	# second completion lands mid-flight. Scale moves it without touching layout.
-	_banner.modulate.a = 0.0
-	_banner.scale = Vector2(0.82, 0.35)
 	_banner_tween = create_tween()
-	_banner_tween.set_parallel(true)
-	_banner_tween.tween_property(_banner, "modulate:a", 1.0, 0.18)
-	_banner_tween.tween_property(_banner, "scale", Vector2.ONE, 0.48) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# Entry properties share one step; the reading interval, exit and hide must
-	# follow it. Leaving parallel mode enabled hid the banner at 0.48 seconds.
-	_banner_tween.set_parallel(false)
-	_banner_tween.chain().tween_interval(1.7)
-	_banner_tween.tween_property(_banner, "modulate:a", 0.0, 0.34)
-	_banner_tween.parallel().tween_property(_banner, "scale",
-			Vector2(1.04, 0.55), 0.34) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_banner_tween.tween_callback(func() -> void:
-		_banner.visible = false)
+	_banner_tween.tween_interval(2.5)
+	_banner_tween.tween_callback(func() -> void: _banner.visible = false)
 
 
 ## One-shot red impact wash plus a kick on the lives pill. Separate from the
@@ -2223,7 +2764,7 @@ func flash_hit() -> void:
 	tween.tween_property(_hit_flash, "modulate:a", 0.0, 0.55) \
 		.set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	_hit_flash.set_meta("_flash_tween", tween)
-	_punch(_lives_pill, 1.24)
+	_punch(_gauge_holder, 1.06)
 
 
 ## Speed streak intensity, 0..1. Called every frame; the shader uniform is only
@@ -2298,20 +2839,29 @@ func show_message(text: String) -> void:
 	if _message_label == null:
 		return
 	var clean := font_safe(text)
-	var running := _message_tween != null and _message_tween.is_valid()
-	if running and clean == _message_text:
+	if clean == _message_text and not clean.is_empty():
 		return
-	if running:
+	if _message_tween != null and _message_tween.is_valid():
 		_message_tween.kill()
 	_message_tween = null
 	_message_text = clean
-	_message_label.text = clean
+	var countdown := clean in ["3", "2", "1", "GO!"]
+	_start_card.visible = countdown
+	_objective_label.visible = countdown
+	_start_label.text = clean if countdown else ""
+	_message_label.text = "" if countdown else clean
 	_message_label.modulate = Color.WHITE
 	_message_label.scale = Vector2.ONE
-	var countdown := clean == "3" or clean == "2" or clean == "1" or clean == "GO!"
-	_objective_label.visible = countdown
-	_objective_label.modulate.a = 1.0
-	if _headless:
+	if countdown:
+		_layout_start_message()
+		# Initial countdown provides three seconds to read the instruction.
+		# GO stays fully opaque, then disappears without a low-contrast fade.
+		if clean == "GO!" and not _headless:
+			_message_tween = create_tween()
+			_message_tween.tween_interval(1.5)
+			_message_tween.tween_callback(func() -> void: show_message(""))
+		return
+	if _headless or clean.is_empty():
 		return
 	_message_tween = create_tween()
 	if not _reduced:
@@ -2321,14 +2871,10 @@ func show_message(text: String) -> void:
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_message_tween.tween_interval(0.75)
 	_message_tween.tween_property(_message_label, "modulate:a", 0.0, 0.35)
-	if countdown:
-		_message_tween.parallel().tween_property(_objective_label, "modulate:a", 0.0, 0.35)
 	_message_tween.tween_callback(func() -> void:
 		_message_label.text = ""
 		_message_text = ""
-		_message_label.modulate.a = 1.0
-		_objective_label.hide()
-		_objective_label.modulate.a = 1.0)
+		_message_label.modulate.a = 1.0)
 
 
 ## --- End of run -------------------------------------------------------------
@@ -2337,7 +2883,45 @@ func show_message(text: String) -> void:
 ## `fish` (int), `score` (int), `best` (int, the standing best BEFORE this run)
 ## and `is_new_best` (bool). An optional `missions` array of strings overrides
 ## the challenge list the HUD tracked during the run.
+## Existing distance readout carries target accessibility without another HUD panel.
+func set_personal_target(model: Dictionary) -> void:
+	_personal_target = model.duplicate(true)
+	if _distance_label != null:
+		var description := "Distance travelled"
+		var daily := String(model.get("mode_id", "endless")) == "daily"
+		var finish := float(model.get("target_distance", 0.0))
+		var has_finish := daily and is_finite(finish) and finish > 0.0
+		if _distance_caption != null:
+			# Daily is still one value/caption pair, matching the shared HUD
+			# reference. The old oversized second line changed the capsule height
+			# while leaving Score top-aligned and the snow padding unchanged.
+			_distance_caption.text = ("DAILY · %s m" % group_digits(roundi(finish))) if has_finish else "DISTANCE"
+			_distance_caption.add_theme_font_size_override("font_size", maxi(roundi(24.0 * _hud_scale), 1))
+		if has_finish:
+			description += ". Daily Trail finish: %s metres" % RunnerFeedback.metres(finish)
+		if bool(model.get("visible", false)):
+			description += ". %s: %s metres" % [String(model.get("label", "Distance best")),
+				RunnerFeedback.metres(float(model.get("best_distance", 0.0)))]
+		_distance_label.accessibility_name = description
+		_distance_label.tooltip_text = description
+	if _root != null:
+		_relayout()
+
+
+func celebrate_distance_record() -> void:
+	show_message("New daily distance best!" if String(_personal_target.get("mode_id", "")) == "daily"
+		else "New distance best!")
+
+
+## Snow overtakes the entire view, including the live HUD. Results are a
+## sibling of _root and retain their own opacity. No motion or flashing here.
+func set_catch_progress(amount: float) -> void:
+	if _root != null:
+		_root.modulate.a = 1.0 - smoothstep(0.58, 0.9, clampf(amount, 0.0, 1.0))
+
+
 func show_game_over(summary: Dictionary) -> void:
+	show_message("")
 	set_pause_available(false)
 	# Captured before hide_game_over, which clears the run-scoped list.
 	var completed := _completed_missions.duplicate()
@@ -2346,15 +2930,15 @@ func show_game_over(summary: Dictionary) -> void:
 		for entry: Variant in summary["missions"]:
 			completed.append(font_safe(String(entry)))
 	hide_game_over()
+	_root.modulate.a = 0.0
 	var distance := float(summary.get("distance", 0.0))
 	var fish := int(summary.get("fish", 0))
 	var score := int(summary.get("score", 0))
 	var best := int(summary.get("best", 0))
 	var record := bool(summary.get("is_new_best", false))
-	# Extra completed rows consume the same finite viewport. Keep the normal
-	# one-row reference generous; compact only dense summaries to retain both actions.
-	var compact_summary := completed.size() > 1
-	var full_board_summary := completed.size() >= MISSION_ROWS
+	var run_mode: Dictionary = summary.get("run_mode", {})
+	var daily := String(run_mode.get("id", "endless")) == "daily"
+	var cosmetic_target: Dictionary = summary.get("cosmetic_target", {})
 	var tint := UITheme.COLOR_GOLD if record else Color(0.95, 0.97, 1.0)
 
 	# The run is over: stop the in-run animation from fighting the panel.
@@ -2406,6 +2990,7 @@ func show_game_over(summary: Dictionary) -> void:
 	_results_title.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_results_title.anchor_top = 0.02
 	_game_over.add_child(_results_title)
+	_results_title.hide()
 	var card_holder := VBoxContainer.new()
 	card_holder.alignment = BoxContainer.ALIGNMENT_CENTER
 	card_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2421,29 +3006,38 @@ func show_game_over(summary: Dictionary) -> void:
 	var card := UITheme.make_card(inset)
 	_results_card = card
 	card.minimum_size_changed.connect(_relayout_results, CONNECT_DEFERRED)
+	# The scene stays visible between individual results. No giant parent slab.
 	card.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 10)
+	column.add_theme_constant_override("separation", 6)
 	card.add_child(column)
 	_results_summary = PanelContainer.new()
 	column.add_child(_results_summary)
 	var summary_column := VBoxContainer.new()
-	summary_column.add_theme_constant_override("separation", 10)
+	summary_column.add_theme_constant_override("separation", 8)
 	_results_summary.add_child(summary_column)
+	var outcome := _result_text(summary_column, "ResultsOutcomeTitle",
+		"DAILY TRAIL" if daily else "RUN COMPLETE", 48, true)
+	outcome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	outcome.add_theme_color_override("font_outline_color", Color("eff9ff"))
+	outcome.add_theme_constant_override("outline_size", 6)
+	if daily:
+		_add_daily_results_heading(outcome)
 
 	var score_face := PanelContainer.new()
 	score_face.name = "ResultsScorePanel"
-	score_face.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("card", 32.0, 14.0, 16.0))
-	score_face.custom_minimum_size.y = 220.0 if full_board_summary else 244.0
+	score_face.add_theme_stylebox_override("panel", _result_snow_face(28.0, 40.0, 14.0))
+	score_face.custom_minimum_size.y = 150.0
 	summary_column.add_child(score_face)
 	var score_stack := VBoxContainer.new()
 	score_face.add_child(score_stack)
-	var score_caption := ExpeditionMenuStyle.label("SCORE", 40 if full_board_summary else 48)
+	var score_caption := ExpeditionMenuStyle.label("DAILY SCORE" if daily else "SCORE", 34)
 	score_caption.name = "ResultsScoreCaption"
 	score_caption.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	score_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	score_stack.add_child(score_caption)
-	var score_value := ExpeditionMenuStyle.label(group_digits(score), 100 if full_board_summary else (110 if compact_summary else 120))
+	var score_value := ExpeditionMenuStyle.label(group_digits(score), 96)
+	score_value.name = "ResultsScoreValue"
 	score_value.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	score_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var score_inset := PanelContainer.new()
@@ -2451,31 +3045,36 @@ func show_game_over(summary: Dictionary) -> void:
 	score_stack.add_child(score_inset)
 	score_inset.add_child(score_value)
 	if record:
-		_add_badge(score_stack, "New Personal Best")
+		_add_badge(score_stack, "New Daily Score Best" if daily else "New Personal Best")
 
-	_add_stat_grid(summary_column, distance, fish, maxi(best, score), tint)
+	_add_stat_grid(summary_column, distance, fish, maxi(best, score), tint,
+		"DAILY BEST" if daily else "BEST SCORE")
+	_add_reward_receipt(summary_column, summary)
+	if not cosmetic_target.is_empty() and not daily:
+		_add_cosmetic_target(summary_column, cosmetic_target)
 	# The comparison line and the goals met land AFTER the count-up, so the
 	# result reads as a sequence: here is the number, here is what it beat,
 	# here is what you finished on the way.
 	var footer: Control = null
 	var goals := _add_mission_list(summary_column, completed, summary.get("mission_rows", []))
-	column.add_child(UITheme.make_spacer(4))
 
 	# Two choices, but not equal ones: Run Again is the whole point of a runner,
 	# so it leads the row and wears the promoted face.
 	_game_over_buttons = BoxContainer.new()
 	_game_over_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	_game_over_buttons.add_theme_constant_override("separation", 10)
-	column.add_child(_game_over_buttons)
-	var again_height := 144.0 if compact_summary else 160.0
-	var menu_height := 100.0 if compact_summary else 110.0
-	var again := ExpeditionMenuStyle.button("RUN AGAIN", true,
+	summary_column.add_child(_game_over_buttons)
+	summary_column.move_child(_game_over_buttons, 2)
+	var again_height := 102.0
+	var menu_height := 84.0
+	var retry_caption := "RETRY TRAIL" if daily else "RUN AGAIN"
+	var again := ExpeditionMenuStyle.button(retry_caption, true,
 		44, again_height)
 	# A native focus halo must not add a second rectangular border over art.
 	var focus_line := StyleBoxEmpty.new()
 	again.add_theme_stylebox_override("focus", focus_line)
-	ExpeditionMenuStyle.illustrated_action(again, "RUN AGAIN", ExpeditionMenuStyle._material_texture(
-		"res://assets/art/ui/menu/run_action_icon_v5.webp"), 72 if compact_summary else 76, again_height)
+	ExpeditionMenuStyle.illustrated_action(again, retry_caption, ExpeditionMenuStyle._material_texture(
+		"res://assets/art/ui/menu/run_action_icon_v5.webp"), 52, again_height)
 	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	again.pressed.connect(func() -> void: restart_pressed.emit())
 	_game_over_buttons.add_child(again)
@@ -2486,8 +3085,8 @@ func show_game_over(summary: Dictionary) -> void:
 	to_menu.expand_icon = true
 	to_menu.add_theme_constant_override("icon_max_width", UITheme.scaled_int(72))
 	to_menu.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	to_menu.custom_minimum_size.x = 460.0
-	ExpeditionMenuStyle.illustrated_action(to_menu, "BASE CAMP", RunnerHUDArt.sprite("camp"), 40 if compact_summary else 44, menu_height, false, ExpeditionMenuStyle.INK)
+	to_menu.custom_minimum_size.x = 380.0
+	ExpeditionMenuStyle.illustrated_action(to_menu, "BASE CAMP", RunnerHUDArt.sprite("camp"), 36, menu_height, false, ExpeditionMenuStyle.INK)
 	# The reference uses a small destination mark beside its caption; the
 	# generic action's near-full-height mascot makes this secondary CTA too loud.
 	var camp_picture := to_menu.get_node("IllustratedAction").get_child(0) as TextureRect
@@ -2506,11 +3105,18 @@ func show_game_over(summary: Dictionary) -> void:
 
 
 func _recolor_results(node: Node) -> void:
-	if node.name == "IllustratedAction":
+	if node.name == "IllustratedAction" or node.name == "ResultsBestChip":
 		return
 	if node is Label:
-		(node as Label).add_theme_color_override("font_color",
-			ExpeditionMenuStyle.INK)
+		var ink := ExpeditionMenuStyle.INK
+		if node.name in ["ResultsScoreCaption", "ResultsStatCaption", "ResultsChallengeHeading",
+			"ResultsNextGoalHeading", "ResultsTargetName", "ResultsFailureHeading", "ResultsRecapHeading",
+			"ResultsBankedCaption", "ResultsGoalScope"]:
+			ink = Color("126d9d")
+		elif node.name in ["ResultsBoardReward",
+			"ResultsTargetRemaining", "ResultMissionProgress", "ResultsGoalsStatus"]:
+			ink = Color("294c65")
+		(node as Label).add_theme_color_override("font_color", ink)
 	for child in node.get_children():
 		_recolor_results(child)
 
@@ -2520,11 +3126,33 @@ func _results_inset() -> StyleBoxFlat:
 	face.bg_color = Color("eee8da")
 	face.border_color = Color("d8d2c5")
 	face.set_border_width_all(2)
-	face.set_corner_radius_all(18)
-	face.set_content_margin_all(4)
+	face.set_corner_radius_all(10)
+	face.set_content_margin_all(8)
 	face.shadow_color = Color(0.23, 0.20, 0.14, 0.10)
 	face.shadow_offset = Vector2(0, -2)
 	face.shadow_size = 4
+	return face
+
+
+func _compact_result_face(horizontal: float = 22.0, vertical: float = 14.0) -> StyleBoxFlat:
+	var face := ExpeditionMenuStyle.surface(Color("fffdf8"), 18, false)
+	face.border_color = Color("bfd8e5")
+	face.set_border_width_all(2)
+	face.content_margin_left = horizontal
+	face.content_margin_right = horizontal
+	face.content_margin_top = vertical
+	face.content_margin_bottom = vertical
+	return face
+
+
+func _result_snow_face(horizontal: float, top: float, bottom: float) -> StyleBox:
+	var face := ResultsSnowFace.new()
+	face.texture = RunnerHUDArt.hud_chrome("card")
+	face.capsule = false
+	face.content_margin_left = horizontal
+	face.content_margin_right = horizontal
+	face.content_margin_top = top
+	face.content_margin_bottom = bottom
 	return face
 
 
@@ -2532,51 +3160,114 @@ func _results_inset() -> StyleBoxFlat:
 ## becomes the score the player just beat; otherwise it shows the gap still to
 ## close, which is the reason to press Run Again.
 func _add_stat_grid(parent: Control, distance: float, fish: int, best: int,
-		_tint: Color) -> Label:
+		_tint: Color, best_caption: String = "BEST") -> Label:
 	var row := HBoxContainer.new()
 	row.name = "ResultsStats"
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 8)
 	parent.add_child(row)
-	for entry: Array in [["BEST", group_digits(best), "trophy"],
-		["DISTANCE", "%d m" % int(distance), "pin"], ["FISH", str(fish), "fish"]]:
+	for entry: Array in [[best_caption, group_digits(best)],
+		["DISTANCE", "%d m" % int(distance)], ["FISH", str(fish)]]:
 		var tile := PanelContainer.new()
 		tile.name = "ResultsStatPanel" + String(entry[0]).capitalize()
-		tile.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("card", 14.0, 12.0, 12.0))
-		tile.custom_minimum_size.y = 112.0
+		var face := _compact_result_face(16.0, 10.0)
+		tile.add_theme_stylebox_override("panel", face)
+		tile.custom_minimum_size.y = 88.0
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(tile)
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", 8)
-		tile.add_child(line)
-		var icon := TextureRect.new()
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.texture = RunnerHUDArt.sprite(String(entry[2]))
-		icon.custom_minimum_size = Vector2(54.0, 64.0)
-		if entry[2] == "fish":
-			var fish_region := AtlasTexture.new()
-			fish_region.atlas = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/home_fish_symbol_clean_v2.png")
-			fish_region.region = Rect2(26, 18, 178, 108)
-			fish_region.filter_clip = true
-			icon.texture = fish_region
-			icon.custom_minimum_size = Vector2(62.0, 64.0)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		line.add_child(icon)
 		var stack := VBoxContainer.new()
+		stack.add_theme_constant_override("separation", 2)
 		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(stack)
+		tile.add_child(stack)
 		for value: String in [String(entry[0]), String(entry[1])]:
-			var label := ExpeditionMenuStyle.label(value, 24 if value == entry[0] else 40)
+			var label := ExpeditionMenuStyle.label(value, 27 if value == entry[0] else 42)
 			label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
-			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			if value == entry[0]:
 				label.name = "ResultsStatCaption"
-				stack.add_child(label)
 			else:
-				var inset := PanelContainer.new()
-				inset.add_theme_stylebox_override("panel", _results_inset())
-				stack.add_child(inset)
-				inset.add_child(label)
+				label.name = "ResultsStatValue"
+			stack.add_child(label)
 	return null
+
+
+## Keep the native label as the semantic/fallback heading. Self-modulation
+## hides only its glyphs, not the child artwork or its accessibility text.
+func _add_daily_results_heading(outcome: Label) -> void:
+	outcome.accessibility_name = "Daily Trail"
+	var path := "res://assets/art/ui/runner/daily_trail_title_v3.png"
+	if not ResourceLoader.exists(path): return
+	var source := load(path) as Texture2D
+	if source == null: return
+	var title := AtlasTexture.new()
+	title.atlas = source
+	# Native2172x724 ImageGen original is preserved. Trim its transparent
+	# canvas around the arched lettering, retaining its lower navy edge,
+	# snow and shadow. The older flat-title crop would clip this arch.
+	title.region = Rect2(40, 80, 2115, 595)
+	title.filter_clip = true
+	var art := TextureRect.new()
+	art.name = "ResultsDailyIceTitle"
+	art.texture = title
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outcome.add_child(art)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 12
+	art.offset_right = -12
+	art.offset_top = 4
+	art.offset_bottom = -4
+	outcome.custom_minimum_size.y = 120.0
+	outcome.set_meta("daily_results_art", true)
+	outcome.self_modulate = Color(1, 1, 1, 0)
+
+
+func _add_cosmetic_target(parent: Control, target: Dictionary) -> void:
+	var panel := PanelContainer.new()
+	panel.name = "ResultsCosmeticTarget"
+	panel.add_theme_stylebox_override("panel", _compact_result_face(20.0, 10.0))
+	parent.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	panel.add_child(row)
+	var texture := CosmeticTarget.preview_texture(target)
+	if texture != null:
+		var art := TextureRect.new()
+		art.name = "ResultsTargetPreview"
+		art.texture = texture
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size = Vector2(72, 72)
+		row.add_child(art)
+	var stack := VBoxContainer.new()
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation", 2)
+	row.add_child(stack)
+	_result_text(stack, "ResultsTargetName", "SAVING FOR · " + String(target.get("name", "")), 28, true)
+	var affordable := bool(target.get("affordable", false))
+	var detail := "Ready to unlock · %s fish" % group_digits(int(target.get("cost", 0))) if affordable else \
+		"%s fish to go" % group_digits(maxi(int(target.get("remaining", 0)), 0))
+	_result_text(stack, "ResultsTargetRemaining", detail, 26, true)
+	var review := ExpeditionMenuStyle.button("WARDROBE", false, 27, 70)
+	review.name = "ResultsTargetReview"
+	review.accessibility_name = "Review " + String(target.get("name", "target")) + " in wardrobe"
+	review.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	review.pressed.connect(func() -> void: cosmetic_target_pressed.emit())
+	stack.add_child(review)
+
+
+func _result_text(parent: Control, node_name: String, text: String,
+		font_size: int, display: bool = false) -> Label:
+	var label := ExpeditionMenuStyle.label(font_safe(text), font_size)
+	label.name = node_name
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if display:
+		label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	else:
+		label.add_theme_font_override("font", UITheme.ui_font())
+	parent.add_child(label)
+	return label
 
 
 ## The line that lands after the count-up: what the run beat, or what it still
@@ -2597,6 +3288,152 @@ func _add_footer(parent: Control, score: int, best: int, record: bool) -> Contro
 	return footer
 
 
+## One recap: an actionable cause and the actual grant share a clear face.
+## Neither drawing nor resizing this receipt can pay rewards or modify a save.
+func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
+	var panel := PanelContainer.new()
+	panel.name = "ResultsRunRecap"
+	panel.add_theme_stylebox_override("panel", _compact_result_face(26.0, 22.0))
+	parent.add_child(panel)
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 10)
+	panel.add_child(lines)
+	var row := HBoxContainer.new()
+	row.name = "ResultsRecapRow"
+	row.add_theme_constant_override("separation", 16)
+	lines.add_child(row)
+	var mode: Dictionary = summary.get("run_mode", {})
+	var complete := String(mode.get("id", "")) == "daily" and bool(mode.get("completed", false))
+	var feedback: Dictionary = summary.get("feedback", {})
+	var cause: Dictionary = feedback.get("cause", {})
+	var known := bool(cause.get("known", false)) and not complete
+	var heading := "TRAIL COMPLETE" if complete else "RUN COMPLETE"
+	var instruction := "Finish reached" if complete else "Fish safely banked"
+	if not complete and not feedback.is_empty():
+		heading = String(cause.get("headline", "Run ended")).trim_prefix("Hit a ").trim_prefix("Hit an ").to_upper()
+		instruction = String(cause.get("instruction", "No obstacle detail recorded."))
+	if known and String(cause.get("input_kind", "")) == "touch":
+		var directions := {"jump":"up", "slide":"down", "lane":"both"}
+		var direction := String(directions.get(String(cause.get("action", "")), ""))
+		if not direction.is_empty():
+			var gesture := GuidanceArt.gesture(direction, Vector2(48, 76))
+			gesture.name = "ResultsFailureGesture"
+			gesture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(gesture)
+	var hint := VBoxContainer.new()
+	hint.name = "ResultsRecoveryHint"
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint.add_theme_constant_override("separation", 8)
+	row.add_child(hint)
+	_result_text(hint, "ResultsRecapHeading" if complete else "ResultsFailureHeading", heading, 22, true)
+	_result_text(hint, "ResultsFailureInstruction", instruction, 31, true)
+	var divider := VSeparator.new()
+	divider.name = "ResultsRecapDivider"
+	var rule := StyleBoxLine.new()
+	rule.color = Color("d2e2e8")
+	rule.vertical = true
+	rule.thickness = 1
+	divider.add_theme_stylebox_override("separator", rule)
+	row.add_child(divider)
+	var banked := maxi(int(summary.get("fish_banked", summary.get("fish", 0))), 0)
+	var bank := VBoxContainer.new()
+	bank.name = "ResultsBankedUnit"
+	bank.custom_minimum_size.x = 128.0
+	bank.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bank.add_theme_constant_override("separation", 8)
+	row.add_child(bank)
+	var optical := Control.new()
+	optical.name = "ResultsBankedOpticalRow"
+	optical.custom_minimum_size = Vector2(128, 56)
+	bank.add_child(optical)
+	var fish := TextureRect.new()
+	fish.name = "ResultsBankedFish"
+	var source := RunnerHUDArt.sprite("fish")
+	var trimmed := AtlasTexture.new()
+	trimmed.atlas = source
+	var image := source.get_image()
+	if image.is_compressed(): image.decompress()
+	trimmed.region = Rect2(image.get_used_rect())
+	trimmed.filter_clip = true
+	fish.texture = trimmed
+	fish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fish.stretch_mode = TextureRect.STRETCH_SCALE
+	fish.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	optical.add_child(fish)
+	var receipt := _result_text(optical, "ResultsFishBanked", group_digits(banked), 44, true)
+	receipt.autowrap_mode = TextServer.AUTOWRAP_OFF
+	receipt.accessibility_name = "%s fish banked" % group_digits(banked)
+	receipt.add_theme_constant_override("outline_size", 0)
+	receipt.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	optical.custom_minimum_size = Vector2(maxf(128.0, receipt.get_combined_minimum_size().x + 70.0),
+		maxf(56.0, receipt.get_combined_minimum_size().y))
+	bank.custom_minimum_size.x = optical.custom_minimum_size.x
+	# Theme notifications can remain queued after Retry replaces the result page.
+	# Bind weak references so a freed Control never reaches a typed callback.
+	var align_reward := _align_reward_ink_if_alive.bind(weakref(optical), weakref(receipt), weakref(fish))
+	optical.resized.connect(align_reward)
+	receipt.theme_changed.connect(align_reward, CONNECT_DEFERRED)
+	var banked_caption := _result_text(bank, "ResultsBankedCaption", "BANKED", 22, true)
+	banked_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var rewards: Dictionary = summary.get("mission_rewards", {})
+	var board: Dictionary = summary.get("board", {})
+	var detail := ""
+	if int(rewards.get("fish", 0)) > 0 or int(rewards.get("xp", 0)) > 0:
+		detail = "Goals: +%d fish · +%d XP" % [int(rewards.get("fish", 0)), int(rewards.get("xp", 0))]
+	if bool(board.get("pending_next_board", false)):
+		detail += (" · " if not detail.is_empty() else "") + "New goals next run"
+	if not detail.is_empty():
+		_result_text(lines, "ResultsBoardReward", detail, 24, true)
+
+
+func _align_reward_ink_if_alive(row_ref: WeakRef, amount_ref: WeakRef, art_ref: WeakRef) -> void:
+	var row := row_ref.get_ref() as Control
+	var amount := amount_ref.get_ref() as Label
+	var art := art_ref.get_ref() as TextureRect
+	if row == null or amount == null or art == null:
+		return
+	_align_reward_ink(row, amount, art)
+
+
+## Center the visible numeral ink with trimmed fish art, rather than centering
+## their unrelated transparent rectangles. Label text remains native/accessibly
+## exact; digit glyph metrics come from the same loaded Lilita font it draws.
+func _align_reward_ink(row: Control, amount: Label, art: TextureRect) -> void:
+	if not is_instance_valid(row) or not is_instance_valid(amount) or not is_instance_valid(art) or row.size.x <= 0.0:
+		return
+	var font := amount.get_theme_font("font")
+	var points := amount.get_theme_font_size("font_size")
+	var server := TextServerManager.get_primary_interface()
+	var rids := font.get_rids()
+	if rids.is_empty(): return
+	var ink := Rect2()
+	var first := true
+	for index: int in amount.text.length():
+		var glyph := server.font_get_glyph_index(rids[0], points, amount.text.unicode_at(index), 0)
+		server.font_render_glyph(rids[0], Vector2i(points, 0), glyph)
+		var offset := server.font_get_glyph_offset(rids[0], Vector2i(points, 0), glyph)
+		var extent := server.font_get_glyph_size(rids[0], Vector2i(points, 0), glyph)
+		var advance := font.get_string_size(amount.text.substr(0, index), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+		var glyph_rect := Rect2(offset + Vector2(advance, 0), extent)
+		ink = glyph_rect if first else ink.merge(glyph_rect)
+		first = false
+	var unit := float(points) / 44.0
+	var art_size := art.texture.get_size()
+	art_size *= minf(58.0 * unit / art_size.x, 40.0 * unit / art_size.y)
+	var gap := 12.0 * unit
+	var total := art_size.x + gap + ink.size.x
+	var left := (row.size.x - total) * 0.5
+	var center_y := row.size.y * 0.5
+	art.position = Vector2(left, center_y - art_size.y * 0.5)
+	art.size = art_size
+	amount.size = amount.get_combined_minimum_size()
+	amount.position = Vector2(left + art_size.x + gap - ink.position.x,
+		center_y - font.get_ascent(points) - ink.get_center().y)
+	row.set_meta("fish_ink_rect", art.get_rect())
+	row.set_meta("number_ink_rect", Rect2(amount.position + Vector2(0, font.get_ascent(points)) + ink.position, ink.size))
+
+
 ## Challenges finished during the run. A runner's session is a set of goals,
 ## not a distance, and listing them is what makes a short run still feel like
 ## it produced something.
@@ -2605,124 +3442,134 @@ func _add_mission_list(parent: Control, completed: PackedStringArray,
 	var stack := VBoxContainer.new()
 	stack.name = "ResultsCompletedMissions"
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stack.add_theme_constant_override("separation", 14)
 	parent.add_child(stack)
-	var summaries: Array[Dictionary] = []
-	for mission: String in completed:
-		summaries.append({"text": mission, "progress": 1.0, "done": true})
-	# With no completed goal, keep the real closest challenge visible. It uses
-	# its actual progress, rather than an invented completion or generic banner.
-	if summaries.is_empty():
-		var closest: Dictionary = {}
-		for candidate: Variant in mission_rows:
-			if candidate is Dictionary and not bool(candidate.get("done", false)) and (closest.is_empty()
-					or float(candidate.get("progress", 0.0)) > float(closest.get("progress", 0.0))):
-				closest = candidate
-		if not closest.is_empty():
-			summaries.append(closest.duplicate())
-	if summaries.is_empty():
-		var empty := PanelContainer.new()
-		empty.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("gauge", 28.0, 24.0, 20.0))
-		empty.custom_minimum_size.y = 116.0
-		stack.add_child(empty)
+	var panel := PanelContainer.new()
+	panel.name = "ResultsChallengePanel"
+	panel.add_theme_stylebox_override("panel", _result_snow_face(44.0, 66.0, 32.0))
+	stack.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 10)
+	panel.add_child(content)
+	# Show the one reachable objective, not a second ledger of every board row.
+	var closest: Dictionary = {}
+	for candidate: Variant in mission_rows:
+		if candidate is Dictionary and not bool(candidate.get("done", false)) and closest.is_empty():
+			closest = candidate
+	# The full labels remain in the accessibility tree even when the visual
+	# receipt condenses a three-goal board to two chips and a count.
+	if not completed.is_empty():
+		panel.accessibility_name = "Completed goals: " + "; ".join(completed)
+		var chips := HBoxContainer.new()
+		chips.name = "ResultsCompletedChips"
+		chips.add_theme_constant_override("separation", 10)
+		content.add_child(chips)
+		for index: int in mini(completed.size(), 2):
+			var chip := PanelContainer.new()
+			chip.name = "CompletedMissionRow"
+			chip.add_theme_stylebox_override("panel", _compact_result_face(12.0, 8.0))
+			chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			chips.add_child(chip)
+			var label := _result_text(chip, "CompletedMissionText", _compact_mission_caption(completed[index]), 26, true)
+			label.accessibility_name = "Goal completed: " + completed[index]
+			# Godot renames duplicate sibling nodes. Typography roles must not
+			# depend on the first chip retaining its authored node name.
+			label.set_meta("results_completed_chip", true)
+			label.set_meta("results_mission_text", true)
+			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_results_mission_labels.append(label)
+		if completed.size() > 2 and not closest.is_empty():
+			var extra := _result_text(content, "ResultsAdditionalGoals",
+				"+%d more goal%s" % [completed.size() - 2, "" if completed.size() == 3 else "s"], 24, true)
+			extra.accessibility_name = "; ".join(completed.slice(2))
+	if closest.is_empty():
 		var prior_board_complete := not mission_rows.is_empty() and mission_rows.all(
 			func(entry: Variant) -> bool: return entry is Dictionary and bool(entry.get("done", false)))
-		var message := ExpeditionMenuStyle.label("New goals on your next run" if prior_board_complete
-			else "Complete challenges to earn rewards.", 28)
-		message.name = "ResultsGoalsStatus"
-		message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		empty.add_child(message)
+		var caption := "%d GOAL%s CLEARED" % [completed.size(), "" if completed.size() == 1 else "S"] if not completed.is_empty() else "NEXT GOALS"
+		var finished_heading := _result_text(content, "ResultsChallengeHeading", caption, 25, true)
+		content.move_child(finished_heading, 0)
+		# Count belongs in the heading; a separate +1 row and generic reward
+		# prompt repeat the completed receipt and push normal phones to scroll.
+		if completed.is_empty():
+			_result_text(content, "ResultsGoalsStatus", "New goals next run" if prior_board_complete
+				else "Complete goals for rewards", 27, true)
+		elif prior_board_complete:
+			panel.accessibility_description = "New goals next run"
 		return stack
-	var check_texture := UITheme.make_icon(CHECK_SVG.replace("#8bea99", "#ffffff"), 1.0)
-	var fill := UITheme.make_bar_fill(Color("179a30"), Color("68e857"))
-	for entry: Dictionary in summaries:
-		var mission := String(entry.get("text", ""))
-		var done := bool(entry.get("done", false))
-		var tile := PanelContainer.new()
-		tile.name = "CompletedMissionRow"
-		tile.add_theme_stylebox_override("panel", RunnerHUDArt.hud_panel("gauge", 40.0, 30.0, 20.0))
-		tile.custom_minimum_size.y = 108.0
-		stack.add_child(tile)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
-		tile.add_child(row)
-		var icon := TextureRect.new()
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		var asset := "mission_fish_icon_exact_v1" if mission.to_lower().contains("fish") else "mission_flag_icon_exact_v1"
-		icon.texture = load("res://assets/art/ui/menu/%s.webp" % asset)
-		icon.custom_minimum_size = Vector2(48.0, 48.0)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(icon)
-		var content := VBoxContainer.new()
-		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		content.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		content.add_theme_constant_override("separation", 6)
-		row.add_child(content)
-		var label := ExpeditionMenuStyle.label(font_safe(mission), 28)
-		label.name = "CompletedMissionText"
-		label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD
-		label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		content.add_child(label)
-		_results_mission_labels.append(label)
-		var groove := _thin_bar(20.0, fill if done else UITheme.make_bar_fill(Color("3184c2"), Color("70c7ed")))
-		var progress := groove.get_child(0) as ProgressBar
-		progress.value = clampf(float(entry.get("progress", 0.0)), 0.0, 1.0)
-		progress.modulate = Color.WHITE
-		content.add_child(groove)
-		if not done:
-			var amount := ExpeditionMenuStyle.label("%s / %s" % [
-				group_digits(int(entry.get("current", 0))), group_digits(int(entry.get("target", 0)))], 22)
-			amount.name = "ResultMissionProgress"
-			amount.autowrap_mode = TextServer.AUTOWRAP_OFF
-			amount.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-			amount.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			row.add_child(amount)
-			continue
-		var badge := PanelContainer.new()
-		badge.name = "CompletionCheck"
-		badge.custom_minimum_size = Vector2(44.0, 44.0)
-		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var style := ExpeditionMenuStyle.surface(Color("38ae40"), 22, true)
-		style.border_color = Color("78d55c")
-		style.set_content_margin_all(6)
-		badge.add_theme_stylebox_override("panel", style)
-		row.add_child(badge)
-		var check := TextureRect.new()
-		check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		check.texture = check_texture
-		check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		badge.add_child(check)
+	var next_goal := closest.duplicate()
+	if bool(next_goal.get("per_run", false)):
+		next_goal["current"] = 0
+		next_goal["progress"] = 0.0
+	var heading := _result_text(content, "ResultsNextGoalHeading", "NEXT RUN" if bool(next_goal.get("per_run", false)) else "NEXT GOAL", 25, true)
+	heading.add_theme_color_override("font_color", Color("137ba3"))
+	var full_goal := String(next_goal.get("text", ""))
+	var label := _result_text(content, "CompletedMissionText", full_goal.trim_suffix(" in total").trim_suffix(" in one run"), 35, true)
+	label.accessibility_name = full_goal
+	label.set_meta("results_mission_text", true)
+	label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_results_mission_labels.append(label)
+	var progress_row := HBoxContainer.new()
+	progress_row.name = "ResultsGoalProgressRow"
+	progress_row.add_theme_constant_override("separation", 16)
+	content.add_child(progress_row)
+	var scope := _result_text(progress_row, "ResultsGoalScope", "THIS RUN" if bool(next_goal.get("per_run", false)) else "ACROSS RUNS", 21, true)
+	scope.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var count := _result_text(progress_row, "ResultMissionProgress", "%s / %s" % [
+		group_digits(int(next_goal.get("current", 0))), group_digits(int(next_goal.get("target", 0)))], 31, true)
+	count.autowrap_mode = TextServer.AUTOWRAP_OFF
+	count.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var groove := _thin_bar(16.0, UITheme.make_bar_fill(Color("3184c2"), Color("70c7ed")))
+	groove.name = "ResultsGoalProgressTrack"
+	var track := groove.get_theme_stylebox("panel") as StyleBoxFlat
+	track.bg_color = Color("d5e4ec")
+	track.border_color = Color("6694ab")
+	(groove.get_child(0) as ProgressBar).value = clampf(float(next_goal.get("progress", 0.0)), 0.0, 1.0)
+	content.add_child(groove)
 	return stack
 
 
-## Gold pill for the record callout, matching the results screen's badge.
+func _compact_mission_caption(mission: String) -> String:
+	var lower := mission.to_lower()
+	var amount := ""
+	for word: String in mission.split(" "):
+		var digits := word.replace(",", "")
+		if digits.is_valid_int():
+			amount = word
+			break
+	if not amount.is_empty():
+		if lower.contains("fish"):
+			return amount + " FISH" + (" TOTAL" if lower.ends_with(" in total") else " THIS RUN" if lower.ends_with(" in one run") else "")
+		if lower.contains("jump"): return amount + " JUMPS"
+		if lower.contains("slide"): return amount + " SLIDES"
+		if lower.begins_with("run") and lower.contains(" m"): return "RUN " + amount + " m"
+	return mission if mission.length() <= 22 else mission.substr(0, 21) + "…"
+
+
+## A small trophy lockup belongs to the painted score card. Keep it steady and
+## subordinate to the score, using the same authored icon and display type as
+## the other results controls rather than a second pill that resembles a CTA.
 func _add_badge(parent: Control, text: String) -> void:
 	var holder := CenterContainer.new()
+	holder.name = "ResultsPersonalBest"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(holder)
-	var badge := PanelContainer.new()
-	var style := UITheme.make_panel_style(Color("dfc990"), Color("aa935e"))
-	style.set_corner_radius_all(UITheme.RADIUS_PILL)
-	style.content_margin_left = 22.0
-	style.content_margin_right = 22.0
-	style.content_margin_top = 6.0
-	style.content_margin_bottom = 6.0
-	badge.add_theme_stylebox_override("panel", style)
-	holder.add_child(badge)
-	var caption := ExpeditionMenuStyle.label(text.to_upper(), 23, Color("435774"))
+	var chip := PanelContainer.new()
+	chip.name = "ResultsBestChip"
+	var face := ExpeditionMenuStyle.surface(Color("fff0ce"), 20, false)
+	face.border_color = Color("d9ad57")
+	face.set_border_width_all(2)
+	face.content_margin_left = 24
+	face.content_margin_right = 24
+	face.content_margin_top = 8
+	face.content_margin_bottom = 8
+	chip.add_theme_stylebox_override("panel", face)
+	holder.add_child(chip)
+	var caption := ExpeditionMenuStyle.label(text.to_upper(), 32, Color("78501b"))
+	caption.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	caption.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	caption.autowrap_mode = TextServer.AUTOWRAP_OFF
-	badge.add_child(caption)
-	# Looping ambient flourish, so it goes through the reduced-motion gate the
-	# way every other continuous animation in the game does.
-	if _headless or _reduced:
-		return
-	var tween := badge.create_tween().set_loops()
-	tween.tween_property(badge, "modulate:a", 0.70, 0.9) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(badge, "modulate:a", 1.0, 0.9) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(caption)
 
 
 ## Warm gold wash behind the record panel, so a new best changes the colour of
@@ -2821,6 +3668,14 @@ func _on_results_cover_ready(overlay: Control) -> void:
 
 
 func hide_game_over() -> void:
+	if _root != null:
+		_root.modulate.a = 1.0
+	_banner_pending = ""
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	if _banner != null:
+		_banner.hide()
+	show_message("")
 	# Restore the scene before the old opaque page is removed.
 	if is_instance_valid(_game_over):
 		results_cover_changed.emit(false)
@@ -2832,6 +3687,8 @@ func hide_game_over() -> void:
 	_results_art_space = null
 	_results_card = null
 	_results_summary = null
+	_results_detail_scroll = null
+	_results_mode_header = null
 	_results_inset_margin = null
 	_results_mission_labels.clear()
 	if _game_over != null and is_instance_valid(_game_over):

@@ -3,8 +3,8 @@ extends Node
 ## Experimental runner-only first-draw staging, before ShaderWarmup probes.
 ##
 ## An opaque Canvas overlay does not stop the world below it from rendering.
-## Hide the already-built world before its first camera draw, then reveal one
-## ORIGINAL geometry node per drawn frame. Real skinning, MultiMesh resources,
+## Hide the already-built world before its first camera draw, then reveal a bounded batch of
+## ORIGINAL geometry nodes per drawn frame. Real skinning, MultiMesh resources,
 ## material overrides, transforms and light intersections remain untouched.
 ## This spreads initial submissions; it does not prove a shader was compiled:
 ## offscreen geometry can still be culled, and one driver link can still stall.
@@ -32,6 +32,7 @@ var _awaiting_draw: bool = false
 var _settling: bool = false
 var _restored: bool = false
 var _last_submit_frame: int = -1
+var _web_batch_size: int = 1
 var _started_usec: int = 0
 var _submitted_usec: int = 0
 var _pending_name: String = ""
@@ -40,18 +41,23 @@ var _maximum_draw_ms: float = 0.0
 var _recovery_suspended: bool = false
 var _qa_trace: bool = false
 var _reveal_started: bool = true
+var _isolate_batches: bool = false
+var _originals_by_id: Dictionary = {}
+var _batch_visible: Array[GeometryInstance3D] = []
 
 
 ## Returns null in headless mode. Otherwise await the returned node's completed
 ## signal before starting resource probes or exposing the scene. No frame can
 ## draw between this call's capture/hide and its return.
-static func warm(world: Node, defer_reveal: bool = false) -> InitialVisualWarmup:
+static func warm(world: Node, defer_reveal: bool = false,
+		isolate_batches: bool = false) -> InitialVisualWarmup:
 	if world == null or GameConfig.is_headless():
 		return null
 	var pass_node := InitialVisualWarmup.new()
 	pass_node.name = "InitialVisualWarmup"
 	pass_node._world = world
 	pass_node._reveal_started = not defer_reveal
+	pass_node._isolate_batches = isolate_batches
 	world.add_child(pass_node)
 	return pass_node
 
@@ -143,6 +149,7 @@ func _capture_geometry(node: Node) -> void:
 			"class": geometry.get_class(),
 		}
 		_originals.append(row)
+		_originals_by_id[geometry.get_instance_id()] = row
 		if bool(row["effective_visible"]):
 			_visible_queue.append(row)
 	for child: Node in node.get_children():
@@ -154,6 +161,11 @@ func _has_current_camera() -> bool:
 	return viewport != null and is_instance_valid(viewport.get_camera_3d())
 
 
+func _submission_batch_limit() -> int:
+	return ShaderWarmup.submission_batch_limit(OS.has_feature("web"),
+			OS.has_feature("mobile"), perf_trace_enabled, _web_batch_size)
+
+
 func _submit_next_visual() -> bool:
 	if not _reveal_started or _recovery_suspended or finished or _awaiting_draw \
 			or not _has_current_camera():
@@ -161,8 +173,9 @@ func _submit_next_visual() -> bool:
 	var frame := Engine.get_process_frames()
 	if frame == _last_submit_frame:
 		return false
-	var batch_limit := NATIVE_SUBMISSIONS_PER_DRAW if OS.has_feature("mobile") \
-			and not OS.has_feature("web") and not perf_trace_enabled else 1
+	var batch_limit := _submission_batch_limit()
+	if _isolate_batches:
+		_hide_completed_batch()
 	var submitted := 0
 	var batch_names: Array[String] = []
 	while _cursor < _visible_queue.size() and submitted < batch_limit:
@@ -171,7 +184,10 @@ func _submit_next_visual() -> bool:
 		var geometry := row["node"] as GeometryInstance3D
 		if not is_instance_valid(geometry) or not geometry.is_inside_tree():
 			continue
-		geometry.visible = bool(row["local_visible"])
+		if _isolate_batches:
+			_show_batch_geometry(geometry)
+		else:
+			geometry.visible = bool(row["local_visible"])
 		_revealed_count += 1
 		submitted += 1
 		_pending_name = String(row["name"])
@@ -195,6 +211,33 @@ func _submit_next_visual() -> bool:
 	return true
 
 
+func _hide_completed_batch() -> void:
+	# Only called after the previous post-draw acknowledgement. Software GLES
+	# must not rasterize all completed scenery again for every later batch.
+	for geometry: GeometryInstance3D in _batch_visible:
+		if is_instance_valid(geometry):
+			geometry.visible = false
+	_batch_visible.clear()
+
+
+func _show_batch_geometry(geometry: GeometryInstance3D) -> void:
+	# A geometry parent must stay visible while its original child draws. Walk
+	# through ordinary Node3D intermediates, but never enable an originally
+	# hidden ancestor or touch a node outside the captured world.
+	var ancestor: Node = geometry
+	while ancestor != null:
+		if ancestor is GeometryInstance3D:
+			var original: Dictionary = _originals_by_id.get(ancestor.get_instance_id(), {})
+			if bool(original.get("effective_visible", false)):
+				var visible_geometry := ancestor as GeometryInstance3D
+				visible_geometry.visible = bool(original["local_visible"])
+				if not _batch_visible.has(visible_geometry):
+					_batch_visible.append(visible_geometry)
+		if ancestor == _world:
+			break
+		ancestor = ancestor.get_parent()
+
+
 func _begin_draw_wait(frame: int) -> void:
 	_last_submit_frame = frame
 	_submitted_usec = Time.get_ticks_usec()
@@ -210,6 +253,8 @@ func _on_frame_post_draw() -> void:
 		print("[initial_visual_qa] draw frame=%d index=%d/%d ms=%.1f" % [
 			_last_submit_frame, _revealed_count, _visible_queue.size(), wall_ms])
 	_maximum_draw_ms = maxf(_maximum_draw_ms, wall_ms)
+	if not _settling:
+		_web_batch_size = ShaderWarmup.next_web_batch_size(_web_batch_size, wall_ms)
 	if perf_trace_enabled:
 		_perf_trace_events.append({
 			"phase": "settle" if _settling else "visual",
@@ -271,5 +316,7 @@ func _exit_tree() -> void:
 	# This helper owns no renderer resources and no cloned scene nodes. Releasing
 	# its references also covers an interrupted transition or early world exit.
 	_originals.clear()
+	_originals_by_id.clear()
+	_batch_visible.clear()
 	_visible_queue.clear()
 	_world = null

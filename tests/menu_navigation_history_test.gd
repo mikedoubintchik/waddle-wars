@@ -71,7 +71,15 @@ func _settings_chain() -> void:
 	await _arrived(Game.SCENE_SETTINGS)
 	_check(SceneRouter._menu_history.size() == 1, "More to Settings stores one previous menu")
 	var settings := get_tree().current_scene
-	_press(settings.find_child("SettingsAdvancedComfort", true, false))
+	# Comfort now exposes every setting directly; its former Advanced
+	# disclosure no longer exists. Traverse with a real saved preference.
+	var cues := settings.find_child("Settings_accessibility_audio_visual_cues", true, false) as Button
+	_check(cues != null, "Comfort preference is directly available")
+	var wanted_cues := not bool(SettingsManager.get_setting("accessibility", "audio_visual_cues"))
+	if cues != null:
+		cues.button_pressed = wanted_cues
+	_check(SettingsManager.get_setting("accessibility", "audio_visual_cues") == wanted_cues,
+		"Comfort control changes its actual saved preference")
 	await _settle()
 	_press(settings.find_child("SettingsCategory_gameplay", true, false))
 	await _settle()
@@ -87,7 +95,8 @@ func _settings_chain() -> void:
 	await _arrived(Game.SCENE_SETTINGS)
 	settings = get_tree().current_scene
 	_check(settings.get("_active") == "gameplay", "Controls Back restores Settings category")
-	_check(settings.get("_advanced"), "Controls Back preserves advanced Settings preference")
+	_check(SettingsManager.get_setting("accessibility", "audio_visual_cues") == wanted_cues,
+		"Controls Back preserves changed Comfort preference")
 	scroll = settings.find_child("SettingsContentScroll", true, false) as ScrollContainer
 	_check(scroll.scroll_vertical == old_scroll, "Controls Back restores Settings scroll")
 	_check(SceneRouter._menu_history.size() == 1, "Controls Back consumes one entry")
@@ -134,7 +143,7 @@ func _more_destinations() -> void:
 	Game.setup_entry_step = ""
 	SceneRouter.go_to(Game.SCENE_MODE_SELECT)
 	await _arrived(Game.SCENE_MODE_SELECT)
-	_press(_text_button(get_tree().current_scene, "Back"))
+	_press(get_tree().current_scene.find_child("RaceSetupBack", true, false))
 	await _arrived(Game.SCENE_MAIN_MENU)
 	_check_panel("base_camp", "Race setup first-step Back restores More origin")
 	_cancel(get_tree().current_scene)

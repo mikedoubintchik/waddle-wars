@@ -1,0 +1,7 @@
+{
+  "database_id": "e1a8c064-8970-4691-bba7-6e9345411a38",
+  "name": "waddle-wars-analytics-v1",
+  "migration_sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7",
+  "collection_enabled": false,
+  "worker_not_yet_deployed": true
+}

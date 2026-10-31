@@ -1,0 +1,46 @@
+{
+  "state": "internal_delivered_readback_verified",
+  "version_code": 51,
+  "artifact_sha256": "ce76999caea84b19f370b11d88fc705a15d3a66b66022cff3a7f92dde72bc14b",
+  "environment": "production",
+  "validation_status": 200,
+  "commit_status": 200,
+  "internal": {
+    "track": "internal",
+    "releases": [
+      {
+        "name": "1.1.0 (51) \u2014 Promotable candidate",
+        "versionCodes": [
+          "51"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Production-bound candidate for promotion. Enter your tester code in Settings > Account > Test Access before playing: test scores then use isolated test rankings. Without a code, completed Waddle Runs post to public rankings. Daily Trail is unranked. Test and public records stay separate. No purchases enabled."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "production_unchanged": true,
+  "production": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+        "versionCodes": [
+          "46"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "utc": "2026-10-25T07:02:05.243835+00:00"
+}

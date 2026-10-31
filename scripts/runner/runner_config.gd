@@ -34,8 +34,8 @@ const SPEED_RAMP: float = 0.065
 const LANE_CHANGE_TIME: float = 0.16
 const JUMP_SPEED: float = 9.4
 const GRAVITY: float = 27.0
-## Minimum slide from a tap/swipe; another press refreshes this window. Holding
-## the keyboard/gamepad action keeps the slide active until release or jump.
+## Slide window for one press/swipe. Holding one key cannot extend it; another
+## deliberate press/swipe refreshes the window for close-spaced barriers.
 const SLIDE_TIME: float = 0.72
 ## Height of the collision probe when upright and when sliding; the slide value
 ## is what lets a slide pass under a bar.

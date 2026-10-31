@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource path="res://tests/runner_route_sequences_test.gd" type="Script" id="1"]
+
+[node name="RunnerRouteSequencesTest" type="Node"]
+script = ExtResource("1")

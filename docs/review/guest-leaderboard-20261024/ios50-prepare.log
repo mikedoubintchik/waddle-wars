@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "state": "prepared_unbuilt",
+  "platform": "ios",
+  "app_name": "Waddle Wars",
+  "project_name": "Waddle Wars",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "version": "1.1.0",
+  "build_number": 50,
+  "godot_version": "4.7.1.stable",
+  "source_sha256": "e897c75f41c67e432748206b969424c8b369d8465c3de790e031ae0815dd0a6b",
+  "launch_edition": "free_offline_mvp",
+  "omitted_deferred_sdk_files": {
+    "addons/GodotGooglePlayBilling/BillingClient.gd": "6fd5bf69d8034779201742dec60f4c1331e2c15c783c420739afb6fe90455ddd",
+    "addons/GodotGooglePlayBilling/BillingClient.gd.uid": "5c86e7831537c6f8fecce5edae2f421ef42eb4c2adfecc0a233e39062d66dd07",
+    "addons/GodotGooglePlayBilling/LICENSE": "2a4af9d86d0855f90c3d41d4df3599d1920b52d6f95ed1d87bd9e247e0d5dbd5",
+    "addons/GodotGooglePlayBilling/bin/debug/GodotGooglePlayBilling-debug.aar": "f7f8f3f1c8099e58127332c8c27f353a7eea079e749682d2ebd83d1bd4bd6f3d",
+    "addons/GodotGooglePlayBilling/bin/release/GodotGooglePlayBilling-release.aar": "b667b4ae3ecf91d7dea90bebd4ba5a7aef56cfc2cd7de4787aeb51a1927dcef7",
+    "addons/GodotGooglePlayBilling/export_plugin.gd": "adeb55dc9b0894975f138f26303a5f9447caa92d74aee0afafb479c06e2648ee",
+    "addons/GodotGooglePlayBilling/export_plugin.gd.uid": "c750b56874390b3bf789a667c15779df26f4bd054b0dc572387a32d5af8a03ca",
+    "addons/GodotGooglePlayBilling/plugin.cfg": "dd532c3d60afd05f3701ae035b578ff96a0382056ec1bf7282827cf86501565c",
+    "addons/GodotGooglePlayBilling/waddle_install_receipt.json": "b8d0efc818ebd2b595ca343140ace30c9c12dd55475cb6e05cc43115e84d172a"
+  },
+  "native_accounts_enabled": true,
+  "native_analytics_enabled": true,
+  "leaderboard_environment": "staging",
+  "leaderboard_distribution_role": "internal_testing",
+  "leaderboard_channel_policy": "separate-release-artifacts-v1",
+  "native_clerk_issuer": "https://clerk.waddlewars.io",
+  "ios_custom_template": {
+    "path": "inputs/ios-template.zip",
+    "sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+  },
+  "ios_engine_capability_policy": {
+    "policy": "disk-capacity-disabled-template-v1",
+    "template_sha256": "de4e035c66485ec8526ef6d90ce97bd041e217b771614c3569ff0a54c9ac8ba5"
+  },
+  "android_source_template_sha256": null,
+  "preset_name": "iOS App Store",
+  "store_ready": false,
+  "launch_evidence": {
+    "foreground_browser_performance": null,
+    "native_device_performance_and_lifecycle": null,
+    "portrait_landscape_safe_areas": null,
+    "native_billing_receipt_verification_restore_refund": null,
+    "public_privacy_support_and_deletion_urls": null,
+    "store_data_and_age_rating_disclosures": null,
+    "signed_play_bundle_internal_test": null,
+    "signed_ios_archive_testflight": null,
+    "android_16kb_device_test": null
+  }
+}

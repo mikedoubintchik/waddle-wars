@@ -15,6 +15,7 @@ var _selector_buttons: Dictionary = {}
 var _selected_banner: Label = null
 var _tile_width: float = 290.0
 var _purchase_rows: Dictionary = {}
+var _analytics_viewed: Dictionary = {}
 var _purchase_footer: VBoxContainer = null
 var _portrait_page := false
 var _purchase_info: Control = null
@@ -38,6 +39,7 @@ func _ready() -> void:
 		SceneBackground.bind(backdrop,
 			"res://assets/art/ui/menu/shop_background_portrait_v3.webp",
 			"res://assets/art/ui/menu/shop_background_desktop_v3.webp")
+	Telemetry.consent_changed.connect(_on_analytics_consent_changed)
 	_client = get_node_or_null("/root/CommerceClient")
 	_build()
 	if _client != null:
@@ -90,7 +92,7 @@ func _build() -> void:
 		margins.add_theme_constant_override("margin_" + side, roundi(maxf(authored, inset) - inset))
 
 	# Leave space for the rounded selected-card ends above the fixed footer.
-	content.add_theme_constant_override("separation", 12 if _portrait_page else 22)
+	content.add_theme_constant_override("separation", 12 if _portrait_page else 16)
 	(_page.find_child("ExpeditionPage", true, false) as VBoxContainer).add_theme_constant_override("separation", 12)
 	_currency_cap = ExpeditionMenuStyle.currency_pill(Progression.get_fish(), false)
 	_currency_cap.name = "ShopCurrencyCap"
@@ -111,9 +113,16 @@ func _build() -> void:
 		title.offset_bottom = profile.viewport_size.x * 0.245
 		title.offset_top = -profile.viewport_size.y * 0.010
 		var hero_space := (shell["scroll"] as Control).get_parent().get_child(0) as Control
-		hero_space.custom_minimum_size.y = profile.viewport_size.y * 0.227
+		# Short phones give decoration some space back to the readable bundle
+		# inclusions, while the action and account footer retain their first view.
+		var short_phone := profile.viewport_size.y / profile.viewport_size.x < 1.9
+		hero_space.custom_minimum_size.y = profile.viewport_size.y * (0.15 if short_phone else 0.19)
 	else:
 		var art_stage := shell["art_stage"] as Control
+		# Safe-area header alignment can place Back over this later sibling.
+		# Its layout-only body must not intercept the header's pointer events;
+		# child purchase controls and the scroll container still receive input.
+		(art_stage.get_parent() as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		art_stage.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		art_stage.custom_minimum_size.x = profile.viewport_size.x * 0.43
 		var header := shell["header"] as Control
@@ -188,14 +197,33 @@ func _build() -> void:
 	var footer := _purchase_footer
 	var content_parent := (shell["scroll"] as ScrollContainer).get_parent()
 	if not _portrait_page: content_parent = content_parent.get_parent()
-	content_parent.add_child(footer)
+	var footer_plate := PanelContainer.new()
+	footer_plate.name = "ShopStatusBacking"
+	footer_plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var footer_skin := ExpeditionMenuStyle.surface(Color("fffaf0"), 18, false)
+	footer_skin.content_margin_left = 24.0
+	footer_skin.content_margin_right = 24.0
+	footer_skin.content_margin_top = 16.0
+	footer_skin.content_margin_bottom = 16.0
+	footer_plate.add_theme_stylebox_override("panel", footer_skin)
+	content_parent.add_child(footer_plate)
+	footer_plate.add_child(footer)
 	_fish_balance = ExpeditionSubmenuShell.note((_fish_prices[_selected_product_id] as Label).get_parent().get_parent(), "", PortraitSceneFraming.readable_size(16))
-	_fish_balance.add_theme_font_size_override("font_size", maxi(21, roundi(_tile_width * 0.105)))
+	_fish_balance.add_theme_font_size_override("font_size",
+		maxi(28, roundi(_tile_width * 0.14)) if _portrait_page
+		else maxi(21, roundi(_tile_width * 0.105)))
 	_fish_balance.name = "ShopFishBalance"
+	_fish_balance.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	if _portrait_page:
+		_fish_balance.add_theme_font_size_override("font_size", maxi(
+			_fish_balance.get_theme_font_size("font_size"), ceili(profile.viewport_size.x * 16.0 / 360.0)))
+	preload("res://scripts/ui/menu_detail_style.gd").clean_label(_fish_balance, ExpeditionMenuStyle.INK_MUTED)
 	_fish_balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fish_balance.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_fish_balance.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	_status_label = ExpeditionSubmenuShell.note(footer,
 		"Checking shop…", PortraitSceneFraming.readable_size(17))
-	_status_label.add_theme_font_size_override("font_size", maxi(21, roundi(_tile_width * 0.115)))
+	_status_label.add_theme_font_size_override("font_size", maxi(28 if _portrait_page else 21, roundi(_tile_width * (0.14 if _portrait_page else 0.115))))
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -213,7 +241,7 @@ func _build() -> void:
 	_sign_in.pressed.connect(_request_sign_in)
 	actions.add_child(_sign_in)
 	for button: Button in [_refresh, _sign_in]:
-		button.add_theme_font_size_override("font_size", maxi(21, roundi(_tile_width * 0.105)))
+		button.add_theme_font_size_override("font_size", maxi(28 if _portrait_page else 21, roundi(_tile_width * (0.14 if _portrait_page else 0.105))))
 		button.custom_minimum_size.y = 44.0
 		for state: String in ["normal", "hover", "pressed", "disabled"]:
 			button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
@@ -221,7 +249,7 @@ func _build() -> void:
 
 func _build_selector(parent: GridContainer, product: Dictionary) -> void:
 	var id := String(product["id"])
-	var selector_height := _tile_width * (1.20 if _portrait_page else 1.10)
+	var selector_height := _tile_width * (1.08 if _portrait_page else 1.03)
 	var selector := ExpeditionMenuStyle.button("", false, _font(16), selector_height)
 	selector.name = "Bundle_%s" % id
 	selector.custom_minimum_size.y = selector_height
@@ -255,17 +283,17 @@ func _build_selector(parent: GridContainer, product: Dictionary) -> void:
 	stack.add_child(portrait_frame)
 	portrait_frame.add_child(art)
 	var label := ExpeditionMenuStyle.label(String(product["name"]).to_upper(),
-		maxi(21, roundi(_tile_width * 0.115)), ExpeditionMenuStyle.INK)
+		maxi(28 if _portrait_page else 21, roundi(_tile_width * (0.14 if _portrait_page else 0.115))), ExpeditionMenuStyle.INK)
 	label.name = "BundleName"
 	label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	# Catalog names remain whole. Size the longest real name to its card.
-	var available := (_tile_width * (1.08 if _portrait_page else 1.16)) - 20.0
-	var caption_size := label.get_theme_font_size("font_size")
-	while caption_size > 18 and ExpeditionMenuStyle.display_font().get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, caption_size).x > available:
-		caption_size -= 1
-	label.add_theme_font_size_override("font_size", caption_size)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# Every product gets the same readable two-line band. Longer names use
+	# the second line instead of silently reducing the caption's font size.
+	label.custom_minimum_size.y = ceilf(label.get_theme_font("font").get_height(
+		label.get_theme_font_size("font_size"))) * 2.0 + label.get_theme_constant("line_spacing")
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(label)
 	selector.pressed.connect(_select_product.bind(id))
@@ -275,6 +303,8 @@ func _build_selector(parent: GridContainer, product: Dictionary) -> void:
 func _select_product(id: String) -> void:
 	if CommerceCatalog.product(id).is_empty():
 		return
+	if not _analytics_viewed.has(id) and Telemetry.commerce_event("shop_view", id):
+		_analytics_viewed[id] = true
 	_selected_product_id = id
 	if is_instance_valid(_fish_balance) and _fish_prices.has(id):
 		_fish_balance.reparent((_fish_prices[id] as Label).get_parent().get_parent())
@@ -356,12 +386,21 @@ func _build_card(product: Dictionary) -> void:
 			icon.accessibility_name = icon.tooltip_text
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.texture = icon_texture
-			icon.custom_minimum_size = Vector2(_tile_width * 0.35, _tile_width * (0.55 if _portrait_page else 0.48))
+			icon.custom_minimum_size = Vector2(_tile_width * 0.35, _tile_width * (0.48 if _portrait_page else 0.43))
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			item_plate.add_child(icon)
 	var contents := ExpeditionSubmenuShell.note(information, "  •  ".join(items), PortraitSceneFraming.readable_size(17))
-	contents.add_theme_font_size_override("font_size", maxi(21, roundi(_tile_width * 0.105)))
+	contents.add_theme_font_size_override("font_size",
+		maxi(32, roundi(_tile_width * 0.155)) if _portrait_page
+		else maxi(21, roundi(_tile_width * 0.105)))
 	contents.name = "BundleContents"
+	contents.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	if _portrait_page:
+		contents.add_theme_font_size_override("font_size", maxi(
+			contents.get_theme_font_size("font_size"), ceili(get_viewport_rect().size.x * 16.0 / 360.0)))
+	preload("res://scripts/ui/menu_detail_style.gd").clean_label(contents, ExpeditionMenuStyle.INK_MUTED)
+	contents.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	contents.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	# The desktop reference names the bundle above its individual item pictures.
 	# Keep each item named for assistive technology and hover inspection.
 	contents.visible = _portrait_page
@@ -394,7 +433,8 @@ func _build_card(product: Dictionary) -> void:
 	var price_plate := PanelContainer.new()
 	price_plate.name = "BundleFishPricePlate"
 	price_plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	price_plate.add_theme_stylebox_override("panel", DetailStyle.inset(12 * unit, 4 * unit, 32 * unit))
+	price_plate.add_theme_stylebox_override("panel", DetailStyle.inset(12 * unit,
+		8 * unit if _portrait_page else 4 * unit, 32 * unit))
 	fish_row.add_child(price_plate)
 	price_plate.add_child(price_stack)
 	var price_row := HBoxContainer.new()
@@ -403,7 +443,7 @@ func _build_card(product: Dictionary) -> void:
 	price_stack.add_child(price_row)
 	var price_icon := TextureRect.new()
 	price_icon.texture = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/home_fish_symbol_clean_v2.png")
-	price_icon.custom_minimum_size = Vector2(_tile_width * 0.42, _tile_width * (0.31 if _portrait_page else 0.23))
+	price_icon.custom_minimum_size = Vector2(_tile_width * 0.42, _tile_width * (0.27 if _portrait_page else 0.23))
 	price_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	price_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	price_row.add_child(price_icon)
@@ -719,3 +759,10 @@ func _bundle_art(id: String) -> String:
 func _font(size: int) -> int:
 	return maxi(1, roundi(float(UITheme.scaled_font(size)) *
 		(1.25 if UITheme.is_touch() else 1.0)))
+
+
+func _on_analytics_consent_changed(_value: String) -> void:
+	_analytics_viewed.clear()
+	if is_visible_in_tree() and not CommerceCatalog.product(_selected_product_id).is_empty():
+		if Telemetry.commerce_event("shop_view", _selected_product_id):
+			_analytics_viewed[_selected_product_id] = true

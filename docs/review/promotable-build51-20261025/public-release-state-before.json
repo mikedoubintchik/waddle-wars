@@ -1,0 +1,59 @@
+{
+  "apple_versions": [
+    {
+      "id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+      "version": "1.1.0",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "releaseType": "MANUAL",
+      "platform": "IOS",
+      "build_query_error": "'NoneType' object has no attribute 'get'"
+    },
+    {
+      "id": "a6d22bde-8385-421c-b573-b0c91a898e8e",
+      "version": "1.0",
+      "state": "READY_FOR_SALE",
+      "releaseType": "AFTER_APPROVAL",
+      "platform": "IOS",
+      "build_id": "e357d7fe-03b6-4d01-905b-9f64e5977ffd"
+    }
+  ],
+  "apple_status": 200,
+  "google_production": {
+    "track": "production",
+    "releases": [
+      {
+        "name": "1.1.0 (46) Keyboard avalanche leaderboard",
+        "versionCodes": [
+          "46"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Subtler animated avalanche snow during runs. Improved leaderboard layout so all posted scores stay visible. Includes shared name-input keyboard improvements."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "google_internal": {
+    "track": "internal",
+    "releases": [
+      {
+        "name": "1.1.0 (51) \u2014 Promotable candidate",
+        "versionCodes": [
+          "51"
+        ],
+        "releaseNotes": [
+          {
+            "language": "en-US",
+            "text": "Production-bound candidate for promotion. Enter your tester code in Settings > Account > Test Access before playing: test scores then use isolated test rankings. Without a code, completed Waddle Runs post to public rankings. Daily Trail is unranked. Test and public records stay separate. No purchases enabled."
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  "read_only_edit_removed": true,
+  "utc": "2026-10-25T14:52:24.139364+00:00"
+}

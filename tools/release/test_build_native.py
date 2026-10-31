@@ -359,5 +359,25 @@ class IOSPermissionPolicyTests(unittest.TestCase):
         self.assertEqual(json.loads(receipt_path.read_text()), original)
 
 
+
+class NativeBuildChannelTests(unittest.TestCase):
+    def test_production_candidate_rejected_by_default_staging_build_before_engine(self):
+        import native_release as channels
+        with tempfile.TemporaryDirectory(prefix="ww-build-channel-") as folder:
+            candidate = Path(folder)
+            (candidate / "project").mkdir()
+            (candidate / "project/project.godot").write_text('[leaderboard]\nenvironment="production"\n')
+            original = {"state": "prepared_unbuilt", **channels.leaderboard_release_fields("production")}
+            receipt = candidate / "receipt.json"
+            receipt.write_text(json.dumps(original))
+            with patch("build_native.sys.argv", ["build_native.py", str(candidate)]), \
+                 patch("build_native.verify_snapshot"), \
+                 patch("build_native.subprocess.run") as engine, \
+                 patch("build_native.sys.stderr", io.StringIO()):
+                self.assertEqual(main(), 1)
+            engine.assert_not_called()
+            self.assertEqual(json.loads(receipt.read_text()), original)
+
+
 if __name__ == "__main__":
     unittest.main()

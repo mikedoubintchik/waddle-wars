@@ -227,6 +227,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _start_race() -> void:
+	Telemetry.run_started(["quick_race", "grand_prix", "endless", "time_trial", "tutorial", "runner"][Game.mode])
 	started = true
 	if is_instance_valid(course):
 		course.process_mode = Node.PROCESS_MODE_INHERIT

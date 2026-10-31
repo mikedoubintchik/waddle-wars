@@ -11,6 +11,7 @@ func _ready() -> void:
 	AudioManager._one_shot_cache = {}
 	_test_starter_and_boundary()
 	_test_stages()
+	_test_bridge_boards()
 	_test_migration()
 	_check(AchievementsDB.get_item("runner_time_silver")["desc"] == "Run actively for 90 minutes in total.","90-minute badge does not truncate to one hour")
 	_check(RunnerConfig.BIOME_LENGTH == 1800.0 and RunnerTrack.BIOME_LENGTH == RunnerConfig.BIOME_LENGTH,"course and map share 1800m boundary")
@@ -34,17 +35,18 @@ func _test_starter_and_boundary() -> void:
 	m._flush_suppression_depth = 1
 	m.begin_run()
 	var ids := ["dist_total","fish_total","jump_total"]
-	var targets := [8000.0,300.0,40.0]
+	# Accepted first-board pacing; retain the cross-run and settlement checks.
+	var targets := [600.0,80.0,15.0]
 	for index: int in 3:
 		_check(m.rows()[index]["id"]==ids[index] and m.rows()[index]["target"]==targets[index],"predictable plain starter goal%d" % index)
 		_check(not m.rows()[index]["per_run"] and m.rows()[index]["scope"]=="Across runs","starter scope explicit")
-	m.note_distance(3000.0)
-	m.note_fish(180)
-	for n: int in 20: m.note_jump()
-	m.note_run_ended(3000.0,180,0,false)
-	_check(m.stars()==0 and Progression.get_stat("runner_missions_done")==0,"representative first run cannot clear starter board")
+	m.note_distance(300.0)
+	m.note_fish(10)
+	for n: int in 2: m.note_jump()
+	m.note_run_ended(300.0,10,0,false)
+	_check(m.stars()==0 and Progression.get_stat("runner_missions_done")==0,"partial first run cannot clear starter board")
 	m.begin_run()
-	_check(m.rows()[0]["current"]==3000.0 and m.rows()[1]["current"]==180.0 and m.rows()[2]["current"]==20.0,"cumulative starter carries all actual work")
+	_check(m.rows()[0]["current"]==300.0 and m.rows()[1]["current"]==10.0 and m.rows()[2]["current"]==2.0,"cumulative starter carries all actual work")
 	m.note_distance(100000.0)
 	m.note_fish(100000)
 	for n: int in 1000: m.note_jump()
@@ -116,3 +118,27 @@ func _test_migration() -> void:
 	for metres: float in [600,1799,1800,3600,5400]:
 		SaveManager.set_value("stats",{"runner_best_distance":metres})
 		_check(RunnerMissions.map_progress()["current_region"]==clampi(floori(metres/1800),0,3),"new save uses only new biome boundaries")
+
+
+func _test_bridge_boards() -> void:
+	var expected := [[2400,300,"jump_total",20], [2800,350,"slide_total",8],
+		[3200,400,"lane_total",75], [3600,450,"jump_total",25],
+		[4000,500,"slide_total",10]]
+	var fallback := [20,25,25,25,30]
+	for stars: int in range(3,8):
+		for proven: bool in [false,true]:
+			_reset()
+			SaveManager.set_value(RunnerMissions.SAVE_KEY_STARS,stars)
+			if proven:
+				SaveManager.set_value(RunnerMissions.SAVE_KEY_CHANNELS,["slide","lane"])
+			var m := RunnerMissions.new()
+			m.load_state(false)
+			var rows := m.rows()
+			var stage: Array = expected[stars-3]
+			_check(rows[0]["id"]=="dist_total" and rows[0]["target"]==stage[0],"bridge distance board%d" % (stars+1))
+			_check(rows[1]["id"]=="fish_total" and rows[1]["target"]==stage[1],"bridge fish board%d" % (stars+1))
+			_check(rows[2]["id"]==(stage[2] if proven else "jump_total") and rows[2]["target"]==(stage[3] if proven else fallback[stars-3]),"bridge proven action/fallback board%d" % (stars+1))
+			_check(rows.all(func(row: Dictionary) -> bool: return not row["per_run"] and row["current"]==0 and not row["done"]),"bridge starts cumulative and unearned")
+	_check(RunnerMissions.PACING_VERSION==4,"bridge does not migrate starter marker")
+	for stars: int in [0,2,8,24]:
+		_check(RunnerMissions.Pacing.bridge_board(stars,PackedStringArray(["slide","lane"])).is_empty(),"bridge leaves starter/later boundaries alone")

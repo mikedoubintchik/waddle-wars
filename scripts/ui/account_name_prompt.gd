@@ -48,6 +48,8 @@ func _ready() -> void:
 	_edit.accessibility_name = "Player name, 2 to 20 characters"
 	_edit.placeholder_text = "Your penguin name"
 	_edit.max_length = 20
+	_edit.virtual_keyboard_enabled = true
+	_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
 	_edit.text = LeaderboardClient.player_display_name()
 	_edit.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_edit.add_theme_font_override("font", UITheme.bold_font())
@@ -57,6 +59,8 @@ func _ready() -> void:
 	column.add_child(_edit)
 	_error = _label("2–20 letters, numbers, spaces, . _ or -")
 	_error.name = "NameStatus"
+	_error.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_error.add_theme_color_override("font_color", Color("126d9d"))
 	column.add_child(_error)
 	_save = ExpeditionMenuStyle.button("SAVE NAME", true)
 	_save.name = "SavePlayerName"
@@ -69,7 +73,9 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 	# Avoid opening a mobile keyboard before the player taps the input.
-	if not UITheme.is_touch():
+	if not LeaderboardClient.signed_in:
+		_guest_name_notice()
+	elif not UITheme.is_touch():
 		_edit.grab_focus()
 		_edit.select_all()
 
@@ -106,6 +112,23 @@ func _layout() -> void:
 		button.custom_minimum_size.y = 88 * scale
 
 
+	if LayoutProfile.for_viewport(get_viewport()).is_portrait():
+		# Reference roles are sized for a360px phone, then follow canvas scale.
+		# Keep the existing focus-following scroll for keyboard/short-height cases.
+		var phone_unit := get_viewport_rect().size.x / 360.0
+		_panel.custom_minimum_size.x = safe.size.x - 24.0 * phone_unit
+		_panel.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(18.0 * phone_unit, 20.0 * phone_unit))
+		column.add_theme_constant_override("separation", roundi(10.0 * phone_unit))
+		(column.get_node("NameTitle") as Label).add_theme_font_size_override("font_size", ceili(26.0 * phone_unit))
+		(column.get_node("NameDescription") as Label).add_theme_font_size_override("font_size", ceili(18.0 * phone_unit))
+		(column.get_node("NameStatus") as Label).add_theme_font_size_override("font_size", ceili(16.0 * phone_unit))
+		_edit.add_theme_font_size_override("font_size", ceili(20.0 * phone_unit))
+		_edit.custom_minimum_size.y = 48.0 * phone_unit
+		for button: Button in [_save, _cancel]:
+			button.add_theme_font_size_override("font_size", ceili(24.0 * phone_unit))
+			button.custom_minimum_size.y = 48.0 * phone_unit
+
+
 static func validation_error(value: String) -> String:
 	var clean := value.strip_edges()
 	if clean.length() < 2 or clean.length() > 20:
@@ -116,7 +139,18 @@ static func validation_error(value: String) -> String:
 	return ""
 
 
+func _guest_name_notice() -> void:
+	_busy = false
+	_save.disabled = true
+	_edit.editable = false
+	_save.text = "SIGN IN REQUIRED"
+	_error.text = "Guest names are generated automatically. Sign in to choose your public name."
+
+
 func _submit() -> void:
+	if not LeaderboardClient.signed_in:
+		_guest_name_notice()
+		return
 	if _busy:
 		return
 	var wanted := _edit.text.strip_edges()

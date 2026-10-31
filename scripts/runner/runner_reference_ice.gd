@@ -1,23 +1,20 @@
 class_name RunnerReferenceIce
 extends RefCounted
-## Geometry-only response to the approved in-run ice references. These cached
-## opaque meshes use real facets and snow-facing planes, never image billboards.
-## No gameplay random stream, collider, texture, or per-frame allocation.
+## Obstacles use cached reference cards; distant sea retains its existing
+## opaque geometry/material. Neither consumes gameplay randomness.
 
-static var _block: ArrayMesh
-static var _ridge: ArrayMesh
+const Art = preload("res://scripts/runner/runner_reference_hazard_art.gd")
 static var _sea: Dictionary = {}
 static var _material: StandardMaterial3D
 
-static func block_mesh() -> ArrayMesh:
-	if _block == null:
-		_block = _chunk(Vector3(2.3, 2.0, 1.5))
-	return _block
+static func block_mesh() -> QuadMesh:
+	return Art.mesh(&"block")
 
-static func ridge_mesh() -> ArrayMesh:
-	if _ridge == null:
-		_ridge = _chunk(Vector3(1.0, 0.8, 1.15))
-	return _ridge
+static func ridge_mesh() -> QuadMesh:
+	return Art.mesh(&"ridge")
+
+static func obstacle_material(low: bool = false) -> StandardMaterial3D:
+	return Art.material(&"ridge" if low else &"block")
 
 static func material() -> StandardMaterial3D:
 	if _material == null:
@@ -58,57 +55,6 @@ static func sea_mesh(source: Mesh) -> ArrayMesh:
 static func _sea_point(v: Vector3) -> Vector3:
 	# Ground pivot and waterline stay exact; only art silhouette changes.
 	return Vector3(v.x * 1.13, v.y * 0.90, v.z * 1.08)
-
-static func _chunk(size: Vector3) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# A rounded snow boulder: narrow foot, widest fractured middle, small
-	# irregular crown. The middle ring keeps the full collider envelope exact;
-	# tapering both ends avoids a rectangular blue stump with a flat white roof.
-	var outline := [Vector2(-1.0, -0.54), Vector2(-0.57, -1.0),
-		Vector2(0.48, -1.0), Vector2(1.0, -0.43), Vector2(1.0, 0.51),
-		Vector2(0.53, 1.0), Vector2(-0.61, 1.0), Vector2(-1.0, 0.40)]
-	var radii := [0.48, 0.86, 1.0, 0.76, 0.30]
-	var heights := [0.0, 0.18, 0.49, 0.80, 0.95]
-	var rings: Array[PackedVector3Array] = []
-	for row: int in heights.size():
-		var ring := PackedVector3Array()
-		for side: int in outline.size():
-			var p: Vector2 = outline[side]
-			var dy := sin(float(side * 7 + row * 11)) * (0.018 if row == 4 else 0.045) if row > 0 else 0.0
-			var offset := Vector2(-0.065, 0.06) * float(row) / 4.0 if row > 2 else Vector2.ZERO
-			ring.append(Vector3((p.x * radii[row] + offset.x) * size.x * 0.5,
-				(heights[row] + dy) * size.y, (p.y * radii[row] + offset.y) * size.z * 0.5))
-		rings.append(ring)
-	for row: int in 4:
-		for side: int in 8:
-			var next := (side + 1) % 8
-			var a := rings[row][side]
-			var b := rings[row][next]
-			var c := rings[row + 1][next]
-			var d := rings[row + 1][side]
-			var outward := Vector3(a.x, 0.12, a.z).normalized()
-			# Snow wraps the shoulder and most mid-faces. Sparse lower fracture
-			# planes remain blue; the water ice derivative keeps its own palette.
-			_face(st, a, b, c, outward, row * 16 + side * 2,
-				row >= 1 and not (row == 1 and side % 4 == 0))
-			_face(st, a, c, d, outward, row * 16 + side * 2 + 1,
-				row >= 1 and not (row == 1 and side % 3 == 0))
-	for side: int in 8:
-		_face(st, rings[4][side], rings[4][(side + 1) % 8],
-			Vector3(-0.02 * size.x, size.y, 0.015 * size.z), Vector3.UP, side, true)
-		_face(st, rings[0][(side + 1) % 8], rings[0][side],
-			Vector3.ZERO, Vector3.DOWN, side, false)
-	return st.commit()
-
-static func _face(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3,
-		outward: Vector3, index: int, snowy: bool) -> void:
-	if (b - a).cross(c - a).dot(outward) > 0.0:
-		var swap := b
-		b = c
-		c = swap
-	var normal := (c - a).cross(b - a).normalized()
-	_emit(st, a, b, c, _face_colour(normal, index, snowy))
 
 static func _face_colour(normal: Vector3, index: int, snowy: bool) -> Color:
 	if snowy:

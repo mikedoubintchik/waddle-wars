@@ -1,0 +1,161 @@
+{
+  "build": {
+    "status": 200,
+    "data": null
+  },
+  "review": {
+    "status": 200,
+    "data": {
+      "type": "appStoreReviewDetails",
+      "id": "7a1b91f3-29a0-4956-9bbf-0678d65f37e9",
+      "attributes": {
+        "contactFirstName": "Mike",
+        "contactLastName": "Doubintchik",
+        "contactPhone": "+1 919 599 4157",
+        "contactEmail": "ninjaconsultingllc@gmail.com",
+        "demoAccountName": null,
+        "demoAccountPassword": null,
+        "demoAccountRequired": false,
+        "notes": "Waddle Wars is free and playable as a guest without signing in. From the title, choose BEGIN EXPEDITION, then WADDLE RUN. Swipe left/right to change lanes, up to jump, and down to slide; tap also jumps. Waddle School teaches the controls. Fish earned through play can unlock cosmetics in Customize. Core gameplay and local progress work offline.\n\nThis build adds optional accounts for leaderboard posting and cloud progress. Open Account from Home to use Sign in with Apple, Google, or email code. No account is required to review core gameplay. Account \u2192 Privacy & Data \u2192 Delete Account opens the in-app deletion flow; the confirmation explains permanent removal of online game data, the identity request, and the retained security/status markers. A signed-in user can initiate deletion there.\n\nPublic Leaderboard and account synchronization require internet. Native real-money purchases and purchase restoration are unavailable. Waddle Race is not available in this release. Privacy and deletion details: https://waddlewars.io/native/privacy.html and https://waddlewars.io/native/delete-data.html.\n"
+      },
+      "relationships": {
+        "appStoreReviewAttachments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreReviewDetails/7a1b91f3-29a0-4956-9bbf-0678d65f37e9/relationships/appStoreReviewAttachments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreReviewDetails/7a1b91f3-29a0-4956-9bbf-0678d65f37e9/appStoreReviewAttachments"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreReviewDetails/7a1b91f3-29a0-4956-9bbf-0678d65f37e9"
+      }
+    }
+  },
+  "localizations": {
+    "status": 200,
+    "data": [
+      {
+        "type": "appStoreVersionLocalizations",
+        "id": "6dd639cc-b592-4f8c-a915-fc2578b7cf2d",
+        "attributes": {
+          "description": "Outrun a chasing avalanche in Waddle Run. Change lanes, jump obstacles, slide under hazards, collect fish, and see how far your penguin can go. The opening gives new players room to learn before the pace builds. Play again to chase your best score and complete missions. Spend fish earned through play on hats, scarves, goggles, and trails. Waddle School teaches the basics. Play in portrait or landscape with touch or gamepad controls. Adjust HUD size and camera shake. Core gameplay and local progress work offline. Optional Apple, Google, or email sign-in lets you sync progress and post to the public leaderboard. Waddle Wars is free with no in-app purchases.",
+          "locale": "en-US",
+          "keywords": "avalanche,penguin,runner,Antarctica,arcade,offline",
+          "marketingUrl": "https://waddlewars.io/",
+          "promotionalText": "Outrun the avalanche, tackle the Daily Trail, and earn your next penguin look. Jump obstacles, time your slides, and chase a better run.",
+          "supportUrl": "https://waddlewars.io/native/support.html",
+          "whatsNew": "New in 1.1:\n\u2022 Daily Trail: a fixed daily course with a 1,200 m finish and unlimited retries.\n\u2022 Rebalanced challenges: jump over obstacles before taking on lane-change and slide goals.\n\u2022 Timed slides and optional opening guidance make the controls clearer.\n\u2022 Refreshed menus, HUD and retry screens, plus clearer outfit previews and Equip states.\n\u2022 Optional gameplay analytics controls in Settings. Core gameplay and local progress still work offline."
+        },
+        "relationships": {
+          "appScreenshotSets": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appScreenshotSets",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appScreenshotSets"
+            }
+          },
+          "appPreviewSets": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/appPreviewSets",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/appPreviewSets"
+            }
+          },
+          "searchKeywords": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/searchKeywords",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/searchKeywords"
+            }
+          },
+          "placements": {
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/relationships/placements",
+              "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d/placements"
+            }
+          }
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/6dd639cc-b592-4f8c-a915-fc2578b7cf2d"
+        },
+        "screenshot_sets": [
+          {
+            "type": "appScreenshotSets",
+            "id": "96ecdf3a-ff80-446e-9370-2d30bb856025",
+            "attributes": {
+              "screenshotDisplayType": "APP_IPHONE_DUO"
+            },
+            "relationships": {
+              "appScreenshots": {
+                "links": {
+                  "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025/relationships/appScreenshots",
+                  "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025/appScreenshots"
+                }
+              }
+            },
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/96ecdf3a-ff80-446e-9370-2d30bb856025"
+            }
+          },
+          {
+            "type": "appScreenshotSets",
+            "id": "ea3eaeac-cc51-412d-82aa-a54266c12662",
+            "attributes": {
+              "screenshotDisplayType": "APP_IPHONE_61"
+            },
+            "relationships": {
+              "appScreenshots": {
+                "links": {
+                  "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ea3eaeac-cc51-412d-82aa-a54266c12662/relationships/appScreenshots",
+                  "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ea3eaeac-cc51-412d-82aa-a54266c12662/appScreenshots"
+                }
+              }
+            },
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/ea3eaeac-cc51-412d-82aa-a54266c12662"
+            }
+          },
+          {
+            "type": "appScreenshotSets",
+            "id": "3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551",
+            "attributes": {
+              "screenshotDisplayType": "APP_IPAD_PRO_3GEN_129"
+            },
+            "relationships": {
+              "appScreenshots": {
+                "links": {
+                  "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551/relationships/appScreenshots",
+                  "related": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551/appScreenshots"
+                }
+              }
+            },
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appScreenshotSets/3b8ae4e9-f0dd-4efb-8475-5e7e6ee38551"
+            }
+          }
+        ],
+        "preview_sets": [
+          {
+            "type": "appPreviewSets",
+            "id": "eba771e0-3ac0-4c7d-8b49-7118e58fb37f",
+            "attributes": {
+              "previewType": "IPHONE_61"
+            },
+            "relationships": {
+              "appPreviews": {
+                "links": {
+                  "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f/relationships/appPreviews",
+                  "related": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f/appPreviews"
+                }
+              }
+            },
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/appPreviewSets/eba771e0-3ac0-4c7d-8b49-7118e58fb37f"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "submission": {
+    "error": "404 {\n  \"errors\" : [ {\n    \"id\" : \"c8c9af95-30b6-4b7b-a388-26dd5b6935eb\",\n    \"status\" : \"404\",\n    \"code\" : \"NOT_FOUND\",\n    \"title\" : \"The specified resource does not exist\",\n    \"detail\" : \"There is no resource of type 'appStoreVersionSubmissions' with id '575d6565-0248-4f0a-8e24-b2fc622940ff'\"\n "
+  },
+  "utc": "2026-10-25T14:53:24.458383+00:00"
+}

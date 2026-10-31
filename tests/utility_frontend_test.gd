@@ -31,6 +31,8 @@ func _ready() -> void:
 	await _check_retired_safe_rect_callback()
 	await _check_live_rotation_contract()
 	await _check_runtime_screens()
+	await _check_runner_controls()
+	await _check_phone_utility_readability()
 	await _check_pause_overlay()
 	# Pause toggles and hover checks start real UI sounds even with Dummy audio.
 	# Let their playback references retire before the headless test quits.
@@ -227,6 +229,96 @@ func _check_runtime_screens() -> void:
 	SettingsManager.set_setting("accessibility", "reduced_flashing", old_reduced)
 
 
+func _check_runner_controls() -> void:
+	var saved_mode := Game.mode
+	Game.mode = Game.Mode.QUICK_RACE
+	var saved_controls: Dictionary = SettingsManager.settings.get("controls", {}).duplicate(true)
+	var saved_events: Dictionary = {}
+	for action: String in SettingsManager.REMAPPABLE_ACTIONS:
+		saved_events[action] = InputMap.action_get_events(action)
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(1920, 1080)
+	add_child(viewport)
+	var controls = load(SCREEN_SCENES["controls"]).instantiate()
+	viewport.add_child(controls)
+	await get_tree().process_frame
+	_check(controls.runner_context(), "runner-only MVP help ignores initial QUICK_RACE mode")
+	var buttons: Dictionary = controls._binding_buttons
+	_check(buttons.size() == 10 and buttons.has("steer_left/key") and buttons.has("pause/joy"),
+		"runner shows exactly five keyboard and gamepad actions")
+	_check(not buttons.has("shove/key") and not buttons.has("use_item/key") and not buttons.has("aim_back/key"),
+		"runner binding rows exclude race-only actions")
+	var copy := _all_label_text(controls)
+	_check("CHANGE LANE LEFT" in copy and "CHANGE LANE RIGHT" in copy,
+		"runner calls steering discrete lane changes")
+	_check("Swipe left or right" in copy and "Swipe up" in copy and "Or tap to jump" in copy and "Swipe down" in copy,
+		"runner touch field guide describes actual gestures")
+	_check("JUMP button" not in copy and "screen halves" not in copy and "SHOVE button" not in copy,
+		"runner touch field guide has no race pad instructions")
+	_check("short timed slide" in copy and "A quick timed slide" in copy and "Hold to stay low" not in copy and "fall faster" in copy,
+		"runner explains timed key/swipe slide and fast-fall")
+	await get_tree().process_frame
+	var slide_hint := controls.find_child("ActionHint_slide", true, false) as Label
+	_check(slide_hint != null and slide_hint.is_visible_in_tree()
+		and "short timed slide" in slide_hint.text and "In the air" in slide_hint.text
+		and controls._scroll.get_global_rect().grow(1.0).encloses(slide_hint.get_global_rect())
+		and slide_hint.get_visible_line_count() == slide_hint.get_line_count(),
+		"timed-slide and fast-fall hint renders fully in visible binding rows")
+	var key := InputEventKey.new()
+	key.keycode = KEY_J
+	key.pressed = true
+	controls._begin_capture("jump", "key")
+	controls._capture_started_at = 0
+	controls._input(key)
+	_check(controls._capturing_action.is_empty() and not controls._capture_overlay.visible,
+		"runner rebind exits capture using existing input path")
+	_check(buttons["jump/key"].tooltip_text == SettingsManager.describe_action_binding("jump", "key")
+		and "J" in buttons["jump/key"].accessibility_name,
+		"runner labels reflect rebound keyboard action")
+	controls._begin_capture("steer_left", "key")
+	_check(controls._capture_title.text == "Change Lane Left", "rebind overlay uses runner action name")
+	controls._capture_started_at = 0
+	controls._input(key)
+	_check(controls._conflict_note.visible and "Change Lane Left" in controls._conflict_note.text
+		and "Jump" in controls._conflict_note.text, "runner preserves duplicate-binding warning")
+	controls._on_reset_pressed()
+	_check(controls._reset_armed, "binding reset still requires its confirmation press")
+	controls._on_reset_pressed()
+	_check(not controls._reset_armed and buttons["jump/key"].tooltip_text == SettingsManager.describe_action_binding("jump", "key"),
+		"confirmed reset refreshes runner binding labels")
+	controls.free()
+	for path: String in ["res://scripts/ui/settings_premium.gd", "res://scripts/ui/settings_menu.gd"]:
+		var settings = load(path).new()
+		viewport.add_child(settings)
+		if path.ends_with("settings_premium.gd"):
+			settings.restore_navigation_state({"category": "gameplay"})
+		await get_tree().process_frame
+		copy = _all_label_text(settings)
+		_check("opening run" in copy.to_lower() and "swipes" in copy and "tap-to-jump" in copy,
+			"%s explains runner guidance and touch enablement" % path.get_file())
+		_check("steer sensitivity" not in copy.to_lower() and "slide: toggle" not in copy.to_lower()
+			and "touch button" not in copy.to_lower() and "tilt steering" not in copy.to_lower(),
+			"%s hides race-only settings" % path.get_file())
+		settings.free()
+	for action: String in saved_events:
+		InputMap.action_erase_events(action)
+		for event: InputEvent in saved_events[action]:
+			InputMap.action_add_event(action, event)
+	SettingsManager._binding_labels.clear()
+	SettingsManager.settings["controls"] = saved_controls
+	SettingsManager._save_settings()
+	Game.mode = saved_mode
+	viewport.queue_free()
+	await get_tree().process_frame
+
+
+func _all_label_text(node: Node) -> String:
+	var result := (node as Label).text + "\n" if node is Label else ""
+	for child: Node in node.get_children():
+		result += _all_label_text(child)
+	return result
+
+
 func _check_pause_overlay() -> void:
 	var restore_mode := process_mode
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -350,3 +442,80 @@ func _check(condition: bool, message: String) -> void:
 	else:
 		_failures += 1
 		print("[utility-frontend] FAIL %s" % message)
+
+
+func _check_phone_utility_readability() -> void:
+	var old_touch := GameConfig.force_touch
+	var old_insets := LayoutProfile.forced_insets
+	GameConfig.force_touch = true
+	for shape: Vector2i in [Vector2i(360,780), Vector2i(430,932), Vector2i(800,1733)]:
+		var viewport := SubViewport.new()
+		viewport.size = shape
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(viewport)
+		var phone_unit := float(shape.x) / 360.0
+		var output_scale := 1.0 / phone_unit
+		LayoutProfile.forced_insets = Vector4.ONE * 12.0 * phone_unit
+		var bounds := Rect2(Vector2.ZERO, Vector2(shape))
+		var name_prompt := preload("res://scripts/ui/account_name_prompt.gd").new()
+		viewport.add_child(name_prompt)
+		for frame in 6: await get_tree().process_frame
+		var name_card := name_prompt.find_child("AccountNamePanel", true, false) as Control
+		_check(bounds.encloses(name_card.get_global_rect()), "name form stays on normal phone: %s" % shape)
+		for entry: Array in [["NameDescription",18.0],["NameStatus",16.0]]:
+			var label := name_prompt.find_child(entry[0],true,false) as Label
+			_check(label.get_theme_font_size("font_size") * output_scale >= entry[1]
+				and name_card.get_global_rect().encloses(label.get_global_rect())
+				and label.get_visible_line_count() == label.get_line_count(), "name helper fully readable: %s/%s" % [shape,entry[0]])
+		for id: String in ["PlayerNameInput","SavePlayerName","CancelPlayerName"]:
+			var action := name_prompt.find_child(id,true,false) as Control
+			_check(action.size.y * output_scale >= 47.9, "name field/action finger target: %s/%s" % [shape,id])
+		var name_status := name_prompt.find_child("NameStatus",true,false) as Label
+		_check(name_status.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+			and name_status.get_theme_color("font_color") == Color("126d9d"), "name validation uses approved blue caption")
+		name_prompt.queue_free()
+		await get_tree().process_frame
+		var save_prompt := preload("res://scripts/ui/save_progress_prompt.gd").new()
+		viewport.add_child(save_prompt)
+		for frame in 6: await get_tree().process_frame
+		var save_card := save_prompt.find_child("SaveProgressPanel",true,false) as Control
+		_check(bounds.encloses(save_card.get_global_rect()), "save reminder stays on normal phone: %s" % shape)
+		var previous_end := save_card.global_position.y
+		for entry: Array in [["SaveProgressTitle",28.0],["SaveProgressDescription",18.0],["SaveProgressNotice",16.0],["SaveProgressSignIn",24.0],["SaveProgressDismiss",22.0]]:
+			var control := save_prompt.find_child(entry[0],true,false) as Control
+			_check(control.get_theme_font_size("font_size") * output_scale >= entry[1]
+				and save_card.get_global_rect().encloses(control.get_global_rect())
+				and control.global_position.y >= previous_end, "save reminder roles fit without overlap: %s/%s" % [shape,entry[0]])
+			previous_end = control.get_global_rect().end.y
+		var notice := save_prompt.find_child("SaveProgressNotice",true,false) as Label
+		_check(notice.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+			and notice.get_theme_color("font_color") == Color("126d9d"), "save warning uses approved blue caption")
+		save_prompt.queue_free()
+		await get_tree().process_frame
+		var feedback := preload("res://scripts/ui/feedback_form.gd").new()
+		feedback.open(viewport)
+		for frame in 6: await get_tree().process_frame
+		for id: String in ["FeedbackMessage","FeedbackEmail"]:
+			var field := feedback.find_child(id,true,false) as Control
+			_check(field.get_theme_font_size("font_size") * output_scale >= 18.0,
+				"feedback input readable atphone output: %s/%s" % [shape,id])
+		var disclosure := feedback.find_child("FeedbackStatus",true,false) as Label
+		_check(disclosure.get_theme_font("font") == ExpeditionMenuStyle.display_font()
+			and disclosure.get_theme_color("font_color") == Color("126d9d"), "feedback disclosure uses approved blue caption")
+		_check(disclosure.get_theme_font_size("font_size") * output_scale >= 16.0
+			and "game version and platform" in disclosure.text
+			and disclosure.get_visible_line_count() == disclosure.get_line_count(), "feedback keeps readable complete metadata disclosure: %s" % shape)
+		feedback.queue_free()
+		await get_tree().process_frame
+		var credits := preload("res://scripts/ui/credits_premium.gd").new()
+		viewport.add_child(credits)
+		for frame in 6: await get_tree().process_frame
+		for section: Control in credits.find_children("CreditsSection_*", "VBoxContainer", true, false):
+			var body := section.get_child(section.get_child_count()-1) as Label
+			_check(body.get_theme_color("font_color") == ExpeditionMenuStyle.INK, "credits body uses readable navy ink")
+			_check(body.get_theme_font_size("font_size") * output_scale >= 18.0
+				and body.get_visible_line_count() == body.get_line_count(), "credits real copy readable without truncation: %s/%s" % [shape,section.name])
+		viewport.queue_free()
+		await get_tree().process_frame
+	LayoutProfile.forced_insets = old_insets
+	GameConfig.force_touch = old_touch

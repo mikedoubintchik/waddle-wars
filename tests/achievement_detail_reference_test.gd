@@ -37,8 +37,22 @@ func _ready() -> void:
 			check(value.get_line_count() == 1 and reward.get_global_rect().grow(1).encloses(value.get_global_rect()), "complete one-line reward " + id)
 			check(detail.get_global_rect().grow(1).encloses(reward.get_global_rect()), "reward enclosed within detail " + id)
 			var description := page.find_child("AchievementDescription",true,false) as Label
-			check(description.get_theme_font_size("font_size") <= maxi(16, roundi(page._tile_width * 0.14)), "body avoids repeated touch font scaling " + id)
-			check(description.get_line_count() <= 3 and detail.get_global_rect().grow(1).encloses(description.get_global_rect()), "description readable and enclosed " + id)
+			if GameConfig.force_touch:
+				# Approved objective role is 18px at 360px output. The previous
+				# tile-relative ceiling was below that floor; this bounded physical
+				# range also detects a second application of touch-font scaling.
+				var body_pixels := description.get_theme_font_size("font_size") * 360.0 / shape.x
+				check(body_pixels >= 18.0 and body_pixels <= 19.0, "body keeps approved readable size without repeated touch scaling " + id)
+			else:
+				check(description.get_theme_font_size("font_size") <= maxi(16, roundi(page._tile_width * 0.14)), "body avoids repeated touch font scaling " + id)
+			var enclosed := description.get_line_count() <= 3 and detail.get_global_rect().grow(1).encloses(description.get_global_rect())
+			if not enclosed:
+				print("[achievement-detail] DESCRIPTION_DIAGNOSTIC " + JSON.stringify({
+					"id": id, "viewport": str(shape), "font_size": description.get_theme_font_size("font_size"),
+					"line_count": description.get_line_count(), "description_rect": str(description.get_global_rect()),
+					"detail_rect": str(detail.get_global_rect()), "copy_width": (description.get_parent() as Control).size.x,
+					"text": description.text}))
+			check(enclosed, "description readable and enclosed " + id)
 			var scope := page.find_child("AchievementScope",true,false) as Label
 			var counts := page.find_child("AchievementWhatCounts",true,false) as Label
 			var next := page.find_child("AchievementNextTier",true,false) as Label

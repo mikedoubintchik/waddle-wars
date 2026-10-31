@@ -1,0 +1,10 @@
+{
+  "source_sha256": "fa31dd547710c99d54303af2fd3febff3e50658b28ea47c972367650fefb4f9c",
+  "ipa_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "environment": "production",
+  "candidate_role": "public_release",
+  "target": "TestFlight internal only",
+  "version": "1.1.0",
+  "build": 51,
+  "audit_ready": true
+}

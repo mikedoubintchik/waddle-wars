@@ -1,0 +1,20 @@
+{
+  "build_id": "web-20261024-55941c393525",
+  "accepted": true,
+  "url": "https://play.waddlewars.io/releases/web-20261024-55941c393525/index.html?sound=off",
+  "checks": [
+    "normal boot to menu",
+    "Settings Account rendered",
+    "Off selected through UI",
+    "run advanced beyond121m",
+    "keyboard input and pause handled",
+    "zero telemetry requests from Off selection through gameplay"
+  ],
+  "network_capture": {
+    "truncated": false,
+    "hasMore": false,
+    "telemetry_requests": 0
+  },
+  "limitation": "Existing profile started Basic; this does not independently prove fresh-profile default. No physical-device claim.",
+  "utc": "2026-10-24T23:47:33.751Z"
+}

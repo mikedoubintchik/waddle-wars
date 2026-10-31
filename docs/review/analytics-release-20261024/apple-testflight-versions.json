@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "type": "preReleaseVersions",
+      "id": "6fa46d58-ede1-4ea5-9a90-cefe0e489d0c",
+      "attributes": {
+        "version": "1.1.0",
+        "platform": "IOS"
+      },
+      "relationships": {
+        "builds": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/relationships/builds",
+            "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/builds"
+          }
+        },
+        "app": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/relationships/app",
+            "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c/app"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/6fa46d58-ede1-4ea5-9a90-cefe0e489d0c"
+      }
+    },
+    {
+      "type": "preReleaseVersions",
+      "id": "1c325890-3a9f-4990-8d71-ff75bda02c0d",
+      "attributes": {
+        "version": "1.0.0",
+        "platform": "IOS"
+      },
+      "relationships": {
+        "builds": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/1c325890-3a9f-4990-8d71-ff75bda02c0d/relationships/builds",
+            "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/1c325890-3a9f-4990-8d71-ff75bda02c0d/builds"
+          }
+        },
+        "app": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/1c325890-3a9f-4990-8d71-ff75bda02c0d/relationships/app",
+            "related": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/1c325890-3a9f-4990-8d71-ff75bda02c0d/app"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/1c325890-3a9f-4990-8d71-ff75bda02c0d"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions?filter%5Bapp%5D=6818416048"
+  },
+  "meta": {
+    "paging": {
+      "total": 2,
+      "limit": 50
+    }
+  }
+}

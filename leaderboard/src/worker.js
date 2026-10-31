@@ -3,6 +3,8 @@
 // Endpoints:
 //   GET  /api/leaderboard?mode=time&course=glacier&limit=20   (public; adds `me` when a valid Bearer token is sent)
 //   POST /api/scores  {mode, course, value}  Bearer required  (upserts, keeps personal best)
+//   POST /api/guests  (server-generated guest name and leaderboard-only credential)
+//   DELETE /api/guests/me  (guest credential required; removes own guest scores)
 //   GET  /api/health
 
 import { handleCommerce } from './commerce.mjs';
@@ -10,6 +12,7 @@ import { acceptedClerkIssuer } from './native_accounts_policy.mjs';
 import { handleAccountLifecycle, requireActiveSubject } from './account_lifecycle.mjs';
 import { CommerceError } from './commerce_providers.mjs';
 import { handleAccountDeletionPage } from './account_deletion_page.mjs';
+import { registerGuest, guestScoreIdentity, deleteGuest } from './guest_leaderboard.mjs';
 
 const RACE_COURSES = new Set(['glacier', 'aurora', 'iceberg', 'cinder', 'hollow']);
 // Distinct scoring systems must never share a board. Times are milliseconds;
@@ -23,7 +26,7 @@ function validBoard(mode, course) {
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Authorization, Content-Type',
   'Access-Control-Max-Age': '86400',
 };
@@ -120,7 +123,7 @@ async function handleLeaderboard(env, request, url) {
   if (!validBoard(mode, course)) return json({ error: 'bad params' }, 400);
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 100);
   const order = mode === 'time' ? 'ASC' : 'DESC';
-  const claims = await authFromRequest(env, request);
+  const claims = await guestScoreIdentity(env, request) || await authFromRequest(env, request);
   const rows = await env.DB.prepare(
     `SELECT user_id, name, value, RANK() OVER (ORDER BY value ${order}) AS rank
      FROM scores WHERE mode = ?1 AND course = ?2
@@ -147,7 +150,8 @@ async function handleLeaderboard(env, request, url) {
 }
 
 async function handleSubmit(env, request) {
-  const claims = await authFromRequest(env, request);
+  const guest = await guestScoreIdentity(env, request, { write: true });
+  const claims = guest || await authFromRequest(env, request);
   if (!claims) return json({ error: 'unauthorized' }, 401);
   let body;
   try {
@@ -158,28 +162,35 @@ async function handleSubmit(env, request) {
   const { mode, course } = body || {};
   const value = body?.value;
   if (!validBoard(mode, course)) return json({ error: 'bad params' }, 400);
+  if (guest && (mode !== 'runner' || course !== 'runner')) return json({ error: 'bad params' }, 400);
   const [lo, hi] = BOUNDS[mode];
   if (!Number.isSafeInteger(value) || value < lo || value > hi) return json({ error: 'bad value' }, 400);
 
-  const customName = sanitizeName(body?.name);
+  const customName = guest ? null : sanitizeName(body?.name);
   if (customName) {
     await env.DB.prepare(
       'INSERT INTO profiles (user_id, name) VALUES (?1, ?2) ON CONFLICT(user_id) DO UPDATE SET name = ?2',
     ).bind(claims.sub, customName).run();
   }
-  const name = customName || await displayName(env, claims.sub);
+  const name = guest?.name || customName || await displayName(env, claims.sub);
   // Compare inside the write: simultaneous retries or completed runs must
   // never replace a personal best with a worse value read from an old snapshot.
   const cmp = mode === 'time' ? '<' : '>';
+  const insert = guest
+    ? `SELECT ?1, ?2, ?3, ?4, ?5 WHERE EXISTS (
+         SELECT 1 FROM leaderboard_guests WHERE guest_id = ?6 AND token_sha256 = ?7)`
+    : 'VALUES (?1, ?2, ?3, ?4, ?5)';
+  const values = [claims.sub, name, mode, course, value];
+  if (guest) values.push(guest.guest_id, guest.token_sha256);
   const written = await env.DB.prepare(
-    `INSERT INTO scores (user_id, name, mode, course, value) VALUES (?1, ?2, ?3, ?4, ?5)
+    `INSERT INTO scores (user_id, name, mode, course, value) ${insert}
      ON CONFLICT(user_id, mode, course) DO UPDATE SET value = excluded.value,
        name = excluded.name, created_at = datetime('now')
      WHERE excluded.value ${cmp} scores.value
      RETURNING value`,
-  ).bind(claims.sub, name, mode, course, value).first();
+  ).bind(...values).first();
   const improved = Boolean(written);
-  if (!improved) {
+  if (!improved && !guest) {
     // Keep the explicitly chosen public handle current without changing the
     // record's value or tie-order timestamp on a replayed/non-improving score.
     await env.DB.prepare('UPDATE scores SET name = ?2 WHERE user_id = ?1 AND mode = ?3 AND course = ?4')
@@ -188,6 +199,7 @@ async function handleSubmit(env, request) {
   const best = written?.value ?? (await env.DB.prepare(
     'SELECT value FROM scores WHERE user_id = ?1 AND mode = ?2 AND course = ?3',
   ).bind(claims.sub, mode, course).first())?.value;
+  if (guest && best === undefined) return json({ error: 'guest_token_invalid' }, 401);
 
   const betterCount = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM scores WHERE mode = ?1 AND course = ?2 AND value ${cmp} ?3`,
@@ -329,6 +341,14 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       const url = new URL(request.url);
       if (url.pathname === '/api/health') return json({ ok: true });
+      if (url.pathname === '/api/guests' && request.method === 'POST') {
+        const response = json(await registerGuest(env, request), 201);
+        response.headers.set('Cache-Control', 'no-store');
+        return response;
+      }
+      if (url.pathname === '/api/guests/me' && request.method === 'DELETE') {
+        return json(await deleteGuest(env, request));
+      }
       if (url.pathname === '/api/leaderboard' && request.method === 'GET') {
         return await handleLeaderboard(env, request, url);
       }

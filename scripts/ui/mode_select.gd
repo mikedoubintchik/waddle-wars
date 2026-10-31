@@ -135,6 +135,9 @@ static var _icon_cache: Dictionary = {}
 
 
 func _ready() -> void:
+	if not GameConfig.race_content_allowed():
+		SceneRouter.go_to.call_deferred(Game.SCENE_MAIN_MENU)
+		return
 	UtilityArt.bind_background(self, "res://assets/art/ui/menu/race_setup_background_v1.webp", "res://assets/art/ui/menu/race_setup_background_landscape_v3.webp")
 	UITheme.apply_ui_scale(self)
 	_profile = LayoutProfile.for_viewport(get_viewport())

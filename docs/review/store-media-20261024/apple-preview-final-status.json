@@ -1,0 +1,48 @@
+{
+  "data": {
+    "type": "appPreviews",
+    "id": "e3c00019-668c-85b0-8112-bdac12650a1b",
+    "attributes": {
+      "fileSize": 36231728,
+      "fileName": "waddle-wars-app-preview49-572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2.mp4",
+      "sourceFileChecksum": "de2ae980bc2a656e28ae600db3d81362",
+      "previewFrameTimeCode": "00:00:05:01",
+      "mimeType": "video/mp4",
+      "videoUrl": "https://apptrailers.itunes.apple.com/itunes-assets/PurpleVideo211/v4/0e/59/90/0e599066-854b-0357-b7e1-f1af7034256d/P1531926341_default.m3u8",
+      "previewFrameImage": {
+        "image": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/17/90/84/1790840b-7cb0-b7c2-e64c-7cd9d7795f40/rvop_7ff4ec9c_93423a20a7684fd8bfb9392beee965d3_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+          "width": 886,
+          "height": 1920
+        },
+        "state": {
+          "errors": null,
+          "warnings": null,
+          "state": "COMPLETE"
+        }
+      },
+      "previewImage": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/17/90/84/1790840b-7cb0-b7c2-e64c-7cd9d7795f40/rvop_7ff4ec9c_93423a20a7684fd8bfb9392beee965d3_KEY_FRAME_OUTPUT_5038.png/{w}x{h}bb.{f}",
+        "width": 886,
+        "height": 1920
+      },
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      },
+      "videoDeliveryState": {
+        "errors": null,
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/e3c00019-668c-85b0-8112-bdac12650a1b"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appPreviews/e3c00019-668c-85b0-8112-bdac12650a1b"
+  }
+}

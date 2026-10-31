@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from native_release import EXCLUDE_FILTER, PRIVATE_SUFFIXES, prepare, read_config, runtime_files
 
@@ -86,7 +87,8 @@ class PrivateArtifactTests(unittest.TestCase):
                             runtime_files(source)
                         artifact.unlink()
 
-    def test_prepare_rejects_private_artifact_without_partial_destination(self) -> None:
+    @patch("native_release.release_art_exclusion_paths", return_value=())
+    def test_prepare_rejects_private_artifact_without_partial_destination(self, _scope) -> None:
         with tempfile.TemporaryDirectory(prefix="ww-prepare-private-fixture-") as temporary:
             directory = Path(temporary)
             source = self.runtime_fixture(directory)

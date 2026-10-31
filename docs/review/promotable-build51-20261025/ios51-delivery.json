@@ -1,0 +1,18 @@
+{
+  "state": "internal_testflight_delivered_readback_verified",
+  "build_id": "efb353ba-7043-4ed5-9dbb-4b110fb8e639",
+  "version": "1.1.0",
+  "build_number": 51,
+  "environment": "production",
+  "distribution_role": "public_release_candidate_tested_internal",
+  "group_id": "fa03421f-a44f-4c24-8207-8bff01b5c299",
+  "beta_state": {
+    "autoNotifyEnabled": true,
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+  },
+  "ipa_sha256": "f58e3692aaeabf6ca2f916cd31ec9fe13a81b916d06e4d65f1a89e25fd99767c",
+  "test_notes_exact_readback": true,
+  "app_review_submitted": false,
+  "utc": "2026-10-25T07:07:08.584770+00:00"
+}

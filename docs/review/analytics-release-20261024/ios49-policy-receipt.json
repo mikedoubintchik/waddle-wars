@@ -1,0 +1,35 @@
+{
+  "privacy.html": {
+    "url": "https://waddlewars.io/native/privacy.html",
+    "status": 200,
+    "observed_at_utc": "2026-10-25T02:18:44.963940+00:00",
+    "body": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-policy-privacy.html",
+      "sha256": "3b7b78401a98609dd47261777fd0c5742cebc1c2ffe9f08893db4e2a544001b2"
+    },
+    "curl_exit": 0,
+    "error": ""
+  },
+  "support.html": {
+    "url": "https://waddlewars.io/native/support.html",
+    "status": 200,
+    "observed_at_utc": "2026-10-25T02:18:45.045790+00:00",
+    "body": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-policy-support.html",
+      "sha256": "8e1261f75793a0ed1f33ccf6fc97c0e4fbd70c7152681424ee149b57b4dfe5ef"
+    },
+    "curl_exit": 0,
+    "error": ""
+  },
+  "delete-data.html": {
+    "url": "https://waddlewars.io/native/delete-data.html",
+    "status": 200,
+    "observed_at_utc": "2026-10-25T02:18:44.944311+00:00",
+    "body": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/ios49-policy-delete-data.html",
+      "sha256": "1fbef06c1ce4d3924a65a921d5635761024da517f39db5328b179760a1abd9c9"
+    },
+    "curl_exit": 0,
+    "error": ""
+  }
+}

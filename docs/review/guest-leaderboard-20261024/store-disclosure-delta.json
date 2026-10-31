@@ -1,0 +1,256 @@
+{
+  "assignment": "WW-GUEST-STORE-PRIVACY r2",
+  "status": "proposal_ready_not_applied",
+  "observed_utc": "2026-10-25T04:32:01.090331+00:00",
+  "scope": "New assigned guest identity, public nickname and Waddle Run score only; existing analytics answers preserved.",
+  "apple": {
+    "evidence": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/apple49-privacy-published.txt",
+    "evidence_sha256": "e080058a62785b05935849fe49893fd11f67fbb5dc1b33ac2baa71d948f72554",
+    "existing_coverage": {
+      "Name": [
+        "App Functionality",
+        "Linked to identity"
+      ],
+      "User ID": [
+        "App Functionality",
+        "Linked to identity"
+      ],
+      "Gameplay Content": [
+        "App Functionality",
+        "Linked to identity"
+      ],
+      "Product Interaction": [
+        "Analytics",
+        "App Functionality",
+        "Linked to identity"
+      ]
+    },
+    "recommended_delta": [],
+    "reason": "Assigned player ID and public handle fit User ID; gameplay score fits existing Gameplay Content. Current linked/functionality answers already cover them. Guest credential is not a hardware/device ID; do not add Device ID App Functionality solely for it."
+  },
+  "google": {
+    "submitted_csv": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/disclosures/google-merged.csv",
+    "submitted_sha256": "2fd5e07e3dde2cc2f9edfdf1d92e41bc622e509464bfed0816b9cee9c98b520a",
+    "submission_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/google49-data-safety-submission.json",
+    "submission_status": "API204 receipt; public readback previously pending, not rechecked here",
+    "existing_missing_categories": [
+      "PSL_NAME",
+      "PSL_USER_ACCOUNT",
+      "PSL_OTHER_APP_ACTIVITY"
+    ],
+    "existing_related_categories_unchanged": [
+      "PSL_USER_INTERACTION",
+      "PSL_USER_GENERATED_CONTENT",
+      "PSL_DEVICE_ID"
+    ],
+    "proposed_csv": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/guest-leaderboard-20261024/google-guest-proposed.csv",
+    "proposed_sha256": "bc9d8575fc6e64332553a621e24445fe3ef85f113554b50d382b2242b3ec4514",
+    "changed_cells": [
+      {
+        "row_1_based": 24,
+        "question": "PSL_DATA_TYPES_PERSONAL",
+        "response": "PSL_NAME",
+        "before": "",
+        "after": "true",
+        "label": "Personal info / Name"
+      },
+      {
+        "row_1_based": 26,
+        "question": "PSL_DATA_TYPES_PERSONAL",
+        "response": "PSL_USER_ACCOUNT",
+        "before": "",
+        "after": "true",
+        "label": "Personal info / User IDs"
+      },
+      {
+        "row_1_based": 60,
+        "question": "PSL_DATA_TYPES_APP_ACTIVITY",
+        "response": "PSL_OTHER_APP_ACTIVITY",
+        "before": "",
+        "after": "true",
+        "label": "App activity / Other actions"
+      },
+      {
+        "row_1_based": 62,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_COLLECTED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Name) / Is this data collected, shared, or both? / Collected"
+      },
+      {
+        "row_1_based": 63,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_SHARED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Name) / Is this data collected, shared, or both? / Shared"
+      },
+      {
+        "row_1_based": 64,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:PSL_DATA_USAGE_EPHEMERAL",
+        "response": "",
+        "before": "",
+        "after": "false",
+        "label": "Data usage and handling (Name) / Is this data processed ephemerally?"
+      },
+      {
+        "row_1_based": 65,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:DATA_USAGE_USER_CONTROL",
+        "response": "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Name) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+      },
+      {
+        "row_1_based": 67,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:DATA_USAGE_COLLECTION_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Name) / Why is this user data collected? Select all that apply. / App functionality"
+      },
+      {
+        "row_1_based": 74,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_NAME:DATA_USAGE_SHARING_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Name) / Why is this user data shared? Select all that apply. / App functionality"
+      },
+      {
+        "row_1_based": 100,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_COLLECTED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (User IDs) / Is this data collected, shared, or both? / Collected"
+      },
+      {
+        "row_1_based": 101,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_SHARED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (User IDs) / Is this data collected, shared, or both? / Shared"
+      },
+      {
+        "row_1_based": 102,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:PSL_DATA_USAGE_EPHEMERAL",
+        "response": "",
+        "before": "",
+        "after": "false",
+        "label": "Data usage and handling (User IDs) / Is this data processed ephemerally?"
+      },
+      {
+        "row_1_based": 103,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:DATA_USAGE_USER_CONTROL",
+        "response": "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (User IDs) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+      },
+      {
+        "row_1_based": 105,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:DATA_USAGE_COLLECTION_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / App functionality"
+      },
+      {
+        "row_1_based": 112,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_USER_ACCOUNT:DATA_USAGE_SHARING_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / App functionality"
+      },
+      {
+        "row_1_based": 746,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_COLLECTED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Other actions) / Is this data collected, shared, or both? / Collected"
+      },
+      {
+        "row_1_based": 747,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:PSL_DATA_USAGE_COLLECTION_AND_SHARING",
+        "response": "PSL_DATA_USAGE_ONLY_SHARED",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Other actions) / Is this data collected, shared, or both? / Shared"
+      },
+      {
+        "row_1_based": 748,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:PSL_DATA_USAGE_EPHEMERAL",
+        "response": "",
+        "before": "",
+        "after": "false",
+        "label": "Data usage and handling (Other actions) / Is this data processed ephemerally?"
+      },
+      {
+        "row_1_based": 749,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:DATA_USAGE_USER_CONTROL",
+        "response": "PSL_DATA_USAGE_USER_CONTROL_OPTIONAL",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Other actions) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+      },
+      {
+        "row_1_based": 751,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:DATA_USAGE_COLLECTION_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Other actions) / Why is this user data collected? Select all that apply. / App functionality"
+      },
+      {
+        "row_1_based": 758,
+        "question": "PSL_DATA_USAGE_RESPONSES:PSL_OTHER_APP_ACTIVITY:DATA_USAGE_SHARING_PURPOSE",
+        "response": "PSL_APP_FUNCTIONALITY",
+        "before": "",
+        "after": "true",
+        "label": "Data usage and handling (Other actions) / Why is this user data shared? Select all that apply. / App functionality"
+      }
+    ],
+    "unchanged_other_answers_verified": true,
+    "purpose": "App functionality only; no guest analytics or Device ID-purpose addition",
+    "collection_control": "Optional collection depends on the leaderboard toggle being available to every shipped user while offline gameplay remains usable. Coordinator is correcting first launch to avoid seeding or uploading historical private bests: only an existing outbox created by new runs may retry. A fresh user can switch Leaderboard Off before first new play. Final client verification belongs to coordinator; this report does not claim the in-progress correction has passed.",
+    "sharing_interpretation": "Public server-generated stable nickname is both Name and an assigned user-level identifier/handle (User IDs). Therefore those categories include sharing for App functionality. Public gameplay score is Other actions. The full guest_id, bearer token and stored token hash are never published. User IDs shared=true describes the public handle, not private credentials.",
+    "sharing_review": "Coordinator r2 explicitly selected this conservative public-handle interpretation. Both required User IDs sharing cells were already true in r1; CSV retained byte-for-byte.",
+    "retention": "Not ephemeral: guest identity and personal best persist until deletion."
+  },
+  "sources": [
+    {
+      "url": "https://developer.apple.com/app-store/app-privacy-details/",
+      "supports": "User ID includes assigned user/account IDs and handles; Gameplay Content and App Functionality definitions."
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+      "supports": "User IDs/account names; Name/nickname; Other actions/gameplay; optional includes opt-out; collection/sharing purposes."
+    }
+  ],
+  "next_step": "Coordinator verifies final client does not seed historical private best and exposes opt-out before new play, then uses exact reviewed CSV for authorized store submission/readback. Publish guest notices through existing owner-controlled process. Apple guest-only category delta remains unnecessary.",
+  "mutations": {
+    "store_api": 0,
+    "browser": 0,
+    "production": 0
+  },
+  "limitations": [
+    "No fresh live store readback performed.",
+    "No broad SDK/privacy audit or new analytics scope."
+  ],
+  "cleanup": "Only small report and proposed CSV created; originals retained.",
+  "guest_identity_boundary": "Anonymous guest participation is distinct from optional Clerk sign-in/account creation. No forced Clerk account, account claiming/merging, or account-management-purpose addition is proposed.",
+  "r2_verification": {
+    "csv_changed": false,
+    "required_user_ids_sharing_cells": "true / App functionality",
+    "csv_sha256": "bc9d8575fc6e64332553a621e24445fe3ef85f113554b50d382b2242b3ec4514",
+    "changed_cells_vs_submitted": 21,
+    "all_other_rows_preserved": true,
+    "analytics_purpose_additions": 0,
+    "first_launch_correction": "coordinator-reported in progress; final verification required"
+  }
+}

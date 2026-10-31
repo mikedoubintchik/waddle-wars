@@ -46,9 +46,13 @@ static func with_clearance(hero_height: float, vertical_fov: float,
 
 
 static func authored_height(visual: PenguinVisual) -> float:
-	if visual == null or not visual.is_authored_backend_active():
+	if visual == null:
 		return 0.0
-	var backend := visual.get_node_or_null("AuthoredHeroPenguin") as Node3D
+	var backend: Node3D = null
+	if visual.is_reviewed_runner_visible():
+		backend = visual.get_node_or_null("ReviewedRunnerPenguin") as Node3D
+	elif visual.is_authored_backend_active():
+		backend = visual.get_node_or_null("AuthoredHeroPenguin") as Node3D
 	if backend == null:
 		return 0.0
 	var minimum := INF

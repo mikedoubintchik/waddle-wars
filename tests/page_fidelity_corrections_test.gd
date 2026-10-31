@@ -54,6 +54,10 @@ func _ready() -> void:
 				_check(action.is_visible_in_tree() and _on_screen(action) and (shop._detail_cards[id] as Control).get_global_rect().grow(1.0).encloses(action.get_global_rect()), "selected purchase action fits fixed first view: " + id)
 				_check(_on_screen(shop._fish_prices[id]), "selected earned-fish price remains visible: " + id)
 				_check(shop._selected_banner.text == String(product["name"]).to_upper(), "selected banner retains catalogue title")
+				# Info moved into the bundle title row so terms remain available
+				# even when the native-store purchase row is unavailable/hidden.
+				var info := (shop._detail_cards[id] as Control).find_child("PurchaseInformation",true,false) as Button
+				_check(info != null and info.tooltip_text == CommerceCatalog.disclosure() and not info.pressed.get_connections().is_empty() and info.is_visible_in_tree() and _on_screen(info), "full purchase terms remain connected and visible in selected bundle header")
 				if shape.y > shape.x:
 					var summary := shop._detail_cards[id] as Control
 					_check(scroll.get_global_rect().grow(1.0).encloses(summary.get_global_rect()), "whole selected bundle summary fits first portrait view: "+id)
@@ -62,19 +66,20 @@ func _ready() -> void:
 					for item: String in product["cosmetics"]:
 						actual_names.append(String(CosmeticsDB.get_item(item).get("name",item)))
 					_check(contents.text == "  •  ".join(actual_names), "summary lists all actual included cosmetics: "+id)
-					var info := (shop._purchase_rows[id] as Control).find_child("PurchaseInformation",true,false) as Button
-					_check(info != null and info.tooltip_text == CommerceCatalog.disclosure() and not info.pressed.get_connections().is_empty(), "full purchase terms remain connected to readable local dialog")
 				await _save_frame("shop-"+id,shape)
-				if shape.y > shape.x and id == "cozy_expedition":
-					var info := (shop._purchase_rows[id] as Control).find_child("PurchaseInformation",true,false) as Button
+				if shape.y > shape.x and id == "cozy_expedition" and info != null:
 					info.pressed.emit()
 					await _settle()
+					_check(is_instance_valid(shop._purchase_info), "Info opens the actual local disclosure dialog")
+					if not is_instance_valid(shop._purchase_info):
+						continue
 					var disclosure := shop._purchase_info.find_child("PurchaseDisclosure",true,false) as Label
 					var close := shop._purchase_info.find_child("ClosePurchaseInformation",true,false) as Button
-					_check(disclosure.text == CommerceCatalog.disclosure() and _on_screen(disclosure), "themed Info displays full authoritative terms in view")
+					_check(disclosure != null and disclosure.text == CommerceCatalog.disclosure() and _on_screen(disclosure), "themed Info displays full authoritative terms in view")
 					_check(_on_screen(close), "themed Info close remains visible")
 					await _save_frame("shop-info",shape)
-					close.pressed.emit()
+					if close != null:
+						close.pressed.emit()
 					await _settle()
 					_check(shop._purchase_info == null and shop._selected_product_id == id, "Info close returns to same selected bundle")
 			_check(_on_screen(shop._refresh) and _on_screen(shop._status_label), "shop restore/status remain visible")
@@ -85,29 +90,75 @@ func _ready() -> void:
 		var controls := load("res://scenes/menus/controls.tscn").instantiate() as Control
 		add_child(controls)
 		await _settle()
-		for action: String in SettingsManager.REMAPPABLE_ACTIONS:
+		var touch_guide := controls.find_child("TouchFieldGuide", true, false) as Control
+		var keyboard_guide := controls.find_child("KeyboardFieldGuide", true, false) as Control
+		var touch_first := SettingsManager.touch_controls_enabled()
+		_check(touch_guide != null and keyboard_guide != null,
+			"touch and keyboard field guides remain available")
+		if touch_guide == null or keyboard_guide == null:
+			controls.queue_free()
+			await _settle()
+			continue
+		_check(touch_guide.is_visible_in_tree() == touch_first
+			and keyboard_guide.is_visible_in_tree() != touch_first,
+			"initial field guide follows active input method")
+		var guide_switch := controls.find_child(
+			"ShowKeyboardFieldGuide" if touch_first else "ShowTouchFieldGuide", true, false) as Button
+		_check(guide_switch != null and guide_switch.is_visible_in_tree() and _on_screen(guide_switch),
+			"alternate input guide has a visible action")
+		if touch_first and guide_switch != null:
+			# Phone defaults to the accepted swipe guide. Hidden keyboard nodes
+			# have no laid-out geometry until the real switch reveals them.
+			if controls.runner_context():
+				var heading := touch_guide.find_child("TouchGuideHeading", true, false) as Label
+				_check(heading != null and heading.text == "SWIPE TO PLAY"
+					and heading.is_visible_in_tree() and _on_screen(heading),
+					"phone starts with visible swipe instructions")
+			guide_switch.pressed.emit()
+			await _settle()
+			_check(keyboard_guide.is_visible_in_tree() and not touch_guide.is_visible_in_tree()
+				and guide_switch.text == "TOUCH CONTROLS" and controls._scroll.scroll_vertical == 0,
+				"phone guide switch reveals keyboard bindings from the top")
+		var expected_actions := PackedStringArray([
+			"steer_left", "steer_right", "jump", "slide", "pause",
+		])
+		if not controls.runner_context():
+			expected_actions = SettingsManager.REMAPPABLE_ACTIONS
+		_check(controls._binding_buttons.size() == expected_actions.size() * 2,
+			"every mode-relevant action remains remappable for keyboard and pad")
+		for action: String in ["shove", "use_item"]:
+			for family: String in ["key", "joy"]:
+				_check(controls._binding_buttons.has(action + "/" + family) == (not controls.runner_context()),
+					"race-only binding visibility follows mode: " + action + "/" + family)
+		for action: String in expected_actions:
 			var symbol := controls.find_child("ActionIcon_"+action,true,false) as TextureRect
 			if symbol != null:
 				var row := symbol.get_parent() as Control
 				var text_stack := row.get_child(1) as Control
 				var name_label := text_stack.get_child(0) as Label
-				_check(row.get_global_rect().grow(1.0).encloses(symbol.get_global_rect()) and not symbol.get_global_rect().intersects(text_stack.get_global_rect()), "action icon fits beside readable name: "+action)
+				_check(symbol.is_visible_in_tree() and symbol.size.x > 0.0 and symbol.size.y > 0.0 and row.get_global_rect().grow(1.0).encloses(symbol.get_global_rect()) and not symbol.get_global_rect().intersects(text_stack.get_global_rect()), "action icon fits beside readable name: "+action)
 				_check(name_label.get_visible_line_count() == name_label.get_line_count() and not text_stack.get_global_rect().intersects(row.get_child(row.get_child_count()-1).get_global_rect()), "full action name clears binding caps: "+action)
 			for family: String in ["key","joy"]:
 				var cap := controls._binding_buttons[action+"/"+family] as Button
 				if action == "pause" and family == "key": print("[page-corrections] controls scroll=%s pause=%s" % [controls._scroll.get_global_rect(),cap.get_global_rect()])
 				_check(cap.text == controls._binding_glyph(SettingsManager.describe_action_binding(action,family),family) and cap.tooltip_text == SettingsManager.describe_action_binding(action,family), "real binding retained: "+action+"/"+family)
-				_check(controls._scroll.get_global_rect().grow(1.0).encloses(cap.get_global_rect()), "complete keycap visible before scrolling: "+action+"/"+family)
+				_check(cap.is_visible_in_tree() and controls._scroll.get_global_rect().grow(1.0).encloses(cap.get_global_rect()), "complete keycap visible before scrolling: "+action+"/"+family)
 				if shape.x > shape.y:
 					var pixels := float(cap.get_theme_font_size("font_size")) * float(shape.x) / get_viewport().get_visible_rect().size.x
 					_check(pixels >= 14.0, "desktop binding type reaches 14 native pixels")
 		var binding_help := controls.find_child("ControlsRebindHelp",true,false) as Label
 		print("[page-corrections] binding-help=%s scroll=%s" % [binding_help.get_global_rect(), controls._scroll.get_global_rect()])
-		_check(controls._scroll.get_global_rect().grow(1.0).encloses(binding_help.get_global_rect()) and binding_help.get_visible_line_count() == binding_help.get_line_count(), "complete rebinding help visible before scrolling")
+		_check(binding_help.is_visible_in_tree() and controls._scroll.get_global_rect().grow(1.0).encloses(binding_help.get_global_rect()) and binding_help.get_visible_line_count() == binding_help.get_line_count(), "complete rebinding help visible before scrolling")
 		controls._begin_capture("jump","key")
 		_check(controls._capture_overlay.visible, "binding still opens capture")
 		controls._end_capture()
 		_check(not controls._capture_overlay.visible, "cancel closes capture")
+		if touch_first and guide_switch != null:
+			guide_switch.pressed.emit()
+			await _settle()
+			_check(touch_guide.is_visible_in_tree() and not keyboard_guide.is_visible_in_tree()
+				and guide_switch.text == "KEYBOARD / GAMEPAD" and controls._scroll.scroll_vertical == 0,
+				"phone can return to swipe guidance before the default-view capture")
 		await _save_frame("controls",shape)
 		controls.queue_free()
 		await _settle()
@@ -119,6 +170,26 @@ func _ready() -> void:
 			var section := credits.find_child("CreditsSection_"+name,true,false) as Control
 			print("[page-corrections] credits=%s scroll=%s section=%s" % [name,journal.get_global_rect(),section.get_global_rect()])
 			_check(section != null and journal.get_global_rect().grow(1.0).encloses(section.get_global_rect()), "complete credits section in first view: "+name)
+			if section != null:
+				for label: Label in section.find_children("*", "Label", true, false):
+					_check(label.get_visible_line_count() == label.get_line_count()
+						and section.get_global_rect().grow(1.0).encloses(label.get_global_rect()),
+						"complete attribution text remains inside credits section: " + name)
+					if shape.y > shape.x:
+						var readable_at_360 := float(label.get_theme_font_size("font_size")) * 360.0 / get_viewport().get_visible_rect().size.x
+						_check(readable_at_360 >= 14.0, "phone credit fit retains readable body font floor: " + name)
+		var attribution := ""
+		for label: Label in credits.find_child("CreditsMainSections", true, false).find_children("*", "Label", true, false):
+			attribution += label.text + "\n"
+		for required: String in ["Waddle Wars: Penguin Panic", GameConfig.STUDIO_NAME,
+			"OpenAI ImageGen", "Original game audio", "Godot Engine", "Blender",
+			"Ninja Consulting", "Our players and testers"]:
+			_check(attribution.contains(required), "first-view credit fit preserves attribution: " + required)
+		var credits_panel := credits.find_child("CreditsJournal", true, false) as Control
+		var credits_back := credits.find_child("CreditsIllustratedBack", true, false) as Control
+		_check(_on_screen(credits_panel) and _on_screen(credits_back)
+			and not credits_panel.get_global_rect().intersects(credits_back.get_global_rect()),
+			"fitted credit journal keeps Back outside and fully reachable")
 		_check(credits.find_child("CreditsSection_Typefaces",true,false) != null, "font attribution retained below main credits")
 		await _save_frame("credits",shape)
 		credits.queue_free()

@@ -151,6 +151,10 @@ func _build() -> void:
 		_add_achievement(first_row, display_order[index])
 	_detail = ExpeditionSubmenuShell.card(content)
 	_detail.name = "SelectedAchievementDetail"
+	# Three inter-row gaps can return six units to the short portrait viewport
+	# without changing readable type or borrowing the card's opaque insets.
+	if _portrait_page:
+		_detail.add_theme_constant_override("separation", 6)
 	(_detail.get_parent() as PanelContainer).add_theme_stylebox_override("panel", DetailStyle.inset(18, 18, 28))
 	var remaining := _badge_grid(content)
 	for index: int in range(3, display_order.size()):
@@ -311,13 +315,16 @@ func _select_achievement(id: String, reveal: bool = true) -> void:
 	for child: Node in _detail.get_children():
 		child.free()
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
+	# Keep the readable objective in the widest column. Portrait badge/reward
+	# art must not force long catalog goals into four lines or push the initial
+	# detail below the collection viewport.
+	row.add_theme_constant_override("separation", 12 if _portrait_page else 18)
 	row.custom_minimum_size.y = _tile_width * 0.72
 	_detail.add_child(row)
 	var badge := TextureRect.new()
 	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge.texture = _badge_texture(id)
-	badge.custom_minimum_size = Vector2.ONE * _tile_width * (0.65 if _portrait_page else 0.64)
+	badge.custom_minimum_size = Vector2.ONE * _tile_width * (0.45 if _portrait_page else 0.64)
 	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(badge)
 	var copy := VBoxContainer.new()
@@ -327,9 +334,16 @@ func _select_achievement(id: String, reveal: bool = true) -> void:
 	var info := AchievementsDB.get_item(id)
 	var heading := ExpeditionSubmenuShell.heading(copy, String(info.get("name", id)).to_upper(), PortraitSceneFraming.readable_size(25))
 	heading.add_theme_font_size_override("font_size", maxi(24,roundi(_tile_width * 0.13)))
+	if _portrait_page:
+		heading.add_theme_font_size_override("font_size", maxi(
+			heading.get_theme_font_size("font_size"), ceili(get_viewport_rect().size.x * 20.0 / 360.0)))
 	var description := ExpeditionSubmenuShell.note(copy, String(info.get("desc", "")), roundi(_tile_width * (0.13 if _portrait_page else 0.112)))
 	description.name = "AchievementDescription"
+	description.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	description.add_theme_font_size_override("font_size", roundi(_tile_width * (0.13 if _portrait_page else 0.112)))
+	if _portrait_page:
+		description.add_theme_font_size_override("font_size", maxi(
+			description.get_theme_font_size("font_size"), ceili(get_viewport_rect().size.x * 18.0 / 360.0)))
 	DetailStyle.clean_label(description)
 	DetailStyle.clean_label(heading)
 	var progress := _progress_for(id)
@@ -343,6 +357,9 @@ func _select_achievement(id: String, reveal: bool = true) -> void:
 			status = "%d / %d%s" % [int(progress["current"]), int(progress["target"]),
 				String(progress.get("unit", ""))]
 	var progress_text := ExpeditionMenuStyle.label(status, roundi(_tile_width * 0.092))
+	if _portrait_page:
+		progress_text.add_theme_font_size_override("font_size", maxi(
+			progress_text.get_theme_font_size("font_size"), ceili(get_viewport_rect().size.x * 16.0 / 360.0)))
 	progress_text.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	DetailStyle.clean_label(progress_text)
 	progress_text.name = "AchievementProgressValue"
@@ -363,7 +380,7 @@ func _select_achievement(id: String, reveal: bool = true) -> void:
 	progress_bar.add_child(progress_text)
 	var reward := PanelContainer.new()
 	reward.name = "AchievementReward"
-	reward.custom_minimum_size.x = _tile_width * 0.60
+	reward.custom_minimum_size.x = _tile_width * (0.45 if _portrait_page else 0.60)
 	reward.add_theme_stylebox_override("panel", DetailStyle.inset(10, 8, 20, Color("f7eccb")))
 	row.add_child(reward)
 	var reward_stack := VBoxContainer.new()

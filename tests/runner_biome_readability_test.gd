@@ -2,6 +2,14 @@ extends Node
 ## Lighting/palette regression only. Raster readability still needs the four
 ## real biome captures; these checks do not claim a rendered contrast ratio.
 
+## Stable lower bounds from the original readability pass, before DAY's
+## reviewed cyan-ice promotion. A brighter DAY must not silently require new
+## CAVE/NIGHT paint (or weaker snow contrast); their existing minimum remains
+## 80% of this baseline's linear luminance. These are test fixtures, not new
+## runtime colors. Preserve the original tunnel attenuation in the fixture too.
+const READABILITY_DAY_BASELINE: Color = Color(0.34, 0.53, 0.69)
+const READABILITY_TUNNEL_MULTIPLIER: Color = Color(0.66, 0.72, 0.86, 1.0)
+
 var _checks: int = 0
 var _failures: int = 0
 
@@ -57,17 +65,17 @@ func _test_environment_target_cache() -> void:
 
 
 func _test_palette() -> void:
-	var day_deck := _luminance(RunnerTrack._biome_deck_tint(RunnerTrack.Biome.DAY))
+	var minimum_deck := _luminance(READABILITY_DAY_BASELINE) * 0.80
 	var day_shelf := _luminance(RunnerTrack._biome_shelf_tint(RunnerTrack.Biome.DAY))
-	var day_tunnel := _luminance(RunnerTrack._deck_tint(RunnerTrack.Biome.DAY, true))
+	var minimum_tunnel := _luminance(READABILITY_DAY_BASELINE * READABILITY_TUNNEL_MULTIPLIER) * 0.80
 	for biome: int in RunnerTrack.BIOME_COUNT:
 		var label := RunnerGame.BIOME_IDS[biome]
 		var deck := RunnerTrack._biome_deck_tint(biome)
 		var shelf := RunnerTrack._biome_shelf_tint(biome)
 		# Later weather already reduces illumination. Do not compound it with
-		# road paint less than 80% of DAY's linear luminance, including tunnels.
-		_check(_luminance(deck) >= day_deck * 0.80, label + " road albedo floor")
-		_check(_luminance(RunnerTrack._deck_tint(biome, true)) >= day_tunnel * 0.80,
+		# road paint below the established readability floor, including tunnels.
+		_check(_luminance(deck) >= minimum_deck, label + " road albedo floor")
+		_check(_luminance(RunnerTrack._deck_tint(biome, true)) >= minimum_tunnel,
 				label + " tunnel road albedo floor")
 		_check(_luminance(shelf) >= day_shelf * 0.40, label + " snow albedo floor")
 		_check(_luminance(shelf) >= _luminance(deck) * 3.0,

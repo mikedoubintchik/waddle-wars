@@ -43,12 +43,22 @@ def waddle_run_helper(name, arguments, python: "python3", environment: nil, isol
   end
 end
 
+def waddle_leaderboard_environment(options)
+  value = waddle_option(options, :leaderboard_environment) || "staging"
+  unless %w[staging production].include?(value)
+    # The invalid value might contain a secret or shell metacharacters.
+    UI.user_error!("Leaderboard environment must be staging or production.")
+  end
+  value
+end
+
 def waddle_prepare(options, platform)
   arguments = [
     "prepare", platform,
     waddle_option(options, :destination, required: true, absolute: true),
     "--version", waddle_option(options, :version, required: true),
-    "--build-number", waddle_option(options, :build_number, required: true)
+    "--build-number", waddle_option(options, :build_number, required: true),
+    "--leaderboard-environment", waddle_leaderboard_environment(options)
   ]
   if platform == "ios"
     arguments += ["--team-id", waddle_option(options, :team_id, required: true)]
@@ -72,7 +82,7 @@ def waddle_build(options, platform)
   if receipt.fetch("platform", nil) != platform
     UI.user_error!("Candidate platform must match the #{platform} build lane.")
   end
-  arguments = [candidate]
+  arguments = [candidate, "--leaderboard-environment", waddle_leaderboard_environment(options)]
   godot = waddle_option(options, :godot, absolute: true)
   sdk = waddle_option(options, :android_sdk, absolute: true)
   arguments += ["--godot", godot] if godot
@@ -81,11 +91,12 @@ def waddle_build(options, platform)
 end
 
 def waddle_android_upload_build(options)
-  allowed = %w[candidate python jdk bundletool godot android_sdk version build_number]
+  allowed = %w[candidate python jdk bundletool godot android_sdk version build_number leaderboard_environment]
   unless (options.keys.map(&:to_s) - allowed).empty?
     # Never echo an unrecognized key or value: they might contain credentials.
     UI.user_error!("Android build accepts only public candidate/tool/version options; secret, legacy and unknown options are not allowed.")
   end
+  leaderboard_environment = waddle_leaderboard_environment(options)
   candidate = waddle_option(options, :candidate, required: true, absolute: true)
   path = Pathname.new(candidate)
   normalized = path.cleanpath.to_s
@@ -111,7 +122,8 @@ def waddle_android_upload_build(options)
   %i[jdk bundletool godot android_sdk].each do |name|
     arguments += ["--" + name.to_s.tr("_", "-"), waddle_option(options, name, required: true, absolute: true)]
   end
-  arguments += ["--python", python, "--version", version, "--build-number", build]
+  arguments += ["--python", python, "--version", version, "--build-number", build,
+                "--leaderboard-environment", leaderboard_environment]
   # Clear legacy Godot signing variables in this child without reading their
   # parent values. The authoritative launcher further creates clean export/
   # verification environments; only its app-specific helper retrieves the key.

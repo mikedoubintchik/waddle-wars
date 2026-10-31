@@ -355,3 +355,21 @@ test('unsigned RTDN and disabled notification provider cannot alter ledger', asy
   assert.equal(env.DB.db.prepare('SELECT COUNT(*) n FROM commerce_events').get().n, 0);
   assert.equal((await handleCommerce(googleRequest('not-a-jwt', {}), environment({ GOOGLE_RTDN_AUDIENCE: '' }), authenticate)).status, 503);
 });
+
+test('live native receipt and verified refund notification feed analytics once per outcome', async () => {
+  const env = environment({ COMMERCE_MODE: 'live', ANALYTICS_ENABLED: 'true', ANALYTICS_PRODUCTS: product.id });
+  const writes = new Map();
+  env.ANALYTICS_DB = { prepare: () => ({ bind: (...args) => ({ run: async () => { if (!writes.has(args[0])) writes.set(args[0], args); } }) }) };
+  const fixture = await appleFixture(env);fixture.transaction.environment = 'Production';
+  const purchase = { provider:'apple', transaction_id:transactionId, user_id:'player-one', product_id:product.id, payment_reference:transactionId, state:'active', provider_signed_at:fixture.transaction.signedDate };
+  await persistNativePurchase(env,purchase);await persistNativePurchase(env,purchase);
+  assert.equal(writes.size,1);
+  fixture.transaction.revocationDate=Date.now()-500;
+  fixture.transaction.signedDate=Date.now();
+  assert.equal((await handleCommerce(appleRequest(),env,authenticate)).status,200);
+  assert.equal((await handleCommerce(appleRequest(),env,authenticate)).status,200);
+  assert.equal(writes.size,2);
+  assert.deepEqual([...writes.values()].map(x=>x[2]).sort(),['purchase_verified','refund']);
+  assert.ok([...writes.values()].every(x=>x[5]===null && x[6]===null));
+  assert.ok(!JSON.stringify([...writes.values()]).includes(transactionId));
+});

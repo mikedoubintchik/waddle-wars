@@ -1,0 +1,11 @@
+[config]
+name="WaddleRevenueCat"
+binary="WaddleRevenueCat.a"
+initialization="init_waddle_revenuecat"
+deinitialization="deinit_waddle_revenuecat"
+
+[dependencies]
+system=["Foundation.framework", "StoreKit.framework", "UIKit.framework"]
+linked=[]
+embedded=[]
+files=["RevenueCat_RevenueCat.bundle"]

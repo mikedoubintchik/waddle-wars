@@ -1,0 +1,70 @@
+{
+  "assignment": "WW-20261023-NATIVE-IMPORT-DIAGNOSE",
+  "revision": "r1",
+  "recorded_at": "2026-10-23T19:03:32.789537+00:00",
+  "scope": "Read-only bounded diagnosis of current retry and prior successful import. No engine/browser starts, process changes, cleanup, or runtime/tool edits.",
+  "disposition": "Host contention observed; no isolated root cause identified. Continue the already-running bounded retry.",
+  "action": "Keep the existing 1800-second retry running. It is advancing and its CPU recovered; evidence does not justify restarting, changing import policy, changing assets, or starting another importer.",
+  "evidence": {
+    "current_receipt": "qa_shots/tests/waddle-wars-tests-85984-26594/serial-import.json",
+    "current_receipt_sha256_at_observation": "fb7036bd557b8212491717080626f998e2a6f9d3182514eefdaa70861bc2e028",
+    "current_pid": 86241,
+    "current_project": "/private/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/waddle-wars-tests.FB7KuU",
+    "prior_success_log": "qa_shots/design-system-rollout-20261023/checks/native-r3.log",
+    "prior_receipt": "qa_shots/tests/waddle-wars-tests-79769-20356/serial-import.json",
+    "prior_receipt_sha256": "acc798acfc9700ec5887fcb322db54a88059bd8159428358fe2e0ebd8ff80f7b",
+    "recipe_comparison": {
+      "identical_policy": "isolated-serial-import-v1",
+      "identical_tool_sha256": "511076088015a18be0ed6e2246e54222686cfc7065aed1efb8439a07eff8ce27",
+      "identical_setting": "editor/import/use_multiple_threads=false",
+      "prior_exit_code": 0,
+      "prior_restored": true,
+      "current_state_at_observation": "running",
+      "project_hashes_differ": true
+    },
+    "progress_observations": [
+      "Successive current log tails advanced through wardrobe WebP files from 5 to 11 percent, then wordmark/app-icon assets and a wardrobe WebP at 33 percent. No fixed asset stall observed.",
+      "PID elapsed 05:54, CPU time 00:40.83, sampled CPU 12.0 percent; later elapsed 09:08, CPU time 01:29.39, sampled CPU 93.2 percent."
+    ],
+    "host_resources": {
+      "logical_cpus": 8,
+      "top_samples_local_time": [
+        "2026-10-23 15:01:12",
+        "2026-10-23 15:01:25"
+      ],
+      "load_average_1m": [
+        187.72,
+        191.71
+      ],
+      "running_processes": [
+        81,
+        99
+      ],
+      "cpu_idle_percent": [
+        41.22,
+        37.14
+      ],
+      "swapins_delta_pages": 2856,
+      "swapins_sample_interval_seconds": 13,
+      "vm_page_size_bytes": 16384,
+      "compressor_megabytes": [
+        6407,
+        6200
+      ],
+      "later_swap_used_megabytes": 12424.94,
+      "later_memory_free_percent": 43,
+      "disk0_observed_megabytes_per_second": [
+        27.07,
+        23.31
+      ],
+      "temp_volume_available_gib_approx": 23
+    },
+    "resource_interpretation": "Very large host run queue and active paging are direct evidence of concurrent host pressure. They are consistent with intermittent importer starvation, but the samples do not isolate which subsystem or workload caused the delay. CPU idle time remained substantial, so ordinary CPU saturation alone is not established."
+  },
+  "limits": [
+    "No process-specific blocking stack, prior successful-run resource counters, or full asset byte comparison collected within the bounded diagnosis.",
+    "Current import log and receipt are live mutable evidence; receipt hash is an observation identity, not final acceptance.",
+    "No unrelated application contents or broad disk inventories inspected.",
+    "Current retry completion and test outcome remain for root to verify."
+  ]
+}

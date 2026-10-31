@@ -1,0 +1,30 @@
+{
+  "state": "submission_media_and_copy_complete",
+  "milestones": {
+    "completed": 5,
+    "total": 5,
+    "percent": 100,
+    "verified": [
+      "Current native-ratioGodot screenshots/actualgameplay preview produced",
+      "Apple12screenshots acrossphone/iPad/Duo complete+MD5+order verified",
+      "Applepreviewasset/video COMPLETE; Googleunlistedpreviewlinked and4images readback verified",
+      "AppleWhatsNew/promotionalText/TestFlightnotes andGooglecopy/releasenotes exactreadback",
+      "OwnerDuodedup correction verified; cleanup/checkpoint complete"
+    ]
+  },
+  "version": "1.1.0",
+  "build": 49,
+  "apple_draft_version_id": "575d6565-0248-4f0a-8e24-b2fc622940ff",
+  "apple_preview_id": "e3c00019-668c-85b0-8112-bdac12650a1b",
+  "google_preview": "https://www.youtube.com/watch?v=fz0K3TSrS2A",
+  "apple_public_1_0": "5+5screens unchanged;1.1not submittedforAppReview",
+  "google_publication": "Managedpublishing; savedstoremetadata awaiting review/publication, no productionAPKpromotion",
+  "source": "35e556b1fe6e54e48113e9f02d29f52b5ff68d1feefe39a68822000d926e50fd",
+  "media_source": "ActualGodot renders at storedimensions, notphysicalDuo/devicecaptures; autopilotonlysuppliesinput",
+  "copy": "submission-copy.json",
+  "manifest": "final-media-manifest.json",
+  "new_runtime_changes": 0,
+  "new_release_test_matrix": false,
+  "archive": "Alluniqueoriginals/rawmotion/currentmedia retained locally; Drivepreservation pending before retirement",
+  "observed_utc": "2026-10-25T03:09:50.829210+00:00"
+}

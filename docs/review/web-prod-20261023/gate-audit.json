@@ -1,0 +1,166 @@
+{
+  "assignment_id": "WW-20261023-WEB-GATE-AUDIT",
+  "revision": 2,
+  "status": "COMPLETE_SOURCE_BOUND_WEB_GATE_AUDIT",
+  "recorded_utc": "2026-10-23T20:30:46.633994+00:00",
+  "checkout": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars",
+  "candidate_export_source": "75af88f697d326e75ae0a4ea21673c4df2025b49f594498fb033d3260513b9f6",
+  "gallery_runtime_fingerprint": "3146432b1d8a8664bf1a9999dc2ddebba4300bdf8a2a40b444a083f63dc27ddf",
+  "workflow_scope": {
+    "implementation_github_workflows": false,
+    "primary_github_workflows": false,
+    "path_filters": [],
+    "remote_ci_required": false,
+    "note": "Direct immutable R2 publication; no Git push/PR or Worker/backend deployment needed. LAUNCH_RUNBOOK full no-filter suite instruction is explicitly scoped to mobile MVP; do not blindly impose native/signing/device gates on this web-only request."
+  },
+  "prior_release_delta": [
+    "assets/art/ui/runner/daily_trail_title_v2.png",
+    "assets/art/ui/runner/daily_trail_title_v3.png",
+    "data/art/release_scope.json",
+    "scripts/commerce/premium_cosmetic_shop.gd",
+    "scripts/runner/runner_config.gd",
+    "scripts/runner/runner_feedback.gd",
+    "scripts/runner/runner_feedback.gd.uid",
+    "scripts/runner/runner_game.gd",
+    "scripts/runner/runner_guidance.gd",
+    "scripts/runner/runner_guidance.gd.uid",
+    "scripts/runner/runner_mission_pacing.gd.uid",
+    "scripts/runner/runner_missions.gd",
+    "scripts/runner/runner_player.gd",
+    "scripts/shaders/runner_powder_flow.gdshader.uid",
+    "scripts/ui/account_name_prompt.gd",
+    "scripts/ui/achievements_premium.gd",
+    "scripts/ui/controls_menu.gd",
+    "scripts/ui/credits_premium.gd",
+    "scripts/ui/customize_premium.gd",
+    "scripts/ui/feedback_form.gd",
+    "scripts/ui/guidance_art.gd.uid",
+    "scripts/ui/leaderboard_premium.gd",
+    "scripts/ui/main_menu_premium.gd",
+    "scripts/ui/runner_hud.gd",
+    "scripts/ui/save_progress_prompt.gd",
+    "scripts/ui/settings_premium.gd"
+  ],
+  "reusable_evidence": [
+    {
+      "scope": "UI rollout23 native suites +20 kit tests +134catalogue/18focused images",
+      "receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/design-system-rollout-20261023/local-acceptance.json",
+        "sha256": "405687637ab33b00050023fc3032e1e7096374fa203e13b64e2d8355ef6c3c1d"
+      },
+      "limits": "Proof of affected UI and final visuals, explicitly not full pre-push. Reuse unchanged-source results, no new screenshot sweep."
+    },
+    {
+      "scope": "Timed slide and obstacle-clearance23+57assertions",
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/owner-ui-challenges-20261022/local-acceptance.json",
+        "sha256": "86e1cbca4a72cc23aa9a0433dda5b2b0ef7b56b070ed036d75ee7a8fab874cd5"
+      },
+      "source_continuity_all_scripts_runner": true,
+      "changed_runner_paths": []
+    },
+    {
+      "scope": "Historical full game group matrix",
+      "receipt": {
+        "path": "/Users/ninja/Fun/waddle-wars/docs/review/release-errors-20261021/game-gate-reconciliation-r1.json",
+        "sha256": "88af710dc3831a7ef61d649793ed8bb289463a1e09d8f5fa617d0dbfcd369693"
+      },
+      "limits": "196passing dispositions +1valid diagnostic, not allcurrentpass automatically. Rebind unaffected files/test/tool hashes; substitute affected currentUI/gameplay results. No blanket fullpass from23suite subset."
+    }
+  ],
+  "required_local_gates": [
+    {
+      "id": "source-freeze",
+      "status": "coordinator verified runtime; audit binds saved current snapshot",
+      "requirement": "No unowned runtime writer; accepted runtime inventory3146432b...; preserve dirtysource; candidate/gate/gallery fingerprints agree."
+    },
+    {
+      "id": "game-behavior",
+      "status": "sufficient source-bound coverage; zero pending affected groups",
+      "requirement": "Oct21 complete197 matrix retained with explicit31 runtime deltas, Oct22 same-source gameplay, Oct23 accepted23 UI suites, and current ArtCatalog89/readability56 passes; see game-coverage.json. No new broad run required for this web-only delta."
+    },
+    {
+      "id": "strict-art",
+      "status": "two title registration gaps resolved; strict catalog/PCK pass recorded; coordinator successor PCK pass reported",
+      "requirement": "python3 tools/art/validate_art.py --release-pack CANDIDATE/build/index.pck",
+      "exclusion_policy": "Current strict validator admits only byte-pinned existing127 QA exclusions; titles are not excluded. Historical1501errors are superseded and not claimedcurrent.",
+      "registration_receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/art-registration.json",
+        "sha256": "4c094a941798d7744df8b0e797bf0c711c775d2f8bd54713cd5e0680134ee2db"
+      }
+    },
+    {
+      "id": "production-export",
+      "status": "coordinator reports final successor import5.79s/export7.04s and actualPCK strict pass; exact build web-20261023-91a893e46aea",
+      "requirement": "python3 tools/release/prepare_web_release.py OUT; validates isolated import/export diagnostics, source/import/tool continuity, JS syntax, exacttextureprofile and PCK exclusion+memory+reassembly. No QAbridge, normalaudio.",
+      "source_receipt": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/build/web-prod-20261023/candidate-r2/candidate-source.json",
+        "sha256": "615941c4e09ba8bb0504e2381c45082ea73ec18370609648792f022165f92bf2"
+      }
+    },
+    {
+      "id": "release-tools",
+      "status": "coordinator reports651 release-helper tests passed; bind its current receipt at release close",
+      "commands": [
+        "python3 -m unittest discover -s tools/release -p test_web_import_profile.py",
+        "python3 -m unittest discover -s tools/release -p test_web_pack_memory.py",
+        "python3 -m unittest discover -s tools/release -p test_serial_import.py",
+        "python3 tools/check_web_shell.py"
+      ],
+      "limits": "No claim auditor executed them; parent owns exact tool receipt. No new native device/signing gate."
+    },
+    {
+      "id": "gallery",
+      "status": "current screenshots reusable across exact metadata-only bridge; coordinator successor plan/delivery receipt required",
+      "requirement": "python3 tools/qa/gallery_iteration.py delivery-delta --dir qa_shots/design-system-rollout-20261023; publish helper revalidates sources/captures immediately beforepromote. Catalog-only metadata changes need explicitsourcebridge/disposition, no fabricatedsamefingerprint.",
+      "bridge": {
+        "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/game-coverage.json",
+        "sha256": "f4bc58b6cb1923225074301224b7e350b31995de958e59b7a9325e21469bf719"
+      }
+    }
+  ],
+  "publication_protocol": [
+    "Stage via tools/release/publish_web_candidate.py stage OUT onlyafter localgates; immutableversionedobjects and everyasset/PCKbyte readback.",
+    "Ordinary stagedChrome smoke actualtitle/menu, startmovingrun, pause; browser_receipt accepted exactbuild. Existing152viewgalleryhandles unchangedvisualcoverage.",
+    "Promote with --browser-receipt --gallery --expected-root; compare-and-swap previousproductionroot; uploadonlyrootindex, readback exacthash.",
+    "PublicHTTPS root/build marker + liveChrome title/menu confirmation; retainpreviousroot forrollback; boundedbatchcleanup."
+  ],
+  "v3_minimal_catalog_correction": {
+    "status": "completed",
+    "receipt": {
+      "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/art-registration.json",
+      "sha256": "4c094a941798d7744df8b0e797bf0c711c775d2f8bd54713cd5e0680134ee2db"
+    },
+    "note": "Exact existing pixels and provenance registered; no regeneration."
+  },
+  "old_deploy_script": "Do not use tools/deploy_cloudflare.sh: stamps dirtycandidate withGitHEAD, unversioned uploads, redeploysWorker. Current immutableprepare/publish helpers avoidthoseunrelatedactions.",
+  "not_applicable": [
+    "Android/iOSsigningorstoreuploads",
+    "physicaldeviceoractualbilling",
+    "database migrations/backendredeploy because web-host/leaderboardunchanged",
+    "newremoteCI",
+    "newfullgallerycapture"
+  ],
+  "changed_files": [
+    "docs/review/web-prod-20261023/gate-audit.json",
+    "docs/review/web-prod-20261023/game-coverage.json"
+  ],
+  "checks_executed": [],
+  "cleanup": {
+    "engines": false,
+    "browsers": false,
+    "remote_writes": false,
+    "source_edits": false,
+    "resources_owned": []
+  },
+  "observation": "Reconciled reusable197-group baseline against exact changed runtime and accepted focused evidence. Two concrete coverage gaps closed by coordinator145 assertions; do not restart broad QA. Catalog-only source bridge preserves honest screenshot identity.",
+  "duration_seconds": null,
+  "tokens": null,
+  "cost": null,
+  "game_coverage": {
+    "path": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/docs/review/web-prod-20261023/game-coverage.json",
+    "sha256": "f4bc58b6cb1923225074301224b7e350b31995de958e59b7a9325e21469bf719"
+  },
+  "metadata_successor_runtime": "9f6a81e1d38eca469cbb83c408690532650806e6a1abca6917b756050c2a9716",
+  "production_build_id": "web-20261023-91a893e46aea"
+}

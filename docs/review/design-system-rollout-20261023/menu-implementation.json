@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-MENU-IMPLEMENT",
+  "revision": "r1",
+  "date": "2026-10-23",
+  "status": "implementation_ready_for_combined_verification",
+  "baseline_export_source_fingerprint": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+  "scope_fingerprint": "8d2c76931ff9f155c9713a9df6fc6ca1040a489781af0d924c6344b8d64a2c46",
+  "files": [
+    {
+      "path": "scripts/ui/main_menu_premium.gd",
+      "sha256": "079cf3e1b7361b27b02049822ca089e75b0179d417bbfb4d75ef4245b4ac5c6c"
+    },
+    {
+      "path": "scripts/ui/leaderboard_premium.gd",
+      "sha256": "d4f851b27a4c726741080030bc60b110cdf2a627f33ce90af4a245effa264b76"
+    },
+    {
+      "path": "scripts/ui/achievements_premium.gd",
+      "sha256": "3f26eca13ab15f1c8acae37713d908c164d2f06da2835a2cbdfd11bb78487253"
+    },
+    {
+      "path": "scripts/ui/customize_premium.gd",
+      "sha256": "9134a5117aa50af4569a9feca1a138c85035306da933c0d433922ea8248e4489"
+    },
+    {
+      "path": "scripts/commerce/premium_cosmetic_shop.gd",
+      "sha256": "85c400d6fb540b2dc0f1f9d51e9c8dbc4fcb362ebebf899ceccd5724877ecbcc"
+    },
+    {
+      "path": "tests/menu_fidelity_test.gd",
+      "sha256": "740d45903f32a028f1276abcbc7445ca484693e4cb3aea0d89e7c881b6153648"
+    },
+    {
+      "path": "tests/shop_reference_bounds_test.gd",
+      "sha256": "6f6374646f532091230a7d4c7d58d6384085959bcb2bef0490210a87c8ab62e6"
+    },
+    {
+      "path": "tests/menu_composition_fidelity_test.gd",
+      "sha256": "1ade23fa5cc73984abf9e85fb0751fbb42883afa0146a3ea74831d7d2bec3e0b"
+    }
+  ],
+  "changes": [
+    {
+      "finding": "M1",
+      "file": "scripts/ui/main_menu_premium.gd",
+      "result": "Board reward pinned outside goal scroll, both grants remain live; progress/reward Lilita; warm inset; desktop goal gaps compacted."
+    },
+    {
+      "finding": "M2",
+      "file": "scripts/ui/leaderboard_premium.gd",
+      "result": "Recovery/post status gets opaque warm inset and Lilita support type; space reservation includes whole inset. Auth/post semantics unchanged."
+    },
+    {
+      "finding": "M3/M4",
+      "file": "scripts/ui/customize_premium.gd",
+      "result": "Saving status gets safe warm inset, Lilita support and short wrapped copy. Desktop price badges use alpha-trimmed gameplay fish at visible size. Existing prices/state/equip actions retained."
+    },
+    {
+      "finding": "M5",
+      "file": "scripts/commerce/premium_cosmetic_shop.gd",
+      "result": "Bundle contents and wallet support use Lilita. Catalog, provider, purchase, restore and entitlement paths untouched."
+    },
+    {
+      "finding": "M6",
+      "file": "scripts/ui/achievements_premium.gd",
+      "result": "Achievement objective uses Lilita; explanatory body remains unchanged."
+    },
+    {
+      "finding": "U5",
+      "file": "scripts/ui/main_menu_premium.gd",
+      "result": "Account journal uses alpha-trimmed gameplay fish; phone metric values44 versus captions32 reference units; Change Name110 phone/80 desktop units with phone44px floor. Journal paper/binding insets and auth retained."
+    }
+  ],
+  "regressions_authored": [
+    {
+      "file": "tests/menu_fidelity_test.gd",
+      "cases": [
+        "Missions reward remains outside goals scroll and fully visible above CTA",
+        "Account values outrank captions and grouped9999999fits equal columns",
+        "Account fish uses trimmed collectible; Change Name height",
+        "Leaderboard recovery has opaque padded surface and display type"
+      ]
+    },
+    {
+      "file": "tests/shop_reference_bounds_test.gd",
+      "cases": [
+        "Shop compact contents and balance use display type while existing phone multiline/price containment checks remain"
+      ]
+    },
+    {
+      "file": "tests/menu_composition_fidelity_test.gd",
+      "cases": [
+        "Saving status complete type and true inset",
+        "Desktop locked-item price fish source/group containment",
+        "Achievement objective type and complete lines"
+      ]
+    }
+  ],
+  "verification": {
+    "static_diff_whitespace": "pass (assigned files only)",
+    "engine_tests_executed": 0,
+    "engine_tests_status": "pending coordinator combined batch; worker explicitly prohibited engine/test execution",
+    "browser_captures": 0,
+    "visual_status": "pending final frozen actual/reference comparison; no claim of visual acceptance"
+  },
+  "required_coordinator_checks": [
+    "menu_fidelity_test",
+    "shop_reference_bounds_test",
+    "menu_composition_fidelity_test (isolated wardrobe user dir; no capture output)",
+    "runner_repeat_menu_test",
+    "home_missions_fidelity_test",
+    "mission_map_progression_test",
+    "cosmetic_target_ui_test",
+    "settings_account_reference_test",
+    "leaderboard_post_action_test",
+    "account_auth_ui_test"
+  ],
+  "visual_acceptance_cases": [
+    "Missions desktop full default board and reward; phone360/430complete three goals and CTA",
+    "Leaderboards failure/pending/ready/populated footer message and actions",
+    "Wardrobe no-goal,pinned,other-goal,insufficient,long selected names at360/430/desktop; readable desktop price fish",
+    "Shop all3products phone/desktop with compact support copy",
+    "Achievement short/long goal descriptions and reward alignment",
+    "Account long name,large grouped metrics,authretry,Change Name and journal binding safe insets"
+  ],
+  "reference_coordination": "Exact targets and final copy/layout supplied to ui_refs; they own rollout reference generator and outputs. Existing title/art variants preserved. Mode Select remains intentionally deferred redirect.",
+  "unchanged_assigned_files": [
+    "scripts/ui/cosmetic_shop_menu.gd",
+    "scripts/ui/mission_route_view.gd",
+    "scripts/ui/wardrobe_category_surface.gd"
+  ],
+  "cleanup": "No engine, server, browser, capture, export, import or cleanup performed. No economy/purchase/auth behavior changes."
+}

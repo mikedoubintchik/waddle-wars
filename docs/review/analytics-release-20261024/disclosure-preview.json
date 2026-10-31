@@ -1,0 +1,6 @@
+{
+  "local_browser_preview": "blocked",
+  "reason": "Chrome URL policy rejects file: protocol; no alternate local-browser route attempted",
+  "available_checks": "Source HTML parser/IDs/ARIA validation from disclosure handoff; exact hashes verified; publication not yet performed",
+  "pending": "Final rendered notice review"
+}

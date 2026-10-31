@@ -1,0 +1,357 @@
+{
+  "assignment": "WW-ANALYTICS-BACKEND-CONFIG r1",
+  "status": "web_only_backend_prepared_new_D1_required_activation_separate",
+  "created_at": "2026-10-24T19:17:30.987406+00:00",
+  "fresh_settings": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/cloudflare-settings-fresh.json",
+    "sha256": "6bc7867df6c08a8e9f9edf149d0147e2d9f39c377a2f16ff6bcb50e84438c7f3",
+    "read_at": "2026-10-24T19:12:47.472057+00:00"
+  },
+  "workers": {
+    "waddle-wars-web": {
+      "wrangler_template": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.wrangler.template.jsonc",
+      "exact_metadata_template": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.upload-metadata.template.json",
+      "rollback_metadata": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.rollback-metadata.json",
+      "preserved_binding_names": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_REGION",
+        "AWS_SECRET_ACCESS_KEY",
+        "CTA_CLICKS",
+        "CTA_LIMITER",
+        "FEEDBACK_LIMITER",
+        "FEEDBACK_TO_EMAIL",
+        "GAME_EVENTS",
+        "LEADERBOARD",
+        "SES_FROM_EMAIL",
+        "SITE",
+        "TELEMETRY_LIMITER"
+      ],
+      "preserved_secret_names": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY"
+      ],
+      "new_vars": {
+        "ANALYTICS_ENABLED": "false",
+        "ANALYTICS_PRODUCTS": "",
+        "ANALYTICS_CAMPAIGNS": ""
+      },
+      "new_bindings": [
+        "ANALYTICS_DB",
+        "ANALYTICS_LIMITER"
+      ],
+      "paid_account_flags": "Existing native-account values preserved exactly. Existing absent commerce activation/sales flags remain absent; runtime continues disabled. No price/provider/account feature changes.",
+      "live_crons": [
+        "*/5 * * * *"
+      ],
+      "proposed_crons": [
+        "*/5 * * * *",
+        "0 12 * * *"
+      ],
+      "workers_dev": true,
+      "preview_urls": true,
+      "prior_deployment_id": "60c0b823-a95d-4787-83d2-6b6a4dacd0a6",
+      "prior_version_id": "b152efb0-649a-4006-ab77-b662013d3fab",
+      "disposition": "only_worker_in_current_deployment_scope"
+    },
+    "waddle-wars-leaderboard": {
+      "wrangler_template": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.wrangler.template.jsonc",
+      "exact_metadata_template": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.upload-metadata.template.json",
+      "rollback_metadata": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.rollback-metadata.json",
+      "preserved_binding_names": [
+        "ACCOUNT_DELETION_LIMITER",
+        "CLERK_ISSUER",
+        "CLERK_SECRET_KEY",
+        "COMMERCE_AUTH_LIMITER",
+        "DB",
+        "NATIVE_ACCOUNTS_ENABLED",
+        "NATIVE_CLERK_ISSUER",
+        "NATIVE_CLERK_SECRET_KEY"
+      ],
+      "preserved_secret_names": [
+        "CLERK_SECRET_KEY",
+        "NATIVE_CLERK_SECRET_KEY"
+      ],
+      "new_vars": {
+        "ANALYTICS_ENABLED": "false",
+        "ANALYTICS_PRODUCTS": "",
+        "ANALYTICS_BUILD": "commerce-server-unversioned",
+        "ANALYTICS_COMMERCE_SOURCE": "direct"
+      },
+      "new_bindings": [
+        "ANALYTICS_DB"
+      ],
+      "paid_account_flags": "Existing native-account values preserved exactly. Existing absent commerce activation/sales flags remain absent; runtime continues disabled. No price/provider/account feature changes.",
+      "live_crons": [
+        "17 * * * *"
+      ],
+      "proposed_crons": [
+        "17 * * * *"
+      ],
+      "workers_dev": true,
+      "preview_urls": true,
+      "prior_deployment_id": "4f6ada5b-5368-4927-85fa-5ae7183c5f94",
+      "prior_version_id": "245c2505-dd75-43a5-9568-7ae2303dc321",
+      "disposition": "NONDEPLOYABLE_FUTURE_REFERENCE_ONLY_leave_live_unchanged",
+      "future_blocker": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/cron-audit.json"
+    }
+  },
+  "dedicated_database": {
+    "proposed_name": "waddle-wars-analytics-v1",
+    "new_id_placeholder": "__DEDICATED_ANALYTICS_DATABASE_ID__",
+    "new_id": null,
+    "binding": "ANALYTICS_DB",
+    "same_new_database_on_both_workers": false,
+    "must_not_equal_existing_gameplay_database": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+    "existing_database_use": "Existing DB stays bound only as gameplay/account/commerce DB. Never run analytics migration or tests against it.",
+    "migration": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/web-host/migrations/0001_analytics.sql",
+      "sha256": "fe44704f5ecd568829420112fc1bcc36c535846ee6c29da93461df760dd1d0b7"
+    },
+    "local_D1_test_status": "52 local D1 checks already accepted per coordinator; not rerun by this assignment.",
+    "current_bindings": [
+      "waddle-wars-web:ANALYTICS_DB"
+    ],
+    "future_commerce_binding": "Not part of this release; do not bind to leaderboard now."
+  },
+  "rate_limiter": {
+    "binding": "ANALYTICS_LIMITER",
+    "namespace_placeholder": null,
+    "suggested_candidate": "2719084",
+    "candidate_status": "Confirmed unused in all24 current account Worker settings; no resource/reservation created. Recheck on drift.",
+    "limit": 120,
+    "period_seconds": 60,
+    "existing_namespaces": [
+      "2041",
+      "2042",
+      "2719081",
+      "2719082",
+      "2719083"
+    ],
+    "IP_handling": "Runtime uses request IP only as limiter key; analytics rows do not persist IP.",
+    "selected_namespace_id": "2719084",
+    "readiness_receipt": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/namespace-and-inheritance-readiness.json",
+      "sha256": "a24f014ca98777c076787501858a7d1566f048a9d3785439c0b000f0fda820b8",
+      "bytes": 4424
+    }
+  },
+  "provision_sequence": [
+    {
+      "step": 1,
+      "action": "Immediately before mutation, confirm latest uploaded Web version and sole active version both remain b152efb0-649a-4006-ab77-b662013d3fab and captured settings match. Existing live leaderboard is excluded."
+    },
+    {
+      "step": 2,
+      "action": "Under coordinator release authority create NEW D1 waddle-wars-analytics-v1; record UUID and reject existing gameplay DB2be032bd-7d5b-4958-a310-7f48607fa2d7. Apply exact0001_analytics.sql only to new DB; retain creation/migration/schema evidence."
+    },
+    {
+      "step": 3,
+      "action": "Materialize Web-only upload metadata with new D1 UUID; namespace2719084 has current-account noncollision proof. Keep ANALYTICS_ENABLED=false and existing bindings/observability exact. Do not materialize or deploy leaderboard templates."
+    },
+    {
+      "step": 4,
+      "action": "Verify frozen bundle hash and accepted backend local checks. Bundle dry-run passed with dummy local-only IDs; actual deployment request must contain no placeholders. Full client/UI activation gates remain separate."
+    },
+    {
+      "step": 5,
+      "action": "Execute documented Web-only multipart PUT from web-upload-request.json using exact API-supported metadata and strict secret inheritance. Never use reduced Wrangler config to deploy. Preserve existing routes/workers.dev/preview exposure."
+    },
+    {
+      "step": 6,
+      "action": "Read back full Web content/version/settings; verify all old bindings and exact observability plus analytics flag false. Keep Web health cron*/5 and add only daily expiry0 12. Verify schedule list; live leaderboard untouched."
+    },
+    {
+      "step": 7,
+      "action": "Only after disclosures, visual/UI and remaining release checks are accepted, coordinator may enable Web analytics and publish authorized client/static artifacts. Server commerce stays off; do not deploy leaderboard to enable gameplay or return-visit telemetry."
+    }
+  ],
+  "cron_change": {
+    "proposed_web_crons": [
+      "*/5 * * * *",
+      "0 12 * * *"
+    ],
+    "live_crons_verified": true,
+    "existing_health_schedule_source": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/cloudflare-release-before.json (Web live */5 * * * * verified)",
+    "new_expiry_schedule": "0 12 * * * UTC; scheduled handler recognizes exactly this string and runs purgeExpiredAnalytics, returning before health probe.",
+    "retention_days": {
+      "analytics_events": 35,
+      "inactive_installations": 90,
+      "commerce_outcomes": 400
+    },
+    "runs_when_collection_disabled": true,
+    "reason": "Purge requires ANALYTICS_DB but intentionally does not require ANALYTICS_ENABLED, so retained data still expires after collection is switched off.",
+    "apple_monitor": "Untouched; this is Worker data expiry, not Codex automation.",
+    "preserved_leaderboard_schedule": [
+      "17 * * * *"
+    ],
+    "leaderboard_handler_gap": "Current candidate leaderboard/src/worker.js exports only fetch and has no scheduled handler. Actual live hourly purpose is not established by schedule metadata. Confirm live source/recorded implementation and preserve handler semantics before deploying leaderboard; do not infer that retaining cron alone is safe."
+  },
+  "commerce_authority": {
+    "ANALYTICS_ENABLED": "false",
+    "ANALYTICS_COMMERCE_SOURCE": "direct",
+    "activation_conditions": [
+      "Existing COMMERCE_MODE must be live for verified outcome reporting; this task does not change it.",
+      "ANALYTICS_DB dedicated binding, registered product IDs, separate analytics flag true, and existing authenticated verification flow required.",
+      "Direct native/Stripe and RevenueCat reporting mutually exclusive; do not combine or switch reporting source without cutover review."
+    ],
+    "no_paid_activation": true,
+    "ANALYTICS_BUILD": "Placeholder descriptive value remains commerce-server-unversioned while disabled; stamp exact backend revision before enabling reporting."
+  },
+  "secrets_policy": {
+    "required_names_only": true,
+    "values_read_or_written": false,
+    "wrangler_keep_vars": true,
+    "wrangler_secret_behavior": "Installed Wrangler4.119.0 keeps secret_text/secret_key on upload; secrets.required explicitly emits inherited secret bindings. No secrets file or secret put used.",
+    "metadata_preservation": "Exact API companion retains original service environment=production and full observability, including Web redact_query_string=false."
+  },
+  "configuration_gaps": [
+    {
+      "name": "New dedicated D1 UUID",
+      "unblock": "Coordinator creates analytics-only DB and applies exact migration; substitute returned UUID in Web metadata."
+    },
+    {
+      "name": "Final pre-mutation identity check",
+      "unblock": "Confirm fresh latest-upload/active version/settings match captured identities; abort on drift."
+    }
+  ],
+  "rollback": {
+    "initial_action": "Disable only affected ANALYTICS_ENABLED flag(s); preserve accounts, paid flags and other bindings. Expiry may continue.",
+    "restore": "For this Web-only release, restore Web versionb152efb0-649a-4006-ab77-b662013d3fab and exact prior Web metadata/healthcron using captured rollback receipt. Never change leaderboard. Retain new analytics DB; no automatic deletion.",
+    "database": "Retain new analytics database and migration evidence; no automatic drop or destructive down migration. Existing gameplay database untouched.",
+    "limiter": "Retire binding only through reviewed rollback; do not reuse namespace for another purpose without checking active versions."
+  },
+  "static_validation": {
+    "preserved_plain_vars": true,
+    "preserved_bindings_and_secret_names": true,
+    "native_accounts_preserved": true,
+    "analytics_flags_default_off": true,
+    "database_separation_explicit": true,
+    "actual_wrangler_files_modified": false,
+    "local_dry_run": "PASS: Wrangler4.119.0 --dry-run, dummy D1UUID and limiter namespace in explicitly local-only config. Bundle23.42KiB, no deployment/resources.",
+    "schema_reference": "Installed Wrangler4.119.0 config-schema.json and uploader code inspected locally; no network or dependency installation.",
+    "live_schedule_and_rollback_identity_verified": true,
+    "routes_untouched_by_prescribed_plan": true,
+    "worker_http_monitoring_tests": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/live-source/web-static-tests.log",
+        "sha256": "e7d3d59fa3122a132cdf250185b2897840630db504d767b6cd37be6b586b027d",
+        "bytes": 3944
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/bundle-storage-before.json",
+      "sha256": "a4b51c29b38ed28bb752e816b9201dd98a517b7fbcc4d65390162ca02a3b3710",
+      "bytes": 444
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.rollback-metadata.json",
+      "sha256": "f62683e8c89d0ca79816b54ab824ce451ecdd29a66ceb805d29831408bbc40ee",
+      "bytes": 2408
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.upload-metadata.template.json",
+      "sha256": "ba853f6bbfb0ad270275c4d93f13121d40717d99ccb4169960e8792eb4e4a3c7",
+      "bytes": 1785
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/leaderboard.wrangler.template.jsonc",
+      "sha256": "8806b84cb62feadf75b612585deac02f175fa982241874088ac7281df596d034",
+      "bytes": 1963
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/namespace-and-inheritance-readiness.json",
+      "sha256": "a24f014ca98777c076787501858a7d1566f048a9d3785439c0b000f0fda820b8",
+      "bytes": 4424
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-bundle-dry-run.log",
+      "sha256": "a2e6625dd20a8c3eb15cc8bcdce3377f22469f5d166755d821a3fb22e7737b51",
+      "bytes": 1871
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.dry-run.jsonc",
+      "sha256": "79d74c42ceba640f8bdbda9c8a6acc2f7555a2e5b651d60d1c67fdf6078fd906",
+      "bytes": 2337
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.rollback-metadata.json",
+      "sha256": "f13484689f4a1aa52ed2a4494762e7a858b52b1b664c956ef97acf22fd461fa3",
+      "bytes": 3156
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.upload-metadata.template.json",
+      "sha256": "75babab014bd6cd67898dc5e53b82fad722a84b9115ad912c4ee5f888a1df770",
+      "bytes": 2587
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-host.wrangler.template.jsonc",
+      "sha256": "fb7536d3b4f39c7917662ed0c47f230290010bde0a5b35e72d10b10662b23b67",
+      "bytes": 2403
+    },
+    {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-upload-request.json",
+      "sha256": "134c8ab297d2763302defb129b05708895547fc971cb7315e2c0882b708f5129",
+      "bytes": 3584
+    }
+  ],
+  "cleanup": "Only small configuration templates, rollback metadata and this plan written. No engine/browser/network/deploy/database mutation or D1 retest. No build cache or test output created.",
+  "updated_at": "2026-10-24T19:38:28.321217+00:00",
+  "fresh_release_state": {
+    "path": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-release-20261024/cloudflare-release-before.json",
+    "sha256": "d2d260b47dabf00041ca7327ede4679ba3bb6dcc78cf2e07117c7dfa49edaada",
+    "read_at": "2026-10-24T19:15:49.312445+00:00",
+    "successes": 6,
+    "failures": 0
+  },
+  "deployment_path_limits": [
+    "Exact Upload Worker Module API supports full metadata including redact_query_string and service environment; proof linked above. No live upload has occurred.",
+    "Strict inherited secrets resolve latest uploaded version; fresh current check proves it equals sole active version, and final preflight must reject drift.",
+    "Routes/subdomain/leaderboard remain unchanged; only Web code/bindings and later Web expiry schedule are updated."
+  ],
+  "source_requirements": {
+    "web-host/src/worker.js": "6ccb6715e8fd38f929867f51962ced304fb3ff1aea3f47da21e69521883096c2",
+    "web-host/src/analytics.js": "d60d838dd69e06a1e95bbfed45fb5fe1f06a683dd0cc1b18d1a192f5741209c6",
+    "leaderboard/src/worker.js": "70de103f342786612b587984f8cc1ed25f8b043df708778a7fca54faddd67363",
+    "leaderboard/src/commerce_analytics.mjs": "29753da25ef1c5e4e8b0dfa63352a45f96fa81dc8c6dd70d0668303265f72ac9"
+  },
+  "deployment_scope": {
+    "included": [
+      "waddle-wars-web",
+      "new dedicated analytics D1",
+      "new analytics limiter namespace2719084",
+      "Web daily retention cron"
+    ],
+    "excluded": [
+      "leaderboard code/config/bindings/hourlycron",
+      "gameplay DB",
+      "paid/accountfeaturechanges",
+      "commerceanalyticsactivation"
+    ],
+    "decision_receipt": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/cron-audit.json"
+  },
+  "supported_upload": {
+    "request": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/web-upload-request.json",
+      "sha256": "134c8ab297d2763302defb129b05708895547fc971cb7315e2c0882b708f5129",
+      "bytes": 3584
+    },
+    "official_schema": "https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/",
+    "observability_field": "metadata.observability.redact_query_string is explicitly supported by upload API; installed Wrangler schema omits it. Use API, not guessed Wrangler field.",
+    "latest_upload_check": {
+      "path": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/build/analytics-backend-config/namespace-and-inheritance-readiness.json",
+      "sha256": "a24f014ca98777c076787501858a7d1566f048a9d3785439c0b000f0fda820b8",
+      "bytes": 4424
+    },
+    "execution_status": "not executed"
+  },
+  "deferred_future_gaps": {
+    "leaderboard_source_preservation": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars/docs/review/analytics-release-20261024/cron-audit.json",
+    "leaderboard_observability_null": "Out of scope; leave live unchanged.",
+    "commerce": "Separate later authorized rollout, flags/provider authority and verification."
+  }
+}

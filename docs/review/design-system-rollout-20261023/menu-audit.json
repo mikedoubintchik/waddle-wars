@@ -1,0 +1,2213 @@
+{
+  "schema": 1,
+  "assignment": "WW-20261023-UI-MENU-AUDIT",
+  "revision": "r1",
+  "date": "2026-10-23",
+  "status": "complete",
+  "baseline_source_fingerprint": "fcb32e393b3bff16b5f013902632c4f6504cc965e38abf8bc181b28f622ba514",
+  "manifest": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/manifest.json",
+  "manifest_sha256": "43082dffda552b5aad3b3802d0c3858a149476972e508dfca3321f8c1438153b",
+  "manifest_source_fingerprint": "92a8f68730d74edf211c95cb954b667db629614c164018072d97b3e015be612c",
+  "design_system_manifest": "docs/design-system/system.json",
+  "design_system_sha256": "18da705d0043fd1b6a95ea6ba9159e3a4fb6da152b4c2b7f622da8ede739d7fd",
+  "design_system_readme_sha256": "1a5037eaefbd0165b20b497caa39850060eb0fa8a99618e256491fb7d6d94df3",
+  "scope": {
+    "pages": 39,
+    "views": 78,
+    "unique_originals_visually_inspected": 65,
+    "byte_identical_duplicates_accounted": 13,
+    "orientations": [
+      "desktop1280x720",
+      "mobile430x932"
+    ],
+    "all_original_and_reference_hashes_verified": true
+  },
+  "findings": [
+    {
+      "id": "M1",
+      "priority": 1,
+      "pages": [
+        "missions"
+      ],
+      "problem": "Desktop board reward is cut after its first line; +fish/+XP stays below goals scroll viewport. Progress/scope and board reward use plain body text rather than approved compact support type.",
+      "evidence": "desktop-missions.jpg: reward row near y555-591 shows only 0 / 3 goals complete \u00b7 Board reward; mobile shows both lines. Source _mission_board_copy returns two lines, and MissionBoardReward belongs to scroll child MissionCards.",
+      "fix": "Keep Run Now pinned. Reserve full reward block outside goals scroll, with warm inset and deliberate Lilita support/count type. Keep goal titles, map, smooth progress tracks and completed gold treatment.",
+      "source": [
+        {
+          "path": "scripts/ui/main_menu_premium.gd",
+          "lines": [
+            830,
+            854,
+            897,
+            906,
+            920
+          ]
+        }
+      ],
+      "validation": [
+        "Desktop three-goal board displays full reward and CTA without scroll.",
+        "Phone 360x780 and 430x932 retain readable wrapped goal/scope/count, full reward and CTA.",
+        "Completed/pending-next-board copy remains visible."
+      ]
+    },
+    {
+      "id": "M2",
+      "priority": 1,
+      "pages": [
+        "leaderboard"
+      ],
+      "problem": "Recovery/post status is dark small text directly over detailed blue ice. Desktop sign-in failure is especially hard to read.",
+      "evidence": "desktop-leaderboard.jpg y586-607 and mobile-leaderboard.jpg y763-777: Sign-in could not open. Please try again. sits on scenery.",
+      "fix": "Give BoardPostStatus an opaque warm inset with safe padding and Lilita short-status type. Preserve existing board, local score, recovery actions and their behavior.",
+      "source": [
+        {
+          "path": "scripts/ui/leaderboard_premium.gd",
+          "lines": [
+            224,
+            227,
+            229,
+            343,
+            376
+          ]
+        }
+      ],
+      "validation": [
+        "Failure/loading/pending/success post text stays readable at both orientations.",
+        "Added inset does not push recovery controls below safe area."
+      ]
+    },
+    {
+      "id": "M3",
+      "priority": 2,
+      "pages": [
+        "customize",
+        "customize_trails",
+        "customize_insufficient",
+        "equipment_*"
+      ],
+      "problem": "Saving status is a thin generic strip with cramped plain type. When Save For appears its paragraph hugs the strip edge and wraps awkwardly; when absent the strip has almost no vertical inset.",
+      "evidence": "All equipment originals share SavingForCard. customize mobile y547-568, insufficient mobile y550-598, desktop saving strip y223-252.",
+      "fix": "Use existing warm inset material, deliberate Lilita support type and real vertical/content inset. Keep button and status measured together; allow two lines before shrinking, with compact readable copy. Preserve preview, tabs, carousel and footer.",
+      "source": [
+        {
+          "path": "scripts/ui/customize_premium.gd",
+          "lines": [
+            1008,
+            1013,
+            1019,
+            1025,
+            1034
+          ]
+        }
+      ],
+      "validation": [
+        "No-goal, current-goal, selected-goal, insufficient, long item name states fit at 360x780, 430x932,1280x720.",
+        "Category and preview remain visible; no whole-page scrollbar introduced."
+      ]
+    },
+    {
+      "id": "M4",
+      "priority": 2,
+      "pages": [
+        "customize_trails",
+        "customize_insufficient",
+        "equipment_*"
+      ],
+      "problem": "Desktop cost badges contain a barely discernible blue fish speck next to prominent white price. Numeric price reads, currency cue loses contrast/optical weight.",
+      "evidence": "equipment_hat_beanie desktop price350, equipment_trail_aurora desktop price2200; same badge in every locked-item desktop view.",
+      "fix": "Use approved collectible artwork with visible ink dimensions and optical center aligned to price. Adjust local badge surface/spacing only as needed for fish contrast. Keep prices, economy and phone selected-item flow unchanged.",
+      "source": [
+        {
+          "path": "scripts/ui/customize_premium.gd",
+          "lines": [
+            945,
+            953,
+            969,
+            972,
+            978
+          ]
+        }
+      ],
+      "validation": [
+        "350 and 2,600 groups have legible fish and numerals; badges remain within all three cards.",
+        "Owned/equipped badges retain their readable state treatment."
+      ]
+    },
+    {
+      "id": "M5",
+      "priority": 2,
+      "pages": [
+        "cosmetic_shop"
+      ],
+      "problem": "Short bundle contents and YOUR FISH line retain generic body typography among display headings/prices, including slashed zero on phone balance.",
+      "evidence": "mobile-cosmetic_shop.jpg content list y652-689 and balance y739; desktop balance y551.",
+      "fix": "Apply approved compact support role to BundleContents and the balance label; keep longer sign-in/restore explanation in body type and preserve existing Shop art, selector, card and action.",
+      "source": [
+        {
+          "path": "scripts/commerce/premium_cosmetic_shop.gd",
+          "lines": [
+            383,
+            384,
+            498
+          ]
+        }
+      ],
+      "validation": [
+        "Three item names wrap naturally inside inset on360/430; balance and price do not collide with action."
+      ]
+    },
+    {
+      "id": "M6",
+      "priority": 2,
+      "pages": [
+        "achievements"
+      ],
+      "problem": "Concise achievement objective retains plain body treatment while adjacent heading/progress uses deliberate rounded type. Dense help remains legitimately explanatory body.",
+      "evidence": "AchievementDescription says Pick up750fish during runs. in desktop and phone.",
+      "fix": "Apply Lilita objective role to AchievementDescription without restyling explanatory paragraphs. Keep normal collection scrolling, selected badge and existing art.",
+      "source": [
+        {
+          "path": "scripts/ui/achievements_premium.gd",
+          "lines": [
+            329,
+            330,
+            332,
+            393,
+            409
+          ]
+        }
+      ],
+      "validation": [
+        "Two-line phone objective remains inside detail row beside reward; count and next-tier text stay visible."
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "base_camp",
+      "orientation": "desktop",
+      "group": "base_camp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-base_camp.jpg",
+      "actual_sha256": "0f0d4f93a01dcb9ec36b10a5c89046c7beaf59cc767b3bc140f04fd2d28b031a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-base_camp.png",
+      "reference_sha256": "cfe7b376384799eb12f2c7538d7411c303a2d3806457862981fc5aa49bd6d9e9",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/base_camp_desktop_v3.png",
+      "capture_source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+      "captured_at": "2026-10-22T22:02:58.299Z",
+      "input_mode": "desktop_input",
+      "findings": [],
+      "disposition": "retain approved composition"
+    },
+    {
+      "id": "base_camp",
+      "orientation": "mobile",
+      "group": "base_camp",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-base_camp.jpg",
+      "actual_sha256": "02164125e0dd1d78a252254252c2b2b13f0f050a24eaf2a075269ad4338cf08d",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-base_camp.png",
+      "reference_sha256": "c7803f43dd97afa12db39f87ddc4d0ef1921310b33e6fca4f814286c19f50d67",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/base_camp_portrait_v3.png",
+      "capture_source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+      "captured_at": "2026-10-22T22:06:28.153Z",
+      "input_mode": "touch_emulation",
+      "findings": [],
+      "disposition": "retain approved composition"
+    },
+    {
+      "id": "missions",
+      "orientation": "desktop",
+      "group": "missions",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-missions.jpg",
+      "actual_sha256": "4720b4f0b23d86e3f3a3b2ff5656c6bcc518993c7a39bf886898e152d79bf12a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-missions.png",
+      "reference_sha256": "a7b975ba9e3a8a072d99d07e5776651e6e8d443f1447346893f04768485d5325",
+      "reference_kind": "illustrated_design",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/missions_desktop_v4.png",
+      "capture_source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+      "captured_at": "2026-10-22T22:03:00.969Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M1"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "missions",
+      "orientation": "mobile",
+      "group": "missions",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-missions.jpg",
+      "actual_sha256": "67a0fd7f79154a29101dc533f17bbcb0347b81e85a87ad927f00cb6ffb6b8f6b",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-missions.png",
+      "reference_sha256": "93a20efb8ef2fc94801f0b9374214ac132f09f93c0780b95504be6a832477b32",
+      "reference_kind": "illustrated_design",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/missions_portrait_v3.png",
+      "capture_source_fingerprint": "3ea8b7830d555bfa24577e32abd84ef5dbdc2f9b854840e7e6a492d36f5d78aa",
+      "captured_at": "2026-10-22T22:06:30.569Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M1"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "cosmetic_shop",
+      "orientation": "desktop",
+      "group": "cosmetic_shop",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-cosmetic_shop.jpg",
+      "actual_sha256": "6a94e3a2d97037cdfd137a4ed11c4d289fc801b62255f533f9d1dea75defca82",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-cosmetic_shop.png",
+      "reference_sha256": "35198f64df511fe228f449187706ca9a868982f561d11d5309d53263d2840e22",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/shop_desktop_v3.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:28:46.321Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M5"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "cosmetic_shop",
+      "orientation": "mobile",
+      "group": "cosmetic_shop",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-cosmetic_shop.jpg",
+      "actual_sha256": "45ad3fb9697fd71d3dcbc088a225c8e77d34e1bdbcb89ff470f1ad177a7d2fda",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-cosmetic_shop.png",
+      "reference_sha256": "4838493a9028ebe60ffe4f8998691ccc4b86f76fba94650c654ad2e748ff3c20",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/shop_portrait_v3.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:24.697Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M5"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "achievements",
+      "orientation": "desktop",
+      "group": "achievements",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-achievements.jpg",
+      "actual_sha256": "014acd40e1bf23139de42bc21a4c625728ddcb9e4797803558a3ed86172cc07b",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-achievements.png",
+      "reference_sha256": "e042beadb4e6ab3e324ed2c75b12d96320719fe26d7a4fe1170c0d5bbcd3a794",
+      "reference_kind": "illustrated_design",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/achievements_desktop_v4.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:28:50.736Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M6"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "achievements",
+      "orientation": "mobile",
+      "group": "achievements",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-achievements.jpg",
+      "actual_sha256": "35ea34e9df4934652f581a29eda9c83190e0418437ed8622d557b7e6be8077ac",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-achievements.png",
+      "reference_sha256": "8b9a19f1bd53b861a86f2bfa2819f5ee13224d8a0609932aa3e7e44bda4c1677",
+      "reference_kind": "illustrated_design",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v5/achievements_portrait_v3.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:28.895Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M6"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "leaderboard",
+      "orientation": "desktop",
+      "group": "leaderboard",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-leaderboard.jpg",
+      "actual_sha256": "97c3d2e8bee50d5e02e261438834dd68d84f5f20386a98acda52e8a75fb89e20",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-leaderboard.png",
+      "reference_sha256": "5fc4a41d55b4ed3c84f53664721d226ac3975c7cfadea240ec4103372dbd3f5a",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/leaderboard_desktop_v2.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:28:52.998Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M2"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "leaderboard",
+      "orientation": "mobile",
+      "group": "leaderboard",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-leaderboard.jpg",
+      "actual_sha256": "a4a313f2ff93291687a5a0342655fbfdf1b751c655f0b6f6778756aa6fddb3f8",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-leaderboard.png",
+      "reference_sha256": "0758fbce18bb529b3c37a49f23151781d80ce2094430f3e4edb6b442933a90df",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/leaderboard_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:31.240Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M2"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "mode_select",
+      "orientation": "desktop",
+      "group": "mode_select",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-mode_select.jpg",
+      "actual_sha256": "388252894cdcec13bbcb4b4157d9b86d21dbb3a67e29f90da5a8f5ff193f098b",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-mode_select.png",
+      "reference_sha256": "164a46112ad9b03ba4bb7605760daa700ab5dcb41fcb6530f5773bc969598a70",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/reference_iteration_v3/race_mode_desktop_v2.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:28:59.362Z",
+      "input_mode": "desktop_input",
+      "findings": [],
+      "disposition": "intentional release redirect; no race UI verdict"
+    },
+    {
+      "id": "mode_select",
+      "orientation": "mobile",
+      "group": "mode_select",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-mode_select.jpg",
+      "actual_sha256": "4028d21593af30e4e5794d95c303c1469c0a2495aa9503d371b71899e8a1f7e1",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-mode_select.png",
+      "reference_sha256": "613b6ede2fffd8d15d146f2106fa11cf48baeba2074ac02570ebd2375b75ad9e",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/race_mode_select_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:37.557Z",
+      "input_mode": "touch_emulation",
+      "findings": [],
+      "disposition": "intentional release redirect; no race UI verdict"
+    },
+    {
+      "id": "customize",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-customize.jpg",
+      "actual_sha256": "4703ee34fc4afbcb9df9a13466b35759ebb35fc59102bf1ccef8a340c06fe467",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-customize.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:12.975Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "customize",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-customize.jpg",
+      "actual_sha256": "b812148acde18a7102d16b5efe228b27b7c9905b9b90484068594cc91523b524",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-customize.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:51.180Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "customize_trails",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-customize_trails.jpg",
+      "actual_sha256": "6ebece57e7994097dab24d3f94f9b7da909224f1535ce20e2d12d2f97de6060b",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-customize_trails.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:14.114Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "customize_trails",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-customize_trails.jpg",
+      "actual_sha256": "58393ab12fa0663678b41b6de0d16a0249b38da9c2987983bc6da7d37a538f04",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-customize_trails.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:52.488Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "customize_insufficient",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-customize_insufficient.jpg",
+      "actual_sha256": "8e82970b9a0e6a60e7363260672cc6eec93b0acee46df8878ebfc64cee8d2223",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-customize_insufficient.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:15.469Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "customize_insufficient",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-customize_insufficient.jpg",
+      "actual_sha256": "5003fadc9ab813bbb45121993d47d51ea59bbcde1e2a61117f89a9d3d5621028",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-customize_insufficient.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "full_page",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:53.777Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_body",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_category_body.jpg",
+      "actual_sha256": "eb50f2bee1524b84d9d12424443e3171229296e1ed027bc902692372cdf310c8",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_body.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:16.771Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_body",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_category_body.jpg",
+      "actual_sha256": "b812148acde18a7102d16b5efe228b27b7c9905b9b90484068594cc91523b524",
+      "review": "byte-identical reviewed original",
+      "identical_to": "customize:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_body.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:55.063Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_classic",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_classic.jpg",
+      "actual_sha256": "eb50f2bee1524b84d9d12424443e3171229296e1ed027bc902692372cdf310c8",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_body:desktop",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_classic.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:18.073Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_classic",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_classic.jpg",
+      "actual_sha256": "b812148acde18a7102d16b5efe228b27b7c9905b9b90484068594cc91523b524",
+      "review": "byte-identical reviewed original",
+      "identical_to": "customize:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_classic.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:56.373Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_adelie",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_adelie.jpg",
+      "actual_sha256": "7317c365f611dcf6abd24a2ca2e743378cce2afb9350527264aaddc52c919718",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_adelie.png",
+      "reference_sha256": "f9a5eabb262798e0610d5a55937ec08b34196982e28355e78f15ea3f9a31afe3",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_adelie__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:19.456Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_adelie",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_adelie.jpg",
+      "actual_sha256": "21bb8260eed2f4d42edca2e8d7ff86af7e2efd8f3f1f9fe221709c718b927c1a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_adelie.png",
+      "reference_sha256": "f9a5eabb262798e0610d5a55937ec08b34196982e28355e78f15ea3f9a31afe3",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_adelie__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:57.692Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_gentoo",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_gentoo.jpg",
+      "actual_sha256": "2f3ec32f84214a2a3e1c9a6a9afd2f0eafd3f567c89fadff8dcfc9b309e23fee",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_gentoo.png",
+      "reference_sha256": "31f39f202d14972928e115fa3d6f06037bdd39b2ccbcf5dcc9308c54d3a7fcd1",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_gentoo__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:20.838Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_gentoo",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_gentoo.jpg",
+      "actual_sha256": "3b1776a4c4a58f1b49831ad048c051b40313f20213d7f81cfecafcb96ef3b7f7",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_gentoo.png",
+      "reference_sha256": "31f39f202d14972928e115fa3d6f06037bdd39b2ccbcf5dcc9308c54d3a7fcd1",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_gentoo__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:25:59.166Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_chinstrap",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_chinstrap.jpg",
+      "actual_sha256": "762c86af66893617665bdf5256f3a07930e85ac23b38d5544d53f6a5418cbb89",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_chinstrap.png",
+      "reference_sha256": "df7ed2f02a384484a93d4593dedf2cfb67374d8fda3e3dd78821f10683046c68",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_chinstrap__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:22.144Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_chinstrap",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_chinstrap.jpg",
+      "actual_sha256": "5003fadc9ab813bbb45121993d47d51ea59bbcde1e2a61117f89a9d3d5621028",
+      "review": "byte-identical reviewed original",
+      "identical_to": "customize_insufficient:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_chinstrap.png",
+      "reference_sha256": "df7ed2f02a384484a93d4593dedf2cfb67374d8fda3e3dd78821f10683046c68",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_chinstrap__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:00.470Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_snowy",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_snowy.jpg",
+      "actual_sha256": "727f86b23f4b994410fa93ef2f8f31ea7cb988114d8b90fbb67b8ae63a3212bc",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_snowy.png",
+      "reference_sha256": "d1bfc7225788bad322fd1d8eb6a3176707e7aed5e23c1db8b7f2b28da14f6460",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_snowy__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:23.434Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_snowy",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_snowy.jpg",
+      "actual_sha256": "23aa638a57419b03c383d52f9b05b5720f22a4a2cdd61479412025e3bf3d08f3",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_snowy.png",
+      "reference_sha256": "d1bfc7225788bad322fd1d8eb6a3176707e7aed5e23c1db8b7f2b28da14f6460",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_snowy__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:01.775Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_midnight",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_midnight.jpg",
+      "actual_sha256": "6ab31d01db445f466035d8e0a6b8c2e58b8edbffb87eac07e02a71132ac3672d",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_midnight.png",
+      "reference_sha256": "d3d3ce5a78281ed6b8dc5bedc5ea901c02a1ac8babe64340267676911dde68cc",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_midnight__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:24.775Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_midnight",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_midnight.jpg",
+      "actual_sha256": "848e34b30007fca6acfcf94b1e9be349e5f1c0184f738d2cbd696c0260be4507",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_midnight.png",
+      "reference_sha256": "d3d3ce5a78281ed6b8dc5bedc5ea901c02a1ac8babe64340267676911dde68cc",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_midnight__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:03.076Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_rockhopper",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_rockhopper.jpg",
+      "actual_sha256": "25492d12119e2d83e963dce77ace6b1dcc6d0d07d160d3beb8bcdad5d2d12f71",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_rockhopper.png",
+      "reference_sha256": "90047b65259e28633bc89f6ab68eb51bfe2100a95256a286f3aeadbfcec017f9",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_rockhopper__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:26.082Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_rockhopper",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_rockhopper.jpg",
+      "actual_sha256": "97ce39738adc3b807ca11545495c4514d1b63ae269d4b64a7873f906c628c71a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_rockhopper.png",
+      "reference_sha256": "90047b65259e28633bc89f6ab68eb51bfe2100a95256a286f3aeadbfcec017f9",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_rockhopper__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:04.379Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_macaroni",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_body_macaroni.jpg",
+      "actual_sha256": "5cb98d0b3e5dc252770da283dd3941f5d8004ee264d391e821e4919cac146a1a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_body_macaroni.png",
+      "reference_sha256": "c144bdf0e00a4b954c7da5a83a7b9d798bf9f6b2906f3f9d4b768cf3871ddc37",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_macaroni__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:27.389Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_body_macaroni",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_body_macaroni.jpg",
+      "actual_sha256": "a9eb4787078499774383866cced969085e572a86150edac5085a26ad2ae0fa28",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_body_macaroni.png",
+      "reference_sha256": "c144bdf0e00a4b954c7da5a83a7b9d798bf9f6b2906f3f9d4b768cf3871ddc37",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_macaroni__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:05.756Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_hat",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_category_hat.jpg",
+      "actual_sha256": "cbf24c2f5aba3c59d6aa1429d25ccf9c645f4b10e20a102c819f052a9093c720",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_hat.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:28.687Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_hat",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_category_hat.jpg",
+      "actual_sha256": "197b5033b5cade3972ea4b5c6b9b13815a1feeeb5c75db2d935790af93a70634",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_hat.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:07.059Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_none",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_hat_none.jpg",
+      "actual_sha256": "cbf24c2f5aba3c59d6aa1429d25ccf9c645f4b10e20a102c819f052a9093c720",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_hat:desktop",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:30.001Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_none",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_hat_none.jpg",
+      "actual_sha256": "197b5033b5cade3972ea4b5c6b9b13815a1feeeb5c75db2d935790af93a70634",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_hat:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:08.365Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_beanie",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_hat_beanie.jpg",
+      "actual_sha256": "a293cca7325b67b1795841ee549d2765d5324acea226686128ad477c76139e01",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_beanie.png",
+      "reference_sha256": "0a40d5e5a52e6396b99e5a4d7cbf7b53eaa2dcbacc5892ad548b3f5b201ddc17",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_beanie__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:31.308Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_beanie",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_hat_beanie.jpg",
+      "actual_sha256": "01060feeecb6b95aa3e789f8721806dac4f591a078604999d18039cb58dfa6ba",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_beanie.png",
+      "reference_sha256": "0a40d5e5a52e6396b99e5a4d7cbf7b53eaa2dcbacc5892ad548b3f5b201ddc17",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_beanie__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:09.665Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_earwarmers",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_hat_earwarmers.jpg",
+      "actual_sha256": "f187059c208160cd8ebee506e638f3bd080ddab109155814e63e42564e9fb81f",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_earwarmers.png",
+      "reference_sha256": "7fcda2033b007b10e86655c9b60c3788f67d7f3dfed1537f9678ad9344c9eb5b",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_earwarmers__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:32.632Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_earwarmers",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_hat_earwarmers.jpg",
+      "actual_sha256": "f505d89122a56ff84dd2b2772c75807827d8ac546d2eb1e9196ce869dedef35f",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_earwarmers.png",
+      "reference_sha256": "7fcda2033b007b10e86655c9b60c3788f67d7f3dfed1537f9678ad9344c9eb5b",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_earwarmers__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:10.953Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_headset",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_hat_headset.jpg",
+      "actual_sha256": "344a71ffa32539d8688c1552d2e1ed2ce1b5fcf66acadb16d09711de48773a7f",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_headset.png",
+      "reference_sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_headset__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:33.942Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_headset",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_hat_headset.jpg",
+      "actual_sha256": "f632b4d87addaf0c69b002ee9123d8cf32133921b6a71b922b263d6f36bcf574",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_headset.png",
+      "reference_sha256": "db3149c7e060002ee20d5d2cd0455f9cb5f46cf872bded6af12957546687ab4d",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_headset__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:12.269Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_crown",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_hat_crown.jpg",
+      "actual_sha256": "9407e940b0e3ce6a8c427b5158dece01b47108e86093cdb9c859198bd483d16c",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_hat_crown.png",
+      "reference_sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_crown__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:35.273Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_hat_crown",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_hat_crown.jpg",
+      "actual_sha256": "c9df9a8463ac16f494266439102c1c58c32300d8903740c688dae63543f9dbc9",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_hat_crown.png",
+      "reference_sha256": "c4773e79dc9a4d5de741629638362bfa24f998224936054a9230a443bec7a7d4",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__hat_crown__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:13.603Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_goggles",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_category_goggles.jpg",
+      "actual_sha256": "3c3bf7fe3e0c69041ec4275c2a59cc75e6001920233f671b04916b2efa7c7b56",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_goggles.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:36.566Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_goggles",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_category_goggles.jpg",
+      "actual_sha256": "f710043b31714b35d9d290a6656d2b95b08c76882781b73e6215dc7a575358db",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_goggles.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:14.966Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_none",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_goggles_none.jpg",
+      "actual_sha256": "3c3bf7fe3e0c69041ec4275c2a59cc75e6001920233f671b04916b2efa7c7b56",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_goggles:desktop",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:37.853Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_none",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_goggles_none.jpg",
+      "actual_sha256": "f710043b31714b35d9d290a6656d2b95b08c76882781b73e6215dc7a575358db",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_goggles:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:16.042Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_ski",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_goggles_ski.jpg",
+      "actual_sha256": "a8a40d2c70f5aafef9d7c4bd9fda6f4dc95f61efda02434ce383645abdb83991",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_ski.png",
+      "reference_sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__goggles_ski__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:39.152Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_ski",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_goggles_ski.jpg",
+      "actual_sha256": "37e3c4e8297f889c7220ad95688bf60c6405cc7c0d47235fa3c1d4d014f33468",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_ski.png",
+      "reference_sha256": "68b77e558f1557b1e55bdb74d3e045ef29153be572f5e35b6d2bc4f81f0af8dd",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__goggles_ski__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:17.385Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_aviator",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_goggles_aviator.jpg",
+      "actual_sha256": "d49bbcdc63972e2ba8d4ee87e2c46c9e9f83d6c262eae94c405e338fcec51e8c",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_goggles_aviator.png",
+      "reference_sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__goggles_aviator__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:40.448Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_goggles_aviator",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_goggles_aviator.jpg",
+      "actual_sha256": "a23810e7a1b704ab60998d87687ce97c93b8f039d271651db442324189887d87",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_goggles_aviator.png",
+      "reference_sha256": "a539a953f7b9e8736c4e9398b59ee4b648e61655d4ecd34ccb6c6d54a0034068",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__goggles_aviator__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:18.735Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_scarf",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_category_scarf.jpg",
+      "actual_sha256": "b2fab85a41d63ffb4a7de225f374284ff35f1eed34818e629662a273590952eb",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_scarf.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:41.733Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_scarf",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_category_scarf.jpg",
+      "actual_sha256": "2bbc309e6e47d7631d99d58581f1cd7d807155e71277518c9096fae7d84fe8d5",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_scarf.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:20.133Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_none",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_scarf_none.jpg",
+      "actual_sha256": "b2fab85a41d63ffb4a7de225f374284ff35f1eed34818e629662a273590952eb",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_scarf:desktop",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:43.032Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_none",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_scarf_none.jpg",
+      "actual_sha256": "2bbc309e6e47d7631d99d58581f1cd7d807155e71277518c9096fae7d84fe8d5",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_scarf:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_scarf_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:21.785Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_red",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_scarf_red.jpg",
+      "actual_sha256": "dc78baec7a05b909d46fa062c705c75db9946e0cc1ed7641bc07bc7381423e2c",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_red.png",
+      "reference_sha256": "10edd811ab3258ac25a04efec1fbea1613df90ffb859e8944ea110cce2b11fc1",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_red.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:44.353Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_red",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_scarf_red.jpg",
+      "actual_sha256": "4fbb2a23854dc4f97e0bfee77298d769161f7b877aecb06580ea16117073c12c",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_scarf_red.png",
+      "reference_sha256": "10edd811ab3258ac25a04efec1fbea1613df90ffb859e8944ea110cce2b11fc1",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_red.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:23.118Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_rainbow",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_scarf_rainbow.jpg",
+      "actual_sha256": "87ca26be8ad0f6e6fbc6ee606b098b70872d2dea72c38b80aacdfd992cd23f92",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_rainbow.png",
+      "reference_sha256": "2a547a73fda3a16576bd13abbdb1789357f06a77f2185fe449d9146661a8629a",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_rainbow.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:45.659Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_rainbow",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_scarf_rainbow.jpg",
+      "actual_sha256": "2c3622849f80448656a274984f81c74790cedd6716da4139b20f86a83bd2c211",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_scarf_rainbow.png",
+      "reference_sha256": "2a547a73fda3a16576bd13abbdb1789357f06a77f2185fe449d9146661a8629a",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_rainbow.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:24.424Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_bowtie",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_scarf_bowtie.jpg",
+      "actual_sha256": "44baa01b6e1521f4ec30ca81242f651c81692026e0060ce5120ea8ba17590129",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_scarf_bowtie.png",
+      "reference_sha256": "0b752d676acc0b47a31ab82cbba7c28dae0e8c48d3c3b2785b8a59830ef9549a",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_bowtie.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:46.984Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_scarf_bowtie",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_scarf_bowtie.jpg",
+      "actual_sha256": "b3132b076440276e5cc982fb04edd5c384f52fa7a141233993bca5c802dbe1f3",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_scarf_bowtie.png",
+      "reference_sha256": "0b752d676acc0b47a31ab82cbba7c28dae0e8c48d3c3b2785b8a59830ef9549a",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__scarf_bowtie.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:25.743Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_trail",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_category_trail.jpg",
+      "actual_sha256": "a137ceb2163276fcc4e9e23b01eae028db9f1dbb35f3bd361225e4fb3d04f9e3",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_category_trail.png",
+      "reference_sha256": "39d4a796111af907c413a8a0eb7f142f816635e55ba01478dccc1f753a34a4ae",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_desktop_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:48.293Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_category_trail",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_category_trail.jpg",
+      "actual_sha256": "58393ab12fa0663678b41b6de0d16a0249b38da9c2987983bc6da7d37a538f04",
+      "review": "byte-identical reviewed original",
+      "identical_to": "customize_trails:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_category_trail.png",
+      "reference_sha256": "80137d9702c202268daf398a4d320de3db25cd8906a4e6759f2925e1e4448248",
+      "reference_kind": "category_composition",
+      "reference_review": "full composition visually inspected or exact shared full-composition reference",
+      "reference_source": "art_src/ui/menu/penguins_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:27.119Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_none",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_trail_none.jpg",
+      "actual_sha256": "a137ceb2163276fcc4e9e23b01eae028db9f1dbb35f3bd361225e4fb3d04f9e3",
+      "review": "byte-identical reviewed original",
+      "identical_to": "equipment_category_trail:desktop",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:49.595Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_none",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_trail_none.jpg",
+      "actual_sha256": "58393ab12fa0663678b41b6de0d16a0249b38da9c2987983bc6da7d37a538f04",
+      "review": "byte-identical reviewed original",
+      "identical_to": "customize_trails:mobile",
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_trail_none.png",
+      "reference_sha256": "21455259d772b3b33d8b9f1a87f1db43ec7eef7c7363b7ed71198f3d6b1ad344",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/wardrobe_outfits_v1/body_classic__none__none__none.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:28.450Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_snowflake",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_trail_snowflake.jpg",
+      "actual_sha256": "c3e58c0c318b34ad22f09485f463b827b1cecbb2d0d1e30c9324d1b756d78536",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_snowflake.png",
+      "reference_sha256": "bb21b142937e548fe11893579d7ce1ce24f41496ce23ccf0356848a8effc7fcd",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_snowflake_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:50.912Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_snowflake",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_trail_snowflake.jpg",
+      "actual_sha256": "f79d3ec319867de047f35414c8b9c2d8c0c4459084a93e50dc921adb63c9da29",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_trail_snowflake.png",
+      "reference_sha256": "bb21b142937e548fe11893579d7ce1ce24f41496ce23ccf0356848a8effc7fcd",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_snowflake_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:29.775Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_fish",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_trail_fish.jpg",
+      "actual_sha256": "882c62e2f009c1fa86bf1a34e4b9aab75d3e9e9c677651e3e43efb37d6047e16",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_fish.png",
+      "reference_sha256": "5a5df8245686c4a7a3dae6e539f4290c2d6324fa0b27e19bd7ec93a3759b9c1e",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_fish_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:52.231Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_fish",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_trail_fish.jpg",
+      "actual_sha256": "9ef620eee099977001e7284fb47407cdf100c92d6cec1a78936a21b26bde8d7a",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_trail_fish.png",
+      "reference_sha256": "5a5df8245686c4a7a3dae6e539f4290c2d6324fa0b27e19bd7ec93a3759b9c1e",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_fish_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:30.813Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_aurora",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_trail_aurora.jpg",
+      "actual_sha256": "ba23c1da76e913d22825d1c1417f33a2aa4ca415f54a4cc38f33366c4d9f87cf",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_aurora.png",
+      "reference_sha256": "2359de571691bb6cf46f69d482a77ac63b8802c3fa75dfa180ecc1ae4937c72d",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_aurora_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:53.547Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_aurora",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_trail_aurora.jpg",
+      "actual_sha256": "39ffc2313a34d5c7b0e5cb8856e35bb169bb8d0b6463623beb388effbf22f1a2",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_trail_aurora.png",
+      "reference_sha256": "2359de571691bb6cf46f69d482a77ac63b8802c3fa75dfa180ecc1ae4937c72d",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_aurora_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:32.136Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_rainbow",
+      "orientation": "desktop",
+      "group": "equipment",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/desktop-equipment_trail_rainbow.jpg",
+      "actual_sha256": "a07063565b587a713a30b9bdeee7dbd72b0068a89187100e975128747860bbf5",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/desktop-equipment_trail_rainbow.png",
+      "reference_sha256": "c468cc314fd4b121cb22c1434e333c2f74abf99374d02d7d86eea499d9575d2c",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_rainbow_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:29:54.855Z",
+      "input_mode": "desktop_input",
+      "findings": [
+        "M3",
+        "M4"
+      ],
+      "disposition": "bounded correction recommended"
+    },
+    {
+      "id": "equipment_trail_rainbow",
+      "orientation": "mobile",
+      "group": "equipment",
+      "dimensions": [
+        430,
+        932
+      ],
+      "actual": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/captures/mobile-equipment_trail_rainbow.jpg",
+      "actual_sha256": "689b12cf6940feaa79bae4193204fc5e3299af1f49c4cdfdee5843a759ee3601",
+      "review": "original visually inspected at supplied resolution",
+      "identical_to": null,
+      "reference": "/Users/ninja/.codex/worktrees/shop-local-purchases/waddle-wars/qa_shots/daily-ice-heading-20261022/gallery/references/mobile-equipment_trail_rainbow.png",
+      "reference_sha256": "c468cc314fd4b121cb22c1434e333c2f74abf99374d02d7d86eea499d9575d2c",
+      "reference_kind": "item_design",
+      "reference_review": "asset-only target: unsuitable for UI layout/typography comparison; shell compared with Penguins full-page reference",
+      "reference_source": "art_src/ui/equipment_v10/trail_rainbow_particle_v1.png",
+      "capture_source_fingerprint": "eca3bde314fcf1725e5a370a7eb6613ffe2e080db354d2cfd17d55feaf80bc9c",
+      "captured_at": "2026-10-22T17:26:33.469Z",
+      "input_mode": "touch_emulation",
+      "findings": [
+        "M3"
+      ],
+      "disposition": "bounded correction recommended"
+    }
+  ],
+  "preserve": [
+    "Base Camp already matches its approved composed reference: sign, art, cream/snow nav rows and clear type; no concrete runtime correction.",
+    "Keep existing character/item artwork, previews, carousel behavior, snow surfaces, navigation and coral actions.",
+    "Body explanations in Shop/Achievements may remain Atkinson. Do not force every sentence into display type.",
+    "Equipment phone cards intentionally use image-only selection; desktop adds names/prices. This follows full UI references and is not missing-text defect.",
+    "Normal Achievements collection scroll and partially shown next row are intentional, unlike Mission reward hidden below short board."
+  ],
+  "reference_limits": [
+    {
+      "pages": [
+        "mode_select"
+      ],
+      "detail": "Actuals intentionally show Home: mode_select.gd:138 redirects when race_content_allowed is false, sidecar explicitly labels Deferred Race unavailable in release; redirected Home. Reference depicts deferred race mode selection. Do not activate hidden race scope or use this pair to redesign Home. Gallery label should expose this difference."
+    },
+    {
+      "pages": [
+        "missions",
+        "customize",
+        "equipment_*"
+      ],
+      "detail": "Coordinator confirmed navy Missions plaque and Penguins header are intentional approved reference variants. Preserve them during this bounded rollout; do not invent replacement title art."
+    },
+    {
+      "pages": [
+        "equipment_*"
+      ],
+      "detail": "50views point to isolated outfit or particle design references, not page layouts. Category/full Penguins references supply UI composition. Preview gear/ownership/currency and objective values are fixtures, not style defects."
+    }
+  ],
+  "implementation_handoff": {
+    "first": [
+      "M1 Missions reward and support",
+      "M2 Leaderboard recovery contrast"
+    ],
+    "then": [
+      "M3/M4 shared wardrobe strip and currency badge",
+      "M5 Shop compact support",
+      "M6 Achievement objective role"
+    ],
+    "no_change": [
+      "base_camp",
+      "mode_select"
+    ]
+  },
+  "limitations": [
+    "Saved Chrome desktop and touch simulation only; no fresh captures, engine/browser, functional input, physical device, animation or test execution.",
+    "Gallery deliberately retains older evidence. This is an audit of those exact bytes and inspected active source, not a claim all78images were captured at current baseline.",
+    "No360px originals exist in this requested catalogue scope; require final360verification after changes.",
+    "Asset-only reference images were classified from manifest, not used as full UI style acceptance."
+  ],
+  "cleanup": "No cleanup performed. Only this audit JSON written."
+}

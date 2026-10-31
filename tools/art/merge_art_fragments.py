@@ -150,9 +150,40 @@ def _atomic_write(path: Path, text: str) -> None:
         candidate.unlink(missing_ok=True)
 
 
+def release_runtime_projection(runtime: dict[str, Any], exclusions: list[dict[str, Any]],
+                               central_ids: set[str]) -> dict[str, Any]:
+    """Keep excluded false QA records in fragments, never the runtime catalog.
+
+Other unapproved entries are deliberately retained so strict validation rejects
+them. Projection cannot turn approval flags on or hide an invalid central entry.
+"""
+    by_id = {entry["id"]: entry for entry in exclusions}
+    result = copy.deepcopy(runtime)
+    kept = []
+    seen = set()
+    for entry in result["assets"]:
+        excluded = by_id.get(entry["id"])
+        if excluded is None:
+            kept.append(entry)
+            continue
+        if (entry["id"] in central_ids or entry.get("production_ready") is not False
+                or entry.get("path") != "res://" + excluded["path"]
+                or entry.get("sha256") != excluded["sha256"]):
+            raise ValueError(f"Cannot project invalid excluded QA record: {entry['id']}")
+        seen.add(entry["id"])
+    if seen != set(by_id):
+        raise ValueError("Release projection is missing preserved QA inventory")
+    result["assets"] = kept
+    return result
+
+
 def apply_with_validation(runtime: dict[str, Any], source: dict[str, Any]) -> None:
+    from release_scope import load_scope
+
     original_runtime = RUNTIME_MANIFEST.read_text(encoding="utf-8")
     original_source = SOURCE_MANIFEST.read_text(encoding="utf-8")
+    central_ids = {entry["id"] for entry in json.loads(original_runtime)["assets"]}
+    runtime = release_runtime_projection(runtime, load_scope(ROOT)["exclusions"], central_ids)
     _atomic_write(RUNTIME_MANIFEST, canonical_json(runtime))
     _atomic_write(SOURCE_MANIFEST, canonical_json(source))
     try:

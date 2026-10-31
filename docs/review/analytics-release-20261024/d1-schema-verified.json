@@ -1,0 +1,15 @@
+{
+  "status": "exact schema readback verified",
+  "objects": [
+    "analytics_commerce",
+    "analytics_commerce_date",
+    "analytics_events",
+    "analytics_events_cohort",
+    "analytics_events_date",
+    "analytics_events_session",
+    "analytics_installations",
+    "analytics_installations_last_seen"
+  ],
+  "database_id": "e1a8c064-8970-4691-bba7-6e9345411a38",
+  "production_test_data_inserted": false
+}
