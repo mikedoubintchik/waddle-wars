@@ -3,12 +3,19 @@ import assert from 'node:assert/strict';
 import worker from './worker.js';
 
 function fixture() {
-  const points = [], legacyPoints = [];
+  const points = [], legacyPoints = [], cohorts = [], surfaceCohorts = [];
   const env = {
     SITE: { head: async () => ({ size: 1 }) },
     GAME_EVENTS: { writeDataPoint: point => legacyPoints.push(point) },
     ANALYTICS_ENABLED: 'true',
-    ANALYTICS_DB: { prepare: sql => ({bind: (...args) => ({run: async () => points.push(Object.fromEntries(sql.match(/\(([^)]+)\)/)[1].split(',').map((key,index)=>[key,args[index]])))})}) },
+    ANALYTICS_DB: {
+      prepare: sql => ({bind: (...args) => ({run: async () => {
+        if (sql.startsWith('INSERT INTO analytics_installations')) { cohorts.push({sql,args}); return; }
+        if (sql.startsWith('INSERT INTO analytics_surface_installations')) { surfaceCohorts.push({sql,args}); return; }
+        points.push(Object.fromEntries(sql.match(/\(([^)]+)\)/)[1].split(',').map((key,index)=>[key,args[index]])));
+      }})}),
+      batch: async statements => Promise.all(statements.map(statement => statement.run())),
+    },
     ANALYTICS_LIMITER: { limit: async () => ({ success: true }) },
   };
   const send = (body, options = {}) => worker.fetch(new Request('https://waddlewars.io/api/telemetry', {
@@ -16,7 +23,7 @@ function fixture() {
     headers: { 'Content-Type': 'application/json', Origin: 'https://play.waddlewars.io', ...options.headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }), env);
-  return { env, points, legacyPoints, send };
+  return { env, points, legacyPoints, cohorts, surfaceCohorts, send };
 }
 
 const valid = () => ({v:1,event:'app_open',event_id:'a'.repeat(32),session_id:'b'.repeat(32),consent:'anonymous',platform:'web',build:'release-1',environment:'production'});
@@ -47,18 +54,52 @@ test('event endpoint rejects identity, free text, invalid totals, and foreign br
   assert.deepEqual(f.points, []);
 });
 
-test('endpoint accepts native requests without Origin, honors rate limit, and checks bindings', async () => {
-  const f = fixture();
-  const native = {...valid(),event:'run_start',run_id:'c'.repeat(32),platform:'ios'};
-  assert.equal((await worker.fetch(new Request('https://waddlewars.io/api/telemetry', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(native),
-  }), f.env)).status, 204);
-  f.env.ANALYTICS_LIMITER.limit = async () => ({ success: false });
-  assert.equal((await f.send(native)).status, 429);
-  delete f.env.ANALYTICS_DB;
-  assert.equal((await f.send(native)).status, 503);
-  assert.equal(f.points.length, 1);
-});
+for (const platform of ['ios', 'android']) {
+  for (const consent of ['anonymous', 'retention', 'required']) {
+    test(`native ${platform}/${consent} accepts no-Origin events, excludes QA, and stores bounded diagnostics`, async () => {
+      const f = fixture();
+      const native = {...valid(), event:'client_error', code:'scene_load', reason:'timeout', duration_ms:15000,
+        platform, consent, build:`native-${platform}-51-production-fa31dd547710`,
+        ...(consent !== 'anonymous' ? {install_id:'d'.repeat(32)} : {})};
+      const send = body => worker.fetch(new Request('https://waddlewars.io/api/telemetry', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),
+      }), f.env);
+      assert.equal((await send({...native, environment:'qa'})).status, 204);
+      assert.deepEqual(f.points, []);
+      assert.deepEqual(f.cohorts, []);
+      assert.deepEqual(f.surfaceCohorts, []);
+      assert.equal((await send(native)).status, 204);
+      assert.equal(f.points.length, 1);
+      const row = f.points[0];
+      for (const field of ['platform','build','consent','code','reason','duration_ms']) assert.equal(row[field], native[field]);
+      assert.equal(row.install_id, native.install_id ?? null);
+      assert.equal(row.surface, platform, 'legacy native platform provides a known surface');
+      if (consent !== 'anonymous') {
+        assert.equal(f.cohorts.length, 1);
+        assert.equal(f.surfaceCohorts.length, 1);
+        for (const cohort of [...f.cohorts,...f.surfaceCohorts]) {
+          assert.deepEqual(cohort.args, [native.event_id]);
+          assert.match(cohort.sql, /FROM analytics_events/);
+          assert.match(cohort.sql, /WHERE event_id = \? AND consent IN \('retention','required'\)/);
+          assert.match(cohort.sql, /last_seen = MAX\(last_seen,excluded.last_seen\)/);
+        }
+        assert.match(f.cohorts[0].sql, /ON CONFLICT\(platform,install_id\)/);
+        assert.match(f.surfaceCohorts[0].sql, /ON CONFLICT\(surface,install_id\)/);
+        assert.match(f.surfaceCohorts[0].sql, /surface IS NOT NULL/);
+      } else {
+        assert.deepEqual(f.cohorts, []);
+        assert.deepEqual(f.surfaceCohorts, []);
+      }
+      assert.equal((await send({...native, reason:'private exception'})).status, 400);
+      assert.equal((await send({...native, duration_ms:86400001})).status, 400);
+      f.env.ANALYTICS_LIMITER.limit = async () => ({success:false});
+      assert.equal((await send(native)).status, 429);
+      delete f.env.ANALYTICS_DB;
+      assert.equal((await send(native)).status, 503);
+      assert.equal(f.points.length, 1);
+    });
+  }
+}
 
 test('health requires both public entry documents in R2', async () => {
   const f = fixture();

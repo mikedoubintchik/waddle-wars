@@ -4,7 +4,9 @@
   if (!root || root.WaddleAnalytics) return;
   var config = root.WADDLE_ANALYTICS_CONFIG || {};
   var gamePage = config.surface !== 'homepage';
-  var storageKey = 'ww.analytics.consent.v1';
+  var surface = gamePage ? 'web_app' : 'website';
+  // Legacy consent is preserved as history, never rewritten as permission.
+  var policyKey = 'ww.analytics.policy.v2';
   var installKey = 'ww.analytics.install.v1';
   var consent = 'off', session = '', install = '', build = config.build || 'web-unversioned';
   var pending = [], sending = false, generation = 0, loadSent = false, consentListener = null;
@@ -12,7 +14,7 @@
   var started = root.performance.now(), sessionStarted = started, sessionClosed = false, menuReady = false;
   var sources = ['direct','google','bing','reddit','youtube','tiktok','instagram','facebook','discord','email','other'];
   var media = ['organic','social','email','referral','cpc','other'];
-  var events = ['load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
+  var events = ['website_visit','load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
   var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];
   var url = new URL(root.location.href);
   var productionHosts = ['waddlewars.io','play.waddlewars.io','waddlewars.ninjaconsulting.ai'];
@@ -57,8 +59,8 @@
   function track(event, fields) {
     if (event === 'menu_ready' && firstMenuDuration === null) firstMenuDuration = Math.min(86400000,Math.round(root.performance.now()-started));
     if (consent === 'off' || qa || events.indexOf(event) < 0 || pending.length >= 100) return false;
-    var payload = Object.assign({v:1,event:event,event_id:uuid(),session_id:session,consent:consent,platform:'web',build:build,environment:'production'},acquisition);
-    if (consent === 'retention') payload.install_id = install;
+    var payload = Object.assign({v:1,event:event,event_id:uuid(),session_id:session,consent:consent,platform:'web',surface:surface,build:build,environment:'production'},acquisition);
+    if (consent === 'required') payload.install_id = install;
     fields = fields || {};
     fieldNames.forEach(function (key) { if (Object.prototype.hasOwnProperty.call(fields,key)) payload[key] = fields[key]; });
     if (event === 'menu_ready') {
@@ -69,21 +71,19 @@
     pending.push({payload:payload,attempts:0}); flush(); return true;
   }
   function notifyConsent() { if (consentListener) { try { consentListener(consent); } catch (_) {} } }
-  function setConsent(value) {
-    if (['off','anonymous','retention'].indexOf(value) < 0) return false;
-    if (value === consent) return true;
-    generation++; pending = []; sending = false; consent = value;
-    write(storageKey,value);
-    if (value !== 'retention') { write(installKey,null); install = ''; }
-    if (value === 'off' || qa) { session = ''; loadSent = false; notifyConsent(); return true; }
+  // Compatibility entrypoint: callers cannot change required collection policy.
+  function setConsent(value) { return value === 'required'; }
+  function initializeRequiredPolicy() {
+    if (qa) return;
+    consent = 'required';
+    install = read(installKey);
+    if (!validID(install)) { install = uuid(); write(installKey,install); }
+    write(policyKey,'required-v2');
     session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
-    if (value === 'retention') { install = read(installKey); if (!validID(install)) { install = uuid(); write(installKey,install); } }
     if (gamePage) {
-      if (!loadSent) { loadSent = true; track('load_start'); }
-      track('session_start'); track('app_open');
-    }
+      loadSent = true; track('load_start'); track('session_start'); track('app_open');
+    } else track('website_visit');
     notifyConsent();
-    return true;
   }
   var loaderFailed = false;
   function loaderFailure() { if (!loaderFailed) { loaderFailed = true; track('client_error',{code:'loader'}); } }
@@ -94,9 +94,6 @@
     setBuild:function (value) { if (typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value)) build=value; },
     getContext:function () { if (consent === 'off' || qa) return {consent:'off'}; var result=Object.assign({consent:consent,session_id:session},acquisition); if (install) result.install_id=install; return result; }
   };
-  root.addEventListener('storage',function (event) {
-    if (event.key === storageKey && ['off','anonymous','retention'].indexOf(event.newValue) >= 0) setConsent(event.newValue);
-  });
   root.addEventListener('pagehide',function (event) {
     if (event && event.persisted) return; // BFCache preserves Godot and its active run.
     if (!gamePage || sessionClosed || consent === 'off' || qa) return;
@@ -125,7 +122,5 @@
       try { var target = new URL(link.href,url.href); if (target.hostname === 'play.waddlewars.io') { target.searchParams.set('utm_source',acquisition.source); if (acquisition.medium) target.searchParams.set('utm_medium',acquisition.medium); if (acquisition.campaign) target.searchParams.set('utm_campaign',acquisition.campaign); link.href=target.href; } } catch (_) {}
     }
   });
-  var saved = read(storageKey);
-  if (saved === null) setConsent('anonymous');
-  else if (saved === 'anonymous' || saved === 'retention') setConsent(saved);
+  initializeRequiredPolicy();
 })(typeof window === 'undefined' ? null : window);

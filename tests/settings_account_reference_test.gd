@@ -21,6 +21,9 @@ var _failures := 0
 
 
 func _ready() -> void:
+	var settings_script := preload("res://scripts/ui/settings_premium.gd")
+	_check(settings_script.privacy_policy_url(true) == "https://waddlewars.io/oauth-privacy.html", "Web Account links to browser policy")
+	_check(settings_script.privacy_policy_url(false) == GameConfig.NATIVE_PRIVACY_URL, "Native Account retains native policy")
 	var actual_settings := preload("res://scenes/menus/settings.tscn").instantiate()
 	_check(actual_settings.get_script() == preload("res://scripts/ui/settings_premium.gd"), "production settings scene uses tested premium implementation")
 	actual_settings.free()
@@ -74,18 +77,12 @@ func _check_pages(dimensions: Vector2i) -> void:
 	settings._active = "online"
 	settings._rebuild()
 	await _settle()
-	var analytics := settings.find_child("Settings_online_analytics", true, false) as BoxContainer
-	_check(analytics != null and analytics.get_child_count() == 3, "actual premium Account exposes three analytics choices")
+	var analytics := settings.find_child("RequiredAnalyticsNotice", true, false) as Label
+	_check(analytics != null and "always on" in analytics.text and "random device ID" in analytics.text, "Account explicitly discloses required device analytics")
+	_check(settings.find_child("Settings_online_analytics", true, false) == null, "Account has no analytics selector")
 	var analytics_scroll := settings.find_child("SettingsContentScroll", true, false) as ScrollContainer
-	_check(analytics_scroll.is_ancestor_of(analytics) and analytics_scroll.follow_focus, "analytics choices stay in focus-following scroll")
-	for choice: String in ["off", "anonymous", "retention"]:
-		var button := analytics.get_node("AnalyticsChoice_" + choice) as Button
-		button.pressed.emit()
-		_check(SettingsManager.get_setting("online", "analytics") == choice and button.button_pressed, "analytics choice writes and selects " + choice)
-		var minimum_height := float(settings._phone_font(48)) if dimensions.y > dimensions.x else 44.0
-		_check(button.size.y >= minimum_height and button.get_global_rect().position.x >= analytics_scroll.get_global_rect().position.x - 1.0 and button.get_global_rect().end.x <= analytics_scroll.get_global_rect().end.x + 1.0, "analytics touch target fits content width " + choice)
-	SettingsManager.set_setting("online", "analytics", "off")
-	_check((analytics.get_node("AnalyticsChoice_off") as Button).button_pressed, "external consent change updates visible premium choice")
+	_check(analytics_scroll.is_ancestor_of(analytics), "Required notice remains inside scrollable Account content")
+	_check(analytics.size.x <= analytics_scroll.size.x, "Required analytics notice fits content width")
 	settings.analytics_available = false
 	settings._rebuild()
 	_check(settings.find_child("SettingsAnalyticsCard", true, false) == null, "unavailable native analytics choice stays hidden")

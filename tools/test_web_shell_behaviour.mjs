@@ -324,7 +324,7 @@ function testCanvasSizing(scripts) {
 }
 
 function testContextLossScreen(scripts) {
-  const recovery = scriptContaining(scripts, 'webglcontextlost');
+  const recovery = scriptContaining(scripts, 'ww-gpu-lost');
   const world = makeWorld(DEVICES[0]);
   run(recovery, world);
 

@@ -61,9 +61,9 @@ def readout(query, end):
                      'local_end':end.astimezone(ZoneInfo('America/New_York')).isoformat()},
             'unique_people_total':None,'platforms':platforms,
             'caveats':[
-                'Counts cover retention-consented installation/browser identities, not people; no cross-platform deduplication.',
+                'Counts cover identified browser/installation events, not people; no cross-platform deduplication. Legacy opt-in and required-policy builds remain distinguishable by build.',
                 'Retained observed devices is not a lifetime total: events expire after35days, cohorts after90days inactive.',
-                'New means first observed after consent, not account signup or store installation.',
+                'New means first observed under the applicable collection policy, not account signup or store installation.',
                 'Anonymous sessions cannot be converted into unique users.',
                 'Production-tagged QA may remain. No current-release verification is inferred from historical events.',
                 'Website needs explicit visit/surface instrumentation; missing counts are not zero.'
@@ -109,7 +109,7 @@ def surface_readout(query, start, end):
         'local_end':end.astimezone(ZoneInfo('America/New_York')).isoformat()},
         'unique_people_total':None,'platforms':platforms,'legacy_unclassified_web_events':unknown,
         'caveats':[
-            'Retained tracked devices are consented browser/installation identities, not people or lifetime users.',
+            'Retained tracked devices are browser/installation identities, not people or lifetime users.',
             'Cohorts expire after90days inactive; events after35days. Storage/consent resets can create a new identity.',
             'Surface first-seen defines new; website and web app are distinct cohorts, never additive unique people.',
             'Legacy web without explicit surface is excluded and reported separately, not guessed.',

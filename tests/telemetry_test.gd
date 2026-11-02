@@ -1,7 +1,7 @@
 extends Node
-## No network or persistent IDs: isolated collector overrides delivery only.
+## No network: isolated collector overrides delivery only. Native probe uses isolated user://.
 class Collector extends "res://scripts/utilities/telemetry.gd":
-	var test_setting := "off"
+	var test_setting := "required"
 	var settings_writes := 0
 	func _settings_consent() -> String:
 		return test_setting
@@ -11,14 +11,14 @@ class Collector extends "res://scripts/utilities/telemetry.gd":
 	func _ready() -> void:
 		pass
 	func _can_collect() -> bool:
-		return _consent != "off"
+		return _consent == "required"
 	func _flush() -> void:
 		pass
 	func _forget_install_id() -> void:
 		pass
 
 ## Exercises production gates and queue; only platform/QA/HTTP are simulated.
-## Run with isolated user://, as consent changes delete any retention identity.
+## Run with isolated user://; required-policy identity is persisted for restart testing.
 class NativeProbe extends "res://scripts/utilities/telemetry.gd":
 	var platform := "android"
 	var qa := false
@@ -48,15 +48,16 @@ func _ready() -> void:
 
 func run() -> void:
 	test_native_transport()
+	test_policy_migration()
 	var collector := Collector.new()
-	collector._consent = "anonymous"
+	collector._consent = "required"
 	collector._session_id = collector._new_id()
 	check(collector._valid_id(collector._session_id), "Cryptographic ID is 32 hex characters")
 	check(not collector._valid_id("person@example.com"), "IDs reject personal strings")
 	collector.run_started("race")
 	check(collector._queue.size() == 1, "First run emits one start")
 	var start: Dictionary = collector._queue[0].payload
-	check(not start.has("install_id"), "Anonymous events omit persistent identity")
+	check(start.consent == "required" and start.has("install_id"), "Required events label publisher policy without asserting player consent")
 	check(start.event == "run_start" and start.mode == "race", "Start carries mode")
 	collector.run_ended("completed", 100.0, 45, 3, 1200)
 	var end: Dictionary = collector._queue[1].payload
@@ -87,20 +88,17 @@ func run() -> void:
 		collector._record("app_open")
 	check(collector._queue.size() == collector.MAX_QUEUE, "Memory queue is bounded")
 	collector._queue.clear()
-	collector._consent = "off"
-	collector._record("app_open")
-	check(collector._queue.is_empty(), "Off consent suppresses events")
-	collector._consent = "retention"
+	collector._consent = "required"
 	collector._install_id = collector._new_id()
 	collector._record("app_open")
-	check(collector._queue[0].payload.install_id == collector._install_id, "Retention consent supplies random installation ID")
+	check(collector._queue[0].payload.install_id == collector._install_id, "Required policy supplies random installation ID")
 	collector._queue.clear()
 	collector.commerce_event("purchase_verified", "founder")
 	check(collector._queue.is_empty(), "Client cannot claim verified purchases")
 	collector.commerce_event("purchase_attempt", "person@example.com")
 	check(collector._queue.is_empty(), "Commerce product rejects arbitrary personal text")
 	collector._queue.clear()
-	collector._consent = "anonymous"
+	collector._consent = "required"
 	collector.run_started("runner")
 	var prior_session := collector._session_id
 	var prior_run := collector._run_id
@@ -109,47 +107,29 @@ func run() -> void:
 	collector._resume_clock(6000)
 	check(collector._session_id == prior_session and collector._run_id == prior_run, "Background preserves session/run pairing")
 	check(collector._run_paused_ms == 5000 and collector._background_started == -1, "Background time excluded once, without duplicate pauses")
-	collector.set_consent("off")
-	check(collector._queue.is_empty() and collector._run_id.is_empty(), "Opt-out clears queued and active run data")
-	collector.run_ended("completed")
-	check(collector._queue.is_empty(), "Consent change never creates an unmatched end")
-	collector.set_consent("anonymous")
+	collector.set_consent("required")
 	collector._queue.clear()
 	collector.run_started("runner")
-	check(collector._queue.size() == 1 and collector._queue[0].payload.event == "run_start", "First run after consent change does not claim replay")
-	check(collector._session_id != prior_session, "Consent change rotates session identity")
-	collector._on_web_consent_changed(["off"])
-	check(collector._consent == "off" and collector._run_id.is_empty() and collector._queue.is_empty(), "Cross-tab Off immediately censors active run and queue")
-	collector._on_web_consent_changed(["anonymous"])
-	check(collector._consent == "anonymous" and collector.test_setting == "anonymous", "Cross-tab Basic repairs local collector and visible setting")
 	var synced_session := collector._session_id
-	var synced_writes := collector.settings_writes
-	collector.run_started("runner")
 	var synced_run := collector._run_id
-	collector._on_web_consent_changed(["anonymous"])
-	check(collector._session_id == synced_session and collector._run_id == synced_run and collector.settings_writes == synced_writes, "Repeated consent callback cannot reset session/run or recurse")
+	collector.set_consent("off")
+	check(collector._consent == "required" and collector._session_id == synced_session and collector._run_id == synced_run, "Legacy preference cannot disable policy or rotate active run")
+	collector._on_web_consent_changed(["required"])
+	check(collector.test_setting == "required", "Browser required policy synchronizes settings")
+	collector._on_web_consent_changed(["off"])
+	check(collector._consent == "required" and collector._run_id == synced_run, "Legacy browser Off is not an affirmative consent and cannot change required policy")
 	collector._on_web_consent_changed(["invalid"])
-	check(collector._consent == "anonymous" and collector._run_id == synced_run, "Invalid browser consent is ignored")
+	check(collector._consent == "required" and collector._run_id == synced_run, "Invalid browser mode ignored")
 	collector._queue.clear()
 	check(collector.commerce_event("shop_view", "cozy_expedition"), "Shop view reports accepted collection")
 	check(collector.commerce_event("purchase_verification_pending", "cozy_expedition"), "Verification uncertainty has separate event")
 	check(collector._queue[1].payload.event == "purchase_verification_pending", "Verification uncertainty never reports payment failure")
-	collector.set_consent("off")
-	check(not collector.commerce_event("shop_view", "cozy_expedition"), "Off shop view cannot poison dedup cache")
-	collector.set_consent("anonymous")
 	collector._queue.clear()
 	collector.menu_ready()
 	check(collector._queue.size() == 1 and collector._queue[0].payload.has("duration_ms"), "Initial native menu readiness carries load duration")
-	collector.set_consent("off")
-	collector.set_consent("anonymous")
-	var resumed_events: Array[String] = []
-	var resumed_menu: Dictionary = {}
-	for entry: Dictionary in collector._queue:
-		resumed_events.append(String(entry.payload.event))
-		if entry.payload.event == "menu_ready":
-			resumed_menu = entry.payload
-	check(not resumed_events.has("load_start"), "Post-ready consent change never invents a native load start")
-	check(not resumed_menu.is_empty() and not resumed_menu.has("duration_ms"), "Post-ready native menu event excludes synthetic load duration")
+	var count_before := collector._queue.size()
+	collector.set_consent("required")
+	check(collector._queue.size() == count_before, "Repeated required policy never invents startup or menu events")
 	var production: Node = load("res://scripts/utilities/telemetry.gd").new()
 	check(production._is_qa(), "Headless QA is excluded")
 	check(not production._native_enabled(), "Native collection is gated")
@@ -171,27 +151,28 @@ func test_native_transport() -> void:
 	check(not probe._native_enabled(), "Desktop cannot impersonate native collector")
 	probe.platform = "android"
 	probe.client_error("scene_load", "timeout", 15000)
-	check(probe.submissions.is_empty() and probe._queue.is_empty(), "Native Off never queues or submits")
+	check(probe.submissions.is_empty() and probe._queue.is_empty(), "Uninitialized native collector never queues or submits")
 	ProjectSettings.set_setting("analytics/native_enabled", false)
-	probe.set_consent("anonymous")
-	check(not probe._can_collect() and probe.submissions.is_empty(), "Disabled Android flag prevents delivery")
+	probe.set_consent("required")
+	check(not probe._can_collect() and probe.submissions.is_empty(), "Disabled Android release flag prevents delivery")
+	probe.free()
 	ProjectSettings.set_setting("analytics/native_enabled", true)
+	probe = NativeProbe.new()
 	probe.qa = true
-	probe.set_consent("off")
-	probe.set_consent("anonymous")
-	check(not probe._can_collect() and probe.submissions.is_empty(), "QA Android prevents delivery")
-	probe.qa = false
-	probe.set_consent("off")
-	probe.set_consent("anonymous")
+	probe.set_consent("required")
+	check(not probe._can_collect() and probe.submissions.is_empty() and probe._install_id.is_empty(), "QA Android prevents delivery and identifier creation")
+	probe.free()
+	probe = NativeProbe.new()
+	probe.set_consent("required")
 	probe.menu_ready()
 	probe.client_error("scene_load", "timeout", 15000)
 	var events: Array[String] = []
-	var anonymous_only := true
+	var required_only := true
 	for entry: Dictionary in probe._queue:
 		events.append(String(entry.payload.event))
-		anonymous_only = anonymous_only and not entry.payload.has("install_id") and entry.payload.platform == "android" and entry.payload.build == GameConfig.BUILD_ID
-	check(events == ["load_start", "session_start", "app_open", "menu_ready", "client_error"], "Native Basic queues real startup/menu/error sequence")
-	check(anonymous_only, "Native Basic carries Android/build and no installation ID")
+		required_only = required_only and entry.payload.consent == "required" and probe._valid_id(str(entry.payload.get("install_id", ""))) and entry.payload.platform == "android" and entry.payload.build == GameConfig.BUILD_ID
+	check(events == ["load_start", "session_start", "app_open", "menu_ready", "client_error"], "Native required policy queues real startup/menu/error sequence")
+	check(required_only, "Native required policy carries Android/build and valid installation ID without consent claim")
 	var diagnostic: Dictionary = probe._queue.back().payload
 	check(diagnostic.code == "scene_load" and diagnostic.reason == "timeout" and diagnostic.duration_ms == 15000, "Native scene timeout carries bounded diagnostic context")
 	check(probe.submissions.size() == 1 and probe._inflight, "Native queue submits one request at a time")
@@ -207,10 +188,23 @@ func test_native_transport() -> void:
 	check(probe._queue.size() == 4 and probe._queue[0].payload.event == "session_start", "HTTP 204 advances native queue")
 	probe._flush()
 	check(probe.submissions.size() == 3 and probe.submissions[2].event == "session_start", "Next native payload submits after success")
+	var stable_id := probe._install_id
+	var stable_session := probe._session_id
 	probe.set_consent("off")
-	check(probe._queue.is_empty() and not probe._inflight and probe._session_id.is_empty(), "Native opt-out clears pending request state and session")
-	probe._completed(HTTPRequest.RESULT_SUCCESS, 204, PackedStringArray(), PackedByteArray())
-	probe._flush()
-	check(probe.submissions.size() == 3, "Late completion after opt-out cannot resume delivery")
+	check(probe._install_id == stable_id and probe._session_id == stable_session, "Legacy Off setter cannot reset required identity/session")
+	var reopened := NativeProbe.new()
+	reopened.set_consent("required")
+	check(reopened._install_id == stable_id, "Required installation identity survives collector restart")
+	reopened.free()
 	probe.free()
 	ProjectSettings.set_setting("analytics/native_enabled", prior_setting if setting_exists else null)
+
+
+func test_policy_migration() -> void:
+	for previous: String in ["unset", "off", "anonymous", "retention", "required"]:
+		var values: Dictionary = {} if previous == "unset" else {"online": {"analytics": previous}}
+		check(SettingsManager.migrate_analytics_policy(values), "Policy migration applies to " + previous)
+		check(values.online.analytics == "required" and values.analytics_policy.version == 2, "Policy version and required state persisted for " + previous)
+		check(values.analytics_policy.previous_choice == previous and values.analytics_policy.policy_source == "publisher_required", "Migration records previous preference without asserting consent for " + previous)
+		check(not SettingsManager.migrate_analytics_policy(values), "Policy migration is idempotent for " + previous)
+	check(SettingsManager.default_settings().online.analytics == "required", "Fresh settings use required publisher policy")

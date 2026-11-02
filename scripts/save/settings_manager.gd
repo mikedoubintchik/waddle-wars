@@ -5,6 +5,7 @@ signal setting_changed(key: String, value: Variant)
 
 const SETTINGS_PATH: String = "user://settings.json"
 const SETTINGS_TMP_PATH: String = "user://settings.json.tmp"
+const ANALYTICS_POLICY_VERSION := 2
 
 const REMAPPABLE_ACTIONS: PackedStringArray = [
 	"steer_left", "steer_right", "jump", "slide", "shove", "use_item", "pause",
@@ -136,7 +137,7 @@ static func default_settings() -> Dictionary:
 		},
 		"online": {
 			"leaderboard_enabled": true,
-			"analytics": "off",  # off | anonymous | retention; explicit choice only
+			"analytics": "required",  # Publisher-required measurement; not player consent
 			"display_name": "",  # optional leaderboard name (server-sanitized)
 		},
 		"controls": {},  # action -> array of serialized input events
@@ -161,6 +162,9 @@ func get_setting(section: String, key: String) -> Variant:
 
 
 func set_setting(section: String, key: String, value: Variant) -> void:
+	if section == "online" and key == "analytics":
+		# This is product policy, not a player-editable preference.
+		value = "required"
 	var explicit_quality := section == "display" and key == "quality_preset"
 	if explicit_quality:
 		# Explicit user choice wins over every session-only adaptation, including
@@ -1131,6 +1135,27 @@ func _load_settings() -> void:
 			# this trade — drop MSAA, keep full resolution, cover the edges
 			# with FXAA — so phones simply start where it would have put them.
 			display["msaa"] = "off"
+
+	if migrate_analytics_policy(settings):
+		_save_settings()
+
+
+## Explicit policy transition. Old preference is local provenance only; it is
+## never sent as consent or used to claim an affirmative player choice.
+static func migrate_analytics_policy(values: Dictionary) -> bool:
+	var online: Dictionary = values.get("online", {})
+	var metadata: Dictionary = values.get("analytics_policy", {})
+	var changed: bool = online.get("analytics", "") != "required" or int(metadata.get("version", 0)) != ANALYTICS_POLICY_VERSION
+	if not changed:
+		return false
+	if int(metadata.get("version", 0)) < ANALYTICS_POLICY_VERSION:
+		metadata["previous_choice"] = str(online.get("analytics", "unset"))
+		metadata["version"] = ANALYTICS_POLICY_VERSION
+		metadata["policy_source"] = "publisher_required"
+	online["analytics"] = "required"
+	values["online"] = online
+	values["analytics_policy"] = metadata
+	return true
 
 
 func _save_settings() -> void:

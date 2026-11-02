@@ -1,8 +1,11 @@
 // Privacy-bounded first-party analytics. No raw URLs, IP addresses, account IDs,
 // receipt bodies, or arbitrary properties enter storage.
-const EVENTS = new Set(['load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
+const EVENTS = new Set(['website_visit', 'load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
+// The legacy wire key is named consent. 'required' denotes publisher policy,
+// not a player permission grant; older consented client modes remain supported.
 const ENUMS = {
-  platform: ['web', 'ios', 'android'], environment: ['production', 'qa'], consent: ['anonymous', 'retention'],
+  surface: ['website', 'web_app', 'ios', 'android'],
+  platform: ['web', 'ios', 'android'], environment: ['production', 'qa'], consent: ['anonymous', 'retention', 'required'],
   mode: ['runner', 'race', 'quick_race', 'grand_prix', 'time_trial', 'tutorial', 'endless', 'unknown'],
   medium: ['organic', 'social', 'email', 'referral', 'cpc', 'other'],
   source: ['direct', 'google', 'bing', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'email', 'other'],
@@ -15,7 +18,7 @@ const ID = /^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]
 const validId = value => typeof value === 'string' && ID.test(value);
 const TOKEN = /^[a-zA-Z0-9._-]{1,64}$/;
 const ORIGINS = new Set(['https://waddlewars.io', 'https://play.waddlewars.io', 'https://waddlewars.ninjaconsulting.ai']);
-const OPTIONAL = ['install_id', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product'];
+const OPTIONAL = ['surface', 'install_id', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product'];
 const REQUIRED = ['v', 'event', 'event_id', 'session_id', 'consent', 'platform', 'build', 'environment'];
 const KEYS = new Set([...REQUIRED, ...OPTIONAL]);
 const registry = (value) => new Set(String(value || '').split(',').map(x => x.trim()).filter(Boolean));
@@ -24,7 +27,10 @@ export function validateEvent(body, env = {}) {
   if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(k => !KEYS.has(k)) || REQUIRED.some(k => body[k] === undefined)) return false;
   if (body.v !== 1 || !EVENTS.has(body.event) || !validId(body.event_id) || !validId(body.session_id) || typeof body.build !== 'string' || !TOKEN.test(body.build)) return false;
   for (const [key, values] of Object.entries(ENUMS)) if (body[key] !== undefined && !values.includes(body[key])) return false;
-  if (body.consent === 'retention' ? !validId(body.install_id) : body.install_id !== undefined) return false;
+  if (body.surface !== undefined && (body.platform === 'web'
+      ? !['website', 'web_app'].includes(body.surface) : body.surface !== body.platform)) return false;
+  if (body.event === 'website_visit' && body.surface !== 'website') return false;
+  if (['retention', 'required'].includes(body.consent) ? !validId(body.install_id) : body.install_id !== undefined) return false;
   if (body.run_id !== undefined && !validId(body.run_id)) return false;
   for (const key of ['campaign', 'product']) if (body[key] !== undefined && (typeof body[key] !== 'string' || !TOKEN.test(body[key]) || !registry(env[key === 'campaign' ? 'ANALYTICS_CAMPAIGNS' : 'ANALYTICS_PRODUCTS']).has(body[key]))) return false;
   for (const [key, max] of [['duration_ms', 86400000], ['distance', 1000000000], ['score', 1000000000], ['fish', 1000000000]]) {
@@ -61,7 +67,7 @@ async function boundedBody(request) {
   return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 }
 
-const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product'];
+const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'surface'];
 export async function handleAnalytics(request, env) {
   const origin = request.headers.get('Origin');
   if (origin && !ORIGINS.has(origin)) return response(403);
@@ -80,17 +86,23 @@ export async function handleAnalytics(request, env) {
     body = JSON.parse(text);
   } catch (error) { return response(error instanceof RangeError ? 413 : 400, origin); }
   if (!validateEvent(body, env)) return response(400, origin);
-  // QA is deliberately not persisted, even with retention consent.
+  // QA is deliberately not persisted in any measurement mode.
   if (body.environment === 'qa') return response(204, origin);
-  const row = { ...body, received_at: new Date().toISOString() };
+  // Old native clients identify their surface through platform. Old web clients
+  // may represent either website or game: leave that history explicitly unknown.
+  const row = { ...body, surface: body.surface ?? (body.platform === 'web' ? null : body.platform), received_at: new Date().toISOString() };
   try {
     const insert = env.ANALYTICS_DB.prepare(`INSERT OR IGNORE INTO analytics_events (${EVENT_COLUMNS.join(',')}) VALUES (${EVENT_COLUMNS.map(() => '?').join(',')})`).bind(...EVENT_COLUMNS.map(k => row[k] ?? null));
-    if (body.consent === 'retention') {
+    if (['retention', 'required'].includes(body.consent)) {
       // Use persisted event time so retries never move cohort/activity dates.
       const cohort = env.ANALYTICS_DB.prepare(`INSERT INTO analytics_installations (platform,install_id,first_seen,last_seen)
-        SELECT platform,install_id,received_at,received_at FROM analytics_events WHERE event_id = ? AND consent = 'retention'
+        SELECT platform,install_id,received_at,received_at FROM analytics_events WHERE event_id = ? AND consent IN ('retention','required')
         ON CONFLICT(platform,install_id) DO UPDATE SET last_seen = MAX(last_seen,excluded.last_seen)`).bind(body.event_id);
-      await env.ANALYTICS_DB.batch([insert, cohort]);
+      const surfaceCohort = env.ANALYTICS_DB.prepare(`INSERT INTO analytics_surface_installations (surface,install_id,first_seen,last_seen)
+        SELECT surface,install_id,received_at,received_at FROM analytics_events
+        WHERE event_id = ? AND consent IN ('retention','required') AND surface IS NOT NULL
+        ON CONFLICT(surface,install_id) DO UPDATE SET last_seen = MAX(last_seen,excluded.last_seen)`).bind(body.event_id);
+      await env.ANALYTICS_DB.batch([insert, cohort, surfaceCohort]);
     } else await insert.run();
   } catch { return response(503, origin); }
   return response(204, origin);
@@ -137,6 +149,7 @@ export async function purgeExpiredAnalytics(env) {
   await env.ANALYTICS_DB.batch([
     env.ANALYTICS_DB.prepare("DELETE FROM analytics_events WHERE received_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-35 days')"),
     env.ANALYTICS_DB.prepare("DELETE FROM analytics_installations WHERE last_seen < strftime('%Y-%m-%dT%H:%M:%fZ','now','-90 days')"),
+    env.ANALYTICS_DB.prepare("DELETE FROM analytics_surface_installations WHERE last_seen < strftime('%Y-%m-%dT%H:%M:%fZ','now','-90 days')"),
     env.ANALYTICS_DB.prepare("DELETE FROM analytics_commerce WHERE received_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-400 days')"),
   ]);
 }

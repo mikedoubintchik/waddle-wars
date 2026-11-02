@@ -118,16 +118,10 @@
     </section>
   </main>
   <section class="shell analytics-choice" aria-labelledby="analytics-heading">
-    <div><h2 id="analytics-heading">Your analytics choice</h2><p>Optional counters help us learn which links people use. No account details or persistent player identifier are sent. Game analytics has a separate choice. <a href="/oauth-privacy.html">Privacy details</a></p></div>
-    <label for="analytics-choice">Website analytics<select id="analytics-choice"><option value="off">Off</option><option value="anonymous">Anonymous counters</option></select></label>
+    <div><h2 id="analytics-heading">Website analytics</h2><p>Waddle Wars measures visits, gameplay and errors automatically. A random browser identifier recognizes repeat visits; no account details are attached. There is no analytics switch. <a href="/oauth-privacy.html">Privacy details and requests</a></p></div>
   </section>
   <footer class="shell"><span>© 2026 Ninja Consulting LLC</span><nav aria-label="Legal and support"><a href="#feedback">Feedback</a><a href="/oauth-privacy.html">Browser privacy</a><a href="/native/privacy.html">Mobile privacy</a><a href="/native/support.html">Support</a><a href="/native/delete-data.html">Data requests</a><a href="https://accounts.waddlewars.io/sign-in">Account</a></nav></footer>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const choice = document.querySelector('#analytics-choice');
-      choice.value = window.WaddleAnalytics.getContext().consent === 'anonymous' ? 'anonymous' : 'off';
-      choice.addEventListener('change', () => window.WaddleAnalytics.setConsent(choice.value));
-    });
     const feedbackForm = document.querySelector('#feedback-form');
     const feedbackStatus = document.querySelector('#feedback-status');
     feedbackForm.addEventListener('submit', async (event) => {

@@ -1,5 +1,6 @@
 extends Node
-## Bounded, opt-in product analytics. Never sends account IDs, names or receipts.
+## Bounded publisher-required product analytics. No account IDs, names or receipts.
+## The legacy wire key "consent" carries "required", not asserted player consent.
 ## Web delivery is shared with the loader; native delivery remains release-gated.
 signal consent_changed(value: String)
 
@@ -10,7 +11,7 @@ const MAX_ATTEMPTS := 5
 const MODES := ["runner", "race", "quick_race", "grand_prix", "time_trial", "tutorial", "endless", "unknown"]
 const REASONS := ["completed", "death", "quit", "restart", "background", "timeout", "unknown"]
 
-var _consent := "off"
+var _consent := ""
 var _consent_initialized := false
 var _web_consent_callback: JavaScriptObject
 var _web_consent_bridge: JavaScriptObject
@@ -47,7 +48,7 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.WaddleAnalytics && window.WaddleAnalytics.setBuild(%s);" % JSON.stringify(GameConfig.BUILD_ID))
 		var browser_consent: Variant = JavaScriptBridge.eval("window.WaddleAnalytics ? window.WaddleAnalytics.getContext().consent : null")
-		if browser_consent is String and browser_consent in ["off", "anonymous", "retention"]:
+		if browser_consent is String and browser_consent == "required":
 			SettingsManager.set_setting("online", "analytics", browser_consent)
 	SettingsManager.setting_changed.connect(_setting_changed)
 	set_consent(String(SettingsManager.get_setting("online", "analytics")))
@@ -70,7 +71,7 @@ func _on_web_consent_changed(arguments: Array) -> void:
 
 
 func _apply_browser_consent(value: String) -> void:
-	if value not in ["off", "anonymous", "retention"]:
+	if value != "required":
 		return
 	if _settings_consent() != value:
 		_write_settings_consent(value)
@@ -89,8 +90,7 @@ func _write_settings_consent(value: String) -> void:
 
 
 func set_consent(value: String) -> void:
-	if value not in ["off", "anonymous", "retention"]:
-		value = "off"
+	value = "required"  # Policy, never an inferred player permission.
 	if value == _consent and _consent_initialized:
 		return
 	_consent_initialized = true
@@ -100,14 +100,12 @@ func set_consent(value: String) -> void:
 		_request.cancel_request()
 	_inflight = false
 	_session_id = ""
-	# Consent changes censor any active run. Never send its old start or attach
-	# a later end to a different consent/session identity. The next run starts fresh.
+	# Policy initialization clears any active run. Never send its old start or attach
+	# a later end to a different policy/session identity. The next run starts fresh.
 	_run_id = ""
 	_runs = 0
 	_install_id = ""
-	if value != "retention":
-		_forget_install_id()
-	elif not _is_qa() and not OS.has_feature("web") and _native_enabled():
+	if not _is_qa() and not OS.has_feature("web") and _native_enabled():
 		_install_id = FileAccess.get_file_as_string(ID_PATH).strip_edges() if FileAccess.file_exists(ID_PATH) else ""
 		if not _valid_id(_install_id):
 			_install_id = _new_id()
@@ -116,10 +114,9 @@ func set_consent(value: String) -> void:
 				file.store_string(_install_id)
 	if OS.has_feature("web") and not _is_qa():
 		JavaScriptBridge.eval("window.WaddleAnalytics && window.WaddleAnalytics.setConsent(%s);" % JSON.stringify(value))
-	if value != "off":
-		_start_session()
-		if _menu_seen:
-			_emit_menu_ready()
+	_start_session()
+	if _menu_seen:
+		_emit_menu_ready()
 	consent_changed.emit(value)
 
 
@@ -202,7 +199,7 @@ func commerce_event(event: String, product: String) -> bool:
 
 
 func _can_collect() -> bool:
-	return _consent != "off" and not _is_qa() and (OS.has_feature("web") or _native_enabled())
+	return _consent == "required" and not _is_qa() and (OS.has_feature("web") or _native_enabled())
 
 
 func _native_enabled() -> bool:
@@ -238,7 +235,7 @@ func _record(event: String, fields: Dictionary = {}) -> bool:
 	var payload := {"v": 1, "event": event, "event_id": _new_id(), "session_id": _session_id,
 		"consent": _consent, "platform": _platform_name(),
 		"build": GameConfig.BUILD_ID, "environment": "production"}
-	if _consent == "retention":
+	if _consent == "required":
 		payload["install_id"] = _install_id
 	payload.merge(fields)
 	_queue.append({"payload": payload, "attempts": 0})

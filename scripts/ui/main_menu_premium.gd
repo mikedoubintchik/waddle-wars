@@ -1380,7 +1380,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 	var privacy := _account_button("PRIVACY POLICY", false, 34, 108 if portrait else 96)
 	privacy.name = "AccountPrivacyPolicy"
 	_account_action_icon(privacy, "privacy")
-	privacy.pressed.connect(func() -> void: OS.shell_open(GameConfig.NATIVE_PRIVACY_URL))
+	privacy.pressed.connect(func() -> void: OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)))
 	privacy_rows.add_child(privacy)
 	var deletion := AccountDeletionPanel.new()
 	deletion.name = "AccountPrivacyDeletion"

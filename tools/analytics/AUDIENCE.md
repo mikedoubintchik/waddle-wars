@@ -5,8 +5,10 @@ read-only D1 queries. No player/session/installation identifiers leave D1.
 The clock is an exact elapsed 24-hour interval, start inclusive/end exclusive,
 with America/New_York display timestamps. DST days still use 24 elapsed hours.
 
-Current identity contract is an opt-in installation/browser identifier, not a
-person/account. Anonymous events cannot establish new or unique users.
+Identity is a random installation/browser identifier, not a person/account.
+Legacy builds use opt-in identity; the prepared required-policy update records
+`required` mode explicitly and does not claim player consent. Production status
+must come from the release receipt, not the presence of this code. Anonymous events cannot establish new or unique users.
 Never combine platform counts into a deduplicated people total.
 
 Legacy homepage emits CTA events without a visit/surface discriminator. Only
@@ -35,4 +37,4 @@ failed before integration and pass now; the actual0002 SQL is used in fixtures.
 
 ## Parked schema compatibility
 
-`fixtures/analytics_surface_v2.sql` is a synthetic test fixture for the read-only audience reader. It is not a deployable migration. Production surface collection and its migration remain on `codex/parked-analytics-20261030`; legacy schema detection remains supported.
+`fixtures/analytics_surface_v2.sql` is a synthetic test fixture for the read-only audience reader. It is not a deployable migration. Surface migrations are integrated locally for the November2 release; deployment remains separately verified. Migration0003 preserves legacy rows while allowing explicit required-policy events. Legacy schema detection remains supported.

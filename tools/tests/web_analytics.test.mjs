@@ -16,24 +16,6 @@ function harness({href='https://play.waddlewars.io/',saved={'ww.analytics.consen
   return {api:window.WaddleAnalytics,storage,sent,listeners,documentListeners,timers};
 }
 const drain=()=>new Promise(resolve=>setImmediate(resolve));
-test('explicit Off sends nothing and creates no persistent identifier',async()=>{
-  const h=harness();h.api.track('app_open');h.listeners.error();await drain();
-  assert.equal(h.sent.length,0);assert.equal(h.storage.size,1);assert.equal(h.api.getContext().consent,'off');
-});
-test('anonymous opt-in emits load and menu with shared session and no installation ID',async()=>{
-  const h=harness();h.api.setBuild('release-123');h.api.setConsent('anonymous');h.api.track('menu_ready');await drain();
-  assert.deepEqual(h.sent.map(x=>x.payload.event),['load_start','session_start','app_open','menu_ready']);
-  assert.equal(h.sent[0].payload.session_id,h.sent[1].payload.session_id);
-  assert.equal(h.sent[3].payload.duration_ms,0);assert.equal(h.sent[0].payload.build,'release-123');
-  assert.ok(h.sent.every(x=>!('install_id' in x.payload)));assert.ok(!h.storage.has('ww.analytics.install.v1'));
-});
-test('retention install ID persists only after opt-in; withdrawal deletes it',async()=>{
-  const h=harness();h.api.setConsent('retention');await drain();
-  const installation=h.api.getContext().install_id;assert.ok(installation);
-  assert.equal(h.storage.get('ww.analytics.install.v1'),installation);
-  h.api.setConsent('off');h.api.track('app_open');await drain();
-  assert.ok(!h.storage.has('ww.analytics.install.v1'));assert.equal(h.sent.length,3);
-});
 test('QA, local, release checks and automation excluded despite prior consent',()=>{
   for(const href of ['http://localhost:8080/','https://play.waddlewars.io/?qa=0','https://play.waddlewars.io/?release_check=abc','https://play.waddlewars.io/?capture=1']){
     const h=harness({href,saved:{'ww.analytics.consent.v1':'retention'}});
@@ -56,10 +38,6 @@ test('transient retries retain event ID, stop after bounded attempts',async()=>{
   const h=harness({fetcher:()=>Promise.reject(new Error('offline'))});h.api.setConsent('anonymous');await drain();
   h.timers.shift()();await drain();h.timers.shift()();await drain();
   assert.equal(h.sent.length,4);assert.equal(new Set(h.sent.slice(0,3).map(x=>x.payload.event_id)).size,1);h.api.setConsent('off');
-});
-test('withdrawal clears pending retry and future events',async()=>{
-  const h=harness({fetcher:()=>Promise.reject(new Error('offline'))});h.api.setConsent('retention');await drain();
-  h.api.setConsent('off');h.timers.shift()();await drain();assert.equal(h.sent.length,1);
 });
 test('CTA binding emits fixed destination and only sanitized campaign forwarding',async()=>{
   const h=harness({href:'https://waddlewars.io/?utm_source=reddit&utm_medium=social&utm_campaign=launch',config:{campaigns:['launch']}});h.api.setConsent('anonymous');
@@ -93,20 +71,14 @@ test('web owns exactly one app/session start; pagehide closes once',async()=>{
 });
 test('homepage emits no game app/session/load counters',async()=>{
   const h=harness({config:{surface:'homepage'}});h.api.setConsent('anonymous');h.listeners.pagehide();h.listeners.error();await drain();
-  assert.equal(h.sent.length,0);
+  assert.deepEqual(h.sent.map(x=>x.payload.event),['website_visit']);
+  assert.equal(h.sent[0].payload.surface,'website');
 });
 test('browser payloads satisfy actual backend schema',async()=>{
   const {validateEvent}=await import('../../web-host/src/analytics.js');
   const h=harness({href:'https://play.waddlewars.io/?utm_source=reddit&utm_medium=social&utm_campaign=launch',config:{campaigns:['launch']}});
   h.api.setConsent('retention');h.api.track('menu_ready');h.listeners.error();h.listeners.pagehide();await drain();
   for(const {payload} of h.sent) assert.ok(validateEvent(payload,{ANALYTICS_CAMPAIGNS:'launch'}),JSON.stringify(payload));
-});
-test('new visitor receives only ephemeral basic analytics by default',async()=>{
-  const h=harness({saved:{}});await drain();
-  assert.equal(h.api.getContext().consent,'anonymous');
-  assert.deepEqual(h.sent.map(x=>x.payload.event),['load_start','session_start','app_open']);
-  assert.ok(h.sent.every(x=>!('install_id' in x.payload)));
-  assert.ok(!h.storage.has('ww.analytics.install.v1'));
 });
 test('BFCache preserves session and in-progress run pairing',async()=>{
   const h=harness();h.api.setConsent('anonymous');const id=h.api.getContext().session_id;
@@ -133,22 +105,11 @@ test('homepage has actual App Store and CTA bindings, no old duplicate sender',(
   const home=fs.readFileSync(new URL('../../web/oauth-home.html',import.meta.url),'utf8');
   assert.ok(home.includes('id6818416048'));assert.ok(!home.includes('App Store coming soon'));
   assert.ok(home.includes('data-analytics-destination="app_store"'));
-  assert.ok(home.includes('id="analytics-choice"'));
+  assert.ok(!home.includes('id="analytics-choice"'));assert.ok(home.includes('There is no analytics switch.'));
   assert.ok(home.includes('src="/analytics.js"'));
   assert.ok(!home.includes("sendBeacon('/api/analytics'"));assert.ok(!home.includes('data-cta='));
 });
-test('cross-tab Off stops tracking and notifies game once after reset, without recursion',async()=>{
-  const h=harness();h.api.setConsent('retention');await drain();const previous=h.api.getContext().session_id;const changes=[];
-  h.api.onConsentChange(value=>{changes.push({value,context:h.api.getContext()});h.api.setConsent(value);});
-  h.listeners.storage({key:'ww.analytics.consent.v1',newValue:'off'});
-  h.listeners.storage({key:'ww.analytics.consent.v1',newValue:'off'});
-  const count=h.sent.length;h.api.track('app_open');await drain();
-  assert.equal(h.sent.length,count);assert.equal(changes.length,1);assert.equal(changes[0].context.consent,'off');
-  assert.ok(!h.storage.has('ww.analytics.install.v1'));
-  h.listeners.storage({key:'ww.analytics.consent.v1',newValue:'anonymous'});await drain();
-  assert.equal(changes.length,2);assert.notEqual(changes[1].context.session_id,previous);
-});
-test('consent change can mark current menu without inventing another load-duration sample',async()=>{
+test('repeated menu notification does not invent another load-duration sample',async()=>{
   const h=harness();h.api.setConsent('anonymous');h.api.track('menu_ready');await drain();
   h.api.setConsent('retention');h.api.track('menu_ready');await drain();
   const menus=h.sent.filter(x=>x.payload.event==='menu_ready');assert.equal(menus.length,2);
@@ -164,4 +125,56 @@ test('pending purchase verification passes bounded backend contract without clai
   assert.ok(!h.sent.some(x=>['purchase_verified','purchase_failure'].includes(x.payload.event)));
   assert.equal(validateEvent({...payload,product:undefined},{ANALYTICS_PRODUCTS:'founder'}),false);
   assert.equal(validateEvent({...payload,code:'cancelled'},{ANALYTICS_PRODUCTS:'founder'}),false);
+});
+
+test('all browser payloads label their actual surface and cannot accept caller overrides',async()=>{
+  for (const [surface,config,href] of [['website',{surface:'homepage'},'https://waddlewars.io/'],['web_app',{},'https://play.waddlewars.io/']]) {
+    const h=harness({href,config});h.api.setConsent('anonymous');h.api.track('cta_click',{surface:'ios',destination:'play_browser',placement:'hero'});await drain();
+    assert.ok(h.sent.length>0);assert.ok(h.sent.every(x=>x.payload.surface===surface));
+  }
+});
+test('homepage visit and CTA satisfy required backend schema after legacy preferences',async()=>{
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
+  for(const consent of ['anonymous','retention']) {
+    const h=harness({href:'https://waddlewars.io/',config:{surface:'homepage'},saved:{'ww.analytics.consent.v1':consent}});
+    h.api.track('cta_click',{destination:'play_browser',placement:'hero'});await drain();
+    assert.deepEqual(h.sent.map(x=>x.payload.event),['website_visit','cta_click']);
+    for(const {payload} of h.sent) assert.ok(validateEvent(payload),JSON.stringify(payload));
+  }
+});
+
+
+test('required policy migrates every legacy preference without fabricating opt-in',async()=>{
+  for(const prior of [undefined,'off','anonymous','retention']) {
+    const saved=prior?{'ww.analytics.consent.v1':prior}:{};
+    const h=harness({saved});await drain();
+    assert.equal(h.api.getContext().consent,'required');
+    assert.deepEqual(h.sent.map(x=>x.payload.event),['load_start','session_start','app_open']);
+    assert.ok(h.sent.every(x=>x.payload.consent==='required'&&x.payload.install_id));
+    assert.equal(h.storage.get('ww.analytics.consent.v1'),prior);
+    assert.equal(h.storage.get('ww.analytics.policy.v2'),'required-v2');
+    assert.equal(h.api.setConsent('off'),false);
+    assert.equal(h.api.getContext().consent,'required');
+  }
+});
+test('required installation persists across visits and rejects corrupt saved identifiers',async()=>{
+  const identity='11111111-1111-4111-8111-111111111111';
+  const h=harness({saved:{'ww.analytics.install.v1':identity}});await drain();
+  assert.ok(h.sent.every(x=>x.payload.install_id===identity));
+  const bad=harness({saved:{'ww.analytics.install.v1':'private@example.com'}});await drain();
+  assert.ok(bad.sent.every(x=>x.payload.install_id!=='private@example.com'));
+  assert.ok(!JSON.stringify(bad.sent).includes('private@example.com'));
+});
+test('homepage required visit is distinct, idempotent and includes stable identity',async()=>{
+  const h=harness({href:'https://waddlewars.io/',config:{surface:'homepage'}});await drain();
+  assert.deepEqual(h.sent.map(x=>x.payload.event),['website_visit']);
+  assert.equal(h.sent[0].payload.consent,'required');assert.ok(h.sent[0].payload.install_id);
+  h.api.setConsent('required');h.listeners.pageshow();await drain();assert.equal(h.sent.length,1);
+});
+test('required policy still excludes QA without writing policy or identity',async()=>{
+  for(const href of ['http://localhost:8080/','https://waddlewars.io/?qa=1','https://waddlewars.io/?release_check=x']) {
+    const h=harness({href,config:{surface:'homepage'}});h.api.track('website_visit');await drain();
+    assert.equal(h.sent.length,0);assert.ok(!h.storage.has('ww.analytics.install.v1'));
+    assert.ok(!h.storage.has('ww.analytics.policy.v2'));
+  }
 });
