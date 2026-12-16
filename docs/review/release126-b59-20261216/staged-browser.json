@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "web-20261216-f9f81748978a",
+  "version": "1.2.6",
+  "accepted": true,
+  "staged_url": "https://play.waddlewars.io/releases/web-20261216-f9f81748978a/index.html?sound=off",
+  "expected_root_sha256": "8418d1d7bd3b2a14359ebe43565922587a17e38a267237cebf13eecc6423e77d",
+  "verified_utc": "2026-12-16T22:50:30+00:00",
+  "browser": "Google Chrome Beta via chrome-devtools MCP (isolatedContext=ww-stage-qa, closed after verification)",
+  "checks": {
+    "desktop_1440x900_cold": {
+      "canvas_backing": [1440, 900],
+      "http_failures": 0,
+      "console_errors": 0,
+      "navigation_verified": "Home -> Base Camp menu opened cleanly"
+    },
+    "desktop_1440x900_warm_reload": {
+      "canvas_backing": [1440, 900],
+      "console_errors": 0
+    },
+    "phone_390x844_touch_reload": {
+      "canvas_backing": [760, 1645],
+      "max_touch_points": 1,
+      "console_errors": 0,
+      "gameplay_verified": "WADDLE RUN booted to live 3D runner scene (102 m, Score 327)"
+    }
+  }
+}

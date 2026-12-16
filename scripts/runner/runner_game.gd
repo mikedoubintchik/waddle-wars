@@ -1394,6 +1394,14 @@ func _schedule_review_request(summary: Dictionary) -> void:
 					StreakReminderPrompt.open_nudge(self, summary))
 
 
+func _dismiss_post_run_modals() -> void:
+	for modal_name: String in ["NewsletterNudgeModal", "StreakReminderPromptLayer"]:
+		var modal := get_node_or_null(modal_name)
+		if modal != null and is_instance_valid(modal):
+			remove_child(modal)
+			modal.queue_free()
+
+
 ## Restarts in place — no scene reload, so a retry is instant even on the web
 ## build where a fresh scene would pay the whole build and shader cost again.
 func restart() -> void:
@@ -1413,6 +1421,7 @@ func restart() -> void:
 	if hud != null:
 		hud.set_pause_available(false)
 		hud.hide_game_over()
+	_dismiss_post_run_modals()
 	_dead = false
 	_daily_completed = false
 	_catch_elapsed = 0.0

@@ -104,6 +104,10 @@ func _ready() -> void:
 		return
 	_enabled = true
 	_status = "idle"
+	if bool(ProjectSettings.get_setting("application/config/use_custom_user_dir", false)) \
+			and String(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("waddle-chrome-reference-"):
+		SettingsManager.set_setting("online", "newsletter_status", "dismissed")
+		SettingsManager.set_setting("notifications", "streak_prompt_status", "dismissed")
 	var device: Variant = JavaScriptBridge.eval("new URLSearchParams(location.search).get('qa_device') || ''", true)
 	if device is String and _set_simulated_device(device):
 		get_viewport().size_changed.connect(_apply_simulated_safe_area)
@@ -673,6 +677,10 @@ func _route_to(name: String, ticket: int) -> void:
 
 func _restart_runner_for_stage(game: RunnerGame, name: String) -> void:
 	game.set_process(true)
+	if bool(ProjectSettings.get_setting("application/config/use_custom_user_dir", false)) \
+			and String(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("waddle-chrome-reference-"):
+		SettingsManager.set_setting("online", "newsletter_status", "dismissed")
+		SettingsManager.set_setting("notifications", "streak_prompt_status", "dismissed")
 	var restart_needed := _restored_runner_restart_pending
 	if name in ONE_MORE_RUNNER_STAGES:
 		game.daily_context = Game.runner_daily_context.duplicate(true)
@@ -1079,11 +1087,15 @@ func _stage_ice(game: RunnerGame, deadline: int, ticket: int, close: bool = fals
 			return
 		game.player.invulnerable_for = 1.0
 		for chunk: RunnerTrack.RunnerChunk in game.track._chunks:
+			var blocks_mm := chunk.get_node_or_null("ObstacleBlocks") as MultiMeshInstance3D
+			var batch_ice := blocks_mm != null and bool(blocks_mm.get_meta("reference_ice_block", false))
 			for node: Node in chunk.get_children():
 				if not node is Area3D: continue
 				var ahead := game.player.global_position.z - (node as Node3D).global_position.z
 				if ahead < (5.5 if close else 8.0) or ahead > (7.5 if close else 12.0): continue
 				if close and int(node.get_meta("lane", -1)) != 1: continue
+				if batch_ice and String(node.get_meta("kind", "")) == "block":
+					found = true
 				for child: Node in node.get_children():
 					if child is MeshInstance3D and bool(child.get_meta("reference_ice_block", false)):
 						found = true
@@ -1114,6 +1126,7 @@ func _ice_snapshot(game: RunnerGame) -> Dictionary:
 	if game.track == null or game.player == null:
 		return {"nearby_hazards": hazards, "sea_instances": 0, "sea_triangles_per_instance": 0}
 	for chunk: RunnerTrack.RunnerChunk in game.track._chunks:
+		var blocks_mm := chunk.get_node_or_null("ObstacleBlocks") as MultiMeshInstance3D
 		for node: Node in chunk.get_children():
 			if node is MultiMeshInstance3D and bool(node.get_meta("reference_ice_derivative", false)):
 				sea_instances += node.multimesh.instance_count
@@ -1127,22 +1140,25 @@ func _ice_snapshot(game: RunnerGame) -> Dictionary:
 				if child is MeshInstance3D and not (node is RunnerTrack.RunnerMover): mesh_node = child
 				if node is RunnerTrack.RunnerMover: mesh_node = node.body as MeshInstance3D
 				if child is CollisionShape3D: collider = child
-			if mesh_node == null or collider == null or not collider.shape is BoxShape3D: continue
-			var bounds := mesh_node.transform * mesh_node.mesh.get_aabb()
+			if collider == null or not collider.shape is BoxShape3D: continue
+			var batched_block := mesh_node == null and String(node.get_meta("kind", "")) == "block" \
+				and blocks_mm != null and blocks_mm.multimesh != null and blocks_mm.multimesh.mesh != null
+			if mesh_node == null and not batched_block: continue
+			var bounds: AABB = blocks_mm.multimesh.mesh.get_aabb() if batched_block else mesh_node.transform * mesh_node.mesh.get_aabb()
 			var size := (collider.shape as BoxShape3D).size
 			var position := (node as Node3D).global_position
 			var velocity_x := 0.0
 			if node is RunnerTrack.RunnerMover:
 				velocity_x = cos(node.phase + node._time * node.omega) * node.sweep * node.omega
 			hazards.append({"kind": String(node.get_meta("kind", "")),
-				"ice_block": bool(mesh_node.get_meta("reference_ice_block", false)),
+				"ice_block": bool(blocks_mm.get_meta("reference_ice_block", false)) if batched_block else bool(mesh_node.get_meta("reference_ice_block", false)),
 				"lane": int(node.get_meta("lane", -1)), "ahead_m": ahead,
 				"position": [position.x, position.y, position.z],
 				"collider_size": [size.x, size.y, size.z],
-				"velocity_x": velocity_x, "atlas_uv_scale_x": (mesh_node.material_override as StandardMaterial3D).uv1_scale.x if node is RunnerTrack.RunnerMover else 0.0,
+				"velocity_x": velocity_x, "atlas_uv_scale_x": (mesh_node.material_override as StandardMaterial3D).uv1_scale.x if (node is RunnerTrack.RunnerMover and mesh_node != null) else 0.0,
 				"visual_bounds": [bounds.position.x, bounds.position.y, bounds.position.z,
 					bounds.size.x, bounds.size.y, bounds.size.z],
-				"triangles": mesh_node.mesh.get_faces().size() / 3})
+				"triangles": blocks_mm.multimesh.mesh.get_faces().size() / 3 if batched_block else mesh_node.mesh.get_faces().size() / 3})
 	return {"nearby_hazards": hazards, "sea_instances": sea_instances,
 		"sea_triangles_per_instance": sea_triangles}
 
