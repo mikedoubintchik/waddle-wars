@@ -1,0 +1,12 @@
+{
+  "submitted": true,
+  "review_id": "e6299f97-2587-48c7-9597-55e2b6dbd29b",
+  "version_id": "9910f0fe-d290-4f9a-ba33-f255f6f426a2",
+  "version": "1.2.6",
+  "build": 59,
+  "state": "WAITING_FOR_REVIEW",
+  "version_state": "WAITING_FOR_REVIEW",
+  "release_type": "AFTER_APPROVAL",
+  "sha256": "638159c19021375226a0caa4baa6770fc5fc009cdd201da22602bc8db5e2b3cd",
+  "checked_utc": "2026-12-16T23:19:44.879020+00:00"
+}

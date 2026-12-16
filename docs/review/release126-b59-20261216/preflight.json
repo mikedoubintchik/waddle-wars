@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-12-16T21:38:17.485156+00:00",
+  "version": "1.2.6",
+  "build": 59,
+  "source_sha256": "f885debc1ba023ed1fb67cf0d5c42653832dd8929dc2b3c7a067cbfe9673b5df",
+  "runtime_file_count": 2042,
+  "ios_signing": {
+    "state": "ios_private_key_access_verified",
+    "identity_sha1": "FDD4551BC510B9A31794CDA660864E324B883712",
+    "compile_exit": 0,
+    "codesign_exit": 0,
+    "verify_exit": 0,
+    "ready_for_codesign": true
+  },
+  "android_signing": {
+    "keychain_status": 0,
+    "ready_for_password_read": true,
+    "state": "android_password_access_verified"
+  },
+  "apple_build_absent": true,
+  "apple_version_exists": false,
+  "play_build_absent": true
+}

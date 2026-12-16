@@ -1,0 +1,32 @@
+{
+  "result": {
+    "id": "17797124580583630647",
+    "expiryTimeSeconds": "1797470070"
+  },
+  "live_releases": [
+    {
+      "releaseName": "1.2.6 (59)",
+      "activeArtifacts": [
+        {
+          "versionCode": 59
+        }
+      ],
+      "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_NOT_SENT_FOR_REVIEW",
+      "track": "production"
+    },
+    {
+      "releaseName": "1.2.5 (58)",
+      "activeArtifacts": [
+        {
+          "versionCode": 58
+        }
+      ],
+      "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "track": "production"
+    }
+  ],
+  "version": "1.2.6",
+  "build": 59,
+  "sha256": "f4811a8a18bb32f3e7b2287feadb0c0cb0b3788ad9a6718a9576c78a3f6c9b4d",
+  "submitted_utc": "2026-12-16T23:16:16.209858+00:00"
+}

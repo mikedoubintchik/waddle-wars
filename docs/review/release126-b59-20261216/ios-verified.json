@@ -1,0 +1,29 @@
+{
+  "status": "signed_locally_verified",
+  "platform": "ios",
+  "version": "1.2.6",
+  "build": 59,
+  "source_sha256": "b05a5f857dab793e57e91bb9550775482a48b33b1274003b649a951e77e66a1e",
+  "runtime_files": 2042,
+  "artifact": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release126-production-b59/archive/ipa-export/waddlewars.ipa",
+  "bytes": 443366660,
+  "sha256": "638159c19021375226a0caa4baa6770fc5fc009cdd201da22602bc8db5e2b3cd",
+  "warm_import_seed": null,
+  "non_tenjin_verification": {
+    "bundle_id": "com.blubberandbyte.waddlewars",
+    "version": "1.2.6",
+    "build": 59,
+    "tracking_usage_absent": true,
+    "tenjin_settings_absent": true,
+    "packaged_settings_sha256": "14aee047edd9b3cea78e01d0fdd6b9150be32b52f06b2d5e53d12d011761166b"
+  },
+  "timings": {
+    "prepare_s": 2.61,
+    "export_s": 216.47,
+    "archive_s": 48.57,
+    "ipa_s": 38.83,
+    "total_s": 306.49
+  },
+  "store_upload": false,
+  "checked_utc": "2026-12-16T23:08:20.788814+00:00"
+}

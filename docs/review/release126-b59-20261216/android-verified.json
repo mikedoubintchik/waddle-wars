@@ -1,0 +1,24 @@
+{
+  "status": "signed_locally_verified",
+  "platform": "android",
+  "version": "1.2.6",
+  "build": 59,
+  "source_sha256": "b05a5f857dab793e57e91bb9550775482a48b33b1274003b649a951e77e66a1e",
+  "runtime_files": 2042,
+  "artifact": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-release126-production-b59/project/build/waddle-wars.aab",
+  "bytes": 436605331,
+  "sha256": "f4811a8a18bb32f3e7b2287feadb0c0cb0b3788ad9a6718a9576c78a3f6c9b4d",
+  "upload_certificate_sha256": "da9bed80c6e6c1b4e9067a709560b25afc1c60152500d09827cc94d6dea07400",
+  "gradle_user_home": "/Users/ninja/Library/Application Support/WaddleWarsGradleCache",
+  "warm_import_seed": null,
+  "non_tenjin_verification": {
+    "ad_id_permission_absent": true,
+    "tenjin_settings_absent": true,
+    "packaged_settings_sha256": "a0668da5a7ff8de76015bcda3cc027b4e2f9da142c30b5e496d1b4aa37323cd3"
+  },
+  "timings": {
+    "total_s": 228.33
+  },
+  "store_upload": false,
+  "checked_utc": "2026-12-16T22:58:37.486550+00:00"
+}

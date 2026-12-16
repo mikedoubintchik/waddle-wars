@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "version": "1.2.6",
+  "build_id": "web-20261216-f9f81748978a",
+  "manifest_sha256": "8617effc9566f17a824be826279273bf6b9dab0fc1e8ec833160e8621c6c227c",
+  "root_sha256": "33d4a2ef9a772440ecc5f8aaa23ee862d8e7018ca2af55e441087bd35cb131e8",
+  "rollback_sha256": "8418d1d7bd3b2a14359ebe43565922587a17e38a267237cebf13eecc6423e77d",
+  "live_url": "https://play.waddlewars.io/?sound=off",
+  "git_head": "fa879e0",
+  "promoted_utc": "2026-12-16T22:52:58.333273+00:00",
+  "retired_folders": [
+    "/Users/ninja/Fun/waddle-wars/build/web-release122-20261208"
+  ],
+  "live_checks": {
+    "http_status": 200,
+    "coop_coep_present": true,
+    "desktop_1440x900": "rendered cleanly, zero console/network errors",
+    "phone_390x844_touch": "rendered cleanly, zero console/network errors"
+  }
+}

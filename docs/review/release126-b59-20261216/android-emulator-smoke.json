@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "verified_at": "2026-12-16T23:13:33.954440+00:00",
+  "avd": "WaddleWarsTenjin55",
+  "serial": "emulator-5554",
+  "aab_path": "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-release126-production-b59/project/build/waddle-wars.aab",
+  "version": "1.2.6",
+  "build": 59,
+  "pid": "3631",
+  "session1_zero_notification_prompt": true,
+  "post_notifications_permission_state": "android.permission.POST_NOTIFICATIONS",
+  "manifest_policy_checks": {
+    "POST_NOTIFICATIONS": true,
+    "RECEIVE_BOOT_COMPLETED": true,
+    "SCHEDULE_EXACT_ALARM_absent": true,
+    "USE_EXACT_ALARM_absent": true
+  },
+  "fatal_exception_absent": true,
+  "waddle_platform_log_lines": [
+    "12-16 18:13:20.244  3631  3686 I godot   :",
+    "12-16 18:13:22.091  3631  3686 V Godot   : OnGodotSetupCompleted",
+    "12-16 18:13:22.215  3631  3686 V Godot   : OnGodotMainLoopStarted"
+  ],
+  "screenshot": "/Users/ninja/.gemini/antigravity/brain/e5e55c22-4693-481a-b24b-adfaf75c91f0/scratch/android-b59-emulator.png"
+}
