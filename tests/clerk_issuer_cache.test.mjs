@@ -60,7 +60,14 @@ test('JWKS cache follows issuer when authentication context changes', async () =
       assert.equal(response.status, 200);
       assert.deepEqual(await response.json(), { exists: false });
     }
-    assert.deepEqual(calls, [issuers[0], issuers[1], issuers[0]]);
+    assert.deepEqual(calls, [issuers[0], issuers[1]]);
+    // Cross-issuer guard with identical kid must still reject a token signed by issuer 0 against issuer 1.
+    const spoof = `${encoded({ alg: 'RS256', kid })}.${encoded({ sub: 'synthetic-player-0', iss: issuers[0], exp: Math.floor(Date.now() / 1000) + 600 })}`;
+    const spoofSig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keys[0].privateKey, encoder.encode(spoof));
+    const rejected = await worker.fetch(new Request('https://worker.example/api/save', {
+      headers: { Authorization: `Bearer ${spoof}.${Buffer.from(spoofSig).toString('base64url')}` },
+    }), { DB, CLERK_ISSUER: issuers[1] });
+    assert.equal(rejected.status, 401);
   } finally {
     globalThis.fetch = previousFetch;
     db.close();

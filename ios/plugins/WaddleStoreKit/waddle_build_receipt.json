@@ -3,7 +3,7 @@
   "plugin": "WaddleStoreKit",
   "version": "1.2.0",
   "godot_source_commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
-  "ios_sdk": "26.5",
+  "ios_sdk": "27.2",
   "platform": "ios",
   "architecture": "arm64",
   "entrypoint_linkage": "cplusplus",
@@ -33,14 +33,15 @@
     "WWStoreKitBridge.swift": "bcfc0e40a1a1792099c243935cea992d083ef52c9b5c0a91a709e476e3a196f6",
     "WWAuthenticationBridge.swift": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86",
     "WWAuthenticationPolicy.swift": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0",
-    "waddle_storekit.mm": "bbd5f3089b38777bd9929db139fa924a3bc4bec1dcb23b0a4a71ea88a368cc47",
-    "waddle_storekit.h": "99ed46cf9bb17b697584f6a42ff17df849b753487c46093b793ba7afb672d3cd",
-    "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534"
+    "WWMeasurementDialog.swift": "2f1bf7d4f3b3135596bf7453cbf76f75674c67abf62e4f9be0f39c3e31d1ee65",
+    "waddle_storekit.mm": "fa46998adc43fe94a3e209e7cf3fc2e73d34ea63608c9d0048e2fd6ed155c75c",
+    "waddle_storekit.h": "9599d17e94a24d1a6b8d16470f403a2a188b42af6d838629f9df4a6330bcde01",
+    "WaddleStoreKit.gdip": "52865d58b2bea8e817bff845c2f9baafe7a3c852e8989f9fe5f0c7e7100a4ac0"
   },
   "artifacts": {
-    "WaddleStoreKit.debug.a": "e69de021aa9fb7b3386a49c070354c7c8b42b163fec0e6d268aa87687d88b38e",
-    "WaddleStoreKit.gdip": "576dfd7207f3fd82f5231c0593153396bba17da848f0c22ce8258a8aee070534",
-    "WaddleStoreKit.release.a": "e736c44a68c53b62f4b027161cb3b53f669861a1f58ccfb984d67e11c521a39b"
+    "WaddleStoreKit.debug.a": "44b29da095e4a06d6ded50369205c389555a0c3e1daf99042843cfa8e347e71c",
+    "WaddleStoreKit.gdip": "52865d58b2bea8e817bff845c2f9baafe7a3c852e8989f9fe5f0c7e7100a4ac0",
+    "WaddleStoreKit.release.a": "b963de588113aca255d125cd405dcce890309e5a8eb5ffe2c7d34bfc842cb2e7"
   },
   "device_billing_passed": false,
   "device_authentication_passed": false,

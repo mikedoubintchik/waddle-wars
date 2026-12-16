@@ -5,6 +5,11 @@ extends Node
 class SettingsFixture:
 	extends "res://scripts/ui/settings_premium.gd"
 	var analytics_available := true
+	var attribution_fixture: Node
+	func _mobile_attribution() -> Node:
+		return attribution_fixture if attribution_fixture != null else super._mobile_attribution()
+	func _platform_review_url() -> String:
+		return GameConfig.IOS_REVIEW_URL
 	func _analytics_available() -> bool:
 		return analytics_available
 	func _ready() -> void:
@@ -16,14 +21,63 @@ class AccountFixture:
 		_profile = LayoutProfile.for_viewport(get_viewport())
 		_open_account_reference_overlay()
 
+class HomeBackFixture:
+	extends "res://scripts/ui/main_menu_premium.gd"
+	func _ready() -> void: pass
+
+class AttributionFixture:
+	extends Node
+	signal state_changed
+	var ios := false
+	var audience := "unknown"
+	var choice := "undecided"
+	var status := "needs_eligibility"
+	var dialog_available := true
+	var can_save := true
+	var presentations := 0
+	var enable_calls := 0
+	var title := ""
+	var message := ""
+	var buttons := PackedStringArray()
+	var selected := Callable()
+	func present_measurement_dialog(dialog_title: String, body: String, actions: PackedStringArray, callback: Callable) -> bool:
+		presentations += 1
+		if not dialog_available:
+			return false
+		title = dialog_title
+		message = body
+		buttons = actions.duplicate()
+		selected = callback
+		return true
+	func is_available() -> bool: return true
+	func uses_ios_tracking_permission() -> bool: return ios
+	func get_audience_eligibility() -> String: return audience
+	func get_consent() -> String: return choice
+	func get_status() -> String: return status
+	func enable_for_adult() -> bool:
+		enable_calls += 1
+		if audience == "ineligible" or not can_save: return false
+		audience = "eligible"
+		return set_consent(true)
+	func set_consent(allowed: bool) -> bool:
+		if allowed and audience != "eligible": return false
+		choice = "allowed" if allowed else "declined"
+		status = ("waiting_for_ios" if ios else "enabled") if allowed else "declined"
+		state_changed.emit()
+		return true
+
 var _checks := 0
 var _failures := 0
 
 
 func _ready() -> void:
+	await _check_install_measurement()
 	var settings_script := preload("res://scripts/ui/settings_premium.gd")
 	_check(settings_script.privacy_policy_url(true) == "https://waddlewars.io/oauth-privacy.html", "Web Account links to browser policy")
 	_check(settings_script.privacy_policy_url(false) == GameConfig.NATIVE_PRIVACY_URL, "Native Account retains native policy")
+	_check(settings_script.review_url(true, false) == GameConfig.IOS_REVIEW_URL, "iOS Account opens App Store review destination")
+	_check(settings_script.review_url(false, true) == GameConfig.ANDROID_REVIEW_URL, "Android Account opens Play listing")
+	_check(settings_script.review_url(false, false).is_empty(), "Browser Account has no native review request")
 	var actual_settings := preload("res://scenes/menus/settings.tscn").instantiate()
 	_check(actual_settings.get_script() == preload("res://scripts/ui/settings_premium.gd"), "production settings scene uses tested premium implementation")
 	actual_settings.free()
@@ -39,6 +93,130 @@ func _ready() -> void:
 	await get_tree().create_timer(0.25).timeout
 	print("[settings-account-reference] DONE: %d/%d passed" % [_checks - _failures, _checks])
 	get_tree().quit(1 if _failures else 0)
+
+
+func _check_install_measurement() -> void:
+	var prompt := preload("res://scripts/ui/settings_install_attribution.gd")
+	var previous: Variant = SettingsManager.get_setting("online", prompt.OFFER_SHOWN)
+	for ios: bool in [false, true]:
+		var service := AttributionFixture.new()
+		service.ios = ios
+		var page := SettingsFixture.new()
+		page._active = "online"
+		page.attribution_fixture = service
+		page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(page)
+		var manage := page.find_child("InstallMeasurementAction", true, false) as Button
+		SettingsManager.set_setting("online", prompt.OFFER_SHOWN, false)
+		service.choice = "declined"
+		prompt.offer_once(page, service)
+		_check(service.presentations == 0 and not page.has_node("InstallMeasurementChoice"), "first launch honors a prior opt-out")
+		service.choice = "undecided"
+		service.dialog_available = false
+		prompt.offer_once(page, service)
+		await _settle()
+		_check(service.choice == "undecided" and service.enable_calls == 0 and not page.has_node("InstallMeasurementChoice"), "native presentation failure keeps sharing off and releases the page")
+		_check(SettingsManager.get_setting("online", prompt.OFFER_SHOWN) != true, "failed presentation does not consume the launch opportunity")
+		service.dialog_available = true
+		prompt.offer_once(page, service)
+		await _settle()
+		var first := service.selected
+		_check(first.is_valid() and page.has_node("InstallMeasurementChoice"), "first launch presents a native decision with a live controller")
+		if not first.is_valid():
+			page.free()
+			service.free()
+			continue
+		_check(SettingsManager.get_setting("online", prompt.OFFER_SHOWN) == true, "a successful native presentation records that the offer was shown")
+		var first_title := service.title
+		var first_body := service.message
+		var first_buttons := service.buttons.duplicate()
+		var described_data := "device IDs and game opens" if ios else "device IDs, game opens and Google Play referrals"
+		_check(first_title == "Share ad analytics?" and first_body == "Our analytics partner uses %s to measure installs from ads." % described_data, "the OS prompt describes the platform’s actual ad-measurement data")
+		_check(not first_body.is_empty() and not first_body.contains("Tenjin") and not first_body.contains("OpenAI"), "the first native screen has a short explanation without partner names")
+		var affirmative := "I’m 18+ · Continue" if ios else "I’m 18+ · Share"
+		_check(first_buttons == PackedStringArray(["Skip", affirmative]), "the only native actions are Skip and the explicit adult choice")
+		var count := service.presentations
+		prompt.offer_once(page, service)
+		prompt.show_choice(page, service)
+		page._back()
+		await _settle()
+		_check(service.presentations == count and page.has_node("InstallMeasurementChoice") and service.choice == "undecided", "duplicate entry and Settings Back leave the native dialog in control")
+		first.call(0)
+		if first.is_valid():
+			first.call(1)
+		await _settle()
+		_check(service.choice == "declined" and service.enable_calls == 0 and service.audience == "unknown" and not page.has_node("InstallMeasurementChoice"), "Skip and a duplicate callback preserve opt-out without claiming an age")
+		var privacy_toggle := page.find_child("SettingsPrivacyToggle", true, false) as Button
+		privacy_toggle.button_pressed = true
+		var disclosure := page.find_child("AdMeasurementDisclosure", true, false) as Control
+		var copy := ""
+		if disclosure != null:
+			for label in disclosure.find_children("*", "Label", true, false):
+				copy += label.text
+		_check(disclosure != null and disclosure.is_visible_in_tree() and copy.contains("Tenjin") and copy.contains("OpenAI"), "Account privacy opens the partner disclosure without another native prompt")
+		_check(copy.contains("device IDs") and copy.contains("when you open the game, even if you didn’t click an ad") and copy.contains("when a ChatGPT ad led to an install"), "Account distinguishes ordinary app opens from ad-attributed installs")
+		_check(copy.contains("Google Play") == (not ios) and service.choice == "declined" and service.enable_calls == 0, "reading platform-specific referral information changes no consent")
+		count = service.presentations
+		prompt.offer_once(page, service)
+		_check(service.presentations == count, "the launch offer is not repeated after Skip")
+		manage.pressed.emit()
+		await _settle()
+		_check(page.has_node("InstallMeasurementChoice") and service.presentations == count + 1, "Account can reopen an explicitly skipped choice")
+		var account_choice := service.selected
+		account_choice.call(1)
+		if account_choice.is_valid():
+			account_choice.call(1)
+		await _settle()
+		_check(service.audience == "eligible" and service.choice == "allowed" and service.enable_calls == 1 and not page.has_node("InstallMeasurementChoice"), "only one affirmative callback can enable measurement")
+		_check(service.status == ("waiting_for_ios" if ios else "enabled"), "iOS still needs tracking permission after the adult choice")
+		manage.pressed.emit()
+		_check(service.choice == "declined", "Account can turn sharing off")
+		service.audience = "ineligible"
+		service.choice = "undecided"
+		service.state_changed.emit()
+		SettingsManager.set_setting("online", prompt.OFFER_SHOWN, false)
+		count = service.presentations
+		prompt.offer_once(page, service)
+		prompt.show_choice(page, service)
+		_check(not manage.visible and service.presentations == count and not page.has_node("InstallMeasurementChoice"), "known underage players receive no measurement offer from Home or Account")
+		service.audience = "eligible"
+		prompt.offer_once(page, service)
+		await _settle()
+		_check(service.buttons == PackedStringArray(["Skip", "Continue" if ios else "Share"]), "known adults can decide without repeating their age")
+		_check(service.choice == "undecided" and service.enable_calls == 1, "a stored adult answer never supplies consent on its own")
+		service.selected.call(0)
+		await _settle()
+		var menu := HomeBackFixture.new()
+		add_child(menu)
+		prompt.show_choice(menu, service)
+		await _settle()
+		count = service.presentations
+		menu._on_back()
+		await _settle()
+		_check(menu.has_node("InstallMeasurementChoice") and service.presentations == count and service.enable_calls == 1, "Home Back also defers to a displayed native choice")
+		service.selected.call(0)
+		await _settle()
+		menu.free()
+		service.audience = "unknown"
+		service.choice = "undecided"
+		for invalid in [-1, 2]:
+			prompt.show_choice(page, service)
+			service.selected.call(invalid)
+			await _settle()
+			_check(service.choice == "undecided" and service.audience == "unknown" and service.enable_calls == 1 and not page.has_node("InstallMeasurementChoice"), "unexpected index %s closes without making a choice" % invalid)
+		service.can_save = false
+		prompt.show_choice(page, service)
+		var failed_choice := service.selected
+		failed_choice.call(1)
+		await _settle()
+		failed_choice.call(1)
+		_check(service.title == "Sharing is off" and service.buttons == PackedStringArray(["OK"]) and service.audience == "unknown" and service.choice == "undecided", "failed consent persistence leaves sharing off and reports the error")
+		service.selected.call(0)
+		await _settle()
+		_check(not page.has_node("InstallMeasurementChoice") and service.enable_calls == 2, "acknowledging a failed save does not try to enable again")
+		page.free()
+		service.free()
+	SettingsManager.set_setting("online", prompt.OFFER_SHOWN, previous)
 
 
 func _check_pages(dimensions: Vector2i) -> void:
@@ -77,7 +255,20 @@ func _check_pages(dimensions: Vector2i) -> void:
 	settings._active = "online"
 	settings._rebuild()
 	await _settle()
+	var review_action := settings.find_child("SettingsLeaveReview", true, false) as Button
+	_check(review_action != null and review_action.text == "LEAVE A REVIEW", "native Account requests review")
+	var review_scroll := settings.find_child("SettingsContentScroll", true, false) as ScrollContainer
+	_check(review_scroll.is_ancestor_of(review_action), "review action remains in Account content")
+	_check(review_action.size.x <= review_scroll.size.x + 1.0, "review action fits Account width")
+	_check(review_action.get_parent().get_global_rect().grow(1.0).encloses(review_action.get_global_rect()), "review action stays inside link row")
+	var privacy_toggle := settings.find_child("SettingsPrivacyToggle", true, false) as Button
+	var privacy_details := settings.find_child("SettingsPrivacyDetails", true, false) as Control
+	_check(not privacy_details.is_visible_in_tree(), "Account keeps detailed privacy controls collapsed on first view")
+	privacy_toggle.button_pressed = true
+	await _settle()
+	_check(privacy_details.is_visible_in_tree(), "privacy details open from Account")
 	var analytics := settings.find_child("RequiredAnalyticsNotice", true, false) as Label
+	_check(settings.find_child("InstallMeasurementCard", true, false) == null, "unconfigured desktop does not offer mobile ad measurement")
 	_check(analytics != null and "always on" in analytics.text and "random device ID" in analytics.text, "Account explicitly discloses required device analytics")
 	_check(settings.find_child("Settings_online_analytics", true, false) == null, "Account has no analytics selector")
 	var analytics_scroll := settings.find_child("SettingsContentScroll", true, false) as ScrollContainer

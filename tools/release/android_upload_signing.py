@@ -123,13 +123,17 @@ def write_receipt(path: Path, value: dict, *, first: bool = False) -> None:
         os.fsync(stream.fileno())
 
 
-def clean_environment(jdk: Path, *, cache: Path | None = None, sdk: Path | None = None) -> dict[str, str]:
+def clean_environment(jdk: Path, *, cache: Path | None = None, sdk: Path | None = None, gradle_workers: int = 2) -> dict[str, str]:
     # No signing variables, Java option injection, unrelated service tokens, or
     # inherited Gradle configuration. HOME preserves normal installed tools.
     result = {key: os.environ[key] for key in ("HOME", "USER", "LOGNAME", "TMPDIR", "WADDLE_BUILD_LEASE", "WADDLE_BUILD_TOKEN") if key in os.environ}
     result.update(PATH=str(jdk / "bin") + ":/usr/bin:/bin", LANG="C", LC_ALL="C", TZ="UTC", JAVA_HOME=str(jdk))
     if cache is not None:
-        result.update(GRADLE_USER_HOME=str(cache), GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.configuration-cache=false")
+        jvm_heap = "-Xmx2048m" if gradle_workers == 2 else "-Xmx3072m"
+        result.update(
+            GRADLE_USER_HOME=str(cache),
+            GRADLE_OPTS=f"-Dorg.gradle.daemon=false -Dorg.gradle.workers.max={gradle_workers} -Dorg.gradle.jvmargs={jvm_heap} -Dorg.gradle.configuration-cache=false",
+        )
     if sdk is not None:
         result.update(ANDROID_HOME=str(sdk), ANDROID_SDK_ROOT=str(sdk))
     return result
@@ -263,9 +267,14 @@ def load_signing_receipt() -> tuple[Path, dict]:
 
 def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Path,
           python: Path, version: str, build_number: int,
-          vault_passphrase: str | None = None, leaderboard_environment: str = "staging") -> dict:
+          vault_passphrase: str | None = None, leaderboard_environment: str = "staging",
+          tenjin_inputs: Path | None = None, seed_imports_from: list[Path] | None = None,
+          gradle_cache: Path | None = None, gradle_workers: int = 2,
+          gradle_parallel: bool = False) -> dict:
     channel = native.leaderboard_release_fields(leaderboard_environment)
     outside_checkout(candidate)
+    if type(gradle_workers) is not int or not 1 <= gradle_workers <= 16:
+        raise SigningError("Gradle worker count must be an integer between 1 and 16")
     destination, signing = load_signing_receipt()
     if candidate.exists() or candidate == destination or destination in candidate.parents:
         raise SigningError("Fresh outside-checkout candidate required")
@@ -280,6 +289,8 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
                Path(__file__).with_name("serial_import.py").absolute(),
                Path(__file__).with_name("verify_android_release.py").absolute(),
                Path(__file__).with_name("check_android_artifact.py").absolute()]
+    if seed_imports_from:
+        sources.append(Path(__file__).with_name("warm_import_seed.py").absolute())
     vault = None
     vault_password = None
     vault_sha256 = None
@@ -289,9 +300,14 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
         vault_password, vault_sha256 = vault.unlock(destination, signing, vault_passphrase)
         vault.validate_password(jdk, vault_password, destination, signing)
     before = snapshot([*sources, *tools, bundletool, godot, python])
-    # The credential-free exporter creates/uses this exact owned cache. Do not
-    # precreate candidate (prepare requires it absent) or an unused sibling.
-    cache = candidate / "gradle-user"
+    # The credential-free exporter creates/uses this exact owned cache unless a persistent cache was requested.
+    if gradle_cache is not None:
+        cache = outside_checkout(gradle_cache)
+        if cache == candidate or candidate in cache.parents or cache == destination or destination in cache.parents:
+            raise SigningError("Persistent Gradle cache must stay outside candidate and signing directories")
+        private_directory(cache, create=True)
+    else:
+        cache = candidate / "gradle-user"
     launcher_receipt_path = candidate.with_name(candidate.name + "-signing-launch.json")
     outside_checkout(cache)
     if launcher_receipt_path.exists():
@@ -310,13 +326,23 @@ def build(candidate: Path, *, jdk: Path, bundletool: Path, godot: Path, sdk: Pat
     if vault_sha256 is not None:
         receipt["encrypted_vault_sha256"] = vault_sha256
     write_receipt(launcher_receipt_path, receipt, first=True)
-    environment = clean_environment(jdk, cache=cache, sdk=sdk)
+    environment = clean_environment(jdk, cache=cache, sdk=sdk, gradle_workers=gradle_workers)
     common = [str(python), str(BUILD_SCRIPT)]
     proof = ["--jdk", str(jdk), "--bundletool", str(bundletool), "--upload-certificate-sha256", signing["upload_certificate_sha256"]]
+    attribution_args = ["--tenjin-inputs", str(tenjin_inputs)] if tenjin_inputs is not None else []
+    speed_args: list[str] = []
+    if gradle_cache is not None:
+        speed_args.extend(["--gradle-cache", str(cache)])
+    if gradle_workers != 2:
+        speed_args.extend(["--gradle-workers", str(gradle_workers)])
+    if gradle_parallel:
+        speed_args.append("--gradle-parallel")
+    for origin in seed_imports_from or ():
+        speed_args.extend(["--seed-imports-from", str(origin)])
     try:
         export = run_public([*common, "export", str(candidate), "--version", version, "--build-number", str(build_number),
                              "--godot", str(godot), "--android-sdk", str(sdk),
-                             "--leaderboard-environment", leaderboard_environment, *proof], environment, "Unsigned Android export")
+                             "--leaderboard-environment", leaderboard_environment, *attribution_args, *speed_args, *proof], environment, "Unsigned Android export")
         if export.returncode:
             raise SigningError("Unsigned Android export failed; preserve candidate logs")
         build_receipt = json.loads(regular(candidate / "receipt.json").read_text())
@@ -383,6 +409,15 @@ def main() -> int:
     release.add_argument("--version", required=True)
     release.add_argument("--build-number", type=int, required=True)
     release.add_argument("--leaderboard-environment", choices=native.LEADERBOARD_ENVIRONMENTS, default="staging")
+    release.add_argument("--tenjin-inputs", type=Path, help="Pinned SDK ZIP and platform-specific public SDK key JSON")
+    release.add_argument("--seed-imports-from", action="append", type=Path, default=None,
+                         help="Optional existing project root(s) for hash-verified warm .godot/imported seeding")
+    release.add_argument("--gradle-cache", type=Path, default=None,
+                         help="Optional persistent outside-checkout GRADLE_USER_HOME directory")
+    release.add_argument("--gradle-workers", type=int, default=2,
+                         help="Maximum Gradle workers (1-16; default 2)")
+    release.add_argument("--gradle-parallel", action="store_true",
+                         help="Enable org.gradle.parallel and org.gradle.caching")
     release.add_argument("--direct-p12-vault", action="store_true",
                          help="Prompt for local encrypted vault passphrase; no Keychain password read")
     args = parser.parse_args()
@@ -398,7 +433,9 @@ def main() -> int:
             receipt = build(args.candidate, jdk=args.jdk, bundletool=args.bundletool, godot=args.godot,
                             sdk=args.android_sdk, python=args.python, version=args.version,
                             build_number=args.build_number, vault_passphrase=vault_passphrase,
-                            leaderboard_environment=args.leaderboard_environment)
+                            leaderboard_environment=args.leaderboard_environment, tenjin_inputs=args.tenjin_inputs,
+                            seed_imports_from=args.seed_imports_from, gradle_cache=args.gradle_cache,
+                            gradle_workers=args.gradle_workers, gradle_parallel=args.gradle_parallel)
         print(json.dumps({key: receipt[key] for key in ("state", "app_name", "bundle_id", "play_registered", "off_device_recovery")}, indent=2))
         return 0
     except SigningError as error:

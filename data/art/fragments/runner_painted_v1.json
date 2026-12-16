@@ -85,7 +85,7 @@
       "license_id": "project_original",
       "path": "res://assets/art/runner/materials/runner_painted_sea_v1.gdshader",
       "production_ready": true,
-      "sha256": "17c87e4b1f9aaecec97f053ee31e762cc9fba44f138b61daef8b9f925ec63f90",
+      "sha256": "6e0267b05c03d8f46a2d344d2e768761fec1d22c252317969509b2cbd126fc7d",
       "source_export_id": "imagegen_runner_painted_water_v1"
     },
     {
@@ -113,7 +113,7 @@
       "license_id": "project_original",
       "path": "res://assets/art/runner/materials/runner_painted_surface_v1.gdshader",
       "production_ready": true,
-      "sha256": "ae64fc0fd6dcb49454b1604535fca30306a44fef71e0af5998d7271626db3464",
+      "sha256": "9f14a48c615b688d6946d9f16bb461806f54eef1d177a22e0a88b82741c96761",
       "source_export_id": "imagegen_runner_painted_ice_v1"
     },
     {

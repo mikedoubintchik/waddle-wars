@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS scores (
   PRIMARY KEY (user_id, mode, course)
 );
 CREATE INDEX IF NOT EXISTS idx_scores_board ON scores (mode, course, value);
+CREATE INDEX IF NOT EXISTS idx_scores_board_desc
+  ON scores (mode, course, value DESC, created_at ASC, user_id ASC, name);
+CREATE INDEX IF NOT EXISTS idx_scores_board_asc
+  ON scores (mode, course, value ASC, created_at ASC, user_id ASC, name);
 
 -- Explicitly chosen public game handle; private Clerk names are not published.
 CREATE TABLE IF NOT EXISTS profiles (
@@ -33,6 +37,9 @@ CREATE TABLE IF NOT EXISTS account_retirements (
   clerk_identity_seen_at TEXT,
   clerk_binding_hash TEXT
 );
+CREATE INDEX IF NOT EXISTS idx_retirements_pending
+  ON account_retirements (retired_at, user_id)
+  WHERE clerk_deleted_at IS NULL;
 
 -- Public leaderboard-only guests. Credentials never enter profiles/cloud saves;
 -- raw bearer tokens are returned once, only their SHA-256 hashes are retained.

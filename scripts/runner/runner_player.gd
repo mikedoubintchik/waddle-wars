@@ -309,9 +309,9 @@ func _advance_lane(delta: float) -> void:
 		position.x = RunnerConfig.lane_x(lane)
 		return
 	_lane_t = minf(1.0, _lane_t + delta / RunnerConfig.LANE_CHANGE_TIME)
-	# Ease-out: the move starts fast so the input feels instant, and settles so
-	# the penguin does not visibly snap.
-	var eased := 1.0 - pow(1.0 - _lane_t, 2.4)
+	# Keep prompt motion and the same dodge window without covering most of a
+	# lane in the first few frames.
+	var eased := 1.0 - pow(1.0 - _lane_t, 1.5)
 	position.x = lerpf(_lane_from, _lane_to, eased)
 
 
@@ -401,18 +401,20 @@ func _advance_magnet(delta: float) -> void:
 	if tree == null:
 		return
 	var here := global_position + Vector3.UP * 0.7
+	var max_dist_sq := RunnerConfig.MAGNET_RADIUS * RunnerConfig.MAGNET_RADIUS
 	for node: Node in tree.get_nodes_in_group(RunnerConfig.GROUP_PICKUP):
 		var pickup := node as Node3D
 		if pickup == null or not is_instance_valid(pickup):
 			continue
+		var pz := pickup.global_position.z
+		# Only pull what is still ahead and within longitudinal magnet reach.
+		if pz > here.z + 1.0 or pz < here.z - RunnerConfig.MAGNET_RADIUS:
+			continue
 		var to_player := here - pickup.global_position
-		var far := to_player.length()
-		if far > RunnerConfig.MAGNET_RADIUS or far < 0.001:
+		var dist_sq := to_player.length_squared()
+		if dist_sq > max_dist_sq or dist_sq < 0.000001:
 			continue
-		# Only pull what is still ahead: sweeping up fish already behind the
-		# player reads as a bug, not a power.
-		if pickup.global_position.z > here.z + 1.0:
-			continue
+		var far := sqrt(dist_sq)
 		pickup.global_position += to_player / far \
 			* minf(RunnerConfig.MAGNET_SPEED * delta, far)
 
@@ -427,6 +429,7 @@ func _scan_near_miss(delta: float) -> void:
 	var tree := get_tree()
 	if tree == null or state == State.DEAD:
 		return
+	var radius := _capsule.radius if _capsule != null else 0.42
 	for node: Node in tree.get_nodes_in_group(RunnerConfig.GROUP_HAZARD):
 		var hazard := node as Node3D
 		if hazard == null or not is_instance_valid(hazard):
@@ -434,10 +437,12 @@ func _scan_near_miss(delta: float) -> void:
 		var id := hazard.get_instance_id()
 		if _passed.has(id) or String(hazard.get_meta("kind", "block")) == "ramp":
 			continue
+		var dz := hazard.global_position.z - global_position.z
+		if (dz < -8.0 or dz > 6.0) and not _near_miss_candidates.has(id):
+			continue
 		var bounds := _near_miss_bounds(hazard)
 		if not bounds.has_volume():
 			continue
-		var radius := _capsule.radius if _capsule != null else 0.42
 		if global_position.z - radius > bounds.end.z:
 			continue
 		var cleared_by := bounds.position.z - (global_position.z + radius)
@@ -501,6 +506,11 @@ func _scan_near_miss(delta: float) -> void:
 
 
 func _near_miss_bounds(hazard: Node3D) -> AABB:
+	if hazard.has_meta("_collision_shape"):
+		var cached := hazard.get_meta("_collision_shape") as CollisionShape3D
+		if cached != null and not cached.disabled and cached.shape is BoxShape3D:
+			var cached_box := cached.shape as BoxShape3D
+			return cached.global_transform * AABB(-cached_box.size * 0.5, cached_box.size)
 	for child: Node in hazard.get_children():
 		var collision := child as CollisionShape3D
 		if collision != null and not collision.disabled and collision.shape is BoxShape3D:
@@ -694,8 +704,11 @@ func _sync_visual_floor() -> void:
 		return
 	var game := get_parent() as RunnerGame
 	if game != null and game.track != null:
-		_visual.set_runner_floor_height(ReviewedRunnerPenguin.floor_height_at(game.track,
-				ReviewedRunnerPenguin.relative_transform(self).origin))
+		if game.track.has_method("visual_floor_y_at"):
+			_visual.set_runner_floor_height(float(game.track.call("visual_floor_y_at", position.z)))
+		else:
+			_visual.set_runner_floor_height(ReviewedRunnerPenguin.floor_height_at(game.track,
+					ReviewedRunnerPenguin.relative_transform(self).origin))
 
 
 func _drive_visual(delta: float) -> void:

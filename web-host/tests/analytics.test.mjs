@@ -43,6 +43,16 @@ test('run and CTA events require meaningful denominator fields',()=>{
  assert.equal(validateEvent({...base(),event:'cta_click',destination:'app_store'}),false);
  assert.equal(validateEvent({...base(),event:'client_error'}),false);
 });
+test('one-click referral field accepts only browser CTA and game start/run',()=>{
+ const ref='11111111-1111-4111-8111-111111111111';
+ const site={...base(),surface:'website',event:'cta_click',destination:'play_browser',placement:'hero',referral_id:ref};
+ const game={...base(),surface:'web_app',event:'session_start',referral_id:ref};
+ assert.equal(validateEvent(site),true);assert.equal(validateEvent(game),true);
+ assert.equal(validateEvent({...game,event:'run_start',run_id:'c'.repeat(32)}),true);
+ for(const bad of [{...site,destination:'app_store'},{...site,referral_id:'person@example.com'},
+                   {...game,event:'app_open'},{...game,platform:'ios',surface:'ios'}])
+  assert.equal(validateEvent(bad),false,JSON.stringify(bad));
+});
 test('verification pending distinguishes reconciliation from payment outcome with bounded fields',async()=>{
  const x=environment(); const pending={...base(),event:'purchase_verification_pending',product:'founder'};
  for(const code of [undefined,'payment','network','unknown']) assert.equal(validateEvent({...pending,...(code ? {code} : {})},x.env),true);
@@ -95,8 +105,9 @@ test('real SQLite executes retention ingestion and duplicate retries without cha
  assert.equal((await handleAnalytics(request(event),x.env)).status,204);
  assert.equal((await handleAnalytics(request(event),x.env)).status,204);
  const schema=new URL('../migrations/0001_analytics.sql',import.meta.url).pathname;
- const script=`import sqlite3,sys,json\nc=sqlite3.connect(':memory:')\nc.executescript(open(sys.argv[1]).read())\nc.executescript(open(sys.argv[2]).read())\nitems=json.load(sys.stdin)\nfor item in items: c.execute(item['sql'],item['args'])\nassert c.execute('select count(*) from analytics_events').fetchone()[0]==1\nrows=c.execute('select platform,install_id,first_seen,last_seen from analytics_installations').fetchall()\nassert len(rows)==1 and rows[0][0]=='web' and rows[0][2]==rows[0][3]\n`;
- const result=spawnSync('python3',['-c',script,schema,new URL('../migrations/0002_analytics_surface.sql',import.meta.url).pathname],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
+ const script=`import sqlite3,sys,json\nc=sqlite3.connect(':memory:')\nfor path in sys.argv[1:]: c.executescript(open(path).read())\nitems=json.load(sys.stdin)\nfor item in items: c.execute(item['sql'],item['args'])\nassert c.execute('select count(*) from analytics_events').fetchone()[0]==1\nrows=c.execute('select platform,install_id,first_seen,last_seen from analytics_installations').fetchall()\nassert len(rows)==1 and rows[0][0]=='web' and rows[0][2]==rows[0][3]\n`;
+ const migrations=['0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const result=spawnSync('python3',['-c',script,schema,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });
 test('Worker routes telemetry before static lookup and preserves static hosting',async()=>{
  const {default:worker}=await import('../src/worker.js'); const x=environment();let reads=0;
@@ -163,7 +174,7 @@ assert [r[0] for r in rows]==['ios','web_app','website'],rows
 assert all(r[1]=='c'*32 and r[2]==r[3] for r in rows),rows
 assert c.execute('select count(*) from analytics_installations').fetchone()[0]==2
 `;
- const migrations=['0001_analytics.sql','0002_analytics_surface.sql'].map(name=>new URL('../migrations/'+name,import.meta.url).pathname);
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(name=>new URL('../migrations/'+name,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });
 
@@ -253,6 +264,24 @@ event_time=c.execute('select received_at from analytics_events').fetchone()[0]
 for table,key in [('analytics_installations','platform'),('analytics_surface_installations','surface')]:
  rows=c.execute('select first_seen,last_seen from '+table).fetchall();assert rows==[(event_time,event_time)]
 `;
- const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
+});
+
+test('referral migration preserves older events and stores only bounded new field',async()=>{
+ const x=environment(),ref='11111111-1111-4111-8111-111111111111';
+ const click={...base(),event:'cta_click',surface:'website',destination:'play_browser',placement:'hero',referral_id:ref};
+ assert.equal((await handleAnalytics(request(click),x.env)).status,204);
+ const script=`import sqlite3,sys,json
+c=sqlite3.connect(':memory:')
+for p in sys.argv[1:]:c.executescript(open(p).read())
+c.execute("insert into analytics_events(event_id,received_at,event,session_id,consent,platform,build,environment) values ('old','2026-10-01','app_open','old','anonymous','web','old','production')")
+for item in json.load(sys.stdin):c.execute(item['sql'],item['args'])
+assert c.execute("select referral_id from analytics_events where event_id='old'").fetchone()==(None,)
+assert c.execute("select referral_id from analytics_events where event_id=?",('a'*32,)).fetchone()==('11111111-1111-4111-8111-111111111111',)
+assert any(r[1]=='analytics_events_referral' for r in c.execute('pragma index_list(analytics_events)'))
+assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
+`;
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });

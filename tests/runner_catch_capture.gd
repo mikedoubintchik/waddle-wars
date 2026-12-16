@@ -8,7 +8,7 @@ extends "res://tests/runner_presentation_capture.gd"
 
 const CATCH_CAPTURE_IDS: PackedStringArray = [
 	"overlays_active", "overlays_live", "overlays_countdown", "overlays_paused", "overlays_resumed",
-	"catch_impact", "catch_engulf", "catch_snow", "catch_caught", "catch_results", "catch_retry",
+	"catch_impact", "catch_contact", "catch_carry", "catch_engulf", "catch_snow", "catch_caught", "catch_results", "catch_retry",
 ]
 
 var _catch_armed: bool = false
@@ -94,12 +94,21 @@ func _snapshot(phase: String) -> Dictionary:
 			and game.hud._banner.is_visible_in_tree() and game.hud._banner.modulate.a >= 0.90
 		row["mission_banner_present"] = is_instance_valid(game.hud._banner) \
 			and game.hud._banner.is_visible_in_tree() and game.hud._banner.modulate.a > 0.01
+		row["mission_banner_queued_behind_guidance"] = not game.hud._banner_pending.is_empty() \
+			and is_instance_valid(game.hud._guidance_card) and game.hud._guidance_card.visible
 	if game.camera != null:
 		row["camera_position"] = [game.camera.position.x, game.camera.position.y, game.camera.position.z]
 	if game.chaser != null:
 		row["chaser_gap"] = game.chaser.gap
 		row["catch_snow_visible"] = is_instance_valid(game.chaser._catch_canvas) and game.chaser._catch_canvas.visible
 		row["catch_snow_alpha"] = game.chaser._catch_snow.modulate.a if is_instance_valid(game.chaser._catch_snow) else 0.0
+		if is_instance_valid(game.chaser._catch_snow):
+			var snow := game.chaser._catch_snow
+			row["catch_snow_crest_fraction"] = (snow.position.y + snow.size.y * RunnerHUDArt.POWDER_CREST) / \
+				get_viewport().get_visible_rect().size.y
+		if game.camera != null and game.player != null and game.player._visual != null:
+			row["catch_hero_foot_fraction"] = game.camera.unproject_position(game.player._visual.global_position).y / \
+				get_viewport().get_visible_rect().size.y
 		row["catch_illustration_alpha"] = game.chaser._catch_illustration.modulate.a \
 			if is_instance_valid(game.chaser._catch_illustration) else 0.0
 		row["catch_title_alpha"] = game.chaser._catch_title.modulate.a \
@@ -131,7 +140,9 @@ func _on_frame_post_draw() -> void:
 			"real GUI retry retains exactly two clouds sharing one material and texture")
 		_check(not game._dead and game.running and game.player._input_enabled
 			and game.player.hits_left == 3 and game.hud._game_over == null
-			and game.player.distance > 0.0 and not bool(row["catch_snow_visible"])
+			and game.player.distance > 0.0 \
+			and (not bool(row["catch_snow_visible"]) \
+				or float(row["catch_snow_crest_fraction"]) < 0.0)
 			and is_zero_approx(float(row["catch_title_alpha"])),
 			"real GUI retry renders fresh running hero without catch or result residue")
 		_capture("catch_retry", row)
@@ -162,6 +173,8 @@ func _on_frame_post_draw() -> void:
 		_violation("results covered catch before its full presentation interval", row)
 	for moment: Dictionary in [
 		{"id": "catch_impact", "time": 0.25},
+		{"id": "catch_contact", "time": 0.50},
+		{"id": "catch_carry", "time": 0.85},
 		{"id": "catch_engulf", "time": 1.20},
 		{"id": "catch_snow", "time": 2.10},
 		{"id": "catch_caught", "time": 2.32},
@@ -217,8 +230,9 @@ func _advance_overlay_capture(game: RunnerGame, row: Dictionary) -> bool:
 		if game.elapsed - _overlay_started_elapsed < 0.55:
 			return false
 		_check(int(row.get("powerup_chips_visible_count", 0)) == 3
-			and bool(row.get("mission_banner_visible", false)),
-			"three active powerup chips and synthetic mission banner visibly settled")
+			and (bool(row.get("mission_banner_visible", false))
+				or bool(row.get("mission_banner_queued_behind_guidance", false))),
+			"three active powerup chips and mission banner visible or queued behind guidance")
 		var toast_bounded := true
 		for rect: Dictionary in row["achievement_toast_rects"]:
 			toast_bounded = toast_bounded and float(rect["height"]) <= 128.0 \
@@ -387,7 +401,7 @@ func _finish(timed_out: bool) -> void:
 	_check(_overlay_stage == "complete" and _overlay_events.size() == 5
 		and int(_gui_activations.get("Resume", 0)) == 1,
 		"one synthetic powerup/banner pause/resume sequence completed before catch")
-	for id: String in ["catch_impact", "catch_engulf", "catch_snow", "catch_caught"]:
+	for id: String in ["catch_impact", "catch_contact", "catch_carry", "catch_engulf", "catch_snow", "catch_caught"]:
 		var frame: Dictionary = _captures.get(id, {}).get("snapshot", {})
 		_check(not frame.is_empty() and not bool(frame.get("results_present", true))
 			and bool(frame.get("catch_snow_visible", false)), id + " retains snow/world without results")
@@ -401,9 +415,17 @@ func _finish(timed_out: bool) -> void:
 		var frame: Dictionary = _captures.get(id, {}).get("snapshot", {})
 		_check(bool(frame.get("catch_title_visible", false)) and float(frame.get("catch_title_alpha", 0.0)) >= 0.95,
 			id + " retains full avalanche headline beyond transient HUD toast duration")
-		_check(int(frame.get("player_visual_pose", -1)) == PenguinVisual.Pose.SLIDE
+		_check(int(frame.get("player_visual_pose", -1)) == PenguinVisual.Pose.AIR
 			and int(frame.get("player_state", -1)) == RunnerPlayer.State.DEAD,
-			id + " uses prone visual pose while gameplay remains dead")
+			id + " carries the reviewed penguin while gameplay remains dead")
+	if not _catch_reduced:
+		var contact: Dictionary = _captures.get("catch_contact", {}).get("snapshot", {})
+		var carry: Dictionary = _captures.get("catch_carry", {}).get("snapshot", {})
+		_check(float(contact.get("catch_hero_foot_fraction", 0.0))
+			- float(contact.get("catch_snow_crest_fraction", 1.0)) > 0.04
+			and float(carry.get("catch_hero_foot_fraction", 0.0))
+			- float(carry.get("catch_snow_crest_fraction", 1.0)) > 0.04,
+			"full-width painted front overlaps hero feet through lift")
 	_check(int(_gui_activations.get("Run Again", 0)) == 1 and _retry_activated,
 		"exactly one synthetic GUI Run Again completes native retry authority")
 	if _catch_reduced:

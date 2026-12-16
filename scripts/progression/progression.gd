@@ -121,7 +121,9 @@ func unlocked_cosmetics() -> Array:
 func is_cosmetic_unlocked(id: String) -> bool:
 	if not CosmeticsDB.ITEMS.has(id):
 		return false
-	if id in unlocked_cosmetics() or int(CosmeticsDB.get_item(id).get("cost", 0)) == 0:
+	var item := CosmeticsDB.get_item(id)
+	var free_default := int(item.get("cost", 0)) == 0 and String(item.get("unlock_source", "")).is_empty()
+	if id in unlocked_cosmetics() or free_default:
 		return true
 	var commerce := get_node_or_null("/root/CommerceClient")
 	return commerce != null and bool(commerce.owns_cosmetic(id))
@@ -132,7 +134,10 @@ func try_unlock_cosmetic(id: String) -> bool:
 		return false
 	if is_cosmetic_unlocked(id):
 		return true
-	var cost := int(CosmeticsDB.get_item(id).get("cost", 0))
+	var item := CosmeticsDB.get_item(id)
+	if not String(item.get("unlock_source", "")).is_empty():
+		return false
+	var cost := int(item.get("cost", 0))
 	if not SaveManager.spend_cosmetic_fish({id: cost}, cost):
 		return false
 	var unlocked: Array = unlocked_cosmetics()
@@ -156,7 +161,10 @@ func try_unlock_cosmetics(ids: Array[String], expected_cost: int) -> bool:
 	for id: String in ids:
 		if not CosmeticsDB.ITEMS.has(id):
 			return false
-		var cost := int(CosmeticsDB.get_item(id).get("cost", 0))
+		var item := CosmeticsDB.get_item(id)
+		if not String(item.get("unlock_source", "")).is_empty():
+			return false
+		var cost := int(item.get("cost", 0))
 		if cost < 0:
 			return false
 		if seen.has(id):
@@ -177,6 +185,20 @@ func try_unlock_cosmetics(ids: Array[String], expected_cost: int) -> bool:
 	SaveManager.set_value("unlocked_cosmetics", unlocked)
 	SaveManager.save_now()
 	fish_changed.emit(get_fish())
+	cosmetics_changed.emit()
+	AudioManager.play_sfx("sfx_unlock")
+	return true
+
+
+## Grants a non-purchasable cosmetic unlock (such as a streak milestone).
+func grant_cosmetic_unlock(id: String) -> bool:
+	if not CosmeticsDB.ITEMS.has(id):
+		return false
+	var unlocked: Array = unlocked_cosmetics().duplicate()
+	if id in unlocked:
+		return false
+	unlocked.append(id)
+	SaveManager.set_value("unlocked_cosmetics", unlocked)
 	cosmetics_changed.emit()
 	AudioManager.play_sfx("sfx_unlock")
 	return true

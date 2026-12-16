@@ -79,3 +79,33 @@ test('synchronous Cache.put rejection cannot block successful main response',asy
  const h=harness();h.window.caches.open=async()=>({match:async()=>undefined,put(){throw Error('quota');}});
  assert.equal(await get(h),'PACK');assert.equal(h.api.snapshot().pending,0);assert.equal(h.api.snapshot().writes,0);assert.equal(h.api.snapshot().failures,1);
 });
+test('caches versioned index.wasm with application/wasm MIME and bypasses wrong MIME',async()=>{
+ const wasmUrl=`${origin}/releases/${a}/index.wasm`;
+ const h=harness({fetcher:u=>String(u).endsWith('.wasm')?new Response('WASM',{headers:{'Content-Length':'4','Content-Type':'application/wasm'}}):response()});
+ assert.equal(await get(h,wasmUrl),'WASM');
+ assert.equal(await get(h,wasmUrl),'WASM');
+ assert.equal(h.calls.length,1);assert.equal(h.api.snapshot().hits,1);assert.equal(h.api.snapshot().writes,1);
+ const bad=harness({fetcher:()=>new Response('HTML',{headers:{'Content-Length':'4','Content-Type':'text/html'}})});
+ await get(bad,wasmUrl);
+ assert.equal(bad.api.snapshot().writes,0);
+});
+test('application/wasm permits up to 48 MiB cache lag while still bounding stalled sinks',async()=>{
+ const wasmUrl=`${origin}/releases/${a}/index.wasm`,chunkBytes=1024*1024;
+ let drainWasm;
+ const okChunks=20;let okProduced=0;
+ const ok=harness({putter:async(k,r)=>{await new Promise(res=>{drainWasm=res;});await r.arrayBuffer();},fetcher:()=>new Response(new ReadableStream({pull(c){if(okProduced===okChunks){drainWasm();c.close();return;}okProduced++;c.enqueue(new Uint8Array(chunkBytes));}}),{headers:{'Content-Length':String(chunkBytes*okChunks),'Content-Type':'application/wasm'}})});
+ const okBuf=await (await ok.window.fetch(wasmUrl)).arrayBuffer();await ok.api.settled();
+ assert.equal(okBuf.byteLength,chunkBytes*okChunks);
+ assert.equal(ok.api.snapshot().writes,1);
+ assert.equal(ok.api.snapshot().failures,0);
+
+ let slowProduced=0,slowCached;
+ const slowChunks=50;
+ const slow=harness({putter:async(k,r)=>{slowCached=r;return new Promise(()=>{});},fetcher:()=>new Response(new ReadableStream({pull(c){if(slowProduced===slowChunks){c.close();return;}slowProduced++;c.enqueue(new Uint8Array(chunkBytes));}}),{headers:{'Content-Length':String(chunkBytes*slowChunks),'Content-Type':'application/wasm'}})});
+ const slowBuf=await (await slow.window.fetch(wasmUrl)).arrayBuffer();await slow.api.settled();
+ assert.equal(slowBuf.byteLength,chunkBytes*slowChunks);
+ assert.equal(slow.api.snapshot().maxCacheQueuedBytes,48*1024*1024);
+ assert.equal(slow.api.snapshot().writes,0);
+ assert.equal(slow.api.snapshot().failures,1);
+ await assert.rejects(slowCached.arrayBuffer(),/Cache sink too slow/);
+});

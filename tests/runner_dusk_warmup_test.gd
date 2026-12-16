@@ -8,7 +8,7 @@ const RELEASE_DAY_ASSETS := [
 	"runner_day_deck_kerb_b_v1", "runner_day_deck_kerb_c_v1", "runner_day_deck_kerb_v1",
 	"runner_day_iceberg_cluster_v1", "runner_day_research_lab_v1", "runner_day_signal_pylon_v1",
 ]
-const RELEASE_RUNNER_PROBES := 23 # Six approved DAY pairs plus17 non-DAY/fallback pairs.
+const RELEASE_RUNNER_PROBES := 24 # Five drawn DAY pairs plus 19 non-DAY/reference pairs (incl. sea_large/sea_small).
 
 
 class NoWarmupTrack:
@@ -110,20 +110,24 @@ func _test_actual_dusk_resources() -> void:
 			actual_verge.mesh, null, actual_materials, RunnerTrack.SHADER_WARMUP_SCOPE))
 	_check("no_blanket_verge_material", not verge_probe.is_empty()
 			and verge_probe.get("material") == null)
-	_check("fresh_release_runner_external_budget_exactly_23",
+	_check("fresh_release_runner_external_budget_exactly_24",
 			ShaderWarmup.external_probe_count(RunnerTrack.SHADER_WARMUP_SCOPE) == RELEASE_RUNNER_PROBES,
 			"actual=%d cap=%d" % [ShaderWarmup.external_probe_count(RunnerTrack.SHADER_WARMUP_SCOPE),
 					ShaderWarmup.MAX_EXTERNAL_PROBES])
 	var all_day := true
 	for asset_id: String in RELEASE_DAY_ASSETS:
-		var mesh := track._authored_day_mesh(asset_id)
-		var material := track._authored_day_draw_material(asset_id)
 		if asset_id == RunnerTrack.DAY_ICEBERG_ASSET:
-			mesh = RunnerTrack.ReferenceIce.sea_mesh(mesh)
-			material = RunnerTrack.ReferenceIce.material()
-		all_day = all_day and ShaderWarmup.has_external_probe(
-				mesh, material, [], RunnerTrack.SHADER_WARMUP_SCOPE)
-	_check("all_six_release_day_draw_pairs_retained", all_day)
+			for berg_kind: StringName in [&"sea_large", &"sea_small"]:
+				all_day = all_day and ShaderWarmup.has_external_probe(
+						RunnerTrack.PickupReference.mesh(berg_kind),
+						RunnerTrack.PickupReference.material(berg_kind),
+						[], RunnerTrack.SHADER_WARMUP_SCOPE)
+		else:
+			var mesh := track._authored_day_mesh(asset_id)
+			var material := track._authored_day_draw_material(asset_id)
+			all_day = all_day and ShaderWarmup.has_external_probe(
+					mesh, material, [], RunnerTrack.SHADER_WARMUP_SCOPE)
+	_check("all_release_day_and_sea_draw_pairs_retained", all_day)
 	var tree_before := _tree_signature(track)
 	var state_before := _stream_state(track)
 	var count_before := ShaderWarmup.external_probe_count(RunnerTrack.SHADER_WARMUP_SCOPE)
@@ -191,7 +195,7 @@ func _test_actual_dusk_resources() -> void:
 	warmup._world = track
 	warmup._external_scope = RunnerTrack.SHADER_WARMUP_SCOPE
 	warmup._build_queue()
-	_check("runner_after_prior_mode_has_all_23_release_late_pairs",
+	_check("runner_after_prior_mode_has_all_24_release_late_pairs",
 			int(warmup.inventory_summary()["by_type"]["external"]) == RELEASE_RUNNER_PROBES
 			and bool(warmup.inventory_summary()["external_registry"]["registry_complete"]))
 	track._register_shader_warmup_probes()

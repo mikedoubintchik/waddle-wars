@@ -795,6 +795,27 @@ func _test_runner_touch_pause() -> void:
 	viewport.push_input(gameplay_drag, true)
 	_push_runner_touch(viewport, 2, gameplay_drag.position, false)
 	_check("runner_pause_unowned_swipe_still_changes_lane", game.player.lane == 2)
+	# A deliberate drag that crosses the distance threshold after a half-second
+	# must still act. Rejecting it silently feels like input lag during dodges.
+	game.player.state = RunnerPlayer.State.RUN
+	_push_runner_touch(viewport, 2, gameplay_at, true)
+	await get_tree().create_timer(0.55).timeout
+	var slow_drag := InputEventScreenDrag.new()
+	slow_drag.index = 2
+	slow_drag.position = gameplay_at + Vector2(0, 80)
+	viewport.push_input(slow_drag, true)
+	_check("runner_slow_slide_drag_acts_before_release",
+		game.player.state == RunnerPlayer.State.SLIDE)
+	_push_runner_touch(viewport, 2, slow_drag.position, false)
+	game.player.state = RunnerPlayer.State.RUN
+	_push_runner_touch(viewport, 2, gameplay_at, true)
+	var fast_drag := InputEventScreenDrag.new()
+	fast_drag.index = 2
+	fast_drag.position = gameplay_at + Vector2(0, -80)
+	viewport.push_input(fast_drag, true)
+	_check("runner_fast_jump_drag_acts_before_release",
+		game.player.state == RunnerPlayer.State.JUMP)
+	_push_runner_touch(viewport, 2, fast_drag.position, false)
 
 	var saved_busy := SceneRouter._busy
 	SceneRouter._busy = true

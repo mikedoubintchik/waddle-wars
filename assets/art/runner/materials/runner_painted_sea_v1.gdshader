@@ -43,23 +43,27 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 brush = vec3(1.0);
-	if (painted_enabled) {
-		// Mirrored repeat meets at identical edge texels even for generated
-		// tiles whose opposite borders differ. No second texture read needed.
-		vec2 tile_uv = abs(fract(world_pos.xz / (tile_metres * 2.0)) * 2.0 - 1.0);
-		vec3 paint = texture(painted_albedo, tile_uv).rgb;
-		brush = clamp(paint / max(paint_reference.rgb, vec3(0.005)), vec3(0.4), vec3(1.8));
+	float detail_weight = clamp(day_detail_weight, 0.0, 1.0);
+	vec3 near_water = vec3(0.0);
+	if (detail_weight < 0.999) {
+		vec3 brush = vec3(1.0);
+		if (painted_enabled) {
+			// Mirrored repeat meets at identical edge texels even for generated
+			// tiles whose opposite borders differ. No second texture read needed.
+			vec2 tile_uv = abs(fract(world_pos.xz / (tile_metres * 2.0)) * 2.0 - 1.0);
+			vec3 paint = texture(painted_albedo, tile_uv).rgb;
+			brush = clamp(paint / max(paint_reference.rgb, vec3(0.005)), vec3(0.4), vec3(1.8));
+		}
+		near_water = water_tint.rgb * mix(vec3(1.0), brush, 0.85);
+		// The reference ocean carries small pale sun catches. Derive these from
+		// the existing painted crests; no animated noise or extra texture sample.
+		float crest = smoothstep(1.15, 1.55, brush.g);
+		near_water = mix(near_water, crest_tint, crest * 0.48);
 	}
 	// Fragment-space distance is essential: a giant two-triangle plane's
 	// corner distances would otherwise flatten all nearby paint to horizon.
 	float distance_to_camera = length(VERTEX);
 	float haze = smoothstep(haze_distances.x, haze_distances.y, distance_to_camera);
-	vec3 near_water = water_tint.rgb * mix(vec3(1.0), brush, 0.85);
-	// The reference ocean carries small pale sun catches. Derive these from
-	// the existing painted crests; no animated noise or extra texture sample.
-	float crest = smoothstep(1.15, 1.55, brush.g);
-	near_water = mix(near_water, crest_tint, crest * 0.48);
 	// Reproduce ProceduralSkyMaterial's default ground_curve (0.02 -> inverse
 	// curve 30). Matching only its horizon colour leaves a band at the finite
 	// far clip, because those pixels look slightly below the actual horizon.
@@ -72,7 +76,6 @@ void fragment() {
     // averaging painted wave bodies into rows. Angular lateral coordinates
     // keep the same paint readable; longitudinal phase remains world-anchored.
     // This is authored runner-camera mapping, not a change to mip filtering.
-    float detail_weight = clamp(day_detail_weight, 0.0, 1.0);
     if (painted_enabled && detail_weight > 0.0) {
         float view_depth = max(-VERTEX.z, 1.0);
         vec2 detail_coordinates = vec2(

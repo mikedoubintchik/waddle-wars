@@ -98,6 +98,9 @@ def verify_leaderboard_environment_binding(project: Path, receipt: dict, *, expe
     if (actual != environment or any(receipt.get(key) != value for key, value in leaderboard_release_fields(environment).items())
             or (expected is not None and environment != expected)):
         raise ValueError("Leaderboard release channel differs from frozen project/receipt/request")
+    if "tenjin_release" in receipt or (project / "addons/tenjin").exists():
+        from tenjin_release import verify_settings
+        verify_settings(project, receipt)
     return environment
 
 
@@ -142,13 +145,20 @@ def native_analytics_enabled(project: Path) -> bool:
     return values[0] if values else False
 
 
-def ios_analytics_options() -> dict[str, bool | int]:
+def ios_analytics_options(tenjin: bool = False) -> dict[str, bool | int]:
     # Godot a13da4feb editor_export_platform_apple_embedded.cpp: Analytics is
     # purpose index 0 (mask 1). This is independent of required-reason APIs.
+    categories = list(IOS_ANALYTICS_DATA_TYPES)
+    tracked = set()
+    if tenjin:
+        from tenjin_release import TRACKED_CATEGORIES
+        tracked = TRACKED_CATEGORIES
+        categories.append("advertising_data")
     return {f"privacy/collected_data/{category}/{key}": value
-            for category in IOS_ANALYTICS_DATA_TYPES
+            for category in categories
             for key, value in (("collected", True), ("linked_to_user", True),
-                               ("used_for_tracking", False), ("collection_purposes", 1))}
+                               ("used_for_tracking", category in tracked),
+                               ("collection_purposes", 5 if category in tracked else 1))}
 
 
 def verify_native_analytics_binding(project: Path, receipt: dict) -> bool:
@@ -157,13 +167,16 @@ def verify_native_analytics_binding(project: Path, receipt: dict) -> bool:
     if type(recorded) is not bool or recorded != enabled:
         raise ValueError("Native analytics receipt differs from frozen project setting")
     if enabled and receipt.get("platform") == "ios":
+        tenjin = bool(receipt.get("tenjin_release"))
         preset = (project / "export_presets.cfg").read_text()
         expected = {key + "=" + (str(value).lower() if type(value) is bool else str(value))
-                    for key, value in ios_analytics_options().items()}
+                    for key, value in ios_analytics_options(tenjin).items()}
         declarations = re.findall(r"(?m)^\s*privacy/collected_data/.*$", preset)
         if (len(declarations) != len(expected) or set(declarations) != expected
-                or re.findall(r"(?m)^\s*privacy/tracking_enabled\s*=.*$", preset) != ["privacy/tracking_enabled=false"]):
+                or re.findall(r"(?m)^\s*privacy/tracking_enabled\s*=.*$", preset) != ["privacy/tracking_enabled=" + str(tenjin).lower()]):
             raise ValueError("Enabled native analytics requires exact reviewed iOS collection preset")
+        if tenjin and 'privacy/tracking_domains=PackedStringArray("track.tenjin.com")' not in preset.splitlines():
+            raise ValueError("Tenjin requires its production tracking domain in the iOS preset")
     return enabled
 
 
@@ -248,7 +261,7 @@ def release_art_exclusion_paths(source: Path) -> tuple[str, ...]:
 
 
 def export_preset(config: dict, platform: str, version: str, build: int, team: str = "",
-                  *, source: Path = ROOT) -> str:
+                  *, source: Path = ROOT, tenjin: bool = False) -> str:
     validate_app_name(config.get("app_name"))
     launcher_name(config, platform)
     offline_mvp = launch_edition(config) == "free_offline_mvp"
@@ -307,7 +320,7 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
             "architectures/arm64": True,
             "entitlements/game_center": False,
             "entitlements/increased_memory_limit": False,
-            "privacy/tracking_enabled": False,
+            "privacy/tracking_enabled": tenjin,
             # Godot a13da4feb bit masks: app-container metadata C617.1,
             # elapsed in-app timers 35F9.1. No timestamp-display claim.
             # Disk-space eligibility remains an open gate in privacy_review.md;
@@ -323,7 +336,7 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
             "user_data/accessible_from_itunes_sharing": False,
         }
         if native_analytics_enabled(source):
-            options.update(ios_analytics_options())
+            options.update(ios_analytics_options(tenjin))
     header = {
         "name": name, "platform": engine_platform, "runnable": True,
         "advanced_options": True, "dedicated_server": False,
@@ -340,7 +353,11 @@ def export_preset(config: dict, platform: str, version: str, build: int, team: s
         return str(value).lower() if isinstance(value, bool) else str(value) if isinstance(value, int) else godot_string(str(value))
     def section(values: dict) -> str:
         return "\n".join(f"{key}={encode(value)}" for key, value in values.items())
-    return f"[preset.0]\n\n{section(header)}\n\n[preset.0.options]\n\n{section(options)}\n"
+    preset = f"[preset.0]\n\n{section(header)}\n\n[preset.0.options]\n\n{section(options)}\n"
+    if tenjin and platform == "ios":
+        from tenjin_release import TRACKING_DOMAIN
+        preset += f'privacy/tracking_domains=PackedStringArray("{TRACKING_DOMAIN}")\n'
+    return preset
 
 
 def runtime_files(source: Path) -> list[Path]:
@@ -481,10 +498,14 @@ def snapshot_file(source: Path, destination: Path) -> None:
 
 def prepare(source: Path, destination: Path, config: dict, platform: str, version: str, build: int, team: str, templates: Path | None,
             *, ios_template: Path | None = None, ios_template_sha256: str | None = None,
-            leaderboard_environment: str = "staging") -> dict:
+            leaderboard_environment: str = "staging", tenjin_inputs: Path | None = None) -> dict:
     checked_leaderboard_environment(leaderboard_environment)
     source, destination = source.resolve(), destination.resolve()
-    preset = export_preset(config, platform, version, build, team, source=source)
+    if tenjin_inputs is not None and (leaderboard_environment != "production" or not native_analytics_enabled(source)):
+        raise ValueError("Tenjin is permitted only on explicitly prepared, analytics-enabled store releases")
+    if (source / "addons/tenjin").exists():
+        raise ValueError("Stage the pinned Tenjin plugin only inside isolated native candidates")
+    preset = export_preset(config, platform, version, build, team, source=source, tenjin=tenjin_inputs is not None)
     if destination.exists():
         raise ValueError("Destination must not exist; existing work is never overwritten")
     if destination == source or source in destination.parents:
@@ -538,9 +559,38 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         elif encoded not in enabled:
             enabled.append(encoded)
         settings = replace_setting(settings, "editor_plugins", "enabled", "PackedStringArray(" + ", ".join(enabled) + ")")
+    if platform == "android" and (source / "addons/WaddlePlatform/plugin.cfg").is_file():
+        for mode in ("debug", "release"):
+            binary = source / f"addons/WaddlePlatform/bin/{mode}/WaddlePlatform-{mode}.aar"
+            if not binary.is_file():
+                raise ValueError(f"WaddlePlatform Android plugin binary missing: {binary}")
+        plugin = godot_string("res://addons/WaddlePlatform/plugin.cfg")
+        current = re.search(r'(?m)^enabled=PackedStringArray\(([^\n]*)\)', settings)
+        enabled = re.findall(r'"(?:[^"\\]|\\.)*"', current.group(1)) if current else []
+        if plugin not in enabled:
+            enabled.append(plugin)
+        settings = replace_setting(settings, "editor_plugins", "enabled", "PackedStringArray(" + ", ".join(enabled) + ")")
     if native_accounts_enabled(config, platform):
         settings = replace_setting(settings, "account", "deletion_enabled", "true")
         settings = replace_setting(settings, "account", "auth_api_base", godot_string("https://waddlewars.io"))
+    tenjin_receipt = None
+    if tenjin_inputs is not None:
+        from tenjin_release import ATT_DESCRIPTION, SDK_VERSION, ZIP_SHA256, stage_addon
+        key = stage_addon(tenjin_inputs, project, platform, config["bundle_id"], leaderboard_environment)
+        entries = re.search(r'(?m)^enabled=PackedStringArray\(([^\n]*)\)', settings)
+        enabled = re.findall(r'"(?:[^"\\]|\\.)*"', entries.group(1)) if entries else []
+        enabled.append(godot_string("res://addons/tenjin/plugin.cfg"))
+        settings = replace_setting(settings, "editor_plugins", "enabled", "PackedStringArray(" + ", ".join(enabled) + ")")
+        settings = replace_setting(settings, "autoload", "Tenjin", godot_string("*res://addons/tenjin/tenjin.gd"))
+        settings = replace_setting(settings, "attribution", "tenjin_enabled", "true")
+        settings = replace_setting(settings, "attribution", f"tenjin_{platform}_sdk_key", godot_string(key))
+        if platform == "ios":
+            settings = replace_setting(settings, "tenjin", "ios/tracking_usage_description", godot_string(ATT_DESCRIPTION))
+            settings = replace_setting(settings, "tenjin", "ios/add_skadnetwork_ids", "false")
+        tenjin_receipt = {"version": SDK_VERSION, "archive_sha256": ZIP_SHA256, "platform": platform,
+                          "public_sdk_key_sha256": hashlib.sha256(key.encode()).hexdigest()}
+        if platform == "ios":
+            tenjin_receipt["native_measurement_dialog"] = True
     (project / "project.godot").write_text(settings)
     channel = stamp_leaderboard_environment(project, leaderboard_environment)
     (project / "export_presets.cfg").write_text(preset)
@@ -586,6 +636,8 @@ def prepare(source: Path, destination: Path, config: dict, platform: str, versio
         "preset_name": config[platform]["preset_name"],
         "store_ready": False, "launch_evidence": config["launch_evidence"],
     }
+    if tenjin_receipt:
+        receipt["tenjin_release"] = tenjin_receipt
     verify_native_analytics_binding(project, receipt)
     verify_leaderboard_environment_binding(project, receipt, expected=leaderboard_environment)
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -645,6 +697,7 @@ def main() -> int:
     candidate.add_argument("--leaderboard-environment", choices=LEADERBOARD_ENVIRONMENTS, default="staging",
                            help="Testing defaults to staging; public artifacts require explicit production")
     candidate.add_argument("--team-id", default="")
+    candidate.add_argument("--tenjin-inputs", type=Path, help="Pinned SDK ZIP and platform-specific public SDK key JSON")
     candidate.add_argument("--templates", type=Path, help="Android exact-version directory; installs template only into candidate")
     candidate.add_argument("--ios-template", type=Path, help="Explicit reviewed iOS template ZIP; copied into candidate inputs")
     candidate.add_argument("--ios-template-sha256", help="Exact custom iOS template SHA256; not privacy/capability approval")
@@ -659,7 +712,7 @@ def main() -> int:
         else:
             result = prepare(args.source, args.destination, config, args.platform, args.version, args.build_number, args.team_id, templates if args.platform == "android" else None,
                              ios_template=args.ios_template, ios_template_sha256=args.ios_template_sha256,
-                             leaderboard_environment=args.leaderboard_environment)
+                             leaderboard_environment=args.leaderboard_environment, tenjin_inputs=args.tenjin_inputs)
             result = {key: value for key, value in result.items() if key not in {"source_files", "prepared_files"}}
         print(json.dumps(result, indent=2))
         return 0

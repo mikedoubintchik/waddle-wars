@@ -10,7 +10,7 @@ const SKY_PROPERTIES = [
 ]
 const TARGET_KEYS = ["sky_top", "sky_horizon", "ground_horizon", "ground_bottom"]
 const SETTLED_FRAMES: int = 32
-const EXPECTED_BODY_CHECKS: int = 105
+const EXPECTED_BODY_CHECKS: int = 107
 const PRESERVED_ENV_PROPERTIES = [
 	"sky", "ambient_light_source", "ambient_light_color", "ambient_light_energy",
 	"ambient_light_sky_contribution", "fog_enabled", "fog_light_color", "fog_density",
@@ -162,6 +162,10 @@ func _test_covered_warmup_policy() -> void:
 	]:
 		_check(RunnerGame.use_covered_background_warmup(case[0], case[1]) == case[2],
 			"covered warmup platform=%s renderer=%s" % [case[0], case[1]])
+	_check(RunnerGame.use_covered_background_warmup(false, "gl_compatibility", true),
+		"covered Web Compatibility warmup defers repeated sky draws")
+	_check(not RunnerGame.use_covered_background_warmup(false, "forward_plus", true),
+		"covered Web warmup preserves other renderers")
 
 
 func _test_covered_warmup_guards() -> void:

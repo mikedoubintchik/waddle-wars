@@ -126,6 +126,18 @@ const ITEMS: Dictionary = {
 		"desc": "Paint the snow with every color of the expedition.",
 		"color": Color(0.98, 0.56, 0.72),
 	},
+	"trail_frost_comet": {
+		"name": "Frost Comet Trail", "category": "trail", "cost": 0,
+		"unlock_source": "streak_milestone", "streak_days": 14,
+		"desc": "Exclusive 14-day play streak reward. Blaze icy comet sparks behind every slide.",
+		"color": Color(0.55, 0.90, 1.0),
+	},
+	"trail_royal_aurora": {
+		"name": "Starlight Crown Trail", "category": "trail", "cost": 0,
+		"unlock_source": "streak_milestone", "streak_days": 30,
+		"desc": "Exclusive 30-day play streak reward. Royal golden starlight follows your run.",
+		"color": Color(1.0, 0.84, 0.36),
+	},
 }
 
 

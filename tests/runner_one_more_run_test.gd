@@ -23,7 +23,7 @@ class TrackProbe:
 	extends RunnerTrack
 	var reset_context: Dictionary = {}
 	var reset_count := 0
-	func reset(_seed_value: int, _dressing_density: float = -1.0, context: Dictionary = {}) -> void:
+	func reset(_seed_value: int, _dressing_density: float = -1.0, context: Dictionary = {}, _guided_opening: bool = false) -> void:
 		reset_context = context.duplicate(true)
 		reset_count += 1
 
@@ -31,7 +31,7 @@ class OfflineLeaderboard:
 	extends "res://scripts/network/leaderboard_client.gd"
 	var submitted: Array[Dictionary] = []
 	func _ready() -> void: set_process(false)
-	func submit_completed_run(mode: String, course: String, value: int) -> void:
+	func submit_completed_run(mode: String, course: String, value: int, _expected_environment: String = "") -> void:
 		submitted.append({"mode": mode, "course": course, "value": value})
 	func _dispatch_request(_method: String, _url: String, _body: String, _callback: Callable) -> void:
 		push_error("runner-one-more-run unexpectedly requested network")
@@ -142,8 +142,9 @@ func _test_terminal_daily() -> void:
 	check("daily activity still counts actual cumulative distance", is_equal_approx(Progression.get_stat("runner_distance_total") - total_before, 1.0))
 	check("daily activity never contaminates ordinary best or clean best", Progression.runner_best_distance() == 700.0
 		and Progression.get_stat("runner_best_clean_distance") == 600.0 and Progression.runner_high_score() == 500)
-	check("successful daily earns only collected fish without a daily bonus", Progression.get_fish() == 7
-		and game._pending_results.fish_banked == 7 and game._pending_results.mission_rewards.fish == 0)
+	check("successful daily earns collected fish plus Day-1 play streak bonus", Progression.get_fish() == 7 + 25
+		and game._pending_results.fish_banked == 7 and game._pending_results.mission_rewards.fish == 0
+		and int(game._pending_results.get("play_streak", {}).get("daily_fish", 0)) == 25)
 	check("successful daily saves one terminal transaction", writes == 1 and not SaveManager._dirty)
 	check("daily completion bypasses endless leaderboard", LeaderboardClient.submitted.is_empty())
 	check("success starts completion lifecycle, not fabricated death", game.events == ["runner_daily_completed"])
@@ -183,10 +184,10 @@ func _test_daily_settlement_and_retry() -> void:
 		and is_equal_approx(result.feedback.distance_delta, 232.5))
 	check("daily still completes existing mission board once", result.mission_rewards.fish == RunnerMissions.STAR_FISH
 		and result.mission_rewards.xp == RunnerMissions.STAR_XP and result.mission_rewards.stars == 1)
-	check("actual banked reward separates mission award from collected fish", result.fish_banked == 7
-		and Progression.get_fish() == RunnerMissions.STAR_FISH + 7)
-	check("target gap is captured after both real awards", result.cosmetic_target.id == "hat_beanie"
-		and result.cosmetic_target.balance == 32 and result.cosmetic_target.remaining == 318)
+	check("actual banked reward separates mission award and play streak from collected fish", result.fish_banked == 7
+		and Progression.get_fish() == RunnerMissions.STAR_FISH + 7 + 25)
+	check("target gap is captured after real awards", result.cosmetic_target.id == "hat_beanie"
+		and result.cosmetic_target.balance == 57 and result.cosmetic_target.remaining == 293)
 	check("daily end leaves endless high score and distance intact", Progression.runner_high_score() == 500
 		and Progression.runner_best_distance() == 700.0)
 	check("daily board and result bank with one save", writes == 1 and not SaveManager._dirty)
@@ -198,7 +199,7 @@ func _test_daily_settlement_and_retry() -> void:
 	var persisted := RunnerDailyChallenge.summary(SaveManager.data, context)
 	check("daily record and complete reward survive disk reload", persisted.best_score == 12345
 		and persisted.best_distance == 432.5 and persisted.attempts == 2 and not persisted.completed
-		and Progression.get_fish() == 32 and SaveManager.data[RunnerMissions.SAVE_KEY_STARS] == 1)
+		and Progression.get_fish() == 57 and SaveManager.data[RunnerMissions.SAVE_KEY_STARS] == 1)
 	# Camp can have resolved tomorrow in the singleton while an old daily stays
 	# open. Warm retry must preserve the scene's original route and record key.
 	var global_context := Game.runner_daily_context.duplicate(true)
@@ -210,7 +211,7 @@ func _test_daily_settlement_and_retry() -> void:
 		and not game._daily_completed and game._pending_results.is_empty() and game.player._input_enabled
 		and game.player.distance == 0.0 and game.fish == 0 and game._score == 0.0)
 	check("retry snapshots new same-day record", game._feedback.target_model().best_distance == 432.5)
-	check("retry cannot reaward last board or insert tomorrow record", Progression.get_fish() == 32
+	check("retry cannot reaward last board or insert tomorrow record", Progression.get_fish() == 57
 		and RunnerDailyChallenge.summary(SaveManager.data, context).attempts == 2
 		and RunnerDailyChallenge.summary(SaveManager.data, Game.runner_daily_context).attempts == 0)
 	Game.runner_daily_context = global_context
@@ -238,7 +239,8 @@ func _test_endless_settlement() -> void:
 	check("ordinary settlement updates its own score only", Progression.runner_high_score() == 2000
 		and SaveManager.data[RunnerDailyChallenge.SAVE_KEY] == daily_before)
 	check("ordinary completed run still submits exactly one score", LeaderboardClient.submitted == [{"mode": "runner", "course": "runner", "value": 2000}])
-	check("ordinary receipt still banks collected fish without bonus", result.fish_banked == 3 and Progression.get_fish() == 3 and writes == 1)
+	check("ordinary receipt banks collected fish plus Day-1 play streak bonus", result.fish_banked == 3
+		and Progression.get_fish() == 3 + 25 and writes == 1)
 	game._finish_run(false)
 	check("ordinary duplicate ending also remains idempotent", writes == 1 and LeaderboardClient.submitted.size() == 1)
 	_dispose(game)
@@ -295,6 +297,7 @@ func _test_historical_wallet_signature() -> void:
 	migrated[CosmeticTarget.SAVE_KEY] = "hat_beanie"
 	migrated[RunnerGuidance.SAVE_KEY] = {"started": true, "step": 3, "skipped": false}
 	migrated = RunnerDailyChallenge.record_result(migrated, RunnerDailyChallenge.for_day("2026-10-20"), 1200, 900, 5, true)
+	migrated[RunnerDailyChallenge.PLAY_STREAK_SAVE_KEY] = RunnerDailyChallenge.record_play_streak(migrated, "2026-10-20")["state"]
 	check("new non-economic preferences and records preserve historical hash", Merge._signature(migrated) == OLD_SIGNATURE
 		and Merge._signature(JSON.parse_string(JSON.stringify(migrated))) == OLD_SIGNATURE)
 	var wallet := Merge.seed_wallet(100, L)

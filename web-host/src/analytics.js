@@ -1,6 +1,19 @@
 // Privacy-bounded first-party analytics. No raw URLs, IP addresses, account IDs,
 // receipt bodies, or arbitrary properties enter storage.
 const EVENTS = new Set(['website_visit', 'load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
+const RUNTIME_REASONS = new Set(['exception', 'rejection'].flatMap(kind =>
+  ['pre_menu', 'post_menu'].flatMap(phase =>
+    ['analytics', 'game', 'third_party', 'unknown'].map(bucket => `runtime_${kind}_${phase}_${bucket}`))));
+const LOADER_REASONS = new Set([
+  'loader_missing_webgl2',
+  'loader_missing_feature',
+  'loader_download',
+  'loader_wasm',
+  'loader_fs',
+  'loader_start',
+  'loader_unknown',
+]);
+const CRAWLER_UA = /\b(?:googlebot|adsbot-google|mediapartners-google|google-inspectiontool|bingbot|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|petalbot|semrushbot|ahrefsbot|gptbot|oai-searchbot|claudebot|perplexitybot|bytespider|facebookexternalhit|twitterbot|linkedinbot)\b/i;
 // The legacy wire key is named consent. 'required' denotes publisher policy,
 // not a player permission grant; older consented client modes remain supported.
 const ENUMS = {
@@ -11,14 +24,14 @@ const ENUMS = {
   source: ['direct', 'google', 'bing', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'email', 'other'],
   placement: ['hero', 'footer', 'menu', 'results', 'shop', 'other'],
   destination: ['play_browser', 'app_store', 'google_play', 'other'],
-  reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown'],
+  reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown', ...RUNTIME_REASONS, ...LOADER_REASONS],
   code: ['loader', 'scene_load', 'network', 'runtime', 'payment', 'cancelled', 'unknown'],
 };
 const ID = /^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/;
 const validId = value => typeof value === 'string' && ID.test(value);
 const TOKEN = /^[a-zA-Z0-9._-]{1,64}$/;
 const ORIGINS = new Set(['https://waddlewars.io', 'https://play.waddlewars.io', 'https://waddlewars.ninjaconsulting.ai']);
-const OPTIONAL = ['surface', 'install_id', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product'];
+const OPTIONAL = ['surface', 'install_id', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'referral_id'];
 const REQUIRED = ['v', 'event', 'event_id', 'session_id', 'consent', 'platform', 'build', 'environment'];
 const KEYS = new Set([...REQUIRED, ...OPTIONAL]);
 const registry = (value) => new Set(String(value || '').split(',').map(x => x.trim()).filter(Boolean));
@@ -32,12 +45,17 @@ export function validateEvent(body, env = {}) {
   if (body.event === 'website_visit' && body.surface !== 'website') return false;
   if (['retention', 'required'].includes(body.consent) ? !validId(body.install_id) : body.install_id !== undefined) return false;
   if (body.run_id !== undefined && !validId(body.run_id)) return false;
+  if (body.referral_id !== undefined && (!validId(body.referral_id) ||
+      !(body.surface === 'website' && body.event === 'cta_click' && body.destination === 'play_browser') &&
+      !(body.surface === 'web_app' && body.platform === 'web' && ['session_start', 'run_start'].includes(body.event)))) return false;
   for (const key of ['campaign', 'product']) if (body[key] !== undefined && (typeof body[key] !== 'string' || !TOKEN.test(body[key]) || !registry(env[key === 'campaign' ? 'ANALYTICS_CAMPAIGNS' : 'ANALYTICS_PRODUCTS']).has(body[key]))) return false;
   for (const [key, max] of [['duration_ms', 86400000], ['distance', 1000000000], ['score', 1000000000], ['fish', 1000000000]]) {
     if (body[key] !== undefined && (typeof body[key] !== 'number' || !Number.isFinite(body[key]) || body[key] < 0 || body[key] > max || (key !== 'distance' && !Number.isInteger(body[key])))) return false;
   }
   if (body.event !== 'run_end' && ['distance','score','fish'].some(key => body[key] !== undefined)) return false;
   if (body.event === 'client_error' && !body.code) return false;
+  if (RUNTIME_REASONS.has(body.reason) && !(body.event === 'client_error' && body.code === 'runtime' && body.platform === 'web' && body.surface === 'web_app')) return false;
+  if (LOADER_REASONS.has(body.reason) && !(body.event === 'client_error' && body.code === 'loader' && body.platform === 'web' && body.surface === 'web_app')) return false;
   if (body.event === 'purchase_verification_pending' && (!body.product || (body.code !== undefined && !['payment', 'network', 'unknown'].includes(body.code)))) return false;
   if (['run_start', 'run_end', 'replay'].includes(body.event) && !body.run_id) return false;
   if (body.event === 'run_end' && (body.duration_ms === undefined || !body.reason)) return false;
@@ -47,7 +65,7 @@ export function validateEvent(body, env = {}) {
 
 function response(status, origin) {
   const headers = { 'Cache-Control': 'no-store' };
-  if (origin && ORIGINS.has(origin)) Object.assign(headers, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' });
+  if (origin && ORIGINS.has(origin)) Object.assign(headers, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' });
   return new Response(null, { status, headers });
 }
 
@@ -67,7 +85,7 @@ async function boundedBody(request) {
   return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 }
 
-const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'surface'];
+const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'surface', 'referral_id'];
 export async function handleAnalytics(request, env) {
   const origin = request.headers.get('Origin');
   if (origin && !ORIGINS.has(origin)) return response(403);
@@ -88,6 +106,8 @@ export async function handleAnalytics(request, env) {
   if (!validateEvent(body, env)) return response(400, origin);
   // QA is deliberately not persisted in any measurement mode.
   if (body.environment === 'qa') return response(204, origin);
+  // Exclude known search/social crawlers without storing User-Agent strings.
+  if (CRAWLER_UA.test(request.headers.get('User-Agent') || '')) return response(204, origin);
   // Old native clients identify their surface through platform. Old web clients
   // may represent either website or game: leave that history explicitly unknown.
   const row = { ...body, surface: body.surface ?? (body.platform === 'web' ? null : body.platform), received_at: new Date().toISOString() };

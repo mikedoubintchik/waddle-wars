@@ -324,3 +324,17 @@ Project-original Codex built-in ImageGen reconstruction of five category icons f
 ## Retained menu inventory metadata — 2026-10-08
 
 `data/art/fragments/legacy_menu_inventory_v11.json` indexes pre-existing project-original runtime art and retained source/reference images. Exact bytes, hashes, dimensions and available original prompt links are preserved; two original PNGs have byte-identical source-tree copies. This is inventory recovery, not new generation or production approval. All 74 recovered runtime entries remain `production_ready: false`; 55 direction references remain source-only. Four historical reference invocations were not retained: the explicit limitation is recorded in `art_src/ui/menu/legacy_inventory_recovery_20261008.md`. Seventy-three flat UI textures retain their existing no-mipmap imports through the explicit `screen_space_no_mipmaps` sampling policy; no runtime image or import settings changed.
+
+## Runner hazards, world pickups & ramp shader — 2026-10-30 consolidated WIP
+
+Project-original runner sheets and authored shader consolidated onto `main`:
+
+- `hazards_reference_atlas_v2` (`assets/art/runner/hazards/hazards_reference_atlas_v2.png`): source `art_src/runner/hazards/hazards_reference_v2.png` (`4e9554d59ca31775df2cf6a382d43e0c53737c15e730ac41e1f40812d1657611`) and `art_src/runner/hazards/hazards_reference_v2.receipt.json`; layout documented in `docs/design-system/hazards.json`.
+- World & pickup sheets (`assets/art/runner/world_pickups/{obstacle_objects_v3,obstacle_surfaces_v2,powerups_v1,sea_ice_v1}.png`): direction and layout preserved in `docs/design-references/world-pickups-20261028/` (`README.md`, `world-reference-v1.png`, `powerups-reference-v1.png`) and `docs/design-system/world-pickups.json`.
+- `runner_ramp_arrows_v1.gdshader` (`assets/art/runner/materials/runner_ramp_arrows_v1.gdshader`): project-original Godot shader code.
+- `runner_painted_surface_v1.gdshader` (`assets/art/runner/materials/runner_painted_surface_v1.gdshader`): project-original shader updated with frost/roughness sheen (`9f14a48c615b688d6946d9f16bb461806f54eef1d177a22e0a88b82741c96761`).
+
+## Shipped trail variants (`1.2.5`) — 2026-12-16 provenance registration
+
+Project-original trail particle variants (`trail_frost_comet_particle_v1`, `trail_royal_aurora_particle_v1`) registered in `assets/art/art_manifest.json` using existing original `imagegen_trail_snowflake_particle_v1` and `imagegen_trail_aurora_particle_v1` provenance anchors (`assets/art/LICENSES.md`).
+

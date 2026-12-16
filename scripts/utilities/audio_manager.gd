@@ -139,6 +139,10 @@ func preload_sfx(name_key: String) -> void:
 	_one_shot_stream(name_key)
 
 
+func has_preloaded_sfx(name_key: String) -> bool:
+	return _one_shot_cache.has(name_key)
+
+
 ## The cached stream for a key, or null. For callers that need their own
 ## player rather than the shared pools -- a continuous positional loop, for
 ## instance, which a one-shot pool cannot hold.

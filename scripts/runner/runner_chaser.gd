@@ -145,7 +145,9 @@ func _build_intro_wave() -> void:
 func _build_catch_spray(texture: Texture2D) -> void:
 	_catch_canvas = CanvasLayer.new()
 	_catch_canvas.name = "AvalancheCatch"
-	_catch_canvas.layer = 0
+	# Foreground powder must cover the live 3D penguin at contact. Layer zero
+	# leaves the model composited over the painted wave, reading as a float.
+	_catch_canvas.layer = 1
 	_catch_canvas.visible = false
 	add_child(_catch_canvas)
 	_catch_snow = TextureRect.new()
@@ -399,7 +401,7 @@ func overrun(reduced_motion: bool = false) -> void:
 
 ## The run owns the single catch clock, so results cannot beat the snow to the
 ## camera. No tween/timer survives a restart, and this consumes no route RNG.
-func present_overrun(progress: float) -> void:
+func present_overrun(progress: float, hero_screen: Vector2 = Vector2(-1.0, -1.0)) -> void:
 	if not _overrunning:
 		return
 	var amount := clampf(progress, 0.0, 1.0)
@@ -435,8 +437,13 @@ func present_overrun(progress: float) -> void:
 	# The live penguin drifts into the powder first, then the front sweeps over
 	# the camera. Hold full-screen snow before revealing the caught illustration;
 	# otherwise the late crossfade reads like a static pose, not a wipeout.
-	var readable_crest := lerpf(_catch_start_crest, 0.82, smoothstep(0.0, 0.70, amount))
-	var crest := -0.30 if _overrun_reduced else lerpf(readable_crest, -0.30, smoothstep(0.60, 0.88, amount))
+	# Bring the lip to the hero's feet before the lift, then keep the same
+	# full-width snow mass under the carried model. A separate small powder
+	# card made a visible rectangle and left the hero floating above the wave.
+	var foot_crest := clampf(hero_screen.y / viewport_size.y - 0.055, 0.22, 0.68) \
+		if hero_screen.y >= 0.0 else 0.70
+	var contact_crest := lerpf(_catch_start_crest, foot_crest, smoothstep(0.03, 0.20, amount))
+	var crest := -0.30 if _overrun_reduced else lerpf(contact_crest, -0.30, smoothstep(0.59, 0.88, amount))
 	_catch_snow.position = Vector2((viewport_size.x - snow_width) * 0.5,
 		viewport_size.y * crest - snow_height * RunnerHUDArt.POWDER_CREST)
 	# Reduced motion uses a steady dissolve, with no translating wall or camera

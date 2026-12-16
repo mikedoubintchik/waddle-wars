@@ -1,0 +1,242 @@
+import { sendSesEmail } from './ses.js';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WELCOME_DELAY_MS = 48 * 60 * 60 * 1000;
+const DIGEST_MIN_AFTER_WELCOME_MS = 5 * DAY_MS;
+const DIGEST_CADENCE_MS = (7 * 24 - 1) * 60 * 60 * 1000; // 167h avoids daily cron boundary drift.
+const DEFAULT_BATCH_LIMIT = 20;
+const SAFE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SAFE_TOKEN = /^[a-f0-9]{64}$/;
+
+/** Strictly fail-closed unless commercial drip is enabled with a physical mailing address. */
+export function canSendCommercialDrip(env) {
+  if (!env || env.NEWSLETTER_DRIP_ENABLED !== 'true') {
+    return { ok: false, reason: 'disabled' };
+  }
+  const address = typeof env.NEWSLETTER_MAILING_ADDRESS === 'string'
+    ? env.NEWSLETTER_MAILING_ADDRESS.trim()
+    : '';
+  if (!address) {
+    return { ok: false, reason: 'missing_mailing_address' };
+  }
+  if (!env.ANALYTICS_DB || !env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
+    return { ok: false, reason: 'missing_bindings' };
+  }
+  return { ok: true, mailingAddress: address };
+}
+
+function unsubscribeUrl(token) {
+  return `https://waddlewars.io/api/newsletter/unsubscribe?token=${token}`;
+}
+
+function listUnsubscribeHeaders(unsubUrl) {
+  return [
+    { Name: 'List-Unsubscribe', Value: `<${unsubUrl}>` },
+    { Name: 'List-Unsubscribe-Post', Value: 'List-Unsubscribe=One-Click' },
+  ];
+}
+
+function buildWelcomeEmail(unsubUrl, mailingAddress) {
+  return {
+    subject: 'How is Waddle Wars treating you?',
+    text: [
+      'Hey there. Thanks for joining the Penguin Club.',
+      '',
+      "Quick question while those first runs are still fresh: how's Waddle Wars feeling on your phone or browser so far? If a jump felt late, something lagged on your device, or you spotted a bug we missed, just hit reply and tell me what happened. I read every note myself, and player feedback drives almost everything we fix next.",
+      '',
+      'Jump back in:',
+      "- Today's Daily Trail: https://waddlewars.io/daily-trail.html",
+      '- Live global leaderboard: https://waddlewars.io/leaderboard.html',
+      '',
+      'Unsubscribe anytime in one click:',
+      unsubUrl,
+      '',
+      'Ninja Consulting LLC (Waddle Wars)',
+      mailingAddress,
+    ].join('\n'),
+  };
+}
+
+function sanitizeDisplayName(raw) {
+  const cleaned = String(raw || 'Penguin').replace(/[\r\n]+/g, ' ').trim().slice(0, 24);
+  return cleaned || 'Penguin';
+}
+
+function buildDigestEmail(topEntries, unsubUrl, mailingAddress) {
+  const boardLines = topEntries.map((entry, idx) => {
+    const rank = Number.isInteger(entry?.rank) && entry.rank > 0 ? entry.rank : idx + 1;
+    const score = Number(entry?.value || 0).toLocaleString('en-US');
+    return `#${rank} ${sanitizeDisplayName(entry?.name)} - ${score} pts`;
+  });
+  return {
+    subject: 'Waddle Wars weekly top scores & Daily Trail',
+    text: [
+      "Here's your weekly Waddle Wars score check-in.",
+      '',
+      'Top Waddle Run scores on the board right now:',
+      ...boardLines,
+      '',
+      "Top Waddle Run scores keep climbing across phone and browser. If you haven't chased today's 1,200 m Daily Trail yet, it's waiting for you with fresh fish bonuses and a new streak milestone if you've been playing all week.",
+      '',
+      'Take a run in your browser at https://play.waddlewars.io/. Check full rankings at https://waddlewars.io/leaderboard.html or preview today\'s route at https://waddlewars.io/daily-trail.html.',
+      '',
+      'Unsubscribe anytime in one click:',
+      unsubUrl,
+      '',
+      'Ninja Consulting LLC (Waddle Wars)',
+      mailingAddress,
+    ].join('\n'),
+  };
+}
+
+async function fetchWeeklyTopScores(env) {
+  if (!env.LEADERBOARD) return [];
+  try {
+    const response = await env.LEADERBOARD.fetch(
+      'https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard?mode=runner&course=runner&limit=5',
+      {
+        headers: { 'User-Agent': 'WaddleWarsDigest/1' },
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (!response.ok) {
+      await response.body?.cancel();
+      return [];
+    }
+    const body = await response.json();
+    if (!Array.isArray(body?.entries)) return [];
+    return body.entries
+      .filter(row => row && Number.isFinite(Number(row.value)) && Number(row.value) > 0)
+      .slice(0, 5);
+  } catch {
+    return [];
+  }
+}
+
+function isEligibleRow(row) {
+  return Boolean(
+    row &&
+    typeof row.email_hash === 'string' &&
+    typeof row.email === 'string' &&
+    row.email.length <= 254 &&
+    SAFE_EMAIL.test(row.email) &&
+    typeof row.unsubscribe_token === 'string' &&
+    SAFE_TOKEN.test(row.unsubscribe_token) &&
+    (!row.status || row.status === 'subscribed') &&
+    !row.unsubscribed_at
+  );
+}
+
+/** Run one bounded daily drip batch: Day-2 welcome/feedback + weekly top-scores digest. */
+export async function runNewsletterDrip(env, options = {}) {
+  const guard = canSendCommercialDrip(env);
+  if (!guard.ok) {
+    return { ran: false, reason: guard.reason, welcomeSent: 0, digestSent: 0, errors: 0 };
+  }
+
+  const now = options.now instanceof Date ? options.now : new Date(options.now ?? Date.now());
+  const nowMs = now.getTime();
+  const nowIso = now.toISOString();
+  const batchLimit = Math.max(1, Math.min(Number(options.batchLimit || DEFAULT_BATCH_LIMIT), 50));
+  const replyTo = env.FEEDBACK_TO_EMAIL || 'support@waddlewars.io';
+
+  const welcomeCutoff = new Date(nowMs - WELCOME_DELAY_MS).toISOString();
+  const digestWelcomeCutoff = new Date(nowMs - DIGEST_MIN_AFTER_WELCOME_MS).toISOString();
+  const digestCadenceCutoff = new Date(nowMs - DIGEST_CADENCE_MS).toISOString();
+
+  let welcomeSent = 0;
+  let digestSent = 0;
+  let errors = 0;
+  let digestSkippedReason = null;
+
+  const welcomeResult = await env.ANALYTICS_DB.prepare(
+    `SELECT email_hash, email, status, unsubscribe_token, confirmed_at, unsubscribed_at
+     FROM newsletter_subscribers
+     WHERE status = 'subscribed'
+       AND unsubscribed_at IS NULL
+       AND confirmed_at IS NOT NULL
+       AND confirmed_at <= ?
+       AND welcome_sent_at IS NULL
+     ORDER BY confirmed_at ASC
+     LIMIT ?`
+  ).bind(welcomeCutoff, batchLimit).all();
+
+  const welcomeRows = Array.isArray(welcomeResult?.results) ? welcomeResult.results : [];
+  for (const row of welcomeRows) {
+    if (!isEligibleRow(row)) continue;
+    const unsubUrl = unsubscribeUrl(row.unsubscribe_token);
+    const message = buildWelcomeEmail(unsubUrl, guard.mailingAddress);
+    try {
+      await sendSesEmail(env, {
+        to: row.email,
+        replyTo,
+        subject: message.subject,
+        text: message.text,
+        headers: listUnsubscribeHeaders(unsubUrl),
+      });
+      await env.ANALYTICS_DB.prepare(
+        `UPDATE newsletter_subscribers
+         SET welcome_sent_at = ?, updated_at = ?
+         WHERE email_hash = ? AND status = 'subscribed' AND unsubscribed_at IS NULL`
+      ).bind(nowIso, nowIso, row.email_hash).run();
+      welcomeSent++;
+    } catch {
+      errors++;
+    }
+  }
+
+  const remainingSlots = batchLimit - welcomeRows.length;
+  if (remainingSlots > 0) {
+    const digestResult = await env.ANALYTICS_DB.prepare(
+      `SELECT email_hash, email, status, unsubscribe_token, confirmed_at, welcome_sent_at, last_digest_at, unsubscribed_at
+       FROM newsletter_subscribers
+       WHERE status = 'subscribed'
+         AND unsubscribed_at IS NULL
+         AND confirmed_at IS NOT NULL
+         AND welcome_sent_at IS NOT NULL
+         AND welcome_sent_at <= ?
+         AND (last_digest_at IS NULL OR last_digest_at <= ?)
+       ORDER BY COALESCE(last_digest_at, confirmed_at) ASC
+       LIMIT ?`
+    ).bind(digestWelcomeCutoff, digestCadenceCutoff, remainingSlots).all();
+
+    const digestRows = Array.isArray(digestResult?.results) ? digestResult.results : [];
+    if (digestRows.length > 0) {
+      const topEntries = await fetchWeeklyTopScores(env);
+      if (topEntries.length === 0) {
+        digestSkippedReason = 'leaderboard_unavailable';
+      } else {
+        for (const row of digestRows) {
+          if (!isEligibleRow(row)) continue;
+          const unsubUrl = unsubscribeUrl(row.unsubscribe_token);
+          const message = buildDigestEmail(topEntries, unsubUrl, guard.mailingAddress);
+          try {
+            await sendSesEmail(env, {
+              to: row.email,
+              replyTo,
+              subject: message.subject,
+              text: message.text,
+              headers: listUnsubscribeHeaders(unsubUrl),
+            });
+            await env.ANALYTICS_DB.prepare(
+              `UPDATE newsletter_subscribers
+               SET last_digest_at = ?, updated_at = ?
+               WHERE email_hash = ? AND status = 'subscribed' AND unsubscribed_at IS NULL`
+            ).bind(nowIso, nowIso, row.email_hash).run();
+            digestSent++;
+          } catch {
+            errors++;
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    ran: true,
+    welcomeSent,
+    digestSent,
+    errors,
+    ...(digestSkippedReason ? { digestSkippedReason } : {}),
+  };
+}

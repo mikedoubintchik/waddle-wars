@@ -4,6 +4,10 @@ var _scene_ids := PackedStringArray([
 	"runner_day_deck_kerb_b_v1", "runner_day_deck_kerb_c_v1", "runner_day_deck_kerb_v1",
 	"runner_day_iceberg_cluster_v1", "runner_day_research_lab_v1", "runner_day_signal_pylon_v1",
 ])
+var _instanced_ids := PackedStringArray([
+	"runner_day_deck_kerb_b_v1", "runner_day_deck_kerb_c_v1", "runner_day_deck_kerb_v1",
+	"runner_day_research_lab_v1", "runner_day_signal_pylon_v1",
+])
 const SEED := 20260818
 var _checks := 0
 var _failures := 0
@@ -53,13 +57,13 @@ func _ready() -> void:
 	_check("all_360m_colliders_pickups_powerups_match_fallback", _signature(authored) == _signature(fallback))
 	_check("all_360m_colliders_pickups_powerups_match_logic", _signature(authored) == signature)
 	var used := _authored_ids(authored)
-	_check("exactly_six_selected_roles_instanced", used == _scene_ids)
+	_check("five_authored_roles_and_reference_sea_ice_instanced", used == _instanced_ids and _has_reference_sea_ice(authored))
 	_check("partial_status_does_not_claim_whole_kit", not bool(authored.authored_day_kit_status()["active"]) and int(authored.authored_day_kit_status()["loaded"]) == 6)
 	var meshes := authored._authored_day_meshes.duplicate()
 	for index: int in 4:
 		authored.setup_golden_slice(SEED,1)
 		_check("retry_%d_same_gameplay" % index, _signature(authored) == signature)
-		_check("retry_%d_same_selected_roles" % index, _authored_ids(authored) == _scene_ids)
+		_check("retry_%d_same_selected_roles" % index, _authored_ids(authored) == _instanced_ids and _has_reference_sea_ice(authored))
 		_check("retry_%d_same_cached_meshes" % index, authored._authored_day_meshes == meshes)
 		_check("retry_%d_bounded_live_chunks" % index, authored._chunks.size() == RunnerTrack.GOLDEN_SLICE_CHUNKS)
 		await get_tree().process_frame
@@ -129,6 +133,18 @@ func _authored_ids(root: Node) -> PackedStringArray:
 			if not id in ids: ids.append(id)
 	ids.sort()
 	return ids
+
+func _has_reference_sea_ice(root: Node) -> bool:
+	var has_large := false
+	var has_small := false
+	for node: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		if not bool(node.get_meta("reference_sea_ice", false)):
+			continue
+		if node.name == "ReferenceSeaIce_sea_large":
+			has_large = true
+		elif node.name == "ReferenceSeaIce_sea_small":
+			has_small = true
+	return has_large and has_small
 
 func _check(label: String,ok: bool) -> void:
 	_checks += 1

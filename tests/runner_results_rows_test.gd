@@ -64,6 +64,14 @@ func _ready() -> void:
 		_check(panel.find_children("*", "ProgressBar", true, false).is_empty(),
 			tag + "completed receipt cannot imply remaining challenge progress")
 		_check_actions(hud, shape, tag)
+	var share_btn := hud._game_over.find_child("ResultsShareButton", true, false) as Button
+	_check(share_btn != null and share_btn.visible and share_btn.pressed.get_connections().size() > 0,
+		"results card mounts connected Share Run button")
+	if share_btn != null:
+		var recap := hud._game_over.find_child("ResultsRunRecap", true, false) as Control
+		_check(recap != null and recap.get_global_rect().encloses(share_btn.get_global_rect()),
+			"Share Run button stays cleanly enclosed inside ResultsRunRecap")
+		share_btn.pressed.emit()
 	# Progress belongs to an unfinished objective. A completed chip must never
 	# borrow the next goal's counter or imply that a per-run attempt carries over.
 	hud.show_game_over({"score":100, "missions":[], "mission_rows":[{

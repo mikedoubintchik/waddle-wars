@@ -32,6 +32,21 @@ startup notice. Generic JavaScript exceptions and unhandled rejections use
 `runtime`, including before the first menu. Older builds conflated these cases;
 do not retroactively identify the cause of their `loader` rows.
 
+The later browser diagnostic bridge retains `code=runtime` and adds only a fixed
+`reason` category: `runtime_<exception|rejection>_<pre_menu|post_menu>_<analytics|game|third_party|unknown>`.
+The server validates the whole category and accepts it only for browser-game
+runtime errors. `analytics` covers a separately loaded first-party analytics
+script, `game` covers the first-party game page/loader script, and `third_party`
+means an external script origin. An inline analytics-bridge exception may appear
+as `game` because the browser attributes it to the game page. Rejections have
+an `unknown` script bucket because their values are not
+inspected. No exception text, stack, filename, URL or rejection value is sent.
+At most three distinct runtime categories are queued per browser session.
+Older rows without `reason` remain unclassified; category narrows the failing
+area but does not establish the root cause of an individual exception.
+
+For `code=loader`, the updated browser shell classifies Godot's local fatal startup notice into fixed `reason` categories (`loader_missing_webgl2`, `loader_missing_feature`, `loader_download`, `loader_wasm`, `loader_fs`, `loader_start`, `loader_unknown`) and attaches client-measured `duration_ms` without sending raw notice text, URLs, or stacks. The telemetry Worker also excludes known search and social crawlers server-side (returning `204` without storing `User-Agent` strings) so crawler disconnects do not inflate `web_app` device counts or `loader` failure alerts.
+
 Scene recovery keeps `code=scene_load`. A watchdog expiry includes
 `reason=timeout` and `duration_ms` for active loading time; scene-swap and
 unexpected presentation failures use `reason=unknown`. Hidden-tab and native
@@ -130,19 +145,50 @@ player identifiers. Run with the bundled Python (includes cryptography):
 
 Use completed UTC dates, end exclusive, at most31 days. The collector reads the
 existing Wrangler credential and existing release credentials from their private
-local locations. It never prints credentials or changes permissions, consent,
+local locations. Expired Wrangler OAuth is refreshed locally before Cloudflare
+reads; no credential value is printed. It does not change permissions, consent,
 store settings, app releases or analytics configuration. Provider failures are
 isolated so all available sections remain reportable.
 
-- Website: Cloudflare GraphQL estimated edge visits/requests by date and host.
-  Keep `waddlewars.io`/`www.waddlewars.io` separate from `play.waddlewars.io`.
-  These include bots/QA and are not unique humans or clean marketing conversions.
-  Zone-wide page views must not be presented as marketing-site-only views.
+- Website traffic: `website_traffic_24h` reports estimated Cloudflare edge visits
+  for `waddlewars.io`/`www.waddlewars.io` over the same rolling window as the
+  audience readout. It reports `play.waddlewars.io` separately. Edge visits can
+  include bots/QA and are not unique people. The completed-date `website` source
+  remains available for dated context; never use zone-wide views as marketing traffic.
+- Website actions: `website_actions_24h` reports tracked `website_visit` page
+  loads and `cta_click` events by `play_browser`, `app_store`, and `google_play`.
+  The known release-test identity is excluded when its receipt is available;
+  other QA may remain. CTA clicks are outbound intent, not verified game starts
+  or store installs. Do not divide edge visits by tracked clicks: sources and
+  denominators differ. `cta_click_through_rate` uses tracked visit sessions with
+  a same-session CTA click divided by tracked visit sessions in the same window.
+  Website browser identities are diagnostics, not a primary marketing KPI.
+- Website-to-game conversion: `website_to_game_24h` counts browser CTA clicks
+  carrying a random one-navigation `ww_ref` token, then distinct tokens with a
+  matching web-game `session_start` and a `run_start` in that same game session.
+  The game strips the token from its URL where browser history permits. The
+  website sends browser CTA events independently of queued page visits and
+  waits up to 750 ms for a response on ordinary same-tab clicks. Modified
+  or new-tab clicks use immediate keepalive delivery without delaying navigation;
+  those and network failures can still undercount matches. The server-side join
+  requires the game events after the click, within 30 minutes,
+  with the same sanitized source/medium/campaign. Known website and game operator
+  installation IDs are excluded. Rates divide matched tokens by tokenized
+  browser clicks, never by edge visits or all historical clicks. A zero-token
+  window has unavailable rates. These are observed client events, not verified
+  humans, purchases, or store installs. Old events cannot be backfilled into
+  matched conversions. Schema migration `web-host/migrations/0004_analytics_referral.sql`
+  must precede the backend update; website and browser-game assets must ship
+  together. Public browser privacy copy must ship before measurement is called live.
 - Gameplay: D1 event/session aggregates for web, iOS and Android. Raw counts still
   include QA; use known exclusion receipts before claiming customer performance.
   Absent native rows remain unavailable consented coverage, not zero players.
 - Android vitals: OAuth `playdeveloperreporting`, provider freshness, Los Angeles daily boundaries, version codes and pagination. Empty/stale rows are not zero crashes.
-- Android installs/store performance: `devstorage.read_only` reads only Waddle's install overview and store-performance country CSV files from the console-observed bucket `pubsite_prod_9132521315692749104`. UTF-16 decoding, completed-date filtering and package validation preserve daily source fields. Never combine alternate breakdown totals or sum installed-audience snapshots. Owner-approved account-wide permission was saved October28, but the Waddle release identity still returned403. Bulk reports now use the existing `chancey-fastlane` account credential with verified access to this same developer account, privately stored0600 as `google-play-reporting.json`. No new key or broader permission was created. OAuth remains `devstorage.read_only`; queries remain Waddle-only. Actual CSV header `Package name` is validated.12 tests and real install/store-performance downloads pass; see canonical `docs/review/analytics-coverage-20261028/android-access-fix.json`. Report freshness may lag several days; retain explicit latest-date labels.
+- Android installs/store performance: `devstorage.read_only` reads Waddle's install overview and store-performance country and traffic-source CSV files from the console-observed bucket `pubsite_prod_9132521315692749104`. UTF-16 decoding, completed-date filtering and package validation preserve daily source fields. Never combine alternate breakdown totals or sum installed-audience snapshots. Owner-approved account-wide permission was saved October28, but the Waddle release identity still returned403. Bulk reports now use the existing `chancey-fastlane` account credential with verified access to this same developer account, privately stored0600 as `google-play-reporting.json`. No new key or broader permission was created. OAuth remains `devstorage.read_only`; queries remain Waddle-only. Actual CSV header `Package name` is validated.12 tests and real install/store-performance downloads pass; see canonical `docs/review/analytics-coverage-20261028/android-access-fix.json`. Report freshness may lag several days; retain explicit latest-date labels.
 - iOS: dedicated Sales and Reports key `PZKQ7L69ML`, private configuration `~/Library/Application Support/WaddleWarsSecrets/release/apple-analytics.json`, private key0600. Authorized one-time bootstrap used an existing Admin key in memory, not the scheduled job. Ongoing request `a459bd0f-488b-4230-ab02-9785a7764c10` created successfully. Reporting-key readback works. First reports may take1–2 days. Standard daily downloads, discovery/engagement, sessions and crashes are selected; all segments are downloaded with size/MD5 checks. A newer processing-date partition replaces all rows for an event date to avoid correction double-counting. Unique device/user columns must not be summed across dimensions. Apple opt-in sampling, privacy thresholds and2–5-day completeness limits apply.
+
+- The mobile ad pilot uses the campaign name `ww_native_pilot`. Google Play's traffic-source export supplies store listing visitors and acquisitions for rows tagged with both this campaign and `utm_source=chatgpt`. Apple supplies campaign-level downloads and product page activity in its Detailed reports. Read the store's `native_campaign` result separately from overall totals. Use the reported dates and show missing or withheld results as unavailable. First runs in game telemetry have no ad campaign identifier.
+
+  The noon report reads `native_campaign.conversions.daily` for each store. Apple counts first-time downloads and Google Play counts store listing acquisitions. A day appears only when the store discloses a count. The subtotal covers the disclosed days only. When store data arrives late, recheck the pilot dates even after they leave the usual seven-day window. For cost per acquisition, divide each mobile ad’s own spend by its positive store count only for matching, mature reporting dates. The Android campaign also contains earlier browser spend, so its campaign total cannot supply that calculation.
 
 Noon automation now runs this collector directly with private credentials and no browser/manual-login fallback. Provider failures remain explicit and are retried on the next run. Routine read-only reporting is not build/QA production; new collector validation uses the serialized storage wrapper. Tests cover provider isolation, freshness, pagination, encoding, date/package filtering, Apple segments and date-partition correction replacement. Native consented runtime delivery and mature retention remain separate from store reporting.

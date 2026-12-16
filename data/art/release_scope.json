@@ -782,7 +782,7 @@
         "assets/art/characters/hero_penguin_v1.tscn"
       ],
       "path": "scripts/characters/penguin_visual.gd",
-      "sha256": "304d1079afc3c1985afe443d5fb2d3005d8b498113748889ac71bac7bceb76ca"
+      "sha256": "e62b1ca8f2a2d9ad9f35927b1bddd08b333e67a0ca262acd250278f05d3c972d"
     },
     {
       "allowed_resources": [
@@ -807,7 +807,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/runner/runner_game.gd",
-      "sha256": "02651d0f7a71c166f38ade8772a2f2d63289bb7dba6d242587b8bfac0ee6539b"
+      "sha256": "8543cd3d9a6a0fd036fea59070dc99ea19b3ede472407570d9b7b6ca4410606d"
     },
     {
       "allowed_resources": [
@@ -865,7 +865,7 @@
         "assets/art/ui/menu/race_wordmark_v4.webp"
       ],
       "path": "scripts/ui/mode_select.gd",
-      "sha256": "464167787cb4f02101363ae6e7527fb112295239ba3226dbd8d7c54cfaaaf515"
+      "sha256": "7207043262b5b5a0f460bedbd953012572546ce85b8bf394b4596b1e28ed60c2"
     },
     {
       "allowed_resources": [
@@ -884,7 +884,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/utilities/game_config.gd",
-      "sha256": "4ec3d24ab327ef448a43d311ce62476a95fad59acd5f83ae2d9e9e6b2c3f4b99"
+      "sha256": "88c554a972ef159f527045e284e4d3cb82b63bede0a79b72cb236d74541073f5"
     },
     {
       "allowed_resources": [],

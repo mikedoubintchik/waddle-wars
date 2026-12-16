@@ -1817,6 +1817,19 @@
     },
     {
       "groups": [
+        "runner",
+        "texture"
+      ],
+      "id": "runner_hazards_reference_atlas_v2",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/hazards/hazards_reference_atlas_v2.png",
+      "production_ready": true,
+      "sha256": "357475949e8e2f8691d53ab50147a28b7e853d6db51c0cdd67b34f3cb9adf68e",
+      "source_export_id": "imagegen_runner_painted_ice_v1"
+    },
+    {
+      "groups": [
         "material_family",
         "runner",
         "runner_painted"
@@ -1826,7 +1839,7 @@
       "license_id": "project_original",
       "path": "res://assets/art/runner/materials/runner_painted_sea_v1.gdshader",
       "production_ready": true,
-      "sha256": "17c87e4b1f9aaecec97f053ee31e762cc9fba44f138b61daef8b9f925ec63f90",
+      "sha256": "6e0267b05c03d8f46a2d344d2e768761fec1d22c252317969509b2cbd126fc7d",
       "source_export_id": "imagegen_runner_painted_water_v1"
     },
     {
@@ -1854,7 +1867,7 @@
       "license_id": "project_original",
       "path": "res://assets/art/runner/materials/runner_painted_surface_v1.gdshader",
       "production_ready": true,
-      "sha256": "ae64fc0fd6dcb49454b1604535fca30306a44fef71e0af5998d7271626db3464",
+      "sha256": "9f14a48c615b688d6946d9f16bb461806f54eef1d177a22e0a88b82741c96761",
       "source_export_id": "imagegen_runner_painted_ice_v1"
     },
     {
@@ -1929,6 +1942,19 @@
     },
     {
       "groups": [
+        "material_family",
+        "runner"
+      ],
+      "id": "runner_ramp_arrows_v1",
+      "kind": "resource",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/materials/runner_ramp_arrows_v1.gdshader",
+      "production_ready": true,
+      "sha256": "9db9e401a449356cc48972fa9e64f9a057080fde1433668d2a1c3802bd13e646",
+      "source_export_id": "imagegen_runner_painted_ice_v1"
+    },
+    {
+      "groups": [
         "frontend",
         "runner",
         "runner_hud"
@@ -1940,6 +1966,58 @@
       "production_ready": true,
       "sha256": "11e6e40d9534808fbd68c34129b0ddced9904ce3e9fc21c4dc67e1370413b7fd",
       "source_export_id": "imagegen_runner_surfaces_v4"
+    },
+    {
+      "groups": [
+        "runner",
+        "texture"
+      ],
+      "id": "runner_world_obstacle_objects_v3",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/world_pickups/obstacle_objects_v3.png",
+      "production_ready": true,
+      "sha256": "4e13b3c9bb32ff768c13e5553d9565ec3f1fb2aea2a6672fecae8f67e8a91f79",
+      "source_export_id": "imagegen_runner_painted_ice_v1"
+    },
+    {
+      "groups": [
+        "runner",
+        "texture"
+      ],
+      "id": "runner_world_obstacle_surfaces_v2",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/world_pickups/obstacle_surfaces_v2.png",
+      "production_ready": true,
+      "sha256": "795829ce576edcfed880506398a8fdc614da9b6e9df95320cefbcc34807d9787",
+      "source_export_id": "imagegen_runner_painted_ice_v1"
+    },
+    {
+      "groups": [
+        "runner",
+        "texture"
+      ],
+      "id": "runner_world_powerups_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/world_pickups/powerups_v1.png",
+      "production_ready": true,
+      "sha256": "5612202e7c702a87189f334334cbe24c3dc24d0af6721374d402ce073d81778f",
+      "source_export_id": "imagegen_runner_painted_ice_v1"
+    },
+    {
+      "groups": [
+        "runner",
+        "texture"
+      ],
+      "id": "runner_world_sea_ice_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/runner/world_pickups/sea_ice_v1.png",
+      "production_ready": true,
+      "sha256": "5ced59b10ce40c367f67b8c5890eea536e4563a7b517c52920eabb6c1c4cb837",
+      "source_export_id": "imagegen_runner_painted_water_v1"
     },
     {
       "groups": [
@@ -2076,6 +2154,21 @@
         "equipment_reference",
         "frontend"
       ],
+      "id": "trail_frost_comet_particle_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/characters/trails/trail_frost_comet_particle_v1.webp",
+      "production_ready": true,
+      "sha256": "41e2e32e66b4f8b91d1d8fc3aea42832e1c596dbe95b332c23a6dea398291e3b",
+      "source_export_id": "imagegen_trail_snowflake_particle_v1"
+    },
+    {
+      "groups": [
+        "characters",
+        "cosmetic",
+        "equipment_reference",
+        "frontend"
+      ],
       "id": "trail_rainbow_particle_v1",
       "kind": "texture",
       "license_id": "project_original",
@@ -2083,6 +2176,21 @@
       "production_ready": true,
       "sha256": "ea7f1c2913c2ab446a059bc6f99cc5667255bb1e680e4c258dfd10ea435430f1",
       "source_export_id": "imagegen_trail_rainbow_particle_v1"
+    },
+    {
+      "groups": [
+        "characters",
+        "cosmetic",
+        "equipment_reference",
+        "frontend"
+      ],
+      "id": "trail_royal_aurora_particle_v1",
+      "kind": "texture",
+      "license_id": "project_original",
+      "path": "res://assets/art/characters/trails/trail_royal_aurora_particle_v1.webp",
+      "production_ready": true,
+      "sha256": "138d24f879c9f2b8628afeb3be89705096914b857fc4528f5bd0ad0085b74931",
+      "source_export_id": "imagegen_trail_aurora_particle_v1"
     },
     {
       "groups": [

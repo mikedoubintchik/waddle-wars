@@ -129,15 +129,24 @@ retained before the iOS handoff. Never start both devices together.
 
 ## iOS simulator build and install
 
+For current simulator QA, start at repository root and use only the task's
+existing iOS 27.x device. If it or the runtime is unavailable, stop rather than
+switching devices or downloading a runtime.
+
+```sh
+: "${WW_DEVICE:?Set WW_DEVICE to the task's iOS 27.x simulator UUID}"
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" check || exit 1
+```
+
 The installed Godot 4.7.1 iOS template contained an x86_64 simulator engine,
-despite its framework metadata advertising ARM64. The installed iOS 26.5
-runtime requires ARM64. Build genuine ARM64 simulator archives from unmodified
+despite its framework metadata advertising ARM64. The prior iOS simulator test
+required ARM64. Build genuine ARM64 simulator archives from unmodified
 Godot commit `a13da4feb8d8aefc283c3763d33a2f170a18d541`; never relabel another
 architecture, a device binary, or a Release binary as Debug.
 
 The existing isolated source and SCons environment are under
 `build/revenuecat-native/godot-ios-simulator-source` and `ios-engine-tools`.
-The successful command used Xcode 26.6, iPhoneSimulator SDK 26.5 and one worker:
+The historical successful build used Xcode 26.6, iPhoneSimulator SDK 26.5 and one worker:
 
 ```sh
 WW_ROOT="$PWD"
@@ -188,13 +197,14 @@ xcodebuild -project "$WW_IOS/build/ios-final/WaddleRevenueCatTest.xcodeproj" \
 ```
 
 Verify the resulting app executable is ARM64/IOSSIMULATOR and its RevenueCat
-resource bundle exists. Use `xcrun simctl boot`, `bootstatus -b`, `install`, and
-`launch` for the explicitly selected task device. `install` replaces only the
-isolated bundle while preserving userdata. Never erase the simulator. Record
-the app tree hashes, device UUID/runtime/model, source hashes and observed UI
-results. Original screenshots use `simctl io DEVICE screenshot`; this task's
-authorized local Maestro driver supplies grounded taps. Shut down that device
-with `simctl shutdown DEVICE` before handing the machine to Android.
+resource bundle exists. Use `python3 tools/dev/ios_simulator.py --device "$WW_DEVICE"`
+with `bootstatus`, `install <app-path>`, and `launch <bundle-id>`. `install`
+replaces only the isolated bundle while preserving userdata. Never erase the
+simulator. Record the app tree hashes, device UUID/runtime/model, source hashes
+and observed UI results. Use the same launcher with `screenshot <output-path>`
+for original screenshots. Point the authorized local Maestro driver at the same
+validated UUID; do not auto-detect devices. Use `shutdown` before handing the
+machine to Android.
 
 The stock iOS simulator engine explicitly disables Metal/Vulkan and uses
 OpenGL Compatibility. A 1206×2622 run timed out. A subsequent sample on the recovery screen

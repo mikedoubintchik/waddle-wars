@@ -412,7 +412,11 @@ func _update_selected_item(id: String, reveal_card: bool) -> void:
 			_detail_action.disabled = true
 			_detail_action.text = "LOADING PREVIEW" if _outfit_library.state == "loading" else "PREVIEW UNAVAILABLE"
 		_detail_action.accessibility_name = _detail_action.text
-		if _detail_action.text.begins_with("EQUIP "):
+		var info := CosmeticsDB.get_item(id) if not id.is_empty() else {}
+		if not id.is_empty() and not Progression.is_cosmetic_unlocked(id) \
+				and String(info.get("unlock_source", "")) == "streak_milestone":
+			_detail_action.accessibility_name = "Unlock by playing %d days in a row." % int(info.get("streak_days", 0))
+		elif _detail_action.text.begins_with("EQUIP "):
 			_detail_action.accessibility_name = "Equip %s. Saves this item only; equip other previewed items separately." % _detail_name.text
 		_detail_action.tooltip_text = _detail_action.accessibility_name
 		_fit_detail_action()
@@ -1072,6 +1076,7 @@ func _make_item_tile(id: String) -> Button:
 	var none := id.is_empty()
 	var info := CosmeticsDB.get_item(id) if not none else {}
 	var owned := none or Progression.is_cosmetic_unlocked(id)
+	var is_milestone := not none and String(info.get("unlock_source", "")) == "streak_milestone"
 	var equipped := Progression.get_equipped(_current_category) == id
 	var portrait := _profile.is_portrait()
 	var tile_width := _profile.safe_rect.size.x * (0.243 if portrait else 0.122)
@@ -1172,7 +1177,8 @@ func _make_item_tile(id: String) -> Button:
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(name)
 	var state := "EQUIPPED" if equipped else (
-		"OWNED" if owned else ExpeditionMenuStyle.grouped_amount(int(info.get("cost", 0))))
+		"OWNED" if owned else (
+			"DAY %d" % int(info.get("streak_days", 0)) if is_milestone else ExpeditionMenuStyle.grouped_amount(int(info.get("cost", 0)))))
 	var badge := PanelContainer.new()
 	badge.name = "ItemStatusBadge"
 	badge.visible = true
@@ -1196,7 +1202,7 @@ func _make_item_tile(id: String) -> Button:
 		check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		check.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		status_row.add_child(check)
-	else:
+	elif not is_milestone:
 		var fish := TextureRect.new()
 		fish.name = "ItemPriceFish"
 		fish.texture = _price_fish()

@@ -59,14 +59,6 @@ const COURSE_POSTER_PATHS: Dictionary = {
 	"iceberg": "res://assets/art/ui/course_posters/iceberg_bay_wave2.png",
 	"tutorial": "res://assets/art/ui/course_posters/waddle_school_wave1.png",
 }
-const COURSE_POSTER_TEXTURES: Dictionary = {
-	"aurora": preload("res://assets/art/ui/course_posters/aurora_ascent_wave1.png"),
-	"cinder": preload("res://assets/art/ui/course_posters/cinder_coast_wave2.png"),
-	"glacier": preload("res://assets/art/ui/course_posters/glacier_gauntlet_wave1.png"),
-	"hollow": preload("res://assets/art/ui/course_posters/sapphire_hollow_wave2.png"),
-	"iceberg": preload("res://assets/art/ui/course_posters/iceberg_bay_wave2.png"),
-	"tutorial": preload("res://assets/art/ui/course_posters/waddle_school_wave1.png"),
-}
 
 ## Most course posters in one landscape row before the grid wraps.
 const COURSE_COLUMNS_MAX: int = 3
@@ -1000,13 +992,13 @@ func _course_art(parent: Control, id: String, min_size: Vector2) -> Control:
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(frame)
 
-	# Preloaded script dependencies are decoded by SceneRouter's threaded scene
-	# load. Card construction only binds an existing texture; it never blocks the
-	# first course screen on synchronous disk IO or PNG decode.
-	var authored := COURSE_POSTER_TEXTURES.get(id) as Texture2D
-	if authored == null:
-		push_error("Missing authored course poster: %s" % id)
-	else:
+	# The gated course picker brings in its own art. Native and authoring
+	# builds retain the imported resources; production Web omits them.
+	var authored_path := String(COURSE_POSTER_PATHS.get(id, ""))
+	var authored: Texture2D
+	if not authored_path.is_empty() and ResourceLoader.exists(authored_path, "Texture2D"):
+		authored = ResourceLoader.load(authored_path, "Texture2D") as Texture2D
+	if authored != null:
 		var scene := TextureRect.new()
 		scene.name = "CoursePoster_%s" % id.capitalize()
 		scene.texture = authored

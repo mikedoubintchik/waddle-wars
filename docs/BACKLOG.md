@@ -151,6 +151,55 @@ Create approved polar-bear reference images first: readable silhouette, face, co
 
 **Done:** saved originals and provenance; consistent in-game model/animation matching the approved reference; desktop/phone captures compared side by side; required local checks and physical-device evidence for release. No art generation or runtime replacement is authorized by adding this item.
 
+### B12 — Check first-load delay and lane-change hitches
+
+**Status:** November 27 loader recovery and covered runner preparation fixes deployed and verified on the public Web game. The original playtest's in-run hitches, real cold-download timing, and the size of the initial pack remain open. **Priority:** triage with B01/B05. **Suggested owner:** coordinator / performance reviewer. [Production verification](review/browser-loading-20261127/production-receipt.json).
+
+One unpaid browser playtester reported slow loading and two brief hitches while sliding between lanes. Device, network and timing were not supplied. Reproduce on the current public build, measure load stages and frame/input timing, and ask for device details only if the tester replies. Keep load delay separate from in-run stutter. Do not infer a widespread regression from one report.
+
+**Done for triage:** named build, device/browser/network, measured load and frame traces or a documented nonreproduction; one scoped correction only if evidence supports it. [Exact feedback and reply](marketing/playtest-feedback-20261110.json).
+
+### B13 — Recheck first impression and Results score hierarchy
+
+**Status:** new playtest signal, November 10; design review candidate, not an authorized redesign. **Priority:** triage with B01/B03. **Suggested owner:** UI/art reviewer.
+
+The same playtester said the initial poster and end screen felt AI generated, the high score did not stand out, and letter shadows made text less crisp. Review the actual current menu/poster and Results screens at phone and desktop sizes. Test whether a larger central score, reduced text shadow and more coherent art treatment improve first-read clarity without obscuring existing failure, mission and retry information. Preserve the current accepted layout as the comparison baseline.
+
+**Done for triage:** current screenshots and one or two candidate comparisons with the tester's exact observations mapped to visible elements; accept a change only after readability and existing Results content are checked. [Exact feedback and reply](marketing/playtest-feedback-20261110.json).
+
+### B14 — Measure swipe response and soften lane motion
+
+**Status:** closed for perceived lag November 12. Owner played corrected local iPhone build54 and reported “I don't feel the lag.” This confirms the feel check, not measured event-to-visible-frame latency. **Suggested owner:** gameplay/performance reviewer if a new regression is reported.
+
+Player perceived roughly 500 ms or more between jump/slide command and response, sometimes hitting icebergs, and described side-to-side movement as abrupt and jarring. Treat this as a perceived delay estimate, not measured latency. Keep it separate from B12's browser loading and two isolated frame hitches. Previous runner code fired a gesture on threshold crossing (4.5% of the short screen edge) only within a 0.42 s window and moved lanes over 0.16 s with a fast-start ease-out; neither fact alone proved the cause. Capture input event, command acceptance, simulation response and first visible-frame times on the reported device/build, plus frame pacing during an ordinary run. A lane-motion correction must retain prompt dodge response and fair hazard collisions; compare the same obstacle timing and motion before/after.
+
+**Done for triage:** device/build and input method identified; one reproducible measured trace or documented nonreproduction; one bounded correction only if supported, with same-path latency and collision checks. The player's identity and private chat screenshots are intentionally not copied into the repository.
+
+**November 11 local finding:** the 0.42 s swipe cutoff silently discarded deliberate drags; a real viewport-dispatch regression reproduced it after 0.55 s. Lane easing covered more than half a lane in the first 50 ms. Both checks went red, then green after removing the cutoff and softening the fast-start curve while retaining the 0.16 s lane-change duration. Platform, slide and route checks passed (330/59/527). A phone-size Chrome capture then exposed camera lag that nearly clipped the penguin mid-lane-change. The portrait framing test went red at0.850 screen width; faster lateral camera follow passed111/111 camera-motion and1330/1330 composition checks. [Focused browser comparison](review/controls-feel-20261111/comparison.html) includes before/after phone frames, desktop current/reference, and a slow0.55s swipe accepted before finger release. This establishes code-level/browser-simulated correction, not the tester's actual iPhone latency. One same-build field trace or human replay remains before B14 can fully close.
+
+**Android emulator diagnostic:** Public build53 on the host-GPU emulator showed a jump by the next0.2-second sampled frame after a110ms ADB swipe; SurfaceFlinger p95 presentation interval was18.07ms across126 samples. The first software-rendered emulator attempt was too slow for timing. The tested package predates the local B14 fix, and the slide swipe occurred after a collision, so neither corrected native latency nor slide response is closed. [Receipt](review/controls-feel-20261111/android-emulator-profile.json).
+
+**Follow-up profile:** A fresh public Android53 run reproduced a silent slow-swipe failure: DOWN,600ms hold,500px downward MOVE,UP did not slide, while a short upward control jumped. The local correction's matching browser candidate accepted a550ms slow drag before release in44.59ms of CDP observation and reported SLIDE. [Profile](review/controls-feel-20261111/lag-profile-20261111.json). Native corrected-source timing and the tester's iPhone path remain unverified; storage/preservation currently prevents a safe new native build.
+
+**Platform follow-up:** owner identified tester platform as iPhone app; tester build remains unknown. Paired owner iPhone has public1.2.1/build53. Owner directed simulator rather than phone replay. Existing iPhone15 Pro Max simulator only has stale build47 and its software-rendering path is known to be slow; one bounded launch showed slow startup. It was shut down without erasing state. Neither that simulator nor a fresh software-rendered simulator build can establish the reported physical-iPhone 500ms latency. Retain the local correction and seek one same-build human replay or measured physical trace when the next native candidate is ready.
+
+**November12 owner phone QA:** Local staging-bound1.2.1/build54 containing B14 fix was development-signed, installed over public53 without uninstall, read back and launched on owner's iPhone. [Install receipt](review/controls-feel-20261112/device-install-receipt.json). Owner then played and reported no perceived lag. B14 is5/5 for the bounded correction and owner feel check; instrumented native latency and the original tester's exact build remain unknown. No store publication.
+
+### B15 — Review avalanche payoff and pickup variety after controls
+
+**Status:** focused review complete November 11; no new runtime change justified. **Priority:** revisit only after same-build repeat-play evidence. **Suggested owner:** gameplay/art reviewer.
+
+Player wanted a more animated, dramatic avalanche game-over and more varied temporary powers, mentioning invisibility. First compare current catch sequence and existing shield, magnet and score multiplier against actual playtest comprehension and excitement. Improve the catch's visible payoff if the current sequence reads weakly; test any new ability against obstacle readability, fairness and the economy before adding it. No new power-up, broad visual pass or release is authorized by this entry.
+
+**November11 focused correction:** The first actual render showed a rectangular powder strip and visible gap; it was rejected. Final r6 moves the existing full-width painted snow over the lower body while the approved rear-view penguin lifts, then fills the screen. Desktop and phone actual QA frames passed76/76 each and were compared with saved reference and rejected images in [the visual review](review/avalanche-response-20261111/comparison.html). Catch/end/snow checks pass70/223/70. Owner visual review remains; no continuous recording, device or release claim. No new power is justified by the playtest yet; ask which existing pickup players seek after controls and catch are clear. [Current checkpoint](ACTIVE_STATE.md).
+
+### B16 — Ship queued newsletter copy simplification & Home streak pill polish
+
+**Status:** implemented and locally verified on `main` December 8; awaiting the next scheduled Web (`1.2.6`) / native (`1.2.6`) release cut.
+
+- **Simplified in-game Penguin Club newsletter copy** (`scripts/ui/newsletter_signup.gd`, `scripts/network/newsletter_client.gd`): removed `13+` / `16+` age-threshold phrasing to match the 9+ game rating and simplified the message to "no spam, ever — unsubscribe anytime" (`./run_tests.sh play_streak_and_newsletter` passed `72/72`). Queued for next Web (`1.2.6`) and native (`1.2.6`).
+- **Home streak badge frosted pill width polish** (`scripts/ui/main_menu_premium.gd`, `_sync_streak_badge_size()`): ensures the snow-topped cream pill wraps both the flame icon and streak label across desktop and portrait phone. Already live on Web `1.2.2`; queued on `main` for native `1.2.6`.
+
 ## Explicitly outside the next iteration
 
 New biome catalogue, multiplayer, battle pass, subscriptions, streak pressure, ads, paid revives, fish sales, more cosmetic variants, broad UI redesign, and paid acquisition. They add substantial work before we know which part people want more of. Voluntary challenge sharing can follow B07/B08 once links can reproduce the same versioned experience. Revisit only with evidence and owner selection.

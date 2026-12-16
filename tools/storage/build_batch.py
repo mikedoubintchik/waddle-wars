@@ -15,11 +15,14 @@ import json
 import os
 from pathlib import Path
 import secrets
+import re
+import shutil
 import stat
 import subprocess
 import sys
 
 STATE_ROOT = Path.home() / 'Library/Application Support/WaddleWarsBuildRetention'
+NATIVE_OUTPUTS = Path.home() / 'Library/Application Support/WaddleWarsLaunchCandidates'
 LEASE_ENV = ('WADDLE_BUILD_LEASE', 'WADDLE_BUILD_TOKEN')
 PROTECTED_SUFFIXES = ('.app', '.xcarchive', '.dsym', '.ipa', '.apk', '.aab', '.apks',
                       '.jks', '.keystore', '.p12', '.p8', '.pem', '.key', '.mobileprovision')
@@ -122,7 +125,7 @@ def deferred_roots(plan, retired):
 
 
 def shape(plan, allow_retired=False):
-    require(plan.get('schema') == 1 and plan.get('platform') in ('android', 'ios', 'web', 'qa', 'sdk'),
+    require(plan.get('schema') == 1 and plan.get('platform') in ('android', 'ios', 'web', 'web-worker', 'qa', 'sdk'),
             'Retention plan schema/platform required')
     require(plan.get('batch_id') and plan.get('recipe'), 'Batch identity and recreation recipe required')
     current = [real(p, False) for p in plan['current']]
@@ -148,6 +151,11 @@ def shape(plan, allow_retired=False):
             'Explicit owned output paths must be within current batch')
     require(current[0] in owned, 'Current must be the exact generation output, not a parent umbrella over owned generations')
     roots = [real(item['root'], not allow_retired) for item in plan['retire']]
+    if plan['platform'] == 'web-worker':
+        require(current[0] in {source / 'build' / 'web-worker' for source in sources}
+                and not fallback and not roots and not plan.get('deferred_retirement')
+                and not plan.get('retained_releases'),
+                'Worker-only batches reuse build/web-worker and do not retire or defer other builds')
     require(all(r.is_dir() or (allow_retired and not r.exists()) for r in roots), 'Retire only explicit batch directories')
     require(not any(protected_name(r) for r in roots), 'Protected signed/source path cannot be a retirement root')
     require(all(any(inside(r, m) and r != m for m in managed) for r in roots), 'Retire only named batch children')
@@ -452,6 +460,7 @@ def run(plan_path, command, state_root=STATE_ROOT, resume=False):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         state_path = state_root / 'state.json'
         prior = read(state_path) if state_path.exists() else {}
+        require(not prior.get('native_retirement'), 'Finish pending native build retirement first')
         if resume:
             require(prior.get('status') in ('building', 'cleanup_pending', 'build_failed_pending'), 'No interrupted/pending batch')
             require(prior.get('plan_sha256') == sha(plan_path), 'Resume exact sealed plan; changed proof needs targeted reconciliation')
@@ -463,6 +472,7 @@ def run(plan_path, command, state_root=STATE_ROOT, resume=False):
             roots = list(map(Path, (x['root'] for x in plan['retire'])))
             kept = list(map(Path, plan['current'] + plan['fallback']))
             release_batches = []
+            release_paths = {}
             for release in plan.get('retained_releases', []):
                 root = real(release['batch'])
                 artifact = real(release['artifact'])
@@ -473,6 +483,8 @@ def run(plan_path, command, state_root=STATE_ROOT, resume=False):
                 for record in exact[1:]:
                     require(record.is_file() and record.stat().st_size <= 2*1024*1024
                             and record.suffix.lower() in ('.json', '.log', '.md', '.txt', '.cfg'), 'Release record exemption must be small receipt/recipe')
+                release_paths.setdefault(root, []).extend(exact)
+            for root, exact in release_paths.items():
                 for directory, dirs, files in os.walk(root, followlinks=False):
                     dirs[:] = [d for d in dirs if not any(inside(Path(directory)/d, p) for p in roots + exact)]
                     for name in files:
@@ -507,7 +519,7 @@ def run(plan_path, command, state_root=STATE_ROOT, resume=False):
                         'Existing generation ownership cannot expand or be inferred from a legacy parent; '
                         'use an exact successor generation and reconcile the old outputs')
             available = free(state_root)
-            reserve = {'android': 10 * 1024**3, 'web': 6 * 1024**3}.get(plan['platform'], 0)
+            reserve = {'android': 10 * 1024**3, 'web': 6 * 1024**3, 'web-worker': 6 * 1024**3}.get(plan['platform'], 0)
             require(available >= reserve, f'Build reserve unavailable: {available / 1e9:.2f} GB free; need {reserve / 1e9:.2f} GB')
             prior = {'status': 'building', 'pid': os.getpid(), 'token': secrets.token_hex(24),
                      'batch_id': plan['batch_id'], 'plan': str(plan_path), 'plan_sha256': sha(plan_path),
@@ -595,6 +607,110 @@ def run(plan_path, command, state_root=STATE_ROOT, resume=False):
         return 0
 
 
+def native_retirement_roots(plan):
+    platform = plan['platform']
+    require(plan.get('schema') == 1 and platform in ('ios', 'android'), 'Native retirement plan required')
+    require(plan['dependency_roots'] and isinstance(plan['live_reference_files'], list),
+            'Name the live consumers to check before retirement')
+    roots = []
+    evidence_paths = []
+    for generation in plan['generations']:
+        build = generation['build']
+        require(type(build) is int and build > 0 and generation['roots'], 'Exact native build number and folders required')
+        evidence = real(generation['evidence'])
+        evidence_paths.append(evidence)
+        receipt = read(evidence)
+        if generation['disposition'] == 'owner_named':
+            require(receipt.get('kind') == 'owner_named_native_retirement' and receipt.get('authorization')
+                    and platform in receipt['platforms'] and build in receipt['build_numbers'],
+                    'Owner authorization must name this platform and build')
+        else:
+            require(generation['disposition'] == 'released' and receipt.get('platform') == platform
+                    and receipt.get('build') == build and receipt.get('store_state') in
+                    ({'READY_FOR_SALE', 'READY_FOR_DISTRIBUTION'} if platform == 'ios' else {'completed'})
+                    and receipt.get('public_release_verified') is True, 'Verified public release receipt required')
+        for name in generation['roots']:
+            root = real(name, False)
+            require(root.parent == NATIVE_OUTPUTS and re.fullmatch(rf'{platform}-[A-Za-z0-9_-]+-b{build}(?:-r[0-9]+)?', root.name),
+                    'Use a direct native candidate folder matching the platform and build number')
+            require(root not in roots, 'Duplicate retirement folder')
+            roots.append(root)
+    require(roots, 'No native build folders specified')
+    records = [*evidence_paths, real(plan['receipt'], False), *map(real, plan['live_reference_files'])]
+    require(not any(inside(p, root) for p in records for root in roots), 'Evidence must survive retirement')
+    return roots
+
+
+def check_native_contents(root):
+    # Links in Xcode build products are disposable directory entries. rmtree never follows them.
+    # Keep credentials, source repositories and device state out of generated-build disposal.
+    for base, dirs, files in os.walk(root, followlinks=False, onerror=raise_os_error):
+        for name in dirs + files:
+            lower = name.lower()
+            require(lower != '.git' and not lower.endswith(('.jks', '.keystore', '.p12', '.pfx', '.p8', '.pem', '.key'))
+                    and not lower.startswith(('userdata', 'snapshot.img', 'savegame')),
+                    f'Protected credential, source history or device state inside retired build: {Path(base)/name}')
+
+
+def raise_os_error(error):
+    raise error
+
+
+def retire_native(plan_path):
+    plan_path = real(plan_path)
+    plan = read(plan_path)
+    roots = native_retirement_roots(plan)
+    receipt = real(plan['receipt'], False)
+    require(not any(inside(plan_path, root) for root in roots), 'Retirement plan must survive')
+    identity = sha(plan_path)
+    STATE_ROOT.mkdir(parents=True, exist_ok=True)
+    with (STATE_ROOT / 'batch.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        registry = STATE_ROOT / 'state.json'
+        state = read(registry) if registry.exists() else {}
+        require(state.get('status') not in ('building', 'cleanup_pending', 'build_failed_pending'),
+                'A build or its cleanup is in progress')
+        pending = state.get('native_retirement')
+        if pending is None and receipt.exists():
+            done = read(receipt)
+            require(done.get('plan_sha256') == identity and done.get('status') == 'native_retirement_complete'
+                    and all(not root.exists() for root in roots), 'Previous receipt differs or retired build reappeared')
+            return 0
+        if pending is None:
+            require(all(root.is_dir() for root in roots), 'An explicitly named native build folder is missing')
+            activity(plan, roots)
+            for root in roots:
+                check_native_contents(root)
+            pending = {'plan_sha256': identity, 'available_before': free(STATE_ROOT), 'folders': {}}
+            for root in roots:
+                tomb = root.with_name('.retiring-' + root.name + '-' + secrets.token_hex(8))
+                require(not tomb.exists() and not tomb.is_symlink(), 'Retirement destination occupied')
+                pending['folders'][str(root)] = {'inode': stamp(root)[:2], 'tomb': str(tomb)}
+            state['native_retirement'] = pending
+            write(registry, state)
+        require(pending['plan_sha256'] == identity, 'Resume the pending native retirement plan first')
+        for root in roots:
+            entry = pending['folders'][str(root)]
+            tomb = real(entry['tomb'], False)
+            require(tomb.parent == root.parent and tomb.name.startswith('.retiring-' + root.name + '-'),
+                    'Invalid pending retirement path')
+            if root.exists():
+                require(root.is_dir() and stamp(root)[:2] == entry['inode'] and not tomb.exists(),
+                        'Retired generation replaced or destination occupied')
+                root.rename(tomb)
+            if tomb.exists():
+                require(tomb.is_dir() and stamp(tomb)[:2] == entry['inode'], 'Quarantined folder replaced')
+                shutil.rmtree(tomb)
+        state['tracked_outputs'] = [entry for entry in state.get('tracked_outputs', [])
+                                    if not any(inside(Path(entry['path']), root) for root in roots)]
+        write(receipt, {'status': 'native_retirement_complete', 'utc': now(), 'plan_sha256': identity,
+                        'retired_roots': [str(root) for root in roots],
+                        'available_before': pending['available_before'], 'available_after': free(STATE_ROOT)})
+        del state['native_retirement']
+        write(registry, state)
+        return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -603,6 +719,7 @@ def main():
         p = sub.add_parser(name); p.add_argument('--plan', required=True, type=Path)
         if name == 'run':
             p.add_argument('command', nargs=argparse.REMAINDER)
+    p = sub.add_parser('retire-native'); p.add_argument('--plan', required=True, type=Path)
     p = sub.add_parser('check-lease'); p.add_argument('--output', type=Path); p.add_argument('--platform')
     args = parser.parse_args()
     try:
@@ -610,6 +727,8 @@ def main():
             require(not args.output.exists(), 'Sealed plan must be a new file')
             write(args.output, seal(read(args.plan)))
             return 0
+        if args.action == 'retire-native':
+            return retire_native(args.plan)
         if args.action == 'check-lease':
             require_lease(args.output, args.platform); return 0
         command = getattr(args, 'command', [])

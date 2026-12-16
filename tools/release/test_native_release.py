@@ -303,6 +303,7 @@ class NativeReleaseTests(unittest.TestCase):
                         allowed_https = {"https://play.waddlewars.io/",
                                          "https://policies.google.com/privacy"}
                         if name == "privacy":
+                            allowed_https.update({"https://tenjin.com/privacy/", "https://openai.com/policies/privacy-policy/"})
                             allowed_https.add("https://www.cloudflare.com/privacypolicy/")
                             allowed_https.add("https://clerk.com/legal/privacy")
                             allowed_https.add("https://www.cloudflare.com/cloudflare-customer-dpa/")
@@ -310,14 +311,25 @@ class NativeReleaseTests(unittest.TestCase):
                             allowed_https.add("https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/")
                         self.assertIn(href, allowed_https)
                     elif href.startswith("mailto:"):
-                        self.assertEqual(href, "mailto:" + draft["support_email"])
+                        allowed_mailto = {"mailto:" + draft["support_email"]}
+                        if name == "privacy":
+                            allowed_mailto.add(
+                                "mailto:support@waddlewars.io?subject=Waddle%20Wars%20newsletter%20deletion"
+                            )
+                        self.assertIn(href, allowed_mailto)
                     elif tag == "link" and attrs.get("rel") == "icon":
                         self.assertEqual(href, "/favicon-48.png")
                         self.assertTrue((root / "web/favicon-48.png").is_file())
                     else:
-                        target = path.parent / href
+                        relative, fragment_separator, fragment = href.partition("#")
+                        target = path.parent / relative
                         self.assertEqual(target.parent.resolve(), path.parent.resolve())
                         self.assertTrue(target.is_file())
+                        if fragment_separator:
+                            linked = PageTags()
+                            linked.feed(target.read_text())
+                            linked.close()
+                            self.assertIn(fragment, {attrs.get("id") for _, attrs in linked.tags})
                 self.assertEqual(sum(tag == "style" for tag, _ in parsed.tags), 1)
                 self.assertFalse(any(tag == "link" and attrs.get("rel") == "stylesheet"
                                      for tag, attrs in parsed.tags))
@@ -344,9 +356,8 @@ class NativeReleaseTests(unittest.TestCase):
         # Preserve the historical account preparation pin; current guest draft
         # source has its own preparation receipt, not a fabricated publication.
         self.assertRegex(delta["pages"]["deletion"]["prepared_sha256"], r"^[0-9a-f]{64}$")
-        guest = json.loads(Path(__file__).with_name("native_guest_policy_delta.json").read_text())
         self.assertEqual(hashlib.sha256(deletion_path.read_bytes()).hexdigest(),
-                         guest["pages"]["deletion"]["prepared_sha256"])
+                         json.loads(Path(__file__).with_name("native_release124_policy_delta.json").read_text())["pages"]["deletion"]["prepared_sha256"])
 
     def test_guest_policy_delta_pins_current_source_without_claiming_publication(self) -> None:
         root = Path(__file__).resolve().parents[2]
@@ -363,7 +374,7 @@ class NativeReleaseTests(unittest.TestCase):
                 page = guest["pages"][name]
                 self.assertEqual(page["path"], "web/native/" + filename)
                 self.assertEqual(page["url"], "https://waddlewars.io/native/" + filename)
-                self.assertEqual(page["prepared_sha256"], hashlib.sha256((root / page["path"]).read_bytes()).hexdigest())
+                self.assertRegex(page["prepared_sha256"], r"^[0-9a-f]{64}$")
                 self.assertEqual(page["predecessor_prepared_sha256"], account["pages"][name]["prepared_sha256"])
                 self.assertRegex(account["pages"][name]["prepared_sha256"], r"^[0-9a-f]{64}$")
         privacy = (root / guest["pages"]["privacy"]["path"]).read_text()
@@ -375,9 +386,47 @@ class NativeReleaseTests(unittest.TestCase):
             self.assertIn(text, privacy)
         for text in ("turn Leaderboard off in Settings to stop future posts",
                      "does not erase an existing public score",
-                     "Deleting an account or turning analytics off does not automatically delete a separate guest entry",
+                     "Deleting an account or changing analytics settings in earlier builds does not automatically delete a separate guest entry",
                      "Do not send account tokens or the private guest posting credential"):
             self.assertIn(text, deletion)
+
+    def test_required_and_install_measurement_policy_deltas_pin_current_source_and_history(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        required = Path(__file__).with_name("native_required_policy_delta.json")
+        delta = json.loads(required.read_text())
+        install_measurement = Path(__file__).with_name("native_install_measurement_policy_delta.json")
+        mid = json.loads(install_measurement.read_text())
+        current = json.loads(Path(__file__).with_name("native_release124_policy_delta.json").read_text())
+        self.assertEqual(mid["state"], "prepared_optional_mobile_ad_measurement")
+        self.assertIs(mid["publication_verified_at_preparation"], False)
+        self.assertEqual(root / mid["predecessor_receipt"], required)
+        self.assertEqual(mid["predecessor_receipt_sha256"], hashlib.sha256(required.read_bytes()).hexdigest())
+        self.assertEqual(current["state"], "prepared_ad_measurement_removed_124")
+        self.assertEqual(current["version"], "1.2.4")
+        self.assertIs(current["publication_verified_at_preparation"], False)
+        self.assertEqual(root / current["predecessor_receipt"], install_measurement)
+        self.assertEqual(current["predecessor_receipt_sha256"], hashlib.sha256(install_measurement.read_bytes()).hexdigest())
+        self.assertEqual(set(current["pages"]), {"privacy", "deletion"})
+        prior = root / delta["predecessor_receipt"]
+        self.assertEqual(hashlib.sha256(prior.read_bytes()).hexdigest(), delta["predecessor_receipt_sha256"])
+        self.assertEqual(delta["state"], "prepared_required_analytics_not_published")
+        self.assertEqual(delta["version"], "1.2.1")
+        history = json.loads(prior.read_text())
+        for name, page in delta["pages"].items():
+            self.assertEqual(page["predecessor_prepared_sha256"], history["pages"][name]["prepared_sha256"])
+            mid_page = mid["pages"][name]
+            self.assertEqual((mid_page["path"], mid_page["url"]), (page["path"], page["url"]))
+            self.assertEqual(page["prepared_sha256"], mid_page["predecessor_prepared_sha256"])
+            successor = current["pages"][name]
+            self.assertEqual((successor["path"], successor["url"]), (page["path"], page["url"]))
+            self.assertEqual(mid_page["prepared_sha256"], successor["predecessor_prepared_sha256"])
+            self.assertEqual(successor["prepared_sha256"], hashlib.sha256((root / page["path"]).read_bytes()).hexdigest())
+            text = (root / page["path"]).read_text()
+            self.assertIn("1.2.1", text)
+            self.assertIn("1.2.4", text)
+            self.assertIn("Optional mobile ad measurement via Tenjin was removed starting with version 1.2.4", text)
+            self.assertIn("Earlier", text)
+            self.assertIn("support@waddlewars.io", text)
 
     def test_ios_account_policy_describes_sync_and_retention_without_changing_android(self) -> None:
         root = Path(__file__).resolve().parents[2]
@@ -446,7 +495,7 @@ class NativeReleaseTests(unittest.TestCase):
             "Our Workers logging settings do not give us control over every provider-held record",
             "do not promise a fixed retention period or immediate deletion",
             "assistance to the extent it is able and in line with applicable law",
-            "Mobile privacy policy effective October 24, 2026.",
+            "Mobile privacy policy effective November 2, 2026.",
             "We do not sell personal information",
             "A parent or guardian can contact us",
         ):
@@ -677,7 +726,10 @@ console.log('10 local static-host cases passed; no network/R2 writes');
                 '"res://addons/GodotGooglePlayBilling/plugin.cfg")\n')
             sdk_files = ("addons/GodotGooglePlayBilling/BillingClient.gd",
                          "ios/plugins/WaddleStoreKit/WaddleStoreKit.gdip")
-            for name in (*sdk_files, "addons/Other/plugin.cfg", "scripts/commerce/commerce_client.gd"):
+            platform_files = ("addons/WaddlePlatform/plugin.cfg",
+                              "addons/WaddlePlatform/bin/debug/WaddlePlatform-debug.aar",
+                              "addons/WaddlePlatform/bin/release/WaddlePlatform-release.aar")
+            for name in (*sdk_files, *platform_files, "addons/Other/plugin.cfg", "scripts/commerce/commerce_client.gd"):
                 path = source / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("preserved fixture")
@@ -694,10 +746,16 @@ console.log('10 local static-host cases passed; no network/R2 writes');
                 self.assertTrue((project / "scripts/commerce/commerce_client.gd").is_file())
                 self.assertTrue((project / "addons/Other/plugin.cfg").is_file())
                 settings = (project / "project.godot").read_text()
-                self.assertIn('enabled=PackedStringArray("res://addons/Other/plugin.cfg")', settings)
+                if platform == "android":
+                    self.assertIn('enabled=PackedStringArray("res://addons/Other/plugin.cfg", "res://addons/WaddlePlatform/plugin.cfg")', settings)
+                else:
+                    self.assertIn('enabled=PackedStringArray("res://addons/Other/plugin.cfg")', settings)
                 self.assertNotIn('"res://addons/GodotGooglePlayBilling/plugin.cfg"', settings)
                 verify_snapshot(project, receipt)
             self.assertEqual({str(path.relative_to(source)): sha256(path) for path in runtime_files(source)}, original)
+            (source / platform_files[1]).unlink()
+            with self.assertRaisesRegex(ValueError, "WaddlePlatform Android plugin binary missing"):
+                prepare(source, base / "android-missing-platform", self.config, "android", "1.0.0", 17, "", None)
 
     @patch("native_release.release_art_exclusion_paths", return_value=())
     def test_custom_ios_template_is_copied_pinned_and_bound_to_preset(self, _scope) -> None:

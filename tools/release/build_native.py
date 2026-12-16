@@ -259,6 +259,8 @@ def main() -> int:
     parser.add_argument("--jdk", type=Path, help="Explicit existing JDK for credential-free Android verification")
     parser.add_argument("--leaderboard-environment", choices=LEADERBOARD_ENVIRONMENTS, default="staging",
                         help="Must match the prepared channel; production requires an explicit flag")
+    parser.add_argument("--seed-imports-from", action="append", type=Path, default=None,
+                        help="Optional existing project root(s) for hash-verified warm .godot/imported seeding")
     args = parser.parse_args()
     if __name__ == '__main__':
         _batch_runpy.run_path(str(_BatchPath(__file__).resolve().parents[1] / 'storage/build_batch.py'))['guarded_cli'](args.candidate, None)
@@ -324,6 +326,11 @@ def main() -> int:
         receipt["state"] = "building"
         receipt["engine_version"] = version
         (candidate / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        if args.seed_imports_from:
+            from warm_import_seed import seed_verified_imports
+            receipt["warm_import_seed"] = seed_verified_imports(
+                project, args.seed_imports_from, receipt["prepared_files"],
+                candidate / "logs/warm-import-seed.json")
         # Editor import cannot run game autoloads. A temporary custom user path
         # also prevents accidental import-time tooling touching a player's save.
         import_receipt = candidate / "logs/serial-import.json"

@@ -264,8 +264,8 @@ def archive(candidate: Path, run: Path, *, receipt_sha256: str, source_sha256: s
         raise ValueError("Verified existing profile/signer identity mismatch")
     signing_identity_available(certificate_sha1)
     version = checked_public([str(xcodebuild), "-version"])
-    if not re.match(r"\AXcode 26\.\d+(?:\.\d+)?\nBuild version [A-Za-z0-9]+\s*\Z", version):
-        raise ValueError("Reviewed Xcode26 toolchain required")
+    if not re.match(r"\AXcode 2[67]\.\d+(?:\.\d+)?\nBuild version [A-Za-z0-9]+\s*\Z", version):
+        raise ValueError("Reviewed Xcode 26/27 toolchain required")
     build = exported["build_number"]
     archive_path = run / f"WaddleWars-build{build}.xcarchive"
     result_path = run / f"Archive-build{build}.xcresult"

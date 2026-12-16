@@ -32,10 +32,11 @@ func _run() -> void:
 	_check(menu.get("_step") == "course" and menu.get("_buttons").size() == 6,
 		"Five real course selections and Back constructed")
 	var constants: Dictionary = menu.get_script().get_script_constant_map()
-	var posters: Dictionary = constants.get("COURSE_POSTER_TEXTURES", {})
-	_check(posters.size() == 6, "All six required authored poster resources instantiated")
+	var posters: Dictionary = constants.get("COURSE_POSTER_PATHS", {})
+	_check(posters.size() == 6, "All six authored course poster paths are registered")
 	for key: String in ["aurora", "cinder", "glacier", "hollow", "iceberg", "tutorial"]:
-		var texture := posters.get(key) as Texture2D
+		var path := String(posters.get(key, ""))
+		var texture := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 		var decoded := texture.get_image() if texture != null else null
 		_check(decoded != null and not decoded.is_empty() and decoded.get_width() > 0 and decoded.get_height() > 0,
 			"Packed course poster decoded: " + key)

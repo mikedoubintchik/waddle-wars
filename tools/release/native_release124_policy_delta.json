@@ -1,0 +1,23 @@
+{
+  "state": "prepared_ad_measurement_removed_124",
+  "version": "1.2.4",
+  "publication_verified_at_preparation": false,
+  "predecessor_receipt": "tools/release/native_install_measurement_policy_delta.json",
+  "predecessor_receipt_sha256": "24b1db5bb9518883abec61432c5ee5848a81fdc6a8f9a036ae26a95c4d92fa81",
+  "pages": {
+    "privacy": {
+      "path": "web/native/privacy.html",
+      "url": "https://waddlewars.io/native/privacy.html",
+      "predecessor_prepared_sha256": "7a2f2c049599225f293d503b438b56bd0cff15d600a0219df6067ed4ccf61454",
+      "source_before_this_change_sha256": "7a2f2c049599225f293d503b438b56bd0cff15d600a0219df6067ed4ccf61454",
+      "prepared_sha256": "d574b959c38a8dfc9875bb5a68e85e8a03931d3b623395dba79df549bfdbb35a"
+    },
+    "deletion": {
+      "path": "web/native/delete-data.html",
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "predecessor_prepared_sha256": "aa6b22904632f512461e108cd442d2dca9fdcbddceccffb84868271412bff228",
+      "source_before_this_change_sha256": "aa6b22904632f512461e108cd442d2dca9fdcbddceccffb84868271412bff228",
+      "prepared_sha256": "ae83d2fe82460c42238c69e522fa30b620db9a9e4eaf105946914fb5c9c49fe0"
+    }
+  }
+}

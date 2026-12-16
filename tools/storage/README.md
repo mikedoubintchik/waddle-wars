@@ -1,5 +1,9 @@
 # Build/QA completion includes cleanup
 
+## Routine marketing evidence exception — owner November2
+
+Owner November2: routine marketing screenshots, publication proofs and small receipts are exempt from build_batch.py and QA-generation cleanup gates. Save them directly under qa_shots/marketing-pilot/evidence/YYYY-MM-DD/. Preserve existing files. Never block otherwise authorized marketing on unrelated QA folder retention. This exception does not waive build/export/signing, large gameplay capture/render, deletion, release or publication-verification requirements.
+
 The old policy was prose: build commands returned success without running a
 retention operation. Candidate-local Gradle homes, immutable source/template
 copies, exported packs and dated QA originals consequently accumulated between
@@ -11,10 +15,28 @@ prepare/build/sign/verify or QA command, then executes the bounded cleanup.
 It returns success only after writing the measured cleanup receipt. Native
 export, signing and verification remain one batch; no cleanup runs between them.
 
+## Retiring a released native build
+
+Owner update November 24: after the store release is verified and live consumers finish, retire the local iOS or Android generation, including the signed IPA/AAB and generated archives. No copy of the old build or fallback is required. Store credentials, signing keys, active device data, canonical source, and independently needed review evidence belong outside retired outputs. Keep public version/build and checksum receipts so the shipped revision can still be identified. The owner also explicitly retired superseded builds 54 and 55 on both platforms.
+
+Use `python3 tools/storage/build_batch.py retire-native --plan /absolute/path/to/plan.json` before packaging the next generation or when closing a release. A plan names the exact platform, numeric build, direct candidate folders and durable receipt path, using schema 1. Each entry under `generations` has `build`, `roots`, `disposition` and `evidence`. For `released`, its verified public store receipt records `platform`, numeric `build`, `store_state` and `public_release_verified: true`. For a specifically requested superseded build, use `owner_named` with its exact recorded authorization; see the [build 54/55 authorization](../../docs/review/native-attribution-release-20261124/retirement-authorization.json). Supply the live `dependency_roots` and `live_reference_files` that consume these generations. The shared build lock, live-consumer checks, credential guards and registry reconciliation apply. Rerun the same plan to finish a partially completed deletion. This does not change the preservation policy for unrelated QA, source or devices.
+
+For a Cloudflare Worker-only release, use `platform: web-worker` and reuse
+`build/web-worker` as the exact current output. The same lock, free-space
+reserve, sealed plan and validation apply. Worker-only releases do not require
+a retirement decision for local web game exports and cannot retire or defer
+them. Releases that export or publish game assets still use `platform: web`.
+
 ## Producer workflow
 
-1. Choose one current output and at most one useful fallback for this platform,
-   one warm cache, and the existing shared full QA restore. List every exact
+1. Choose one current output. A prior released build is not required as a local
+   fallback on any platform; `fallback: []` is the default (owner clarification,
+   November 14). Name at most one fallback only for a specific recovery use.
+   Retire released native folders using the procedure below. Other old outputs
+   require preservation proof or an authorized batch-specific deferral. Record
+   disposition of superseded registered outputs before the next build. Keep
+   one warm cache and the existing shared
+   full QA restore. List every exact
    output directory the child tools will write in `owned_outputs`. Put related
    phases inside that current batch. `current[0]` must itself be an exact
    `owned_outputs` destination (for example `.../pickup-gold12`, never its

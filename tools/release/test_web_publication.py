@@ -56,7 +56,7 @@ class PreparationTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(data)
         for name in ('prepare_web_release.py', 'native_release.py', 'publish_web_candidate.py', 'web_import_profile.py',
-                     'web_pack_memory.py', 'serial_import.py'):
+                     'web_pack_memory.py', 'web_startup_loader.py', 'serial_import.py'):
             target = self.root/'tools/release'/name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO/'tools/release'/name, target)
@@ -94,10 +94,27 @@ class PreparationTests(unittest.TestCase):
                 'preset.4': 'name="Web"\nscript_export_mode=2\nexclude_filter="tests/*,qa_shots/*,art_src/*"',
                 'preset.4.options': 'html/head_include=""'})
         if name == 'release_import_profile':
+            def stage_optional_art(project, build, profile, root):
+                target = build/'body_fixture__cap__none__none.webp'
+                target.write_bytes(b'fixture-original-outfit')
+                return {'outfits': {target.name: {'bytes': target.stat().st_size,
+                                                   'sha256': prepare.sha(target)}}}
+
+            def verify_pack(*args, **kwargs):
+                self.assertTrue(kwargs['split_optional_art'])
+                self.assertTrue(kwargs['trimmed_startup_art'])
+                return {'verified_textures': 0}
+
             return SimpleNamespace(apply_to_project=lambda *args: {'fixture': True},
-                                   verify_pack=lambda *args, **kwargs: {'verified_textures': 0})
+                                   stage_optional_art=stage_optional_art,
+                                   trim_startup_art=lambda *args: {'fixture': True}, verify_pack=verify_pack)
         if name == 'release_pack_memory':
             return SimpleNamespace(apply=lambda path: {'fixture': True})
+        if name == 'release_startup_loader':
+            def repair_loader(path):
+                path.write_text(path.read_text() + '\nvar startupRepairApplied = true;\n')
+                return {'output_sha256': digest(path.read_bytes())}
+            return SimpleNamespace(apply=repair_loader)
         if name == 'release_serial_import':
             return SimpleNamespace(isolated_serial_import=lambda *args: nullcontext({}))
         return self.real_module(name, path)
@@ -109,7 +126,12 @@ class PreparationTests(unittest.TestCase):
             kwargs['stdout'].write('Fixture export/import, no engine executed\n')
             if '--export-release' in command:
                 build = Path(command[-1]).parent
-                (build/'index.html').write_text("<html><head><script>var build = 'web-unversioned';</script></head><body>game</body></html>")
+                (build/'index.html').write_text(
+                    "<html><head><script>var build = 'web-unversioned';</script></head>"
+                    '<body><img id="status-splash" src="index.png" alt="">'
+                    "<script>function displayFailureNotice() { setStatusMode('notice'); }</script>"
+                    "</body></html>"
+                )
                 (build/'index.js').write_text('var fixtureEngine = true;')
                 (build/'index.pck').write_bytes(b'fixture-packed-bytes')
                 if self.export_hook:
@@ -129,6 +151,10 @@ class PreparationTests(unittest.TestCase):
         build_id = manifest['build_id']
         self.assertEqual(source['release_identity'], manifest['release_identity'])
         self.assertEqual(source['web_static_inputs_sha256'], manifest['web_static_inputs_sha256'])
+        self.assertEqual(source['tooling_sha256'][prepare.STARTUP_HELPER], prepare.sha(self.root/prepare.STARTUP_HELPER))
+        repaired = self.out/'build/index.js'
+        self.assertIn('startupRepairApplied', repaired.read_text())
+        self.assertEqual(manifest['files']['index.js']['sha256'], prepare.sha(repaired))
         for name in ('analytics.js', 'oauth-home.html', 'oauth-privacy.html', 'native/privacy.html', 'native/delete-data.html'):
             path = self.out/'build'/name
             self.assertEqual(manifest['files'][name]['sha256'], prepare.sha(path))
@@ -137,11 +163,21 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual(source['web_static_inputs_sha256']['web/'+name], prepare.sha(self.root/'web'/name))
         self.assertIn("build: '"+build_id+"'", (self.out/'build/oauth-home.html').read_text())
         self.assertIn("var build = '"+build_id+"'", (self.out/'build/index.html').read_text())
+        shell = (self.out/'build/index.html').read_text()
+        self.assertNotIn('<link rel="preload" href="index.wasm"', shell)
+        self.assertIn('id="status-splash" data-src="index.png"', shell)
+        self.assertNotRegex(shell, r'\ssrc="index\.png"')
+        self.assertIn('splash.src = splash.dataset.src', shell)
         self.assertNotIn('web-unversioned', (self.out/'script-0.js').read_text())
         self.assertIn('source-build', (self.root/'scripts/utilities/game_config.gd').read_text())
         self.assertIn('homepage-analytics-v1', (self.root/'web/oauth-home.html').read_text())
         self.assertEqual(self.commands[0][-1], '--check')
-        self.assertNotIn('index.pck', manifest['upload_names'])
+        self.assertIn('index.pck', manifest['upload_names'])
+        self.assertNotIn('index.pck.parts.json', manifest['files'])
+        outfit = 'body_fixture__cap__none__none.webp'
+        self.assertIn(outfit, manifest['upload_names'])
+        self.assertEqual(manifest['files'][outfit]['key'], f'releases/{build_id}/{outfit}')
+        self.assertEqual(manifest['files'][outfit]['sha256'], digest(b'fixture-original-outfit'))
         self.assertTrue(manifest['normal_audio'])
         self.assertFalse(manifest['qa_bridge'])
         identity = digest(json.dumps({'source': source['source']['fingerprint'], 'tooling': source['tooling_sha256'],
@@ -183,6 +219,12 @@ class PreparationTests(unittest.TestCase):
     def test_notice_change_during_export_cannot_freeze_manifest(self):
         self.export_hook = lambda: (self.root/'web/native/privacy.html').write_text('changed during export')
         with self.assertRaisesRegex(AssertionError, 'Web static inputs changed'):
+            self.prepare()
+        self.assertFalse((self.out/'candidate-artifacts.json').exists())
+
+    def test_optional_outfit_change_during_export_cannot_freeze_manifest(self):
+        self.export_hook = lambda: (self.out/'build/body_fixture__cap__none__none.webp').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'Optional Web asset changed'):
             self.prepare()
         self.assertFalse((self.out/'candidate-artifacts.json').exists())
 

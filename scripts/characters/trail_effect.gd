@@ -11,6 +11,8 @@ const PARTICLE_PATHS := {
 	"trail_fish": "res://assets/art/characters/trails/trail_fish_particle_v1.webp",
 	"trail_aurora": "res://assets/art/characters/trails/trail_aurora_particle_v1.webp",
 	"trail_rainbow": "res://assets/art/characters/trails/trail_rainbow_particle_v1.webp",
+	"trail_frost_comet": "res://assets/art/characters/trails/trail_frost_comet_particle_v1.webp",
+	"trail_royal_aurora": "res://assets/art/characters/trails/trail_royal_aurora_particle_v1.webp",
 }
 static var _particle_textures: Dictionary = {}
 static var _fade_gradient: Gradient = null
@@ -22,6 +24,8 @@ const PARTICLE_SIZES := {
 	"trail_fish": 0.35,
 	"trail_aurora": 0.46,
 	"trail_rainbow": 0.46,
+	"trail_frost_comet": 0.42,
+	"trail_royal_aurora": 0.46,
 }
 
 
@@ -88,7 +92,7 @@ static func create(trail_id: String) -> TrailEffect:
 			mesh = fish
 			mat.angular_velocity_min = -90.0
 			mat.angular_velocity_max = 90.0
-		"trail_aurora", "trail_rainbow":
+		"trail_aurora", "trail_rainbow", "trail_frost_comet", "trail_royal_aurora":
 			color.a = 0.75
 			var ribbon := QuadMesh.new()
 			ribbon.size = Vector2.ONE * float(PARTICLE_SIZES[trail_id])

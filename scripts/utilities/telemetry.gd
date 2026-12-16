@@ -198,6 +198,19 @@ func commerce_event(event: String, product: String) -> bool:
 	return _record(event, {"product": product})
 
 
+## Funnel event for Share Run / challenge buttons. Conforms strictly to the
+## Worker allowlist (`cta_click` with allowlisted destination, placement, medium).
+func share_clicked(mode_id: String = "runner", placement: String = "results", is_daily: bool = false) -> bool:
+	var safe_placement := placement if placement in ["hero", "footer", "menu", "results", "shop", "other"] else "other"
+	var safe_mode := "runner" if is_daily else (mode_id if mode_id in MODES else "runner")
+	return _record("cta_click", {
+		"placement": safe_placement,
+		"destination": "other",
+		"medium": "social",
+		"mode": safe_mode,
+	})
+
+
 func _can_collect() -> bool:
 	return _consent == "required" and not _is_qa() and (OS.has_feature("web") or _native_enabled())
 

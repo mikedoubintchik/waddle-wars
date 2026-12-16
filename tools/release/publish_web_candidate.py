@@ -56,10 +56,16 @@ def validate_manifest(build, manifest):
     if actual != set(files):
         raise ValueError('Release inventory does not match complete artifact tree')
     uploads = manifest['upload_names']
-    if len(uploads) != len(set(uploads)) or set(uploads) != set(files)-{'index.pck'}:
-        raise ValueError('Upload inventory must include every artifact except reassembled index.pck')
-    if not {'index.html', 'index.pck', 'index.pck.parts.json'} <= set(files):
+    if len(uploads) != len(set(uploads)):
+        raise ValueError('Upload inventory must not contain duplicates')
+    split_pack = 'index.pck.parts.json' in files
+    expected_uploads = set(files) - ({'index.pck'} if split_pack else set())
+    if set(uploads) != expected_uploads:
+        raise ValueError('Upload inventory must include every artifact' + (' except reassembled index.pck' if split_pack else ''))
+    if not {'index.html', 'index.pck'} <= set(files):
         raise ValueError('Release entrypoint or pack manifest missing')
+    if not split_pack and files['index.pck']['bytes'] > 100 * 1024 * 1024:
+        raise ValueError('Single-object pack exceeds 100 MiB upload limit')
 
 def validate_public_leaderboard_candidate(candidate, manifest):
     """Both immutable staging and root promotion publish production-hosted bytes.

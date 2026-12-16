@@ -23,8 +23,7 @@ var _failures: int = 0
 func _ready() -> void:
 	_check_source_contract()
 	await _check_mode_select_builder()
-	# Asset load checks run last so the cache assertions above prove the mode
-	# script's preloads populated ResourceLoader before any card or test load.
+	# The asset checks run last so the builder covers the first card load.
 	_check_asset_contract()
 	print("[course-posters] DONE: %d/%d checks passed" % [_checks - _failures, _checks])
 	get_tree().quit(1 if _failures > 0 else 0)
@@ -67,10 +66,8 @@ func _check_source_contract() -> void:
 	for course_id: String in POSTERS:
 		var path := String((POSTERS[course_id] as Dictionary).path)
 		_check(path in source, "%s authored path registered in mode select" % course_id)
-	_check(not "ResourceLoader.load(authored_path)" in source,
-		"card build performs no synchronous texture load")
-	_check("preload(\"res://assets/art/ui/course_posters/" in source,
-		"poster textures are threaded scene dependencies")
+	_check(not "preload(\"res://assets/art/ui/course_posters/" in source,
+		"course posters are absent from eager scene dependencies")
 	_check(not '"glacier": ART_GLACIER' in source,
 		"Glacier Gauntlet no longer selects procedural poster")
 	_check(not '"aurora": ART_AURORA' in source,
@@ -84,8 +81,8 @@ func _check_mode_select_builder() -> void:
 		return
 	for course_id: String in POSTERS:
 		var path := String((POSTERS[course_id] as Dictionary).path)
-		_check(ResourceLoader.has_cached(path),
-			"%s texture cached with mode_select dependency load" % course_id)
+		_check(not ResourceLoader.has_cached(path),
+			"%s texture is deferred until a course card uses it" % course_id)
 	var builder := script.new() as Control
 	for course_id: String in POSTERS:
 		var host := Control.new()
@@ -96,6 +93,8 @@ func _check_mode_select_builder() -> void:
 		var poster := frame.get_node_or_null("CoursePoster_%s" % course_id.capitalize()) as TextureRect
 		_check(poster != null, "%s builds authored TextureRect" % course_id)
 		if poster != null:
+			_check(poster.texture.resource_path == String((POSTERS[course_id] as Dictionary).path),
+				"%s binds the authored texture on first use" % course_id)
 			_check(poster.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED,
 				"%s uses crop-safe center cover" % course_id)
 			_check(poster.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS,

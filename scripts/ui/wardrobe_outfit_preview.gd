@@ -13,7 +13,7 @@ var trail_id := ""
 var equipped: Dictionary = {}
 var displayed_key := ""
 var _opaque_bounds := Rect2()
-var _bounds_cache: Dictionary = {}
+static var _bounds_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -56,22 +56,8 @@ func _on_preview_changed(key: String, texture: Texture2D, status: String) -> voi
 	if sprite.visible:
 		if not _bounds_cache.has(key):
 			# Generated full-character images retain different transparent margins.
-			# Measure their silhouette once; keep the untouched complete texture.
-			var pixels := texture.get_image()
-			var left := pixels.get_width()
-			var top := pixels.get_height()
-			var right := 0
-			var bottom := 0
-			for y: int in pixels.get_height():
-				for x: int in pixels.get_width():
-					if pixels.get_pixel(x, y).a >= 0.25:
-						left = mini(left, x)
-						top = mini(top, y)
-						right = maxi(right, x + 1)
-						bottom = maxi(bottom, y + 1)
-			_bounds_cache[key] = Rect2(left, top, right - left, bottom - top)
-			if _bounds_cache.size() > LIBRARY.CACHE_LIMIT:
-				_bounds_cache.erase(_bounds_cache.keys()[0])
+			# Measure their silhouette once via C++ get_used_rect + 4-edge alpha trim.
+			_bounds_cache[key] = _compute_opaque_bounds(texture.get_image())
 		_opaque_bounds = _bounds_cache[key]
 		_layout_character()
 	message.visible = not sprite.visible
@@ -79,6 +65,61 @@ func _on_preview_changed(key: String, texture: Texture2D, status: String) -> voi
 	if trail != null:
 		trail.visible = sprite.visible
 		trail.emitting = sprite.visible
+
+
+static func _compute_opaque_bounds(pixels: Image) -> Rect2:
+	if pixels == null or pixels.is_empty():
+		return Rect2()
+	var used := pixels.get_used_rect()
+	if not used.has_area():
+		return Rect2()
+	var x0 := used.position.x
+	var y0 := used.position.y
+	var x1 := used.end.x - 1
+	var y1 := used.end.y - 1
+	var top := y1 + 1
+	for y: int in range(y0, y1 + 1):
+		var hit := false
+		for x: int in range(x0, x1 + 1):
+			if pixels.get_pixel(x, y).a >= 0.25:
+				top = y
+				hit = true
+				break
+		if hit:
+			break
+	if top > y1:
+		return Rect2()
+	var bottom := top
+	for y: int in range(y1, top - 1, -1):
+		var hit := false
+		for x: int in range(x0, x1 + 1):
+			if pixels.get_pixel(x, y).a >= 0.25:
+				bottom = y
+				hit = true
+				break
+		if hit:
+			break
+	var left := x1
+	for x: int in range(x0, x1 + 1):
+		var hit := false
+		for y: int in range(top, bottom + 1):
+			if pixels.get_pixel(x, y).a >= 0.25:
+				left = x
+				hit = true
+				break
+		if hit:
+			break
+	var right := left
+	for x: int in range(x1, left - 1, -1):
+		var hit := false
+		for y: int in range(top, bottom + 1):
+			if pixels.get_pixel(x, y).a >= 0.25:
+				right = x
+				hit = true
+				break
+		if hit:
+			break
+	return Rect2(left, top, right - left + 1, bottom - top + 1)
 
 
 func _layout_character() -> void:

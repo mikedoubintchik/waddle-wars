@@ -63,6 +63,8 @@ func lost_life(hits_left: int) -> void:
 
 func advance(delta: float, active_play: bool, reduced_motion: bool, shake_mode: String) -> void:
 	motion_scale = 0.0 if reduced_motion or shake_mode == "off" else (0.35 if shake_mode == "reduced" else 1.0)
+	if seconds_left <= 0.0 and not visible and is_zero_approx(strength):
+		return
 	if active_play and seconds_left > 0.0:
 		var spent := minf(maxf(delta, 0.0), seconds_left)
 		seconds_left = maxf(0.0, seconds_left - spent)

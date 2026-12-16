@@ -3,6 +3,8 @@ extends Control
 const DetailStyle := preload("res://scripts/ui/menu_detail_style.gd")
 const ROLE_BLUE := Color("126d9d")
 const UtilityArt := preload("res://scripts/ui/utility_reference_art.gd")
+const NewsletterUI := preload("res://scripts/ui/newsletter_signup.gd")
+const ReminderPolicy := preload("res://scripts/utilities/streak_reminder_policy.gd")
 ## Five clear settings destinations. Reads/writes the existing save schema.
 
 const CATEGORIES := [
@@ -35,6 +37,7 @@ var _page: Control = null
 var _active := "accessibility"
 var _reset_armed := false
 var _advanced := false
+var _privacy_expanded := false
 var _scale := 1.0
 var _portrait := true
 var _deletion: AccountDeletionPanel = null
@@ -274,13 +277,13 @@ func _build_section_header(parent: VBoxContainer) -> void:
 	header.custom_minimum_size.y = _s((171 if _active == "online" else (210 if _active == "audio" else 189)) if _portrait else (168 if _active == "online" else (178 if _active == "display" else 206)))
 	if _portrait:
 		# Spend fixed phone height on controls/readable helpers, not header air.
-		header.custom_minimum_size.y = _s(100)
+		header.custom_minimum_size.y = _s(150 if _active == "online" else 100)
 	parent.add_child(header)
 	var title := _label(_category_label(), (96 if _active != "online" else 92) if _portrait else 105)
 	title.position = Vector2(_s(36 if _portrait else 18), _s(55 if _portrait else 49))
 	title.size = Vector2(_s(530), _s(110))
 	if _portrait:
-		title.position.y = _s(12)
+		title.position.y = _s(62 if _active == "online" else 12)
 		title.size.y = _s(88)
 		title.add_theme_font_size_override("font_size", _font(76))
 	header.add_child(title)
@@ -459,7 +462,7 @@ func _graphics(parent: VBoxContainer) -> void:
 
 
 func _account_auth_copy() -> String:
-	return AccountAuthPresentation.message("Signed in. Your progress can be backed up." if LeaderboardClient.signed_in else "Guest progress is saved on this device.")
+	return AccountAuthPresentation.message("Signed in. Progress can be backed up." if LeaderboardClient.signed_in else "Guest · Progress saved on this device.")
 
 
 func _refresh_account_auth() -> void:
@@ -473,90 +476,129 @@ func _refresh_account_auth() -> void:
 		display_name.text = LeaderboardClient.player_display_name()
 	var name_action := _page.find_child("SettingsAccountDisplayName", true, false) as Button
 	if name_action != null:
-		name_action.disabled = not LeaderboardClient.signed_in
+		name_action.visible = LeaderboardClient.signed_in
 	AccountAuthPresentation.update_button(_page.find_child("SettingsAccountAuth", true, false) as Button)
 
 
 func _account(parent: VBoxContainer) -> void:
-	if _analytics_available():
-		_analytics_controls(parent)
-	if not AccountAuthPresentation.account_surface_enabled():
-		_note(parent, "Progress saves on this device. No account or purchase is required.")
+	var has_profile := AccountAuthPresentation.account_surface_enabled()
+	if has_profile:
+		_account_profile(parent)
 	else:
-		var profile := _account_card(parent, "SettingsAccountIdentity")
-		profile.custom_minimum_size.y = _s(290 if _portrait else 138)
-		profile.custom_minimum_size.y = _s(290 if _portrait else 138)
-		var identity := HBoxContainer.new()
-		identity.add_theme_constant_override("separation", roundi(_s(20)))
-		profile.add_child(identity)
-		var identity_style := DetailStyle.inset(_s(28), 0, _s(30))
-		profile.add_theme_stylebox_override("panel", identity_style)
-		var avatar := SettingsAccountArt.picture("avatar", Vector2.ONE * _s(145 if _portrait else 138))
-		identity.add_child(avatar)
-		var details := VBoxContainer.new()
-		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		identity.add_child(details)
-		var display_name := _label(LeaderboardClient.player_display_name(), 44 if _portrait else 31)
-		display_name.name = "SettingsAccountNameLabel"
-		if _portrait: display_name.add_theme_font_size_override("font_size", _phone_font(20))
-		details.add_child(display_name)
-		var description := _label(_account_auth_copy(), 32 if _portrait else 23, DetailStyle.INK)
-		description.name = "SettingsAccountAuthStatus"
-		if _portrait: description.add_theme_font_size_override("font_size", _phone_font(18))
-		description.add_theme_font_override("font", UITheme.ui_font())
-		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		details.add_child(description)
-		if LeaderboardClient.can_sign_in():
-			var auth := _button("SIGN OUT" if LeaderboardClient.signed_in else "SIGN IN TO BACK UP", true, 40 if _portrait else 30, 98 if _portrait else 76)
-			auth.name = "SettingsAccountAuth"
-			_phone_action(auth)
-			auth.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			auth.custom_minimum_size.x = _s(340 if not _portrait else 0)
-			auth.pressed.connect(AccountAuthPresentation.activate)
-			(details if _portrait else identity).add_child(auth)
-			AccountAuthPresentation.update_button(auth)
-		var name_panel := _account_card(parent, "SettingsAccountName")
-		# The blue section caption and48px action fit side by side. Avoid a
-		# separate caption row consuming scarce safe-area height on phones.
-		var name_row: BoxContainer = HBoxContainer.new()
-		name_row.add_theme_constant_override("separation", roundi(_s(8)))
-		name_panel.add_child(name_row)
-		var caption := _label("LEADERBOARD NAME", 29, ROLE_BLUE if _portrait else ExpeditionMenuStyle.INK)
-		caption.name = "SettingsAccountNameCaption"
-		caption.accessibility_name = "LEADERBOARD NAME"
-		if _portrait:
-			caption.add_theme_font_size_override("font_size", _phone_font(16))
-			caption.text = "LEADERBOARD\nNAME"
-			caption.autowrap_mode = TextServer.AUTOWRAP_OFF
-			caption.custom_minimum_size.x = ceilf(caption.get_theme_font("font").get_string_size(
-				"LEADERBOARD", HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x) + _phone_font(4)
-		else:
-			caption.custom_minimum_size.x = _s(330)
-		caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		name_row.add_child(caption)
-		var name_action := _button("CHANGE NAME", false, 30, 78)
-		name_action.name = "SettingsAccountDisplayName"
-		name_action.disabled = not LeaderboardClient.signed_in
-		if name_action.disabled:
-			name_action.tooltip_text = "Guest names are generated. Sign in to choose a public name."
-		_phone_action(name_action)
-		name_action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		name_action.pressed.connect(func() -> void:
-			if not LeaderboardClient.signed_in or is_instance_valid(_name_prompt): return
-			_name_prompt = preload("res://scripts/ui/account_name_prompt.gd").new()
-			_name_prompt.dismissed.connect(func() -> void:
-				_name_prompt.queue_free()
-				_name_prompt = null)
-			_name_prompt.name_saved.connect(func() -> void:
-				_name_prompt.queue_free()
-				_name_prompt = null
-				_rebuild())
-			add_child(_name_prompt))
-		name_row.add_child(name_action)
-		if not _portrait:
-			parent.add_child(_label("PRIVACY & DATA", 29))
-		var privacy := _account_card(parent, "SettingsAccountPrivacy")
+		var local_status := _label("Progress is saved on this device.", 28, DetailStyle.INK)
+		local_status.add_theme_font_override("font", UITheme.ui_font())
+		local_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		parent.add_child(local_status)
+
+	var attribution := _mobile_attribution()
+	if attribution.is_available():
+		_install_measurement_controls(parent, attribution)
+	_account_privacy(parent, has_profile, attribution.is_available())
+
+	var links: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
+	links.add_theme_constant_override("separation", roundi(_s(8)))
+	parent.add_child(links)
+	var store_review_url := _platform_review_url()
+	if not store_review_url.is_empty():
+		_account_link(links, "LEAVE A REVIEW", "SettingsLeaveReview", "review", store_review_url)
+	_account_link(links, "GET SUPPORT", "SettingsSupportLink", "support", GameConfig.NATIVE_SUPPORT_URL)
+	_newsletter_controls(parent)
+	_streak_reminder_controls(parent)
+	if LeaderboardClient.test_access_ui_available():
+		_test_access_controls(parent)
+
+
+func _account_profile(parent: VBoxContainer) -> void:
+	var profile := _account_card(parent, "SettingsAccountIdentity")
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", roundi(_s(10)))
+	profile.add_child(stack)
+	var identity := HBoxContainer.new()
+	identity.add_theme_constant_override("separation", roundi(_s(18)))
+	stack.add_child(identity)
+	var avatar := SettingsAccountArt.picture("avatar", Vector2.ONE * _s(115))
+	identity.add_child(avatar)
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	identity.add_child(details)
+	var display_name := _label(LeaderboardClient.player_display_name(), 40)
+	display_name.name = "SettingsAccountNameLabel"
+	display_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if _portrait: display_name.add_theme_font_size_override("font_size", _phone_font(20))
+	display_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	display_name.custom_minimum_size.y = ceilf(display_name.get_theme_font("font").get_height(display_name.get_theme_font_size("font_size")))
+	details.add_child(display_name)
+	var description := _label(_account_auth_copy(), 24, DetailStyle.INK)
+	description.name = "SettingsAccountAuthStatus"
+	if _portrait: description.add_theme_font_size_override("font_size", _phone_font(16))
+	description.add_theme_font_override("font", UITheme.ui_font())
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.add_child(description)
+	if LeaderboardClient.can_sign_in():
+		var auth := _button("", true, 28, 70)
+		auth.name = "SettingsAccountAuth"
+		_phone_action(auth, 18)
+		auth.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		auth.pressed.connect(AccountAuthPresentation.activate)
+		(stack if _portrait else identity).add_child(auth)
+		AccountAuthPresentation.update_button(auth)
+	var name_action := _button("CHANGE NAME", false, 27, 70)
+	name_action.name = "SettingsAccountDisplayName"
+	name_action.accessibility_name = "Change leaderboard name"
+	name_action.visible = LeaderboardClient.signed_in
+	_phone_action(name_action, 18)
+	stack.add_child(name_action)
+	name_action.pressed.connect(func() -> void:
+		if not LeaderboardClient.signed_in or is_instance_valid(_name_prompt): return
+		_name_prompt = preload("res://scripts/ui/account_name_prompt.gd").new()
+		_name_prompt.dismissed.connect(func() -> void:
+			_name_prompt.queue_free()
+			_name_prompt = null)
+		_name_prompt.name_saved.connect(func() -> void:
+			_name_prompt.queue_free()
+			_name_prompt = null
+			_rebuild())
+		add_child(_name_prompt))
+
+
+func _account_privacy(parent: VBoxContainer, has_profile: bool, has_ad_measurement: bool) -> void:
+	var toggle := _button("PRIVACY & DATA", false, 29, 78)
+	toggle.name = "SettingsPrivacyToggle"
+	toggle.toggle_mode = true
+	toggle.set_pressed_no_signal(_privacy_expanded)
+	_phone_action(toggle, 18)
+	toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	toggle.icon = _setting_icon("privacy")
+	toggle.expand_icon = true
+	toggle.add_theme_constant_override("icon_max_width", roundi(_s(47)))
+	toggle.add_theme_constant_override("h_separation", roundi(_s(18)))
+	parent.add_child(toggle)
+	var arrow := _account_chevron(toggle)
+	var details := VBoxContainer.new()
+	details.name = "SettingsPrivacyDetails"
+	details.add_theme_constant_override("separation", roundi(_s(8)))
+	parent.add_child(details)
+	var set_open := func(open: bool) -> void:
+		_privacy_expanded = open
+		details.visible = open
+		arrow.texture = _setting_icon("chevron_up" if open else "chevron_down")
+		toggle.accessibility_description = "Hide privacy details" if open else "Show privacy details"
+	set_open.call(_privacy_expanded)
+	toggle.toggled.connect(set_open)
+	if _analytics_available():
+		_analytics_controls(details)
+	if has_ad_measurement:
+		var explanation := _account_card(details, "AdMeasurementDisclosure")
+		var terms := preload("res://scripts/ui/settings_install_attribution.gd").disclosure(_mobile_attribution().uses_ios_tracking_permission())
+		var copy := _label(terms, 24, DetailStyle.INK)
+		copy.add_theme_font_override("font", UITheme.ui_font())
+		copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if _portrait: copy.add_theme_font_size_override("font_size", _phone_font(16))
+		explanation.add_child(copy)
+	_account_link(details, "PRIVACY POLICY", "SettingsPrivacyPolicy", "privacy", privacy_policy_url(OS.has_feature("web")))
+	if has_profile:
+		var privacy := _account_card(details, "SettingsAccountPrivacy")
 		if not is_instance_valid(_deletion):
 			_deletion = AccountDeletionPanel.new()
 			privacy.add_child(_deletion)
@@ -564,38 +606,37 @@ func _account(parent: VBoxContainer) -> void:
 			_deletion.reparent(privacy, false)
 		_deletion.show()
 		_style_account_deletion()
-	var links: BoxContainer = VBoxContainer.new() if _portrait else HBoxContainer.new()
-	links.add_theme_constant_override("separation", roundi(_s(8)))
-	parent.add_child(links)
-	for link_info: Array in [["PRIVACY POLICY", privacy_policy_url(OS.has_feature("web")), "privacy"],
-			["SUPPORT WEBSITE", GameConfig.NATIVE_SUPPORT_URL, "support"]]:
-		var link := _button(String(link_info[0]), false, 31 if _portrait else 28, 88)
-		_phone_action(link)
-		for state: String in ["normal", "hover", "pressed"]:
-			link.add_theme_stylebox_override(state, DetailStyle.inset(_s(36), _s(10), _s(30)))
-		link.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		link.alignment = HORIZONTAL_ALIGNMENT_LEFT if _portrait else HORIZONTAL_ALIGNMENT_CENTER
-		link.add_theme_constant_override("h_separation", roundi(_s(36)))
-		link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		link.icon = _setting_icon(String(link_info[2]))
-		link.expand_icon = true
-		link.add_theme_constant_override("icon_max_width", roundi(_s(64)))
-		var url := String(link_info[1])
-		link.pressed.connect(func() -> void: OS.shell_open(url))
-		links.add_child(link)
-		if _portrait:
-			var chevron := TextureRect.new()
-			chevron.name = "AccountLinkChevron"
-			chevron.texture = _setting_icon("chevron")
-			chevron.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			chevron.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			link.add_child(chevron)
-			chevron.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-			chevron.offset_left = -_s(64)
-			chevron.offset_right = -_s(28)
-	if LeaderboardClient.test_access_ui_available():
-		_test_access_controls(parent)
+
+
+func _account_link(parent: Control, caption: String, node_name: String, symbol: String, url: String) -> void:
+	var link := _button(caption, false, 28, 78)
+	link.name = node_name
+	_phone_action(link, 18)
+	for state: String in ["normal", "hover", "pressed"]:
+		link.add_theme_stylebox_override(state, DetailStyle.inset(_s(22), _s(8), _s(24)))
+	link.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	link.add_theme_constant_override("h_separation", roundi(_s(18)))
+	link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	link.icon = _setting_icon(symbol)
+	link.expand_icon = true
+	link.add_theme_constant_override("icon_max_width", roundi(_s(47)))
+	link.pressed.connect(func() -> void: OS.shell_open(url))
+	parent.add_child(link)
+	if _portrait: _account_chevron(link)
+
+
+func _account_chevron(button: Button) -> TextureRect:
+	var arrow := TextureRect.new()
+	arrow.name = "AccountLinkChevron"
+	arrow.texture = _setting_icon("chevron")
+	arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	arrow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(arrow)
+	arrow.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	arrow.offset_left = -_s(50)
+	arrow.offset_right = -_s(20)
+	return arrow
 
 
 func _test_access_controls(parent: VBoxContainer) -> void:
@@ -605,9 +646,6 @@ func _test_access_controls(parent: VBoxContainer) -> void:
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", roundi(_s(9)))
 	panel.add_child(stack)
-	var heading := _label("TEST ACCESS", 28, ROLE_BLUE)
-	if _portrait: heading.add_theme_font_size_override("font_size", _phone_font(16))
-	stack.add_child(heading)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", roundi(_s(12)))
 	stack.add_child(row)
@@ -676,7 +714,7 @@ func _refresh_test_access_controls() -> void:
 	var action := _page.find_child("SettingsTestAccessAction", true, false) as Button
 	if status == null or action == null: return
 	var active := LeaderboardClient.test_access_active()
-	status.text = "Test rankings active. Public rankings stay separate." if active else "Invited testers only."
+	status.text = "Test rankings active." if active else "Invited testers"
 	action.text = "LEAVE TEST MODE" if active else "TEST ACCESS"
 
 
@@ -685,8 +723,136 @@ func _analytics_available() -> bool:
 	return Telemetry.collection_available()
 
 
+func _mobile_attribution() -> Node:
+	return MobileInstallAttribution
+
+
+func _install_measurement_controls(parent: VBoxContainer, attribution: Node) -> void:
+	var card := _account_card(parent, "InstallMeasurementCard")
+	var column := VBoxContainer.new()
+	card.add_child(column)
+	var row: BoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(_s(12)))
+	column.add_child(row)
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(details)
+	var heading := _label("Ad measurement", 32, DetailStyle.INK)
+	if _portrait: heading.add_theme_font_size_override("font_size", _phone_font(18))
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.add_child(heading)
+	var status := _label("", 24, DetailStyle.INK)
+	status.name = "InstallMeasurementStatus"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_override("font", UITheme.ui_font())
+	if _portrait: status.add_theme_font_size_override("font_size", _phone_font(16))
+	details.add_child(status)
+	var action := _button("", false, 27, 70)
+	action.name = "InstallMeasurementAction"
+	_phone_action(action, 16)
+	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(action)
+	var refresh := func() -> void:
+		var state: String = attribution.get_status()
+		match attribution.get_audience_eligibility():
+			"unknown": state = "needs_eligibility"
+			"ineligible": state = "ineligible"
+		action.visible = state != "ineligible"
+		action.text = "MANAGE"
+		status.text = "Off. Optional."
+		match state:
+			"ineligible":
+				status.text = "Off on this device."
+			"enabled":
+				status.text = "On."
+				action.text = "TURN OFF"
+			"waiting_for_ios":
+				status.text = "Waiting for iOS permission."
+				action.text = "TURN OFF"
+			"blocked_by_ios":
+				status.text = "Off. Blocked in iOS Settings."
+				action.text = "KEEP OFF"
+		action.accessibility_name = action.text.capitalize() + " ad measurement"
+	refresh.call()
+	attribution.state_changed.connect(refresh)
+	card.tree_exiting.connect(func() -> void: attribution.state_changed.disconnect(refresh))
+	action.pressed.connect(func() -> void:
+		var state: String = attribution.get_status()
+		if state in ["enabled", "waiting_for_ios", "blocked_by_ios"]:
+			if not attribution.set_consent(false):
+				status.text = "Your choice could not be saved. Please try again."
+		else:
+			preload("res://scripts/ui/settings_install_attribution.gd").show_choice(self, attribution))
+
+
 static func privacy_policy_url(for_web: bool) -> String:
 	return "https://waddlewars.io/oauth-privacy.html" if for_web else GameConfig.NATIVE_PRIVACY_URL
+
+
+static func review_url(for_ios: bool, for_android: bool) -> String:
+	if for_ios:
+		return GameConfig.IOS_REVIEW_URL
+	if for_android:
+		return GameConfig.ANDROID_REVIEW_URL
+	return ""
+
+
+func _platform_review_url() -> String:
+	return review_url(OS.has_feature("ios"), OS.has_feature("android"))
+
+
+func _newsletter_controls(parent: VBoxContainer) -> void:
+	parent.add_child(NewsletterUI.build_card(_portrait, _scale, false))
+
+
+func _streak_reminder_controls(parent: VBoxContainer) -> void:
+	var card := _account_card(parent, "StreakReminderCard")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(_s(12)))
+	card.add_child(row)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	details.add_theme_constant_override("separation", roundi(_s(4)))
+	row.add_child(details)
+
+	var heading := _label("DAILY STREAK REMINDERS", 30 if _portrait else 24, DetailStyle.INK)
+	heading.name = "StreakReminderHeading"
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if _portrait:
+		heading.add_theme_font_size_override("font_size", _phone_font(16))
+	details.add_child(heading)
+
+	var status := _label(ReminderPolicy.status_caption(), 22, DetailStyle.INK)
+	status.name = "StreakReminderStatus"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_override("font", UITheme.ui_font())
+	if _portrait:
+		status.add_theme_font_size_override("font_size", _phone_font(14))
+	details.add_child(status)
+
+	var button := Button.new()
+	button.name = "Settings_%s_%s" % [ReminderPolicy.SETTING_SECTION, ReminderPolicy.ENABLED_KEY]
+	button.toggle_mode = true
+	button.custom_minimum_size = Vector2(_s(128 if _portrait else 106), maxf(44.0, _s(66 if _portrait else 62)))
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.button_pressed = ReminderPolicy.is_enabled()
+	button.accessibility_name = "Daily Streak Reminders"
+	var knob := Panel.new()
+	knob.name = "SwitchThumb"
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(knob)
+	row.add_child(button)
+	_style_switch(button, knob)
+	button.resized.connect(func() -> void: _style_switch(button, knob))
+	button.toggled.connect(func(next: bool) -> void:
+		ReminderPolicy.apply_user_toggle(next, SaveManager.data)
+		button.set_pressed_no_signal(ReminderPolicy.is_enabled())
+		_style_switch(button, knob)
+		status.text = ReminderPolicy.status_caption())
+	UITheme.hook_sounds(button)
 
 
 func _analytics_controls(parent: VBoxContainer) -> void:
@@ -695,7 +861,7 @@ func _analytics_controls(parent: VBoxContainer) -> void:
 	content.add_theme_constant_override("separation", roundi(_s(8)))
 	card.add_child(content)
 	content.add_child(_label("GAME ANALYTICS", 30 if _portrait else 24, DetailStyle.INK))
-	_note(content, "Gameplay and reliability measurement is always on when online. A random device ID measures repeat play; no account name or email is sent. See Privacy Policy below.")
+	_note(content, "Measurement is always on when online. A random device ID measures repeat play and helps diagnose errors. Game events leave out your name and email.")
 	var notice := content.get_child(content.get_child_count() - 1) as Label
 	notice.name = "RequiredAnalyticsNotice"
 	for child: Node in content.get_children():
@@ -753,7 +919,7 @@ func _style_account_deletion() -> void:
 	trash.visible = not _portrait
 	_deletion.add_theme_constant_override("separation", roundi(_s(8)) if _portrait else UITheme.spacing(10))
 	var title := copy.get_child(0) as Label
-	title.text = "PRIVACY & DATA" if _portrait else "ACCOUNT DELETION"
+	title.text = "ACCOUNT DELETION"
 	title.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
 	title.add_theme_color_override("font_color", ROLE_BLUE if _portrait else ExpeditionMenuStyle.INK)
 	title.add_theme_font_size_override("font_size", _phone_font(16) if _portrait else _font(27))
@@ -961,7 +1127,10 @@ func _setting_icon(key: String) -> Texture2D:
 		"privacy_shield": '<path d="M32 2 7 12v22c0 14 13 24 25 29 12-5 25-15 25-29V12Z"/><circle cx="32" cy="19" r="4" fill="#faf7ef"/><path d="M28 29h8v22h-8z" fill="#faf7ef"/>',
 		"disconnect": '<path d="M5 20q27-25 54 0M14 30q18-17 36 0M23 41q9-9 18 0" stroke="#173c60" stroke-width="7" fill="none" stroke-linecap="round"/><path d="m43 44 15 15m0-15L43 59" stroke="#f55443" stroke-width="7" stroke-linecap="round"/>',
 		"controller_vibration": '<path d="M18 17c-5 0-10 22-9 30 1 8 9 6 15-3h16c6 9 14 11 15 3 1-8-4-30-9-30Z"/><path d="M24 24v15m-7-8h14" stroke="#faf7ef" stroke-width="4"/><circle cx="43" cy="28" r="3" fill="#faf7ef"/><circle cx="48" cy="35" r="3" fill="#faf7ef"/><path d="m5 12-3 8 3 8-3 8 3 8m54-32 3 8-3 8 3 8-3 8" stroke="#173c60" stroke-width="3" fill="none"/>',
+		"chevron_down": '<path d="m12 22 20 20 20-20" fill="none" stroke="#173c60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+		"chevron_up": '<path d="m12 42 20-20 20 20" fill="none" stroke="#173c60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
 		"chevron": '<path d="m22 10 22 22-22 22" fill="none" stroke="#173c60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+		"review": '<path d="m32 4 8.5 17.2 19 2.8-13.8 13.4 3.3 18.9L32 47.4 15 56.3l3.3-18.9L4.5 24l19-2.8Z" fill="#f4c45b" stroke="#173c60" stroke-width="4" stroke-linejoin="round"/>',
 		"privacy": '<path d="M13 3h28l12 12v46H13Z"/><path d="M41 3v13h12M23 28h20M23 38h20M23 48h16" stroke="#faf7ef" stroke-width="4" fill="none"/>',
 		"steps": '<path d="M5 56V42h14V29h14V16h14V3h14v25H47v13H33v15Z"/>',
 		"colorblind": '<path d="M32 4C-5 4-7 60 29 60c12 0 9-9 6-15-3-7 4-10 12-9C65 36 66 4 32 4Z"/><g fill="#faf7ef"><circle cx="15" cy="29" r="5"/><circle cx="22" cy="15" r="5"/><circle cx="39" cy="14" r="5"/><circle cx="49" cy="26" r="5"/></g>',
@@ -1100,7 +1269,7 @@ func _compact_touch_rows() -> bool:
 
 func get_navigation_state() -> Dictionary:
 	var scroll := find_child("SettingsContentScroll", true, false) as ScrollContainer
-	return {"category": _active, "advanced": _advanced,
+	return {"category": _active, "advanced": _advanced, "privacy_expanded": _privacy_expanded,
 		"scroll": scroll.scroll_vertical if scroll != null else 0}
 
 
@@ -1110,6 +1279,7 @@ func restore_navigation_state(state: Dictionary) -> void:
 		if category == pair[0]:
 			_active = category
 	_advanced = bool(state.get("advanced", false))
+	_privacy_expanded = bool(state.get("privacy_expanded", false))
 	_rebuild()
 	var scroll := find_child("SettingsContentScroll", true, false) as ScrollContainer
 	if scroll != null:
@@ -1139,6 +1309,8 @@ func _close_bindings() -> void:
 
 
 func _back() -> void:
+	if has_node("InstallMeasurementChoice"):
+		return
 	if is_instance_valid(_name_prompt):
 		_name_prompt.queue_free()
 		_name_prompt = null

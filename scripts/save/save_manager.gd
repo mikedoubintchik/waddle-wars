@@ -26,6 +26,7 @@ const ACCOUNT_DELETION_TMP_PATH: String = "user://account_deletion.json.tmp"
 
 var data: Dictionary = {}
 var _dirty: bool = false
+var _gameplay_defer_autosave: bool = false
 var _account_deletion_states: Dictionary = {}
 var _account_deletion_receipts: Dictionary = {}
 var _account_deletion_recovery_owner: String = ""
@@ -71,6 +72,7 @@ static func default_save() -> Dictionary:
 		"tutorial_complete": false,
 		"runner_guidance": {"started": false, "step": 0, "skipped": false},
 		"runner_daily_records": {},
+		"runner_play_streak": {},
 		"best_times": {},
 		"endless_high_score": 0,
 		# Daily challenge: the UTC day number last completed, that run's time,
@@ -102,6 +104,13 @@ func load_save() -> void:
 
 func mark_dirty() -> void:
 	_dirty = true
+
+
+func set_gameplay_defer_autosave(defer: bool, flush_if_dirty: bool = true) -> void:
+	var was_deferred := _gameplay_defer_autosave
+	_gameplay_defer_autosave = defer
+	if was_deferred and not defer and flush_if_dirty and _dirty:
+		save_now()
 
 
 func save_now() -> void:
@@ -439,7 +448,7 @@ func reset_all() -> void:
 
 
 func _on_autosave_tick() -> void:
-	if _dirty:
+	if _dirty and not _gameplay_defer_autosave:
 		save_now()
 
 
@@ -454,29 +463,40 @@ func _read_json(path: String) -> Dictionary:
 	return result["data"] if bool(result["ok"]) else {}
 
 
-func _read_json_checked(path: String) -> Dictionary:
+func _read_text_checked(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
-		return {"ok": false, "data": {}}
+		return {"ok": false, "text": ""}
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_warning("SaveManager: cannot read %s" % path)
-		return {"ok": false, "data": {}}
+		return {"ok": false, "text": ""}
 	var content := file.get_as_text()
 	var error := file.get_error()
 	file.close()
+	if error not in [OK, ERR_FILE_EOF]:
+		push_warning("SaveManager: cannot read %s (%d)" % [path, error])
+		return {"ok": false, "text": ""}
+	return {"ok": true, "text": content}
+
+
+func _read_json_checked(path: String) -> Dictionary:
+	var raw := _read_text_checked(path)
+	if not bool(raw["ok"]):
+		return {"ok": false, "data": {}}
+	var text := String(raw["text"])
 	var json := JSON.new()
-	if error not in [OK, ERR_FILE_EOF] or json.parse(content) != OK or not json.data is Dictionary:
+	if json.parse(text) != OK or not json.data is Dictionary:
 		push_warning("SaveManager: invalid JSON at %s" % path)
 		return {"ok": false, "data": {}}
-	return {"ok": true, "data": json.data}
+	return {"ok": true, "data": json.data, "text": text}
 
 
-func _write_json_file(path: String, value: Dictionary) -> bool:
+func _write_text_file(path: String, text: String) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_warning("SaveManager: cannot open %s for writing" % path)
 		return false
-	file.store_string(JSON.stringify(value, "\t"))
+	file.store_string(text)
 	file.flush()
 	var error := file.get_error()
 	file.close()
@@ -484,6 +504,10 @@ func _write_json_file(path: String, value: Dictionary) -> bool:
 		push_warning("SaveManager: write failed at %s (%d)" % [path, error])
 		return false
 	return true
+
+
+func _write_json_file(path: String, value: Dictionary) -> bool:
+	return _write_text_file(path, JSON.stringify(value, "\t"))
 
 
 func _replace_file(source: String, destination: String) -> bool:
@@ -495,16 +519,22 @@ func _replace_file(source: String, destination: String) -> bool:
 
 func _write_json_atomically(path: String, temporary: String, value: Dictionary) -> bool:
 	# Refuse non-JSON values rather than replacing a recoverable save with them.
+	var serialized := JSON.stringify(value, "\t")
 	var normalized := JSON.new()
-	if normalized.parse(JSON.stringify(value)) != OK or not normalized.data is Dictionary:
+	if normalized.parse(serialized) != OK or not normalized.data is Dictionary:
 		push_warning("SaveManager: cannot serialize valid JSON at %s" % path)
 		return false
 	if not _write_json_file(temporary, value):
 		return false
-	# Compare JSON-normalized values: disk numbers parse as floats.
-	var expected: Dictionary = normalized.data
 	var staged := _read_json_checked(temporary)
-	if not bool(staged["ok"]) or staged["data"] != expected:
+	if not bool(staged["ok"]):
+		push_warning("SaveManager: staged JSON verification failed at %s" % temporary)
+		return false
+	if staged.has("text"):
+		if String(staged["text"]) != serialized:
+			push_warning("SaveManager: staged JSON verification failed at %s" % temporary)
+			return false
+	elif staged["data"] != normalized.data:
 		push_warning("SaveManager: staged JSON verification failed at %s" % temporary)
 		return false
 	# Only the fixed, already-temporary retirement buffer is rewritten in place
@@ -512,7 +542,14 @@ func _write_json_atomically(path: String, temporary: String, value: Dictionary) 
 	if temporary != path and not _replace_file(temporary, path):
 		return false
 	var persisted := _read_json_checked(path)
-	if not bool(persisted["ok"]) or persisted["data"] != expected:
+	if not bool(persisted["ok"]):
+		push_warning("SaveManager: persisted JSON verification failed at %s" % path)
+		return false
+	if persisted.has("text"):
+		if String(persisted["text"]) != serialized:
+			push_warning("SaveManager: persisted JSON verification failed at %s" % path)
+			return false
+	elif persisted["data"] != normalized.data:
 		push_warning("SaveManager: persisted JSON verification failed at %s" % path)
 		return false
 	return true

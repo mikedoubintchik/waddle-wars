@@ -31,7 +31,7 @@ extends Node3D
 ##   * nothing at all is built inside a ramp's launch corridor, because a
 ##     launched penguin has no input that matters until it lands;
 ##   * moving seals own one Z band each, so however their sweeps line up there
-##     are always two clear lanes at any point on the track;
+##     is always at least one clear lane at any point on the track;
 ##   * the first WARMUP_CHUNKS of a run carry no obstacles at all, so the
 ##     player gets to find the lanes and the controls before being tested.
 ## Placement helpers REFUSE rather than compromise: when a pattern asks for
@@ -117,10 +117,10 @@ const SEAL_COLLISION_WIDTH: float = 2.6
 const SEAL_CLEARANCE_Z: float = 12.0
 const SEAL_GIRTH: float = 0.46
 const SEAL_HEIGHT: float = 1.25
-## How far across the deck one seal travels, and how long a full there-and-back
-## takes. Half a lane either side lets the compact body straddle adjacent
-## lanes while leaving an obvious outer escape lane. Normal jumps clear it.
-const SEAL_SWEEP: float = RunnerConfig.LANE_WIDTH * 0.5
+## The seal's centre reaches both outer lane centres. Its compact body stays
+## inside the deck edge and never blocks all three lanes at once. Normal jumps
+## still clear it; the crossing period remains unchanged.
+const SEAL_SWEEP: float = RunnerConfig.LANE_WIDTH
 const SEAL_PERIOD_EASY: float = 6.8
 const SEAL_PERIOD_HARD: float = 4.2
 ## Ice arch tunnel. The apex clears a ramp launch (3.38 m of air plus a 1.35 m
@@ -703,6 +703,17 @@ func _trace_tunnel_light_state(current_chunk: int) -> void:
 ## the mode does not need yet. Kept as a function so adding rolling terrain
 ## later is a one-body change with no call-site churn.
 func floor_y_at(_z: float) -> float:
+	return 0.0
+
+
+func visual_floor_y_at(world_z: float) -> float:
+	for chunk: RunnerChunk in _chunks:
+		if world_z <= chunk.position.z + 0.5 and world_z >= chunk.position.z - RunnerConfig.CHUNK_LENGTH - 0.5:
+			return chunk.visual_floor_y
+	if _chunks.is_empty():
+		var ice := get_node_or_null("GlacialIceSkin") as Node3D
+		if ice != null:
+			return ice.position.y
 	return 0.0
 
 
@@ -2300,8 +2311,8 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 	shape.shape = _box_shape(size)
 	shape.position.y = centre_y
 	area.add_child(shape)
+	area.set_meta("_collision_shape", shape)
 	if not _headless:
-		var visual := MeshInstance3D.new()
 		var authored_asset_id := ""
 		if _runner_art_set != null:
 			authored_asset_id = _runner_art_set.obstacle_asset_id(KIND_NAMES[kind])
@@ -2312,6 +2323,7 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 		# imported service arch; block, jump and ramp use shared reference meshes.
 		var authored_mesh: Mesh = null # Shared expedition kit replaces the old service gantry.
 		if authored_mesh != null:
+			var visual := MeshInstance3D.new()
 			visual.mesh = authored_mesh
 			visual.set_meta("authored_asset_id", authored_asset_id)
 			# Authored obstacles use pooled contact patches below. Their real-time
@@ -2340,41 +2352,34 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 					# lamps and access panels no longer repeat in one flat procession.
 					visual.rotation.y = PI if posmod(roundi(absf(world_z)), 2) == 1 else 0.0
 			visual.material_override = _authored_day_material()
+			area.add_child(visual)
 		else:
+			var base_pos := area.position
 			match kind:
 				Kind.BLOCK:
-					visual.mesh = _block_mesh()
-					visual.set_meta("reference_ice_block", true)
-					# Keep the silhouette aligned with the unchanged collision box.
+					chunk.block_transforms.append(Transform3D(Basis.IDENTITY, base_pos))
 				Kind.LOW:
-					visual.mesh = _low_mesh()
 					# Keep each reference ridge aspect-correct. Wider jump hazards
 					# use overlapping copies rather than stretching the artwork.
 					var cards := ceili(size.x / 1.0)
 					if cards % 2 == 0:
 						cards += 1
 					for slot: int in cards:
-						if slot == cards / 2:
-							continue
-						var part := MeshInstance3D.new()
-						part.mesh = visual.mesh
-						part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-						part.material_override = ReferenceIce.obstacle_material(true)
-						part.position.x = lerpf(-(size.x - 1.0) * 0.5, (size.x - 1.0) * 0.5,
-							float(slot) / float(cards - 1))
-						visual.add_child(part)
+						var offset_x := 0.0 if cards <= 1 else lerpf(-(size.x - 1.0) * 0.5,
+								(size.x - 1.0) * 0.5, float(slot) / float(cards - 1))
+						chunk.ridge_transforms.append(Transform3D(Basis.IDENTITY,
+								base_pos + Vector3(offset_x, 0.0, 0.0)))
 				Kind.RAMP:
-					visual.mesh = _ramp_mesh()
-					visual.set_meta("ice_ramp", true)
+					chunk.ramp_transforms.append(Transform3D(Basis.IDENTITY, base_pos))
 				_:
-					visual.mesh = ExpeditionObstacles.barrier_mesh(size.x, BAR_CLEARANCE, BAR_THICKNESS, BAR_DEPTH)
-			if kind == Kind.LOW or kind == Kind.BLOCK:
-				visual.material_override = ReferenceIce.obstacle_material(kind == Kind.LOW)
-				visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			else:
-				visual.material_override = ExpeditionObstacles.ramp_material() if kind == Kind.RAMP else ExpeditionObstacles.material()
-				visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		area.add_child(visual)
+					var bar_key := roundi(size.x * 100.0)
+					if not chunk.bar_batches.has(bar_key):
+						chunk.bar_batches[bar_key] = {
+							"mesh": ExpeditionObstacles.barrier_mesh(size.x, BAR_CLEARANCE, BAR_THICKNESS, BAR_DEPTH),
+							"transforms": [] as Array[Transform3D],
+						}
+					(chunk.bar_batches[bar_key]["transforms"] as Array[Transform3D]).append(
+							Transform3D(Basis.IDENTITY, base_pos))
 		# Grounding is not left to the scene's light rig: with no SSAO on
 		# gl_compatibility, and no guarantee the runner's sun casts shadows at
 		# all, an unshadowed obstacle reads as hovering and its distance becomes
@@ -2470,8 +2475,8 @@ func _add_seal(chunk: RunnerChunk, local_z: float, phase: float, period: float) 
 	seal.monitorable = true
 	seal.add_to_group(RunnerConfig.GROUP_HAZARD)
 	# "seal" rather than "block": the player's autopilot and any future effect
-	# code can tell a thing that moves from a thing that does not, and neither
-	# a jump nor a slide is the answer here -- stepping aside is.
+	# code can tell a thing that moves from a thing that does not. Stepping
+	# aside or a well-timed jump can clear this compact body.
 	seal.set_meta("kind", KIND_NAMES[Kind.SEAL])
 	seal.set_meta("lane", 1)
 	seal.set_meta("span", 1)
@@ -2828,6 +2833,7 @@ func _build_deck_stage(chunk: RunnerChunk, pattern: int, stage: int) -> void:
 		# 0.022 covers them while keeping gameplay decals at y=0.024/0.030.
 		ice_skin.position = Vector3(0.0, GLACIAL_ICE_SURFACE_Y, -RunnerConfig.CHUNK_LENGTH * 0.5)
 		ice_skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		chunk.visual_floor_y = GLACIAL_ICE_SURFACE_Y
 		chunk.add_child(ice_skin)
 		# Authored cassettes include their own rounded kerb. Keep only snow shelf
 		# from procedural verge; drawing both walls produced floating black boards
@@ -3847,16 +3853,16 @@ func _register_shader_warmup_probes() -> void:
 	for id: StringName in RunnerConfig.POWERUP_IDS:
 		_register_runner_warmup_probe(PickupReference.mesh(id), PickupReference.material(id))
 	_register_runner_warmup_probe(_curtain_mesh(), _aurora_material())
+	for berg_kind: StringName in [&"sea_large", &"sea_small"]:
+		_register_runner_warmup_probe(PickupReference.mesh(berg_kind), PickupReference.material(berg_kind))
 	# DAY GLBs use one external atlas material family. Draw exact imported
 	# buffers behind loading overlay; no first-sight upload during capture/run.
 	for asset_id: String in DAY_WARMUP_ASSETS:
+		if asset_id in [DAY_ICEBERG_ASSET, DAY_GANTRY_ASSET, DAY_SNOWCAT_ASSET, DAY_BARRIER_ASSET, DAY_RAMP_ASSET]:
+			continue
 		var mesh := _authored_day_mesh(asset_id)
 		if mesh != null:
-			if asset_id == DAY_ICEBERG_ASSET:
-				_register_runner_warmup_probe(PickupReference.mesh(&"sea_large"), PickupReference.material(&"sea_large"))
-				_register_runner_warmup_probe(PickupReference.mesh(&"sea_small"), PickupReference.material(&"sea_small"))
-			else:
-				_register_runner_warmup_probe(mesh, _authored_day_draw_material(asset_id))
+			_register_runner_warmup_probe(mesh, _authored_day_draw_material(asset_id))
 
 
 func _register_runner_warmup_probe(mesh: Mesh, material: Material,
@@ -4902,7 +4908,12 @@ class RunnerChunk:
 	## by the power-up placer, which has to find somewhere in a finished chunk
 	## that a crate can sit without being defended by a block.
 	var obstacles: PackedVector3Array = PackedVector3Array()
+	var visual_floor_y: float = 0.0
 	var contact_patches: Array[Transform3D] = []
+	var block_transforms: Array[Transform3D] = []
+	var ridge_transforms: Array[Transform3D] = []
+	var ramp_transforms: Array[Transform3D] = []
+	var bar_batches: Dictionary = {}
 	var marks: Array[Transform3D] = []
 	var mark_colors: PackedColorArray = PackedColorArray()
 	## Fish are drawn as ONE MultiMesh for the whole chunk; each RunnerFish
@@ -4971,13 +4982,57 @@ class RunnerChunk:
 	## either way, so a sim tests exactly the track a player runs.
 	func finish(headless: bool) -> void:
 		if not headless:
+			_flush_obstacles()
 			_flush_fish()
 			_flush_patches()
 			_flush_marks()
 		set_process(fish_mm != null or not _anim_mm.is_empty())
+		block_transforms.clear()
+		ridge_transforms.clear()
+		ramp_transforms.clear()
+		bar_batches.clear()
 		contact_patches.clear()
 		marks.clear()
 		mark_colors.clear()
+
+
+	func _flush_obstacles() -> void:
+		if not block_transforms.is_empty():
+			var node := _build_obstacle_batch("ObstacleBlocks", RunnerTrack._block_mesh(),
+					ReferenceIce.obstacle_material(false), block_transforms)
+			node.set_meta("reference_ice_block", true)
+		if not ridge_transforms.is_empty():
+			_build_obstacle_batch("ObstacleRidges", RunnerTrack._low_mesh(),
+					ReferenceIce.obstacle_material(true), ridge_transforms)
+		if not ramp_transforms.is_empty():
+			var ramp := _build_obstacle_batch("ObstacleRamps", RunnerTrack._ramp_mesh(),
+					ExpeditionObstacles.ramp_material(), ramp_transforms)
+			ramp.set_meta("ice_ramp", true)
+		for bar_key: Variant in bar_batches:
+			var spec: Dictionary = bar_batches[bar_key]
+			var transforms: Array[Transform3D] = spec["transforms"]
+			if not transforms.is_empty():
+				_build_obstacle_batch("ObstacleBars_%s" % str(bar_key),
+						spec["mesh"] as Mesh, ExpeditionObstacles.material(), transforms)
+
+
+	func _build_obstacle_batch(node_name: String, mesh: Mesh, material: Material,
+			transforms: Array[Transform3D]) -> MultiMeshInstance3D:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = transforms.size()
+		for i: int in transforms.size():
+			mm.set_instance_transform(i, transforms[i])
+		var node := MultiMeshInstance3D.new()
+		node.name = node_name
+		node.multimesh = mm
+		node.material_override = material
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if DisplayServer.get_name() == "headless":
+			node.set_meta("instance_transforms", transforms.duplicate())
+		add_child(node)
+		return node
 
 	## Applies quality-tier submission range to presentation only. Collision,
 	## fairness rows, AI hints and deterministic generation remain resident.
@@ -5245,6 +5300,8 @@ class RunnerMover:
 	var body: Node3D = null
 	var _time: float = 0.0
 	var _runner: Node3D = null
+	var _facing_right: int = -1
+	var _last_visual_scale: float = -1.0
 
 	## Detached streamed chunks do not receive process ticks. Restore gameplay
 	## phase accumulated from reservation so commit cannot teleport a crossing
@@ -5257,8 +5314,11 @@ class RunnerMover:
 		position.x = sin(a) * sweep
 		if body != null:
 			var heading := cos(a)
+			var facing := 1 if heading >= 0.0 else 0
 			body.rotation = Vector3.ZERO
-			(body as MeshInstance3D).material_override = ReferenceSeal.material(heading >= 0.0)
+			if facing != _facing_right:
+				_facing_right = facing
+				(body as MeshInstance3D).material_override = ReferenceSeal.material(facing == 1)
 			body.position.y = 0.0
 
 	func _process(delta: float) -> void:
@@ -5268,11 +5328,14 @@ class RunnerMover:
 		if body == null:
 			return
 		var heading := cos(a)
+		var facing := 1 if heading >= 0.0 else 0
 		# Flip the atlas horizontally with travel; rotating a billboard would
 		# make the animal disappear edge-on or reverse its camera facing.
-		body.rotation = Vector3.ZERO
-		(body as MeshInstance3D).material_override = ReferenceSeal.material(heading >= 0.0)
-		body.position.y = 0.0
+		if facing != _facing_right:
+			_facing_right = facing
+			body.rotation = Vector3.ZERO
+			(body as MeshInstance3D).material_override = ReferenceSeal.material(facing == 1)
+			body.position.y = 0.0
 		# Once a missed crossing seal slips between player and chase camera it
 		# has finished communicating gameplay. Ease its visual into the near
 		# plane so the 2.8 m body cannot wipe the next decision from the screen.
@@ -5280,17 +5343,18 @@ class RunnerMover:
 		var viewport := get_viewport()
 		var camera := viewport.get_camera_3d() if viewport != null else null
 		if camera != null:
-			visual_scale = smoothstep(4.8, 8.2,
-					camera.global_position.distance_to(global_position))
-			# Wide FOV can project a side-on mover enormous at the bottom edge even
-			# while its centre remains >8 m from camera. Once the centre drops below
-			# the decision window, ease only the shell into the near-plane clip.
-			var view_height := viewport.get_visible_rect().size.y
-			if view_height > 0.0 and not camera.is_position_behind(global_position):
-				var screen_y := camera.unproject_position(
-						global_position + Vector3.UP * SEAL_HEIGHT * 0.5).y / view_height
-				visual_scale = minf(visual_scale,
-						1.0 - smoothstep(0.76, 0.98, screen_y))
+			var dist_sq := camera.global_position.distance_squared_to(global_position)
+			if dist_sq < 2025.0:
+				visual_scale = smoothstep(4.8, 8.2, sqrt(dist_sq))
+				# Wide FOV can project a side-on mover enormous at the bottom edge even
+				# while its centre remains >8 m from camera. Once the centre drops below
+				# the decision window, ease only the shell into the near-plane clip.
+				var view_height := viewport.get_visible_rect().size.y
+				if view_height > 0.0 and not camera.is_position_behind(global_position):
+					var screen_y := camera.unproject_position(
+							global_position + Vector3.UP * SEAL_HEIGHT * 0.5).y / view_height
+					visual_scale = minf(visual_scale,
+							1.0 - smoothstep(0.76, 0.98, screen_y))
 		# Distance alone misses a side-on seal near the wide-FOV frame edge. Once
 		# the player has passed its Z band, the collision decision is over; fade
 		# the shell over the next 2 m so it cannot cover the next obstacle row.
@@ -5302,7 +5366,9 @@ class RunnerMover:
 		if _runner != null:
 			var passed := global_position.z - _runner.global_position.z
 			visual_scale = minf(visual_scale, 1.0 - smoothstep(0.15, 2.2, passed))
-		body.scale = Vector3.ONE * visual_scale
+		if not is_equal_approx(visual_scale, _last_visual_scale):
+			_last_visual_scale = visual_scale
+			body.scale = Vector3.ONE * visual_scale
 
 
 ## --- Power-ups --------------------------------------------------------------
@@ -5320,6 +5386,7 @@ class RunnerPowerup:
 	var glints: Array[MeshInstance3D] = []
 	var _taken: bool = false
 	var _time: float = 0.0
+	var _runner: Node3D = null
 
 	func powerup_id() -> StringName:
 		return id
@@ -5338,6 +5405,15 @@ class RunnerPowerup:
 	func _process(delta: float) -> void:
 		if body == null:
 			return
+		if not is_instance_valid(_runner):
+			var chunk := get_parent()
+			var track := chunk.get_parent() if chunk != null else null
+			var game := track.get_parent() if track != null else null
+			_runner = game.get_node_or_null("RunnerPlayer") as Node3D if game != null else null
+		if _runner != null:
+			var dz := global_position.z - _runner.global_position.z
+			if dz < -65.0 or dz > 6.0:
+				return
 		var reduced := UITheme.reduced_motion()
 		if not reduced:
 			_time += delta

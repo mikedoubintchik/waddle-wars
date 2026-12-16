@@ -340,7 +340,7 @@ def validate_launch_edition(launch_edition: str) -> None:
         raise ValueError("Unsupported Android launch edition")
 
 
-def verify_billing_dex_absence(artifact: Path, inventory: dict) -> dict:
+def verify_billing_dex_absence(artifact: Path, inventory: dict, *, tenjin_dexdump: Path | None = None) -> dict:
     """Scan the validated ZIP in bounded chunks; no file extraction occurs.
 
     This proves absence of the reviewed class-string markers in every DEX
@@ -353,6 +353,8 @@ def verify_billing_dex_absence(artifact: Path, inventory: dict) -> dict:
         raise ValueError("Free offline AAB DEX inventory exceeds supported limits")
     overlap = max(len(marker) for marker in BILLING_DEX_CLASS_MARKERS) - 1
     inspected = {}
+    matched = set()
+    reviewed = {}
     with zipfile.ZipFile(artifact) as archive:
         for name in dex_files:
             digest = hashlib.sha256()
@@ -365,16 +367,28 @@ def verify_billing_dex_absence(artifact: Path, inventory: dict) -> dict:
                         raise ValueError("Free offline AAB DEX size differs from validated ZIP inventory")
                     digest.update(chunk)
                     window = tail + chunk
-                    if any(marker in window for marker in BILLING_DEX_CLASS_MARKERS):
+                    found = {marker for marker in BILLING_DEX_CLASS_MARKERS if marker in window}
+                    if found and (not tenjin_dexdump or found != {b"com/android/billingclient/"}):
                         raise ValueError("Free offline AAB contains native billing/provider DEX class strings")
+                    matched.update(found)
                     tail = window[-overlap:]
             if scanned != inventory["entries"][name]:
                 raise ValueError("Free offline AAB DEX size differs from validated ZIP inventory")
             inspected[name] = {"sha256": digest.hexdigest(), "bytes_scanned": scanned}
-    return {"verified": True, "method": "bounded_dex_class_string_scan",
+            if tenjin_dexdump:
+                from tenjin_android_billing import audit_dex
+                reviewed[name] = audit_dex(archive, name, tenjin_dexdump, BILLING_DEX_CLASS_MARKERS)
+    if tenjin_dexdump:
+        from tenjin_android_billing import OPTIONAL_TYPES, VENDOR_CALLS
+        types = {s.encode() for row in reviewed.values() for s in row["optional_billing_descriptors"]}
+        calls = {tuple(c) for row in reviewed.values() for c in row["pinned_vendor_purchase_references"]}
+        if types != OPTIONAL_TYPES or calls != VENDOR_CALLS:
+            raise ValueError("Unexpected optional Tenjin billing code in compiled app")
+    return {"verified": True, "method": "classified_tenjin_compile_only_references" if reviewed else "bounded_dex_class_string_scan",
+            **({"disassembly": reviewed} if reviewed else {}),
             "dex_files": inspected,
             "forbidden_class_string_markers": [marker.decode("ascii") for marker in BILLING_DEX_CLASS_MARKERS],
-            "matched_class_string_markers": [], "arbitrary_obfuscated_code_absence_verified": False}
+            "matched_class_string_markers": sorted(m.decode("ascii") for m in matched), "arbitrary_obfuscated_code_absence_verified": False}
 
 
 def validate_manifest(xml: str, module: str, *, package: str, version: str, build: int,
@@ -449,7 +463,7 @@ def run_tool(command: list[str], env: dict[str, str], label: str) -> str:
 
 def verify(artifact: Path, *, artifact_sha256: str, upload_certificate_sha256: str,
            package: str, version: str, build_number: int, bundletool: Path, jdk: Path,
-           launch_edition: str = "commerce") -> dict:
+           launch_edition: str = "commerce", tenjin: bool = False, tenjin_dexdump: Path | None = None) -> dict:
     validate_launch_edition(launch_edition)
     expected_artifact = fingerprint(artifact_sha256, "Artifact SHA256")
     expected_certificate = fingerprint(upload_certificate_sha256, "Upload certificate SHA256")
@@ -471,7 +485,11 @@ def verify(artifact: Path, *, artifact_sha256: str, upload_certificate_sha256: s
         raise ValueError("AAB artifact SHA256 mismatch; no tools were run")
     tool_hashes = {str(path): sha256(path) for path in (bundletool, *tools.values())}
     inventory = zip_inventory(artifact)
-    billing_absence = verify_billing_dex_absence(artifact, inventory) if launch_edition == "free_offline_mvp" else None
+    if tenjin != (tenjin_dexdump is not None) or (tenjin and launch_edition != "free_offline_mvp"):
+        raise ValueError("Tenjin native verification requires the free edition and the Android disassembler")
+    if tenjin:
+        tool_hashes[str(tenjin_dexdump)] = sha256(tenjin_dexdump)
+    billing_absence = verify_billing_dex_absence(artifact, inventory, tenjin_dexdump=tenjin_dexdump) if launch_edition == "free_offline_mvp" else None
     android = read_config()["android"]
     with tempfile.TemporaryDirectory(prefix="waddle-android-verify-", dir="/tmp") as java_user_dir:
         flags = [f"-Duser.home={java_user_dir}", "-Duser.language=en", "-Duser.country=US",
@@ -491,6 +509,10 @@ def verify(artifact: Path, *, artifact_sha256: str, upload_certificate_sha256: s
             manifests.append(validate_manifest(xml, module, package=package, version=version,
                                               build=build_number, min_sdk=android["min_sdk"], target_sdk=android["target_sdk"],
                                               launch_edition=launch_edition))
+            if tenjin and module == "base":
+                from tenjin_release import check_android_plugin
+                check_android_plugin(xml, artifact)
+                manifests[-1]["tenjin_bridge_and_install_referrer_verified"] = True
         # The existing checker invokes 'java'; this child-only PATH selects the
         # explicit JDK. Constructed options isolate its default user keystore too.
         checker_env = {**env, "JDK_JAVA_OPTIONS": " ".join(flags)}

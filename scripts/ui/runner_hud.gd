@@ -232,6 +232,7 @@ const SCORE_MIN_RATE: float = 40.0
 static var _veil_texture: GradientTexture2D = null
 ## Power-up ring art, baked once per pixel size and shared.
 static var _ring_textures: Dictionary = {}
+static var _speed_shader: Shader = null
 
 ## Speed streaks. One additive full-screen pass driven entirely by TIME and two
 ## uniforms, so "faster" costs the same as "slower" — a particle system per
@@ -389,6 +390,11 @@ var _mission_pct_shown: PackedInt32Array = PackedInt32Array()
 var _mission_amounts: PackedFloat32Array = PackedFloat32Array()
 var _mission_goals: PackedFloat32Array = PackedFloat32Array()
 var _mission_done: Array[bool] = []
+var _mission_fit_keys: PackedStringArray = PackedStringArray()
+var _mission_heading_text: String = ""
+var _last_mission_teaching: bool = false
+var _last_next_mission_index: int = -2
+var _last_mission_any: bool = false
 ## Missions finished during THIS run, listed on the end-of-run panel so a run
 ## reads as a set of goals met rather than as a distance.
 var _completed_missions: PackedStringArray = PackedStringArray()
@@ -434,6 +440,7 @@ var _shown_fish: int = -1
 var _shown_multiplier: int = -1
 var _shown_hits: int = -1
 var _shown_gap: int = -1
+var _shown_avalanche_status: String = ""
 var _in_danger: bool = false
 ## Score count-up state: the real score, and the one currently drawn.
 var _score_target: float = 0.0
@@ -849,22 +856,24 @@ func _update_next_objective() -> void:
 				focus = index
 				break
 	var teaching := _guidance_card != null and _guidance_card.visible
-	if _mission_heading != null:
-		_mission_heading.text = "BOARD COMPLETE" if _next_mission_index < 0 else "CHALLENGES"
+	var next_heading := "BOARD COMPLETE" if _next_mission_index < 0 else "CHALLENGES"
+	if _mission_heading != null and next_heading != _mission_heading_text:
+		_mission_heading_text = next_heading
+		_mission_heading.text = next_heading
 	var changed := false
 	for index: int in _mission_next_labels.size():
 		var face := _mission_rows[index].get_parent() as Control
 		var show_row := not _mission_ids[index].is_empty()
-		changed = changed or face.visible != show_row
+		var vis_changed := face.visible != show_row
+		changed = changed or vis_changed
 		face.visible = show_row
 		var marker := _mission_next_labels[index]
 		# Scope remains in the authoritative objective/accessibility wording.
 		# Repeating Across runs on the HUD adds a competing heading and blank row.
-		marker.visible = false
 		if marker.visible:
-			marker.text = _mission_scopes[index]
-			marker.accessibility_name = _mission_scopes[index]
-		_fit_mission_row(index)
+			marker.visible = false
+		if vis_changed:
+			_fit_mission_row(index)
 	if _mission_panel != null:
 		_mission_panel.visible = focus >= 0 and not teaching
 		if changed:
@@ -1163,10 +1172,11 @@ static func _veil_tex() -> GradientTexture2D:
 func _build_speed_lines() -> void:
 	if _headless:
 		return
-	var shader := Shader.new()
-	shader.code = SPEED_SHADER_CODE
+	if _speed_shader == null:
+		_speed_shader = Shader.new()
+		_speed_shader.code = SPEED_SHADER_CODE
 	_speed_material = ShaderMaterial.new()
-	_speed_material.shader = shader
+	_speed_material.shader = _speed_shader
 	_speed_lines = ColorRect.new()
 	_speed_lines.color = Color.WHITE
 	_speed_lines.material = _speed_material
@@ -1314,6 +1324,7 @@ func _build_missions() -> void:
 		_mission_amounts.append(0.0)
 		_mission_goals.append(0.0)
 		_mission_done.append(false)
+		_mission_fit_keys.append("")
 
 
 ## Fit whole title and exact count beside each other when desktop has room.
@@ -1330,13 +1341,24 @@ func _fit_mission_row(index: int) -> void:
 	var marker := _mission_next_labels[index]
 	var footer := _mission_footers[index]
 	var portrait := _layout != null and _layout.is_portrait()
+	var mark_vis := _mission_marks[index].visible
+	var count_vis := counter.visible
+	var marker_vis := marker.visible
+	var fit_key := "%s|%s|%d|%d|%d|%d|%d|%d" % [
+		title.text, counter.text, int(count_vis), int(mark_vis), int(marker_vis),
+		int(portrait), int(round(head.size.x)), roundi(_hud_scale * 100.0)
+	]
+	if index < _mission_fit_keys.size() and _mission_fit_keys[index] == fit_key:
+		return
+	if index < _mission_fit_keys.size():
+		_mission_fit_keys[index] = fit_key
 	var separation := float(head.get_theme_constant("separation"))
-	var check_width := _mission_marks[index].get_combined_minimum_size().x if _mission_marks[index].visible else 0.0
-	var count_width := counter.get_combined_minimum_size().x if counter.visible else 0.0
+	var check_width := _mission_marks[index].get_combined_minimum_size().x if mark_vis else 0.0
+	var count_width := counter.get_combined_minimum_size().x if count_vis else 0.0
 	var title_width := title.get_theme_font("font").get_string_size(title.text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x
-	var needed := title_width + (count_width + separation if counter.visible else 0.0) \
-		+ (check_width + separation if _mission_marks[index].visible else 0.0)
+	var needed := title_width + (count_width + separation if count_vis else 0.0) \
+		+ (check_width + separation if mark_vis else 0.0)
 	var inline_count := not portrait and needed <= head.size.x
 	var destination: BoxContainer = head if inline_count else footer
 	if counter.get_parent() != destination:
@@ -1346,12 +1368,14 @@ func _fit_mission_row(index: int) -> void:
 	counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER if inline_count else Control.SIZE_SHRINK_END
 	footer.vertical = portrait
 	footer.alignment = BoxContainer.ALIGNMENT_END
-	footer.add_theme_constant_override("separation", roundi((2.0 if portrait else 10.0) * _hud_scale))
-	footer.visible = marker.visible or (counter.visible and not inline_count)
+	var desired_sep := roundi((2.0 if portrait else 10.0) * _hud_scale)
+	if not footer.has_theme_constant_override("separation") or footer.get_theme_constant("separation") != desired_sep:
+		footer.add_theme_constant_override("separation", desired_sep)
+	footer.visible = marker_vis or (count_vis and not inline_count)
 	var footer_index := 0 if inline_count else 1
 	if footer.get_index() != footer_index: row.move_child(footer, footer_index)
-	var available := head.size.x - (check_width + separation if _mission_marks[index].visible else 0.0)
-	if inline_count and counter.visible: available -= count_width + separation
+	var available := head.size.x - (check_width + separation if mark_vis else 0.0)
+	if inline_count and count_vis: available -= count_width + separation
 	var height := GuidanceArt.text_height(title, maxf(available, 1.0))
 	if not is_equal_approx(title.custom_minimum_size.y, height):
 		title.custom_minimum_size.y = height
@@ -1930,6 +1954,8 @@ func _scale_result_layout(node: Control, unit: float) -> void:
 		# at 1080px height. Keep the authored art/text scale; reserve hit area.
 		if node is Button and node.get_parent() == _game_over_buttons:
 			minimum.y = maxf(minimum.y, 72.0)
+		elif node.name == "ResultsShareButton" and _view_size.x > _view_size.y:
+			minimum.y = maxf(minimum.y, 38.0)
 		if not node.custom_minimum_size.is_equal_approx(minimum): node.custom_minimum_size = minimum
 	for key: String in node.get_meta("results_design_constants"):
 		var value := roundi(float(node.get_meta("results_design_constants")[key]) * unit)
@@ -1940,12 +1966,12 @@ func _scale_result_layout(node: Control, unit: float) -> void:
 			font_size = maxi(font_size, 26)
 		elif node.name in ["ResultsFailureInstruction", "ResultsFishBanked", "ResultsTargetRemaining"]:
 			font_size = maxi(font_size, 18)
-		elif node.name in ["ResultsStatCaption", "ResultsBoardReward", "ResultsNextGoalHeading", "ResultsAdditionalGoals"]:
+		elif node.name in ["ResultsStatCaption", "ResultsBoardReward", "ResultsStreakRow", "ResultsNextGoalHeading", "ResultsAdditionalGoals"]:
 			font_size = maxi(font_size, 16)
 		if _view_size.x > _view_size.y:
 			var physical_floor := 0.0
 			if node.name in ["ResultsFailureHeading", "ResultsRecapHeading", "ResultsBankedCaption",
-					"ResultsNextGoalHeading", "ResultsChallengeHeading", "ResultsGoalScope"]:
+					"ResultsNextGoalHeading", "ResultsChallengeHeading", "ResultsGoalScope", "ResultsStreakRow"]:
 				physical_floor = 12.0
 			elif node.name in ["ResultsFailureInstruction", "ResultMissionProgress"]:
 				physical_floor = 18.0
@@ -2059,11 +2085,14 @@ func set_stats(distance_m: float, fish: int, score: int, multiplier: int,
 	_veil_base = pow(clampf((DANGER_GAP - chaser_gap) / DANGER_GAP, 0.0, 1.0), 1.25) \
 		* VEIL_ALPHA
 	_shown_gap = maxi(int(chaser_gap), 0)
-	_gauge_value.text = avalanche_status(chaser_gap)
-	_gauge_value.accessibility_name = "Avalanche " + _gauge_value.text.to_lower()
+	var status_text := avalanche_status(chaser_gap)
+	if status_text != _shown_avalanche_status:
+		_shown_avalanche_status = status_text
+		_gauge_value.text = status_text
+		_gauge_value.accessibility_name = "Avalanche " + status_text.to_lower()
+		_gauge_bar.accessibility_name = ("Avalanche danger: " + status_text.to_lower()
+			+ ". Fills as the avalanche gets closer.")
 	_apply_avalanche_fill(chaser_gap)
-	_gauge_bar.accessibility_name = ("Avalanche danger: " + _gauge_value.text.to_lower()
-		+ ". Fills as the avalanche gets closer.")
 
 	var danger := chaser_gap < DANGER_GAP
 	if danger != _in_danger:
@@ -2481,6 +2510,8 @@ func set_powerups(active: Dictionary) -> void:
 		var id: StringName = RunnerConfig.POWERUP_IDS[i]
 		var left := float(active.get(id, 0.0))
 		var on := left > 0.0
+		if not on and not _powerup_on[i]:
+			continue
 		if on:
 			# Re-picking a live power-up refreshes it: trust the caller's clock
 			# over the locally interpolated one whenever it is ahead.
@@ -2604,9 +2635,12 @@ func set_missions(rows: Array) -> void:
 	if _root == null or _demo_blocks():
 		return
 	var any := false
+	var any_changed := false
 	_next_mission_index = -1
 	for i: int in _mission_rows.size():
 		if i >= rows.size():
+			if not _mission_ids[i].is_empty() or _mission_rows[i].visible:
+				any_changed = true
 			_retire_mission(i)
 			continue
 		var entry: Dictionary = rows[i] if rows[i] is Dictionary else {}
@@ -2621,6 +2655,7 @@ func set_missions(rows: Array) -> void:
 		var row := _mission_rows[i]
 		var fresh := id != _mission_ids[i] or text != _mission_labels[i].tooltip_text
 		if fresh:
+			any_changed = true
 			_mission_ids[i] = id
 			# Keep a distance and its unit on the same line at every HUD scale.
 			var caption := compact_mission_title(entry)
@@ -2649,19 +2684,28 @@ func set_missions(rows: Array) -> void:
 		_mission_amounts[i] = amount
 		_mission_goals[i] = goal
 		if count_changed:
+			any_changed = true
 			_mission_pcts[i].text = "%s / %s" % [group_digits(int(amount)), group_digits(int(goal))]
 		_mission_target[i] = progress
 		var done_changed := done != _mission_done[i]
 		if done_changed:
+			any_changed = true
 			_mission_done[i] = done
 			_set_mission_done(i, done)
 			if done:
 				_note_completed(text)
 		if count_changed or done_changed:
 			_fit_mission_row(i)
-	if _mission_panel != null:
-		_mission_panel.visible = any
-	_update_next_objective()
+	var teaching := _guidance_card != null and _guidance_card.visible
+	if any != _last_mission_any:
+		any_changed = true
+		_last_mission_any = any
+		if _mission_panel != null:
+			_mission_panel.visible = any
+	if any_changed or _next_mission_index != _last_next_mission_index or teaching != _last_mission_teaching:
+		_last_next_mission_index = _next_mission_index
+		_last_mission_teaching = teaching
+		_update_next_objective()
 
 
 ## Finished treatment: the bar goes green and full, the percentage is replaced
@@ -3014,7 +3058,7 @@ func show_game_over(summary: Dictionary) -> void:
 	_results_summary = PanelContainer.new()
 	column.add_child(_results_summary)
 	var summary_column := VBoxContainer.new()
-	summary_column.add_theme_constant_override("separation", 8)
+	summary_column.add_theme_constant_override("separation", 5)
 	_results_summary.add_child(summary_column)
 	var outcome := _result_text(summary_column, "ResultsOutcomeTitle",
 		"DAILY TRAIL" if daily else "RUN COMPLETE", 48, true)
@@ -3026,8 +3070,8 @@ func show_game_over(summary: Dictionary) -> void:
 
 	var score_face := PanelContainer.new()
 	score_face.name = "ResultsScorePanel"
-	score_face.add_theme_stylebox_override("panel", _result_snow_face(28.0, 40.0, 14.0))
-	score_face.custom_minimum_size.y = 150.0
+	score_face.add_theme_stylebox_override("panel", _result_snow_face(28.0, 40.0, 8.0))
+	score_face.custom_minimum_size.y = 142.0
 	summary_column.add_child(score_face)
 	var score_stack := VBoxContainer.new()
 	score_face.add_child(score_stack)
@@ -3065,8 +3109,8 @@ func show_game_over(summary: Dictionary) -> void:
 	_game_over_buttons.add_theme_constant_override("separation", 10)
 	summary_column.add_child(_game_over_buttons)
 	summary_column.move_child(_game_over_buttons, 2)
-	var again_height := 102.0
-	var menu_height := 84.0
+	var again_height := 84.0
+	var menu_height := 74.0
 	var retry_caption := "RETRY TRAIL" if daily else "RUN AGAIN"
 	var again := ExpeditionMenuStyle.button(retry_caption, true,
 		44, again_height)
@@ -3116,6 +3160,8 @@ func _recolor_results(node: Node) -> void:
 		elif node.name in ["ResultsBoardReward",
 			"ResultsTargetRemaining", "ResultMissionProgress", "ResultsGoalsStatus"]:
 			ink = Color("294c65")
+		elif node.name == "ResultsStreakRow":
+			ink = Color("8a4b08")
 		(node as Label).add_theme_color_override("font_color", ink)
 	for child in node.get_children():
 		_recolor_results(child)
@@ -3171,7 +3217,7 @@ func _add_stat_grid(parent: Control, distance: float, fish: int, best: int,
 		tile.name = "ResultsStatPanel" + String(entry[0]).capitalize()
 		var face := _compact_result_face(16.0, 10.0)
 		tile.add_theme_stylebox_override("panel", face)
-		tile.custom_minimum_size.y = 88.0
+		tile.custom_minimum_size.y = 74.0
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(tile)
 		var stack := VBoxContainer.new()
@@ -3231,7 +3277,7 @@ func _add_cosmetic_target(parent: Control, target: Dictionary) -> void:
 	row.add_theme_constant_override("separation", 10)
 	panel.add_child(row)
 	var texture := CosmeticTarget.preview_texture(target)
-	if texture != null:
+	if texture != null or OS.has_feature("web"):
 		var art := TextureRect.new()
 		art.name = "ResultsTargetPreview"
 		art.texture = texture
@@ -3239,6 +3285,8 @@ func _add_cosmetic_target(parent: Control, target: Dictionary) -> void:
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.custom_minimum_size = Vector2(72, 72)
 		row.add_child(art)
+		if texture == null:
+			CosmeticTarget.bind_preview(art, target)
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stack.add_theme_constant_override("separation", 2)
@@ -3293,10 +3341,10 @@ func _add_footer(parent: Control, score: int, best: int, record: bool) -> Contro
 func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 	var panel := PanelContainer.new()
 	panel.name = "ResultsRunRecap"
-	panel.add_theme_stylebox_override("panel", _compact_result_face(26.0, 22.0))
+	panel.add_theme_stylebox_override("panel", _compact_result_face(22.0, 10.0))
 	parent.add_child(panel)
 	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 10)
+	lines.add_theme_constant_override("separation", 4)
 	panel.add_child(lines)
 	var row := HBoxContainer.new()
 	row.name = "ResultsRecapRow"
@@ -3341,11 +3389,11 @@ func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 	bank.name = "ResultsBankedUnit"
 	bank.custom_minimum_size.x = 128.0
 	bank.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bank.add_theme_constant_override("separation", 8)
+	bank.add_theme_constant_override("separation", 4)
 	row.add_child(bank)
 	var optical := Control.new()
 	optical.name = "ResultsBankedOpticalRow"
-	optical.custom_minimum_size = Vector2(128, 56)
+	optical.custom_minimum_size = Vector2(128, 50)
 	bank.add_child(optical)
 	var fish := TextureRect.new()
 	fish.name = "ResultsBankedFish"
@@ -3367,7 +3415,7 @@ func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 	receipt.add_theme_constant_override("outline_size", 0)
 	receipt.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	optical.custom_minimum_size = Vector2(maxf(128.0, receipt.get_combined_minimum_size().x + 70.0),
-		maxf(56.0, receipt.get_combined_minimum_size().y))
+		maxf(50.0, receipt.get_combined_minimum_size().y))
 	bank.custom_minimum_size.x = optical.custom_minimum_size.x
 	# Theme notifications can remain queued after Retry replaces the result page.
 	# Bind weak references so a freed Control never reaches a typed callback.
@@ -3385,6 +3433,46 @@ func _add_reward_receipt(parent: Control, summary: Dictionary) -> void:
 		detail += (" · " if not detail.is_empty() else "") + "New goals next run"
 	if not detail.is_empty():
 		_result_text(lines, "ResultsBoardReward", detail, 24, true)
+	var streak: Dictionary = summary.get("play_streak", {})
+	if int(streak.get("current", 0)) > 0:
+		var streak_line := ""
+		if bool(streak.get("awarded", false)):
+			streak_line = "DAY %d STREAK · +%d FISH" % [int(streak["current"]), int(streak.get("total_fish", 0))]
+			var labels: Array = streak.get("unlocked_labels", [])
+			if not labels.is_empty():
+				streak_line += " · " + String(labels[0]).to_upper()
+		else:
+			streak_line = "DAY %d STREAK" % int(streak["current"])
+			var next_m: Dictionary = streak.get("next_milestone", {})
+			if not next_m.is_empty() and int(next_m.get("days_remaining", 0)) > 0:
+				streak_line += " · %dD TO %s" % [int(next_m["days_remaining"]), String(next_m.get("label", "MILESTONE")).to_upper()]
+			elif int(streak.get("best", 0)) > int(streak["current"]):
+				streak_line += " · BEST %d" % int(streak["best"])
+		_result_text(lines, "ResultsStreakRow", streak_line, 23, true)
+	var share := ExpeditionMenuStyle.button("SHARE RUN", false, 20, 34.0)
+	share.name = "ResultsShareButton"
+	share.accessibility_name = "Share run result"
+	share.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	share.add_theme_stylebox_override("normal", ExpeditionMenuStyle.material_box(false, 12.0, 4.0))
+	share.add_theme_stylebox_override("hover", ExpeditionMenuStyle.material_box(false, 12.0, 4.0, Color(1.08, 1.08, 1.08)))
+	share.add_theme_stylebox_override("pressed", ExpeditionMenuStyle.material_box(false, 12.0, 4.0, Color(0.84, 0.86, 0.88)))
+	share.custom_minimum_size.y = 34.0
+	var share_icon := UITheme.make_icon(ShareManager.ICON_SHARE, 1.0)
+	if share_icon != null:
+		share.icon = share_icon
+		share.expand_icon = true
+		share.add_theme_constant_override("icon_max_width", 22)
+		share.add_theme_constant_override("h_separation", 8)
+	share.pressed.connect(func() -> void:
+		var share_text := ShareManager.compose_runner_share_card(summary)
+		ShareManager.share_with_toast(_game_over, share_text)
+		var mode_info: Dictionary = summary.get("run_mode", {})
+		Telemetry.share_clicked(
+			String(mode_info.get("id", "runner")),
+			"results",
+			String(mode_info.get("id", "")) == "daily"
+		))
+	lines.add_child(share)
 
 
 func _align_reward_ink_if_alive(row_ref: WeakRef, amount_ref: WeakRef, art_ref: WeakRef) -> void:
@@ -3445,7 +3533,7 @@ func _add_mission_list(parent: Control, completed: PackedStringArray,
 	parent.add_child(stack)
 	var panel := PanelContainer.new()
 	panel.name = "ResultsChallengePanel"
-	panel.add_theme_stylebox_override("panel", _result_snow_face(44.0, 66.0, 32.0))
+	panel.add_theme_stylebox_override("panel", _result_snow_face(44.0, 66.0, 16.0))
 	stack.add_child(panel)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)

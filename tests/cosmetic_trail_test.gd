@@ -15,7 +15,7 @@ class RetryGame:
 
 class RetryTrack:
 	extends RunnerTrack
-	func reset(_seed: int, _density: float = -1.0, _daily_context: Dictionary = {}) -> void: pass
+	func reset(_seed: int, _density: float = -1.0, _daily_context: Dictionary = {}, _guided_opening: bool = false) -> void: pass
 
 class RetryMissions:
 	extends RunnerMissions
@@ -42,7 +42,8 @@ func _run() -> void:
 	for stage_size: Vector2 in [Vector2(600, 700), Vector2(300, 400)]:
 		await _preview_case(stage_size)
 	await _retry_case()
-	_check(TrailEffect._particle_textures.size() == 4, "All runs and previews retain only four catalog texture entries")
+	_check(TrailEffect._particle_textures.size() == TrailEffect.PARTICLE_PATHS.size(),
+		"All runs and previews retain only catalog texture entries")
 	_check(TrailEffect._particle_texture("not_a_catalog_item") == null and TrailEffect.create("") == null,
 		"Invalid/None create no effect or cache entry")
 	await get_tree().process_frame

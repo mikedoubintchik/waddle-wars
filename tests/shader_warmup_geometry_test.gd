@@ -147,6 +147,14 @@ func _test_hidden_scene_resources() -> void:
 			"mesh:%d" % hidden_leaf.mesh.get_instance_id()))
 	_check("hidden_particle_process_is_skipped", not warmup._queue_keys.has(
 			"particle:%d" % hidden_particles.process_material.get_instance_id()))
+	var parked_particles := GPUParticles3D.new()
+	parked_particles.process_material = ParticleProcessMaterial.new()
+	parked_particles.visible = false
+	fixture.add_child(parked_particles)
+	warmup._originally_visible_geometry[parked_particles.get_instance_id()] = true
+	warmup._collect_particle_queue(fixture)
+	_check("particles_hidden_by_scenery_warmup_keep_their_probe",
+			warmup._queue_keys.has("particle:%d" % parked_particles.process_material.get_instance_id()))
 	ShaderWarmup.register_external_probe(hidden_mesh.mesh, hidden_mesh.material_override)
 	warmup._build_queue()
 	_check("hidden_future_external_probe_is_preserved", warmup._queue_keys.has(

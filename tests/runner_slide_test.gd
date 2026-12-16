@@ -11,6 +11,7 @@ func _ready() -> void:
 	RunnerPlayer.autopilot = false
 	_test_single_vfx_owner()
 	_test_taps_and_landing()
+	_test_lane_motion()
 	await _test_keyboard_hold()
 	for run_speed: float in [RunnerConfig.START_SPEED, RunnerConfig.MAX_SPEED]:
 		for fps: int in [30, 60]:
@@ -96,6 +97,20 @@ func _test_taps_and_landing() -> void:
 	player.kill()
 	player.slide()
 	_check("slide_cannot_revive_dead_player", player.state == RunnerPlayer.State.DEAD)
+	player.free()
+
+
+func _test_lane_motion() -> void:
+	var player := _player()
+	var start_x := player.position.x
+	player.move_lane(1)
+	player._advance_lane(0.05)
+	var travelled := absf(player.position.x - start_x) / RunnerConfig.LANE_WIDTH
+	_check("lane_move_has_prompt_but_not_jarring_first_50ms",
+		travelled > 0.20 and travelled < 0.50)
+	player._advance_lane(RunnerConfig.LANE_CHANGE_TIME - 0.05)
+	_check("lane_move_finishes_within_existing_dodge_window",
+		is_equal_approx(player.position.x, RunnerConfig.lane_x(2)))
 	player.free()
 
 

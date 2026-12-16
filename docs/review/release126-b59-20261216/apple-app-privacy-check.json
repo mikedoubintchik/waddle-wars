@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-12-16T16:10:00-05:00",
+  "app_id": "6818416048",
+  "target_release": "1.2.6 (59)",
+  "method": "chrome_devtools_mcp_background_tab",
+  "url": "https://appstoreconnect.apple.com/apps/6818416048/distribution/privacy",
+  "note": "Apple App Store Connect REST appDataUsages endpoint returned 404; verified directly in live App Store Connect App Privacy UI.",
+  "published_status": "Published 9 days ago by Mike Doubintchik",
+  "privacy_policy_url": "https://waddlewars.io/native/privacy.html",
+  "user_privacy_choices_url": "https://waddlewars.io/native/delete-data.html",
+  "data_types_collected_count": 11,
+  "data_types_collected": [
+    "Name",
+    "Email Address (App Functionality, Developer's Advertising or Marketing)",
+    "Coarse Location",
+    "Photos or Videos",
+    "Gameplay Content",
+    "Customer Support",
+    "User ID",
+    "Device ID",
+    "Product Interaction",
+    "Performance Data",
+    "Other Diagnostic Data"
+  ],
+  "tracking": "none",
+  "release_126_delta_check": {
+    "share_run_sheet": "on-device UIActivityViewController / native share intent; no new server collection or third-party tracking",
+    "local_streak_reminders": "on-device UNUserNotificationCenter / AlarmManager; zero push tokens (aps-environment absent) and no server token upload",
+    "conclusion": "App Privacy Nutrition Label remains accurate and compliant for 1.2.6 (59) with zero changes needed."
+  }
+}

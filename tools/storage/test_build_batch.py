@@ -50,6 +50,73 @@ class BatchTests(unittest.TestCase):
         with patch.object(batch, 'STATE_ROOT', self.state), patch.object(batch, 'activity'), contextlib.redirect_stdout(io.StringIO()):
             return batch.run(path, command or [sys.executable, '-c', 'pass'], self.state, resume)
 
+    def native_plan(self):
+        self.native = self.base / 'native'
+        self.native.mkdir()
+        self.generation = self.native / 'ios-release123-production-b54'
+        self.generation.mkdir()
+        self.artifact = self.generation / 'Waddle.ipa'
+        self.artifact.write_bytes(b'compiled device app')
+        self.native_receipt = self.base/'receipts/native.json'
+        self.authorization = self.base/'consent.json'
+        batch.write(self.authorization, {'kind':'owner_named_native_retirement','authorization':'delete builds 54 and 55',
+                    'platforms':['ios', 'android'],'build_numbers':[54,55]})
+        self.native_input = self.base/'retire.json'
+        data = {'schema':1, 'platform':'ios','dependency_roots':[str(self.base/'source')], 'live_reference_files':[],
+                'receipt':str(self.native_receipt),'generations':[{'build':54,'disposition':'owner_named',
+                'evidence':str(self.authorization),'roots':[str(self.generation)]}]}
+        batch.write(self.native_input, data)
+        self.enterContext(patch.object(batch, 'STATE_ROOT', self.state))
+        self.enterContext(patch.object(batch, 'NATIVE_OUTPUTS', self.native))
+        self.enterContext(patch.object(batch, 'activity'))
+        return data
+
+    def test_native_store_release_removes_exact_generation_once(self):
+        data = self.native_plan()
+        data['generations'][0]['disposition'] = 'released'
+        batch.write(self.authorization, {'platform':'ios','build':54,'store_state':'READY_FOR_SALE','public_release_verified':True})
+        batch.write(self.native_input, data)
+        other = self.native/'ios-production-b56'
+        other.mkdir()
+        (self.generation/'outside-link').symlink_to(other, target_is_directory=True)
+        batch.write(self.state/'state.json', {'tracked_outputs':[{'path':str(self.generation),'platform':'ios'},
+                                                                {'path':str(other),'platform':'ios'}]})
+        self.assertEqual(batch.retire_native(self.native_input), 0)
+        self.assertEqual(batch.retire_native(self.native_input), 0)
+        self.assertFalse(self.generation.exists())
+        self.assertTrue(other.exists())
+        self.assertEqual([str(other)],[e['path'] for e in batch.read(self.state/'state.json')['tracked_outputs']])
+        self.generation.mkdir()
+        with self.assertRaises(ValueError):
+            batch.retire_native(self.native_input)
+
+    def test_named_native_retirement_refuses_wrong_generation_or_credentials(self):
+        data = self.native_plan()
+        for root in (self.base, self.native, self.native/'ios-production-b540', self.native/'android-production-b54'):
+            data['generations'][0]['roots'] = [str(root)]
+            batch.write(self.native_input,data)
+            with self.assertRaises(ValueError):
+                batch.retire_native(self.native_input)
+        data['generations'][0]['roots'] = [str(self.generation)]
+        batch.write(self.native_input, data)
+        (self.generation/'signer.p12').write_bytes(b'placeholder')
+        with self.assertRaisesRegex(ValueError,'credential'):
+            batch.retire_native(self.native_input)
+        self.assertTrue(self.artifact.exists())
+        self.assertFalse(self.native_receipt.exists())
+
+    def test_native_retirement_recovers_interrupted_deletion(self):
+        self.native_plan()
+        with patch.object(batch.shutil, 'rmtree', side_effect=OSError('simulated interruption')):
+            with self.assertRaises(OSError):
+                batch.retire_native(self.native_input)
+        self.assertIn('native_retirement', batch.read(self.state/'state.json'))
+        self.assertFalse(self.generation.exists())
+        self.assertFalse(self.native_receipt.exists())
+        self.assertEqual(batch.retire_native(self.native_input), 0)
+        self.assertFalse(any(self.native.iterdir()))
+        self.assertNotIn('native_retirement', batch.read(self.state/'state.json'))
+
     def test_success_runs_cleanup_moves_small_records_keeps_sources_and_signed_output(self):
         (self.build/'current/current.apk').write_bytes(b'signed fixture; never delete')
         path, plan = self.sealed()
@@ -63,6 +130,37 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(moved), 1)
         self.assertEqual(Path(moved[0]['moved_to']).read_bytes(), (self.kept/'recipe.json').read_bytes())
         self.assertEqual(receipt['actual_available_change_bytes'], receipt['available_bytes_after']-receipt['available_bytes_before'])
+
+    def test_released_build_fallback_is_optional(self):
+        self.plan['platform'] = 'web'
+        self.plan['fallback'] = []
+        path, plan = self.sealed()
+        self.assertEqual(self.invoke(path), 0)
+        self.assertEqual(batch.read(plan['receipt'])['fallback'], [])
+        self.assertFalse(self.old.exists())
+
+    def test_worker_only_batch_does_not_require_deferring_registered_game_build(self):
+        worker_output = str(self.build / 'web-worker')
+        self.plan.update(platform='web-worker', current=[worker_output], owned_outputs=[worker_output],
+                         fallback=[], retire=[])
+        game_build = {'platform': 'web', 'path': str(self.old)}
+        batch.write(self.state/'state.json', {'status': 'complete', 'tracked_outputs': [game_build]})
+        path, plan = self.sealed()
+        command = [sys.executable, '-c', 'from pathlib import Path; import sys; Path(sys.argv[1]).mkdir()', worker_output]
+        self.assertEqual(self.invoke(path, command), 0)
+        self.assertIn(game_build, batch.read(self.state/'state.json')['tracked_outputs'])
+        self.assertTrue(self.old.is_dir())
+        self.assertEqual(batch.read(plan['receipt'])['status'], 'cleanup_complete')
+
+    def test_worker_only_batch_cannot_claim_or_retire_game_output(self):
+        self.plan.update(platform='web-worker', fallback=[], retire=[])
+        with self.assertRaisesRegex(ValueError, 'Worker-only batches'):
+            self.sealed()
+        worker_output = str(self.build / 'web-worker')
+        self.plan.update(current=[worker_output], owned_outputs=[worker_output],
+                         retire=[{'root': str(self.old), 'proof': 'local_duplicate', 'retained_root': str(self.kept)}])
+        with self.assertRaisesRegex(ValueError, 'Worker-only batches'):
+            self.sealed()
 
     def authorize_deferral(self):
         self.plan['retire'] = []
@@ -415,6 +513,20 @@ class BatchTests(unittest.TestCase):
         path,_=self.sealed()
         batch.write(self.state/'state.json',{'status':'complete','tracked_outputs':[{'platform':'qa','path':str(self.kept)}]})
         with self.assertRaisesRegex(ValueError,'undisposed source/cache'): self.invoke(path)
+
+    def test_multiple_signed_artifacts_in_one_batch_are_retained_together(self):
+        release=self.build/'historical';release.mkdir()
+        archive=release/'signed.xcarchive';archive.mkdir()
+        (archive/'binary').write_bytes(b'archive fixture')
+        ipa=release/'signed.ipa';ipa.write_bytes(b'ipa fixture')
+        self.plan['retained_releases']=[
+            {'batch':str(release),'artifact':str(p),'reason':'canonical signed release'}
+            for p in (archive,ipa)]
+        path,_=self.sealed()
+        batch.write(self.state/'state.json',{'status':'complete','tracked_outputs':[{'platform':'qa','path':str(release)}]})
+        self.assertEqual(self.invoke(path),0)
+        self.assertEqual(ipa.read_bytes(),b'ipa fixture')
+        self.assertEqual((archive/'binary').read_bytes(),b'archive fixture')
 
     def test_qa_whole_folder_uses_retention_tool_fast_apply(self):
         qa=self.base/'qa_shots';qa.mkdir()

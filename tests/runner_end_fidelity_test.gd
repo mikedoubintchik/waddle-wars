@@ -175,7 +175,8 @@ func _ready() -> void:
 		for fraction: float in [0.25, 0.5]:
 			chaser.present_overrun(fraction)
 			var crest := (chaser._catch_snow.position.y + chaser._catch_snow.size.y * RunnerHUDArt.POWDER_CREST) / shape.y
-			_check(crest >= 0.73, "early painted crest stays below hero region " + str(shape) + " / " + str(fraction))
+			_check(crest >= 0.68 and crest <= 0.73,
+				"painted crest reaches hero foot region before lift " + str(shape) + " / " + str(fraction))
 		chaser.present_overrun(0.94)
 		_check(is_equal_approx(chaser._catch_mist.color.a,1.0)
 			and is_zero_approx(chaser._catch_illustration.modulate.a), "full-screen snow holds before caught illustration " + str(shape))
@@ -196,9 +197,9 @@ func _ready() -> void:
 		game._catch_elapsed = 0.14
 		game._pending_results = {"score":1460}
 		game._advance_catch(0.02)
-		_check(game.player._visual.pose == PenguinVisual.Pose.SLIDE and game.player.state == RunnerPlayer.State.DEAD
+		_check(game.player._visual.pose == PenguinVisual.Pose.AIR and game.player.state == RunnerPlayer.State.DEAD
 			and not game.player._input_enabled and is_equal_approx(game.player.distance,245.0),
-			"catch prone pose preserves dead player authority " + str(shape))
+			"catch carried pose preserves dead player authority " + str(shape))
 		viewport.queue_free()
 		await get_tree().process_frame
 	# Focused pause controls can enqueue one UI-hover WAV. Stop it before the

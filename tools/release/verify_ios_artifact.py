@@ -301,22 +301,34 @@ def _native_account_configuration(receipt: dict, project: Path) -> None:
         raise ValueError("Native account deletion and production auth origin must be enabled")
 
 
-def _analytics_manifest(path: Path) -> str:
-    """Require exactly the reviewed linked, nontracking analytics categories."""
+def _analytics_manifest(path: Path, tenjin: bool = False) -> str:
+    """Check the exact purpose, tracking status and domains for this release mode."""
     manifest = _plist(path)
     entries = manifest.get("NSPrivacyCollectedDataTypes")
     fields = {"NSPrivacyCollectedDataType", "NSPrivacyCollectedDataTypeLinked",
               "NSPrivacyCollectedDataTypeTracking", "NSPrivacyCollectedDataTypePurposes"}
-    if (manifest.get("NSPrivacyTracking") is not False
-            or manifest.get("NSPrivacyTrackingDomains", []) != []
-            or not isinstance(entries, list) or len(entries) != len(IOS_ANALYTICS_DATA_TYPES)
+    types = dict(IOS_ANALYTICS_DATA_TYPES)
+    tracking = set()
+    domains = []
+    if tenjin:
+        from tenjin_release import APPLE_ADVERTISING_DATA, TRACKED_CATEGORIES, TRACKING_DOMAIN
+        types["advertising_data"] = APPLE_ADVERTISING_DATA
+        tracking = {types[key] for key in TRACKED_CATEGORIES}
+        domains = [TRACKING_DOMAIN]
+    analytics = "NSPrivacyCollectedDataTypePurposeAnalytics"
+    advertising = "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+    if (manifest.get("NSPrivacyTracking") is not tenjin
+            or manifest.get("NSPrivacyTrackingDomains", []) != domains
+            or not isinstance(entries, list) or len(entries) != len(types)
             or any(not isinstance(entry, dict) or set(entry) != fields
+                   or not isinstance(entry["NSPrivacyCollectedDataType"], str)
                    or entry["NSPrivacyCollectedDataTypeLinked"] is not True
-                   or entry["NSPrivacyCollectedDataTypeTracking"] is not False
-                   or entry["NSPrivacyCollectedDataTypePurposes"] != ["NSPrivacyCollectedDataTypePurposeAnalytics"]
-                   or not isinstance(entry["NSPrivacyCollectedDataType"], str) for entry in entries)
-            or {entry["NSPrivacyCollectedDataType"] for entry in entries} != set(IOS_ANALYTICS_DATA_TYPES.values())):
-        raise ValueError("Native analytics manifest must declare exact linked, nontracking Analytics data categories")
+                   or entry["NSPrivacyCollectedDataTypeTracking"] is not (entry["NSPrivacyCollectedDataType"] in tracking)
+                   or entry["NSPrivacyCollectedDataTypePurposes"] != (
+                       [analytics, advertising] if entry["NSPrivacyCollectedDataType"] in tracking else [analytics])
+                   for entry in entries)
+            or {entry["NSPrivacyCollectedDataType"] for entry in entries} != set(types.values())):
+        raise ValueError("Native analytics manifest differs from the release's required data and tracking declarations")
     return sha256(path)
 
 
@@ -361,12 +373,15 @@ def _candidate(candidate: Path) -> dict:
     if len(pcks) != 1:
         raise ValueError("Expected exactly one exported waddlewars.pck")
     analytics_enabled = verify_native_analytics_binding(candidate / "project", receipt)
+    if receipt.get("tenjin_release") or (candidate / "project/addons/tenjin").exists():
+        from tenjin_release import verify_settings
+        verify_settings(candidate / "project", receipt)
     analytics_manifest = None
     if analytics_enabled:
         manifest_path = str(Path(pcks[0]).with_name("PrivacyInfo.xcprivacy"))
         if manifest_path not in artifacts:
             raise ValueError("Native analytics requires the frozen exported app privacy manifest")
-        analytics_manifest = _analytics_manifest(candidate / manifest_path)
+        analytics_manifest = _analytics_manifest(candidate / manifest_path, bool(receipt.get("tenjin_release")))
     permission = receipt.get("ios_plist_policy")
     title = receipt.get("ios_display_name_policy")
     if (not isinstance(permission, dict) or permission.get("policy") != "no-camera-microphone-photo-library-v1"
@@ -420,13 +435,13 @@ def _app_info(app: Path, identity: dict) -> dict:
     return info
 
 
-def code_without_signature(path: Path) -> str:
-    """Hash every thin ARM64 executable byte except signature tail/datasize."""
+def code_without_signature(path: Path, *, dylib: bool = False) -> str:
+    """Hash every thin ARM64 Mach-O byte except signature tail/datasize."""
     raw = bytearray(_regular(path).read_bytes())
     if len(raw) < 32:
         raise ValueError("Truncated Mach-O")
     magic, cpu, _, kind, count, command_bytes, _, _ = struct.unpack_from("<8I", raw)
-    if magic != 0xFEEDFACF or cpu != 0x0100000C or kind != 2 or not 1 <= count <= 4096 or command_bytes > 1024 ** 2:
+    if magic != 0xFEEDFACF or cpu != 0x0100000C or kind != (6 if dylib else 2) or not 1 <= count <= 4096 or command_bytes > 1024 ** 2:
         raise ValueError("Expected a bounded thin ARM64 executable Mach-O")
     end = 32 + command_bytes
     if end > len(raw):
@@ -521,7 +536,8 @@ def _tool_hashes(tools: dict[str, Path], helper: Path, helper_pin: str) -> dict[
     helper = _regular(helper, limit=16 * 1024 ** 2)
     if not os.access(helper, os.X_OK) or sha256(helper) != _pin(helper_pin, "CMS helper SHA256"):
         raise ValueError("Pinned CMS helper is missing, changed, or not executable")
-    paths = [*tools.values(), helper, PROFILE_VERIFIER, Path(__file__).resolve(), Path(__file__).with_name("native_release.py").resolve()]
+    paths = [*tools.values(), helper, PROFILE_VERIFIER, Path(__file__).resolve(),
+             Path(__file__).with_name("native_release.py").resolve(), Path(__file__).with_name("tenjin_release.py").resolve()]
     return {str(_regular(path)): sha256(path) for path in paths}
 
 
@@ -607,7 +623,15 @@ def _signed_app(app: Path, identity: dict, evidence: _Evidence, tools: dict[str,
             raise ValueError("Required native billing/auth bridge tokens are missing")
     capacity_policy = identity.get("ios_engine_capability_policy")
     analytics_enabled = identity.get("native_analytics_enabled", False)
-    analytics_manifest = _analytics_manifest(app / "PrivacyInfo.xcprivacy") if analytics_enabled else None
+    tenjin = bool(identity.get("tenjin_release"))
+    analytics_manifest = _analytics_manifest(app / "PrivacyInfo.xcprivacy", tenjin) if analytics_enabled else None
+    if tenjin:
+        from tenjin_release import IOS_SDK_MANIFEST_SHA256, verify_ios_dialog
+        sdk = app / "Frameworks/TenjinSDK.framework"
+        verify_ios_dialog(identity["tenjin_release"], _plist(app / "Info.plist").get("NSUserTrackingUsageDescription"), string_lines)
+        if (b"@rpath/TenjinSDK.framework/TenjinSDK" not in linked_paths
+                or sha256(_regular(sdk / "PrivacyInfo.xcprivacy")) != IOS_SDK_MANIFEST_SHA256):
+            raise ValueError("Missing or changed Tenjin framework or privacy declaration")
     capacity_checked = False
     if capacity_policy is not None:
         manifest = _plist(app / "PrivacyInfo.xcprivacy")
@@ -646,6 +670,7 @@ def _signed_app(app: Path, identity: dict, evidence: _Evidence, tools: dict[str,
             "launch_edition": launch_edition(identity),
             "native_accounts_enabled": native_accounts_enabled(identity),
             "native_analytics_enabled": analytics_enabled,
+            **({"tenjin_release": identity["tenjin_release"]} if identity.get("tenjin_release") else {}),
             "ios_analytics_manifest_sha256": analytics_manifest,
             "native_clerk_issuer": identity.get("native_clerk_issuer"),
             "storekit_auth_frameworks_linked": not offline_mvp or native_accounts_enabled(identity),
@@ -822,6 +847,7 @@ def verify_ipa(ipa: Path, archive: Path, archive_receipt: Path, evidence: Path, 
                 or launch_edition(frozen["receipt"]) != launch_edition(source)
                 or native_accounts_enabled(frozen["receipt"]) != native_accounts_enabled(source)
                 or frozen["receipt"].get("native_analytics_enabled", False) != source.get("native_analytics_enabled", False)
+                or frozen["receipt"].get("tenjin_release") != source.get("tenjin_release")
                 or frozen["ios_analytics_manifest_sha256"] != source.get("ios_analytics_manifest_sha256")
                 or frozen["receipt"].get("native_clerk_issuer") != source.get("native_clerk_issuer")
                 or frozen["supplemental_import_metadata_sha256"] != source.get("supplemental_import_metadata_sha256")
@@ -855,6 +881,14 @@ def verify_ipa(ipa: Path, archive: Path, archive_receipt: Path, evidence: Path, 
                                   and prior["mode"] == 0o644 and row["mode"] == 0o600)
             if row["kind"] != prior["kind"] or (row["mode"] != prior["mode"] and not profile_tightening):
                 raise ValueError("IPA app file types/modes differ from archive")
+            if source.get("tenjin_release") and name == "Frameworks/TenjinSDK.framework/TenjinSDK":
+                if code_without_signature(app / name, dylib=True) != code_without_signature(original / name, dylib=True):
+                    raise ValueError("IPA Tenjin executable differs from the verified archive beyond its signature")
+                continue
+            if source.get("tenjin_release") and name == "Frameworks/TenjinSDK.framework/_CodeSignature/CodeResources":
+                # Xcode can re-sign the nested framework. All sealed resource bytes and
+                # the framework code are compared separately, and deep verification follows.
+                continue
             if (row["kind"] == "file" and name not in (EXECUTABLE, "Info.plist")
                     and not name.startswith("_CodeSignature/")
                     and (row["size"] != prior["size"] or row["sha256"] != prior["sha256"])):

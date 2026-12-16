@@ -814,7 +814,8 @@ func _make_item_tile(id: String) -> Button:
 	var equipped_id := Progression.get_equipped(_current_category)
 	var is_equipped := equipped_id == id
 	var cost := int(info.get("cost", 0))
-	var affordable := unlocked or Progression.get_fish() >= cost
+	var is_milestone := not String(info.get("unlock_source", "")).is_empty()
+	var affordable := unlocked or (not is_milestone and Progression.get_fish() >= cost)
 	var item_name := "None" if is_none else String(info.get("name", id))
 	var desc := "Wear nothing in this category." if is_none else String(info.get("desc", ""))
 
@@ -890,6 +891,8 @@ func _make_item_tile(id: String) -> Button:
 		_state_pill(state, "Equipped", UITheme.COLOR_GOLD, true, false)
 	elif unlocked:
 		_state_pill(state, "Owned", Color(0.55, 0.68, 0.82), false, false)
+	elif is_milestone:
+		_state_pill(state, "Day %d" % int(info.get("streak_days", 0)), UITheme.COLOR_GOLD, true, false)
 	else:
 		_state_pill(state, str(cost),
 			UITheme.COLOR_GOLD if affordable else UITheme.COLOR_DISABLED, true, true)
@@ -1074,6 +1077,7 @@ func _select_item(id: String) -> void:
 	_detail_swatch.texture = _cached_icon(_swatch_svg(id))
 	var unlocked := is_none or Progression.is_cosmetic_unlocked(id)
 	var cost := int(info.get("cost", 0))
+	var is_milestone := not String(info.get("unlock_source", "")).is_empty()
 	var equipped := Progression.get_equipped(_current_category) == id
 	# Locked items still deserve a readable preview; price/action states carry
 	# the ownership distinction without hiding the selected item's appearance.
@@ -1084,6 +1088,9 @@ func _select_item(id: String) -> void:
 		_detail_action.disabled = true
 	elif unlocked:
 		_detail_action.text = "Equip"
+	elif is_milestone:
+		_detail_action.text = "Day %d Streak" % int(info.get("streak_days", 0))
+		_detail_action.disabled = true
 	elif _pending_buy_id == id:
 		_detail_action.text = "Confirm · %d fish" % cost
 	elif Progression.get_fish() < cost:
@@ -1125,6 +1132,12 @@ func _on_item_pressed(id: String) -> void:
 	# obvious happened -- and the question was nowhere near the thing being
 	# clicked, so the fish were gone before it had been read. A dialog costs
 	# one deliberate action and cannot be triggered by a double click.
+	if not String(info.get("unlock_source", "")).is_empty():
+		AudioManager.ui_click()
+		_select_item(id)
+		_show_item_desc("Play %d days in a row to unlock %s." % [
+			int(info.get("streak_days", 0)), String(info.get("name", id))])
+		return
 	var cost := int(info.get("cost", 0))
 	AudioManager.ui_click()
 	_select_item(id)

@@ -18,13 +18,8 @@ extends Node
 const SWIPE_FRACTION: float = 0.045
 ## Below this, a touch is a tap rather than a swipe.
 const TAP_MAX_FRACTION: float = 0.02
-## A swipe must complete within this long, so a slow drag while dodging is not
-## mistaken for a gesture.
-const SWIPE_TIME: float = 0.42
-
 var _player: RunnerPlayer = null
 var _start: Vector2 = Vector2.ZERO
-var _start_time: float = 0.0
 var _tracking: bool = false
 var _fired: bool = false
 var _layout: LayoutProfile = null
@@ -87,7 +82,6 @@ func _begin(at: Vector2) -> void:
 		cancel_gesture()
 		return
 	_start = at
-	_start_time = float(Time.get_ticks_msec()) * 0.001
 	_tracking = true
 	_fired = false
 
@@ -104,9 +98,6 @@ func _drag(at: Vector2) -> void:
 	var travel := at - _start
 	var threshold := _threshold()
 	if travel.length() < threshold:
-		return
-	if float(Time.get_ticks_msec()) * 0.001 - _start_time > SWIPE_TIME:
-		_tracking = false
 		return
 	_fired = true
 	if absf(travel.x) > absf(travel.y):

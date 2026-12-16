@@ -566,8 +566,8 @@ function testForwardOnlyDownloadBar(scripts) {
     disconnect() { this.disconnected = true; }
   };
   let cleared = false;
-  let loaderFailures = 0;
-  world.window.WaddleAnalytics = { loaderFailure: () => { loaderFailures++; } };
+  const loaderFailures = [];
+  world.window.WaddleAnalytics = { loaderFailure: reason => { loaderFailures.push(reason); } };
   let deadline;
   world.window.setTimeout = callback => { deadline = callback; return 1; };
   world.window.clearTimeout = id => { cleared = id === 1; };
@@ -605,10 +605,42 @@ function testForwardOnlyDownloadBar(scripts) {
       'Taking longer than expected…');
   retry.listeners.click[0]();
   check('startup_cover_retry_reloads', world.window.__reloaded);
+  notice.textContent = "Failed loading file 'index.pck'";
   notice.style.display = 'block'; observers[0].callback();
   check('startup_cover_reveals_native_error', layer.parentNode === null &&
     observers[0].disconnected && cleared);
-  check('startup_cover_reports_handled_loader_failure', loaderFailures === 1);
+  check('startup_cover_reports_handled_loader_failure', loaderFailures.length === 1 && loaderFailures[0] === 'loader_download');
+  for (const [sampleText, expectedReason] of [
+    ['WebGL2 - Check web browser configuration', 'loader_missing_webgl2'],
+    ['The following features required to run Godot projects on the Web are missing: Fetch', 'loader_missing_feature'],
+    ['WebAssembly.CompileError: out of memory', 'loader_wasm'],
+    ['IndexedDB storage disabled', 'loader_fs'],
+    ['No canvas found in page', 'loader_start'],
+    ['An unknown error occurred.', 'loader_unknown'],
+  ]) {
+    const clsWorld = makeWorld(DEVICES.find(device => device.name === 'iphone_14_pro'));
+    const s = makeElement('div'); s.id = 'status'; s.isConnected = true;
+    const b = makeElement('progress'); b.id = 'status-progress';
+    const n = makeElement('div'); n.id = 'status-notice'; n.textContent = sampleText; n.style.display = 'none';
+    s.appendChild(b); s.appendChild(n); clsWorld.body.appendChild(s);
+    const clsObservers = [];
+    clsWorld.window.MutationObserver = class {
+      constructor(cb) { this.cb = cb; }
+      observe() {}
+      disconnect() {}
+    };
+    const origMO = clsWorld.window.MutationObserver;
+    clsWorld.window.MutationObserver = class extends origMO {
+      constructor(cb) { super(cb); clsObservers.push(this); }
+    };
+    const seen = [];
+    clsWorld.window.WaddleAnalytics = { loaderFailure: reason => seen.push(reason) };
+    run(script, clsWorld);
+    clsWorld.document.getElementById('ww-boot-layer').isConnected = true;
+    n.style.display = 'block';
+    clsObservers[0].cb();
+    check(`startup_cover_classifies_${expectedReason}`, seen.length === 1 && seen[0] === expectedReason);
+  }
   const ready = makeWorld(DEVICES.find(device => device.name === 'iphone_14_pro'));
   const readyStatus = makeElement('div'); readyStatus.id = 'status';
   const readyBar = makeElement('progress'); readyBar.id = 'status-progress';
@@ -621,6 +653,120 @@ function testForwardOnlyDownloadBar(scripts) {
   ready.window.__wwBootReady();
   check('startup_cover_closes_only_on_menu_draw', readyLayer.parentNode === null &&
     ready.window.__wwBootReady === null);
+}
+
+function testLoaderFallback(scripts) {
+  const script = scriptContaining(scripts, '// Friendly recovery overlay for fatal startup notices.');
+  function fallbackWorld(profile = DEVICES.find(device => device.name === 'iphone_14_pro')) {
+    const world = makeWorld(profile);
+    const status = makeElement('div'); status.id = 'status';
+    const notice = makeElement('div'); notice.id = 'status-notice'; notice.style.display = 'none';
+    notice.isConnected = true;
+    status.appendChild(notice);
+    world.body.appendChild(status);
+    const observers = [];
+    world.window.MutationObserver = class {
+      constructor(cb) { this.cb = cb; this.disconnected = false; observers.push(this); }
+      observe() {}
+      disconnect() { this.disconnected = true; }
+    };
+    const timers = new Map();
+    let seq = 0;
+    world.window.setTimeout = (cb) => { const id = ++seq; timers.set(id, cb); return id; };
+    world.window.clearTimeout = (id) => { timers.delete(id); };
+    const textOf = (node) => [node.textContent || '', ...(node.children || []).map(textOf)].join(' ');
+    const findAll = (node, pred, acc = []) => {
+      if (!node) return acc;
+      if (pred(node)) acc.push(node);
+      for (const c of (node.children || [])) findAll(c, pred, acc);
+      return acc;
+    };
+    return { world, notice, observers, timers, textOf, findAll };
+  }
+
+  // Hidden while notice is hidden
+  const idle = fallbackWorld();
+  run(script, idle.world);
+  check('loader_fallback_hidden_until_notice_shown', idle.world.document.getElementById('ww-loader-fallback') === null);
+
+  // WebGL2 on desktop Chrome: shows tip + store links BEFORE Retry
+  const webglChrome = fallbackWorld({
+    css: [1440, 900], dpr: 2, touch: false,
+    ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36',
+  });
+  run(script, webglChrome.world);
+  const webglMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\nWebGL2 - Check web browser configuration and hardware support';
+  webglChrome.notice.textContent = webglMsg;
+  webglChrome.notice.style.display = 'block';
+  webglChrome.observers[0].cb();
+  const webglLayer = webglChrome.world.document.getElementById('ww-loader-fallback');
+  const webglActions = webglChrome.world.document.getElementById('ww-fallback-actions');
+  const webglLinks = webglChrome.findAll(webglActions, n => n.tagName === 'A');
+  check('loader_fallback_webgl2_chrome_renders_tip_and_store_first',
+    !!webglLayer &&
+    webglLayer.attributes.role === 'alertdialog' &&
+    webglChrome.world.document.getElementById('ww-fallback-title')?.textContent === 'This browser can’t run 3D graphics' &&
+    webglChrome.world.document.getElementById('ww-fallback-body')?.textContent.includes('unsupported here—try enabling it') &&
+    !!webglChrome.world.document.getElementById('ww-fallback-tip') &&
+    webglActions.children.length === 3 &&
+    webglActions.children[0].getAttribute('data-analytics-destination') === 'app_store' &&
+    webglActions.children[0].href.includes('id6818416048') &&
+    webglActions.children[1].getAttribute('data-analytics-destination') === 'google_play' &&
+    webglActions.children[1].href.includes('com.blubberandbyte.waddlewars') &&
+    webglActions.children[2].id === 'ww-fallback-retry' &&
+    webglLinks.every(a => a.getAttribute('data-analytics-placement') === 'other') &&
+    webglChrome.observers[0].disconnected &&
+    webglChrome.timers.size === 0);
+
+  // WebAssembly disabled: renders WASM explanation and store links first
+  const wasm = fallbackWorld();
+  run(script, wasm.world);
+  wasm.notice.textContent = 'WebAssembly is not defined';
+  wasm.notice.style.display = 'block';
+  wasm.observers[0].cb();
+  check('loader_fallback_wasm_renders_friendly_copy',
+    wasm.world.document.getElementById('ww-fallback-title')?.textContent === 'Browser blocked the web game engine' &&
+    wasm.world.document.getElementById('ww-fallback-tip') === null &&
+    wasm.world.document.getElementById('ww-fallback-actions')?.children[0].getAttribute('data-analytics-destination') === 'app_store');
+
+  // Download failure: renders Retry BEFORE store links
+  const dl = fallbackWorld();
+  run(script, dl.world);
+  const dlMsg = "Failed loading file 'index.pck'";
+  dl.notice.textContent = dlMsg;
+  dl.notice.style.display = 'block';
+  dl.observers[0].cb();
+  const dlActions = dl.world.document.getElementById('ww-fallback-actions');
+  check('loader_fallback_download_puts_retry_first',
+    dl.world.document.getElementById('ww-fallback-title')?.textContent === 'Couldn’t finish loading the game' &&
+    dlActions.children[0].id === 'ww-fallback-retry' &&
+    dlActions.children[1].getAttribute('data-analytics-destination') === 'app_store');
+
+  // Retry reloads page; Show technical details removes overlay and keeps original notice text untouched
+  let stopped = false;
+  dl.world.document.getElementById('ww-fallback-retry').listeners.click[0]({ stopPropagation() { stopped = true; } });
+  check('loader_fallback_retry_reloads', dl.world.window.__reloaded === true && stopped);
+  dl.world.document.getElementById('ww-fallback-details').listeners.click[0]({ stopPropagation() {} });
+  check('loader_fallback_details_preserves_original_notice',
+    dl.world.document.getElementById('ww-loader-fallback') === null &&
+    dl.notice.textContent === dlMsg &&
+    dl.notice.style.display === 'block');
+
+  // Cap and deadline stop observer; no storage/fetch side effects
+  const cap = fallbackWorld();
+  run(script, cap.world);
+  for (let i = 0; i < 64; i++) cap.observers[0].cb();
+  check('loader_fallback_observer_cap_stops', cap.observers[0].disconnected && cap.timers.size === 0);
+
+  const deadline = fallbackWorld();
+  run(script, deadline.world);
+  [...deadline.timers.values()][0]();
+  check('loader_fallback_deadline_stops', deadline.observers[0].disconnected && deadline.timers.size === 0);
+
+  check('loader_fallback_no_storage_network_or_logging',
+    !/localStorage|sessionStorage|fetch\(|console\./.test(script));
+  check('loader_fallback_no_cfg_unicode_escapes',
+    !/\\u[0-9a-fA-F]{4}/.test(script));
 }
 
 function main() {
@@ -663,6 +809,7 @@ function main() {
   testContextLossScreen(scripts);
   testGraphicsAdvice(scripts);
   testForwardOnlyDownloadBar(scripts);
+  testLoaderFallback(scripts);
   console.log(`[web-behaviour] DONE: ${passes} passed, ${failures} failed`);
   return failures > 0 ? 1 : 0;
 }

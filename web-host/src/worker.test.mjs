@@ -43,6 +43,36 @@ test('large pack HEAD and revalidation do not fetch any parts', async () => {
   }
 });
 
+test('storage exceptions identify the failed read without copying request or error text into the log', async t => {
+  const logs = [];
+  t.mock.method(console, 'error', (...args) => logs.push(args));
+  const error = new Error('R2 GET failed: (10001) private storage detail');
+  const staticRequest = new Request('https://waddlewars.io/example?private=value');
+  await assert.rejects(worker.fetch(staticRequest, {
+    SITE: { get: async () => { throw error; } },
+  }), thrown => thrown === error);
+
+  for (const operation of ['pack_manifest', 'pack_part']) {
+    const fixture = splitFixture();
+    const get = fixture.env.SITE.get;
+    fixture.env.SITE.get = (key, options) => {
+      const failingKey = operation === 'pack_manifest' ? `${fixture.key}.parts.json` : `${fixture.key}.part0`;
+      if (key === failingKey) throw error;
+      return get(key, options);
+    };
+    const request = async () => (await worker.fetch(fixture.request, fixture.env)).arrayBuffer();
+    await assert.rejects(request, thrown => thrown === error);
+  }
+
+  assert.equal(logs.length, 3);
+  for (const [index, operation] of ['asset', 'pack_manifest', 'pack_part'].entries()) {
+    const [message, { elapsed_ms, ...fields }] = logs[index];
+    assert.equal(message, 'web: storage_read_failed');
+    assert.ok(Number.isInteger(elapsed_ms) && elapsed_ms >= 0);
+    assert.deepEqual(fields, { operation, error_kind: 'provider_error', provider_code: 10001 });
+  }
+});
+
 test('pack manifests cannot cross release paths or declare invalid byte counts', async () => {
   for (const spec of [{ parts: [{ key: 'private/file', bytes: 7 }] }, { bytes: 8 },
     { parts: [] }, { sha256: 'invalid' }, { version: 2 },
@@ -146,15 +176,38 @@ test('static host keeps MIME, cache, isolation and conditional responses', async
   assert.equal(missing.status, 404);
 });
 
+test('invalid asset paths return client errors before querying storage', async () => {
+  const paths = [
+    ['a'.repeat(1025), 414],
+    [encodeURIComponent('é'.repeat(513)), 414],
+    ['a'.repeat(1024) + '/', 414],
+    ['broken%ZZ', 400],
+  ];
+  const env = { SITE: { get: async () => assert.fail('Invalid path reached R2') } };
+  for (const [path, status] of paths) {
+    const response = await worker.fetch(new Request(`https://play.waddlewars.io/${path}`), env);
+    assert.equal(response.status, status);
+  }
+
+  let key;
+  const validPath = 'é'.repeat(512);
+  const response = await worker.fetch(new Request(`https://play.waddlewars.io/${encodeURIComponent(validPath)}`), {
+    SITE: { get: async value => { key = value; return null; } },
+  });
+  assert.equal(response.status, 404);
+  assert.equal(key, validPath);
+});
+
 test('versioned public game assets stay immutable on GET, HEAD and conditional responses', async () => {
   const immutable = 'public, max-age=31536000, immutable';
   for (const name of ['index.wasm', 'index.pck', 'index.js', 'app.css', 'index.png',
     'loader.webp', 'hero.avif', 'favicon.ico', 'icon.svg', 'manifest.webmanifest']) {
     for (const method of ['GET', 'HEAD']) {
       const request = new Request(`https://play.waddlewars.io/releases/web-20261026-abcdef123456/${name}`, { method });
-      const response = await worker.fetch(request, { SITE: { get: async () => ({ body: 'asset', httpEtag: '"asset"' }) } });
+      const response = await worker.fetch(request, { SITE: { get: async () => ({ body: 'asset', httpEtag: '"asset"', size: 5 }) } });
       assert.equal(response.status, 200, `${method} ${name}`);
       assert.equal(response.headers.get('Cache-Control'), immutable, `${method} ${name}`);
+      assert.equal(response.headers.get('Content-Length'), '5', `${method} ${name} Content-Length`);
       const unchanged = await worker.fetch(new Request(request, {
         headers: { 'If-None-Match': '"asset"' },
       }), { SITE: { get: async () => ({ httpEtag: '"asset"' }) } });
@@ -169,7 +222,7 @@ test('immutable game policy excludes entrypoints, mutable assets, metadata and n
   const env = { SITE: { get: async () => ({ body: 'asset', httpEtag: '"asset"' }) } };
   const revalidate = 'public, max-age=0, must-revalidate';
   for (const [path, cache] of [
-    ['/', 'no-store'], ['index.html', 'no-store'],
+    ['/', 'no-store'],
     ['index.pck', revalidate], ['index.wasm', revalidate], ['index.js', revalidate],
     ['releases/web-fixture/index.html', revalidate],
     ['releases/web-fixture/index.pck.parts.json', revalidate],
@@ -182,6 +235,8 @@ test('immutable game policy excludes entrypoints, mutable assets, metadata and n
     const response = await worker.fetch(new Request(url), env);
     assert.equal(response.headers.get('Cache-Control'), cache, path);
   }
+  const directEntry = await worker.fetch(new Request('https://waddlewars.ninjaconsulting.ai/index.html'), env);
+  assert.equal(directEntry.headers.get('Cache-Control'), 'no-store', 'legacy host index.html');
 });
 
 test('legacy CTA endpoint is retired on apex and never records without v1 consent', async () => {
@@ -212,4 +267,53 @@ test('feedback is routed only on apex and accepts game preflight without touchin
   }), {});
   assert.equal(invalid.status, 400);
   assert.equal(invalid.headers.get('Access-Control-Allow-Origin'), 'https://play.waddlewars.io');
+});
+
+test('newsletter endpoint serves only apex origin and validates opt-in', async () => {
+  assert.equal((await worker.fetch(new Request('https://play.waddlewars.io/api/newsletter/subscribe'), {})).status, 404);
+  const res = await worker.fetch(new Request('https://waddlewars.io/api/newsletter/subscribe', {
+    method: 'POST',
+    headers: { Origin: 'https://waddlewars.io', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'player@example.com', consent: false }),
+  }), {});
+  assert.equal(res.status, 400);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://waddlewars.io');
+});
+
+test('duplicate alternate HTML routes redirect 308 permanently to canonical URLs without hitting R2', async () => {
+  const noR2Env = { SITE: { get: async () => assert.fail('Alternate redirect hit R2') } };
+  const cases = [
+    ['https://waddlewars.io/oauth-home.html', 'https://waddlewars.io/'],
+    ['https://waddlewars.io/oauth-home.html?ref=1', 'https://waddlewars.io/?ref=1'],
+    ['https://waddlewars.io/index.html?ww_ref=abc', 'https://play.waddlewars.io/?ww_ref=abc'],
+    ['https://play.waddlewars.io/index.html?ww_ref=abc', 'https://play.waddlewars.io/?ww_ref=abc'],
+    ['https://play.waddlewars.io/oauth-home.html', 'https://waddlewars.io/'],
+    ['https://play.waddlewars.io/oauth-privacy.html', 'https://waddlewars.io/oauth-privacy.html'],
+    ['https://play.waddlewars.io/native/privacy.html', 'https://waddlewars.io/native/privacy.html'],
+    ['https://play.waddlewars.io/native/support.html', 'https://waddlewars.io/native/support.html'],
+    ['https://play.waddlewars.io/native/delete-data.html?from=app', 'https://waddlewars.io/native/delete-data.html?from=app'],
+    ['https://play.waddlewars.io/leaderboard.html', 'https://waddlewars.io/leaderboard.html'],
+    ['https://play.waddlewars.io/daily-trail.html?utm_source=reddit', 'https://waddlewars.io/daily-trail.html?utm_source=reddit'],
+    ['https://waddlewars.io/leaderboard', 'https://waddlewars.io/leaderboard.html'],
+    ['https://play.waddlewars.io/leaderboard?mode=runner', 'https://waddlewars.io/leaderboard.html?mode=runner'],
+    ['https://waddlewars.io/daily-trail', 'https://waddlewars.io/daily-trail.html'],
+    ['https://play.waddlewars.io/daily-trail', 'https://waddlewars.io/daily-trail.html'],
+  ];
+  for (const [sourceUrl, expectedLocation] of cases) {
+    const res = await worker.fetch(new Request(sourceUrl), noR2Env);
+    assert.equal(res.status, 308, sourceUrl);
+    assert.equal(res.headers.get('Location'), expectedLocation, sourceUrl);
+  }
+  const okEnv = { SITE: { get: async () => ({ body: 'ok', httpEtag: '"fixture"' }) } };
+  for (const [canonicalUrl, expectedLink] of [
+    ['https://waddlewars.io/oauth-privacy.html', null],
+    ['https://waddlewars.io/native/privacy.html', null],
+    ['https://waddlewars.io/leaderboard.html', '<https://waddlewars.io/leaderboard.html>; rel="canonical"'],
+    ['https://waddlewars.io/daily-trail.html', '<https://waddlewars.io/daily-trail.html>; rel="canonical"'],
+    ['https://play.waddlewars.io/', '<https://play.waddlewars.io/>; rel="canonical"'],
+  ]) {
+    const res = await worker.fetch(new Request(canonicalUrl), okEnv);
+    assert.equal(res.status, 200, canonicalUrl);
+    assert.equal(res.headers.get('Link'), expectedLink, canonicalUrl);
+  }
 });

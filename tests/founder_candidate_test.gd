@@ -14,7 +14,7 @@ class RetryGame:
 
 class RetryTrack:
 	extends RunnerTrack
-	func reset(_seed: int, _density: float = -1.0, _daily_context: Dictionary = {}) -> void: pass
+	func reset(_seed: int, _density: float = -1.0, _daily_context: Dictionary = {}, _guided_opening: bool = false) -> void: pass
 
 class RetryMissions:
 	extends RunnerMissions

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071725">
+  <meta name="description" content="Live Waddle Wars leaderboard and top penguin runner scores across browser, iOS, and Android, plus today's Daily Trail challenge.">
+  <link rel="canonical" href="https://waddlewars.io/leaderboard.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Waddle Wars">
+  <meta property="og:title" content="Waddle Wars Leaderboard — Live Top Scores">
+  <meta property="og:description" content="Check live global top scores in Waddle Run, Endless Expedition, and Time Trials, plus today's Daily Trail rotation.">
+  <meta property="og:url" content="https://waddlewars.io/leaderboard.html">
+  <meta property="og:image" content="https://waddlewars.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waddle Wars penguin runner artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://waddlewars.io/share.png">
+  <title>Waddle Wars Leaderboard | Live Top Scores &amp; Daily Trail</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://waddlewars.io/#publisher","name":"Ninja Consulting LLC","url":"https://waddlewars.io/","logo":"https://waddlewars.io/icon-512.png"},{"@type":"WebSite","@id":"https://waddlewars.io/#website","name":"Waddle Wars","url":"https://waddlewars.io/","publisher":{"@id":"https://waddlewars.io/#publisher"}},{"@type":"WebPage","@id":"https://waddlewars.io/leaderboard.html#webpage","url":"https://waddlewars.io/leaderboard.html","name":"Waddle Wars Leaderboard — Live Top Scores","description":"Live global leaderboard rankings for Waddle Wars across Waddle Run, Endless Expedition, and Time Trials, plus today's Daily Trail schedule.","isPartOf":{"@id":"https://waddlewars.io/#website"},"about":{"@id":"https://waddlewars.io/#game"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Waddle Wars","item":"https://waddlewars.io/"},{"@type":"ListItem","position":2,"name":"Leaderboard","item":"https://waddlewars.io/leaderboard.html"}]},{"@type":["VideoGame","WebApplication"],"@id":"https://waddlewars.io/#game","name":"Waddle Wars","description":"A free penguin runner game. Outrun the avalanche in Waddle Run, collect fish, customize your penguin, and climb the live global leaderboard.","url":"https://play.waddlewars.io/","image":"https://waddlewars.io/share.png","applicationCategory":"GameApplication","genre":["Endless Runner","Arcade"],"operatingSystem":"Web browser, iOS, Android","gamePlatform":["Web browser","iOS","Android"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"publisher":{"@id":"https://waddlewars.io/#publisher"}},{"@type":["VideoGame","MobileApplication"],"@id":"https://waddlewars.io/#ios-game","name":"Waddle Wars: Penguin Panic","url":"https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048","installUrl":"https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048","image":"https://waddlewars.io/share.png","applicationCategory":"GameApplication","operatingSystem":"iOS","gamePlatform":"iOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"publisher":{"@id":"https://waddlewars.io/#publisher"}},{"@type":["VideoGame","MobileApplication"],"@id":"https://waddlewars.io/#android-game","name":"Waddle Wars: Penguin Panic","url":"https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars","installUrl":"https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars","image":"https://waddlewars.io/share.png","applicationCategory":"GameApplication","operatingSystem":"Android","gamePlatform":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"publisher":{"@id":"https://waddlewars.io/#publisher"}}]}</script>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f9ff;background:#071725}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 50% -10%,#16486d 0,#071725 58%)}a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}
+    .shell{width:min(100% - 48px,1180px);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.06em;font-size:1.24rem;text-decoration:none;white-space:nowrap}
+    .brand-mark{display:block;width:37px;height:37px;border-radius:11px;box-shadow:0 4px 18px #42caff42}
+    .nav{display:flex;align-items:center;gap:26px;font-size:.91rem;font-weight:700}
+    .nav a{text-decoration:none}
+    .nav a:not(.nav-play){color:#c7dbe9}
+    .nav a[aria-current="page"]{color:#fff}
+    .nav a:hover{color:#fff}
+    .nav-play{padding:10px 16px;border:1px solid #81dffc70;border-radius:999px;white-space:nowrap}
+    .hero-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:clamp(26px,4.5vw,48px);border:1px solid #b6e6ff35;border-radius:26px;background:linear-gradient(125deg,#091f31,#113754);box-shadow:0 24px 80px #0006}
+    .kicker{margin:0 0 10px;color:#8fe0ff;font-size:.74rem;letter-spacing:.19em;font-weight:900;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(2.1rem,5vw,3.9rem);letter-spacing:-.06em;line-height:1.03}
+    .hero-copy{max-width:660px;margin:14px 0 0;color:#c4d7e6;font-size:clamp(.98rem,1.4vw,1.12rem);line-height:1.55}
+    .cta-stack{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#a8eaff;box-shadow:inset 0 1px #fff9,0 11px 28px #32bfff2e;color:#062037;font:inherit;font-size:.92rem;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .18s,background .18s}
+    .button:hover{background:#d7f7ff;transform:translateY(-2px)}
+    .button.secondary{background:#123855;color:#eef8ff;border:1px solid #81dffc55;box-shadow:none}
+    .button.secondary:hover{background:#19496e}
+    .cta-stack .button{width:190px}
+    .badge-link{display:inline-flex;align-items:center;justify-content:center;flex:none;width:190px;height:56px;overflow:hidden;border-radius:10px;line-height:0}
+    .app-store-badge{display:block;width:auto;height:56px;flex:none}
+    .play-badge{display:block;width:auto;height:83.333px;flex:none}
+    .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:22px;margin-top:28px;align-items:start}
+    .card{padding:clamp(20px,3.2vw,30px);border:1px solid #b6e6ff31;border-radius:22px;background:linear-gradient(155deg,#11334d,#0b2337)}
+    .board-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+    .board-head h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .tab{min-height:40px;padding:8px 15px;border:1px solid #81dffc40;border-radius:999px;background:#0a2236;color:#cce2f0;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}
+    .tab[aria-selected="true"],.tab.active{background:#a8eaff;border-color:#a8eaff;color:#062037}
+    .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .subtabs[hidden]{display:none}
+    .subtab{min-height:34px;padding:6px 12px;border:1px solid #81dffc33;border-radius:999px;background:#081c2c;color:#b6ccdc;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+    .subtab[aria-pressed="true"]{background:#194a6e;border-color:#8fe0ff;color:#fff}
+    .meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:#aac5d8;font-size:.86rem}
+    .refresh-btn{min-height:36px;padding:6px 14px;border:1px solid #81dffc4d;border-radius:999px;background:#092033;color:#d6f1ff;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer}
+    .refresh-btn:hover{background:#123855}
+    .refresh-btn:disabled{opacity:.6;cursor:wait}
+    .table-wrap{overflow-x:auto;border:1px solid #b6e6ff21;border-radius:14px;background:#071b2b}
+    table{width:100%;border-collapse:collapse;font-size:.95rem}
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #b6e6ff14}
+    th{color:#96cbe4;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850;background:#0b2439}
+    tr:last-child td{border-bottom:0}
+    td.rank-col{width:84px;font-weight:850}
+    td.score-col{text-align:right;font-variant-numeric:tabular-nums;font-weight:850;color:#b8f0ff}
+    th.score-col{text-align:right}
+    .rank-pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 9px;border-radius:999px;font-size:.82rem;font-weight:900;border:1px solid #81dffc38;background:#102c43;color:#e4f5ff}
+    .rank-1{background:#ffd77822;border-color:#ffd778aa;color:#ffe69e}
+    .rank-2{background:#d7e8ff20;border-color:#d7e8ff88;color:#eaf4ff}
+    .rank-3{background:#f0a87522;border-color:#f0a87588;color:#ffd0b0}
+    .state-box{padding:28px 18px;border:1px dashed #81dffc40;border-radius:14px;background:#081c2c;text-align:center;color:#bed4e4}
+    .state-box p{margin:0 0 14px;line-height:1.55}
+    .trail-badge{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #8fe0ff55;background:#0a253b;color:#9de6ff;font-size:.78rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .trail-title{margin:0 0 6px;font-size:1.5rem;letter-spacing:-.04em}
+    .trail-hint{margin:0 0 16px;color:#c4d7e6;line-height:1.5}
+    .stat-list{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+    .stat-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:#081c2c;border:1px solid #b6e6ff1f;font-size:.9rem}
+    .stat-label{color:#9fc0d6}
+    .stat-value{font-weight:800;color:#f4f9ff;text-align:right}
+    .note-box{padding:12px 14px;border-radius:12px;background:#0a2134;border:1px solid #b6e6ff24;color:#b8d0e0;font-size:.87rem;line-height:1.5;margin-bottom:16px}
+    .mobile-quick-links{display:none;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .mobile-quick-links a{padding:7px 12px;border-radius:999px;border:1px solid #81dffc45;background:#0a2236;color:#d6f1ff;text-decoration:none;font-size:.84rem;font-weight:750}
+    footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:34px 46px;margin-top:64px;border-top:1px solid #b6e6ff25;color:#91adbf;font-size:.85rem}
+    footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{color:#bdd5e5;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+    @media(max-width:900px){.hero-panel{grid-template-columns:1fr}.cta-stack{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}.grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.shell{width:min(100% - 28px,1180px)}header{min-height:72px}.brand{font-size:1.06rem}.brand-mark{width:32px;height:32px}.nav a:not(.nav-play){display:none}.nav-play{padding:8px 11px;font-size:.78rem}.mobile-quick-links{display:flex}.hero-panel{padding:22px 18px;border-radius:18px}.card{padding:18px 16px;border-radius:18px}th,td{padding:10px 10px;font-size:.88rem}footer{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  </style>
+  <script>window.WADDLE_ANALYTICS_CONFIG = {surface: 'homepage', build: 'homepage-analytics-v1', campaigns: []};</script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+  <header class="shell">
+    <a class="brand" href="/" aria-label="Waddle Wars home"><img class="brand-mark" src="/favicon-48.png" width="37" height="37" alt="">WADDLE WARS</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/leaderboard.html" aria-current="page">Leaderboard</a>
+      <a href="/daily-trail.html">Daily Trail</a>
+      <a href="/#updates">Updates</a>
+      <a class="nav-play" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="menu">Play in browser ↗</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero-panel" aria-labelledby="lb-heading">
+      <div>
+        <p class="kicker">Live global rankings</p>
+        <h1 id="lb-heading">Waddle Wars Leaderboard</h1>
+        <p class="hero-copy">Top scores posted straight from Waddle Run, Endless Expedition, and Time Trials across browser, iPhone, and Android. Jump in and beat the pace.</p>
+        <div class="mobile-quick-links" aria-label="Quick navigation">
+          <a href="/">Home</a>
+          <a href="/daily-trail.html">Today's Daily Trail</a>
+        </div>
+      </div>
+      <div class="cta-stack">
+        <a class="button" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="hero">Play now <span aria-hidden="true">→</span></a>
+        <a class="badge-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="hero" aria-label="Download Waddle Wars on the App Store"><img class="app-store-badge" src="/app-store-badge-a26fc5b3.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="hero" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Live scores and Daily Trail">
+      <div class="card" aria-labelledby="board-title">
+        <div class="board-head">
+          <h2 id="board-title">Global Top Scores</h2>
+          <button class="refresh-btn" id="refresh-btn" type="button">Refresh scores</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Game modes">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="runner" data-course="runner">Waddle Run</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="endless" data-course="endless">Endless Expedition</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="time" data-course="glacier">Time Trials</button>
+        </div>
+
+        <div class="subtabs" id="time-courses" hidden aria-label="Time trial courses">
+          <button class="subtab" type="button" aria-pressed="true" data-course="glacier">Glacier</button>
+          <button class="subtab" type="button" aria-pressed="false" data-course="aurora">Aurora</button>
+          <button class="subtab" type="button" aria-pressed="false" data-course="iceberg">Iceberg</button>
+          <button class="subtab" type="button" aria-pressed="false" data-course="cinder">Cinder</button>
+          <button class="subtab" type="button" aria-pressed="false" data-course="hollow">Hollow</button>
+        </div>
+
+        <div class="meta-row">
+          <span id="board-subtitle">Waddle Run · Top 50 points</span>
+          <span id="board-updated">Loading live board…</span>
+        </div>
+
+        <div id="board-region" aria-live="polite" aria-busy="true">
+          <div class="state-box"><p>Loading live scores from the ice…</p></div>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="daily-card-heading">
+        <span class="trail-badge" id="daily-utc-pill">Today · UTC</span>
+        <h2 class="trail-title" id="daily-card-heading">Daily Trail</h2>
+        <p class="trail-hint" id="daily-hint">Loading today's 1,200 m route…</p>
+        <ul class="stat-list">
+          <li><span class="stat-label">Route</span><span class="stat-value" id="daily-variant">—</span></li>
+          <li><span class="stat-label">Goal distance</span><span class="stat-value">1,200 m</span></li>
+          <li><span class="stat-label">Hazards</span><span class="stat-value">Static · Unlimited tries</span></li>
+          <li><span class="stat-label">Reset window</span><span class="stat-value" id="daily-reset">—</span></li>
+        </ul>
+        <div class="note-box">
+          Daily Trail records and streak rewards save locally to your penguin profile. Waddle Run high scores post automatically to the live global board whenever online.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="button" href="/daily-trail.html">Daily Trail details <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="other">Play Daily Trail</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>© 2026 Ninja Consulting LLC</span>
+    <nav aria-label="Site and legal links">
+      <a href="/">Home</a>
+      <a href="/leaderboard.html">Leaderboard</a>
+      <a href="/daily-trail.html">Daily Trail</a>
+      <a href="/oauth-privacy.html">Browser privacy</a>
+      <a href="/native/privacy.html">Mobile privacy</a>
+      <a href="/native/support.html">Support</a>
+      <a href="https://accounts.waddlewars.io/sign-in">Account</a>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev/api/leaderboard';
+      const COURSE_LABELS = {
+        runner: 'Waddle Run · Top 50 points',
+        endless: 'Endless Expedition · Top 50 points',
+        glacier: 'Time Trial: Glacier · Fastest times',
+        aurora: 'Time Trial: Aurora · Fastest times',
+        iceberg: 'Time Trial: Iceberg · Fastest times',
+        cinder: 'Time Trial: Cinder · Fastest times',
+        hollow: 'Time Trial: Hollow · Fastest times',
+      };
+
+      const boardRegion = document.getElementById('board-region');
+      const boardSubtitle = document.getElementById('board-subtitle');
+      const boardUpdated = document.getElementById('board-updated');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const timeCoursesEl = document.getElementById('time-courses');
+      const modeTabs = Array.from(document.querySelectorAll('.tab[data-mode]'));
+      const courseTabs = Array.from(document.querySelectorAll('.subtab[data-course]'));
+
+      let activeMode = 'runner';
+      let activeCourse = 'runner';
+      let activeTimeCourse = 'glacier';
+      let inflightController = null;
+
+      function formatValue(mode, value) {
+        if (mode === 'time') {
+          const totalMs = Math.max(0, Number(value) || 0);
+          const minutes = Math.floor(totalMs / 60000);
+          const seconds = Math.floor((totalMs % 60000) / 1000);
+          const ms = totalMs % 1000;
+          return `${minutes}:${String(seconds).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+        }
+        return Number(value || 0).toLocaleString('en-US') + ' pts';
+      }
+
+      function showLoading() {
+        boardRegion.setAttribute('aria-busy', 'true');
+        boardRegion.replaceChildren();
+        const box = document.createElement('div');
+        box.className = 'state-box';
+        const p = document.createElement('p');
+        p.textContent = 'Fetching live rankings from the leaderboard…';
+        box.appendChild(p);
+        boardRegion.appendChild(box);
+      }
+
+      function showEmpty(mode, course) {
+        boardRegion.setAttribute('aria-busy', 'false');
+        boardRegion.replaceChildren();
+        const box = document.createElement('div');
+        box.className = 'state-box';
+        const p = document.createElement('p');
+        p.textContent = `No public entries on ${COURSE_LABELS[course] ? COURSE_LABELS[course].split(' · ')[0] : mode} yet. Play a run while online to set the first score.`;
+        const cta = document.createElement('a');
+        cta.className = 'button';
+        cta.href = 'https://play.waddlewars.io/';
+        cta.setAttribute('data-analytics-destination', 'play_browser');
+        cta.setAttribute('data-analytics-placement', 'other');
+        cta.textContent = 'Play in browser →';
+        box.append(p, cta);
+        boardRegion.appendChild(box);
+      }
+
+      function showError() {
+        boardRegion.setAttribute('aria-busy', 'false');
+        boardRegion.replaceChildren();
+        const box = document.createElement('div');
+        box.className = 'state-box';
+        const p = document.createElement('p');
+        p.textContent = 'Could not load the live leaderboard right now. Check your connection and try again.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'button secondary';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', loadBoard);
+        box.append(p, retry);
+        boardRegion.appendChild(box);
+      }
+
+      function renderTable(mode, entries) {
+        boardRegion.setAttribute('aria-busy', 'false');
+        boardRegion.replaceChildren();
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        const table = document.createElement('table');
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        for (const [label, cls] of [['Rank', 'rank-col'], ['Penguin', ''], [mode === 'time' ? 'Best Time' : 'Score', 'score-col']]) {
+          const th = document.createElement('th');
+          th.scope = 'col';
+          if (cls) th.className = cls;
+          th.textContent = label;
+          headRow.appendChild(th);
+        }
+        thead.appendChild(headRow);
+        const tbody = document.createElement('tbody');
+        for (const row of entries) {
+          const tr = document.createElement('tr');
+          const rankTd = document.createElement('td');
+          rankTd.className = 'rank-col';
+          const pill = document.createElement('span');
+          pill.className = 'rank-pill' + (row.rank <= 3 ? ` rank-${row.rank}` : '');
+          pill.textContent = `#${row.rank}`;
+          rankTd.appendChild(pill);
+
+          const nameTd = document.createElement('td');
+          nameTd.textContent = row.name || 'Penguin';
+
+          const scoreTd = document.createElement('td');
+          scoreTd.className = 'score-col';
+          scoreTd.textContent = formatValue(mode, row.value);
+
+          tr.append(rankTd, nameTd, scoreTd);
+          tbody.appendChild(tr);
+        }
+        table.append(thead, tbody);
+        wrap.appendChild(table);
+        boardRegion.appendChild(wrap);
+      }
+
+      async function loadBoard() {
+        if (inflightController) inflightController.abort();
+        inflightController = new AbortController();
+        const timer = setTimeout(() => inflightController.abort(), 10000);
+        refreshBtn.disabled = true;
+        boardSubtitle.textContent = COURSE_LABELS[activeCourse] || 'Global Top 50';
+        showLoading();
+        try {
+          const url = `${API_BASE}?mode=${encodeURIComponent(activeMode)}&course=${encodeURIComponent(activeCourse)}&limit=50`;
+          const res = await fetch(url, { signal: inflightController.signal, credentials: 'omit' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const entries = Array.isArray(data?.entries) ? data.entries : [];
+          boardUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+          if (!entries.length) showEmpty(activeMode, activeCourse);
+          else renderTable(activeMode, entries);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          boardUpdated.textContent = 'Connection issue';
+          showError();
+        } finally {
+          clearTimeout(timer);
+          refreshBtn.disabled = false;
+        }
+      }
+
+      modeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.mode;
+          activeCourse = activeMode === 'time' ? activeTimeCourse : btn.dataset.course;
+          modeTabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          timeCoursesEl.hidden = activeMode !== 'time';
+          loadBoard();
+        });
+      });
+
+      courseTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTimeCourse = btn.dataset.course;
+          activeCourse = activeTimeCourse;
+          courseTabs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          loadBoard();
+        });
+      });
+
+      refreshBtn.addEventListener('click', loadBoard);
+
+      function computeDailyTrail(date) {
+        const day = date.toISOString().slice(0, 10);
+        const epochDay = Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86400000);
+        const variants = [
+          { name: 'Ridge Trail', biome: 'Daylight', hint: 'Daylight ridges · Jump for bonus fish' },
+          { name: 'Switchback Trail', biome: 'Dusk', hint: 'Dusk turns · Follow the fish between lanes' },
+          { name: 'Ramp Trail', biome: 'Aurora', hint: 'Aurora ramps · Launch for bonus fish' },
+        ];
+        const variant = variants[((epochDay % 3) + 3) % 3];
+        const nextMidnight = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1);
+        const remainingMs = Math.max(0, nextMidnight - date.getTime());
+        const hrs = Math.floor(remainingMs / 3600000);
+        const mins = Math.floor((remainingMs % 3600000) / 60000);
+        return { day, variant, resetText: `${hrs}h ${mins}m left` };
+      }
+
+      const trail = computeDailyTrail(new Date());
+      document.getElementById('daily-utc-pill').textContent = `Daily Trail · ${trail.day} UTC`;
+      document.getElementById('daily-card-heading').textContent = trail.variant.name;
+      document.getElementById('daily-hint').textContent = trail.variant.hint;
+      document.getElementById('daily-variant').textContent = `${trail.variant.biome} course`;
+      document.getElementById('daily-reset').textContent = trail.resetText;
+
+      loadBoard();
+    })();
+  </script>
+</body>
+</html>

@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Opens over Base Camp or a paused run without changing its pause state.
 
 const Client := preload("res://scripts/network/feedback_client.gd")
+const NewsletterPolicy := preload("res://scripts/utilities/newsletter_prompt_policy.gd")
+const NewsletterUI := preload("res://scripts/ui/newsletter_signup.gd")
 const ART := "res://assets/art/ui/menu/feedback_penguin_v1.png"
 const MUTED_INK := Color("126d9d")
 
@@ -479,6 +481,15 @@ func _completed(ok: bool, message: String) -> void:
 			child.hide()
 	_send_caption.text = "BACK TO GAME"
 	_send.accessibility_name = _send_caption.text
+	if NewsletterPolicy.status() != "subscribed_pending":
+		var existing := _form.get_node_or_null("FeedbackNewsletterCard")
+		if existing != null:
+			existing.queue_free()
+		var portrait := LayoutProfile.for_viewport(get_viewport()).is_portrait()
+		var newsletter := NewsletterUI.build_card(portrait, 0.85, true)
+		newsletter.name = "FeedbackNewsletterCard"
+		_form.add_child(newsletter)
+		_form.move_child(newsletter, _send.get_index())
 	_send.grab_focus()
 
 

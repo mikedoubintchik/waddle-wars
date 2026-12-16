@@ -6,14 +6,15 @@ const script = fs.readFileSync(new URL('../../web/analytics.js', import.meta.url
 function harness({href='https://play.waddlewars.io/',saved={'ww.analytics.consent.v1':'off'},referrer='',config={},fetcher}={}) {
   const storage=new Map(Object.entries(saved)), sent=[], listeners={}, documentListeners={}, timers=[];
   let id=0;
-  const window={location:{href},navigator:{},WADDLE_ANALYTICS_CONFIG:config,performance:{now:()=>250},
+  const window={location:{href,assign(next){this.href=next;}},navigator:{},WADDLE_ANALYTICS_CONFIG:config,performance:{now:()=>250},
     crypto:{randomUUID:()=>`00000000-0000-4000-8000-${String(++id).padStart(12,'0')}`},
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
     document:{referrer,addEventListener:(k,v)=>documentListeners[k]=v},
+    history:{state:null,replaceState:(_state,_title,next)=>{window.location.href=next;}},
     addEventListener:(k,v)=>listeners[k]=v,setTimeout:fn=>timers.push(fn),
-    fetch:(url,opts)=>{sent.push({url,payload:JSON.parse(opts.body)});return fetcher?fetcher():Promise.resolve({ok:true,status:204});}};
+    fetch:(url,opts)=>{const payload=JSON.parse(opts.body);sent.push({url,payload});return fetcher?fetcher(payload):Promise.resolve({ok:true,status:204});}};
   vm.runInNewContext(script,{window,URL,console});
-  return {api:window.WaddleAnalytics,storage,sent,listeners,documentListeners,timers};
+  return {api:window.WaddleAnalytics,window,storage,sent,listeners,documentListeners,timers};
 }
 const drain=()=>new Promise(resolve=>setImmediate(resolve));
 test('QA, local, release checks and automation excluded despite prior consent',()=>{
@@ -45,6 +46,71 @@ test('CTA binding emits fixed destination and only sanitized campaign forwarding
   h.documentListeners.click({target:{closest:()=>link}});await drain();
   assert.equal(h.sent[3].payload.event,'cta_click');assert.equal(h.sent[3].payload.destination,'play_browser');
   assert.equal(new URL(link.href).searchParams.get('utm_campaign'),'launch');
+});
+test('website browser click hands off one random token without sending persistent identity in URL',async()=>{
+  const h=harness({href:'https://waddlewars.io/?utm_source=reddit&utm_medium=social',config:{surface:'homepage'}});
+  const link={href:'https://play.waddlewars.io/',getAttribute:k=>({'data-analytics-destination':'play_browser','data-analytics-placement':'hero'}[k])};
+  h.documentListeners.click({target:{closest:()=>link}});await drain();
+  const click=h.sent.find(x=>x.payload.event==='cta_click').payload;
+  const target=new URL(link.href);
+  assert.equal(target.searchParams.get('ww_ref'),click.referral_id);
+  assert.notEqual(click.referral_id,click.install_id);
+  assert.notEqual(click.referral_id,click.session_id);
+  assert.equal(target.searchParams.get('utm_source'),'reddit');
+  assert.equal(target.searchParams.get('utm_medium'),'social');
+  assert.ok(!link.href.includes(click.install_id));
+});
+test('click bypasses pending visit and is acknowledged before normal navigation',async()=>{
+  const h=harness({href:'https://waddlewars.io/',config:{surface:'homepage'},
+    fetcher:payload=>payload.event==='website_visit'?new Promise(()=>{}):Promise.resolve({ok:true,status:204})});
+  const link={href:'https://play.waddlewars.io/',getAttribute:k=>({'data-analytics-destination':'play_browser','data-analytics-placement':'hero'}[k])};
+  let prevented=false;
+  h.documentListeners.click({button:0,preventDefault(){prevented=true;},target:{closest:()=>link}});
+  assert.deepEqual(h.sent.map(x=>x.payload.event),['website_visit','cta_click']);
+  assert.equal(prevented,true);
+  assert.equal(h.window.location.href,'https://waddlewars.io/');
+  await drain();
+  assert.equal(h.window.location.href,link.href);
+  assert.equal(new URL(link.href).searchParams.get('ww_ref'),h.sent[1].payload.referral_id);
+});
+test('outbound navigation proceeds after bounded wait when telemetry stalls',()=>{
+  const h=harness({href:'https://waddlewars.io/',config:{surface:'homepage'},fetcher:()=>new Promise(()=>{})});
+  const link={href:'https://play.waddlewars.io/',getAttribute:k=>({'data-analytics-destination':'play_browser','data-analytics-placement':'hero'}[k])};
+  h.documentListeners.click({button:0,preventDefault(){},target:{closest:()=>link}});
+  assert.equal(h.window.location.href,'https://waddlewars.io/');
+  h.timers.shift()();
+  assert.equal(h.window.location.href,link.href);
+});
+test('game start and run carry click token once; URL and later session do not retain it',async()=>{
+  const token='11111111-1111-4111-8111-111111111111';
+  const h=harness({href:`https://play.waddlewars.io/?ww_ref=${token}&utm_source=reddit`});
+  h.api.track('run_start',{run_id:'22222222-2222-4222-8222-222222222222',mode:'runner'});
+  h.listeners.pagehide();h.listeners.pageshow();await drain();
+  const starts=h.sent.filter(x=>x.payload.event==='session_start');
+  assert.equal(starts[0].payload.referral_id,token);
+  assert.equal(h.sent.find(x=>x.payload.event==='run_start').payload.referral_id,token);
+  assert.ok(!('referral_id' in h.sent.find(x=>x.payload.event==='app_open').payload));
+  assert.ok(!('referral_id' in starts[1].payload));
+  assert.equal(new URL(h.window.location.href).searchParams.has('ww_ref'),false);
+});
+test('website click and game events share only bounded referral field accepted by backend',async()=>{
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
+  const site=harness({href:'https://waddlewars.io/?utm_source=discord&utm_medium=social',config:{surface:'homepage'}});
+  const link={href:'https://play.waddlewars.io/',getAttribute:k=>({'data-analytics-destination':'play_browser','data-analytics-placement':'hero'}[k])};
+  site.documentListeners.click({target:{closest:()=>link}});await drain();
+  const game=harness({href:link.href});
+  game.api.track('run_start',{run_id:'22222222-2222-4222-8222-222222222222',mode:'runner'});await drain();
+  const click=site.sent.find(x=>x.payload.event==='cta_click').payload;
+  const start=game.sent.find(x=>x.payload.event==='session_start').payload;
+  const run=game.sent.find(x=>x.payload.event==='run_start').payload;
+  assert.equal(click.referral_id,start.referral_id);assert.equal(start.referral_id,run.referral_id);
+  assert.ok(!link.href.includes(click.install_id));
+  for(const payload of [click,start,run]) assert.ok(validateEvent(payload),JSON.stringify(payload));
+});
+test('malformed handoff token is stripped without entering analytics',async()=>{
+  const h=harness({href:'https://play.waddlewars.io/?ww_ref=private@example.com'});await drain();
+  assert.equal(new URL(h.window.location.href).searchParams.has('ww_ref'),false);
+  assert.ok(h.sent.every(x=>!('referral_id' in x.payload)));
 });
 test('untrusted properties cannot replace identity or inject URL/error text',async()=>{
   const h=harness();h.api.setConsent('anonymous');h.api.track('app_open',{event:'purchase_verified',install_id:'secret',url:'secret',message:'secret'});await drain();
@@ -88,12 +154,24 @@ test('BFCache preserves session and in-progress run pairing',async()=>{
   assert.equal(h.api.getContext().session_id,id);assert.equal(h.sent.filter(x=>x.payload.event==='session_end').length,0);
   assert.equal(h.sent.find(x=>x.payload.event==='run_start').payload.session_id,h.sent.find(x=>x.payload.event==='run_end').payload.session_id);
 });
-test('handled loader failure emits once without private error text',async()=>{
-  const h=harness();h.api.setConsent('anonymous');h.api.loaderFailure();h.api.loaderFailure();h.listeners.error();await drain();
-  assert.equal(h.sent.filter(x=>x.payload.event==='client_error'&&x.payload.code==='loader').length,1);
+test('handled loader failure emits once with bounded category and elapsed ms without private error text',async()=>{
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
+  const h=harness();h.api.setConsent('anonymous');h.api.loaderFailure('loader_wasm');h.api.loaderFailure('loader_download');h.listeners.error();await drain();
+  const loaders=h.sent.filter(x=>x.payload.event==='client_error'&&x.payload.code==='loader');
+  assert.equal(loaders.length,1);
+  assert.equal(loaders[0].payload.reason,'loader_wasm');
+  assert.equal(loaders[0].payload.duration_ms,0);
+  assert.equal(validateEvent(loaders[0].payload),true);
   assert.equal(h.sent.filter(x=>x.payload.event==='client_error'&&x.payload.code==='runtime').length,1);
+
+  const fallback=harness();fallback.api.setConsent('anonymous');fallback.api.loaderFailure('private notice text https://secret.example');await drain();
+  const fb=fallback.sent.find(x=>x.payload.event==='client_error'&&x.payload.code==='loader').payload;
+  assert.equal(fb.reason,'loader_unknown');
+  assert.equal(validateEvent(fb),true);
+  assert.ok(!JSON.stringify(fb).includes('private'));
+
   const preset=fs.readFileSync(new URL('../../export_presets.cfg',import.meta.url),'utf8');
-  assert.ok(preset.includes("if (notice.style.display === 'block') {\n        if (window.WaddleAnalytics) window.WaddleAnalytics.loaderFailure();"));
+  assert.ok(preset.includes("if (notice.style.display === 'block') {\n        if (window.WaddleAnalytics) window.WaddleAnalytics.loaderFailure(classifyLoaderNotice(notice.textContent));"));
 });
 test('pre-menu exceptions and rejected promises are runtime, not inferred loader failures',async()=>{
   const h=harness();h.api.setConsent('anonymous');h.listeners.error();h.listeners.unhandledrejection();await drain();
@@ -101,9 +179,47 @@ test('pre-menu exceptions and rejected promises are runtime, not inferred loader
   assert.deepEqual(errors.map(x=>x.payload.code),['runtime','runtime']);
   assert.ok(errors.every(x=>!('message' in x.payload)&&!('url' in x.payload)));
 });
+test('browser runtime diagnostics use fixed categories, never raw errors, and cap duplicates',async()=>{
+  const h=harness();
+  h.listeners.error({filename:'https://play.waddlewars.io/index.js?private=secret',message:'private crash',error:{stack:'private stack'}});
+  h.listeners.error({filename:'https://play.waddlewars.io/index.js?private=secret',message:'private crash'});
+  h.listeners.unhandledrejection({reason:{message:'private rejection',stack:'private stack'}});
+  h.api.track('menu_ready');
+  h.listeners.error({filename:'https://stunning-hen-13.clerk.accounts.dev/clerk.browser.js',message:'private auth error'});
+  h.listeners.error({filename:'https://play.waddlewars.io/analytics.js',message:'private bridge error'});
+  await drain();
+  const errors=h.sent.filter(x=>x.payload.event==='client_error'&&x.payload.code==='runtime').map(x=>x.payload);
+  assert.deepEqual(errors.map(x=>x.reason),[
+    'runtime_exception_pre_menu_game',
+    'runtime_rejection_pre_menu_unknown',
+    'runtime_exception_post_menu_third_party',
+  ]);
+  assert.ok(errors.every(x=>!('message' in x)&&!('stack' in x)&&!('url' in x)&&!('filename' in x)));
+  assert.ok(!JSON.stringify(errors).includes('private'));
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
+  assert.ok(errors.every(x=>validateEvent(x)));
+});
+test('published analytics bridge script is classified separately from third-party scripts',async()=>{
+  const h=harness();
+  h.listeners.error({filename:'https://waddlewars.io/analytics.js?token=private',message:'private error'});
+  await drain();
+  const error=h.sent.find(x=>x.payload.event==='client_error');
+  assert.equal(error.payload.reason,'runtime_exception_pre_menu_analytics');
+  assert.ok(!JSON.stringify(error.payload).includes('private'));
+});
+test('immutable game script uses its release path for the game category',async()=>{
+  const h=harness({config:{build:'web-20261102-2dca41969c05'}});
+  h.api.setBuild('local-20261007-fidelity-corrections-v6');
+  h.api.track('menu_ready');
+  h.listeners.error({filename:'https://play.waddlewars.io/releases/web-20261102-2dca41969c05/index.js'});
+  await drain();
+  assert.equal(h.sent.find(x=>x.payload.event==='client_error').payload.reason,'runtime_exception_post_menu_game');
+});
 test('homepage has actual App Store and CTA bindings, no old duplicate sender',()=>{
   const home=fs.readFileSync(new URL('../../web/oauth-home.html',import.meta.url),'utf8');
   assert.ok(home.includes('id6818416048'));assert.ok(!home.includes('App Store coming soon'));
+  assert.equal((home.match(/class="app-store-badge"/g)||[]).length,2);
+  assert.ok(!home.includes('class="app-store-link"'));
   assert.ok(home.includes('data-analytics-destination="app_store"'));
   assert.ok(!home.includes('id="analytics-choice"'));assert.ok(home.includes('There is no analytics switch.'));
   assert.ok(home.includes('src="/analytics.js"'));

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "helper_sha256": "de2810ccf8b458273c56ac738a8bdff9dd16aa2d80a702ce430fdd6926079a60",
+  "helper_sha256": "a44e5ae74425cf1398f22d5b581bfc66b5bc5d6aa12fe4a2f451e646d7155e4f",
   "pack_memory_helper_sha256": "81709ae527a0cd36b3fb514a22b0492e929c0539d1e69d54feb318816d04a40c",
   "quality_gate": {
     "min_ssim": 0.995,

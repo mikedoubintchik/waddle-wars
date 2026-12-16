@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "status": "archive_complete_ready_for_retirement",
+  "archived_utc": "2026-12-16T21:29:11.806076+00:00",
+  "private_folder_drive_id": "1OwvK6zG-lvzcVN8ouGo8f_7rWoLyJd6v",
+  "index_drive_id": "1zri_XdRcXqRIyKU30Y7tAL1GVZrCHSD8",
+  "index_decoded_sha256": "667eeef687f62751d2835850c02f25731eaece56a21d94ec29376bc71278d697",
+  "manifest_drive_id": "1f5iEJF0crZuDY8eanCFj0V66CTwOODaq",
+  "manifest_decoded_sha256": "697646e460a60877d14c17b7e1c054e0d52c3caec7d12691c663bcc8f5f8b20b",
+  "CURRENT_drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+  "CURRENT_sha256": "e32f5847aa80ba973c8d9a5d53cdb6ce47ccf5b24bf7e4dff4eb79fa0dcbe410",
+  "gate_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/release126-b59-retire-20261216/gate.json",
+  "provider_check_receipt": "/Users/ninja/.codex/archive-receipts/waddle-wars/release126-b59-retire-20261216/provider-check.json",
+  "current_readback_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/release126-b59-retire-20261216/CURRENT-readback.md",
+  "index_path": "/Users/ninja/.codex/archive-receipts/waddle-wars/release126-b59-retire-20261216/index.json",
+  "roots_count": 5,
+  "roots": [
+    "/Users/ninja/Fun/waddle-wars/build/challenge-share-ios-plugin-20261112",
+    "/Users/ninja/Fun/waddle-wars/build/android-platform-plugin-20261112",
+    "/Users/ninja/Fun/waddle-wars/build/web-fallback-ui-20261206",
+    "/Users/ninja/Fun/waddle-wars/build/web-release122-20261208",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/web-release122-qa-20261208"
+  ],
+  "regular_files": 12497,
+  "internal_symlinks": [
+    {
+      "logical_path": "qa_shots/web-release122-qa-20261208/web/qa-stop",
+      "target": "/Users/ninja/Fun/waddle-wars/qa_shots/web-release122-qa-20261208/qa-stop.json"
+    }
+  ],
+  "new_bundles": [
+    {
+      "name": "release126-b59-retire-20261216-part001.zip",
+      "drive_id": "1VM1VYKo_1nBsef-jp1UCwAbHWFLPYwBU",
+      "bytes": 37528116,
+      "sha256": "ec9bf68e0dd4984c5eac6114016866ec651ca2babea87abacb9ecf4e6e0aad13",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:24:33.047785+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part002.zip",
+      "drive_id": "1Mp6-KnUZFEB1FdP1rRsR-864vsRYwGFw",
+      "bytes": 39902282,
+      "sha256": "f90f0ea0852b7f0df88138dc59a5780f5efec6256e2638de68d075021cdce8e0",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:24:39.479299+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part003.zip",
+      "drive_id": "1T6Gp2XJLnwnHqHusd3W_yRcicbiIN49U",
+      "bytes": 39910740,
+      "sha256": "2bd2fa0d9f9bfe2617ac21bd4f623638cae12385f79c34d3a4a735c190f01581",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:24:45.105081+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part004.zip",
+      "drive_id": "1MjRTZjpoj32sylBU1c9Vs6tuPNCvp2PJ",
+      "bytes": 39947666,
+      "sha256": "3ebb271466f67ecc79d3b6d9d521272fc40970bff3b841e25c6d2ac03c448f84",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:25:19.817419+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part005.zip",
+      "drive_id": "18W7CIstMio6N4_b7sj-rtHlu5O6NYy5C",
+      "bytes": 28842334,
+      "sha256": "22df9d5ee2b4c515c4f3b0369db983e79b567543d44054b39b1801df76102a24",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:25:30.660816+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part006.zip",
+      "drive_id": "1BQFnAJY8PiprxVO13zb98gYgNse6yHwa",
+      "bytes": 37520653,
+      "sha256": "e109a75431f140f30212870a19977f81cafed2bd4b9f179ba9e215727f9f461d",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:25:43.729933+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part007.zip",
+      "drive_id": "1lUC_R9yMqrnoYMk5A7hbuoL5tuw5Wwxi",
+      "bytes": 39893914,
+      "sha256": "ac7238efdd13797d0b53590d68df7696210f2f52404b9d5d1397e8a850bebd77",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:26:16.842823+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part008.zip",
+      "drive_id": "1v9GrrZnMEilKe_4WWjOAuWv_fM-W4T-s",
+      "bytes": 8729677,
+      "sha256": "9ccf8d7f2750e344068226cfd6139b94835d31c4d54a01f9fa66e120b3ddbba1",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:26:23.396909+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part009.zip",
+      "drive_id": "1F-0z-jfTNZP-ScGx-uA1ng80oeA3nwfG",
+      "bytes": 37519607,
+      "sha256": "d826474de50f8e33aa75461ef8ff1a083cdd7bf25ac03bcadd47b8ae4433ffad",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:26:35.028090+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part010.zip",
+      "drive_id": "1cuwbfGa4kzD2OrY7wNYoeA1RkO_X6HuB",
+      "bytes": 39894908,
+      "sha256": "fdd522fd8903a0709217bd50f798517982c9cc325db39ae2d5ca3a4120348058",
+      "member_count": 1,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:26:48.785488+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part011.zip",
+      "drive_id": "1zuuXgha0_wY7DDwy5ts9t2u0EQLrG0yT",
+      "bytes": 40925542,
+      "sha256": "fed6d7a6919c133e27849113da78ece41aee0ccb0debec7d4ac61c64ad683846",
+      "member_count": 24,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:27:24.483246+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part012.zip",
+      "drive_id": "1yyMiUMoR_njFygwpiqhQYqrToYFebAwo",
+      "bytes": 41514564,
+      "sha256": "a5eae6dca6a0ff93c18ac6a45dc1fb4721ffe11326ba60e61f51c4f63a64c9f8",
+      "member_count": 148,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:27:38.184721+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part013.zip",
+      "drive_id": "1u1-kpa40dxNHtPuUZAl9LwhQV8eGYQXg",
+      "bytes": 11979128,
+      "sha256": "4b5ccad0f4e62ddd87182a828bc0fcd76f95407aae3b2c65908496a0db56ea8d",
+      "member_count": 500,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:27:49.028601+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part014.zip",
+      "drive_id": "1plc_RTSlhvt0oOKiSEzH6UGQFf4lQxaY",
+      "bytes": 292063,
+      "sha256": "6e95ae570427a4abd9a37604d02a4f0cf120d52a23e8c45aeaa7b694b909afbd",
+      "member_count": 500,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:28:19.273150+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part015.zip",
+      "drive_id": "1L0mCbFqnsFF0rroR_NYEyNMaxuxi8Bd9",
+      "bytes": 215846,
+      "sha256": "47eadaf0d15aea16887ba0f146e9fa7e7106aa4a5e87df5c1858aec057f73d3d",
+      "member_count": 500,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:28:27.233508+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part016.zip",
+      "drive_id": "1FTFMWmVwM_nrwz2WrzQkV7UQTe3hRgAK",
+      "bytes": 209963,
+      "sha256": "baf14d1c5c90292f9345ec49a80d482fc74337bb16364a0abd61bd5acf068333",
+      "member_count": 500,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:28:34.907363+00:00"
+    },
+    {
+      "name": "release126-b59-retire-20261216-part017.zip",
+      "drive_id": "1BTy5BtIClJhrb2AUkbj_Q3EtbU-PbAXa",
+      "bytes": 45806,
+      "sha256": "80ae863b0662d095aedd72e683002e08db73a4f667d030154c10a3d37b0f5e65",
+      "member_count": 159,
+      "raw_readback_verified": true,
+      "verified_utc": "2026-12-16T21:28:40.185700+00:00"
+    }
+  ],
+  "reused_provider_count": 305
+}

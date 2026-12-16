@@ -7,7 +7,7 @@
   var stats = {hits:0, misses:0, writes:0, failures:0, maxCacheQueuedBytes:0};
   function bounded(promise) {
     return new Promise(function (resolve, reject) {
-      var timer = root.setTimeout(function () { reject(new Error('Cache lookup timeout')); }, 300);
+      var timer = root.setTimeout(function () { reject(new Error('Cache lookup timeout')); }, 1000);
       Promise.resolve(promise).then(function (value) { root.clearTimeout(timer); resolve(value); }, function (error) { root.clearTimeout(timer); reject(error); });
     });
   }
@@ -20,22 +20,23 @@
       var mode = (init && init.cache) || (request && request.cache);
       // Preserve native fetch cancellation, including an already-aborted signal.
       if ((init && init.signal) || (request && request.signal)) return null;
-      var match = url.pathname.match(/^\/releases\/(web-[0-9]{8}-[a-f0-9]{12})\/index\.pck$/);
+      var match = url.pathname.match(/^\/releases\/(web-[0-9]{8}-[a-f0-9]{12})\/index\.(pck|wasm)$/);
       if (url.origin !== root.location.origin || !match || url.search || url.hash || url.username || url.password || method !== 'GET' || headers.has('range') || headers.has('authorization') || mode === 'no-store' || mode === 'reload') return null;
-      return {url:url.href, name:prefix + match[1]};
+      return {url:url.href, name:prefix + match[1], mime:match[2] === 'wasm' ? 'application/wasm' : 'application/octet-stream'};
     } catch (_) { return null; }
   }
   function length(response) {
     var value = Number(response.headers.get('Content-Length'));
     return Number.isSafeInteger(value) && value > 0 && value <= maxBytes ? value : 0;
   }
-  function valid(response) {
+  function valid(response, expectedMime) {
     return response && response.status === 200 && !response.redirected && length(response) &&
-      (response.headers.get('Content-Type') || '').split(';')[0].trim() === 'application/octet-stream' &&
+      (response.headers.get('Content-Type') || '').split(';')[0].trim() === (expectedMime || 'application/octet-stream') &&
       !response.headers.get('Content-Encoding');
   }
   function remember(cache, key, response) {
     var expected = length(response), count = 0, active = true, cacheController;
+    var lagLimit = key.mime === 'application/wasm' ? 48 * 1024 * 1024 : maxCacheLag;
     var reader = response.body.getReader(), failWrite;
     var aborted = new Promise(function (_, reject) { failWrite = reject; });
     function stopCache(error) {
@@ -45,11 +46,11 @@
       failWrite(error);
     }
     // Do not use Response.clone(): its tee can buffer a whole 187 MB pack when
-    // disk is slower than the game. This optional branch has a 16 MiB byte budget.
+    // disk is slower than the game. Keep 16 MiB cap for PCK and 48 MiB for WASM.
     var cacheBody = new ReadableStream({
       start:function (controller) { cacheController = controller; },
       cancel:function (reason) { stopCache(reason || new Error('Cache consumer cancelled')); }
-    }, {highWaterMark:maxCacheLag, size:function (chunk) { return chunk.byteLength; }});
+    }, {highWaterMark:lagLimit, size:function (chunk) { return chunk.byteLength; }});
     var body = new ReadableStream({
       async pull(controller) {
         try {
@@ -68,8 +69,8 @@
             if (count > expected) stopCache(new Error('Oversized game pack'));
             else if (cacheController.desiredSize < next.value.byteLength) stopCache(new Error('Cache sink too slow'));
             else {
-              cacheController.enqueue(next.value.slice());
-              stats.maxCacheQueuedBytes = Math.max(stats.maxCacheQueuedBytes, maxCacheLag - cacheController.desiredSize);
+              cacheController.enqueue(next.value);
+              stats.maxCacheQueuedBytes = Math.max(stats.maxCacheQueuedBytes, lagLimit - cacheController.desiredSize);
             }
           }
           controller.enqueue(next.value);
@@ -100,14 +101,17 @@
     var key = identify(input, init), cache = null;
     if (!key || !root.caches || typeof ReadableStream === 'undefined') return original(input, init);
     try {
-      cache = await bounded(root.caches.open(key.name));
-      var hit = await bounded(cache.match(key.url));
-      if (valid(hit)) { stats.hits++; return hit; }
-      if (hit) await bounded(cache.delete(key.url));
+      var lookup = await bounded((async function () {
+        var opened = await root.caches.open(key.name);
+        return { cache: opened, hit: await opened.match(key.url) };
+      })());
+      cache = lookup.cache;
+      if (valid(lookup.hit, key.mime)) { stats.hits++; return lookup.hit; }
+      if (lookup.hit) await bounded(cache.delete(key.url));
     } catch (_) { stats.failures++; cache = null; }
     stats.misses++;
     var response = await original(input, init); // Preserve real network errors; never fake success.
-    if (cache && valid(response)) {
+    if (cache && valid(response, key.mime)) {
       return remember(cache, key, response);
     }
     return response;

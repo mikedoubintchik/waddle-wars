@@ -201,7 +201,8 @@ func _test_powder_and_danger() -> void:
 		hud._tick_danger(1.0 / 60.0)
 		peak = maxf(peak, hud._danger_veil.modulate.a)
 	_check(peak <= 0.27 and peak > 0.1, "worst_danger_edge_wash_capped_below_27_percent")
-	_check(hud._gauge_tag.text == "AVALANCHE CLOSE!", "urgent_gap_warning_remains_explicit")
+	_check(hud._gauge_tag.text == "AVALANCHE DANGER"
+		and hud._gauge_value.text in ["CRITICAL", "CAUGHT"], "urgent_gap_warning_remains_explicit")
 	hud._reduced = true
 	hud._tick_danger(0.016)
 	var steady := hud._danger_veil.modulate.a

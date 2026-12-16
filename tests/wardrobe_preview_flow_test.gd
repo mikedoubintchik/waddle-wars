@@ -175,6 +175,16 @@ func _run_wardrobe() -> void:
 func _test_library() -> void:
 	var library := LIBRARY.new()
 	add_child(library)
+	var equipped_key := "body_classic__hat_beanie__none__none"
+	var entry: Dictionary = library.entries[equipped_key]
+	var original := FileAccess.get_file_as_bytes(String(entry["runtime"]))
+	var expected_sha := String(entry["runtime_sha256"])
+	var web_texture := LIBRARY._web_preview_texture(original, expected_sha)
+	_assert(web_texture != null and web_texture.get_size() == Vector2(512, 768),
+		"Web delivery decodes the audited equipped preview at its original size")
+	original[0] = original[0] ^ 1
+	_assert(LIBRARY._web_preview_texture(original, expected_sha) == null,
+		"Web delivery rejects altered preview bytes")
 	for body: String in CosmeticsDB.items_in_category("body"):
 		library.select_outfit({"body":body})
 		await _wait_library(library)

@@ -130,8 +130,9 @@ func _test_guidance_contract() -> void:
 	hud.set_guidance({})
 	_check("disabled_guidance_during_pause_delivers_notice_on_resume", hud._banner.visible and hud._banner_pending.is_empty())
 	_check("empty_model_hides_guidance", not hud._guidance_card.visible)
-	_check("next_objective_selects_first_unfinished_existing_mission", not hud._mission_next_labels[0].visible
-		and hud._mission_next_labels[1].visible and "Across runs" in hud._mission_next_labels[1].text
+	_check("next_objective_selects_first_unfinished_existing_mission", hud._next_mission_index == 1
+		and not hud._mission_next_labels[0].visible and not hud._mission_next_labels[1].visible
+		and hud._mission_scopes[1] == "Across runs"
 		and hud._mission_pcts[1].text == "315 / 8,000"
 		and is_equal_approx(hud._mission_goals[1], 8000.0))
 	hud.show_message("3")
@@ -285,8 +286,9 @@ func _test_frozen_first_show_layout() -> void:
 		_check("compact_guidance_keeps_hazard_corridor_clear_%s" % tag, not card.intersects(corridor), "card=%s corridor=%s gauge=%s" % [card,corridor,hud._gauge_holder.get_global_rect()])
 		hud.set_guidance({"visible": false})
 		_check("next_objective_appears_at_zero_metres_without_tick_%s" % tag,
-			hud._shown_distance == 0 and hud._mission_next_labels[0].visible
-			and "Across runs" in hud._mission_next_labels[0].text
+			hud._mission_panel.visible and hud._shown_distance == 0
+			and not hud._mission_next_labels[0].visible
+			and hud._mission_scopes[0] == "Across runs"
 			and hud._mission_pcts[0].text == "0 / 8,000")
 		get_tree().paused = false
 		viewport.queue_free()

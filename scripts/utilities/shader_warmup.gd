@@ -664,8 +664,7 @@ func _collect_queue(node: Node) -> void:
 		return
 	var spatial := node as Node3D
 	if spatial != null and not spatial.visible \
-			and not (node is GeometryInstance3D \
-			and _originally_visible_geometry.has(node.get_instance_id())):
+			and not _originally_visible_geometry.has(node.get_instance_id()):
 		# Authored penguins retain a hidden procedural fallback subtree. Its
 		# unused resources must not consume the bounded live-scene queue. Use
 		# local visibility so unparented test fixtures behave like live trees;
@@ -704,7 +703,8 @@ func _collect_particle_queue(node: Node) -> void:
 	if node == null or node == _anchor or _queue.size() >= MAX_INSTANCES:
 		return
 	var spatial := node as Node3D
-	if spatial != null and not spatial.visible:
+	if spatial != null and not spatial.visible \
+			and not _originally_visible_geometry.has(node.get_instance_id()):
 		return
 	if node is GPUParticles3D:
 		_enqueue_particle(node as GPUParticles3D)

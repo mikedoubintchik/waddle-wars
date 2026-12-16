@@ -2,6 +2,26 @@
 
 For the current two-store launch sequence, use [LAUNCH_RUNBOOK.md](LAUNCH_RUNBOOK.md). The dated checkpoints below are historical evidence and do not authorize uploading an older candidate.
 
+## Optional mobile install measurement
+
+For a production native candidate that offers optional ad measurement, add
+`--leaderboard-environment production --tenjin-inputs "<absolute private release directory>"`
+to the normal gated iOS `native_release.py prepare` or Android `android_upload_signing.py build` command.
+The Waddle Wars release directory contains `tenjin-app-keys.json` with separate
+`ios` and `android` public app SDK keys. The builder reads the matching key into
+the isolated project. The private Ads Manager callback credential belongs only
+in Tenjin's partner settings.
+
+Preparation retrieves the [official Godot SDK 1.0.0 release](https://github.com/tenjin/tenjin-godot-sdk/releases/tag/1.0.0)
+into temporary candidate storage and verifies SHA-256
+`a845ad7b7adeb6c0d481cc51d3983eec24212a20997a2d2088760b2be28ffe0b` before extraction.
+For offline preparation, provide the same release ZIP in that input directory.
+The Android export verifies the Maven SDK package and the signed bundle's plugin,
+advertising-ID permission and install-referrer classes. The iOS archive and IPA
+checks verify the SDK, the app and SDK privacy manifests, and the system consent
+prompt. Complete the current store declarations, consent-path checks and a
+partner-attributed test install before treating conversions as operational.
+
 ## Launch MVP — authoritative scope, October 2
 
 Owner narrowed launch to **a free, offline-first game on both iOS and Android**.

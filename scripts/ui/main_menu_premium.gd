@@ -29,6 +29,12 @@ var _target_bar: ProgressBar = null
 var _target_preview_key := ""
 var _daily_button: Button = null
 var _daily_copy: Label = null
+var _streak_button: Button = null
+var _streak_icon: TextureRect = null
+var _streak_label: Label = null
+var _streak_popover: Control = null
+var _streak_row: HBoxContainer = null
+var _streak_pill_height := 0.0
 
 
 func _ready() -> void:
@@ -43,6 +49,7 @@ func _ready() -> void:
 	_build_home()
 	_refresh_target_card()
 	_refresh_daily_entry()
+	_refresh_streak_badge()
 	var daily_clock := Timer.new()
 	daily_clock.name = "HomeDailyDateRefresh"
 	daily_clock.wait_time = 60.0
@@ -51,6 +58,7 @@ func _ready() -> void:
 	add_child(daily_clock)
 	Progression.cosmetics_changed.connect(_refresh_target_card)
 	SaveManager.save_loaded.connect(_refresh_target_card)
+	SaveManager.save_loaded.connect(_refresh_streak_badge)
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_apply_safe_area()
 	Progression.fish_changed.connect(_on_fish_changed)
@@ -59,6 +67,7 @@ func _ready() -> void:
 	if not UITheme.is_touch() and not _buttons.is_empty():
 		_buttons[0].grab_focus()
 	AudioManager.play_music("music_title")
+	preload("res://scripts/utilities/streak_reminder_policy.gd").note_session_started()
 	_schedule_save_prompt()
 	# Keep the single web startup cover until this menu has actually drawn.
 	# engine.startGame() resolves earlier, while Boot and router can still be
@@ -103,6 +112,8 @@ func _track_native_menu_ready() -> void:
 	await RenderingServer.frame_post_draw
 	if is_inside_tree():
 		Telemetry.menu_ready()
+		if _active_menu_panel == "home" and not SceneRouter.is_presenting() and _cloud_choice == null and _name_prompt == null:
+			preload("res://scripts/ui/settings_install_attribution.gd").offer_once(self, MobileInstallAttribution)
 
 
 func _build_home() -> void:
@@ -200,6 +211,7 @@ func _build_home() -> void:
 	add_child(_top_status)
 	var top_row := HBoxContainer.new()
 	top_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	top_row.add_theme_constant_override("separation", roundi(_u(10.0)))
 	_top_status.add_child(top_row)
 	_fish_panel = ExpeditionMenuStyle.currency_pill(Progression.get_fish(), false)
 	_fish_panel.name = "HomeFishBalance"
@@ -207,6 +219,7 @@ func _build_home() -> void:
 	top_row.add_child(_fish_panel)
 	_fish_art = _fish_panel.find_child("FishSymbol", true, false) as TextureRect
 	_fish_label = _fish_panel.find_child("FishAmount", true, false) as Label
+	_build_streak_badge(top_row)
 	var space := Control.new()
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(space)
@@ -419,6 +432,18 @@ func _apply_safe_area() -> void:
 		_fish_art.custom_minimum_size = Vector2(pill_height * 1.18, pill_height * 0.78)
 		_fish_label.custom_minimum_size.x = 0.0
 		_fish_label.add_theme_font_size_override("font_size", roundi(pill_height * 0.47))
+		if _streak_button != null:
+			_streak_pill_height = pill_height
+			_streak_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+				var tint := Color("fff5e0") if state == "hover" else Color.WHITE
+				if state in ["pressed", "hover_pressed"]:
+					tint = Color("f2e6cf")
+				_streak_button.add_theme_stylebox_override(state,
+					ExpeditionMenuStyle.material_box(false, pill_height * 0.24, pill_height * 0.10, tint))
+			_streak_icon.custom_minimum_size = Vector2.ONE * (pill_height * 0.66)
+			_streak_label.add_theme_font_size_override("font_size", roundi(pill_height * 0.42))
+			_sync_streak_badge_size()
 	if _profile_button != null:
 		var profile_size := _profile.safe_rect.size.y * (0.066 if _profile.is_portrait() else 0.12)
 		_profile_button.custom_minimum_size = Vector2.ONE * profile_size
@@ -471,6 +496,11 @@ func _on_fish_changed(total: int) -> void:
 
 
 func _on_back() -> void:
+	if has_node("InstallMeasurementChoice"):
+		return
+	if is_instance_valid(_streak_popover):
+		_dismiss_streak_popover()
+		return
 	if is_instance_valid(_name_prompt):
 		_dismiss_name_prompt()
 	elif _cloud_choice != null:
@@ -1655,6 +1685,158 @@ func _refresh_daily_entry() -> void:
 	(_daily_button.find_child("DailyTrailRule", true, false) as Label).text = rule
 	_daily_button.tooltip_text = "Same course for today's date. Reach the finish, then replay to beat your Daily best. %s · %s. Unlimited tries. Waddle Run is endless with a new route each run. %s" % [daily.get("day", ""), String(daily.get("variant_hint", "")) + " · " + String(daily.get("rules_text", "")), daily.get("clock_note", "")]
 	_daily_button.accessibility_name = "Daily Trail. " + state + ". " + rule + ". " + _daily_button.tooltip_text
+	_refresh_streak_badge()
+
+
+func _build_streak_badge(parent: HBoxContainer) -> void:
+	_streak_button = Button.new()
+	_streak_button.name = "HomeStreakBadge"
+	_streak_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_streak_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = ExpeditionMenuStyle.GOLD
+	focus.set_border_width_all(3)
+	focus.set_corner_radius_all(20)
+	_streak_button.add_theme_stylebox_override("focus",
+		StyleBoxEmpty.new() if UITheme.is_touch() else focus)
+	var row := HBoxContainer.new()
+	_streak_row = row
+	row.add_theme_constant_override("separation", 6)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_streak_button.add_child(row)
+	_streak_icon = TextureRect.new()
+	_streak_icon.name = "HomeStreakFlame"
+	_streak_icon.texture = UITheme.make_icon('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M35 6c3 12-5 17-3 26 4-4 8-10 8-16 9 8 13 18 11 28-2 10-10 15-19 15s-18-6-19-17c-1-10 5-18 12-24 0 5 2 8 5 10-1-9 2-16 5-22z" fill="#ff6b3d"/><path d="M33 27c2 7-2 11 0 16 3-2 5-5 5-9 4 4 6 9 4 14-1 5-5 8-10 8s-9-4-9-9c0-6 4-11 10-20z" fill="#ffd56d"/></svg>')
+	_streak_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_streak_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_streak_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_streak_icon)
+	_streak_label = ExpeditionMenuStyle.label("STREAK", 28, ExpeditionMenuStyle.INK)
+	_streak_label.name = "HomeStreakCount"
+	_streak_label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_streak_label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	_streak_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_streak_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_streak_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_streak_label)
+	UITheme.hook_sounds(_streak_button)
+	_streak_button.pressed.connect(_open_streak_popover)
+	parent.add_child(_streak_button)
+
+
+func _refresh_streak_badge() -> void:
+	if _streak_button == null or _streak_label == null:
+		return
+	var info := DailyTrail.play_streak_summary(SaveManager.data)
+	var current := int(info.get("current", 0))
+	var played_today := bool(info.get("played_today", false))
+	var reward_fish := int(info.get("today_reward_fish", 0))
+	if current > 0:
+		_streak_label.text = "DAY %d" % current
+	else:
+		_streak_label.text = "DAY 1 · +%d" % reward_fish if reward_fish > 0 else "STREAK"
+	_streak_icon.modulate = Color.WHITE if played_today or current > 0 else Color(0.75, 0.80, 0.86)
+	var status_line := "Today's streak bonus claimed!" if played_today else (
+		"Play 1 run today to earn +%d fish." % reward_fish if reward_fish > 0 else "Check device date.")
+	_streak_button.tooltip_text = "Play Streak: %d day%s (best %d). %s" % [
+		current, "" if current == 1 else "s", int(info.get("best", 0)), status_line]
+	_streak_button.accessibility_name = _streak_button.tooltip_text
+	_sync_streak_badge_size()
+
+
+func _sync_streak_badge_size() -> void:
+	if _streak_button == null or _streak_row == null:
+		return
+	var pill_h := _streak_pill_height if _streak_pill_height > 0.0 else _u(54.0)
+	var pad_x := pill_h * 0.24
+	var content_w := _streak_row.get_combined_minimum_size().x
+	_streak_button.custom_minimum_size = Vector2(ceilf(content_w + pad_x * 2.0), pill_h)
+
+
+func _open_streak_popover() -> void:
+	if is_instance_valid(_streak_popover):
+		_dismiss_streak_popover()
+		return
+	var info := DailyTrail.play_streak_summary(SaveManager.data)
+	var current := int(info.get("current", 0))
+	var best := int(info.get("best", 0))
+	var played_today := bool(info.get("played_today", false))
+	var reward_fish := int(info.get("today_reward_fish", 0))
+	var overlay := Control.new()
+	overlay.name = "HomeStreakPopover"
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(overlay)
+	_streak_popover = overlay
+	var scrim := ColorRect.new()
+	scrim.color = Color(0.03, 0.08, 0.14, 0.58)
+	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scrim.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
+			_dismiss_streak_popover())
+	overlay.add_child(scrim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(center)
+	var card := PanelContainer.new()
+	card.name = "HomeStreakPopoverCard"
+	card.custom_minimum_size.x = minf(_profile.safe_rect.size.x * 0.88, 560.0)
+	card.add_theme_stylebox_override("panel", ExpeditionMenuStyle.material_card(28, 24))
+	center.add_child(card)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 10)
+	card.add_child(stack)
+	var heading := ExpeditionMenuStyle.label(
+		"PLAY STREAK · DAY %d" % current if current > 0 else "DAILY PLAY STREAK", 34, ExpeditionMenuStyle.INK)
+	heading.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(heading)
+	var today_copy := "Today's run complete! Come back tomorrow to keep your streak alive." if played_today else (
+		"Finish 1 run today (Waddle Run or Daily Trail) for +%d fish!" % reward_fish if reward_fish > 0 else "Set a valid device date to track streaks.")
+	var body := ExpeditionMenuStyle.label(today_copy, 22, Color("126d9d"))
+	body.add_theme_font_override("font", UITheme.ui_font())
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(body)
+	var stats := ExpeditionMenuStyle.label(
+		"Current: %d day%s  ·  Best: %d day%s  ·  Days 1–7+: 25→150 fish" % [
+			current, "" if current == 1 else "s", best, "" if best == 1 else "s"],
+		19, ExpeditionMenuStyle.INK_MUTED)
+	stats.add_theme_font_override("font", UITheme.ui_font())
+	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(stats)
+	var next_m: Dictionary = info.get("next_milestone", {})
+	if not next_m.is_empty():
+		var m_copy := "Next Milestone (Day %d): +%d fish%s (%d day%s to go)" % [
+			int(next_m["day"]), int(next_m["fish"]),
+			"" if String(next_m.get("cosmetic_id", "")).is_empty() else " + " + String(next_m["label"]),
+			int(next_m["days_remaining"]), "" if int(next_m["days_remaining"]) == 1 else "s"]
+		var milestone := ExpeditionMenuStyle.label(m_copy, 20, Color("8a4b08"))
+		milestone.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+		milestone.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		milestone.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(milestone)
+	var close := ExpeditionMenuStyle.button("CLOSE", true, 26, 68)
+	close.name = "HomeStreakPopoverClose"
+	close.custom_minimum_size.x = 220
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.pressed.connect(_dismiss_streak_popover)
+	stack.add_child(close)
+	if not UITheme.is_touch():
+		close.grab_focus()
+
+
+func _dismiss_streak_popover() -> void:
+	if is_instance_valid(_streak_popover):
+		_streak_popover.queue_free()
+	_streak_popover = null
+	if is_instance_valid(_streak_button) and not UITheme.is_touch():
+		_streak_button.grab_focus()
 
 
 func _start_daily_trail() -> void:
@@ -1767,7 +1949,7 @@ func _refresh_target_card() -> void:
 	var previous_name := _target_name.text
 	_target_card.visible = not target.is_empty()
 	if target.is_empty():
-		_target_picture.texture = null
+		Target.bind_preview(_target_picture, {})
 		_target_preview_key = ""
 	else:
 		_target_name.text = String(target["name"]).to_upper()
@@ -1780,7 +1962,7 @@ func _refresh_target_card() -> void:
 		var preview_key := JSON.stringify(target["preview_look"])
 		if preview_key != _target_preview_key:
 			_target_preview_key = preview_key
-			_target_picture.texture = Target.preview_texture(target)
+			Target.bind_preview(_target_picture, target)
 	# A different saved item can need two heading lines while the card remains
 	# visible. Recompute its measured-height budget only when the name changes.
 	if _top_status != null and (was_visible != _target_card.visible

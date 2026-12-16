@@ -30,8 +30,7 @@ var _failures: int = 0
 func _ready() -> void:
 	_check_source_contract()
 	await _check_mode_select_builder()
-	# Asset loads run last. Earlier cache checks prove mode_select preloads own
-	# decode/upload rather than card construction doing synchronous first use.
+	# The asset checks run last so the builder covers the first card load.
 	_check_asset_contract()
 	_check_provenance_contract()
 	print("[course-posters-wave2] DONE: %d/%d checks passed" % [
@@ -48,10 +47,8 @@ func _check_source_contract() -> void:
 	for course_id: String in POSTERS:
 		var path := String((POSTERS[course_id] as Dictionary).path)
 		_check(path in source, "%s authored path registered" % course_id)
-		_check("\"%s\": preload(\"%s\")" % [course_id, path] in source,
-			"%s texture is a script preload" % course_id)
-	_check(not "ResourceLoader.load(authored_path)" in source,
-		"card build performs no synchronous texture load")
+	_check(not "preload(\"res://assets/art/ui/course_posters/" in source,
+		"course posters are absent from eager scene dependencies")
 	_check(not "const ART_ICEBERG" in source,
 		"Iceberg Bay procedural source removed")
 	_check(not "const ART_CINDER" in source,
@@ -69,8 +66,8 @@ func _check_mode_select_builder() -> void:
 		return
 	for course_id: String in POSTERS:
 		var path := String((POSTERS[course_id] as Dictionary).path)
-		_check(ResourceLoader.has_cached(path),
-			"%s texture cached with mode_select dependency load" % course_id)
+		_check(not ResourceLoader.has_cached(path),
+			"%s texture is deferred until a course card uses it" % course_id)
 	var builder := script.new() as Control
 	for course_id: String in POSTERS:
 		var host := Control.new()

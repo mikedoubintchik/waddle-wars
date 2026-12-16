@@ -1,5 +1,7 @@
 // Static host for the web export, backed by R2.
 import { handleFeedback } from './feedback.js';
+import { handleNewsletter } from './newsletter.js';
+import { runNewsletterDrip } from './newsletter_drip.js';
 import { handleAnalytics, purgeExpiredAnalytics } from './analytics.js';
 //
 // Why not Cloudflare Pages: Pages rejects any file over 25 MiB and the Godot
@@ -28,6 +30,16 @@ const CONTENT_TYPES = {
   avif: 'image/avif',
   svg: 'image/svg+xml',
 };
+const R2_KEY_MAX_BYTES = 1024;
+const keyEncoder = new TextEncoder();
+const APEX_ONLY_HTML_PATHS = new Set([
+  '/oauth-privacy.html',
+  '/leaderboard.html',
+  '/daily-trail.html',
+  '/native/privacy.html',
+  '/native/support.html',
+  '/native/delete-data.html',
+]);
 
 // Release directories bind public game bytes to a unique build identity. Their
 // assets may stay local across visits; the mutable entry document still selects
@@ -44,12 +56,32 @@ function cacheControl(key) {
   // The entry document names the versioned pack URL, so holding a stale copy
   // of it pins the whole build. It is 15 KB; never cache it.
   if (key === 'index.html') return 'no-store';
+  if (key === 'analytics.js') return 'public, max-age=300, stale-while-revalidate=3600';
   return 'public, max-age=0, must-revalidate';
 }
 
 function seoHeaders(headers, key) {
   if (key === 'index.html') headers.set('Link', '<https://play.waddlewars.io/>; rel="canonical"');
+  if (key === 'leaderboard.html') headers.set('Link', '<https://waddlewars.io/leaderboard.html>; rel="canonical"');
+  if (key === 'daily-trail.html') headers.set('Link', '<https://waddlewars.io/daily-trail.html>; rel="canonical"');
   if (/^releases\/[a-zA-Z0-9_-]+\/index\.html$/.test(key)) headers.set('X-Robots-Tag', 'noindex');
+}
+
+async function readStaticObject(bucket, operation, key, options) {
+  const started = Date.now();
+  try {
+    return await bucket.get(key, options);
+  } catch (error) {
+    const match = typeof error?.message === 'string' && /^R2 GET failed: \((\d{5})\)(?:\s|$)/.exec(error.message);
+    console.error('web: storage_read_failed', {
+      operation,
+      elapsed_ms: Math.max(0, Date.now() - started),
+      error_kind: match ? 'provider_error' : 'unclassified',
+      provider_code: match ? Number(match[1]) : null,
+    });
+    // Preserve Cloudflare's exception signal and original stack.
+    throw error;
+  }
 }
 
 // A release pack can exceed Wrangler's per-object upload limit. Immutable
@@ -57,7 +89,7 @@ function seoHeaders(headers, key) {
 // original PCK, with no extra client allocation or change to Godot's loader.
 async function splitPack(request, env, key) {
   if (!/^releases\/[a-zA-Z0-9_-]+\/index\.pck$/.test(key)) return null;
-  const manifest = await env.SITE.get(`${key}.parts.json`, { onlyIf: request.headers });
+  const manifest = await readStaticObject(env.SITE, 'pack_manifest', `${key}.parts.json`, { onlyIf: request.headers });
   if (manifest === null) return null;
   const headers = new Headers({
     'Content-Type': 'application/octet-stream',
@@ -83,6 +115,12 @@ async function splitPack(request, env, key) {
   headers.set('Content-Length', String(spec.bytes));
   if (request.method === 'HEAD') return new Response(null, { headers });
   let index = 0, reader = null, remaining = 0, cancelled = false, cancelReason;
+  let nextPartPromise = null;
+  const startNextPart = () => {
+    if (nextPartPromise === null && !cancelled && index < spec.parts.length) {
+      nextPartPromise = readStaticObject(env.SITE, 'pack_part', spec.parts[index].key);
+    }
+  };
   const body = new ReadableStream({
     async pull(controller) {
       try {
@@ -90,10 +128,13 @@ async function splitPack(request, env, key) {
           if (reader === null) {
             if (index === spec.parts.length) { controller.close(); return; }
             const part = spec.parts[index++];
-            const object = await env.SITE.get(part.key);
+            const pending = nextPartPromise || readStaticObject(env.SITE, 'pack_part', part.key);
+            nextPartPromise = null;
+            const object = await pending;
             if (cancelled) { if (object?.body) await object.body.cancel(cancelReason); return; }
             if (!object?.body || object.size !== part.bytes) throw new Error('Incomplete release pack');
             reader = object.body.getReader(); remaining = part.bytes;
+            startNextPart();
           }
           const next = await reader.read();
           if (cancelled) return;
@@ -108,12 +149,22 @@ async function splitPack(request, env, key) {
           return;
         }
       } catch (error) {
+        if (nextPartPromise) {
+          const inflight = nextPartPromise;
+          nextPartPromise = null;
+          inflight.then((obj) => obj?.body?.cancel?.()).catch(() => {});
+        }
         if (reader) await reader.cancel().catch(() => {});
         if (!cancelled) controller.error(error);
       }
     },
     async cancel(reason) {
       cancelled = true; cancelReason = reason;
+      if (nextPartPromise) {
+        const inflight = nextPartPromise;
+        nextPartPromise = null;
+        await inflight.then((obj) => obj?.body?.cancel?.(reason)).catch(() => {});
+      }
       if (reader) await reader.cancel(reason);
     },
   });
@@ -128,6 +179,11 @@ export default {
   async scheduled(event, env) {
     if (event.cron === "0 12 * * *") {
       await purgeExpiredAnalytics(env);
+      try {
+        await runNewsletterDrip(env);
+      } catch {
+        console.error('newsletter: drip_run_failed');
+      }
       return;
     }
     // One small probe every five minutes checks both delivery and the public
@@ -165,15 +221,45 @@ export default {
       }
     } catch { console.error('monitor: leaderboard_unavailable', { reason: 'fetch_failed' }); }
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === 'www.waddlewars.io') {
       url.hostname = 'waddlewars.io';
       return Response.redirect(url.toString(), 308);
     }
+    if (url.hostname === 'waddlewars.io' || url.hostname === 'play.waddlewars.io') {
+      if (url.pathname === '/leaderboard') {
+        return Response.redirect(`https://waddlewars.io/leaderboard.html${url.search}`, 308);
+      }
+      if (url.pathname === '/daily-trail') {
+        return Response.redirect(`https://waddlewars.io/daily-trail.html${url.search}`, 308);
+      }
+    }
+    if (url.hostname === 'waddlewars.io') {
+      if (url.pathname === '/oauth-home.html') {
+        return Response.redirect(`https://waddlewars.io/${url.search}`, 308);
+      }
+      if (url.pathname === '/index.html') {
+        return Response.redirect(`https://play.waddlewars.io/${url.search}`, 308);
+      }
+    } else if (url.hostname === 'play.waddlewars.io') {
+      if (url.pathname === '/index.html') {
+        return Response.redirect(`https://play.waddlewars.io/${url.search}`, 308);
+      }
+      if (url.pathname === '/oauth-home.html') {
+        return Response.redirect(`https://waddlewars.io/${url.search}`, 308);
+      }
+      if (APEX_ONLY_HTML_PATHS.has(url.pathname)) {
+        return Response.redirect(`https://waddlewars.io${url.pathname}${url.search}`, 308);
+      }
+    }
     if (url.pathname === '/api/feedback') {
       if (url.hostname !== 'waddlewars.io') return new Response('Not found', { status: 404 });
       return handleFeedback(request, env);
+    }
+    if (url.pathname.startsWith('/api/newsletter/')) {
+      if (url.hostname !== 'waddlewars.io') return new Response('Not found', { status: 404 });
+      return handleNewsletter(request, env);
     }
     if (url.pathname === '/api/analytics') {
       if (url.hostname !== 'waddlewars.io') return new Response('Not found', { status: 404 });
@@ -201,7 +287,12 @@ export default {
         });
       }
     }
-    let key = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
+    let key;
+    try {
+      key = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
+    } catch {
+      return new Response('Invalid path encoding', { status: 400 });
+    }
     // The new apex is a readable public home for visitors and OAuth review.
     // The game remains at play.waddlewars.io and the legacy hostname.
     if (key === '' && url.hostname === 'waddlewars.io') {
@@ -209,11 +300,24 @@ export default {
     } else if (key === '' || key.endsWith('/')) {
       key += 'index.html';
     }
+    if (keyEncoder.encode(key).byteLength > R2_KEY_MAX_BYTES) {
+      return new Response('Path too long', { status: 414 });
+    }
 
     // Answer the conditional request without a body when the client already
     // holds this exact object. This is what makes must-revalidate cheap: a
     // reload costs one small round trip instead of the whole WASM + pck.
-    const object = await env.SITE.get(key, {
+    const cachePolicy = cacheControl(key);
+    const cacheableEdge = (request.method === 'GET' || request.method === 'HEAD')
+      && cachePolicy.includes('immutable')
+      && !request.headers.has('Range')
+      && !request.headers.has('If-None-Match');
+    const edgeCache = cacheableEdge && typeof caches !== 'undefined' && caches?.default ? caches.default : null;
+    if (edgeCache) {
+      const cached = await edgeCache.match(request);
+      if (cached) return cached;
+    }
+    const object = await readStaticObject(env.SITE, 'asset', key, {
       onlyIf: request.headers,
     });
     if (object === null) {
@@ -224,7 +328,7 @@ export default {
     const ext0 = key.split('.').pop().toLowerCase();
     if (!('body' in object) || object.body === undefined) {
       const notModified = new Headers();
-      notModified.set('Cache-Control', cacheControl(key));
+      notModified.set('Cache-Control', cachePolicy);
       notModified.set('Cross-Origin-Opener-Policy', 'same-origin');
       notModified.set('Cross-Origin-Embedder-Policy', 'require-corp');
       notModified.set('Cross-Origin-Resource-Policy', 'cross-origin');
@@ -236,12 +340,20 @@ export default {
     const ext = ext0;
     const headers = new Headers();
     headers.set('Content-Type', CONTENT_TYPES[ext] || 'application/octet-stream');
-    headers.set('Cache-Control', cacheControl(key));
+    headers.set('Cache-Control', cachePolicy);
     headers.set('Cross-Origin-Opener-Policy', 'same-origin');
     headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
     headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
     seoHeaders(headers, key);
     headers.set('etag', object.httpEtag);
-    return new Response(object.body, { headers });
+    if (typeof object.size === 'number' && Number.isSafeInteger(object.size) && object.size >= 0) {
+      headers.set('Content-Length', String(object.size));
+    }
+    const response = new Response(object.body, { headers });
+    if (edgeCache && request.method === 'GET' && typeof object.size === 'number' && object.size <= 50 * 1024 * 1024) {
+      const putPromise = edgeCache.put(request, response.clone()).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(putPromise);
+    }
+    return response;
   },
 };

@@ -17,6 +17,7 @@ func _ready() -> void:
 		for fps: float in [30.0, 60.0, 120.0]:
 			for speed: float in [RunnerConfig.START_SPEED, RunnerConfig.MAX_SPEED]:
 				await _check_motion(size, fps, speed)
+	await _check_portrait_lane_framing()
 	print("[camera-motion] %d/%d passed%s" % [passed, passed + failed,
 		" (baseline diagnostic only)" if diagnostic else ""])
 	get_tree().quit(1 if failed else 0)
@@ -100,6 +101,42 @@ func _check_motion(size: Vector2i, fps: float, speed: float) -> void:
 	if not diagnostic:
 		_check(absf(game.camera.position.z - game.player.position.z - initial_offset) < 0.003,
 			"retry/snap resets forward reference " + label)
+	viewport.queue_free()
+	await get_tree().process_frame
+
+
+func _check_portrait_lane_framing() -> void:
+	var size := Vector2i(480, 854)
+	var viewport := SubViewport.new()
+	viewport.size = size
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(viewport)
+	var game := Fixture.new()
+	viewport.add_child(game)
+	game._intro_t = 0.0
+	game._layout = LayoutProfile.for_view_size(Vector2(size))
+	game.player = RunnerPlayer.new()
+	game.add_child(game.player)
+	game.player.setup({"species": "emperor"})
+	game.camera = Camera3D.new()
+	game.add_child(game.camera)
+	game.camera.make_current()
+	game._camera_hero_height = RunnerCameraComposition.authored_height(game.player._visual)
+	game._place_camera(0.0, true)
+	for fps: float in [30.0, 60.0, 120.0]:
+		game.player.position = Vector3.ZERO
+		game.player.lane = 1
+		game.player._lane_t = 1.0
+		game._place_camera(0.0, true)
+		game.player.move_lane(1)
+		var furthest_fraction := 0.0
+		for frame: int in int(fps * RunnerConfig.LANE_CHANGE_TIME) + 2:
+			game.player.tick(1.0 / fps, RunnerConfig.START_SPEED)
+			game._place_camera(1.0 / fps, false)
+			var point := game.camera.unproject_position(game.player.global_position + Vector3.UP * 0.5)
+			furthest_fraction = maxf(furthest_fraction, point.x / size.x)
+		_check(furthest_fraction <= 0.78,
+			"portrait %.0ffps lane change keeps body away from screen edge (%.3f)" % [fps, furthest_fraction])
 	viewport.queue_free()
 	await get_tree().process_frame
 

@@ -1,20 +1,42 @@
 import datetime as dt
 import gzip
 import hashlib
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 import collect_live as c
 
 class CoverageTests(unittest.TestCase):
+    def test_expired_cloudflare_oauth_is_refreshed_before_use(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            config=root/'Library/Preferences/.wrangler/config/default.toml'
+            config.parent.mkdir(parents=True)
+            config.write_text('oauth_token = "expired"\nexpiration_time = "2020-01-01T00:00:00Z"\n')
+
+            def refresh(*args, **kwargs):
+                config.write_text('oauth_token = "renewed"\nexpiration_time = "2099-01-01T00:00:00Z"\n')
+                return subprocess.CompletedProcess(args[0], 0)
+
+            with patch.dict(c.os.environ, {'CLOUDFLARE_API_TOKEN': ''}), \
+                    patch.object(c.Path, 'home', return_value=root), \
+                    patch('subprocess.run', side_effect=refresh) as command:
+                self.assertEqual(c.cloudflare_token(), 'renewed')
+            command.assert_called_once()
+
     def test_incomplete_and_invalid_windows_rejected(self):
         today=dt.datetime.now(dt.timezone.utc).date()
         for start,end in [(today,today),(today,today+dt.timedelta(days=1)),(today-dt.timedelta(days=32),today)]:
             with self.assertRaises(ValueError): c.collect(start,end)
 
     def test_failure_isolated_from_other_sources(self):
-        with patch.object(c,'audience_snapshot',return_value={'platforms':{}}), patch.object(c,'website',side_effect=RuntimeError('HTTP 403')), patch.object(c,'gameplay',return_value={'rows':[]}),patch.object(c,'android',return_value={'rows':[]}),patch.object(c,'android_store',return_value={'files':[]}),patch.object(c,'apple',return_value={'rows':[]}):
+        with patch.object(c,'audience_snapshot',return_value={'platforms':{}}), patch.object(c,'website_traffic_24h',return_value={'marketing_edge_visits':0}),patch.object(c,'website_actions_24h',return_value={'tracked_site_visits':0}),patch.object(c,'website_to_game_24h',return_value={'tokenized_browser_clicks':0}),patch.object(c,'website',side_effect=RuntimeError('HTTP 403')), patch.object(c,'gameplay',return_value={'rows':[]}),patch.object(c,'android',return_value={'rows':[]}),patch.object(c,'android_store',return_value={'files':[]}),patch.object(c,'apple',return_value={'rows':[]}):
             result=c.collect(dt.date(2026,10,25),dt.date(2026,10,26))
         self.assertEqual(result['sources']['website']['status'],'unavailable')
+        self.assertEqual(result['sources']['website_to_game_24h']['status'],'accessible')
         self.assertEqual(result['sources']['android_vitals']['status'],'accessible')
 
     def test_stale_google_data_is_not_queried_or_zero_filled(self):
@@ -37,11 +59,116 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result['status'],'unavailable')
         self.assertEqual(result['unavailable_dates'][0]['date'],'2026-10-25')
 
-    def test_one_unavailable_website_date_preserves_other_days(self):
-        with patch.object(c,'website_day',side_effect=[RuntimeError('expired range'),{'rows':[{'day':'2026-10-26'}]}]):
-            result=c.website(dt.date(2026,10,25),dt.date(2026,10,27))
+    def test_graphql_rate_budget_is_named_without_exposing_provider_body(self):
+        reply={'errors':[{'message':'Query exceeded rate limit budget'}]}
+        with patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',return_value=reply):
+            with self.assertRaisesRegex(RuntimeError,'Cloudflare GraphQL rate limit'):
+                c.website_day(dt.date(2026,11,8),dt.date(2026,11,9))
+
+    def test_one_unavailable_website_chunk_preserves_other_days(self):
+        with patch.object(c,'website_day',side_effect=[{'rows':[{'day':'2026-10-27'}]},RuntimeError('expired range')]):
+            result=c.website(dt.date(2026,10,20),dt.date(2026,10,28))
         self.assertEqual(result['status'],'partial')
-        self.assertEqual(result['rows'],[{'day':'2026-10-26'}])
+        self.assertEqual(result['rows'],[{'day':'2026-10-27'}])
+
+    def test_website_prioritizes_latest_day_and_stops_at_rate_limit(self):
+        calls=[]
+        def source(start, end):
+            calls.append((str(start),str(end)))
+            if start==dt.date(2026,11,2):
+                return {'rows':[{'dimensions':{'date':'2026-11-08'},'sum':{'visits':3}}]}
+            raise RuntimeError('Cloudflare GraphQL rate limit')
+        with patch.object(c,'website_day',side_effect=source):
+            result=c.website(dt.date(2026,11,1),dt.date(2026,11,9))
+        self.assertEqual(calls,[('2026-11-02','2026-11-09'),('2026-11-01','2026-11-02')])
+        self.assertEqual(result['status'],'partial')
+        self.assertEqual([x['date'] for x in result['unavailable_dates']],['2026-11-01'])
+        self.assertEqual(len(result['rows']),1)
+
+    def test_website_queries_seven_dates_in_one_bounded_request(self):
+        start=dt.date(2026,11,2)
+        end=dt.date(2026,11,9)
+        with patch.object(c,'website_day',return_value={'rows':[]}) as request:
+            result=c.website(start,end)
+        request.assert_called_once_with(start,end)
+        self.assertEqual(result['status'],'accessible')
+
+    def test_website_query_has_bounded_row_limit(self):
+        reply={'data':{'viewer':{'zones':[{'httpRequestsAdaptiveGroups':[]}]}}}
+        with patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',return_value=reply) as request:
+            c.website_day(dt.date(2026,11,2),dt.date(2026,11,9))
+        self.assertIn('limit:100',request.call_args.args[2]['query'])
+
+    def test_website_traffic_uses_rolling_window_and_separates_hosts(self):
+        end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
+        rows=[{'dimensions':{'date':'2026-11-09','clientRequestHTTPHost':'waddlewars.io'},'sum':{'visits':5}},
+              {'dimensions':{'date':'2026-11-09','clientRequestHTTPHost':'www.waddlewars.io'},'sum':{'visits':1}},
+              {'dimensions':{'date':'2026-11-09','clientRequestHTTPHost':'play.waddlewars.io'},'sum':{'visits':2}}]
+        reply={'data':{'viewer':{'zones':[{'httpRequestsAdaptiveGroups':rows}]}}}
+        with patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',return_value=reply) as request:
+            result=c.website_traffic_24h(end)
+        self.assertEqual(result['marketing_edge_visits'],6)
+        self.assertEqual(result['play_edge_visits'],2)
+        self.assertIn('2026-11-08T17:00:00.000Z',request.call_args.args[2]['query'])
+
+    def test_website_actions_exclude_known_operator_and_label_click_intent(self):
+        end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as directory:
+            qa=Path(directory)/'identities.json'
+            qa.write_text('{"website":"known-test-device"}')
+            reply={'success':True,'result':[{'success':True,'results':[
+                {'tracked_site_visits':2,'visit_sessions':2,'clicked_visit_sessions':1,
+                 'app_store_clicks':1,'google_play_clicks':0,'play_browser_clicks':0}]}]}
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',return_value=reply) as request:
+                result=c.website_actions_24h(end)
+        self.assertEqual(result['tracked_site_visits'],2)
+        self.assertEqual(result['outbound_clicks'],{'app_store':1,'google_play':0,'play_browser':0})
+        self.assertEqual(result['clicked_visit_sessions'],1)
+        self.assertEqual(result['cta_click_through_rate'],0.5)
+        self.assertTrue(result['known_operator_excluded'])
+        self.assertIn('known-test-device',request.call_args.args[2]['params'])
+        self.assertNotIn('known-test-device',str(result))
+        self.assertIn('intent',result['definition'])
+
+    def test_website_game_join_requires_order_expiry_same_session_and_non_operator(self):
+        end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
+        db=sqlite3.connect(':memory:')
+        db.row_factory=sqlite3.Row
+        db.execute('''CREATE TABLE analytics_events (
+            referral_id TEXT, received_at TEXT, surface TEXT, event TEXT,
+            destination TEXT, environment TEXT, install_id TEXT, session_id TEXT,
+            source TEXT, medium TEXT, campaign TEXT)''')
+        def add(ref,clock,surface,event,install,session,destination=None):
+            db.execute('INSERT INTO analytics_events VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                (ref,'2026-11-09T'+clock+'.000Z',surface,event,destination,'production',
+                 install,session,'reddit','social',None))
+        for ref in 'abcegh':
+            add(ref,'16:00:00','website','cta_click','site_real','site_'+ref,'play_browser')
+        add('a','16:05:00','web_app','session_start','game_real','game_a')
+        add('a','16:10:00','web_app','run_start','game_real','game_a')
+        add('b','16:31:00','web_app','session_start','game_real','game_b')
+        add('c','15:59:00','web_app','session_start','game_real','game_c')
+        add('e','16:05:00','web_app','session_start','game_qa','game_e')
+        add('g','16:05:00','web_app','session_start','game_real','game_g')
+        add('g','16:10:00','web_app','run_start','game_real','different_session')
+        add('h','16:05:00','web_app','session_start','game_real','game_h')
+        add('h','16:10:00','web_app','run_start','other_install','game_h')
+        add('operator','16:00:00','website','cta_click','site_qa','site_qa','play_browser')
+        add('store','16:00:00','website','cta_click','site_real','site_store','app_store')
+        def query(_url,_token,payload):
+            rows=[dict(row) for row in db.execute(payload['sql'],payload['params'])]
+            return {'success':True,'result':[{'success':True,'results':rows}]}
+        with tempfile.TemporaryDirectory() as directory:
+            qa=Path(directory)/'identities.json'
+            qa.write_text('{"website":"site_qa","web_app":"game_qa"}')
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',side_effect=query):
+                result=c.website_to_game_24h(end)
+        self.assertEqual(result['tokenized_browser_clicks'],6)
+        self.assertEqual(result['matched_game_starts'],3)
+        self.assertEqual(result['matched_first_runs'],1)
+        self.assertEqual(result['click_to_game_start_rate'],0.5)
+        self.assertEqual(result['click_to_first_run_rate'],1/6)
+        self.assertTrue(result['known_operator_excluded'])
 
     def test_utf16_and_gzipped_tsv_reports(self):
         self.assertEqual(c.report_rows('Date,Count\n2026-10-25,3\n'.encode('utf-16'))[0]['Count'],'3')
@@ -72,6 +199,67 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(result['reports']['App Store Downloads']['2026-10-25']['rows']),2)
         download.assert_called_with('https://example.com/report')
 
+    def test_apple_standard_aliases_and_corrected_campaign_downloads_are_separate(self):
+        start, end = dt.date(2026,11,20), dt.date(2026,11,21)
+        catalog = ['App Store Downloads', 'App Downloads Standard', 'App Sessions Standard',
+                   'App Store Discovery and Engagement Standard', 'App Downloads Detailed']
+        def pages(url, token):
+            if '/apps/' in url:
+                return [{'id':'request', 'attributes':{'accessType':'ONGOING'}}]
+            if '/analyticsReportRequests/' in url:
+                return [{'id':name, 'attributes':{'name':name}} for name in catalog]
+            raise AssertionError(url)
+        def partitions(base, report_id, token, start, end):
+            if report_id == 'App Store Downloads':
+                raise AssertionError('An alias would duplicate the current standard report')
+            rows = [{'Counts':'10'}] if report_id != 'App Downloads Detailed' else [
+                {'Campaign':c.NATIVE_CAMPAIGN, 'Counts':'3', 'Download Type':'First-time download', 'Source Info':'private-referrer'},
+                {'Campaign':'another campaign', 'Counts':'9'}]
+            return {'2026-11-20':{'processing_date':'2026-11-21','rows':rows}}, '2026-11-21'
+        with patch.object(c,'signed_token',return_value='test'),patch.object(c,'apple_pages',side_effect=pages),patch.object(c,'apple_daily_partitions',side_effect=partitions):
+            result = c.apple(start,end)
+        self.assertEqual(set(result['reports']),{'App Store Downloads','App Sessions','App Store Discovery and Engagement'})
+        self.assertEqual(result['reports']['App Store Downloads']['2026-11-20']['rows'],[{'Counts':'10'}])
+        supplement = result['native_campaign']['reports']
+        matched = supplement['App Downloads Detailed']['days']['2026-11-20']
+        self.assertEqual(matched['processing_date'],'2026-11-21')
+        self.assertEqual(matched['rows'],[{'Campaign':c.NATIVE_CAMPAIGN,'Counts':'3','Download Type':'First-time download'}])
+        self.assertEqual(supplement['App Store Discovery and Engagement Detailed']['coverage'],'report_unavailable')
+        self.assertEqual(result['native_campaign']['conversions'], {
+            'metric':'first_time_downloads', 'coverage':'reported_rows', 'daily':{'2026-11-20':3}, 'reported_count':3,
+            'latest_reported_date':'2026-11-20', 'latest_source_date':'2026-11-20', 'latest_processing_date':'2026-11-21'})
+
+    def test_apple_campaign_conversions_use_latest_disclosed_first_time_counts_only(self):
+        start, end = dt.date(2026,11,19), dt.date(2026,11,22)
+        def row(day, kind, count, campaign=c.NATIVE_CAMPAIGN):
+            return {'Date':day, 'App Apple Identifier':c.APPLE_APP, 'Campaign':campaign, 'Download Type':kind, 'Counts':count}
+        initial = [row('2026-11-19','First-time Download','7')]
+        corrected = [
+            row('2026-11-19','First-time Download','2'), row('2026-11-19','Redownload','30'),
+            row('2026-11-20','First-time Download','0'), row('2026-11-20','First-time Download','1','other'),
+            row('2026-11-21','Manual update','9')]
+        partitions = c.latest_apple_dates([('2026-11-21',initial),('2026-11-22',corrected)],start,end)
+        req = {'id':'r','attributes':{'accessType':'ONGOING'}}
+        catalog = [{'id':'downloads','attributes':{'name':'App Downloads Detailed'}}]
+        with patch.object(c,'signed_token',return_value='test'), patch.object(c,'apple_pages',side_effect=[[req],catalog]), patch.object(c,'apple_daily_partitions',return_value=(partitions,'2026-11-22')):
+            conversions = c.apple(start,end)['native_campaign']['conversions']
+        self.assertEqual(conversions['daily'],{'2026-11-19':2,'2026-11-20':0})
+        self.assertEqual(conversions['reported_count'],2)
+        self.assertEqual(conversions['latest_source_date'],'2026-11-21')
+        self.assertEqual(conversions['latest_reported_date'],'2026-11-20')
+        self.assertEqual(conversions['latest_processing_date'],'2026-11-22')
+
+    def test_apple_failed_detailed_download_preserves_standard_report(self):
+        req = {'id':'r','attributes':{'accessType':'ONGOING'}}
+        reports = [{'id':name,'attributes':{'name':name}} for name in ('App Downloads Standard','App Downloads Detailed')]
+        standard = {'2026-11-20':{'processing_date':'2026-11-21','rows':[{'Counts':'4'}]}}
+        with patch.object(c,'signed_token',return_value='test'),patch.object(c,'apple_pages',side_effect=[[req],reports]),patch.object(c,'apple_daily_partitions',side_effect=[(standard,'2026-11-21'),RuntimeError('HTTP 403')]):
+            result = c.apple(dt.date(2026,11,20),dt.date(2026,11,21))
+        self.assertEqual(result['reports']['App Store Downloads'],standard)
+        self.assertEqual(result['native_campaign']['reports']['App Downloads Detailed'],{'coverage':'unavailable','error':'HTTP 403'})
+        self.assertEqual(result['native_campaign']['conversions']['coverage'],'unavailable')
+        self.assertIsNone(result['native_campaign']['conversions']['reported_count'])
+
     def test_google_install_overview_filters_dates_and_package(self):
         name=f'stats/installs/installs_{c.APP}_202610_overview.csv'
         data=f'Date,Package name,Daily Device Installs\n2026-10-25,{c.APP},1\n2026-10-27,{c.APP},2\n'.encode('utf-16')
@@ -87,5 +275,51 @@ class CoverageTests(unittest.TestCase):
         with patch.object(c,'signed_token',return_value='test'),patch.object(c,'request',return_value={'items':[{'name':name}]}),patch.object(c,'download',return_value=data):
             with self.assertRaisesRegex(RuntimeError,'Unexpected package'):
                 c.android_store(dt.date(2026,10,25),dt.date(2026,10,27))
+
+    def test_google_campaign_is_filtered_and_excluded_from_country_totals(self):
+        def read(base,token,name,start,end):
+            if 'traffic_source' not in name:
+                return {'name':name,'rows':[{'Counts':'20'}]}
+            return {'name':name,'latest_date':'2026-11-18','rows':[
+                {'Date':'2026-11-18','UTM source':source,'UTM campaign':campaign,'Store listing acquisitions':count}
+                for source,campaign,count in [('chatgpt',c.NATIVE_CAMPAIGN,'2'),('Other',c.NATIVE_CAMPAIGN,'4'),('chatgpt','different','8')]]}
+        with patch.object(c,'signed_token',return_value='test'),patch.object(c,'google_store_file',side_effect=read):
+            result = c.android_store(dt.date(2026,11,18),dt.date(2026,11,21))
+        self.assertEqual(len(result['files']),2)
+        report = result['native_campaign']['files'][0]
+        self.assertEqual(result['native_campaign']['coverage'],'reported_campaign_rows')
+        self.assertEqual(report['latest_date'],'2026-11-18')
+        self.assertEqual([r['Store listing acquisitions'] for r in report['rows']],['2'])
+        self.assertEqual(result['native_campaign']['conversions'], {
+            'metric':'store_listing_acquisitions','coverage':'reported_rows','daily':{'2026-11-18':2},'reported_count':2,
+            'latest_reported_date':'2026-11-18','latest_source_date':'2026-11-18','latest_processing_date':None})
+
+    def test_google_campaign_preserves_readable_months_when_another_is_denied(self):
+        def read(base,token,name,start,end):
+            if '202611_traffic_source' in name:
+                raise RuntimeError('HTTP 403')
+            return {'name':name,'latest_date':None,'rows':[]}
+        with patch.object(c,'signed_token',return_value='test'),patch.object(c,'google_store_file',side_effect=read):
+            result = c.android_store(dt.date(2026,10,31),dt.date(2026,11,2))
+        self.assertEqual(len(result['files']),4)
+        campaign = result['native_campaign']
+        self.assertEqual(campaign['errors'],{'202611':'HTTP 403'})
+        self.assertEqual(campaign['coverage'],'partial')
+        self.assertEqual(len(campaign['files']),1)
+        self.assertEqual(campaign['conversions']['coverage'],'partial')
+        self.assertIsNone(campaign['conversions']['reported_count'])
+
+    def test_disclosed_conversion_zero_and_unknown_are_distinct(self):
+        cases = [
+            ([], 'no_reportable_rows', {}, None),
+            ([('2026-11-20','0')], 'reported_rows', {'2026-11-20':0}, 0),
+            ([('2026-11-19','3'),('2026-11-20','2'),('2026-11-20',None)], 'partial', {'2026-11-19':3}, None),
+        ]
+        for observations, coverage, daily, total in cases:
+            with self.subTest(observations=observations):
+                counts = c.campaign_conversion_counts('store_listing_acquisitions',observations,'reported_campaign_rows','2026-11-20')
+                self.assertEqual(counts['coverage'],coverage)
+                self.assertEqual(counts['daily'],daily)
+                self.assertEqual(counts['reported_count'],total)
 
 if __name__=='__main__': unittest.main()

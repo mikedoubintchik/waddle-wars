@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "built_at": "2026-12-16T21:33:41.319180+00:00",
+  "batch_current": "/Users/ninja/Fun/waddle-wars/build/sdk-release126-20261216",
+  "android_waddle_platform": {
+    "schema": 1,
+    "built_at": "2026-12-16T21:33:07.726637+00:00",
+    "source_hashes": {
+      "native/android/WaddlePlatform/build.gradle.kts": "11ee7d43c5cc67e892353e5a4f359685c19efbf45d0bf0a2dda20172aab69e50",
+      "native/android/WaddlePlatform/gradle.properties": "9f6b6e3789e842d6fa57cd364d5e407a19a41bef42224e33192770f6ace3f368",
+      "native/android/WaddlePlatform/settings.gradle.kts": "4472337bc133446c1361b7c21dac12ca4a1da80d02f65406c5d8b2a24c02283b",
+      "native/android/WaddlePlatform/src/main/AndroidManifest.xml": "296e765b360684808cbf3d20a70eb03451117af659c6d756c32675df912b29cb",
+      "native/android/WaddlePlatform/src/main/java/com/blubberandbyte/waddlewars/platform/StreakReminderReceiver.kt": "25a54c8589682bba1f94a9b0a075469b08bf0085ae70b113b4916949e54fe954",
+      "native/android/WaddlePlatform/src/main/java/com/blubberandbyte/waddlewars/platform/StreakReminderScheduler.kt": "d038102b8efcbf66af97c39d8258acdfe243c65b4626aadb4c2e900317a039c8",
+      "native/android/WaddlePlatform/src/main/java/com/blubberandbyte/waddlewars/platform/WaddlePlatform.kt": "877c8bf52518cae473b797c03f97b5d725bc51e96e5df5b1df57e4cdedc756a6"
+    },
+    "artifacts": {
+      "debug": {
+        "path": "/Users/ninja/Fun/waddle-wars/addons/WaddlePlatform/bin/debug/WaddlePlatform-debug.aar",
+        "sha256": "2f366e7ca45a455fa57bd5c759210beb5d5debd9dc587b1ab60392e564cd15e4",
+        "bytes": 14115
+      },
+      "release": {
+        "path": "/Users/ninja/Fun/waddle-wars/addons/WaddlePlatform/bin/release/WaddlePlatform-release.aar",
+        "sha256": "b77e6fc9daba5f5788eb6f66064d6c6e4f801f892cec02e09b53f84ac08bb443",
+        "bytes": 13486
+      }
+    },
+    "manifest_assertions": {
+      "required_permissions": [
+        "POST_NOTIFICATIONS",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "forbidden_permissions": [
+        "SCHEDULE_EXACT_ALARM",
+        "USE_EXACT_ALARM"
+      ],
+      "verified": true
+    },
+    "verified_classes": [
+      "com/blubberandbyte/waddlewars/platform/StreakReminderReceiver.class",
+      "com/blubberandbyte/waddlewars/platform/StreakReminderScheduler.class",
+      "com/blubberandbyte/waddlewars/platform/WaddlePlatform.class"
+    ]
+  },
+  "ios_waddle_storekit": {
+    "install_dir": "/Users/ninja/Fun/waddle-wars/ios/plugins/WaddleStoreKit",
+    "verified_symbols": [
+      "init_waddle_storekit",
+      "deinit_waddle_storekit",
+      "share_text",
+      "notifications_available",
+      "notification_permission_status",
+      "request_notification_permission",
+      "schedule_streak_reminder",
+      "cancel_streak_reminder"
+    ],
+    "waddle_build_receipt": {
+      "state": "compiled_unverified",
+      "plugin": "WaddleStoreKit",
+      "version": "1.2.0",
+      "godot_source_commit": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+      "ios_sdk": "27.2",
+      "platform": "ios",
+      "architecture": "arm64",
+      "entrypoint_linkage": "cplusplus",
+      "variant": "device",
+      "sdk_name": "iphoneos",
+      "target_triple": "arm64-apple-ios15.0",
+      "engine_cpp_defines": {
+        "debug": [
+          "IOS_ENABLED",
+          "APPLE_EMBEDDED_ENABLED",
+          "UNIX_ENABLED",
+          "COREAUDIO_ENABLED",
+          "THREADS_ENABLED",
+          "NDEBUG",
+          "DEBUG_ENABLED"
+        ],
+        "release": [
+          "IOS_ENABLED",
+          "APPLE_EMBEDDED_ENABLED",
+          "UNIX_ENABLED",
+          "COREAUDIO_ENABLED",
+          "THREADS_ENABLED",
+          "NDEBUG"
+        ]
+      },
+      "source_hashes": {
+        "WWStoreKitBridge.swift": "bcfc0e40a1a1792099c243935cea992d083ef52c9b5c0a91a709e476e3a196f6",
+        "WWAuthenticationBridge.swift": "d6cc39a4488bb66022832f765847abeca1bbd3dcccfd57ffcc1b289003f78b86",
+        "WWAuthenticationPolicy.swift": "7243d5c29386676e426bf1db96dddb4f8f081e11700ada682fea54694d8571b0",
+        "WWMeasurementDialog.swift": "2f1bf7d4f3b3135596bf7453cbf76f75674c67abf62e4f9be0f39c3e31d1ee65",
+        "waddle_storekit.mm": "fa46998adc43fe94a3e209e7cf3fc2e73d34ea63608c9d0048e2fd6ed155c75c",
+        "waddle_storekit.h": "9599d17e94a24d1a6b8d16470f403a2a188b42af6d838629f9df4a6330bcde01",
+        "WaddleStoreKit.gdip": "52865d58b2bea8e817bff845c2f9baafe7a3c852e8989f9fe5f0c7e7100a4ac0"
+      },
+      "artifacts": {
+        "WaddleStoreKit.debug.a": "44b29da095e4a06d6ded50369205c389555a0c3e1daf99042843cfa8e347e71c",
+        "WaddleStoreKit.gdip": "52865d58b2bea8e817bff845c2f9baafe7a3c852e8989f9fe5f0c7e7100a4ac0",
+        "WaddleStoreKit.release.a": "b963de588113aca255d125cd405dcce890309e5a8eb5ffe2c7d34bfc842cb2e7"
+      },
+      "device_billing_passed": false,
+      "device_authentication_passed": false,
+      "store_ready": false
+    }
+  }
+}

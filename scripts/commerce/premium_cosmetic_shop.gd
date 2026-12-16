@@ -719,8 +719,8 @@ func _bundle_character(id: String, portrait_crop: bool = false) -> Texture2D:
 		"aurora_celebration": "body_classic__hat_crown__none__scarf_rainbow",
 	}
 	var key := String(outfits.get(id, ""))
-	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/wardrobe/outfits_v1.json"))
-	var entry: Dictionary = manifest.get("entries", {}).get(key, {}) if manifest is Dictionary else {}
+	var entries: Dictionary = preload("res://scripts/ui/wardrobe_outfit_library.gd").shared_entries()
+	var entry: Dictionary = entries.get(key, {})
 	var path := String(entry.get("runtime", ""))
 	if path.is_empty() or not ResourceLoader.exists(path):
 		return ExpeditionMenuStyle._material_texture(_bundle_art(id))

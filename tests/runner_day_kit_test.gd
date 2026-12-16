@@ -208,9 +208,12 @@ func _ready() -> void:
 	_check("kit_count", int(status.get("loaded", -1)) == EXPECTED_IDS.size(), str(status))
 	var used := _authored_ids(visual_track)
 	var expected_used := EXPECTED_IDS.duplicate()
-	# Current reference course uses shared timber/ice meshes for these verbs;
+	# Current reference course uses shared expedition/pickup meshes for these verbs;
 	# their imported review models remain validated above but are not drawn.
-	for replaced: String in ["runner_day_ramp_v1", "runner_day_barrier_v1", "runner_day_snowcat_v1"]:
+	for replaced: String in [
+		"runner_day_ramp_v1", "runner_day_barrier_v1", "runner_day_snowcat_v1",
+		"runner_day_gantry_v1", "runner_day_iceberg_cluster_v1",
+	]:
 		expected_used.erase(replaced)
 	_check("review_kit_roles_except_reference_replaced_obstacles_instanced",
 			used == expected_used, str(used))
@@ -222,11 +225,13 @@ func _ready() -> void:
 				and (value as GeometryInstance3D).material_override == surface
 	_check("authored_tunnel_reuses_day_surface_signature", tunnel_surface_only,
 			"tunnels=%d" % authored_tunnels.size())
-	var authored_icebergs := _multimesh_instance_count(
-			visual_track, "AuthoredIcebergClusters")
+	var sea_large_count := _multimesh_instance_count(
+			visual_track, "ReferenceSeaIce_sea_large")
+	var sea_small_count := _multimesh_instance_count(
+			visual_track, "ReferenceSeaIce_sea_small")
 	_check("icebergs_are_skyline_beats_not_wallpaper",
-			authored_icebergs >= 3 and authored_icebergs <= 5,
-			"instances=%d" % authored_icebergs)
+			sea_large_count >= 3 and sea_large_count <= 5 and sea_small_count == sea_large_count,
+			"large=%d small=%d" % [sea_large_count, sea_small_count])
 	var authored_landmarks := 0
 	for value: Node in visual_track.find_children("*", "MultiMeshInstance3D", true, false):
 		if String(value.get_meta("authored_asset_id", "")) in LANDMARK_IDS:
@@ -243,6 +248,17 @@ func _ready() -> void:
 	var authored_obstacle_shadows_off := true
 	var ice_ramps := 0
 	var ice_ramps_face_forward := true
+	for value: Node in visual_track.find_children("*", "MultiMeshInstance3D", true, false):
+		var mmi := value as MultiMeshInstance3D
+		if bool(value.get_meta("ice_ramp", false)):
+			for idx: int in mmi.multimesh.instance_count:
+				ice_ramps += 1
+				ice_ramps_face_forward = ice_ramps_face_forward \
+					and absf(mmi.multimesh.get_instance_transform(idx).basis.get_euler().y) < 0.001
+		if value.name.begins_with("Obstacle"):
+			authored_obstacles += mmi.multimesh.instance_count
+			authored_obstacle_shadows_off = authored_obstacle_shadows_off \
+				and mmi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for value: Node in visual_track.find_children("*", "MeshInstance3D", true, false):
 		if bool(value.get_meta("ice_ramp", false)):
 			ice_ramps += 1
@@ -258,7 +274,8 @@ func _ready() -> void:
 				(value as GeometryInstance3D).cast_shadow \
 				== GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	_check("authored_obstacles_use_pooled_contact_not_cast_shadows",
-			authored_obstacles > 0 and authored_obstacle_shadows_off,
+			authored_obstacles > 0 and authored_obstacle_shadows_off
+			and _multimesh_instance_count(visual_track, "Contact") > 0,
 			"obstacles=%d shadows_off=%s" % [
 				authored_obstacles, authored_obstacle_shadows_off])
 	_check("ice_ramps_face_launch_direction",
@@ -280,12 +297,22 @@ func _ready() -> void:
 			"ice_skins=%d expected=%d" % [ice_skins.size(), RunnerTrack.GOLDEN_SLICE_CHUNKS])
 	_check("ice_skin_covers_square_deck_repairs_without_hiding_marks",
 		ice_skin_covers_patches, "height must stay between authored patches and deck marks")
+	var obstacle_hazards := 0
+	var bar_hazards := 0
+	for value: Node in visual_track.find_children("*", "Area3D", true, false):
+		var kind_name := String(value.get_meta("kind", ""))
+		if kind_name in ["block", "low", "ramp", "bar"]:
+			obstacle_hazards += 1
+			if kind_name == "bar":
+				bar_hazards += 1
 	var contact_nodes := visual_track.find_children("Contact", "MultiMeshInstance3D", true, false)
 	var pooled_contacts := 0
 	for value: Node in contact_nodes:
 		pooled_contacts += (value as MultiMeshInstance3D).multimesh.instance_count
-	_check("portal_feet_join_contact_pool", pooled_contacts > authored_obstacles,
-			"contacts=%d authored_obstacles=%d" % [pooled_contacts, authored_obstacles])
+	_check("portal_feet_join_contact_pool", bar_hazards > 0
+			and pooled_contacts > obstacle_hazards
+			and pooled_contacts == obstacle_hazards + bar_hazards,
+			"contacts=%d hazards=%d bars=%d" % [pooled_contacts, obstacle_hazards, bar_hazards])
 	_check("deck_variants_instanced",
 		visual_track.find_children("AuthoredDeckKerb*", "MultiMeshInstance3D", true, false).size()
 				== RunnerTrack.GOLDEN_SLICE_CHUNKS * 3,
@@ -345,15 +372,18 @@ func _ready() -> void:
 	_check("pylons_seat_on_authored_kerb", pylon_count > 0 and pylon_grounded,
 		"instances=%d grounded=%s first=%s" % [
 				pylon_count, pylon_grounded, pylon_grounding_detail])
-	for asset_id: String in EXPECTED_IDS:
+	for asset_id: String in expected_used:
 		var draw_mesh := visual_track._authored_day_mesh(asset_id)
 		var draw_material := visual_track._authored_day_draw_material(asset_id)
-		if asset_id == RunnerTrack.DAY_ICEBERG_ASSET:
-			draw_mesh = RunnerTrack.ReferenceIce.sea_mesh(draw_mesh)
-			draw_material = RunnerTrack.ReferenceIce.material()
 		_check("warmup_%s" % asset_id, ShaderWarmup.has_external_probe(
 				draw_mesh, draw_material, [], RunnerTrack.SHADER_WARMUP_SCOPE),
 				"exact current draw mesh/material pair missing")
+	for berg_kind: StringName in [&"sea_large", &"sea_small"]:
+		_check("warmup_sea_%s" % String(berg_kind), ShaderWarmup.has_external_probe(
+				RunnerTrack.PickupReference.mesh(berg_kind),
+				RunnerTrack.PickupReference.material(berg_kind),
+				[], RunnerTrack.SHADER_WARMUP_SCOPE),
+				"reference sea ice draw pair missing")
 	# Inspect actual instantiated resources too, so a cache lookup that diverges
 	# from the rendered derivative cannot make warmup coverage falsely pass.
 	var live_pair_ids := PackedStringArray()

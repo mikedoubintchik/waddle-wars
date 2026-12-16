@@ -98,6 +98,13 @@ func run() -> void:
 	collector.commerce_event("purchase_attempt", "person@example.com")
 	check(collector._queue.is_empty(), "Commerce product rejects arbitrary personal text")
 	collector._queue.clear()
+	check(collector.share_clicked("runner", "results", true), "Share Run emits schema-conformant cta_click")
+	var share_payload: Dictionary = collector._queue[0].payload
+	check(share_payload.event == "cta_click" and share_payload.placement == "results"
+			and share_payload.destination == "other" and share_payload.medium == "social"
+			and share_payload.mode == "runner" and not share_payload.has("campaign"),
+		"Share Run telemetry event obeys allowlisted fields without campaign or personal data")
+	collector._queue.clear()
 	collector._consent = "required"
 	collector.run_started("runner")
 	var prior_session := collector._session_id

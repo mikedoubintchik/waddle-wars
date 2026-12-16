@@ -1855,6 +1855,8 @@ func tick(delta: float, speed_ratio: float) -> void:
 	for tail in _apparel_tails:
 		tail.present(scarf_moving, _time, _driven_speed_ratio)
 	_pose_blend = minf(_pose_blend + delta * 5.0, 1.0)
+	if is_reviewed_runner_visible() and (_authored_backend == null or not _authored_backend.visible):
+		return
 
 	# Shove envelopes, evaluated before the pose so their offsets can be folded
 	# into the pose's own targets instead of fighting the low-pass filters that

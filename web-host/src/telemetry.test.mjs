@@ -54,6 +54,24 @@ test('event endpoint rejects identity, free text, invalid totals, and foreign br
   assert.deepEqual(f.points, []);
 });
 
+test('runtime diagnostic categories are stored only as fixed web game values', async () => {
+  const f=fixture();
+  const runtime={...valid(),event:'client_error',surface:'web_app',code:'runtime',reason:'runtime_exception_pre_menu_game'};
+  assert.equal((await f.send(runtime)).status,204);
+  assert.equal(f.points[0].code,'runtime');
+  assert.equal(f.points[0].reason,'runtime_exception_pre_menu_game');
+  // Existing published clients omit reason; keep their events ingestible.
+  assert.equal((await f.send({...runtime,event_id:'2'.repeat(32),reason:undefined})).status,204);
+  for (const bad of [
+    {...runtime,event_id:'c'.repeat(32),reason:'private exception at https://example.com'},
+    {...runtime,event_id:'d'.repeat(32),reason:'runtime_exception_pre_menu_private'},
+    {...runtime,event_id:'e'.repeat(32),surface:'website'},
+    {...runtime,event_id:'f'.repeat(32),platform:'ios',surface:'ios'},
+    {...runtime,event_id:'1'.repeat(32),event:'app_open'},
+  ]) assert.equal((await f.send(bad)).status,400);
+  assert.equal(f.points.length,2);
+});
+
 for (const platform of ['ios', 'android']) {
   for (const consent of ['anonymous', 'retention', 'required']) {
     test(`native ${platform}/${consent} accepts no-Origin events, excludes QA, and stores bounded diagnostics`, async () => {
@@ -131,4 +149,66 @@ test('scheduled monitor checks web entries and bound leaderboard query', async (
     await worker.scheduled({}, f.env);
     assert.deepEqual(errors, ['monitor: web_entries_unavailable', 'monitor: leaderboard_unavailable']);
   } finally { console.error = originalError; }
+});
+
+test('loader diagnostic categories are bounded to web_app loader failures and legacy reason-less loader stays valid', async () => {
+  const f = fixture();
+  const baseLoader = { ...valid(), event: 'client_error', surface: 'web_app', code: 'loader' };
+  const reasons = [
+    'loader_missing_webgl2',
+    'loader_missing_feature',
+    'loader_download',
+    'loader_wasm',
+    'loader_fs',
+    'loader_start',
+    'loader_unknown',
+  ];
+  for (const [i, reason] of reasons.entries()) {
+    const res = await f.send({ ...baseLoader, event_id: String(i + 1).repeat(32), reason, duration_ms: 9218 });
+    assert.equal(res.status, 204, reason);
+  }
+  assert.equal((await f.send({ ...baseLoader, event_id: '8'.repeat(32) })).status, 204);
+  for (const bad of [
+    { ...baseLoader, event_id: '9'.repeat(32), reason: 'arbitrary loader detail' },
+    { ...baseLoader, event_id: 'a'.repeat(31) + '1', code: 'runtime', reason: 'loader_wasm' },
+    { ...baseLoader, event_id: 'a'.repeat(31) + '2', surface: 'website', reason: 'loader_wasm' },
+    { ...baseLoader, event_id: 'a'.repeat(31) + '3', platform: 'ios', surface: 'ios', reason: 'loader_wasm' },
+  ]) {
+    assert.equal((await f.send(bad)).status, 400, JSON.stringify(bad));
+  }
+  assert.equal(f.points.length, reasons.length + 1);
+});
+
+test('known crawlers are silently excluded without storing D1 rows, and CORS preflight is cached 24h', async () => {
+  const f = fixture();
+  const preflight = await worker.fetch(new Request('https://waddlewars.io/api/telemetry', {
+    method: 'OPTIONS',
+    headers: { Origin: 'https://play.waddlewars.io' },
+  }), f.env);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('Access-Control-Max-Age'), '86400');
+
+  for (const [i, ua] of [
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+  ].entries()) {
+    const res = await f.send(
+      { ...valid(), event_id: String(i + 1).repeat(32), surface: 'web_app', consent: 'required', install_id: 'e'.repeat(32) },
+      { headers: { 'User-Agent': ua } },
+    );
+    assert.equal(res.status, 204);
+    assert.equal(res.headers.get('Access-Control-Max-Age'), '86400');
+  }
+  assert.equal(f.points.length, 0);
+  assert.equal(f.cohorts.length, 0);
+  assert.equal(f.surfaceCohorts.length, 0);
+
+  const human = await f.send(
+    { ...valid(), event_id: '9'.repeat(32), surface: 'web_app', consent: 'required', install_id: 'e'.repeat(32) },
+    { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' } },
+  );
+  assert.equal(human.status, 204);
+  assert.equal(f.points.length, 1);
+  assert.equal(f.cohorts.length, 1);
+  assert.equal(f.surfaceCohorts.length, 1);
 });

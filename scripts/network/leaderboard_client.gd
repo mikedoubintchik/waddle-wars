@@ -159,6 +159,8 @@ var _guest_cache: Dictionary = {}
 var _guest_launch_flushed := false
 var _test_access: TesterAccess
 var _board_generation := 0
+var _last_web_auth_version: int = -1
+static var _generated_name_re: RegEx = null
 
 
 func _ready() -> void:
@@ -324,12 +326,17 @@ func retire_account_subject(owner: String) -> void:
 
 
 func _sync_web_auth() -> void:
+	var version: Variant = JavaScriptBridge.eval("window.__ww_auth && typeof window.__ww_auth.version === 'number' ? window.__ww_auth.version : -1", true)
+	if version is int and version >= 0 and version == _last_web_auth_version:
+		return
 	var raw: Variant = JavaScriptBridge.eval("JSON.stringify(window.__ww_auth || {})", true)
 	if not (raw is String):
 		return
 	var parsed: Variant = JSON.parse_string(raw as String)
 	if not (parsed is Dictionary):
 		return
+	if parsed.get("version") is int or parsed.get("version") is float:
+		_last_web_auth_version = int(parsed["version"])
 	_apply_web_auth_state(parsed as Dictionary)
 
 
@@ -431,9 +438,10 @@ static func _native_board_view(data: Dictionary) -> Dictionary:
 			if rank < 1 or value < 0:
 				continue
 			var public_name := "Penguin #%d" % rank
-			var generated := RegEx.new()
-			generated.compile("^Penguin-[0-9A-F]{12}$")
-			if row.get("name") is String and generated.search(row["name"]) != null:
+			if _generated_name_re == null:
+				_generated_name_re = RegEx.new()
+				_generated_name_re.compile("^Penguin-[0-9A-F]{12}$")
+			if row.get("name") is String and _generated_name_re.search(row["name"]) != null:
 				public_name = row["name"]
 			var entry := {"rank": rank, "value": value, "name": public_name}
 			if row.get("is_me") is bool: entry["is_me"] = row["is_me"]

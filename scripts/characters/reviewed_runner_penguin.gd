@@ -28,6 +28,9 @@ const AIR := 2
 const IDLE := 5
 const DEFEAT := 7
 
+static var _cached_sole_y_by_path: Dictionary = {}
+static var _cached_source_sha256: Dictionary = {}
+
 var model: Node3D
 var animation: AnimationPlayer
 var skeleton: Skeleton3D
@@ -70,8 +73,11 @@ static func supports_pose(pose_id: int) -> bool:
 func initialize(look: CharacterLook) -> bool:
 	# Exported PCKs normally contain the imported scene, not the raw GLB.
 	# Host source identity is separate from actual imported resource evidence.
-	if FileAccess.file_exists(MODEL_PATH):
+	if _cached_source_sha256.has(MODEL_PATH):
+		_observed_source_sha256 = String(_cached_source_sha256[MODEL_PATH])
+	elif FileAccess.file_exists(MODEL_PATH):
 		_observed_source_sha256 = FileAccess.get_sha256(MODEL_PATH)
+		_cached_source_sha256[MODEL_PATH] = _observed_source_sha256
 	var packed := load(MODEL_PATH) as PackedScene
 	if packed == null:
 		return false
@@ -93,21 +99,25 @@ func initialize(look: CharacterLook) -> bool:
 	_gait_state = Gait.install(animation, skeleton)
 	if not bool(_gait_state.get("ok", false)):
 		return false
-	_rest_sole_y = INF
+	var have_cached_sole := _cached_sole_y_by_path.has(MODEL_PATH)
+	_rest_sole_y = float(_cached_sole_y_by_path.get(MODEL_PATH, INF))
 	for raw: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var instance := raw as MeshInstance3D
 		if instance.mesh == null:
 			continue
-		var local := relative_transform(instance, self)
+		var local := Transform3D.IDENTITY if have_cached_sole else relative_transform(instance, self)
 		for surface: int in instance.mesh.get_surface_count():
 			var material := instance.mesh.surface_get_material(surface) as StandardMaterial3D
 			if material == null or instance.get_active_material(surface) != material:
 				return false
-			var vertices: PackedVector3Array = instance.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
-			for vertex: Vector3 in vertices:
-				_rest_sole_y = minf(_rest_sole_y, (local * vertex).y)
+			if not have_cached_sole:
+				var vertices: PackedVector3Array = instance.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+				for vertex: Vector3 in vertices:
+					_rest_sole_y = minf(_rest_sole_y, (local * vertex).y)
 	if not is_finite(_rest_sole_y):
 		return false
+	if not have_cached_sole:
+		_cached_sole_y_by_path[MODEL_PATH] = _rest_sole_y
 	_look_offset = look.visual_offset
 	position = _look_offset
 	rotation_degrees = look.visual_rotation_degrees

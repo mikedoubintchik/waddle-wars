@@ -16,6 +16,16 @@ public:
     void finish_transaction(const String &p_transaction_id);
     void begin_auth_session(const String &p_authorize_url, const String &p_request_id);
     void end_auth_session(const String &p_request_id);
+    void share_text(const String &p_text);
+    bool show_measurement_dialog(const String &p_title, const String &p_message,
+            const PackedStringArray &p_buttons, const Callable &p_callback);
+    bool review_available();
+    void request_review();
+    bool notifications_available();
+    String notification_permission_status();
+    void request_notification_permission();
+    bool schedule_streak_reminder(int p_hour, int p_minute, bool p_skip_today, const String &p_title, const String &p_body);
+    void cancel_streak_reminder();
     void receive_event(const String &p_event, const String &p_json);
 };
 

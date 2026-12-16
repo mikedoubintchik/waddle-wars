@@ -117,7 +117,9 @@ func _test_catch_handoff(chaser: RunnerChaser, camera: Camera3D, size: Vector2i)
 	_check(label + "_canvas_bottom_stays_beyond_view", chaser._catch_snow.position.y
 		+ chaser._catch_snow.size.y > float(size.y))
 	chaser.present_overrun(0.90)
-	_check(label + "_caught_scene_dissolves_after_surge", chaser._catch_illustration.modulate.a > 0.0
+	_check(label + "_powder_holds_before_caught_scene", is_zero_approx(chaser._catch_illustration.modulate.a))
+	chaser.present_overrun(0.98)
+	_check(label + "_caught_scene_dissolves_after_powder_hold", chaser._catch_illustration.modulate.a > 0.0
 		and chaser._catch_illustration.modulate.a < 1.0)
 	chaser.present_overrun(1.0)
 	_check(label + "_caught_scene_matches_results_art", is_equal_approx(chaser._catch_illustration.modulate.a, 1.0)

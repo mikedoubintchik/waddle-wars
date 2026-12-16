@@ -11,7 +11,7 @@ import sys
 from native_release import ROOT, sha256
 
 ARTIFACTS = ("WaddleStoreKit.gdip", "WaddleStoreKit.debug.a", "WaddleStoreKit.release.a")
-SOURCES = ("WWStoreKitBridge.swift", "WWAuthenticationBridge.swift", "WWAuthenticationPolicy.swift", "waddle_storekit.mm", "waddle_storekit.h", "WaddleStoreKit.gdip")
+SOURCES = ("WWStoreKitBridge.swift", "WWAuthenticationBridge.swift", "WWAuthenticationPolicy.swift", "WWMeasurementDialog.swift", "waddle_storekit.mm", "waddle_storekit.h", "WaddleStoreKit.gdip")
 
 
 def verify_plugin(folder: Path, lock: dict, source: Path | None = None) -> dict:

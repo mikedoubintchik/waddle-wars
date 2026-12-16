@@ -39,9 +39,27 @@ func _ready() -> void:
 			RunnerTrack.SEAL_HEIGHT, RunnerTrack.SEAL_GIRTH * 2.1), "compact body has forgiving collision edges")
 		var visual := seal.body as MeshInstance3D
 		_check(visual.mesh == mesh and visual.material_override == material, "live visual uses exact reference mesh/material")
+		_check(seal.sweep + mesh.size.x * 0.5 < RunnerConfig.DECK_HALF_WIDTH - 0.05,
+			"seal stays inside deck edge at both outer lanes")
 		_check(visual.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "flat seal card uses grounded contact shading only")
 		_check(is_equal_approx(seal.phase, 0.4) and is_equal_approx(seal.omega, TAU / 6.8)
-			and is_equal_approx(seal.sweep, RunnerTrack.SEAL_SWEEP), "crossing timing and sweep unchanged")
+			and is_equal_approx(seal.sweep, RunnerTrack.SEAL_SWEEP), "crossing timing and sweep configured")
+		var right_time := (PI * 0.5 - seal.phase) / seal.omega
+		var middle_time := (PI - seal.phase) / seal.omega
+		var left_time := (PI * 1.5 - seal.phase) / seal.omega
+		seal.prime_elapsed(right_time)
+		_check(absf(seal.position.x - RunnerConfig.lane_x(2)) < 0.05,
+			"seal reaches right outer lane")
+		_check(absf(RunnerConfig.lane_x(1) - seal.position.x) > collider.size.x * 0.5 + 0.42,
+			"center lane stays clear at right edge")
+		seal.prime_elapsed(middle_time)
+		_check(absf(seal.position.x - RunnerConfig.lane_x(1)) < 0.05,
+			"seal crosses middle lane between outer lanes")
+		seal.prime_elapsed(left_time)
+		_check(absf(seal.position.x - RunnerConfig.lane_x(0)) < 0.05,
+			"seal reaches left outer lane")
+		_check(absf(RunnerConfig.lane_x(1) - seal.position.x) > collider.size.x * 0.5 + 0.42,
+			"center lane stays clear at left edge")
 		seal.prime_elapsed(0.1)
 		_check(visual.rotation == Vector3.ZERO and visual.material_override == flipped,
 			"rightward travel flips artwork without turning card edge-on")
@@ -73,7 +91,8 @@ func _ready() -> void:
 		bot.lane = 0
 		bot.position = Vector3(RunnerConfig.lane_x(0), 0.0, -10.0)
 		bot.speed = 27.0
-		seal.position.x = -RunnerTrack.SEAL_SWEEP
+		# Mid-crossing still straddles two lanes and requires a two-step escape.
+		seal.position.x = -RunnerTrack.SEAL_SWEEP * 0.5
 		bot._autopilot(0.2)
 		_check(bot.lane == 1, "bot begins two-step escape through center")
 		bot._advance_lane(0.16)

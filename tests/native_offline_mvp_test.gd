@@ -212,7 +212,7 @@ func _test_premium_settings(native_mvp: bool) -> void:
 
 
 func _check_premium_account(screen: Control, native_mvp: bool, context: String) -> void:
-	var native_note := "Progress saves on this device. No account or purchase is required."
+	var native_note := "Progress is saved on this device."
 	var name_action := screen.find_child("SettingsAccountDisplayName", true, false) as Button
 	_check("premium_account_policy_%s_%s" % [native_mvp, context],
 		(name_action == null) == native_mvp
@@ -223,7 +223,10 @@ func _check_premium_account(screen: Control, native_mvp: bool, context: String) 
 			screen.find_child("SettingsAccountAuth", true, false) == null
 			and screen.find_child("SettingsReset_online", true, false) == null
 			and _count_line_edits(screen) == 0)
-	for caption: String in ["PRIVACY POLICY", "SUPPORT WEBSITE"]:
+	var privacy_toggle := screen.find_child("SettingsPrivacyToggle", true, false) as Button
+	if privacy_toggle != null and not privacy_toggle.button_pressed:
+		privacy_toggle.button_pressed = true
+	for caption: String in ["PRIVACY POLICY", "GET SUPPORT"]:
 		var link := _find_button(screen, caption)
 		_check("premium_published_link_%s_%s_%s" % [native_mvp, context, caption],
 			link != null and link.is_visible_in_tree()
@@ -517,7 +520,7 @@ func _test_native_board_projection() -> void:
 	_check("native_board_keeps_response_source_unchanged", remote == original)
 	_check("native_board_read_only_request_unchanged", client.requests.size() == 1 \
 		and client.requests[0] == {"method": "GET",
-			"url": "%s/api/leaderboard?mode=time&course=glacier&limit=20" % client.API_BASE, "body": ""} \
+			"url": "%s/api/leaderboard?mode=time&course=glacier&limit=20" % client.LeaderboardEnvironment.endpoint(client._board_environment()), "body": ""} \
 		and client._token.is_empty())
 	var projected_entries: Array = native_reply["data"]["entries"]
 	var projected_row: Dictionary = projected_entries[0]
@@ -610,7 +613,7 @@ func _board_reply(client: BoardFixture, ok: bool, response: Dictionary) -> Dicti
 
 
 func _count_line_edits(node: Node) -> int:
-	var count := 1 if node is LineEdit else 0
+	var count := 1 if (node is LineEdit and not String(node.name) in ["NewsletterEmailInput", "SettingsTestAccessCode"]) else 0
 	for child: Node in node.get_children():
 		count += _count_line_edits(child)
 	return count

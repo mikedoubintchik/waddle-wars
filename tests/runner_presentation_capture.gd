@@ -349,9 +349,17 @@ func _snapshot(phase: String) -> Dictionary:
 		row["shader_warmup_recovery_suspended"] = game._startup_warmup._recovery_suspended
 		row["shader_warmup_draw_connected"] = RenderingServer.frame_post_draw.is_connected(game._startup_warmup._on_frame_post_draw)
 	if game.hud != null and game.hud._message_label != null:
-		row["hud_text"] = game.hud._message_label.text
-		row["hud_visible"] = game.hud._message_label.is_visible_in_tree()
-		row["hud_alpha"] = game.hud._message_label.modulate.a
+		# Countdown moved to the painted start card; ordinary callouts still use
+		# the message label. Observe whichever is actually submitted this frame.
+		var start := game.hud._start_label
+		if is_instance_valid(start) and start.is_visible_in_tree() and not start.text.is_empty():
+			row["hud_text"] = start.text
+			row["hud_visible"] = true
+			row["hud_alpha"] = start.modulate.a
+		else:
+			row["hud_text"] = game.hud._message_label.text
+			row["hud_visible"] = game.hud._message_label.is_visible_in_tree()
+			row["hud_alpha"] = game.hud._message_label.modulate.a
 	if _cycle:
 		row.merge({"run_index": _run_index, "cycle_stage": _cycle_stage,
 			"dead": game._dead, "game_instance_id": game.get_instance_id(),

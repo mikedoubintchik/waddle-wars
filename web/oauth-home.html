@@ -41,10 +41,11 @@
     .hero-copy{max-width:650px;margin:17px 0 0;color:#c4d7e6;font-size:clamp(1rem,1.5vw,1.17rem);line-height:1.55}
     .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 23px;border-radius:12px;background:#a8eaff;box-shadow:inset 0 1px #fff9,0 11px 28px #32bfff2e;color:#062037;font-size:.92rem;font-weight:900;text-decoration:none;white-space:nowrap;transition:transform .18s,background .18s}
     .button:hover{background:#d7f7ff;transform:translateY(-2px)}
-    .hero-actions{display:flex;flex-direction:column;align-items:center;gap:3px}
+    .hero-actions{display:flex;flex-direction:column;align-items:center;gap:16px}
     .hero-actions .button{width:190px}
-    .badge-link{display:inline-flex;align-items:center;flex:none;border-radius:10px;line-height:0}
-    .play-badge{display:block;width:190px;height:auto}
+    .badge-link{display:inline-flex;align-items:center;justify-content:center;flex:none;width:190px;height:56px;overflow:hidden;border-radius:10px;line-height:0}
+    .app-store-badge{display:block;width:auto;height:56px;flex:none}
+    .play-badge{display:block;width:auto;height:83.333px;flex:none}
     .hero-pending,.store-pending{display:block;color:#b6ccdc;font-size:.88rem;line-height:1.45}
     .hero-pending{width:190px;margin-top:3px;text-align:center}
     .section{padding-block:clamp(64px,9vw,112px)}.section-head{max-width:740px}
@@ -56,18 +57,20 @@
     .feature h3{margin:22px 0 7px;font-size:1.16rem;letter-spacing:-.03em}.feature p{margin:0;color:#b6ccdc;line-height:1.5;font-size:.94rem}
     .mobile{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:clamp(28px,5vw,60px);border:1px solid #b6e6ff31;border-radius:24px;background:linear-gradient(110deg,#154263,#0b253b 82%)}
     .mobile p:not(.kicker){max-width:510px;margin:15px 0 0;color:#bed2e0;line-height:1.6}
-    .stores{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+    .stores{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
     .store-pending{text-align:center;width:190px}
     .feedback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(26px,6vw,82px);align-items:start}
     .feedback-copy{color:#b6ccdc;line-height:1.65}.feedback-form{display:grid;gap:16px;padding:clamp(23px,4vw,36px);border:1px solid #b6e6ff31;border-radius:20px;background:#102c43}
-    .feedback-form label{display:grid;gap:7px;font-size:.91rem;font-weight:750}.feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;padding:13px 14px;border:1px solid #7bb6d370;border-radius:10px;background:#071e30;color:#f4f9ff;font:inherit}
+    .feedback-form label{display:grid;gap:7px;font-size:.91rem;font-weight:750}.feedback-form input:not([type="checkbox"]),.feedback-form select,.feedback-form textarea{width:100%;padding:13px 14px;border:1px solid #7bb6d370;border-radius:10px;background:#071e30;color:#f4f9ff;font:inherit}
+    .feedback-form .consent-row{display:flex;align-items:flex-start;gap:12px;font-weight:600;line-height:1.45;cursor:pointer}
+    .feedback-form .consent-row input[type="checkbox"]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#8ce7ff;cursor:pointer}
     .feedback-form textarea{min-height:150px;resize:vertical}.feedback-form input:focus-visible,.feedback-form select:focus-visible,.feedback-form textarea:focus-visible{outline:3px solid #8ce7ff;outline-offset:2px}
     .feedback-form small{color:#aac6d8;line-height:1.45}.feedback-form .button{border:0;cursor:pointer;justify-self:start}.feedback-form .button:disabled{opacity:.65;cursor:wait;transform:none}
     .feedback-status{min-height:1.5em;margin:0;font-weight:700}.feedback-status[data-state="error"]{color:#ffcfac}.feedback-status[data-state="success"]{color:#aef2d1}
     .feedback-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
     footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:36px 48px;margin-top:82px;border-top:1px solid #b6e6ff25;color:#91adbf;font-size:.85rem}
     footer nav{display:flex;flex-wrap:wrap;gap:19px}footer a{color:#bdd5e5;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
-    .analytics-choice{display:flex;align-items:center;gap:30px;padding:26px;border:1px solid #b6e6ff31;border-radius:20px;background:#102c43}.analytics-choice h2{font-size:1.4rem;letter-spacing:-.03em}.analytics-choice p{max-width:700px;margin:10px 0 0;color:#b6ccdc;font-size:.92rem;line-height:1.6}.analytics-choice label{display:grid;gap:8px;min-width:210px;font-size:.9rem;font-weight:750}.analytics-choice select{padding:13px;border:1px solid #7bb6d370;border-radius:10px;background:#071e30;color:#f4f9ff;font:inherit}.analytics-choice select:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}.app-store-link{display:inline-flex;justify-content:center;align-items:center;min-height:52px;width:190px;padding:12px;border:1px solid #b6e6ff70;border-radius:10px;background:#071e30;color:#fff;text-align:center;text-decoration:none;font-weight:750;font-size:.92rem}
+    .analytics-choice{display:flex;align-items:center;gap:30px;padding:26px;border:1px solid #b6e6ff31;border-radius:20px;background:#102c43}.analytics-choice h2{font-size:1.4rem;letter-spacing:-.03em}.analytics-choice p{max-width:700px;margin:10px 0 0;color:#b6ccdc;font-size:.92rem;line-height:1.6}.analytics-choice label{display:grid;gap:8px;min-width:210px;font-size:.9rem;font-weight:750}.analytics-choice select{padding:13px;border:1px solid #7bb6d370;border-radius:10px;background:#071e30;color:#f4f9ff;font:inherit}.analytics-choice select:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}
     @media(max-width:820px){.hero-body{grid-template-columns:1fr}.hero-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:8px}.hero-pending{width:auto;text-align:left}.features{grid-template-columns:1fr}.feature{min-height:0}.mobile{align-items:flex-start;flex-direction:column}.stores{align-items:flex-start}.feedback{grid-template-columns:1fr}.analytics-choice{align-items:stretch;flex-direction:column}.analytics-choice label{min-width:0}}
     @media(max-width:560px){.shell{width:min(100% - 28px,1180px)}header{min-height:72px}.brand{font-size:1.06rem}.brand-mark{width:32px;height:32px}.nav{gap:10px}.nav a:not(.nav-play){display:none}.nav-play{padding:8px 11px;font-size:.78rem}.hero{border-radius:17px}.hero-body{padding:26px 21px 28px}.hero-actions{gap:4px}footer{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
@@ -78,14 +81,14 @@
 <body>
   <header class="shell">
     <a class="brand" href="/" aria-label="Waddle Wars home"><img class="brand-mark" src="/favicon-48.png" width="37" height="37" alt="">WADDLE WARS</a>
-    <nav class="nav" aria-label="Main navigation"><a href="#game">The game</a><a href="#mobile">Mobile</a><a href="#feedback">Feedback</a><a class="nav-play" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="menu">Play in browser ↗</a></nav>
+    <nav class="nav" aria-label="Main navigation"><a href="#game">The game</a><a href="/leaderboard.html">Leaderboard</a><a href="/daily-trail.html">Daily Trail</a><a href="#mobile">Mobile</a><a href="#updates">Updates</a><a href="#feedback">Feedback</a><a class="nav-play" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="menu">Play in browser ↗</a></nav>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="hero-heading">
       <picture><source srcset="/oauth-feature-720-cd6a7d10.avif 720w, /oauth-feature-6828d07a.avif 1024w" sizes="(max-width: 560px) calc(100vw - 28px), min(100vw - 48px, 1180px)" type="image/avif"><source srcset="/oauth-feature-720-493a48cf.webp 720w, /oauth-feature-1c3e8cae.webp 1024w" sizes="(max-width: 560px) calc(100vw - 28px), min(100vw - 48px, 1180px)" type="image/webp"><img src="/oauth-feature.png" width="1024" height="500" alt="Waddle Wars penguin running through an icy expedition world" fetchpriority="high"></picture>
       <div class="hero-body">
         <div><p class="kicker">A free penguin runner game</p><h1 id="hero-heading">Outrun the avalanche.</h1><p class="hero-copy">Play Waddle Run in your browser, on iPhone and iPad, or on Android. Jump, slide, and weave through the ice. Collect fish, chase a new best run, and make your penguin your own.</p></div>
-        <div><div class="hero-actions"><a class="button" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="hero">Play in browser <span aria-hidden="true">→</span></a><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="hero" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></div><a class="app-store-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="hero">Download on the App Store</a></div>
+        <div><div class="hero-actions"><a class="button" href="https://play.waddlewars.io/" data-analytics-destination="play_browser" data-analytics-placement="hero">Play in browser <span aria-hidden="true">→</span></a><a class="badge-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="hero" aria-label="Download Waddle Wars on the App Store"><img class="app-store-badge" src="/app-store-badge-a26fc5b3.svg" width="120" height="40" alt="Download on the App Store"></a><a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="hero" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></div></div>
       </div>
     </section>
     <section class="section" id="game" aria-labelledby="game-heading">
@@ -93,15 +96,25 @@
       <div class="features">
         <article class="feature"><span class="feature-num">01 / MOVE</span><h3>Find your line</h3><p>Switch lanes, jump obstacles, and slide under hazards.</p></article>
         <article class="feature"><span class="feature-num">02 / COLLECT</span><h3>Pick up fish</h3><p>Use fish earned through play to unlock a look that feels like yours.</p></article>
-        <article class="feature"><span class="feature-num">03 / REPEAT</span><h3>Beat your best</h3><p>Take another shot at the run and see how far you can go.</p></article>
+        <article class="feature"><span class="feature-num">03 / REPEAT</span><h3>Beat your best</h3><p>Take another shot at the run, climb the <a href="/leaderboard.html" style="color:#8fe0ff">live leaderboard</a>, or test today's <a href="/daily-trail.html" style="color:#8fe0ff">Daily Trail</a>.</p></article>
       </div>
     </section>
     <section class="mobile" id="mobile" aria-labelledby="mobile-heading">
       <div><p class="kicker">Mobile release</p><h2 id="mobile-heading">Take the chase with you.</h2><p>Play now on iPhone and iPad through the App Store, or on Android through Google Play.</p></div>
       <div class="stores" aria-label="Mobile store availability">
+        <a class="badge-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="other" aria-label="Download Waddle Wars on the App Store"><img class="app-store-badge" src="/app-store-badge-a26fc5b3.svg" width="120" height="40" alt="Download on the App Store" loading="lazy"></a>
         <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars" data-analytics-destination="google_play" data-analytics-placement="other" aria-label="Get Waddle Wars on Google Play"><img class="play-badge" src="/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" loading="lazy"></a>
-        <a class="app-store-link" href="https://apps.apple.com/us/app/waddle-wars-penguin-panic/id6818416048" data-analytics-destination="app_store" data-analytics-placement="other">Download on the App Store</a>
       </div>
+    </section>
+    <section class="section feedback" id="updates" aria-labelledby="updates-heading">
+      <div><p class="kicker">Penguin Club updates</p><h2 id="updates-heading">Help decide what comes next.</h2><p class="feedback-copy">Get occasional dev updates, early feature previews, and short feedback polls from the Waddle Wars team. Double opt-in, no spam, unsubscribe in one click.</p></div>
+      <form class="feedback-form" id="newsletter-form">
+        <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
+        <div class="feedback-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <small>No spam, ever—we never sell your email and you can unsubscribe anytime. See <a href="/oauth-privacy.html#newsletter">browser privacy</a>.</small>
+        <button class="button" type="submit">Join updates <span aria-hidden="true">→</span></button>
+        <p class="feedback-status" id="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
     <section class="section feedback" id="feedback" aria-labelledby="feedback-heading">
       <div><p class="kicker">Help shape the game</p><h2 id="feedback-heading">Tell us what you think.</h2><p class="feedback-copy">Found a bug? Have an idea? Send a note straight to the Waddle Wars team. Email is optional; include it if you want a reply.</p></div>
@@ -120,7 +133,7 @@
   <section class="shell analytics-choice" aria-labelledby="analytics-heading">
     <div><h2 id="analytics-heading">Website analytics</h2><p>Waddle Wars measures visits, gameplay and errors automatically. A random browser identifier recognizes repeat visits; no account details are attached. There is no analytics switch. <a href="/oauth-privacy.html">Privacy details and requests</a></p></div>
   </section>
-  <footer class="shell"><span>© 2026 Ninja Consulting LLC</span><nav aria-label="Legal and support"><a href="#feedback">Feedback</a><a href="/oauth-privacy.html">Browser privacy</a><a href="/native/privacy.html">Mobile privacy</a><a href="/native/support.html">Support</a><a href="/native/delete-data.html">Data requests</a><a href="https://accounts.waddlewars.io/sign-in">Account</a></nav></footer>
+  <footer class="shell"><span>© 2026 Ninja Consulting LLC</span><nav aria-label="Legal and support"><a href="/leaderboard.html">Leaderboard</a><a href="/daily-trail.html">Daily Trail</a><a href="#feedback">Feedback</a><a href="/oauth-privacy.html">Browser privacy</a><a href="/native/privacy.html">Mobile privacy</a><a href="/native/support.html">Support</a><a href="/native/delete-data.html">Data requests</a><a href="https://accounts.waddlewars.io/sign-in">Account</a></nav></footer>
   <script>
     const feedbackForm = document.querySelector('#feedback-form');
     const feedbackStatus = document.querySelector('#feedback-status');
@@ -145,6 +158,38 @@
       } catch (error) {
         feedbackStatus.dataset.state = 'error';
         feedbackStatus.textContent = error.message || 'Could not send feedback. Please email us directly.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+    const newsletterForm = document.querySelector('#newsletter-form');
+    const newsletterStatus = document.querySelector('#newsletter-status');
+    newsletterForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = newsletterForm.querySelector('button[type="submit"]');
+      const fields = new FormData(newsletterForm);
+      button.disabled = true;
+      newsletterStatus.dataset.state = '';
+      newsletterStatus.textContent = 'Sending confirmation…';
+      try {
+        const response = await fetch('/api/newsletter/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: fields.get('email') || '',
+            consent: true,
+            website: fields.get('website') || '',
+            source: 'website',
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Please try again.');
+        newsletterForm.reset();
+        newsletterStatus.dataset.state = 'success';
+        newsletterStatus.textContent = result.message || 'Check your inbox to confirm your signup.';
+      } catch (error) {
+        newsletterStatus.dataset.state = 'error';
+        newsletterStatus.textContent = error.message || 'Could not sign up right now. Please try again.';
       } finally {
         button.disabled = false;
       }

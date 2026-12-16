@@ -16,6 +16,11 @@ extends Node3D
 
 const HitDistortion = preload("res://scripts/runner/runner_hit_distortion.gd")
 const SkyBirds = preload("res://scripts/runner/runner_sky_birds.gd")
+const ReviewRequestPolicy = preload("res://scripts/utilities/review_prompt_policy.gd")
+const NewsletterPolicy = preload("res://scripts/utilities/newsletter_prompt_policy.gd")
+const NewsletterUI = preload("res://scripts/ui/newsletter_signup.gd")
+const StreakReminderPolicy = preload("res://scripts/utilities/streak_reminder_policy.gd")
+const StreakReminderPrompt = preload("res://scripts/ui/streak_reminder_prompt.gd")
 const COUNTDOWN_TIME: float = 3.0
 const GUIDANCE_CONFIRM_TIME: float = 1.6
 ## Let the last impact read, then let snow catch the penguin before results.
@@ -92,7 +97,7 @@ var build_finished: bool = false
 ## from a stalled build without extending its absolute loading budget.
 var completed_setup_stages: int = 0
 var _startup_warmup: ShaderWarmup = null
-## Native Compatibility can redraw a costly sky for every covered warmup item.
+## Compatibility can redraw a costly sky for every covered warmup item.
 ## Keep its lighting/cubemap and the exact mesh workload, deferring only the
 ## hidden screen background. Restore it before the final real-scene draw.
 var _covered_warmup_environment: Environment = null
@@ -155,6 +160,10 @@ var _runner_art_set: RunnerArtSet = null
 var _environment_target_biome: int = -1
 var _environment_target_art_set: RunnerArtSet = null
 var _environment_target: Dictionary = {}
+var _biome_blend_settled: bool = false
+var _follow_fx_calm_init: bool = false
+var _follow_fx_last_calm: bool = false
+var _near_snow_last_ratio: float = -1.0
 var _art_catalog: ArtCatalog = null
 var missions: RunnerMissions = null
 var _last_multiplier: int = 1
@@ -293,15 +302,22 @@ func _ready() -> void:
 	_qa_load_mark("hud_done")
 	_begin_distance_feedback()
 
-	# A Canvas loader does not prevent the first 3D frame from submitting the
-	# entire cold world. Native covered loading first hides original geometry,
-	# then draws the unchanged real instances (including skin/MultiMesh). Web
-	# keeps its proven order. iOS isolates batches to avoid repeatedly drawing
-	# already-warmed scenery through its simulator's software GLES renderer.
+	# A Canvas loader still renders the world below it. On Web and iOS, draw
+	# only the active batch so the engine doesn't redraw earlier scenery on
+	# each warmup frame. The pass restores every flag for the final scene draw.
 	var deferred_background := _begin_covered_background_warmup()
 	_qa_load_mark("initial_visual_start")
+	var isolate_batches := OS.has_feature("web") and SceneRouter.has_opaque_loading_cover(self) \
+			or deferred_background and OS.has_feature("ios")
 	var initial_warmup := InitialVisualWarmup.warm(self, deferred_background,
-			deferred_background and OS.has_feature("ios"))
+			isolate_batches)
+	# Share covered draw frames with the material probes. Waiting for the
+	# scenery first meant rendering the full course again for every probe.
+	var parallel_web_warmup := OS.has_feature("web") and isolate_batches and initial_warmup != null
+	if parallel_web_warmup:
+		_startup_warmup = ShaderWarmup.warm(self, {}, RunnerTrack.SHADER_WARMUP_SCOPE,
+				initial_warmup.originally_visible_ids())
+		_qa_load_mark("shader_warm_start")
 	# Native Compatibility traces show the generic 128-probe pass consumes the
 	# loading budget before original geometry draws. Android and iOS both warm
 	# actual scene instances here; exact HUD/contact-pair and final sky draws
@@ -338,7 +354,7 @@ func _ready() -> void:
 		_qa_load_mark("build_finished_no_deferred_sky")
 	# Native covered loading already drew original instances. Keep the generic
 	# resource-inventory pass on the existing non-covered path only.
-	if not deferred_background:
+	if not deferred_background and not parallel_web_warmup:
 		# Select only runner late-content probes. Shared cached materials,
 		# visible nodes, feature probes and particles remain unchanged on web.
 		_startup_warmup = ShaderWarmup.warm(self, {}, RunnerTrack.SHADER_WARMUP_SCOPE)
@@ -361,6 +377,7 @@ func _ready() -> void:
 
 
 func _qa_load_mark(stage: String) -> void:
+	BootProfiler.lifecycle_event("runner_load_stage", {"stage": stage})
 	if not _qa_native_load_trace:
 		return
 	print("[runner_load_qa] stage=%s elapsed_ms=%d frame=%d" % [
@@ -368,14 +385,15 @@ func _qa_load_mark(stage: String) -> void:
 		Engine.get_process_frames()])
 
 
-static func use_covered_background_warmup(native_platform: bool, renderer: String) -> bool:
-	return native_platform and renderer == "gl_compatibility"
+static func use_covered_background_warmup(native_platform: bool, renderer: String,
+		web_platform: bool = false) -> bool:
+	return (native_platform or web_platform) and renderer == "gl_compatibility"
 
 
 func _begin_covered_background_warmup() -> bool:
 	if GameConfig.is_headless() or not use_covered_background_warmup(
 			OS.has_feature("android") or OS.has_feature("ios"),
-			RenderingServer.get_current_rendering_method()) \
+			RenderingServer.get_current_rendering_method(), OS.has_feature("web")) \
 			or not SceneRouter.has_opaque_loading_cover(self) \
 			or not is_instance_valid(_world_env):
 		return false
@@ -691,6 +709,7 @@ func _commit_activity_tick() -> void:
 
 
 func _enter_running(retry: bool) -> void:
+	SaveManager.set_gameplay_defer_autosave(true)
 	# Enroll before the first activity tick can identify this as a returning save.
 	if not _is_daily() and _guidance.begin(SaveManager.data):
 		_persist_guidance()
@@ -940,7 +959,12 @@ func _ease_camera_target(target: Vector3, delta: float, snap: bool) -> void:
 		# Transport only forward travel immediately; lane, jump height, intro
 		# dolly and changes to the chase distance retain their existing easing.
 		camera.position.z += player.position.z - _camera_follow_z
+		# Follow the already-eased lane motion promptly. The former 9/s camera
+		# response let the penguin reach the portrait edge before the camera
+		# caught up, then pulled it back after the lane change finished.
+		var lateral_x := lerpf(camera.position.x, target.x, 1.0 - exp(-32.0 * delta))
 		camera.position = camera.position.lerp(target, clampf(delta * 9.0, 0.0, 1.0))
+		camera.position.x = lateral_x
 	_camera_follow_z = player.position.z
 
 
@@ -1150,6 +1174,7 @@ func _on_death() -> void:
 func _finish_run(completed: bool = false) -> void:
 	if _dead:
 		return
+	SaveManager.set_gameplay_defer_autosave(false, false)
 	_commit_activity_tick()
 	_daily_completed = completed and _is_daily()
 	_dead = true
@@ -1206,6 +1231,8 @@ func _finish_run(completed: bool = false) -> void:
 		is_best = score > previous
 	else:
 		is_best = Progression.submit_runner_score(score, player.distance if player != null else 0.0)
+	Progression.increment_stat("runner_runs_finished", 1)
+	var play_streak := _apply_play_streak_settlement()
 	Progression.evaluate_runner_achievements()
 	var fish_before := Progression.get_fish()
 	if fish > 0:
@@ -1222,6 +1249,7 @@ func _finish_run(completed: bool = false) -> void:
 		"board": missions.board_summary(),
 		"mission_rewards": missions.rewards_this_run(),
 		"fish_banked": fish_banked,
+		"play_streak": play_streak,
 		"run_mode": _run_mode(),
 		"feedback": _feedback.result(player.distance if player != null else 0.0,
 			player.final_damage_context() if player != null else {}, UITheme.is_touch(),
@@ -1231,6 +1259,47 @@ func _finish_run(completed: bool = false) -> void:
 	SaveManager.save_now()
 	if not _is_daily():
 		LeaderboardClient.submit_completed_run("runner", "runner", score, _run_board_environment)
+
+
+func _apply_play_streak_settlement() -> Dictionary:
+	var outcome := RunnerDailyChallenge.record_play_streak(SaveManager.data)
+	SaveManager.set_value(RunnerDailyChallenge.PLAY_STREAK_SAVE_KEY, outcome["state"])
+	StreakReminderPolicy.refresh_if_enabled(SaveManager.data)
+	var granted_daily := 0
+	var granted_milestone := 0
+	var unlocked_cosmetics: Array[String] = []
+	var unlocked_labels: Array[String] = []
+	if bool(outcome.get("awarded", false)):
+		var daily_amount := int(outcome.get("daily_fish", 0))
+		var reward_id := String(outcome.get("reward_id", ""))
+		if daily_amount > 0 and not reward_id.is_empty():
+			var before_daily := Progression.get_fish()
+			Progression.add_fish(daily_amount, reward_id)
+			granted_daily = maxi(Progression.get_fish() - before_daily, 0)
+		for milestone: Dictionary in outcome.get("milestones_unlocked", []):
+			var m_fish := int(milestone.get("fish", 0))
+			var m_reward_id := String(milestone.get("reward_id", ""))
+			if m_fish > 0 and not m_reward_id.is_empty():
+				var before_m := Progression.get_fish()
+				Progression.add_fish(m_fish, m_reward_id)
+				granted_milestone += maxi(Progression.get_fish() - before_m, 0)
+			var cosmetic_id := String(milestone.get("cosmetic_id", ""))
+			if not cosmetic_id.is_empty() and Progression.grant_cosmetic_unlock(cosmetic_id):
+				unlocked_cosmetics.append(cosmetic_id)
+			var m_label := String(milestone.get("label", ""))
+			if not m_label.is_empty():
+				unlocked_labels.append(m_label)
+	return {
+		"awarded": bool(outcome.get("awarded", false)),
+		"current": int(outcome.get("current", 0)),
+		"best": int(outcome.get("best", 0)),
+		"daily_fish": granted_daily,
+		"milestone_fish": granted_milestone,
+		"total_fish": granted_daily + granted_milestone,
+		"unlocked_cosmetics": unlocked_cosmetics,
+		"unlocked_labels": unlocked_labels,
+		"next_milestone": outcome.get("next_milestone", {}),
+	}
 
 
 func _advance_catch(delta: float) -> void:
@@ -1245,6 +1314,7 @@ func _advance_catch(delta: float) -> void:
 		_pending_results = {}
 		if hud != null:
 			hud.show_game_over(completed_summary)
+		_schedule_review_request(completed_summary)
 		_emit_lifecycle("runner_results_ready")
 		return
 	# A stalled frame must not skip the entire visible catch. This clock owns
@@ -1260,15 +1330,21 @@ func _advance_catch(delta: float) -> void:
 		# A camera-facing turn awaits an authored front; never substitute the old rig.
 		player._visual.set_pose(PenguinVisual.Pose.AIR)
 		if not UITheme.reduced_motion():
-			var lift := smoothstep(0.20, 0.95, _catch_elapsed)
-			var carry := smoothstep(1.05, 2.05, _catch_elapsed)
+			# The powder lip reaches the feet before lifting the equipped hero.
+			# An early lift left a visible gap and made the penguin float alone.
+			var lift := smoothstep(0.38, 0.83, _catch_elapsed)
+			var carry := smoothstep(0.85, 1.80, _catch_elapsed)
 			player._visual.position = _catch_visual_origin + Vector3(
 				0.30 * carry, 1.35 * lift - 0.25 * carry, 0.30 * lift - 1.40 * carry)
 			var tip := sin(PI * smoothstep(0.20, 1.95, _catch_elapsed))
 			player._visual.rotation = Vector3(0.0, 0.0, -0.18 * tip)
 
 	if chaser != null:
-		chaser.present_overrun(_catch_elapsed / CATCH_TIME)
+		var hero_screen := Vector2(-1.0, -1.0)
+		if camera != null and player != null and player._visual != null \
+				and not camera.is_position_behind(player._visual.global_position):
+			hero_screen = camera.unproject_position(player._visual.global_position)
+		chaser.present_overrun(_catch_elapsed / CATCH_TIME, hero_screen)
 		if hud != null and player != null:
 			hud.set_stats(player.distance, fish, int(_score), _last_multiplier,
 				player.hits_left, chaser.gap)
@@ -1280,7 +1356,42 @@ func _advance_catch(delta: float) -> void:
 	_pending_results = {}
 	if hud != null:
 		hud.show_game_over(summary)
+	_schedule_review_request(summary)
 	_emit_lifecycle("runner_results_ready")
+
+
+func _schedule_review_request(summary: Dictionary) -> void:
+	if GameConfig.is_headless():
+		return
+	var is_mobile := OS.has_feature("ios") or OS.has_feature("android")
+	var is_daily_run := _is_daily()
+	# Let the results settle before asking. Retry/menu navigation cancels this
+	# pending request by clearing _dead or freeing this scene.
+	get_tree().create_timer(1.0).timeout.connect(func() -> void:
+		if is_inside_tree() and _dead and _pending_results.is_empty():
+			var review_requested := false
+			if is_mobile:
+				review_requested = ReviewRequestPolicy.after_results(summary)
+			var runs_finished := Progression.get_stat("runner_runs_finished")
+			var is_new_best := bool(summary.get("is_new_best", false))
+			var newsletter_offered := NewsletterPolicy.should_offer(
+				runs_finished, NewsletterPolicy.status(), review_requested, is_daily_run, is_new_best
+			)
+			if newsletter_offered:
+				NewsletterUI.open_nudge(self)
+			elif is_mobile:
+				var streak_info: Dictionary = summary.get("play_streak", {})
+				var streak_cur := int(streak_info.get("current", 0))
+				if StreakReminderPolicy.should_offer_prompt(
+					StreakReminderPolicy.session_count(),
+					StreakReminderPolicy.prompt_status(),
+					StreakReminderPolicy.is_enabled(),
+					review_requested,
+					newsletter_offered,
+					streak_cur,
+					runs_finished
+				):
+					StreakReminderPrompt.open_nudge(self, summary))
 
 
 ## Restarts in place — no scene reload, so a retry is instant even on the web
@@ -1341,6 +1452,7 @@ func restart() -> void:
 	_camera_hero_height = RunnerCameraComposition.authored_height(player._visual)
 	player.set_input_enabled(false)
 	_connect_player()
+	_biome_blend_settled = false
 	if vfx != null:
 		vfx.clear()
 	if _touch != null and is_instance_valid(_touch):
@@ -1426,11 +1538,17 @@ func _update_follow_fx(pace: float) -> void:
 	if _near_snow != null:
 		_near_snow.global_position = player.global_position + Vector3(
 				player.position.x * -0.5, 3.4, -4.0)
-		_near_snow.amount_ratio = 0.22 if calm else 0.72 + pace * 0.28
-		var flakes := _near_snow.process_material as ParticleProcessMaterial
-		flakes.initial_velocity_min = 0.5 if calm else 2.0
-		flakes.initial_velocity_max = 1.0 if calm else 4.5
-		flakes.gravity = Vector3(0.1, -1.0, 1.0) if calm else Vector3(0.6, -3.4, 9.0)
+		var target_ratio := 0.22 if calm else 0.72 + pace * 0.28
+		if absf(target_ratio - _near_snow_last_ratio) > 0.005:
+			_near_snow_last_ratio = target_ratio
+			_near_snow.amount_ratio = target_ratio
+		if not _follow_fx_calm_init or calm != _follow_fx_last_calm:
+			_follow_fx_calm_init = true
+			_follow_fx_last_calm = calm
+			var flakes := _near_snow.process_material as ParticleProcessMaterial
+			flakes.initial_velocity_min = 0.5 if calm else 2.0
+			flakes.initial_velocity_max = 1.0 if calm else 4.5
+			flakes.gravity = Vector3(0.1, -1.0, 1.0) if calm else Vector3(0.6, -3.4, 9.0)
 	if _spindrift != null:
 		# Gentle, multi-second gust envelope; fixed quiet strength in Reduced Motion.
 		# Emission points stay outside the lane deck and normals blow outward.
@@ -1537,13 +1655,16 @@ func _build_environment() -> void:
 	# Higher and softer than the blockout rig. Pooled contact patches provide
 	# timing; long raking shadows no longer cross whole lanes or black out paint.
 	sun.rotation_degrees = Vector3(-58.0, 152.0, 0.0)
-	sun.shadow_enabled = String(SettingsManager.get_setting("display", "shadow_quality")) != "off"
-	sun.directional_shadow_max_distance = 90.0
+	var shadow_quality := String(SettingsManager.get_setting("display", "shadow_quality"))
+	sun.shadow_enabled = shadow_quality != "off"
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 18.0 if shadow_quality == "low" else 24.0
 	sun.shadow_bias = 0.03
 	sun.shadow_normal_bias = 1.6
-	sun.shadow_blur = 3.0
+	sun.shadow_blur = 2.0
 	add_child(sun)
 	_sun = sun
+	_biome_blend_settled = false
 
 	var fill := DirectionalLight3D.new()
 	fill.light_color = day["fill"]
@@ -1666,6 +1787,7 @@ func _environment_blend_target(biome: int) -> Dictionary:
 		_environment_target = _runner_environment(biome)
 		_environment_target_biome = biome
 		_environment_target_art_set = _runner_art_set
+		_biome_blend_settled = false
 	return _environment_target
 
 
@@ -1673,47 +1795,56 @@ func _blend_biome(delta: float) -> void:
 	if _world_env == null or track == null or player == null:
 		return
 	var want := _environment_blend_target(track.biome_at_z(player.position.z))
-	if want.is_empty():
+	if want.is_empty() or _biome_blend_settled:
+		return
+	var k := clampf(delta * 0.9, 0.0, 1.0)
+	if k <= 0.0:
 		return
 	var env := _world_env.environment
 	var sky_mat := env.sky.sky_material as ProceduralSkyMaterial
-	var k := clampf(delta * 0.9, 0.0, 1.0)
+	var target_sky_top: Color = want.get("sky_top", sky_mat.sky_top_color if sky_mat != null else Color.WHITE)
+	var target_sky_horizon: Color = want.get("sky_horizon", sky_mat.sky_horizon_color if sky_mat != null else Color.WHITE)
+	var target_ground_horizon: Color = want.get("ground_horizon", sky_mat.ground_horizon_color if sky_mat != null else Color.WHITE)
+	var target_ground_bottom: Color = want.get("ground_bottom", sky_mat.ground_bottom_color if sky_mat != null else Color.WHITE)
+	var target_fog: Color = want.get("fog", env.fog_light_color)
+	var target_fog_density := float(want.get("fog_density", env.fog_density))
+	var target_ambient := float(want.get("ambient", env.ambient_light_energy))
+	var target_ambient_color: Color = want["ambient_color"]
+	var target_sky_contrib := float(want["sky_contribution"])
 	if _painted_sea != null:
 		_painted_sea.blend_environment(want, k)
 	if _painted_clouds != null:
 		_painted_clouds.blend_environment(want, k)
+	var sky_changed := false
 	if sky_mat != null:
 		# Compatibility dirties sky radiance even for identical uniform writes.
 		# Preserve the exact blend, but stop resubmitting unchanged colors.
-		var sky_top := sky_mat.sky_top_color.lerp(
-			want.get("sky_top", sky_mat.sky_top_color), k)
+		var sky_top := sky_mat.sky_top_color.lerp(target_sky_top, k)
 		if sky_top != sky_mat.sky_top_color:
+			sky_changed = true
 			sky_mat.sky_top_color = sky_top
-		var sky_horizon := sky_mat.sky_horizon_color.lerp(
-			want.get("sky_horizon", sky_mat.sky_horizon_color), k)
+		var sky_horizon := sky_mat.sky_horizon_color.lerp(target_sky_horizon, k)
 		if sky_horizon != sky_mat.sky_horizon_color:
+			sky_changed = true
 			sky_mat.sky_horizon_color = sky_horizon
-		var ground_horizon := sky_mat.ground_horizon_color.lerp(
-			want.get("ground_horizon", sky_mat.ground_horizon_color), k)
+		var ground_horizon := sky_mat.ground_horizon_color.lerp(target_ground_horizon, k)
 		if ground_horizon != sky_mat.ground_horizon_color:
+			sky_changed = true
 			sky_mat.ground_horizon_color = ground_horizon
-		var ground_bottom := sky_mat.ground_bottom_color.lerp(
-			want.get("ground_bottom", sky_mat.ground_bottom_color), k)
+		var ground_bottom := sky_mat.ground_bottom_color.lerp(target_ground_bottom, k)
 		if ground_bottom != sky_mat.ground_bottom_color:
+			sky_changed = true
 			sky_mat.ground_bottom_color = ground_bottom
-	env.fog_light_color = env.fog_light_color.lerp(want.get("fog", env.fog_light_color), k)
-	env.fog_density = lerpf(env.fog_density,
-			float(want.get("fog_density", env.fog_density)), k)
-	env.ambient_light_energy = lerpf(env.ambient_light_energy,
-		float(want.get("ambient", env.ambient_light_energy)), k)
-	env.ambient_light_color = env.ambient_light_color.lerp(want["ambient_color"], k)
-	env.ambient_light_sky_contribution = lerpf(env.ambient_light_sky_contribution,
-			float(want["sky_contribution"]), k)
+	env.fog_light_color = env.fog_light_color.lerp(target_fog, k)
+	env.fog_density = lerpf(env.fog_density, target_fog_density, k)
+	env.ambient_light_energy = lerpf(env.ambient_light_energy, target_ambient, k)
+	env.ambient_light_color = env.ambient_light_color.lerp(target_ambient_color, k)
+	env.ambient_light_sky_contribution = lerpf(env.ambient_light_sky_contribution, target_sky_contrib, k)
 	if _sun != null:
 		_sun.light_color = _sun.light_color.lerp(want.get("sun", _sun.light_color), k)
 		_sun.light_energy = lerpf(_sun.light_energy,
 			float(want.get("sun_energy", _sun.light_energy)), k)
-	var horizon: Color = want.get("sky_horizon", Color(0.4, 0.72, 0.94))
+	var horizon: Color = target_sky_horizon
 	if _fill != null:
 		_fill.light_color = _fill.light_color.lerp(want["fill"], k)
 		_fill.light_energy = lerpf(_fill.light_energy, float(want["fill_energy"]), k)
@@ -1735,6 +1866,25 @@ func _blend_biome(delta: float) -> void:
 		var drift_tint := shaft.lerp(Color.WHITE, 0.62)
 		_drift_mat.albedo_color = drift_now.lerp(Color(
 				drift_tint.r, drift_tint.g, drift_tint.b, drift_now.a), k)
+	var settled := (
+		not sky_changed
+		and env.fog_light_color.is_equal_approx(target_fog)
+		and absf(env.fog_density - target_fog_density) < 0.0001
+		and absf(env.ambient_light_energy - target_ambient) < 0.0005
+		and env.ambient_light_color.is_equal_approx(target_ambient_color)
+		and absf(env.ambient_light_sky_contribution - target_sky_contrib) < 0.0005
+	)
+	if _sun != null:
+		settled = settled and _sun.light_color.is_equal_approx(want.get("sun", _sun.light_color)) \
+			and absf(_sun.light_energy - float(want.get("sun_energy", _sun.light_energy))) < 0.0005
+	if _fill != null:
+		settled = settled and _fill.light_color.is_equal_approx(want["fill"]) \
+			and absf(_fill.light_energy - float(want["fill_energy"])) < 0.0005
+	if _rim != null:
+		settled = settled and _rim.light_color.is_equal_approx(want["rim"]) \
+			and absf(_rim.light_energy - float(want["rim_energy"])) < 0.0005
+	if settled:
+		_biome_blend_settled = true
 
 
 ## Snow around the lens. The racing courses get this through CourseBase; the
@@ -1840,6 +1990,7 @@ func _toggle_pause() -> void:
 		_touch.cancel_gesture()
 	if player != null:
 		player.set_input_enabled(false)
+	SaveManager.set_gameplay_defer_autosave(false, true)
 	tree.paused = true
 	_refresh_guidance()
 	_pause_layer = CanvasLayer.new()
@@ -2015,6 +2166,8 @@ func _close_pause() -> void:
 		_touch.cancel_gesture()
 	if player != null:
 		player.set_input_enabled(running and not _dead)
+	if running and not _dead:
+		SaveManager.set_gameplay_defer_autosave(true)
 	_refresh_guidance()
 
 
@@ -2065,6 +2218,7 @@ func _restore_covered_viewport() -> void:
 
 
 func _exit_tree() -> void:
+	SaveManager.set_gameplay_defer_autosave(false, false)
 	Telemetry.run_ended("quit", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
 	if running and not _dead and missions != null:

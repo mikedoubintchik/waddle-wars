@@ -45,15 +45,18 @@ func _ready() -> void:
 			chunk.biome = biome
 			track.add_child(chunk)
 			_check(track._add_obstacle(chunk, RunnerTrack.Kind.BLOCK, 0, 1, -20.0), "live BLOCK placement accepted")
+			chunk.finish(false)
 			var area := chunk.get_child(0) as Area3D
-			var visual := area.get_child(1) as MeshInstance3D
+			var visual := chunk.get_node_or_null("ObstacleBlocks") as MultiMeshInstance3D
 			var collider := (area.get_child(0) as CollisionShape3D).shape as BoxShape3D
 			_check(collider.size == Vector3(2.3, 2.0, 1.5), "BLOCK collider untouched in every biome")
-			_check(bool(visual.get_meta("reference_ice_block", false))
-				and visual.mesh == block and visual.material_override == material,
+			_check(visual != null and bool(visual.get_meta("reference_ice_block", false))
+				and visual.multimesh.mesh == block and visual.material_override == material,
 				"every BLOCK uses ice geometry/material, never a wooden crate")
-			_check(visual.rotation == Vector3.ZERO, "ice follows collision axes")
-			_check(visual.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "flat ice card cannot cast detached sun silhouette")
+			var block_transforms: Array = visual.get_meta("instance_transforms") if visual != null and visual.has_meta("instance_transforms") else []
+			var block_xform := block_transforms[0] as Transform3D if not block_transforms.is_empty() else (visual.multimesh.get_instance_transform(0) if visual != null else Transform3D())
+			_check(visual != null and block_xform.basis == Basis.IDENTITY, "ice follows collision axes")
+			_check(visual != null and visual.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "flat ice card cannot cast detached sun silhouette")
 			_check(track._add_obstacle(chunk, RunnerTrack.Kind.BLOCK, 1, 1, -20.0)
 				and not track._add_obstacle(chunk, RunnerTrack.Kind.BLOCK, 2, 1, -20.0),
 				"ice replacement preserves mandatory free lane")
@@ -89,6 +92,7 @@ func _test_generated_patterns(block: Mesh, material: Material) -> void:
 					var rng := RandomNumberGenerator.new()
 					rng.seed = seed_value
 					track._run_pattern(pattern, chunk, rng, 0.8)
+					chunk.finish(not rendered)
 					var signature := PackedStringArray()
 					var ice_count := 0
 					var only_ice := true
@@ -100,9 +104,11 @@ func _test_generated_patterns(block: Mesh, material: Material) -> void:
 							area.get_meta("lane", -1), area.get_meta("span", 1), area.position])
 						if rendered and area.get_meta("kind", "") == "block":
 							ice_count += 1
-							var visual := area.get_child(1) as MeshInstance3D
-							only_ice = only_ice and (visual.mesh == block
-								and visual.material_override == material)
+					if rendered and ice_count > 0:
+						var blocks := chunk.get_node_or_null("ObstacleBlocks") as MultiMeshInstance3D
+						only_ice = blocks != null and blocks.multimesh.mesh == block \
+							and blocks.material_override == material \
+							and blocks.multimesh.instance_count == ice_count
 					if rendered:
 						# MIXED may legitimately roll only jump/slide rows. Weave and
 						# pinch guarantee full-height obstacles in this difficulty range.
@@ -130,7 +136,7 @@ func _test_powerup_pickups() -> void:
 		_check(pickup.is_in_group(RunnerConfig.GROUP_POWERUP)
 			and not pickup.is_in_group(RunnerConfig.GROUP_HAZARD), "powerup remains a collectible, never an ice hazard")
 		var visual := pickup.body.get_child(0) as MeshInstance3D
-		_check(visual.mesh == RunnerTrack._crate_mesh(id)
+		_check(visual.mesh == RunnerTrack.PickupReference.mesh(id)
 			and visual.mesh != Ice.block_mesh(), "powerup keeps its distinct icon solid")
 		_check(pickup.collect() == id and pickup.collect() == &"", "powerup awards original id exactly once")
 	track.free()
@@ -147,17 +153,20 @@ func _test_ridge_span() -> void:
 	if not placed:
 		track.free()
 		return
+	chunk.finish(false)
 	var area := chunk.get_child(0) as Area3D
 	var collider := (area.get_child(0) as CollisionShape3D).shape as BoxShape3D
-	var visual := area.get_child(1) as MeshInstance3D
-	var left := -0.5
-	var right := 0.5
-	var correct := visual.scale == Vector3.ONE
-	for child: Node in visual.get_children():
-		var card := child as MeshInstance3D
-		left = minf(left, card.position.x - 0.5)
-		right = maxf(right, card.position.x + 0.5)
-		correct = correct and card.mesh == Ice.ridge_mesh() and card.scale == Vector3.ONE
+	var ridges := chunk.get_node_or_null("ObstacleRidges") as MultiMeshInstance3D
+	var left := INF
+	var right := -INF
+	var correct := ridges != null and ridges.multimesh.mesh == Ice.ridge_mesh() and ridges.scale == Vector3.ONE
+	if ridges != null:
+		var ridge_transforms: Array = ridges.get_meta("instance_transforms") if ridges.has_meta("instance_transforms") else []
+		for index: int in ridges.multimesh.instance_count:
+			var t: Transform3D = ridge_transforms[index] if index < ridge_transforms.size() else ridges.multimesh.get_instance_transform(index)
+			left = minf(left, t.origin.x - 0.5)
+			right = maxf(right, t.origin.x + 0.5)
+			correct = correct and t.basis.get_scale().is_equal_approx(Vector3.ONE)
 	_check(correct, "wide ridge uses cached aspect-correct copies")
 	_check(is_equal_approx(right - left, collider.size.x), "ridge artwork spans exact collision width")
 	_check(is_equal_approx(collider.size.y, RunnerTrack.LOW_HEIGHT) and is_equal_approx(collider.size.z, RunnerTrack.LOW_DEPTH),

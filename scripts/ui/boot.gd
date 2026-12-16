@@ -14,10 +14,13 @@ var _landscape_logo: TextureRect
 func _ready() -> void:
 	if BootProfiler.enabled():
 		print("[ww-startup] boot_ready_ms=", Time.get_ticks_msec())
-	_build_first_frame()
-	var viewport := get_viewport()
-	if viewport != null and not viewport.size_changed.is_connected(_apply_layout):
-		viewport.size_changed.connect(_apply_layout)
+	# The public HTML cover already renders these frames on Web. Only builds
+	# that still ship the authored launch still need the in-engine surface.
+	if not OS.has_feature("web") or ResourceLoader.exists(PORTRAIT_STILL):
+		_build_first_frame()
+		var viewport := get_viewport()
+		if viewport != null and not viewport.size_changed.is_connected(_apply_layout):
+			viewport.size_changed.connect(_apply_layout)
 	# The web page owns its cover until the main menu's first draw.
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval(

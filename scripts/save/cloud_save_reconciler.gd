@@ -75,6 +75,7 @@ static func _signature(value: Dictionary) -> String:
 	# saves without them retain their exact pre-feature signature.
 	wallet_progress.erase("cosmetic_target")
 	wallet_progress.erase("runner_daily_records")
+	wallet_progress.erase("runner_play_streak")
 	return JSON.stringify(JSON.parse_string(JSON.stringify(wallet_progress))).sha256_text()
 
 
@@ -349,6 +350,9 @@ static func reconcile(local_raw: Dictionary, cloud_raw: Dictionary) -> Dictionar
 	merged["runner_guidance"] = merge_runner_guidance(local.get("runner_guidance"), cloud.get("runner_guidance"))
 	merged["runner_daily_records"] = DailyTrail.merge_records(
 		local.get("runner_daily_records"), cloud.get("runner_daily_records"))
+	if local.has(DailyTrail.PLAY_STREAK_SAVE_KEY) or cloud.has(DailyTrail.PLAY_STREAK_SAVE_KEY):
+		merged[DailyTrail.PLAY_STREAK_SAVE_KEY] = DailyTrail.merge_play_streak(
+			local.get(DailyTrail.PLAY_STREAK_SAVE_KEY), cloud.get(DailyTrail.PLAY_STREAK_SAVE_KEY))
 	# Preference follows this device, including an explicit clear. A cloud
 	# choice is recovered only when this device has never stored the field.
 	var target: Variant = local.get("cosmetic_target", cloud.get("cosmetic_target", ""))

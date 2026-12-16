@@ -120,8 +120,17 @@ def debug_preset(config: dict, version: str, build: int) -> str:
     return preset
 
 
-def bounded_properties(text: str) -> str:
-    for key, value in BUILD_PROPERTIES.items():
+def bounded_properties(text: str, *, parallel: bool = False, workers: int = 2, caching: bool = False) -> str:
+    if type(workers) is not int or not 1 <= workers <= 16:
+        raise ValueError("Gradle worker count must be an integer between 1 and 16")
+    props = dict(BUILD_PROPERTIES)
+    if parallel or workers != 2 or caching:
+        props["org.gradle.parallel"] = "true" if parallel else "false"
+        props["org.gradle.workers.max"] = str(workers)
+        props["org.gradle.caching"] = "true" if caching else "false"
+        if workers > 2:
+            props["org.gradle.jvmargs"] = "-Xmx3072m"
+    for key, value in props.items():
         pattern = rf"(?m)^\s*{re.escape(key)}\s*=.*$"
         replacement = f"{key}={value}"
         text = re.sub(pattern, replacement, text) if re.search(pattern, text) else text.rstrip() + "\n" + replacement + "\n"

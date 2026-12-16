@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-10-27T16:58:14.683786+00:00",
+  "updated_utc": "2026-11-27T17:21:23.217842+00:00",
   "coordinator_thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772",
   "ledger_writer": "coordinator only",
   "selected_checkout": "/Users/ninja/Fun/waddle-wars",
@@ -967,7 +967,7 @@
         "Trigger below15GB; no shared build state mutation; report actual reclaimed/free"
       ],
       "expected_result": "compact cleanup receipt",
-      "result": "Two bounded passes recovered~1.45GB; further3\u20135GB target unavailable in safe scope. Old50/51, active52, devices/evidence preserved. reserve-cleanup.json and reserve-cleanup-r2.json."
+      "result": "Two bounded passes recovered~1.45GB; further3–5GB target unavailable in safe scope. Old50/51, active52, devices/evidence preserved. reserve-cleanup.json and reserve-cleanup-r2.json."
     },
     {
       "id": "WW12-MEDIA",
@@ -994,7 +994,7 @@
       "id": "WW12-FULL-CLEANUP",
       "revision": 1,
       "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
-      "status": "assigned",
+      "status": "accepted_closed",
       "checkout": "/Users/ninja/.codex/worktrees/analytics-funnel/waddle-wars",
       "source_baseline": "Native1.2 build52 signed/uploaded; Apple preview processing; see canonical ACTIVE_STATE",
       "writable_paths": [
@@ -1018,9 +1018,644 @@
         "Measured reclaimed/free space and exact blockers"
       ],
       "expected_result": "docs/review/full-cleanup-20261030/receipt.json and compact completion",
-      "wait_cursor": "87ebf657-ad18-495a-a12d-180c3f3a53ec:3"
+      "wait_cursor": "87ebf657-ad18-495a-a12d-180c3f3a53ec:3",
+      "disposition": "Cleanup and subsequent owner-authorized consolidation accepted after receipt review and clean main HEAD check at16a2866cea74448c64e83996914fc99821a429ea. Canonical checkout is /Users/ninja/Fun/waddle-wars; historical origin path retained above.",
+      "result_receipts": [
+        "docs/review/full-cleanup-20261030/receipt.json",
+        "/Users/ninja/.codex/archive-receipts/waddle-wars/main-consolidation-20261030/receipt.json"
+      ],
+      "observation": {
+        "lesson": "One authoritative checkout with a parked analytics branch removes stale runtime-path ambiguity; historical sealed receipts remain immutable and require path translation, not replay.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-MAIL-DELIVERY-20261102",
+      "revision": 1,
+      "worker": "WW Infra",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        "docs/review/mail-delivery-20261102/"
+      ],
+      "acceptance": [
+        "Read-only sender/provider authentication diagnosis; exact DNS/header evidence and corrective plan; no test emails or DNS mutations"
+      ],
+      "expected_result": "Compact findings and exact missing evidence",
+      "wait_cursor": "fde9e6e2-62a0-48c5-b1ca-d1fb5a7971f3:8",
+      "disposition": "Read-only investigation and separately owner-authorized Infra fixes accepted from applied-fix-receipt.json; coordinator independently confirmed public DMARC DNS. No repeat mutations or test messages.",
+      "result_receipts": [
+        "docs/review/mail-delivery-20261102/infra-handoff.json",
+        "docs/review/mail-delivery-20261102/applied-fix-receipt.json"
+      ]
+    },
+    {
+      "id": "WW-ANALYTICS-POLICY-20261102",
+      "revision": 1,
+      "worker": "analytics_policy",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        "docs/review/analytics-policy-20261102/"
+      ],
+      "acceptance": [
+        "Determine exact maximal collection, opt-out migration/disclosure implications and lawful implementation options using primary sources; no runtime changes"
+      ],
+      "expected_result": "Specific implementation scope or blocker",
+      "disposition": "Read-only review accepted; implementation pending owner choice between simplified consent UX and aggregate-only design. No forced retention migration.",
+      "result_receipt": "docs/review/analytics-policy-20261102/recommendation.md"
+    },
+    {
+      "id": "WW-ANALYTICS-SURFACE-PROD-20261102",
+      "revision": 4,
+      "worker": "WW Performance / 01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "main 16a2866cea74448c64e83996914fc99821a429ea plus preserved coordination/marketing dirt; parked analytics 794883fcbd475eebf9f2d169a08615871f4a0d9a",
+      "writable_paths": [
+        "tools/tests/web_analytics.test.mjs",
+        "web-host/migrations/0002_analytics_surface.sql",
+        "web-host/src/analytics.js",
+        "web-host/src/telemetry.test.mjs",
+        "web-host/tests/analytics.test.mjs",
+        "web/analytics.js",
+        "web/oauth-home.html",
+        "web/oauth-privacy.html",
+        "docs/review/analytics-surface-production-20261102/",
+        "export_presets.cfg: generated WADDLE_ANALYTICS block only",
+        "scripts/utilities/telemetry.gd",
+        "scripts/save/settings_manager.gd",
+        "scripts/ui/settings_premium.gd",
+        "scripts/ui/settings_menu.gd",
+        "web/native/privacy.html",
+        "web/native/delete-data.html",
+        "tests/telemetry_test.gd",
+        "Relevant analytics/settings tests and release configuration after exact scope recorded in result"
+      ],
+      "acceptance": [
+        "Integrate compatible surface coverage excluding export_presets.cfg; preserve consent policy",
+        "Applicable full local gates then authorized CLI/API production deployment and schema/readback",
+        "Reuse current native source evidence; no native rebuild unless required by actual changed boundary",
+        "Exact production IDs, delivery evidence and blockers; no fabricated user traffic",
+        "Owner Nov2 explicitly reiterates required always-on analytics/no selector; implement explicit required policy, not fictional consent; update disclosures and validate migration/new install paths. Do not broaden existing event vocabulary or add account identifiers.",
+        "No choice-preserving coverage-only deployment may be reported as completing owner request. Identify specific release-policy gaps accurately; no generic assumption all first-party analytics requires consent."
+      ],
+      "expected_result": "Verified production receipt; ownership includes serialized analytics deployment/build operations until returned; no other runtime writers",
+      "dependency_correction": "Required generated bridge synchronization revealed by 1 failing test of113. Preserve unrelated preset values; do not import parked preset drift. Worker retains exclusive ownership.",
+      "result_receipt": "docs/review/analytics-surface-production-20261102/production-receipt.json",
+      "disposition": "Web-only release verified; coordinator public-root build/required-v2 readback and accepted focused visuals. Native deferred. Runtime/build/deploy ownership returned.",
+      "retention_authorization": "docs/review/analytics-surface-production-20261102/owner-retention-authorization.json",
+      "release_scope": "Owner November2: Ship web; defer native release. No native build/store/privacy questionnaire work. Prepared native source not released; keep live native notices accurate.",
+      "observation": {
+        "lesson": "Audit all platform-specific privacy entry points before freezing; use explicit nonvisual delta provenance rather than recapture identical layouts. Retention ownership must be resolved before parallel cleanup/release.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-ANALYTICS-RETENTION-RECONCILE-20261102",
+      "revision": 2,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        "tools/storage retention registry under lock",
+        "docs/review/analytics-retention-reconcile-20261102/cleanup receipts",
+        "Archive/CURRENT records exclusively for two named old web roots"
+      ],
+      "acceptance": [
+        "Retire only /Users/ninja/Fun/waddle-wars/build/guest-leaderboard-release-r2 and /Users/ninja/Fun/waddle-wars/build/analytics-production-candidate children proven safe after Drive hash/readback and CURRENT verification",
+        "Preserve live current web output, useful fallback, signed native builds, QA/source and unverified originals",
+        "Record exact removed paths, archive identities, registry readback and measured free space; stop if ownership conflict"
+      ],
+      "expected_result": "One compact preservation-backed cleanup handoff with exact source/receipt identity, checks, unresolved blockers and cleanup state",
+      "disposition": "Accepted: six obsolete roots removed only after Drive preservation/readback; CURRENT and registry verified; current/fallback retained; 50 storage checks and signed52 hashes verified. Net free-space gain3,828,256,768bytes, final31,743,344,640bytes. Archive/registry ownership returned; heartbeat paused.",
+      "wait_cursor": "cb703503-d5de-4ab2-b7f8-0a1cb22c6ffb:32",
+      "result_receipt": "docs/review/analytics-retention-reconcile-20261102/cleanup/completion.json",
+      "observation": {
+        "lesson": "Release-limited retention exceptions need explicit postrelease retirement; Drive per-file limit requires split verified parts, with byte readback before local deletion.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-ANALYTICS-NATIVE-PROD-20261102",
+      "revision": 2,
+      "worker": "WW Performance / 01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "status": "delivery_accepted_external_evidence_pending",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "001c0857ff9bf8fdbb8e32315e10f4f4c51d9c79; preserve unrelated dirty files",
+      "authorization": "Direct human turn01a19e58-c011-7dc1-ba34-7995809a888a verified by root: Now get analytics shipped for iOS and Android too so the noon report covers all four platforms.",
+      "writable_paths": [
+        "Native analytics integration/version/build config",
+        "Native privacy/disclosure drafts and release tooling required for exact native candidate",
+        "docs/review/analytics-native-production-20261102/"
+      ],
+      "acceptance": [
+        "Fresh unused native version/build; source-bound validation with unchanged web evidence reused",
+        "Accurate store privacy metadata and published native notice matched to actual release",
+        "CLI/API preferred, native-only changed-boundary tests; no routine personal device replay",
+        "Verified store rollout distinct from submission; genuine per-platform collection evidence and operator exclusions",
+        "Respect storage gates; no deletion of unique evidence or broad cleanup"
+      ],
+      "expected_result": "Immutable source and signed hashes, exact store states, delivery evidence, known blockers and cleanup. Worker owns serialized native build/store/browser operations; coordinator checkpoint/acceptance.",
+      "result_receipt": "docs/review/analytics-native-production-20261102/bounded-postpublication-verification.json",
+      "disposition": "r1 shipped exact build53 both stores; four-source noon report pipeline verified. Postpublication telemetry has no attributable native53 events after excluding operator IDs, so public-install collection unverified. r2 Play listing copy corrected and committed/read back; managed publication pending. Implementation/shipping closed; existing follow-up owns external evidence only.",
+      "progress_estimate_percent": 85,
+      "wait_cursor": "a2825ab3-26e5-49c9-9f8b-6f0f26254c0f:192",
+      "focused_correction": "Public Google About optional-analytics wording -> accurate required analytics; preserve other text, CLI/API readback and submission state.",
+      "listing_correction_receipt": "docs/review/analytics-native-production-20261102/google-listing-copy-receipt.json"
+    },
+    {
+      "id": "WW-REPORTING-ACCESS-20261109",
+      "revision": 1,
+      "worker": "WW Performance / 01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        "tools/analytics/collect_live.py",
+        "tools/analytics/test_collect_live.py"
+      ],
+      "acceptance": [
+        "Restore Cloudflare D1/website reads without secrets in output",
+        "Keep website date coverage explicit under rate limit/truncation",
+        "Run focused tests and fresh full collector; no release or store changes"
+      ],
+      "expected_result": "Exact diff and fresh provider statuses",
+      "result_receipt": "docs/review/reporting-access-20261109/receipt.json",
+      "source_diff_sha256": "a4707f1ed3668f18b9fcb202dff070c5c7578a5a30741b9c9ebacd7273e059f0",
+      "disposition": "Accepted final reporting delta. Six provider sources accessible; website seven dates/22 rows; 26 tests and diff check pass. Native public-install evidence remains separate.",
+      "observation": {
+        "lesson": "Refresh local OAuth before read; batch low-cost GraphQL date ranges and label truncation/rate limits explicitly.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEBSITE-ACQUISITION-METRICS-20261109",
+      "revision": 2,
+      "worker": "WW Performance / 01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "writable_paths": [
+        "tools/analytics/collect_live.py",
+        "tools/analytics/test_collect_live.py",
+        "docs/analytics/REPORTING.md",
+        "existing waddle-wars-daily-performance automation prompt"
+      ],
+      "acceptance": [
+        "Replace website device-count KPI with separate marketing edge traffic and tracked outbound intent",
+        "Use same rolling24h window, exclude known operator ID, keep play host separate",
+        "Label bots/QA, distinct denominators, and no confirmed install/play attribution",
+        "Run focused checks and full read-only collector"
+      ],
+      "expected_result": "Exact source diff and fresh eight-source collector evidence",
+      "result_receipt": "docs/review/website-acquisition-metrics-20261109/receipt.json",
+      "source_diff_sha256": "ba14cd1e82a415dd686f16fa254ec37a08987bc7ff6472c53bbb8a86c15071e1",
+      "disposition": "Accepted r2 final. Eight sources accessible;35 marketing edge visits,2 tracked visit sessions,0 same-session clicked sessions,0% recorded outbound click-through.28 tests and diff check pass. Same-session tracked denominator, not edge visits; no confirmed installs/plays.",
+      "observation": {
+        "lesson": "Acquisition reports should separate edge traffic from tracked site actions and avoid ratios across unlike denominators.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEB-CONVERSION-ATTRIBUTION-20261109",
+      "revision": 2,
+      "worker": "WW Performance / 01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "status": "accepted_released_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "source_baseline_sha256": {
+        "web/analytics.js": "7756c4bf83aa6e60e4b7ce2967e8454bab3fd4d704b4f093354f890588779b08",
+        "web-host/src/analytics.js": "f2d9eaa001f7632430cfbab5c3dc39b68594123fc06d1d51214c41a954ffbec3",
+        "tools/analytics/collect_live.py": "f426a26fc122fcaa46a253da4d5fd029a52d48580aba8086d34473b2486001aa",
+        "tools/analytics/test_collect_live.py": "c6f830a9092fb403e106db1e08ff11c8f6d94236414c1995299ec8f38e12ab3e",
+        "docs/analytics/REPORTING.md": "1c19fca734122cbf6fdbfb395809bc7935e87b4c749e36944bfa39018e0d721a",
+        "web/oauth-privacy.html": "801fd59743f8e6e42211ea8a722aa1ea2d5646335b8d9bfb8c3589d8ff4715e8"
+      },
+      "writable_paths": [
+        "web/analytics.js",
+        "web-host/src/analytics.js",
+        "new web-host/migrations analytics attribution migration only",
+        "tools/analytics/collect_live.py",
+        "docs/analytics/REPORTING.md",
+        "focused tests for those exact modules",
+        "export_presets.cfg: generated WADDLE_ANALYTICS block only via tools/sync_web_analytics.py",
+        "web/oauth-privacy.html: one bounded browser referral analytics sentence only"
+      ],
+      "acceptance": [
+        "Generate short-lived random click token for website-to-browser-game CTA only; no persistent installation/session/account ID in URL",
+        "Record website click and matched browser-game start/run; accept only valid unexpired token, constrain server-side join to post-click events and one bounded window",
+        "Prevent token logging/leakage where feasible; do not expand analytics data purpose or claim store installs/plays as attributed without evidence",
+        "Exclude known operator traffic; report matched starts/runs separately from raw clicks and edge traffic",
+        "Run focused tests and document exact migration/deployment/privacy implications; no push/deploy/store mutation",
+        "Browser privacy notice accurately explains one-click cross-host referral handoff before release; native notice unchanged"
+      ],
+      "expected_result": "One cohesive exact diff/source identity, changed files, actual focused test pass/fail/skip counts, migration/visual/privacy review, evidence, blocker and cleanup state",
+      "disposition": "Accepted r2 and released. Focused 28 browser/24 backend/20 reporting checks plus source sync/diff/static render passed. Schema4, exact Worker executable, static public hashes and one operator website click→game session→run confirmed. Game pack unchanged. Known operator IDs excluded. Exact production receipt: docs/review/web-conversion-20261109/production-receipt.json. No active worker or further release action.",
+      "wait_cursor": "88e6f0e3-a955-4f02-94f4-019fc664f9ba:26",
+      "observation": {
+        "lesson": "A keepalive CTA click plus bounded navigation wait survived an in-flight page visit; exact executable/source-map semantic reconciliation avoided a duplicate Worker upload. Archive proof and exact successor ownership allowed bounded retirement.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEB-REFERRAL-FALLBACK-PRESERVE-20261109",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "source_baseline": "Exact retained graphics12 fallback at build/guest-leaderboard-release-r2/graphics12; prior cleanup/final-receipt.json retained it without archive proof. Freeze exact file inventory before upload; preserve dirty/untracked source.",
+      "writable_scope": "Only new docs/review/web-conversion-20261109/graphics12-preservation/ receipt/proof files and the project's verified Drive archive/CURRENT. Exclusive archive/CURRENT writer during assignment. No source, build output, registry, ACTIVE_STATE or HANDOFFS edits.",
+      "acceptance": [
+        "Inventory exact graphics12 subtree and dependencies; reuse verified existing Drive objects by hash where available",
+        "Preserve each new unique byte with raw readback, verify complete index/gate/CURRENT and fresh provider identity usable by build_batch.py drive_archive retirement",
+        "Do not delete or move local fallback; coordinator owns sealed batch and actual retirement after proof",
+        "Keep source/current web output and shared restore untouched; report exact hashes, paths, counts, storage cost, blocker and cleanup state"
+      ],
+      "expected_result": "One compact completion handoff with exact archive index, gate receipt, CURRENT readback, provider-check paths and hashes; or exact preservation blocker. No deployment or rebuild.",
+      "disposition": "Accepted complete Drive raw-readback/CURRENT proof: docs/review/web-conversion-20261109/graphics12-preservation/handoff.json. Coordinator hash-relocated 12 benign protected-name source files, sealed successor batch and retired old graphics12; cleanup complete with about 1.11GB free-space gain. Worker returned archive ownership; no active cleanup assignment.",
+      "observation": {
+        "lesson": "Protected filename scan correctly stopped whole-root retirement; relocating hash-verified benign source files outside retired root kept the gate intact and avoided deleting unpreserved bytes.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-CONTROLS-IMPORT-GATE-20261111",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "writable_paths": [
+        "tools/storage retention registry/state for this bounded reconciliation",
+        "docs/review/controls-feel-20261111/import-plan.json and related sealed/cleanup receipts",
+        "the two prior marketing-m07 QA output roots only if verified preservation permits"
+      ],
+      "acceptance": [
+        "Reconcile the existing QA-batch gate that reports marketing-m07-fail-edit-20261109 omitted, accounting for both tracked marketing-m07 QA roots",
+        "Do not delete unique unpreserved evidence, active outputs, source, signed releases or device state",
+        "No broad disk cleanup while exact free space remains above 15 GB; report if it falls below",
+        "Return a safe sealed import-batch plan or exact blocker so coordinator can run Godot import and focused control tests"
+      ],
+      "expected_result": "One compact handoff with exact state/plan identity, changed files, preservation/retirement evidence, actual free bytes, blocker and cleanup state",
+      "disposition": "Accepted bounded tooling-only import plan d50d1887db847d03b43e086f7da75192ca0251c5da9ad55d1f875ee63067ab82 and preflight. Older unpublished marketing image preserved with full Drive byte readback; both local marketing QA roots retained, no deletion. Coordinator owns import execution and future QA batch decision.",
+      "observation": {
+        "lesson": "The existing QA-retention gate could not safely infer that marketing media was disposable; a separate tooling import plan unblocked class-cache refresh while preserving both marketing roots.",
+        "duration_seconds": 449.514,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-CONTROLS-SPACE-20261111",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "writable_paths": [
+        "tools/storage retention registry/state only if a proven bounded retirement requires it",
+        "docs/review/controls-feel-20261111/space-recovery-* receipts",
+        "proven regenerable cache roots selected after dependency checks"
+      ],
+      "acceptance": [
+        "The completed tooling import left 13.40 GB free, below the owner 15 GB decimal trigger; recover a bounded proven set, stopping after free space exceeds 15 GB",
+        "Do not touch the current Godot .godot warm cache while coordinator is preparing focused tests; coordinate before any action involving it",
+        "Preserve signed releases, source, unique QA evidence, active outputs, shared restore and device data; follow visual archive and retention gates for any retired roots",
+        "Return exact before/after free bytes, roots and proof, cleanup state and blockers in one compact completion handoff"
+      ],
+      "expected_result": "Bounded free-space recovery above 15 GB with evidence, or exact safe-recovery blocker; no gameplay source edits, build, capture or deployment",
+      "disposition": "Accepted docs/review/controls-feel-20261111/space-recovery-receipt.json: one rebuildable Android53 Gradle output removed, signed AAB hash reverified, .godot/cache/source/evidence retained, free space 13.38 to 15.46 GB (+2.07 GB), registry complete.",
+      "observation": {
+        "lesson": "A single proven generated Android build subtree restored the 15 GB reserve, avoiding broad inventory or media retirement.",
+        "duration_seconds": 168.665,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-B15-SPACE-20261111",
+      "revision": 2,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "Current main dirty source; no game-source edits; current free 14,231,824 KiB below owner 15GB trigger",
+      "writable_paths": [
+        "docs/review/cleanup-20261111/avalanche-response/",
+        "Eligible obsolete build/cache/QA output only after exact retention/preservation proof",
+        "tools/storage retention registry and archive/CURRENT under exclusive ownership until handoff"
+      ],
+      "acceptance": [
+        "Restore at least 15GB available if safe eligible targets exist, preferably enough for one focused catch raster batch",
+        "Preserve current/fallback build, signed packages, active device data, unpreserved evidence and all dirty/untracked source",
+        "Use build retention/visual archive gates and return exact retired paths, proof, bytes gained, final free space, blockers and registry status"
+      ],
+      "expected_result": "One compact completion handoff; no game-source edits, capture, builds, deployment, or global cleanup outside project",
+      "result_received": true,
+      "afterCursor": "ce79820f-4a96-4392-ad49-6f9fad1b5783:106",
+      "disposition": "Accepted two bounded proven-safe passes. First direct gain 290,021,376 bytes; second direct gains 1.81GB across eight generated caches. Signed b53 and active device preserved; registry complete. Immediate coordinator free 15,016,256 KiB. No cleanup worker active.",
+      "result_path": "docs/review/cleanup-20261111/avalanche-response/handoff-r2.json"
+    },
+    {
+      "id": "WW-B15-SPACE-POSTCAPTURE-20261111",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "source_baseline": "B15 focused catch r6 saved; 13.49GB after wrapped QA cleanup, below owner 15GB broad-cleanup trigger",
+      "writable_paths": [
+        "docs/review/cleanup-20261111/avalanche-postcapture/",
+        "Eligible proven regenerable caches or archived obsolete outputs only, never B15 r6/source",
+        "tools/storage retention registry and archive/CURRENT under exclusive ownership until handoff"
+      ],
+      "acceptance": [
+        "Recover >=15GB available if safe eligible targets exist; one bounded evidence-led pass, avoid repeating already-retired roots",
+        "Preserve current/fallback builds, QA r6 and rejected comparison evidence, signed releases, active device data, dirty/untracked source, shared restore",
+        "Use retention/visual archive gates; return exact retired paths, proof, before/after bytes, registry status and blocker if still under threshold"
+      ],
+      "expected_result": "One compact completion handoff; no game-source edits, new capture/build/deploy or repeated broad audit",
+      "afterCursor": "ce79820f-4a96-4392-ad49-6f9fad1b5783:123",
+      "result_received": true,
+      "result_path": "docs/review/cleanup-20261111/avalanche-postcapture/handoff.json",
+      "disposition": "Accepted exact three-path, proof-backed cleanup; free 13.466GB to 15.298GB, signed AAB/IPA verified, registry complete, r6 QA and source retained.",
+      "observation": {
+        "lesson": "After focused QA, three verified duplicate/regenerable native outputs restored the 15GB reserve without touching visual evidence.",
+        "duration_seconds": 295.788,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-B14-SPACE-PROFILE-20261111",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "blocked_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "source_baseline": "Current main dirty source; available space about 12 GiB, below owner 15GB cleanup trigger",
+      "writable_paths": [
+        "docs/review/cleanup-20261111/input-lag-profile/",
+        "Eligible proven regenerable caches or archived obsolete outputs only",
+        "tools/storage retention registry and archive/CURRENT under exclusive ownership until handoff"
+      ],
+      "acceptance": [
+        "Restore at least 15GB available if safe proven targets exist in one bounded pass",
+        "Preserve signed builds, current/fallback outputs, active emulator state, diagnostic recordings, QA evidence, dirty and untracked source",
+        "Return exact retired paths, proof, before/after bytes, registry state and any blocker"
+      ],
+      "expected_result": "One compact completion handoff; no gameplay source edits, build, capture, deployment or repeated audit",
+      "result_received": true,
+      "afterCursor": "ce79820f-4a96-4392-ad49-6f9fad1b5783:124",
+      "result_path": "docs/review/cleanup-20261111/input-lag-profile/handoff.json",
+      "disposition": "Recorded blocker: no proven safe project-only target; 11,961,556,992 to 11,916,521,472 free bytes, zero removed, registry complete. No repeat without new eligible target or authorization to retire a stopped test device.",
+      "observation": {
+        "lesson": "The bounded cleanup found all large remaining project outputs protected or lacking preservation proof; another identical pass would add no space.",
+        "duration_seconds": 152.145,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-B14-IOS-DEVICE-SPACE-20261112",
+      "revision": 1,
+      "worker": "WW Cleanup / 01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars on main",
+      "source_baseline": "New owner-requested local iPhone build; free space 5.9 GiB, materially lower than prior project-only cleanup; no current project source or signed build deletion",
+      "writable_paths": [
+        "docs/review/cleanup-20261112/ios-local-build/",
+        "Proven regenerable caches outside project or retired test devices with saved recreation recipes",
+        "tools/storage retention registry only if required by an exact proven retirement"
+      ],
+      "acceptance": [
+        "One bounded evidence-led pass to recover at least 15GB if safe eligible targets exist; prioritize newly-grown external caches and inactive obsolete AVDs",
+        "Preserve active iPhone and current Android emulator data, signed packages, main source, current/fallback outputs, shared restore and unpreserved QA",
+        "No repeated project-only audit; return exact before/after bytes, retired paths/proof, device recipes and blocker in one compact result"
+      ],
+      "expected_result": "Safe space recovery or exact blocker; no gameplay edits, build, capture, deployment, or unrelated user files",
+      "result_received": true,
+      "afterCursor": "ce79820f-4a96-4392-ad49-6f9fad1b5783:133",
+      "result_path": "docs/review/cleanup-20261112/ios-local-build/handoff.json",
+      "disposition": "Accepted one retired QA41 simulator state with saved recreation recipe: settled free space rose 3,966,242,816 bytes versus pre-erase; final 9,845,293,056 bytes, below 15GB trigger. Build53 and active devices retained; registry complete. No second identical cleanup pass.",
+      "observation": {
+        "lesson": "Retiring one obsolete simulator state recovered real APFS space after delayed reclamation; pre/post immediate readings understated the gain.",
+        "duration_seconds": 584.476,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-CLEANUP-SEAL-20261112",
+      "revision": 1,
+      "worker": "WW Cleanup",
+      "thread_id": "01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "exclusive_file_scope": "Proven regenerable caches and eligible retired outputs only; no source, ACTIVE_STATE, current/fallback release, active device, or seal QA root",
+      "acceptance": "Restore >=15GB if safe; preserve protected data and report exact blocker",
+      "result": "docs/review/seal-patrol-20261112/cleanup-handoff.json",
+      "disposition": "Accepted safe boundary: five proven caches retired, 913063936 direct bytes gained; 6887911424 bytes final, below15GB. Remaining large roots protected or unpreserved; no repeat audit without new proof.",
+      "learning": {
+        "observation": "Bounded cleanup recovered less than target; exact proof prevented unsafe removal. Other concurrent writes obscured net free-space gain.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-RELEASE54-SPACE-20261112",
+      "revision": 2,
+      "worker_chat": "WW Cleanup",
+      "worker_thread_id": "01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "iPhone-tested runtime source 447ef7e9f269829ca2d6d01ab66018569648dd31b4c8a34e119c7f444a4bc8a9; current dirty main preserved",
+      "writable_paths": [
+        "docs/review/release54-storage-20261112/",
+        "/Users/ninja/Library/Application Support/WaddleWarsBuildRetention/",
+        "proven-safe old build/cache roots only after preservation gate"
+      ],
+      "acceptance": [
+        "Recover enough free space for Android 10GiB reserve plus build headroom, ideally above 15GB",
+        "Preserve public signed AAB/IPA, source, visual evidence, device data, and current iPhone build54",
+        "No new build/export/store action and no change to runtime source",
+        "Return exact roots, before/after free space, proof/receipt, registry state, blockers"
+      ],
+      "expected_result": "One compact handoff; release coordinator resumes serialized builds only after cleanup returns",
+      "result_received": true,
+      "disposition": "Accepted r2: old Android53 working folder retired after signed AAB/local records and Drive-verified QA preserved; registry complete; 13.20GB free at final observation.",
+      "correction": "Preserve Android53 canonical AAB, compact receipts and unique QA evidence; retire proven old candidate under owner-directed build53 deletion; report exact free space and registry. No build/export/store action.",
+      "result_receipt": "docs/review/release54-storage-20261112/handoff-r2.json",
+      "cleanup_state": "complete"
+    },
+    {
+      "id": "WW-RELEASE122-SPACE-20261112",
+      "revision": 1,
+      "worker_chat": "WW Cleanup",
+      "worker_thread_id": "01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "iPhone-tested 447ef7e9f269829ca2d6d01ab66018569648dd31b4c8a34e119c7f444a4bc8a9; Android production signed AAB ca8d422515798217979e2c0b649814cf90d36a5d5c8cae457f930e27b7a31cef",
+      "writable_paths": [
+        "docs/review/release122-space-20261112/",
+        "/Users/ninja/Library/Application Support/WaddleWarsBuildRetention/",
+        "proven regenerable caches/retired outputs only after preservation gate"
+      ],
+      "acceptance": [
+        "Recover enough free space for iOS build; target >=15GB if safe",
+        "Preserve signed Android54 AAB/receipt and local iPhone QA54, source, unpreserved evidence, active device data",
+        "No build/export/store action or runtime source edits",
+        "Return exact roots, before/after free space, proof/receipt, registry state, blockers"
+      ],
+      "expected_result": "One compact handoff. Coordinator owns store release and waits before next build.",
+      "result_received": true,
+      "result": "docs/review/release122-space-20261112/handoff.json",
+      "disposition": "Accepted safe boundary: 4669136896 direct bytes freed, final 11515076608 bytes, registry complete; signed Android54 AAB and iPhone QA54 retained. 15GB target unreachable without unverified retention; iOS build may proceed with current margin.",
+      "learning": {
+        "observation": "Bounded cleanup freed 4.67GB without touching current signed artifacts; remaining 15GB gap lacked verified preservation proof.",
+        "duration_seconds": 816.622,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEB-RUNTIME-DIAGNOSTICS-20261114",
+      "revision": 1,
+      "requesting_chat": "WW Performance",
+      "requesting_thread_id": "01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "worker_chat": "WW Orchestrator",
+      "worker_thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772",
+      "status": "completed_production_verified",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "source_baseline": "Production web-20261102-2dca41969c05 and November 9 root/analytics readback; preserve unrelated dirty source",
+      "writable_paths": [
+        "web/analytics.js",
+        "web-host/src/analytics.js",
+        "export_presets.cfg",
+        "tools/tests/web_analytics.test.mjs",
+        "web-host/src/telemetry.test.mjs",
+        "docs/analytics/REPORTING.md",
+        "docs/review/web-runtime-20261114/"
+      ],
+      "acceptance": [
+        "Fixed, server-validated runtime error kind/phase/subsystem categories without raw exception data",
+        "Bound duplicate browser errors and preserve QA exclusions and old-client compatibility",
+        "Focused client/backend tests, exact static patch validation, disclosure and release-boundary review"
+      ],
+      "expected_result": "One compact plain-language result with source identity, actual checks, blind spots, cleanup and next release gate",
+      "result_received": true,
+      "result": "docs/review/web-runtime-20261114/production-receipt.json",
+      "disposition": "Production verified. Fixed browser error categories live; public page/script and exact Worker code read back, one operator-excluded event stored in D1. No game rebuild or fallback required. Older web folders retained pending preservation proof.",
+      "learning": {
+        "observation": "A browser error-category test caught the versioned game-script path before release; reusing the exact live root in memory avoided an unnecessary game-pack export during local validation.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEB-RUNTIME-REJECTION-20261115",
+      "revision": 1,
+      "requesting_chat": "WW Performance",
+      "requesting_thread_id": "01a13080-d0d4-7d53-aa80-c9ef765634ef",
+      "worker_chat": "WW Orchestrator",
+      "worker_thread_id": "01a15589-e26c-72e3-b957-36a1a08d3772",
+      "status": "diagnosis_closed_evidence_gap",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "scope": "Read-only D1 sequence and one current Chrome QA startup for new pre-menu rejection; no source or release mutation",
+      "acceptance": [
+        "Distinguish reproducible cause from category-only evidence",
+        "Report exact evidence gap and cleanup"
+      ],
+      "result": "docs/review/web-runtime-20261115/diagnosis.json",
+      "disposition": "One non-operator pre-menu unhandled rejection confirmed, no local reproduction, exact rejecting promise unknown. No speculative fix; affected-browser console/network trace needed."
+    },
+    {
+      "id": "WW-BROWSER-SPACE-20261127",
+      "revision": 1,
+      "worker_chat": "WW Cleanup",
+      "worker_thread_id": "01a14b9c-0389-7471-88ab-66406715dd6b",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "candidate": "Current free space below 15 GB",
+      "scope": "Existing safe disk-cleanup scope and owned receipt only; no source, existing Web baseline or device data edits",
+      "acceptance": [
+        "Record measured space, exact disposition and remaining gate"
+      ],
+      "result": "docs/review/browser-loading-20261127/cleanup.json",
+      "wait_cursor": "a241fbf8-9c17-479c-b62c-4fcd01479363:4",
+      "disposition": "Cleanup returned ownership and read back 16.26 GB free before the web export; current builds, warm cache, QA evidence and device data preserved."
+    },
+    {
+      "id": "WW-BROWSER-LOADER-20261127",
+      "revision": 1,
+      "worker": "loader_repair subagent",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/Fun/waddle-wars",
+      "candidate": "November 20 startup loader and current main source",
+      "scope": "tools/release/web_startup_loader.py and tools/release/test_web_startup_rejections.mjs only",
+      "acceptance": [
+        "Prove a concrete startup defect and verify its bounded correction, or return what evidence is missing"
+      ],
+      "expected_result": "Exact changed files and checks or narrow diagnosis",
+      "result": "November 20 script fails the interrupted WASM body fixture; repaired script passed 11 startup and 62 release/import checks.",
+      "disposition": "Accepted narrowly scoped recovery; unknown field failures remain unclassified.",
+      "observation": {
+        "what_helped": "Exact production wrapper provided a fast before/after test without exporting the game.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
+    },
+    {
+      "id": "WW-WEB-OPTIONAL-ART-PACK-20261127",
+      "revision": 1,
+      "worker": "web_pack subagent",
+      "status": "accepted_closed",
+      "checkout": "/Users/ninja/.codex/worktrees/waddle-web-lazy-wardrobe-20261127",
+      "candidate": "Production loading release source",
+      "scope": "Web packaging tools, affected packaging tests, Web import profile identity only if needed, and scripts/ui/mode_select.gd. Coordinator owns wardrobe runtime and builds.",
+      "acceptance": [
+        "Web pack contains eight bare outfit textures and zero race posters, and exact release-bound remaining WebP previews are available as individual versioned assets",
+        "Existing native exports and behavior preserve content",
+        "Keep actual pack verification and focused tests"
+      ],
+      "result": "docs/review/web-lazy-wardrobe-20261127/receipt.json",
+      "worker_diff_sha256": "4124b3897fc0ab6493e7d1db82d4618b70688b90365fc9e887c67bb7fecd5412",
+      "disposition": "Accepted after exact export inventory verification, native poster tests, and browser try-on comparison. Integrated in main.",
+      "observation": {
+        "what_helped": "Package staging and player-facing lazy loading had independent file ownership. The manifest gave both workers the exact asset keys and made export verification straightforward.",
+        "duration_seconds": null,
+        "tokens": null,
+        "cost": null
+      }
     }
   ],
+  "startup_followup_assignment": {
+    "id": "WW-WEB-RUN-LOAD-20261127",
+    "revision": 1,
+    "candidate": "web-20261127-a5b5240cdf56",
+    "worker": "run_load_review sub-agent",
+    "checkout": "/Users/ninja/.codex/worktrees/waddle-web-lazy-wardrobe-20261127",
+    "exclusive_files": [],
+    "status": "accepted_closed",
+    "acceptance": "Read-only analysis of the two frozen runner timings and exact warmup code. Return one bounded, Web-only optimization and how to verify it. No build, browser, deployment, or writes.",
+    "result": "The covered original-geometry pass was 2.54–2.90 seconds. Test an eight-node cap only for cheap covered Web draws. Keep the current watchdog, zero work skipped, final full-scene draw, countdown and probe cap.",
+    "observation": {
+      "what_helped": "The existing browser phase traces identified a specific optimization before an additional export.",
+      "duration_seconds": null,
+      "tokens": null,
+      "cost": null
+    }
+  },
   "history": {
     "path": "coordination-history/handoffs-through-20261026.json",
     "sha256": "5fd726a8b81943b7d18cca9918c6fbd5f97890829467b5deb82755b2e0789de6",

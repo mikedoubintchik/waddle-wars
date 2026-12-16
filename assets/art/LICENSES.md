@@ -191,3 +191,19 @@ Four original trail particle designs generated with Codex built-in ImageGen from
 ## Retained menu inventory metadata — 2026-10-08
 
 `data/art/fragments/legacy_menu_inventory_v11.json` indexes pre-existing project-original runtime art and retained source/reference images. Exact bytes, hashes, dimensions and available original prompt links are preserved; two original PNGs have byte-identical source-tree copies. This is inventory recovery, not new generation or production approval. All 74 recovered runtime entries remain `production_ready: false`; 55 direction references remain source-only. Four historical reference invocations were not retained: the explicit limitation is recorded in `art_src/ui/menu/legacy_inventory_recovery_20261008.md`. Seventy-three flat UI textures retain their existing no-mipmap imports through the explicit `screen_space_no_mipmaps` sampling policy; no runtime image or import settings changed.
+
+## Runner hazards, world pickups & ramp shader — 2026-10-30 consolidated WIP
+
+Project-original artwork and code consolidated onto `main` from `codex/preserve-analytics-20261030`. Registered in `assets/art/art_manifest.json` under `project_original` with existing runner `source_manifest.json` anchor IDs (`imagegen_runner_painted_ice_v1` / `imagegen_runner_painted_water_v1`), while recording exact source provenance here and in `art_src/runner/LICENSES.md`:
+
+- `runner_hazards_reference_atlas_v2` (`res://assets/art/runner/hazards/hazards_reference_atlas_v2.png`, 1981x793 RGBA PNG): derived from `art_src/runner/hazards/hazards_reference_v2.png` + `art_src/runner/hazards/hazards_reference_v2.receipt.json` (design spec `docs/design-system/hazards.json`, consumed by `scripts/runner/runner_reference_hazard_art.gd`).
+- `runner_world_obstacle_objects_v3` (`res://assets/art/runner/world_pickups/obstacle_objects_v3.png`, 1774x887 RGBA PNG), `runner_world_obstacle_surfaces_v2` (`res://assets/art/runner/world_pickups/obstacle_surfaces_v2.png`, 1254x1254 RGB PNG), `runner_world_powerups_v1` (`res://assets/art/runner/world_pickups/powerups_v1.png`, 2048x768 RGBA PNG), and `runner_world_sea_ice_v1` (`res://assets/art/runner/world_pickups/sea_ice_v1.png`, 1671x941 RGBA PNG): reference-derived sheets recorded under `docs/design-references/world-pickups-20261028/` and `docs/design-system/world-pickups.json`, consumed by `scripts/runner/runner_expedition_obstacles.gd` and `scripts/runner/runner_pickup_reference_art.gd`.
+- `runner_ramp_arrows_v1` (`res://assets/art/runner/materials/runner_ramp_arrows_v1.gdshader`): project-original Godot shader authored for ramp chevrons in `scripts/runner/runner_expedition_obstacles.gd`.
+
+## Shipped trail variants (`1.2.5`) — 2026-12-16 provenance registration
+
+Project-original trail particle variants shipped in `1.2.5` and registered in `assets/art/art_manifest.json` under `project_original` anchored to existing original trail source exports (`imagegen_trail_snowflake_particle_v1` and `imagegen_trail_aurora_particle_v1`):
+
+- `trail_frost_comet_particle_v1` (`res://assets/art/characters/trails/trail_frost_comet_particle_v1.webp`, `41e2e32e66b4f8b91d1d8fc3aea42832e1c596dbe95b332c23a6dea398291e3b`)
+- `trail_royal_aurora_particle_v1` (`res://assets/art/characters/trails/trail_royal_aurora_particle_v1.webp`, `138d24f879c9f2b8628afeb3be89705096914b857fc4528f5bd0ad0085b74931`)
+

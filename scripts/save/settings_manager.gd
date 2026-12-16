@@ -139,6 +139,11 @@ static func default_settings() -> Dictionary:
 			"leaderboard_enabled": true,
 			"analytics": "required",  # Publisher-required measurement; not player consent
 			"display_name": "",  # optional leaderboard name (server-sanitized)
+			"newsletter_status": "",  # "" | "dismissed" | "subscribed_pending"
+		},
+		"engagement": {
+			"streak_reminders": false,
+			"streak_reminder_state": {},
 		},
 		"controls": {},  # action -> array of serialized input events
 		"controls_meta": {"version": 0},

@@ -601,6 +601,7 @@ run_case "menu_navigation_history" res://tests/menu_navigation_history_test.tscn
 run_case "native_ios_auth_v2" res://tests/native_ios_auth_v2_test.tscn
 run_case "page_fidelity_corrections" res://tests/page_fidelity_corrections_test.tscn
 run_case "phone_safe_header" res://tests/phone_safe_header_test.tscn
+run_case "play_streak_and_newsletter" res://tests/play_streak_and_newsletter_test.tscn
 run_case "runner_apparel" res://tests/runner_apparel_test.tscn
 run_case "runner_camera_motion" res://tests/runner_camera_motion_test.tscn
 run_case "runner_course_reference" res://tests/runner_course_reference_test.tscn
@@ -612,6 +613,7 @@ run_case "runner_reference_pose" res://tests/runner_reference_pose_test.tscn
 run_case "runner_reference_walls" res://tests/runner_reference_walls_test.tscn
 run_case "save_progress_prompt" res://tests/save_progress_prompt_test.tscn
 run_case "settings_account_reference" res://tests/settings_account_reference_test.tscn
+run_case "mobile_install_attribution" --script res://tests/mobile_install_attribution_test.gd
 run_case "shop_functionality" res://tests/shop_functionality_test.tscn
 run_case "shop_reference_bounds" res://tests/shop_reference_bounds_test.tscn
 run_case "threaded_resource_lifetime" res://tests/threaded_resource_lifetime_test.tscn

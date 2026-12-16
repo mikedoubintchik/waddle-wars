@@ -24,6 +24,11 @@ Exports the web build, uploads the changed files to the `waddle-wars-web`
 bucket, and redeploys the Worker. Needs `CLOUDFLARE_API_TOKEN` +
 `CLOUDFLARE_ACCOUNT_ID`, sourced from the ninja-consulting deploy env.
 
+For changes confined to the Worker, use the [Worker-only build plan](../tools/storage/README.md).
+Run the Worker tests and a Wrangler dry run, preserve the live bindings and
+schedules, and verify the deployed bundle and public endpoints. A Worker-only
+release does not depend on the local game-export retention queue.
+
 ## Domains and public pages
 
 `waddlewars.io` serves `web/oauth-home.html` at `/`. `play.waddlewars.io`
@@ -52,11 +57,12 @@ credentials are Worker secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`;
 never put them in repository or Wrangler vars. SES identity
 `waddlewars.io` must remain verified in `us-east-1`.
 IAM user `waddle-wars-feedback-ses`, inline policy `SendWaddleFeedbackOnly`,
-restricts `ses:SendEmail` to the `waddlewars.io` identity with both FromAddress
-and Recipients equal to `support@waddlewars.io`. Keep that recipient condition
-in sync with `FEEDBACK_TO_EMAIL`; changing only the Worker variable causes SES
-to reject messages. The support address forwards through the existing mailbox
-routing. No AWS key rotation or additional permissions are needed for this form.
+restricts `ses:SendEmail` to the `waddlewars.io` identity with `FromAddress`
+equal to `support@waddlewars.io` (allowing both feedback delivery to
+`support@waddlewars.io` and newsletter double opt-in confirmation emails to
+opt-in subscribers). Keep `FEEDBACK_TO_EMAIL` in sync with the intended feedback
+recipient. The support address forwards through the existing mailbox routing. No
+AWS key rotation or additional permissions are needed for this form.
 The allowlist covers the apex, `play.waddlewars.io`, and the legacy game
 hostname. Browser preflight and error responses carry the matching CORS origin;
 native clients send the game origin header. An origin header is not authentication.

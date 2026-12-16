@@ -5,7 +5,7 @@ initialization="init_waddle_storekit"
 deinitialization="deinit_waddle_storekit"
 
 [dependencies]
-system=["Foundation.framework", "StoreKit.framework", "AuthenticationServices.framework", "UIKit.framework"]
+system=["Foundation.framework", "StoreKit.framework", "AuthenticationServices.framework", "UIKit.framework", "UserNotifications.framework"]
 linker_flags=["-ObjC", "-lc++"]
 
 [plist]

@@ -9,6 +9,8 @@ import { CommerceError, accountBinding, boundedText, stripeConfig, stripeRequest
 
 const ROOT = '/api/commerce';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const STRIPE_PRICE_TTL_MS = 300_000;
+const stripePriceCache = new Map();
 
 function allowedOrigins(env) {
   return String(env.COMMERCE_ALLOWED_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean);
@@ -50,11 +52,12 @@ async function bodyJson(request) {
 }
 
 async function entitlements(env, userId) {
-  await requireActiveSubject(env, userId);
-  const rows = await env.DB.prepare(
-    'SELECT DISTINCT product_id FROM commerce_purchases WHERE user_id = ?1 AND state = \'active\'',
-  ).bind(userId).all();
-  const revenueCatIds = await revenueCatProductIds(env, userId);
+  const [rows, revenueCatIds] = await Promise.all([
+    env.DB.prepare(
+      'SELECT DISTINCT product_id FROM commerce_purchases WHERE user_id = ?1 AND state = \'active\'',
+    ).bind(userId).all(),
+    revenueCatProductIds(env, userId),
+  ]);
   const productIds = [...new Set([...rows.results.map((row) => row.product_id), ...revenueCatIds])]
     .filter((id) => productById(id)).sort();
   const cosmeticIds = [...new Set(productIds.flatMap((id) => productById(id).cosmetics))].sort();
@@ -78,7 +81,6 @@ function nativeSalesConfigured(env, provider) {
 
 async function storeAccount(env, userId) {
   const bindings = await accountBinding(userId);
-  await requireActiveSubject(env, userId);
   await env.DB.prepare('INSERT INTO commerce_store_accounts(user_id, apple_account_token, google_account_id) VALUES (?1, ?2, ?3) ON CONFLICT(user_id) DO NOTHING')
     .bind(userId, bindings.apple, bindings.google).run();
   await requireActiveSubject(env, userId);
@@ -123,11 +125,19 @@ async function checkout(env, request, userId, fetcher) {
   const config = stripeConfig(env);
   const priceId = config.prices[product.id];
   if (typeof priceId !== 'string' || !/^price_[A-Za-z0-9]+$/.test(priceId)) throw new CommerceError('checkout_unavailable', 503);
-  const price = await stripeRequest(env, `prices/${priceId}`, {}, fetcher);
-  validateStripePrice(price, product, priceId, config.mode);
+  const cacheKey = `${config.mode}:${priceId}`;
+  const cachedPrice = fetcher === fetch ? stripePriceCache.get(cacheKey) : null;
+  let price;
+  if (cachedPrice && Date.now() - cachedPrice.fetchedAt < STRIPE_PRICE_TTL_MS) {
+    price = cachedPrice.price;
+  } else {
+    price = await stripeRequest(env, `prices/${priceId}`, {}, fetcher);
+    validateStripePrice(price, product, priceId, config.mode);
+    if (fetcher === fetch) stripePriceCache.set(cacheKey, { price, fetchedAt: Date.now() });
+    await requireActiveSubject(env, userId);
+  }
   const successURL = validatedReturnURL(env, 'COMMERCE_SUCCESS_URL');
   const cancelURL = validatedReturnURL(env, 'COMMERCE_CANCEL_URL');
-  await requireActiveSubject(env, userId);
   await env.DB.prepare(
     'INSERT INTO commerce_checkouts(request_id, user_id, product_id) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING',
   ).bind(body.request_id, userId, product.id).run();

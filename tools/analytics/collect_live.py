@@ -10,11 +10,13 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import time
 import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
+from zoneinfo import ZoneInfo
 
 ACCOUNT = '592217b354c4f0813d17c0818429ef93'
 ZONE = '411f07fbcdee4a001764b7b6f6428e75'
@@ -22,7 +24,9 @@ DB = 'e1a8c064-8970-4691-bba7-6e9345411a38'
 APP = 'com.blubberandbyte.waddlewars'
 APPLE_APP = '6818416048'
 PLAY_BUCKET = 'pubsite_prod_9132521315692749104'
+NATIVE_CAMPAIGN = 'ww_native_pilot'
 SECRETS = Path.home() / 'Library/Application Support/WaddleWarsSecrets/release'
+WEBSITE_QA_ID_FILE = Path(__file__).resolve().parents[2] / 'docs/review/analytics-surface-production-20261102/production-test-identities.json'
 
 
 def request(url, token=None, data=None, form=False):
@@ -77,35 +81,206 @@ def cloudflare_token():
     for relative in ['.config/.wrangler/config/default.toml', 'Library/Preferences/.wrangler/config/default.toml']:
         path = Path.home() / relative
         if path.exists():
-            token = tomllib.loads(path.read_text()).get('oauth_token')
+            config = tomllib.loads(path.read_text())
+            token = config.get('oauth_token')
             if token:
+                expiry = config.get('expiration_time')
+                if expiry:
+                    expires_at = dt.datetime.fromisoformat(expiry.replace('Z', '+00:00'))
+                    if expires_at.tzinfo is None:
+                        raise RuntimeError('Cloudflare OAuth expiry unreadable')
+                    if expires_at <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+                        wrangler = Path(__file__).resolve().parents[2] / 'leaderboard/node_modules/.bin/wrangler'
+                        if not wrangler.exists():
+                            raise RuntimeError('Cloudflare OAuth expired; Wrangler unavailable')
+                        try:
+                            subprocess.run([str(wrangler), 'whoami'], check=True, stdin=subprocess.DEVNULL,
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                           timeout=30, env={**os.environ, 'CI': '1'})
+                        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                            raise RuntimeError('Cloudflare OAuth refresh failed') from None
+                        config = tomllib.loads(path.read_text())
+                        token = config.get('oauth_token')
+                        expiry = config.get('expiration_time')
+                        if not token or not expiry or dt.datetime.fromisoformat(expiry.replace('Z', '+00:00')) <= dt.datetime.now(dt.timezone.utc):
+                            raise RuntimeError('Cloudflare OAuth refresh did not renew token')
                 return token
     raise RuntimeError('Cloudflare credential unavailable')
 
 
+def cloudflare_stamp(value):
+    if isinstance(value, dt.datetime):
+        return value.astimezone(dt.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+    return str(value) + 'T00:00:00Z'
+
+
 def website_day(start, end):
-    query = '''{viewer {zones(filter:{zoneTag:"%s"}) {httpRequestsAdaptiveGroups(limit:1000,filter:{datetime_geq:"%sT00:00:00Z",datetime_lt:"%sT00:00:00Z",requestSource:"eyeball"}) {count dimensions {date clientRequestHTTPHost} sum {visits}}}}}''' % (ZONE, start, end)
+    query = '''{viewer {zones(filter:{zoneTag:"%s"}) {httpRequestsAdaptiveGroups(limit:100,filter:{datetime_geq:"%s",datetime_lt:"%s",requestSource:"eyeball"}) {count dimensions {date clientRequestHTTPHost} sum {visits}}}}}''' % (ZONE, cloudflare_stamp(start), cloudflare_stamp(end))
     response = request('https://api.cloudflare.com/client/v4/graphql', cloudflare_token(), {'query': query})
     if response.get('errors'):
+        if any('rate limit' in str(error.get('message', '')).lower() for error in response['errors']):
+            raise RuntimeError('Cloudflare GraphQL rate limit')
         raise RuntimeError('Cloudflare GraphQL rejected query')
     rows = response['data']['viewer']['zones'][0]['httpRequestsAdaptiveGroups']
-    if len(rows) >= 1000:
+    if len(rows) >= 100:
         raise RuntimeError('Cloudflare result may be truncated')
     return {'rows': rows, 'definition': 'Cloudflare estimated edge visits/requests; includes bots and QA, not people. Separate website hosts from play host.'}
 
 
+def website_traffic_24h(end=None):
+    end = end or dt.datetime.now(dt.timezone.utc)
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise ValueError('A timezone-aware reporting instant is required')
+    start = end - dt.timedelta(hours=24)
+    rows = website_day(start, end)['rows']
+    hosts = {'waddlewars.io': 0, 'www.waddlewars.io': 0, 'play.waddlewars.io': 0}
+    for row in rows:
+        host = row.get('dimensions', {}).get('clientRequestHTTPHost')
+        if host in hosts:
+            hosts[host] += row.get('sum', {}).get('visits', 0)
+    return {'window': {'start_inclusive': cloudflare_stamp(start), 'end_exclusive': cloudflare_stamp(end),
+                       'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
+                       'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat()},
+            'marketing_edge_visits': hosts['waddlewars.io'] + hosts['www.waddlewars.io'],
+            'play_edge_visits': hosts['play.waddlewars.io'], 'visits_by_host': hosts,
+            'definition': 'Estimated edge visits; includes bots and QA, not people. Marketing apex/www and play host remain separate. Cross-host visits may overlap.'}
+
+
+def website_actions_24h(end=None):
+    end = end or dt.datetime.now(dt.timezone.utc)
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise ValueError('A timezone-aware reporting instant is required')
+    start = end - dt.timedelta(hours=24)
+    operator = json.loads(WEBSITE_QA_ID_FILE.read_text()).get('website') if WEBSITE_QA_ID_FILE.exists() else None
+    exclusion = ' AND (install_id IS NULL OR install_id <> ?)' if operator else ''
+    sql = '''WITH per_session AS (
+        SELECT session_id,
+          SUM(CASE WHEN event='website_visit' THEN 1 ELSE 0 END) visits,
+          SUM(CASE WHEN event='cta_click' AND destination='app_store' THEN 1 ELSE 0 END) app_store_clicks,
+          SUM(CASE WHEN event='cta_click' AND destination='google_play' THEN 1 ELSE 0 END) google_play_clicks,
+          SUM(CASE WHEN event='cta_click' AND destination='play_browser' THEN 1 ELSE 0 END) play_browser_clicks
+        FROM analytics_events WHERE environment='production' AND surface='website'
+        AND received_at >= ? AND received_at < ?''' + exclusion + '''
+        AND event IN ('website_visit','cta_click') GROUP BY session_id
+    ) SELECT COALESCE(SUM(visits),0) tracked_site_visits,
+        COUNT(CASE WHEN visits>0 THEN 1 END) visit_sessions,
+        COUNT(CASE WHEN visits>0 AND app_store_clicks+google_play_clicks+play_browser_clicks>0 THEN 1 END) clicked_visit_sessions,
+        COALESCE(SUM(app_store_clicks),0) app_store_clicks,
+        COALESCE(SUM(google_play_clicks),0) google_play_clicks,
+        COALESCE(SUM(play_browser_clicks),0) play_browser_clicks FROM per_session'''
+    params = [cloudflare_stamp(start), cloudflare_stamp(end)] + ([operator] if operator else [])
+    response = request(f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query',
+                       cloudflare_token(), {'sql': sql, 'params': params})
+    if not response.get('success') or any(not result.get('success') for result in response.get('result', [])):
+        raise RuntimeError('D1 website actions query rejected')
+    row = response['result'][0]['results'][0]
+    clicks = {'app_store': row['app_store_clicks'], 'google_play': row['google_play_clicks'],
+              'play_browser': row['play_browser_clicks']}
+    visit_sessions = row['visit_sessions']
+    return {'window': {'start_inclusive': cloudflare_stamp(start), 'end_exclusive': cloudflare_stamp(end),
+                       'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
+                       'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat()},
+            'tracked_site_visits': row['tracked_site_visits'], 'visit_sessions': visit_sessions,
+            'clicked_visit_sessions': row['clicked_visit_sessions'],
+            'cta_click_through_rate': row['clicked_visit_sessions']/visit_sessions if visit_sessions else None,
+            'outbound_clicks': clicks, 'known_operator_excluded': bool(operator),
+            'definition': 'Tracked page visits, outbound CTA clicks, and same-session click-through among tracked visit sessions. Clicks show intent, not confirmed browser plays or store installs; other QA may remain.'}
+
+
+def website_to_game_24h(end=None):
+    """Count ordered, token-matched website clicks, game starts, and first runs."""
+    end = end or dt.datetime.now(dt.timezone.utc)
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise ValueError('A timezone-aware reporting instant is required')
+    start = end - dt.timedelta(hours=24)
+    qa = json.loads(WEBSITE_QA_ID_FILE.read_text()) if WEBSITE_QA_ID_FILE.exists() else {}
+    site_exclusion = ' AND (c.install_id IS NULL OR c.install_id <> ?)' if qa.get('website') else ''
+    game_exclusion = ' AND (g.install_id IS NULL OR g.install_id <> ?)' if qa.get('web_app') else ''
+    run_exclusion = ' AND (r.install_id IS NULL OR r.install_id <> ?)' if qa.get('web_app') else ''
+    sql = '''WITH clicks AS (
+      SELECT c.referral_id, MIN(c.received_at) click_at, MIN(c.source) source,
+        MIN(c.medium) medium, MIN(c.campaign) campaign
+      FROM analytics_events c WHERE c.environment='production' AND c.surface='website'
+        AND c.event='cta_click' AND c.destination='play_browser' AND c.referral_id IS NOT NULL
+        AND c.received_at >= ? AND c.received_at < ?''' + site_exclusion + '''
+      GROUP BY c.referral_id
+    ), qualified AS (
+      SELECT c.source, c.medium,
+        EXISTS (SELECT 1 FROM analytics_events g WHERE g.referral_id=c.referral_id
+          AND g.environment='production' AND g.surface='web_app' AND g.event='session_start'
+          AND g.source=c.source AND COALESCE(g.medium,'')=COALESCE(c.medium,'')
+          AND COALESCE(g.campaign,'')=COALESCE(c.campaign,'')
+          AND g.received_at >= c.click_at
+          AND g.received_at < strftime('%Y-%m-%dT%H:%M:%fZ',c.click_at,'+30 minutes')
+          AND g.received_at < ?''' + game_exclusion + ''') started,
+        EXISTS (SELECT 1 FROM analytics_events g JOIN analytics_events r
+          ON r.referral_id=g.referral_id AND r.session_id=g.session_id
+          AND r.install_id=g.install_id AND r.environment='production'
+          AND r.surface='web_app' AND r.event='run_start'
+          AND r.received_at >= g.received_at AND r.received_at < ?''' + run_exclusion + '''
+          WHERE g.referral_id=c.referral_id AND g.environment='production'
+          AND g.surface='web_app' AND g.event='session_start'
+          AND g.source=c.source AND COALESCE(g.medium,'')=COALESCE(c.medium,'')
+          AND COALESCE(g.campaign,'')=COALESCE(c.campaign,'')
+          AND g.received_at >= c.click_at
+          AND g.received_at < strftime('%Y-%m-%dT%H:%M:%fZ',c.click_at,'+30 minutes')
+          AND g.received_at < ?''' + game_exclusion + ''') ran
+      FROM clicks c
+    ) SELECT COALESCE(source,'unknown') source, COALESCE(medium,'unknown') medium,
+        COUNT(*) tokenized_clicks, SUM(started) matched_game_starts,
+        SUM(ran) matched_first_runs FROM qualified GROUP BY source,medium ORDER BY tokenized_clicks DESC,source,medium'''
+    params = [cloudflare_stamp(start), cloudflare_stamp(end)]
+    if qa.get('website'):
+        params.append(qa['website'])
+    params.append(cloudflare_stamp(end))
+    if qa.get('web_app'):
+        params.append(qa['web_app'])
+    params.append(cloudflare_stamp(end))
+    if qa.get('web_app'):
+        params.append(qa['web_app'])
+    params.append(cloudflare_stamp(end))
+    if qa.get('web_app'):
+        params.append(qa['web_app'])
+    response = request(f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query',
+                       cloudflare_token(), {'sql': sql, 'params': params})
+    if not response.get('success') or any(not result.get('success') for result in response.get('result', [])):
+        raise RuntimeError('D1 website-to-game query rejected')
+    rows = response['result'][0]['results']
+    clicks = sum(row['tokenized_clicks'] for row in rows)
+    starts = sum(row['matched_game_starts'] for row in rows)
+    runs = sum(row['matched_first_runs'] for row in rows)
+    return {'window': {'start_inclusive': cloudflare_stamp(start), 'end_exclusive': cloudflare_stamp(end),
+                       'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
+                       'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat()},
+            'tokenized_browser_clicks': clicks, 'matched_game_starts': starts,
+            'matched_first_runs': runs,
+            'click_to_game_start_rate': starts/clicks if clicks else None,
+            'click_to_first_run_rate': runs/clicks if clicks else None,
+            'sources': rows, 'known_operator_excluded': bool(qa.get('website') and qa.get('web_app')),
+            'definition': 'Observed short-lived click-token matches: website browser CTA, then game session start, then run start in the same game session within 30 minutes. Client events are not independently verified customers. Store clicks and installs are separate.'}
+
+
 def website(start, end):
-    # Daily requests respect the free-plan query interval and keep date coverage explicit.
+    # A seven-date query with a bounded row limit uses less GraphQL budget
+    # than seven separate calls. Read recent chunks first under rate limits.
     rows = []
     failures = []
-    day = start
-    while day < end:
+    cursor = end
+    while cursor > start:
+        chunk_start = max(start, cursor - dt.timedelta(days=7))
         try:
-            result = website_day(day, day + dt.timedelta(days=1))
+            result = website_day(chunk_start, cursor)
             rows.extend(result['rows'])
         except RuntimeError as error:
-            failures.append({'date': str(day), 'error': str(error)})
-        day += dt.timedelta(days=1)
+            days = [chunk_start + dt.timedelta(days=offset) for offset in range((cursor-chunk_start).days)]
+            failures.extend({'date': str(day), 'error': str(error)} for day in days)
+            if str(error) in ('HTTP 429', 'Cloudflare GraphQL rate limit'):
+                older_days = [start + dt.timedelta(days=offset) for offset in range((chunk_start-start).days)]
+                failures.extend({'date': str(day), 'error': str(error)} for day in older_days)
+                break
+        cursor = chunk_start
+    rows.sort(key=lambda row: row.get('dimensions', {}).get('date', row.get('day', '')))
+    failures.sort(key=lambda failure: failure['date'])
     return {'status': ('unavailable' if len(failures) == (end-start).days else 'partial') if failures else 'accessible',
             'rows': rows, 'unavailable_dates': failures,
             'definition': 'Cloudflare estimated edge visits/requests; includes bots and QA, not people. Separate website hosts from play host. Unavailable dates are missing, never zero.'}
@@ -179,6 +354,48 @@ def report_rows(data, delimiter=','):
     return list(csv.DictReader(io.StringIO(data.decode(encoding)), delimiter=delimiter))
 
 
+def google_store_file(base, token, name, start, end):
+    response = request(base + '?' + urllib.parse.urlencode({'prefix': name}), token)
+    item = next((item for item in response.get('items', []) if item['name'] == name), None)
+    if item is None:
+        return None
+    data = download(base + '/' + urllib.parse.quote(name, safe='') + '?alt=media', token)
+    rows = report_rows(data)
+    if any(row.get('Package name', row.get('Package Name')) != APP for row in rows):
+        raise RuntimeError('Unexpected package in Google report')
+    return {'name': name, 'updated': item.get('updated'), 'latest_date': max((r['Date'] for r in rows), default=None),
+            'rows': [row for row in rows if str(start) <= row['Date'] < str(end)]}
+
+
+def store_report_error(error):
+    # Never expose URLs, private credential paths, or downloaded data in errors.
+    return str(error) if isinstance(error, RuntimeError) else type(error).__name__
+
+
+def campaign_conversion_counts(metric, observations, source_coverage, latest_source_date, latest_processing_date=None):
+    """Count only disclosed rows from one store breakdown. An absent day stays unknown."""
+    daily = {}
+    incomplete_days = set()
+    for day, raw_count in observations:
+        if day and isinstance(raw_count, str) and raw_count.isascii() and raw_count.isdecimal():
+            daily[day] = daily.get(day, 0) + int(raw_count)
+        else:
+            incomplete_days.add(day)
+    for day in incomplete_days:
+        daily.pop(day, None)
+
+    if source_coverage in ('unavailable', 'report_unavailable'):
+        coverage = 'unavailable'
+    elif incomplete_days or source_coverage == 'partial':
+        coverage = 'partial'
+    else:
+        coverage = 'reported_rows' if daily else 'no_reportable_rows'
+    return {'metric': metric, 'coverage': coverage, 'daily': dict(sorted(daily.items())),
+            'reported_count': sum(daily.values()) if coverage == 'reported_rows' else None,
+            'latest_reported_date': max(daily, default=None), 'latest_source_date': latest_source_date,
+            'latest_processing_date': latest_processing_date}
+
+
 def android_store(start, end):
     # Bulk storage permission propagation is independent of vitals. Use the
     # existing account credential whose Waddle report access was verified.
@@ -190,19 +407,35 @@ def android_store(start, end):
         f'stats/installs/installs_{APP}_{month}_overview.csv',
         f'stats/store_performance/store_performance_{APP}_{month}_country.csv']]
     for name in names:
-        # One breakdown per report; never combine country and traffic-source totals.
-        url = base + '?' + urllib.parse.urlencode({'prefix': name})
-        response = request(url, token)
-        for item in response.get('items', []):
-            if item['name'] != name:
+        report = google_store_file(base, token, name, start, end)
+        if report is not None:
+            files.append(report)
+    campaign = {'source': 'chatgpt', 'campaign': NATIVE_CAMPAIGN, 'files': [], 'missing_months': [], 'errors': {},
+                'definition': 'Separate traffic-source breakdown, never additive with country totals. Google may delay, suppress or group small campaigns under Other. Missing rows do not establish zero installs. Acquisitions do not establish first gameplay.'}
+    for month in months:
+        name = f'stats/store_performance/store_performance_{APP}_{month}_traffic_source.csv'
+        try:
+            report = google_store_file(base, token, name, start, end)
+            if report is None:
+                campaign['missing_months'].append(month)
                 continue
-            data = download(base + '/' + urllib.parse.quote(name, safe='') + '?alt=media', token)
-            rows = report_rows(data)
-            selected = [row for row in rows if str(start) <= row.get('Date', '') < str(end)]
-            if any(row.get('Package name', row.get('Package Name')) != APP for row in selected):
-                raise RuntimeError('Unexpected package in Google report')
-            files.append({'name': name, 'updated': item.get('updated'), 'latest_date': max((r.get('Date', '') for r in rows), default=None), 'rows': selected})
-    return {'files': files, 'coverage': 'reported_rows' if any(f['rows'] for f in files) else 'no_reportable_rows_not_zero_installs',
+            report['rows'] = [row for row in report['rows']
+                              if row['UTM source'] == campaign['source'] and row['UTM campaign'] == NATIVE_CAMPAIGN]
+            campaign['files'].append(report)
+        except Exception as error:
+            campaign['errors'][month] = store_report_error(error)
+    if campaign['errors'] or campaign['missing_months']:
+        campaign['coverage'] = 'partial' if campaign['files'] else 'unavailable'
+    elif any(report['rows'] for report in campaign['files']):
+        campaign['coverage'] = 'reported_campaign_rows'
+    else:
+        campaign['coverage'] = 'no_reportable_campaign_rows'
+    campaign_files = campaign['files']
+    campaign['conversions'] = campaign_conversion_counts(
+        'store_listing_acquisitions',
+        ((row.get('Date'), row.get('Store listing acquisitions')) for report in campaign_files for row in report['rows']),
+        campaign['coverage'], max((f['latest_date'] for f in campaign_files if f.get('latest_date')), default=None))
+    return {'files': files, 'native_campaign': campaign, 'coverage': 'reported_rows' if any(f['rows'] for f in files) else 'no_reportable_rows_not_zero_installs',
             'definition': 'Google Play monthly install overview and store-performance country breakdown, daily rows. Typically lags 3–7 days. Installed audience is a snapshot, not DAU; do not sum audience across dates. Store visitors/acquisitions are not people across dates; preserve source definitions and do not combine alternate breakdowns. No production-track claim from this export.'}
 
 
@@ -235,6 +468,29 @@ def latest_apple_dates(instances, start, end):
     return selected
 
 
+def apple_daily_partitions(base, report_id, token, start, end):
+    instances = []
+    latest_processing = None
+    url = base + f'analyticsReports/{report_id}/instances?' + urllib.parse.urlencode({'filter[granularity]': 'DAILY', 'limit': 100})
+    for instance in apple_pages(url, token):
+        processing = instance['attributes']['processingDate']
+        if latest_processing is None or processing > latest_processing:
+            latest_processing = processing
+        if processing < str(start):
+            continue
+        rows = []
+        for segment in apple_pages(base + f"analyticsReportInstances/{instance['id']}/segments", token):
+            attr = segment['attributes']
+            data = download(attr['url'])  # Never send the Apple API bearer token to a signed segment URL.
+            if attr.get('sizeInBytes') is not None and len(data) != attr['sizeInBytes']:
+                raise RuntimeError('Apple segment size mismatch')
+            if attr.get('checksum') and hashlib.md5(data).hexdigest() != attr['checksum']:
+                raise RuntimeError('Apple segment checksum mismatch')
+            rows.extend(report_rows(data, '\t'))
+        instances.append((processing, rows))
+    return latest_apple_dates(instances, start, end), latest_processing
+
+
 def apple(start, end):
     token = signed_token('apple-analytics')
     base = 'https://api.appstoreconnect.apple.com/v1/'
@@ -243,41 +499,72 @@ def apple(start, end):
     result = {'ongoing_request_ids': [r['id'] for r in active], 'reports': {},
               'coverage': 'awaiting_first_reports' if active else 'ongoing_request_missing_or_stopped',
               'definition': 'Apple standard daily reports. New requests take 1–2 days. Sessions/crashes are opted-in and privacy-thresholded, not all users. Latest processing-date partition replaces earlier data. Never sum Unique Devices/Unique Counts across rows. Recent dates may be incomplete (downloads 2 days, usage 5 days). Missing rows are not zero.'}
-    wanted = {'App Store Downloads', 'App Store Discovery and Engagement', 'App Sessions', 'App Crashes'}
+    # Keep the existing public report keys; Apple returns distinct standard/detailed report names.
+    standard_names = {
+        'App Store Downloads': ('App Downloads Standard', 'App Store Downloads Standard', 'App Store Downloads'),
+        'App Store Discovery and Engagement': ('App Store Discovery and Engagement Standard', 'App Store Discovery and Engagement'),
+        'App Sessions': ('App Sessions Standard', 'App Sessions'),
+        'App Crashes': ('App Crashes', 'App Crashes Standard'),
+    }
+    report_ids = {}
     for req in active:
         for report in apple_pages(base + f"analyticsReportRequests/{req['id']}/reports", token):
-            name = report['attributes']['name']
-            if name not in wanted:
-                continue
-            instances = []
-            url = base + f"analyticsReports/{report['id']}/instances?" + urllib.parse.urlencode({'filter[granularity]': 'DAILY', 'limit': 100})
-            for instance in apple_pages(url, token):
-                processing = instance['attributes']['processingDate']
-                if processing < str(start):
-                    continue
-                rows = []
-                for segment in apple_pages(base + f"analyticsReportInstances/{instance['id']}/segments", token):
-                    attr = segment['attributes']
-                    data = download(attr['url'])  # Signed report URL; never send the Apple API bearer token.
-                    if attr.get('sizeInBytes') is not None and len(data) != attr['sizeInBytes']:
-                        raise RuntimeError('Apple segment size mismatch')
-                    if attr.get('checksum') and hashlib.md5(data).hexdigest() != attr['checksum']:
-                        raise RuntimeError('Apple segment checksum mismatch')
-                    rows.extend(report_rows(data, '\t'))
-                instances.append((processing, rows))
-            result['reports'][name] = latest_apple_dates(instances, start, end)
+            report_ids[report['attributes']['name']] = report['id']
+    for key, aliases in standard_names.items():
+        report_id = next((report_ids[name] for name in aliases if name in report_ids), None)
+        if report_id:
+            result['reports'][key], _ = apple_daily_partitions(base, report_id, token, start, end)
     if any(result['reports'].values()):
         result['coverage'] = 'reported_rows'
     elif result['reports']:
         result['coverage'] = 'no_reportable_rows_not_zero_activity'
+    campaign = {'campaign': NATIVE_CAMPAIGN, 'reports': {},
+                'definition': 'Separate campaign-token subset of detailed Apple reports; never add to standard totals. Privacy thresholds and reporting lag can withhold rows. Use Download Type to distinguish first-time downloads from updates and redownloads. Downloads do not establish first gameplay.'}
+    for name in ('App Downloads Detailed', 'App Store Discovery and Engagement Detailed'):
+        if name not in report_ids:
+            campaign['reports'][name] = {'coverage': 'report_unavailable'}
+            continue
+        try:
+            partitions, processing = apple_daily_partitions(base, report_ids[name], token, start, end)
+            days = {}
+            for day, partition in partitions.items():
+                rows = [row for row in partition['rows'] if row['Campaign'] == NATIVE_CAMPAIGN]
+                if rows:
+                    # Preserve metrics and their dimensions without exposing third-party referrer names.
+                    public_rows = [{key: value for key, value in row.items() if key != 'Source Info'} for row in rows]
+                    days[day] = {'processing_date': partition['processing_date'], 'rows': public_rows}
+            campaign['reports'][name] = {'coverage': 'reported_campaign_rows' if days else 'no_reportable_campaign_rows',
+                                         'latest_processing_date': processing, 'latest_source_date': max(partitions, default=None),
+                                         'days': days}
+        except Exception as error:
+            campaign['reports'][name] = {'coverage': 'unavailable', 'error': store_report_error(error)}
+    downloads = campaign['reports']['App Downloads Detailed']
+    first_time_counts = []
+    for day, partition in downloads.get('days', {}).items():
+        for row in partition['rows']:
+            download_type = (row.get('Download Type') or '').strip().casefold()
+            if download_type == 'first-time download':
+                first_time_counts.append((day, row.get('Counts')))
+            elif not download_type:
+                first_time_counts.append((day, None))
+    campaign['conversions'] = campaign_conversion_counts(
+        'first_time_downloads', first_time_counts, downloads['coverage'],
+        downloads.get('latest_source_date'), downloads.get('latest_processing_date'))
+    result['native_campaign'] = campaign
     return result
 
 
 def collect(start, end):
     if start >= end or end > dt.datetime.now(dt.timezone.utc).date() or (end-start).days > 31:
         raise ValueError('Use 1–31 completed UTC dates; end is exclusive')
-    output = {'observed_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'start': str(start), 'end_exclusive': str(end), 'sources': {}}
-    for name, function in [('audience_24h', lambda start, end: audience_snapshot()), ('website', website), ('gameplay_web_ios_android', gameplay), ('android_vitals', android), ('android_store', android_store), ('ios_store', apple)]:
+    observed_at = dt.datetime.now(dt.timezone.utc)
+    output = {'observed_at': observed_at.isoformat(), 'start': str(start), 'end_exclusive': str(end), 'sources': {}}
+    for name, function in [('audience_24h', lambda start, end: audience_snapshot(observed_at)),
+                           ('website_traffic_24h', lambda start, end: website_traffic_24h(observed_at)),
+                           ('website_actions_24h', lambda start, end: website_actions_24h(observed_at)),
+                           ('website_to_game_24h', lambda start, end: website_to_game_24h(observed_at)),
+                           ('website', website), ('gameplay_web_ios_android', gameplay),
+                           ('android_vitals', android), ('android_store', android_store), ('ios_store', apple)]:
         try:
             output['sources'][name] = {'status': 'accessible', **function(start, end)}
         except Exception as error:

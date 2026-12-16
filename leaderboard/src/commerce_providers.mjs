@@ -94,12 +94,18 @@ function pkcs8Bytes(pem) {
   return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
 }
 
+const googleTokenCache = new Map();
+
 async function googleAccessToken(env, fetcher) {
   let account;
   try { account = JSON.parse(env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON); } catch {
     throw new CommerceError('store_verifier_unavailable', 503);
   }
   if (!account.client_email || !account.private_key) throw new CommerceError('store_verifier_unavailable', 503);
+  if (fetcher === fetch) {
+    const cached = googleTokenCache.get(account.client_email);
+    if (cached && Date.now() < cached.expiresAt - 120_000) return cached.accessToken;
+  }
   const now = Math.floor(Date.now() / 1000);
   const header = b64url(encoder.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
   const payload = b64url(encoder.encode(JSON.stringify({ iss: account.client_email,
@@ -116,6 +122,13 @@ async function googleAccessToken(env, fetcher) {
   if (!response.ok) throw new CommerceError('store_verifier_unavailable', 503);
   const result = await response.json();
   if (typeof result.access_token !== 'string') throw new CommerceError('store_verifier_unavailable', 503);
+  if (fetcher === fetch) {
+    const ttlSeconds = typeof result.expires_in === 'number' && result.expires_in > 0 ? result.expires_in : 3600;
+    googleTokenCache.set(account.client_email, {
+      accessToken: result.access_token,
+      expiresAt: Date.now() + ttlSeconds * 1000,
+    });
+  }
   return result.access_token;
 }
 

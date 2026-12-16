@@ -38,6 +38,14 @@ static var _crest_recipes: Dictionary = {}
 static var _crest_material: StandardMaterial3D
 static var _linear: PackedFloat64Array = []
 static var _srgb: PackedByteArray = []
+static var _col_forward: PackedFloat64Array = []
+static var _col_gentoo_center: PackedFloat64Array = []
+static var _col_gentoo_fwd: PackedFloat64Array = []
+static var _col_king_side_sq: PackedFloat64Array = []
+static var _col_king_throat_fwd: PackedFloat64Array = []
+static var _col_chin_face_fwd: PackedFloat64Array = []
+static var _col_chin_strap_fwd: PackedFloat64Array = []
+static var _col_chin_strap_y: PackedFloat64Array = []
 
 
 static func supports_species(id: String) -> bool:
@@ -131,38 +139,97 @@ static func _species_texture(source: Texture2D, species: String) -> Dictionary:
 	var luma := pigment.get_luminance()
 	var value_gain := 0.88 if species in ["adelie", "chinstrap"] else (1.10 if species == "king" else 1.0)
 	var hue_factors := Vector3(pigment.r, pigment.g, pigment.b) * (value_gain / luma)
+	var pig_r := pigment.r
+	var pig_g := pigment.g
+	var pig_b := pigment.b
+	var hf_r := hue_factors.x
+	var hf_g := hue_factors.y
+	var hf_b := hue_factors.z
 	var ivory := Color("e8e4d5").srgb_to_linear()
 	var orange := Color("f6a020").srgb_to_linear()
+	var mark_r_pos := orange.r if species == "king" else ivory.r
+	var mark_g_pos := orange.g if species == "king" else ivory.g
+	var mark_b_pos := orange.b if species == "king" else ivory.b
 	var changed := 0
 	var marked := 0
 	for chart_index: int in PLUMAGE_CHARTS.size():
 		var chart: Rect2i = PLUMAGE_CHARTS[chart_index]
-		for uv_y: int in range(chart.position.y, chart.end.y):
-			for x: int in range(chart.position.x, chart.end.x):
-				var offset := ((ATLAS_SIZE - 1 - uv_y) * ATLAS_SIZE + x) * 4
+		var main_chart := chart_index == 0
+		var y_start := chart.position.y
+		var y_end := chart.end.y
+		var x_start := chart.position.x
+		var x_end := chart.end.x
+		for uv_y: int in range(y_start, y_end):
+			var row_base := ((ATLAS_SIZE - 1 - uv_y) * ATLAS_SIZE) * 4
+			var uv_yn := float(uv_y - 8) / 1008.0 if main_chart else 0.0
+			var row_has_mark := false
+			var throat_val := 0.0
+			var chin_face_y := 0.0
+			if main_chart:
+				if species == "gentoo":
+					row_has_mark = uv_yn >= 0.855 and uv_yn <= 0.951
+				elif species == "chinstrap":
+					row_has_mark = uv_yn >= 0.694 and uv_yn <= 0.936
+					if row_has_mark:
+						chin_face_y = smoothstep(0.695, 0.725, uv_yn) * (1.0 - smoothstep(0.90, 0.935, uv_yn))
+				elif species == "king":
+					row_has_mark = uv_yn >= 0.644 and uv_yn <= 0.936
+					if row_has_mark:
+						throat_val = smoothstep(0.645, 0.685, uv_yn) * (1.0 - smoothstep(0.72, 0.76, uv_yn))
+			var king_y_sq := pow((uv_yn - 0.815) / 0.112, 2.0) if species == "king" and row_has_mark else 0.0
+			for x: int in range(x_start, x_end):
+				var offset := row_base + x * 4
 				var r := int(bytes[offset])
 				var g := int(bytes[offset + 1])
 				var b := int(bytes[offset + 2])
-				var charcoal := _charcoal_mask(r, g, b)
-				var gold := _gold_mask(r, g, b) if chart_index == 0 else 0.0
-				var mark := Vector2.ZERO
-				if chart_index == 0:
-					mark = _species_mark(species, Vector2(float(x - 8) / 624.0, float(uv_y - 8) / 1008.0))
-				if charcoal <= 0.0 and gold <= 0.0 and mark.x <= 0.0:
+				var high := maxi(r, maxi(g, b))
+				if high >= 112 and (not main_chart or r <= 85) and not row_has_mark:
 					continue
-				var source_luma := _linear[r] * 0.2126 + _linear[g] * 0.7152 + _linear[b] * 0.0722
+				var low := mini(r, mini(g, b))
+				var charcoal := clampf((112.0 - high) / 12.0, 0.0, 1.0) \
+					* clampf((float(low) / maxi(high, 1) - 0.64) / 0.08, 0.0, 1.0)
+				var gold := _gold_mask(r, g, b) if main_chart and r > 85 else 0.0
+				var mark_x := 0.0
+				var mark_neg := false
+				if row_has_mark:
+					var ci := x - 8
+					match species:
+						"gentoo":
+							var band := 1.0 - smoothstep(0.018, 0.028, absf(uv_yn - _col_gentoo_center[ci]))
+							mark_x = band * _col_gentoo_fwd[ci]
+						"chinstrap":
+							var face := chin_face_y * _col_chin_face_fwd[ci]
+							var strap := (1.0 - smoothstep(0.006, 0.012, absf(uv_yn - _col_chin_strap_y[ci]))) \
+								* _col_chin_strap_fwd[ci]
+							if strap > 0.5:
+								mark_x = strap
+								mark_neg = true
+							else:
+								mark_x = face
+						"king":
+							var ear := 1.0 - smoothstep(0.78, 1.13, _col_king_side_sq[ci] + king_y_sq)
+							var throat := throat_val * _col_king_throat_fwd[ci]
+							mark_x = maxf(ear, throat)
+				if charcoal <= 0.0 and gold <= 0.0 and mark_x <= 0.0:
+					continue
+				var lr := _linear[r]
+				var lg := _linear[g]
+				var lb := _linear[b]
+				var source_luma := lr * 0.2126 + lg * 0.7152 + lb * 0.0722
 				# Existing feather relief remains in the normal map. Keep a modest
 				# amount of its pigment variation when a dark patch becomes ivory.
 				var detail := clampf(source_luma / (0.32 if gold > 0.5 else 0.035), 0.82, 1.12)
-				var mark_color := orange if species == "king" else (pigment if mark.y < 0.0 else ivory)
-				for channel: int in 3:
-					var value := lerpf(_linear[bytes[offset + channel]], source_luma * hue_factors[channel], charcoal)
-					# Emperor ear gold is not inherited by a different species.
-					value = lerpf(value, pigment[channel] * detail, gold)
-					value = lerpf(value, mark_color[channel] * detail, mark.x)
-					bytes[offset + channel] = _srgb[clampi(roundi(value * 4095.0), 0, 4095)]
+				var mr := pig_r if mark_neg else mark_r_pos
+				var mg := pig_g if mark_neg else mark_g_pos
+				var mb := pig_b if mark_neg else mark_b_pos
+				var vr := lerpf(lerpf(lerpf(lr, source_luma * hf_r, charcoal), pig_r * detail, gold), mr * detail, mark_x)
+				var vg := lerpf(lerpf(lerpf(lg, source_luma * hf_g, charcoal), pig_g * detail, gold), mg * detail, mark_x)
+				var vb := lerpf(lerpf(lerpf(lb, source_luma * hf_b, charcoal), pig_b * detail, gold), mb * detail, mark_x)
+				bytes[offset] = _srgb[clampi(roundi(vr * 4095.0), 0, 4095)]
+				bytes[offset + 1] = _srgb[clampi(roundi(vg * 4095.0), 0, 4095)]
+				bytes[offset + 2] = _srgb[clampi(roundi(vb * 4095.0), 0, 4095)]
 				changed += 1
-				marked += int(mark.x > 0.05)
+				marked += int(mark_x > 0.05)
 	var colored := Image.create_from_data(ATLAS_SIZE, ATLAS_SIZE, false, Image.FORMAT_RGBA8, bytes)
 	if colored.generate_mipmaps() != OK:
 		return {}
@@ -239,21 +306,33 @@ static func _little_blue_texture(source: Texture2D) -> Dictionary:
 	var hue := BLUE_PIGMENT.srgb_to_linear()
 	var hue_luma := hue.r * 0.2126 + hue.g * 0.7152 + hue.b * 0.0722
 	var factors := Vector3(hue.r, hue.g, hue.b) * (1.35 / hue_luma)
+	var fr := factors.x
+	var fg := factors.y
+	var fb := factors.z
 	var changed := 0
 	for chart: Rect2i in PLUMAGE_CHARTS:
 		for uv_y: int in range(chart.position.y, chart.end.y):
+			var row_base := ((ATLAS_SIZE - 1 - uv_y) * ATLAS_SIZE) * 4
 			for x: int in range(chart.position.x, chart.end.x):
-				var offset := ((ATLAS_SIZE - 1 - uv_y) * ATLAS_SIZE + x) * 4
+				var offset := row_base + x * 4
 				var r := int(bytes[offset])
 				var g := int(bytes[offset + 1])
 				var b := int(bytes[offset + 2])
-				var mask := _charcoal_mask(r, g, b)
+				var high := maxi(r, maxi(g, b))
+				if high >= 112:
+					continue
+				var low := mini(r, mini(g, b))
+				var mask := clampf((112.0 - high) / 12.0, 0.0, 1.0) \
+					* clampf((float(low) / maxi(high, 1) - 0.64) / 0.08, 0.0, 1.0)
 				if mask <= 0.0:
 					continue
-				var luminance := _linear[r] * 0.2126 + _linear[g] * 0.7152 + _linear[b] * 0.0722
-				for channel: int in 3:
-					var value := lerpf(_linear[bytes[offset + channel]], luminance * factors[channel], mask)
-					bytes[offset + channel] = _srgb[clampi(roundi(value * 4095.0), 0, 4095)]
+				var lr := _linear[r]
+				var lg := _linear[g]
+				var lb := _linear[b]
+				var luminance := lr * 0.2126 + lg * 0.7152 + lb * 0.0722
+				bytes[offset] = _srgb[clampi(roundi(lerpf(lr, luminance * fr, mask) * 4095.0), 0, 4095)]
+				bytes[offset + 1] = _srgb[clampi(roundi(lerpf(lg, luminance * fg, mask) * 4095.0), 0, 4095)]
+				bytes[offset + 2] = _srgb[clampi(roundi(lerpf(lb, luminance * fb, mask) * 4095.0), 0, 4095)]
 				changed += 1
 	var colored := Image.create_from_data(ATLAS_SIZE, ATLAS_SIZE, false, Image.FORMAT_RGBA8, bytes)
 	if colored.generate_mipmaps() != OK:
@@ -276,6 +355,18 @@ static func _prepare_color_tables() -> void:
 		var value := float(index) / 4095.0
 		var converted := value * 12.92 if value <= 0.0031308 else 1.055 * pow(value, 1.0 / 2.4) - 0.055
 		_srgb.append(clampi(roundi(converted * 255.0), 0, 255))
+	for ci: int in 624:
+		var theta := TAU * (float(ci) / 624.0 + 0.25)
+		var forward := sin(theta)
+		_col_forward.append(forward)
+		_col_gentoo_center.append(0.922 - 0.038 * absf(cos(theta)))
+		_col_gentoo_fwd.append(1.0 - smoothstep(0.20, 0.55, forward))
+		var side := minf(absf(wrapf(theta + 0.43, -PI, PI)), absf(wrapf(theta - PI - 0.43, -PI, PI)))
+		_col_king_side_sq.append(pow(side / 0.31, 2.0))
+		_col_king_throat_fwd.append(smoothstep(0.15, 0.55, forward))
+		_col_chin_face_fwd.append(smoothstep(-0.68, -0.30, forward))
+		_col_chin_strap_fwd.append(smoothstep(-0.64, -0.25, forward))
+		_col_chin_strap_y.append(0.748 + forward * 0.010)
 
 
 static func _yellow_material() -> StandardMaterial3D:

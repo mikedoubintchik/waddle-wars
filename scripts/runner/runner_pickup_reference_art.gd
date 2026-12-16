@@ -57,9 +57,9 @@ static func aura_mesh() -> ArrayMesh:
 	if _burst == null:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for i: int in 96:
-			var a := float(i) * TAU / 96.0
-			var b := float(i + 1) * TAU / 96.0
+		for i: int in 48:
+			var a := float(i) * TAU / 48.0
+			var b := float(i + 1) * TAU / 48.0
 			var ra := 0.74 + 1.0 * pow(maxf(0.0, cos(a * 12.0)), 4.0)
 			var rb := 0.74 + 1.0 * pow(maxf(0.0, cos(b * 12.0)), 4.0)
 			var inner_a := Vector2.from_angle(a) * 0.40

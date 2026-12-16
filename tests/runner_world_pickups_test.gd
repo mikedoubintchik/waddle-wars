@@ -75,6 +75,26 @@ func _vertices(node: Node3D, relative: Transform3D = Transform3D.IDENTITY) -> Pa
 			points.append_array(_vertices(child, relative * child.transform))
 	return points
 
+func _obstacle_vertices(chunk: Node3D, hazard: Node3D, batch_prefix: String) -> PackedVector3Array:
+	var points := _vertices(hazard)
+	var to_hazard := hazard.transform.affine_inverse()
+	for child: Node in chunk.get_children():
+		if not (child is MultiMeshInstance3D) or not child.name.begins_with(batch_prefix):
+			continue
+		var mmi := child as MultiMeshInstance3D
+		if mmi.multimesh == null or mmi.multimesh.mesh == null:
+			continue
+		var faces := mmi.multimesh.mesh.get_faces()
+		var transforms: Array = mmi.get_meta("instance_transforms", []) as Array
+		if transforms.is_empty():
+			for i: int in mmi.multimesh.instance_count:
+				transforms.append(mmi.multimesh.get_instance_transform(i))
+		for raw_xform: Variant in transforms:
+			var local := to_hazard * mmi.transform * (raw_xform as Transform3D)
+			for vertex: Vector3 in faces:
+				points.append(local * vertex)
+	return points
+
 func _test_ramp(run_speed: float, fps: int) -> void:
 	var label := "ramp_%.0fmps_%dfps" % [run_speed, fps]
 	var track := _track()
@@ -82,12 +102,13 @@ func _test_ramp(run_speed: float, fps: int) -> void:
 	track.add_child(chunk)
 	var obstacle_z := -run_speed * 0.32
 	_check(track._add_obstacle(chunk, RunnerTrack.Kind.RAMP, 1, 1, obstacle_z), label + " production placement")
+	chunk.finish(false)
 	var ramp := _hazard(chunk)
 	if ramp == null:
 		_check(false, label + " production ramp exists")
 		track.free()
 		return
-	var points := _vertices(ramp)
+	var points := _obstacle_vertices(chunk, ramp, "ObstacleRamps")
 	var min_x := INF
 	var max_x := -INF
 	for point: Vector3 in points:
@@ -130,6 +151,7 @@ func _test_barrier(run_speed: float, fps: int, guided: bool) -> void:
 	var obstacle_z := -run_speed * 0.32
 	_check(track._add_obstacle(chunk, RunnerTrack.Kind.BAR, 1 if guided else 0,
 		1 if guided else RunnerConfig.LANE_COUNT, obstacle_z), label + " production placement")
+	chunk.finish(false)
 	var barrier := _hazard(chunk)
 	if barrier == null:
 		_check(false, label + " production barrier exists")
@@ -137,7 +159,7 @@ func _test_barrier(run_speed: float, fps: int, guided: bool) -> void:
 		return
 	# Find lowest painted geometry crossing center of the opening. Supports
 	# stay outside this slice; test catches an illustration scaled too tall.
-	var points := _vertices(barrier)
+	var points := _obstacle_vertices(chunk, barrier, "ObstacleBars_")
 	var painted_clearance := INF
 	for triangle: int in points.size() / 3:
 		for edge: int in 3:

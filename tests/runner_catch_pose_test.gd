@@ -46,10 +46,24 @@ func _ready() -> void:
 			game._pending_results = {"score":1460}
 			var visual_start := game.player._visual.position
 			var carry_positions: Array[Vector3] = []
+			var early_lift := 0.0
+			var contact_crest := 1.0
+			var crest_foot_distances: Array[float] = []
 			for frame: int in 36:
 				game.player.tick(0.05,15.0)
 				game._settle_camera(0.05)
 				game._advance_catch(0.05)
+				if frame == 7:
+					early_lift = game.player._visual.position.y - visual_start.y
+				if frame == 11:
+					var snow := game.chaser._catch_snow
+					contact_crest = (snow.position.y + snow.size.y * RunnerHUDArt.POWDER_CREST) / float(shape.y)
+				for sample: int in [11, 23]:
+					if frame == sample:
+						var snow := game.chaser._catch_snow
+						var crest_y := snow.position.y + snow.size.y * RunnerHUDArt.POWDER_CREST
+						var hero_foot_y := game.camera.unproject_position(game.player._visual.global_position).y
+						crest_foot_distances.append(hero_foot_y - crest_y)
 				if frame in [11,23,35]:
 					carry_positions.append(game.player._visual.position)
 			var tag := str(shape) + (" reduced" if reduced else " normal")
@@ -61,6 +75,8 @@ func _ready() -> void:
 				and not game._pending_results.is_empty(), "timing/RNG/result boundary " + tag)
 			_check(game.player._visual.visible and game.player._visual.pose == PenguinVisual.Pose.AIR,
 				"real upright lifted visual visible " + tag)
+			_check(game.chaser._catch_canvas.layer > 0,
+				"painted snow composites in front of live penguin " + tag)
 			_check(game.player._visual.is_reviewed_runner_visible()
 				and not game.player._visual.reviewed_runner_snapshot().front_fallback,
 				"catch keeps Emperor instead of legacy front fallback " + tag)
@@ -72,6 +88,12 @@ func _ready() -> void:
 					and game.player._visual.position.is_equal_approx(visual_start),
 					"reduced no turn, tip or carried translation " + tag)
 			else:
+				_check(early_lift < 0.10 and contact_crest < 0.80,
+					"snow reaches hero before visible lift " + tag)
+				_check(crest_foot_distances.size() == 2
+				and crest_foot_distances[0] > shape.y * 0.04
+				and crest_foot_distances[1] > shape.y * 0.04,
+				"full-width powder front overlaps hero feet through lift " + tag)
 				_check(carry_positions[0].y > visual_start.y + 0.5
 					and carry_positions[1].y > visual_start.y + 1.2
 					and carry_positions[2].y > visual_start.y + 1.0,

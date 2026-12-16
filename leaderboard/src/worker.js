@@ -31,12 +31,16 @@ const CORS = {
   'Access-Control-Max-Age': '86400',
 };
 
-let jwksCache = { issuer: null, keys: null, fetchedAt: 0 };
+const JWKS_TTL_MS = 3_600_000;
+const JWKS_MAX_ISSUERS = 8;
+const jwksByIssuer = new Map();
 
-function json(body, status = 200) {
+function json(body, status = 200, extraHeaders = null) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', ...CORS },
+    headers: extraHeaders
+      ? { 'Content-Type': 'application/json', ...CORS, ...extraHeaders }
+      : { 'Content-Type': 'application/json', ...CORS },
   });
 }
 
@@ -47,14 +51,35 @@ function b64urlToBytes(s) {
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
 
-async function getJwk(issuer, kid) {
+async function getVerifyKey(issuer, kid) {
+  if (!kid) return null;
   const now = Date.now();
-  if (jwksCache.issuer !== issuer || !jwksCache.keys || now - jwksCache.fetchedAt > 3_600_000) {
+  let entry = jwksByIssuer.get(issuer);
+  if (!entry || now - entry.fetchedAt > JWKS_TTL_MS) {
     const r = await fetch(`${issuer}/.well-known/jwks.json`);
     if (!r.ok) return null;
-    jwksCache = { issuer, keys: (await r.json()).keys || [], fetchedAt: now };
+    const keys = (await r.json()).keys || [];
+    entry = { keys, cryptoKeys: new Map(), fetchedAt: now };
+    if (jwksByIssuer.size >= JWKS_MAX_ISSUERS && !jwksByIssuer.has(issuer)) {
+      jwksByIssuer.delete(jwksByIssuer.keys().next().value);
+    }
+    jwksByIssuer.set(issuer, entry);
+  } else {
+    // Refresh LRU order per issuer.
+    jwksByIssuer.delete(issuer);
+    jwksByIssuer.set(issuer, entry);
   }
-  return jwksCache.keys.find((k) => k.kid === kid) || null;
+  const cached = entry.cryptoKeys.get(kid);
+  if (cached) return cached;
+  const jwk = entry.keys.find((k) => k.kid === kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey(
+    'jwk', jwk,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false, ['verify'],
+  );
+  entry.cryptoKeys.set(kid, key);
+  return key;
 }
 
 async function verifyClerkJwt(env, token) {
@@ -67,13 +92,8 @@ async function verifyClerkJwt(env, token) {
     if (header.alg !== 'RS256') return null;
     const issuer = acceptedClerkIssuer(env, payload.iss);
     if (!issuer) return null;
-    const jwk = await getJwk(issuer, header.kid);
-    if (!jwk) return null;
-    const key = await crypto.subtle.importKey(
-      'jwk', jwk,
-      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
-      false, ['verify'],
-    );
+    const key = await getVerifyKey(issuer, header.kid);
+    if (!key) return null;
     const ok = await crypto.subtle.verify(
       'RSASSA-PKCS1-v1_5', key,
       b64urlToBytes(sig), new TextEncoder().encode(`${h}.${p}`),
@@ -117,36 +137,68 @@ async function authFromRequest(env, request) {
   return claims;
 }
 
-async function handleLeaderboard(env, request, url) {
+async function handleLeaderboard(env, request, url, ctx) {
   const mode = url.searchParams.get('mode') || 'time';
   const course = url.searchParams.get('course') || 'glacier';
   if (!validBoard(mode, course)) return json({ error: 'bad params' }, 400);
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 100);
   const order = mode === 'time' ? 'ASC' : 'DESC';
+  const anonymous = !request.headers.has('Authorization')
+    && !request.headers.has('X-WW-Guest-Token')
+    && !request.headers.has('X-WW-Test-Access');
+  const edgeCache = anonymous && typeof caches !== 'undefined' && caches?.default ? caches.default : null;
+  const cacheKey = edgeCache
+    ? new Request(`${url.origin}/api/leaderboard?mode=${encodeURIComponent(mode)}&course=${encodeURIComponent(course)}&limit=${limit}`)
+    : null;
+  if (edgeCache && cacheKey) {
+    const hit = await edgeCache.match(cacheKey);
+    if (hit) return hit;
+  }
   const claims = await guestScoreIdentity(env, request) || await authFromRequest(env, request);
   const rows = await env.DB.prepare(
-    `SELECT user_id, name, value, RANK() OVER (ORDER BY value ${order}) AS rank
+    `SELECT user_id, name, value
      FROM scores WHERE mode = ?1 AND course = ?2
      ORDER BY value ${order}, created_at ASC, user_id ASC LIMIT ?3`,
   ).bind(mode, course, limit).all();
   // Account identifiers remain private; only authenticated ownership is exposed.
-  const entries = (rows.results || []).map((r) => ({ rank: r.rank, name: r.name,
-    value: r.value, is_me: Boolean(claims && r.user_id === claims.sub) }));
+  // Compute standard SQL RANK() competition ranks over the bounded LIMIT rows.
+  let prevValue = null;
+  let prevRank = 0;
+  const entries = (rows.results || []).map((r, index) => {
+    const rank = (index > 0 && r.value === prevValue) ? prevRank : index + 1;
+    prevValue = r.value;
+    prevRank = rank;
+    return {
+      rank, name: r.name, value: r.value,
+      is_me: Boolean(claims && r.user_id === claims.sub),
+    };
+  });
 
   let me = null;
   if (claims) {
-    const mine = await env.DB.prepare(
-      'SELECT value FROM scores WHERE user_id = ?1 AND mode = ?2 AND course = ?3',
-    ).bind(claims.sub, mode, course).first();
-    if (mine) {
-      const cmp = mode === 'time' ? '<' : '>';
-      const better = await env.DB.prepare(
-        `SELECT COUNT(*) AS n FROM scores WHERE mode = ?1 AND course = ?2 AND value ${cmp} ?3`,
-      ).bind(mode, course, mine.value).first();
-      me = { rank: (better?.n || 0) + 1, value: mine.value };
+    const myEntry = entries.find((entry) => entry.is_me);
+    if (myEntry) {
+      me = { rank: myEntry.rank, value: myEntry.value };
+    } else {
+      const mine = await env.DB.prepare(
+        'SELECT value FROM scores WHERE user_id = ?1 AND mode = ?2 AND course = ?3',
+      ).bind(claims.sub, mode, course).first();
+      if (mine) {
+        const cmp = mode === 'time' ? '<' : '>';
+        const better = await env.DB.prepare(
+          `SELECT COUNT(*) AS n FROM scores WHERE mode = ?1 AND course = ?2 AND value ${cmp} ?3`,
+        ).bind(mode, course, mine.value).first();
+        me = { rank: (better?.n || 0) + 1, value: mine.value };
+      }
     }
   }
-  return json({ mode, course, entries, me });
+  const response = json({ mode, course, entries, me }, 200,
+    anonymous ? { 'Cache-Control': 'public, max-age=15, s-maxage=30' } : { 'Cache-Control': 'no-store' });
+  if (edgeCache && cacheKey) {
+    const putPromise = edgeCache.put(cacheKey, response.clone()).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(putPromise);
+  }
+  return response;
 }
 
 async function handleSubmit(env, request) {
@@ -193,7 +245,7 @@ async function handleSubmit(env, request) {
   if (!improved && !guest) {
     // Keep the explicitly chosen public handle current without changing the
     // record's value or tie-order timestamp on a replayed/non-improving score.
-    await env.DB.prepare('UPDATE scores SET name = ?2 WHERE user_id = ?1 AND mode = ?3 AND course = ?4')
+    await env.DB.prepare('UPDATE scores SET name = ?2 WHERE user_id = ?1 AND mode = ?3 AND course = ?4 AND name IS NOT ?2')
       .bind(claims.sub, name, mode, course).run();
   }
   const best = written?.value ?? (await env.DB.prepare(
@@ -329,7 +381,7 @@ async function handleSavePut(env, request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
       const deletionPage = handleAccountDeletionPage(request, env);
       if (deletionPage) return deletionPage;
@@ -350,7 +402,7 @@ export default {
         return json(await deleteGuest(env, request));
       }
       if (url.pathname === '/api/leaderboard' && request.method === 'GET') {
-        return await handleLeaderboard(env, request, url);
+        return await handleLeaderboard(env, request, url, ctx);
       }
       if (url.pathname === '/api/scores' && request.method === 'POST') {
         return await handleSubmit(env, request);

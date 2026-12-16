@@ -36,6 +36,7 @@ ANALYTICS_PRODUCTS = ""
 AWS_REGION = "us-east-1"
 SES_FROM_EMAIL = "support@waddlewars.io"
 FEEDBACK_TO_EMAIL = "support@waddlewars.io"
+NEWSLETTER_DRIP_ENABLED = "false"
 
 [[ratelimits]]
 name = "FEEDBACK_LIMITER"

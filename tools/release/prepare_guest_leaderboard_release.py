@@ -17,7 +17,7 @@ from prepare_leaderboard_release import function, replace_once
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE_SHA256 = '4ea5ee7ca8393925be631683313d12d688509fe8b2e91a269440207eea923569'
 BASELINE_VERSION = '245c2505-dd75-43a5-9568-7ae2303dc321'
-CACHED_ESBUILD = '/Users/ninja/.npm/_npx/32026684e21afda6/node_modules/esbuild'
+CACHED_ESBUILD = str(ROOT / 'leaderboard/node_modules/esbuild')
 DEPLOYED_GUEST_BUNDLE_SHA256 = '53fd614bd566fc7f8673ffa8b3cc8cffb5379f9d1c2641322a24cbcbe9bd9750'
 DEPLOYED_GUEST_VERSION = 'f223c17c-4ac1-442c-9bcd-f2e2cdc0bc41'
 

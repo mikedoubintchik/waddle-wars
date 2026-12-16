@@ -11,6 +11,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import shutil
 import struct
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +22,26 @@ PAYLOAD12_PATHS = (
     "assets/art/ui/runner/inrun_v5/caught_background_desktop_v5.webp",
     "assets/art/ui/runner/inrun_v5/caught_background_portrait_v5.webp",
 )
+WARDROBE_ROOT = Path("assets/art/ui/wardrobe_outfits_v1")
+COURSE_POSTER_ROOT = Path("assets/art/ui/course_posters")
+COURSE_POSTERS = (
+    "aurora_ascent_wave1.png",
+    "cinder_coast_wave2.png",
+    "glacier_gauntlet_wave1.png",
+    "iceberg_bay_wave2.png",
+    "sapphire_hollow_wave2.png",
+    "waddle_school_wave1.png",
+)
+STARTUP_SPLASH = "assets/art/ui/menu/launch_screen_portrait_v1.png"
+APP_ICON = "assets/icons/waddle_wars_app_icon_v4.png"
+STARTUP_ART_EXCLUSIONS = (
+    STARTUP_SPLASH,
+    APP_ICON,
+    "assets/icons/waddle_wars_app_icon_v2.png",
+    "assets/icons/waddle_wars_app_icon_v3.png",
+)
+WEB_ICON_SOURCE = "web/icon-192.png"
+WEB_ICON_DESTINATION = "assets/icons/web_release_icon.png"
 
 
 def allowed_path(name: str) -> bool:
@@ -114,7 +135,85 @@ def apply_to_project(project: Path, profile_path: Path = PROFILE, source_root: P
             "max_pack_bytes": profile["max_pack_bytes"]}
 
 
-def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root: Path | None = None) -> dict:
+def optional_outfit_rows(profile: dict) -> list[dict]:
+    outfits = [row for row in profile["assets"] if Path(row["path"]).is_relative_to(WARDROBE_ROOT)]
+    bare = [row for row in outfits if row["path"].endswith("__none__none__none.webp")]
+    if (len(outfits) != 480 or len(bare) != 8
+            or any(Path(row["path"]).parent != WARDROBE_ROOT
+                   or not re.fullmatch(r"body_[a-z0-9_]+\.webp", Path(row["path"]).name)
+                   for row in outfits)):
+        raise ValueError("Changed wardrobe inventory; review the optional Web payload split")
+    return [row for row in outfits if not row["path"].endswith("__none__none__none.webp")]
+
+
+def stage_optional_art(project: Path, build: Path, profile_path: Path, source_root: Path) -> dict:
+    """Move optional Web art out of the export input after validating the full profile."""
+    project, build, source_root = project.resolve(), build.resolve(), source_root.resolve()
+    if (project in (source_root, ROOT.resolve(), build)
+            or build.parent != project.parent or not (project / "project.godot").is_file()):
+        raise ValueError("Stage optional Web art in an isolated candidate only")
+    outfits = optional_outfit_rows(load_profile(profile_path))
+    poster_dir = project / COURSE_POSTER_ROOT
+    if tuple(sorted(path.name for path in poster_dir.glob("*.png"))) != COURSE_POSTERS:
+        raise ValueError("Changed course poster inventory; review the optional Web payload split")
+    paths = [project / row["path"] for row in outfits]
+    paths.extend(poster_dir / name for name in COURSE_POSTERS)
+    for path in paths:
+        sidecar = path.with_name(path.name + ".import")
+        if any(item.is_symlink() or not item.is_file() or not item.resolve().is_relative_to(project)
+               for item in (path, sidecar)):
+            raise ValueError(f"Missing or unsafe optional Web input: {path}")
+    files = {}
+    for row in outfits:
+        asset = Path(row["path"])
+        target = build / asset.name
+        if target.exists() or target.is_symlink():
+            raise ValueError(f"Optional Web asset conflicts with release output: {target.name}")
+        shutil.copyfile(project / asset, target)
+        digest = sha(target)
+        if digest != row["source_sha256"]:
+            raise ValueError(f"Optional Web asset differs from audited source: {asset}")
+        files[target.name] = {"bytes": target.stat().st_size, "sha256": digest}
+    # Strip only the isolated input. Godot never imports these textures for
+    # the initial PCK, and native and authoring exports still see the sources.
+    for path in paths:
+        path.with_name(path.name + ".import").unlink()
+        path.unlink()
+    return {"outfits": files, "course_posters": list(COURSE_POSTERS),
+            "bundled_bare_outfits": 8}
+
+
+def trim_startup_art(project: Path, source_root: Path) -> dict:
+    """Use the existing Web icon for Godot's fallback splash and icon."""
+    project, source_root = project.resolve(), source_root.resolve()
+    if project in (source_root, ROOT.resolve()) or not (project / "project.godot").is_file():
+        raise ValueError("Trim Web startup art in an isolated candidate only")
+    config = project / "project.godot"
+    settings = config.read_text()
+    for key, path in (("boot_splash/image", STARTUP_SPLASH), ("config/icon", APP_ICON)):
+        original = f'{key}="res://{path}"'
+        if settings.count(original + "\n") != 1:
+            raise ValueError(f"Changed startup setting: {key}")
+        settings = settings.replace(original, f'{key}="res://{WEB_ICON_DESTINATION}"')
+    removed = [project / name for name in STARTUP_ART_EXCLUSIONS]
+    sidecars = [path.with_name(path.name + ".import") for path in removed]
+    for path in removed + sidecars:
+        if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(project):
+            raise ValueError(f"Missing or unsafe Web startup asset: {path}")
+    source = source_root / WEB_ICON_SOURCE
+    icon = project / WEB_ICON_DESTINATION
+    if source.is_symlink() or not source.is_file() or icon.exists() or icon.is_symlink():
+        raise ValueError("Missing Web fallback icon or conflicting export path")
+    shutil.copyfile(source, icon)
+    config.write_text(settings)
+    for path in removed + sidecars:
+        path.unlink()
+    return {"excluded": list(STARTUP_ART_EXCLUSIONS), "icon_source": WEB_ICON_SOURCE,
+            "icon_path": WEB_ICON_DESTINATION, "icon_sha256": sha(icon)}
+
+
+def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root: Path | None = None,
+                split_optional_art: bool = False, trimmed_startup_art: bool = False) -> dict:
     """Verify every admitted payload, except explicitly proven release exclusions.
 
     Omitting release_scope_root retains the strict full-inventory contract.
@@ -126,6 +225,12 @@ def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root:
     if pack.stat().st_size > profile["max_pack_bytes"]:
         raise ValueError(f'Web pack exceeds audited budget: {pack.stat().st_size} > {profile["max_pack_bytes"]}')
     excluded = set()
+    optional_paths = set()
+    if split_optional_art:
+        if release_scope_root is None:
+            raise ValueError("Optional Web art requires verified release scope")
+        optional_paths = {row["path"] for row in optional_outfit_rows(profile)}
+        optional_paths.update(str(COURSE_POSTER_ROOT / name) for name in COURSE_POSTERS)
     scope_receipt = None
     if release_scope_root is not None:
         release_scope_root = Path(release_scope_root).resolve()
@@ -158,6 +263,18 @@ def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root:
             scope_receipt = scope.verify_release_package_entries(release_scope_root, entries)
             scope_receipt.update(source_root=str(release_scope_root), helper_sha256=sha(helper))
         resource_names = {name.removeprefix("res://") for name in entries}
+        # Match originals, import/remap metadata, and all compiled variants
+        # even if the exporter changes the Godot importer hash or suffix.
+        omitted = optional_paths | (set(STARTUP_ART_EXCLUSIONS) if trimmed_startup_art else set())
+        optional_basenames = {Path(path).name for path in omitted}
+        for name in resource_names:
+            original = name.removesuffix(".import").removesuffix(".remap")
+            compiled = re.fullmatch(r"\.godot/imported/(.+)-[a-f0-9]{32}(?:\..+)?", name)
+            if original in omitted or (compiled and compiled[1] in optional_basenames):
+                raise ValueError("Optional Web art present in initial pack: " + name)
+        if trimmed_startup_art and WEB_ICON_DESTINATION not in resource_names:
+            raise ValueError("Web fallback icon missing from initial pack")
+        excluded.update(optional_paths)
         for row in profile["assets"]:
             if row["path"] in excluded:
                 if row["imported_path"] in resource_names:
@@ -180,4 +297,8 @@ def verify_pack(pack: Path, profile_path: Path = PROFILE, *, release_scope_root:
         receipt["release_scope"] = scope_receipt
         receipt["excluded_profile_paths"] = excluded_profile_paths
         receipt["excluded_profile_textures"] = len(excluded_profile_paths)
+    if split_optional_art:
+        receipt["optional_art_excluded"] = len(optional_paths)
+    if trimmed_startup_art:
+        receipt["startup_art_excluded"] = list(STARTUP_ART_EXCLUSIONS)
     return receipt

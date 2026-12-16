@@ -3,7 +3,7 @@ extends Node
 ## renamed in one place.
 
 const GAME_NAME: String = "Waddle Wars"
-const GAME_VERSION: String = "1.1.0"
+const GAME_VERSION: String = "1.2.6"
 ## Short git hash of the build, stamped by tools/deploy_cloudflare.sh at export
 ## time. "dev" in a working tree.
 ##
@@ -41,6 +41,8 @@ static func preserved_qa_art_allowed() -> bool:
 ## Published free-mobile-edition help pages. Open only from explicit user input.
 const NATIVE_PRIVACY_URL: String = "https://waddlewars.io/native/privacy.html"
 const NATIVE_SUPPORT_URL: String = "https://waddlewars.io/native/support.html"
+const IOS_REVIEW_URL: String = "https://apps.apple.com/app/id6818416048?action=write-review"
+const ANDROID_REVIEW_URL: String = "https://play.google.com/store/apps/details?id=com.blubberandbyte.waddlewars"
 
 ## Physics layers (keep in sync with project.godot layer_names).
 const LAYER_WORLD: int = 1

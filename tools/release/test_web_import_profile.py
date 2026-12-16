@@ -64,6 +64,21 @@ class ProfileTests(unittest.TestCase):
         pack.write_bytes(data)
         return pack
 
+    def add_wardrobe_inventory(self):
+        bare = []
+        optional = []
+        for index in range(480):
+            outfits = bare if index < 8 else optional
+            hat = "none" if index < 8 else "hat"
+            asset = profile_tool.WARDROBE_ROOT / f"body_fixture_{index}__{hat}__none__none.webp"
+            compiled = f".godot/imported/{asset.name}-{'a' * 32}.ctex"
+            row = {**self.profile["assets"][0], "path": asset.as_posix(), "imported_path": compiled}
+            outfits.append(row)
+        self.profile["assets"].extend(bare + optional)
+        self.profile["assets"].sort(key=lambda row: row["path"])
+        self.save_profile()
+        return bare, optional
+
     def write_scope_fixture(self):
         # Real, unmocked scope validation with all reviewed IDs/paths/guards.
         # Small synthetic media use their own matching hashes, so this proves
@@ -283,6 +298,105 @@ class ProfileTests(unittest.TestCase):
         self.save_profile()
         with self.assertRaisesRegex(ValueError, "exceeds audited budget"):
             profile_tool.verify_pack(self.pack(), self.profile_path, release_scope_root=source)
+
+    def test_optional_art_preserves_bare_textures_and_stages_exact_webps(self):
+        bare, optional = self.add_wardrobe_inventory()
+        destination = self.root / "build"
+        destination.mkdir()
+        for row in bare + optional:
+            path = self.project / row["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.source.read_bytes())
+            path.with_suffix(".webp.import").write_text("fixture sidecar")
+        poster_dir = self.project / profile_tool.COURSE_POSTER_ROOT
+        poster_dir.mkdir(parents=True)
+        for name in profile_tool.COURSE_POSTERS:
+            (poster_dir / name).write_bytes(b"poster")
+            (poster_dir / (name + ".import")).write_text("fixture sidecar")
+
+        result = profile_tool.stage_optional_art(self.project, destination, self.profile_path, self.root / "source")
+
+        self.assertEqual(result["bundled_bare_outfits"], 8)
+        self.assertEqual(result["course_posters"], list(profile_tool.COURSE_POSTERS))
+        self.assertEqual(set(result["outfits"]), {Path(row["path"]).name for row in optional})
+        self.assertEqual(len(list(destination.iterdir())), 472)
+        for row in optional:
+            source_path = self.project / row["path"]
+            self.assertFalse(source_path.exists())
+            self.assertFalse(source_path.with_suffix(".webp.import").exists())
+            output = destination / source_path.name
+            self.assertEqual(result["outfits"][source_path.name]["sha256"], row["source_sha256"])
+            self.assertEqual(output.read_bytes(), self.source.read_bytes())
+        for row in bare:
+            source_path = self.project / row["path"]
+            self.assertTrue(source_path.exists())
+            self.assertTrue(source_path.with_suffix(".webp.import").exists())
+        self.assertEqual(list(poster_dir.iterdir()), [])
+
+    def test_split_pack_requires_bare_textures_and_rejects_optional_art_leaks(self):
+        source, _, _ = self.write_scope_fixture()
+        bare, optional = self.add_wardrobe_inventory()
+        entries = {row["imported_path"]: self.payload for row in bare}
+        entries[".godot/imported/example.ctex"] = self.payload
+
+        def verify(current):
+            return profile_tool.verify_pack(self.pack(entries=current), self.profile_path,
+                                            release_scope_root=source, split_optional_art=True)
+
+        result = verify(entries)
+        self.assertEqual(result["verified_textures"], 9)
+        self.assertEqual(result["optional_art_excluded"], 478)
+        missing_bare = {k: v for k, v in entries.items() if k != bare[0]["imported_path"]}
+        with self.assertRaisesRegex(ValueError, "Profiled Web texture missing"):
+            verify(missing_bare)
+        poster = profile_tool.COURSE_POSTER_ROOT / profile_tool.COURSE_POSTERS[0]
+        for path in [Path(optional[0]["path"]), poster]:
+            for leak in [path.as_posix(), f"res://{path}.import", f"{path}.remap",
+                         f".godot/imported/{path.name}-{'f' * 32}.s3tc.ctex"]:
+                with self.subTest(leak=leak), self.assertRaisesRegex(ValueError, "Optional Web art present"):
+                    verify({**entries, leak: b"leak"})
+
+    def test_web_export_uses_small_icon_and_omits_original_startup_art(self):
+        source_root = self.root / "source"
+        small_icon = source_root / profile_tool.WEB_ICON_SOURCE
+        small_icon.parent.mkdir(parents=True)
+        small_icon.write_bytes(b"reviewed-web-icon")
+        config = self.project / "project.godot"
+        config.write_text(
+            f'[application]\nboot_splash/image="res://{profile_tool.STARTUP_SPLASH}"\n'
+            f'config/icon="res://{profile_tool.APP_ICON}"\n'
+        )
+        for name in profile_tool.STARTUP_ART_EXCLUSIONS:
+            for tree in (source_root, self.project):
+                asset = tree / name
+                asset.parent.mkdir(exist_ok=True, parents=True)
+                asset.write_bytes(b"only bundled natively")
+                asset.with_name(asset.name + ".import").write_text("fixture sidecar")
+
+        result = profile_tool.trim_startup_art(self.project, source_root)
+
+        self.assertEqual(result["excluded"], list(profile_tool.STARTUP_ART_EXCLUSIONS))
+        self.assertEqual((self.project / profile_tool.WEB_ICON_DESTINATION).read_bytes(), small_icon.read_bytes())
+        self.assertEqual(config.read_text().count(profile_tool.WEB_ICON_DESTINATION), 2)
+        for name in profile_tool.STARTUP_ART_EXCLUSIONS:
+            self.assertTrue((source_root / name).is_file())
+            self.assertFalse((self.project / name).exists())
+            self.assertFalse((self.project / (name + ".import")).exists())
+
+    def test_web_startup_art_gate_checks_fallback_and_compiled_leak(self):
+        entries = {self.profile["assets"][0]["imported_path"]: self.payload}
+
+        def verify():
+            return profile_tool.verify_pack(self.pack(entries=entries), self.profile_path,
+                                            trimmed_startup_art=True)
+
+        with self.assertRaisesRegex(ValueError, "fallback icon missing"):
+            verify()
+        entries[profile_tool.WEB_ICON_DESTINATION] = b"small icon"
+        self.assertEqual(verify()["startup_art_excluded"], list(profile_tool.STARTUP_ART_EXCLUSIONS))
+        entries[f".godot/imported/{Path(profile_tool.STARTUP_SPLASH).name}-{'a' * 32}.ctex"] = b"leak"
+        with self.assertRaisesRegex(ValueError, "Optional Web art present"):
+            verify()
 
 
 if __name__ == "__main__":

@@ -1,8 +1,16 @@
 # Local Test Store preview in iOS Simulator WebKit
 
 Wait for the coordinator's successful Simulator Safari probe of
-`http://127.0.0.1:54620/` before building or installing. Run only one simulator or
-emulator at a time. The existing local RevenueCat server must stay available.
+`http://127.0.0.1:54620/` before building or installing. For that probe and the
+rest of QA, use an existing iOS 27.x device selected by the coordinator. The
+launcher stops if that device or runtime is missing; it downloads nothing. Run
+only one simulator or emulator at a time. Keep the local RevenueCat server available.
+
+```sh
+: "${WW_DEVICE:?Set WW_DEVICE to the task's iOS 27.x simulator UUID}"
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" bootstatus || exit 1
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" openurl http://127.0.0.1:54620/
+```
 
 This host loads the exact existing local preview shell and its current Godot
 Web export. It adds no scripts, purchase handling, SDK, account, entitlement,
@@ -23,6 +31,7 @@ ATS key plus an exact `127.0.0.1` exception. No broad arbitrary-load setting.
 From repository root, choose a previously nonexistent output directory:
 
 ```sh
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" check || exit 1
 python3 tools/dev/ios_webview_host/build.py \
   build/ios-revenuecat-webview-host/output-v2
 ```
@@ -37,10 +46,9 @@ Only after a platform handoff, use the already chosen task simulator. Preserve
 existing devices and app data; do not erase or uninstall either native test app:
 
 ```sh
-WW_DEVICE=B4E8242D-83CD-4130-8906-66D40D00F6BD
-xcrun simctl install "$WW_DEVICE" \
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" install \
   build/ios-revenuecat-webview-host/output-v2/WaddleRevenueCatWebView.app
-xcrun simctl launch "$WW_DEVICE" \
+python3 tools/dev/ios_simulator.py --device "$WW_DEVICE" launch \
   com.blubberandbyte.waddlewars.revenuecatwebdev
 ```
 
@@ -68,7 +76,7 @@ with `test_` keys inside its Capacitor WebView:
 `/Users/ninja/Work/chancey/chancey-app/src/services/purchasesService.ts:166`.
 Its platform-routing test confirms no native SDK configuration for that case:
 `purchasesService.test.ts:197`. Daily iOS workflow uses the existing development
-server through `cap run ios --no-sync --live-reload` in its package scripts.
+server through the guarded `npm run cap:run:ios` in its package scripts.
 
 Waddle already has everything below the container:
 

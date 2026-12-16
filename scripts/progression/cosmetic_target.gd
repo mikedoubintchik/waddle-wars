@@ -12,7 +12,7 @@ static func model(id: Variant, wallet: int, owned: Array, equipped: Dictionary =
 	var info := CosmeticsDB.get_item(id)
 	var category := String(info.get("category", ""))
 	var cost := int(info.get("cost", 0))
-	if cost <= 0 or not category in CosmeticsDB.CATEGORIES:
+	if cost <= 0 or not String(info.get("unlock_source", "")).is_empty() or not category in CosmeticsDB.CATEGORIES:
 		return {}
 	var look := {}
 	for slot: String in CosmeticsDB.CATEGORIES:
@@ -81,3 +81,21 @@ static func preview_texture(target: Dictionary) -> Texture2D:
 	var key := OutfitLibrary.outfit_key(item["preview_look"])
 	var path := OutfitLibrary.ASSET_PREFIX + key + ".webp"
 	return ResourceLoader.load(path, "Texture2D") as Texture2D if ResourceLoader.exists(path) else null
+
+
+static func bind_preview(art: TextureRect, target: Dictionary) -> void:
+	var previous := art.get_node_or_null("WardrobeOutfitLibrary")
+	if previous != null:
+		art.remove_child(previous)
+		previous.queue_free()
+	art.texture = preview_texture(target)
+	if art.texture != null or target.is_empty() or not OS.has_feature("web"):
+		return
+	art.texture = ExpeditionMenuStyle.wardrobe_sprite(String(target["id"]))
+	var library := OutfitLibrary.new()
+	art.add_child(library)
+	library.preview_changed.connect(func(_key: String, texture: Texture2D, state: String) -> void:
+		if state == "ready":
+			art.texture = texture
+	)
+	library.select_outfit(target["preview_look"])

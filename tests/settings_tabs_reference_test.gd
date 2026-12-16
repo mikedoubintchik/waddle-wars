@@ -77,13 +77,6 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 					_check(access_code.secret and access_code.max_length == 512
 						and not access_form.visible and access_action.custom_minimum_size.y >= page._s(66) - 1,
 						"tester code stays masked and input collapsed until requested")
-			for account_card_name: String in ["SettingsAccountIdentity", "SettingsAccountName", "SettingsAccountPrivacy"]:
-				var account_card := page.find_child(account_card_name, true, false) as Control
-				if account_card == null:
-					print("[settings-tabs-reference] Account geometry missing=%s" % account_card_name)
-					continue
-				var account_rect := account_card.get_global_rect()
-				print("[settings-tabs-reference] Account geometry node=%s rect=%s actual_height=%.3f min_height=%.3f custom_min_height=%.3f overflow_bottom=%.3f" % [account_card_name, account_rect, account_card.size.y, account_card.get_combined_minimum_size().y, account_card.custom_minimum_size.y, account_rect.end.y - scroll.get_global_rect().end.y])
 
 		var note := page.find_child("SettingsSaveNote", true, false) as Label
 		_check(card.get_global_rect().encloses(note.get_global_rect()), "%s autosave note stays visible" % category)
@@ -181,40 +174,45 @@ func _check_shape(dimensions: Vector2i, insets: Vector4) -> void:
 				_check(scroll.get_global_rect().grow(1).encloses(bindings.get_global_rect().grow(2)), "complete desktop bindings action has clearance above fixed footer")
 		elif category == "online":
 			_check(_text_contains(page, "support@waddlewars.io") and not _text_contains(page, "ninjaconsultingllc@gmail.com"), "Account shows designated support address")
-			for element: String in ["SettingsAccountIdentity", "SettingsAccountName", "SettingsAccountPrivacy"]:
-				var block := page.find_child(element, true, false) as Control
-				_check(block != null and scroll.get_global_rect().grow(1).encloses(block.get_global_rect()), "Account reference card fully visible: " + element)
+			var identity := page.find_child("SettingsAccountIdentity", true, false) as Control
+			var privacy_toggle := page.find_child("SettingsPrivacyToggle", true, false) as Button
+			var details := page.find_child("SettingsPrivacyDetails", true, false) as Control
+			var policy_link := page.find_child("SettingsPrivacyPolicy", true, false) as Button
+			var support := page.find_child("SettingsSupportLink", true, false) as Button
+			var delete_action := page._deletion.find_child("OpenAccountDeletion", true, false) as Button
+			for control: Control in [identity, privacy_toggle, support]:
+				_check(control.is_visible_in_tree() and scroll.get_global_rect().grow(1).encloses(control.get_global_rect()), "Account first view contains " + control.name)
+			_check(not privacy_toggle.button_pressed and not details.visible and not delete_action.is_visible_in_tree(), "secondary privacy details start closed")
+			var player_name := page.find_child("SettingsAccountNameLabel", true, false) as Label
+			var line_height := player_name.get_theme_font("font").get_height(player_name.get_theme_font_size("font_size"))
+			_check(not player_name.text.is_empty() and player_name.size.y >= floorf(line_height),
+				"display name has room for a full line at every size")
 			var name_action := page.find_child("SettingsAccountDisplayName", true, false) as Button
+			_check(not name_action.is_visible_in_tree(), "guest is not offered a disabled rename action")
+			LeaderboardClient.signed_in = true
+			page._refresh_account_auth()
+			await _settle()
+			_check(name_action.is_visible_in_tree() and name_action.accessibility_name == "Change leaderboard name", "signed-in player can change leaderboard name")
 			if dimensions.x < dimensions.y:
 				var output_scale := 360.0 / float(dimensions.x)
-				_check(name_action.get_theme_font_size("font_size") * output_scale >= 20.0
-					and name_action.size.y * output_scale >= 48.0,
-					"Account Change Name keeps20px action text and48px target")
-				var caption := page.find_child("SettingsAccountNameCaption", true, false) as Label
-				var word_width := caption.get_theme_font("font").get_string_size("LEADERBOARD", HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x
-				_check(caption.text == "LEADERBOARD\nNAME" and caption.accessibility_name == "LEADERBOARD NAME"
-					and caption.get_line_count() == 2 and caption.size.x >= word_width
-					and caption.get_global_rect().end.x <= name_action.global_position.x
-					and scroll.get_global_rect().grow(1).encloses(caption.get_global_rect()),
-					"Account name caption keeps whole words clear of Change Name action")
+				_check(name_action.size.y * output_scale >= 48 and name_action.get_theme_font_size("font_size") * output_scale >= 18,
+					"rename action stays readable and touchable")
 				var description := page.find_child("SettingsAccountAuthStatus", true, false) as Label
-				_check(description.get_theme_color("font_color") == Color("09213f"),
-					"Account auth body uses readable navy ink")
-			_check(name_action != null and name_action.text == "CHANGE NAME"
-				and scroll.get_global_rect().grow(1).encloses(name_action.get_global_rect()),
-				"Account opens explicit enclosed Change Name action")
-			if dimensions.x < dimensions.y:
-				var chevrons := page.find_children("AccountLinkChevron", "TextureRect", true, false)
-				_check(chevrons.size() == 2, "phone privacy and support keep navigation indicators")
-				for chevron: TextureRect in chevrons:
-					_check(chevron.size.y > 0 and (chevron.get_parent() as Control).get_global_rect().encloses(chevron.get_global_rect()), "phone navigation chevron has positive enclosed bounds")
+				_check(description.get_theme_color("font_color") == Color("09213f"), "Account auth body uses readable navy ink")
+			LeaderboardClient.signed_in = false
+			page._refresh_account_auth()
+			privacy_toggle.button_pressed = true
+			await _settle()
+			_check(details.is_visible_in_tree() and policy_link.is_visible_in_tree() and delete_action.is_visible_in_tree(), "privacy opens policy and account deletion together")
+			scroll.ensure_control_visible(delete_action)
+			await _settle()
+			_check(scroll.get_global_rect().grow(1).encloses(delete_action.get_global_rect()), "deletion action is fully reachable")
 			var deletion_title := page._deletion.get_node("DeletionReferenceRow/DeletionReferenceCopy").get_child(0) as Label
 			_check(deletion_title.get_theme_font("font") == ExpeditionMenuStyle.display_font(), "Account deletion title uses shared heading face")
 			if dimensions.x > dimensions.y:
 				var footer := page.find_child("SettingsFixedFooter", true, false) as Control
 				_check(footer.size.y >= page._s(70) - 1 and note.get_global_rect().end.y < card.get_global_rect().end.y - page._s(25), "desktop Account footer has readable bottom breathing room")
 			var guest_name := LeaderboardClient.player_display_name()
-			_check(name_action.disabled, "Guest generated name does not offer an ineffective rename")
 			name_action.pressed.emit()
 			await _settle()
 			_check(page._name_prompt == null and LeaderboardClient.player_display_name() == guest_name,

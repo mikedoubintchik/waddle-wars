@@ -287,7 +287,7 @@ class IOSDistributionTests(unittest.TestCase):
         self.assertEqual(self.build_calls, [])
 
     def test_future_or_unreviewed_xcode_major_rejected_before_build(self) -> None:
-        for version in ("Xcode 25.0\nBuild version ABC\n", "Xcode 27.0\nBuild version ABC\n", "malformed version"):
+        for version in ("Xcode 25.0\nBuild version ABC\n", "Xcode 28.0\nBuild version ABC\n", "malformed version"):
             self.version_output = version
             with self.subTest(version=version), self.assertRaises(ValueError):
                 self.archive()
