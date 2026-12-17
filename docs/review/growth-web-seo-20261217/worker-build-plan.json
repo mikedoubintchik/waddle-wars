@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "batch_id": "growth-web-seo-20261217",
+  "platform": "web-worker",
+  "recipe": "Upload Wave 2 SEO assets (oauth-home.html, offline-no-ads-runner.html, browser-penguin-runner.html, sitemap.xml, 72cb1959739a9b82ff67d9ba93090f96.txt) to R2 with SHA-256 readback, deploy web-host Worker via bindings_inherit=strict chaining from dc277f59-290b-4eb9-bc93-45499f87f9e8, verify public probes, and notify IndexNow.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host",
+    "/Users/ninja/Fun/waddle-wars/web"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "deferred_retirement": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/growth-web-seo-20261217/worker-build-cleanup.json"
+}

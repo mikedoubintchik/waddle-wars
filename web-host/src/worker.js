@@ -29,6 +29,7 @@ const CONTENT_TYPES = {
   webp: 'image/webp',
   avif: 'image/avif',
   svg: 'image/svg+xml',
+  txt: 'text/plain; charset=utf-8',
 };
 const R2_KEY_MAX_BYTES = 1024;
 const keyEncoder = new TextEncoder();
@@ -36,6 +37,8 @@ const APEX_ONLY_HTML_PATHS = new Set([
   '/oauth-privacy.html',
   '/leaderboard.html',
   '/daily-trail.html',
+  '/offline-no-ads-runner.html',
+  '/browser-penguin-runner.html',
   '/native/privacy.html',
   '/native/support.html',
   '/native/delete-data.html',
@@ -64,6 +67,8 @@ function seoHeaders(headers, key) {
   if (key === 'index.html') headers.set('Link', '<https://play.waddlewars.io/>; rel="canonical"');
   if (key === 'leaderboard.html') headers.set('Link', '<https://waddlewars.io/leaderboard.html>; rel="canonical"');
   if (key === 'daily-trail.html') headers.set('Link', '<https://waddlewars.io/daily-trail.html>; rel="canonical"');
+  if (key === 'offline-no-ads-runner.html') headers.set('Link', '<https://waddlewars.io/offline-no-ads-runner.html>; rel="canonical"');
+  if (key === 'browser-penguin-runner.html') headers.set('Link', '<https://waddlewars.io/browser-penguin-runner.html>; rel="canonical"');
   if (/^releases\/[a-zA-Z0-9_-]+\/index\.html$/.test(key)) headers.set('X-Robots-Tag', 'noindex');
 }
 
