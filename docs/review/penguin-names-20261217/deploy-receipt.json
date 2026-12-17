@@ -1,0 +1,44 @@
+{
+  "status": "deployed_read_verified",
+  "requested_utc": "2026-12-17T18:51:48.618625+00:00",
+  "git_commit": "8a0110e4378d18cd40c2846564a45b81d415571f",
+  "rollback_version_id": "1fd56959-0179-43ba-a8d7-ddbb79bb5444",
+  "before": {
+    "version": "1fd56959-0179-43ba-a8d7-ddbb79bb5444",
+    "settings_sha256": "f9e73131a13d4a80bcb1e8375ca190dded945eec01985719207ccb41ce9b6287",
+    "schedules_sha256": "e6ecd69fde916852574142c931f27dfb77543ea003ce7d060680bd396f289e60"
+  },
+  "guest_source_sha256": "bad45d9010990117583a389a074f8938f18e1a72e605c1d0c7955de5a76bfd6a",
+  "bundle_sha256": "b35cae912d5a2984281a0ad11f684a60a094f711c4e0657dfb7bbf44131bdfbd",
+  "runtime_receipt": "docs/review/penguin-names-20261217/runtime-candidate.json",
+  "version_id": "97dad94e-a923-4462-942c-dbd7616d3a1d",
+  "after": {
+    "version": "97dad94e-a923-4462-942c-dbd7616d3a1d",
+    "settings_sha256": "f9e73131a13d4a80bcb1e8375ca190dded945eec01985719207ccb41ce9b6287",
+    "schedules_sha256": "e6ecd69fde916852574142c931f27dfb77543ea003ce7d060680bd396f289e60"
+  },
+  "public_checks": {
+    "health": {
+      "status": 200,
+      "passed": true
+    },
+    "leaderboard_runner": {
+      "status": 200,
+      "cache_control": "public, max-age=15, s-maxage=30",
+      "entry_count": 36,
+      "passed": true
+    }
+  },
+  "bindings_preserved": [
+    "ACCOUNT_DELETION_LIMITER",
+    "CLERK_ISSUER",
+    "CLERK_SECRET_KEY",
+    "COMMERCE_AUTH_LIMITER",
+    "DB",
+    "GUEST_RATE_LIMITER",
+    "NATIVE_ACCOUNTS_ENABLED",
+    "NATIVE_CLERK_ISSUER",
+    "NATIVE_CLERK_SECRET_KEY"
+  ],
+  "checked_utc": "2026-12-17T18:51:55.763794+00:00"
+}

@@ -1,0 +1,318 @@
+{
+  "status": "backfill_verified",
+  "applied_utc": "2026-12-17T18:52:56.135844+00:00",
+  "database_id": "2be032bd-7d5b-4958-a310-7f48607fa2d7",
+  "backup_file": "docs/review/penguin-names-20261217/pre-backfill-backup.json",
+  "counts": {
+    "total_guests": 32,
+    "total_scores": 36,
+    "backfilled_guests": 32,
+    "remaining_hex_guests": 0,
+    "remaining_hex_scores": 0,
+    "preserved_custom_scores": 4
+  },
+  "preserved_custom_names": [
+    "GUAPI",
+    "Penguin",
+    "Penguini",
+    "Penguini2"
+  ],
+  "mappings": [
+    {
+      "guest_id_prefix": "guest_688cfe86...",
+      "old_name": "Penguin-688CFE8653BB",
+      "new_name": "SneakyToboggan",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_bf8c468f...",
+      "old_name": "Penguin-BF8C468FF066",
+      "new_name": "BouncyMuffin",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_7313028c...",
+      "old_name": "Penguin-7313028C131C",
+      "new_name": "SaltyScout",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_9d1766d7...",
+      "old_name": "Penguin-9D1766D779D3",
+      "new_name": "MightyWaddles",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_cb2c548b...",
+      "old_name": "Penguin-CB2C548B34EB",
+      "new_name": "CrispyFlurry",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_34e2571c...",
+      "old_name": "Penguin-34E2571C0716",
+      "new_name": "SirWizard",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_00a0145d...",
+      "old_name": "Penguin-00A0145D7A93",
+      "new_name": "CaptainTorpedo",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_69aa66a8...",
+      "old_name": "Penguin-69AA66A81075",
+      "new_name": "ArcticBandit",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_e7e98438...",
+      "old_name": "Penguin-E7E98438D209",
+      "new_name": "PluckyAnchovy",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_471ec01c...",
+      "old_name": "Penguin-471EC01C846F",
+      "new_name": "SirBelly",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_7a34f07a...",
+      "old_name": "Penguin-7A34F07A9FDC",
+      "new_name": "SpiffySprinkles",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_91ce0242...",
+      "old_name": "Penguin-91CE0242601B",
+      "new_name": "FrostyPudding",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_36662898...",
+      "old_name": "Penguin-36662898703A",
+      "new_name": "SwiftSprinkles",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_cedee2ba...",
+      "old_name": "Penguin-CEDEE2BA2658",
+      "new_name": "SpiffyNoodle",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_d447be02...",
+      "old_name": "Penguin-D447BE026FBF",
+      "new_name": "FrostyFlapjack",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_d4b3477b...",
+      "old_name": "Penguin-D4B3477B1A2A",
+      "new_name": "GroovySocks",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_ab3e92ac...",
+      "old_name": "Penguin-AB3E92AC1CFF",
+      "new_name": "SnugglyBlizzard",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_67a36dfa...",
+      "old_name": "Penguin-67A36DFADED3",
+      "new_name": "SpiffyNugget",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_01b0573e...",
+      "old_name": "Penguin-01B0573EBC2B",
+      "new_name": "HyperChomp",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_93022714...",
+      "old_name": "Penguin-93022714BDC3",
+      "new_name": "ChunkyFlipper",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_c2fd0db5...",
+      "old_name": "Penguin-C2FD0DB59EB6",
+      "new_name": "SparklyGlider",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_20eab554...",
+      "old_name": "Penguin-20EAB5543DF0",
+      "new_name": "ChunkyToboggan",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_5ba31af4...",
+      "old_name": "Penguin-5BA31AF4B0ED",
+      "new_name": "TwirlySkater",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_1f427bae...",
+      "old_name": "Penguin-1F427BAE6204",
+      "new_name": "FizzyWaffle",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_66cfa960...",
+      "old_name": "Penguin-66CFA960B802",
+      "new_name": "MegaSprinkles",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_66688095...",
+      "old_name": "Penguin-66688095212D",
+      "new_name": "NiftyScout",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_e0b8abc1...",
+      "old_name": "Penguin-E0B8ABC11252",
+      "new_name": "SlipperyIceberg",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_7edbc96b...",
+      "old_name": "Penguin-7EDBC96B0222",
+      "new_name": "SnappyGlider",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_9b64ab98...",
+      "old_name": "Penguin-9B64AB985304",
+      "new_name": "SwiftMittens",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_bf09e845...",
+      "old_name": "Penguin-BF09E845BC8F",
+      "new_name": "BreezySlide",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_facad095...",
+      "old_name": "Penguin-FACAD095649E",
+      "new_name": "NiftyNoodle",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    },
+    {
+      "guest_id_prefix": "guest_11dc3997...",
+      "old_name": "Penguin-11DC3997792C",
+      "new_name": "MightyTruffle",
+      "in_leaderboard_guests": true,
+      "score_rows": 1,
+      "guest_changes": 1,
+      "score_changes": 1
+    }
+  ],
+  "live_verification": {
+    "health_status": 200,
+    "health_ok": true,
+    "board_status": 200,
+    "entry_count": 36,
+    "remaining_hex_count": 0,
+    "matches_d1_ranks_and_scores_verbatim": true
+  }
+}

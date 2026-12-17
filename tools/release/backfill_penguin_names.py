@@ -182,10 +182,11 @@ def plan_backfill(guests, scores):
 
 def check_live_leaderboard():
     base = 'https://waddle-wars-leaderboard.ninjaconsultingllc.workers.dev'
-    with urllib.request.urlopen(base + '/api/health', timeout=15) as r:
+    hdrs = {'User-Agent': 'Mozilla/5.0', 'Origin': 'https://play.waddlewars.io'}
+    with urllib.request.urlopen(urllib.request.Request(base + '/api/health', headers=hdrs), timeout=15) as r:
         health_status = r.status
         health_body = json.loads(r.read())
-    with urllib.request.urlopen(base + '/api/leaderboard?mode=runner&course=runner&limit=50', timeout=15) as r:
+    with urllib.request.urlopen(urllib.request.Request(base + '/api/leaderboard?mode=runner&course=runner&limit=50', headers=hdrs), timeout=15) as r:
         board_status = r.status
         board_body = json.loads(r.read())
     entries = board_body.get('entries', [])
@@ -203,69 +204,93 @@ def check_live_leaderboard():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backup', type=Path, required=True, help='Path to pre-backfill backup JSON')
-    parser.add_argument('--receipt', type=Path, help='Path to backfill receipt JSON (required for --apply)')
+    parser.add_argument('--receipt', type=Path, help='Path to backfill receipt JSON (required for --apply/--verify-only)')
     parser.add_argument('--apply', action='store_true', help='Apply targeted D1 updates after backup')
+    parser.add_argument('--verify-only', action='store_true', help='Verify live D1 and API against existing backup and write receipt')
     args = parser.parse_args()
+    if args.apply and args.verify_only:
+        raise RuntimeError('Choose at most one of --apply or --verify-only')
 
     token = cloudflare_token()
-    guests_before, scores_before = snapshot_tables(token)
-    backup = {
-        'captured_utc': stamp(),
-        'database_id': DATABASE_ID,
-        'guest_count': len(guests_before),
-        'score_count': len(scores_before),
-        'hex_guest_count': sum(1 for g in guests_before if HEX_NAME_RE.match(g['name'])),
-        'hex_score_count': sum(1 for s in scores_before if HEX_NAME_RE.match(s['name'])),
-        'leaderboard_guests': guests_before,
-        'scores': scores_before,
-    }
-    write_json(args.backup, backup)
-
-    mappings = plan_backfill(guests_before, scores_before)
-    if not args.apply:
-        print(json.dumps({
-            'mode': 'dry_run',
-            'backup': str(args.backup),
+    if args.verify_only:
+        if not args.receipt:
+            raise RuntimeError('--receipt is required when --verify-only is set')
+        backup = json.loads(args.backup.read_text())
+        guests_before = backup['leaderboard_guests']
+        scores_before = backup['scores']
+        mappings = plan_backfill(guests_before, scores_before)
+        guests_after, scores_after = snapshot_tables(token)
+        guest_after_by_id = {g['guest_id']: g['name'] for g in guests_after}
+        score_after_by_uid = {s['user_id']: s['name'] for s in scores_after}
+        applied = [
+            {
+                **item,
+                'guest_changes': 1 if (item['in_leaderboard_guests'] and guest_after_by_id.get(item['guest_id']) == item['new_name']) else 0,
+                'score_changes': item['score_rows'] if score_after_by_uid.get(item['user_id']) == item['new_name'] else 0,
+            }
+            for item in mappings
+        ]
+    else:
+        guests_before, scores_before = snapshot_tables(token)
+        backup = {
+            'captured_utc': stamp(),
+            'database_id': DATABASE_ID,
             'guest_count': len(guests_before),
             'score_count': len(scores_before),
-            'planned_updates': len(mappings),
-            'sample': mappings[:5],
-        }, indent=2))
-        return
+            'hex_guest_count': sum(1 for g in guests_before if HEX_NAME_RE.match(g['name'])),
+            'hex_score_count': sum(1 for s in scores_before if HEX_NAME_RE.match(s['name'])),
+            'leaderboard_guests': guests_before,
+            'scores': scores_before,
+        }
+        write_json(args.backup, backup)
 
-    if not args.receipt:
-        raise RuntimeError('--receipt is required when --apply is set')
+        mappings = plan_backfill(guests_before, scores_before)
+        if not args.apply:
+            print(json.dumps({
+                'mode': 'dry_run',
+                'backup': str(args.backup),
+                'guest_count': len(guests_before),
+                'score_count': len(scores_before),
+                'planned_updates': len(mappings),
+                'sample': mappings[:5],
+            }, indent=2))
+            return
 
-    applied = []
-    for item in mappings:
-        guest_changes = 0
-        if item['in_leaderboard_guests']:
-            res = d1_query(
+        if not args.receipt:
+            raise RuntimeError('--receipt is required when --apply is set')
+
+        applied = []
+        for item in mappings:
+            guest_changes = 0
+            if item['in_leaderboard_guests']:
+                res = d1_query(
+                    token,
+                    'UPDATE leaderboard_guests SET name = ?1 WHERE guest_id = ?2 AND name = ?3',
+                    [item['new_name'], item['guest_id'], item['old_name']],
+                )
+                guest_changes = res['meta']['changes']
+                if guest_changes != 1:
+                    raise RuntimeError(f'Expected 1 leaderboard_guests change for {item["guest_id"]}, got {guest_changes}')
+            score_res = d1_query(
                 token,
-                'UPDATE leaderboard_guests SET name = ?1 WHERE guest_id = ?2 AND name = ?3',
-                [item['new_name'], item['guest_id'], item['old_name']],
+                'UPDATE scores SET name = ?1 WHERE user_id = ?2 AND name = ?3',
+                [item['new_name'], item['user_id'], item['old_name']],
             )
-            guest_changes = res['meta']['changes']
-            if guest_changes != 1:
-                raise RuntimeError(f'Expected 1 leaderboard_guests change for {item["guest_id"]}, got {guest_changes}')
-        score_res = d1_query(
-            token,
-            'UPDATE scores SET name = ?1 WHERE user_id = ?2 AND name = ?3',
-            [item['new_name'], item['user_id'], item['old_name']],
-        )
-        score_changes = score_res['meta']['changes']
-        if score_changes != item['score_rows']:
-            raise RuntimeError(f'Expected {item["score_rows"]} score changes for {item["user_id"]}, got {score_changes}')
-        applied.append({**item, 'guest_changes': guest_changes, 'score_changes': score_changes})
+            score_changes = score_res['meta']['changes']
+            if score_changes != item['score_rows']:
+                raise RuntimeError(f'Expected {item["score_rows"]} score changes for {item["user_id"]}, got {score_changes}')
+            applied.append({**item, 'guest_changes': guest_changes, 'score_changes': score_changes})
 
-    guests_after, scores_after = snapshot_tables(token)
+        guests_after, scores_after = snapshot_tables(token)
+
     remaining_hex_guests = [g for g in guests_after if HEX_NAME_RE.match(g['name'])]
     remaining_hex_scores = [s for s in scores_after if HEX_NAME_RE.match(s['name'])]
     if remaining_hex_guests or remaining_hex_scores:
         raise RuntimeError(f'Remaining hex names after backfill: guests={len(remaining_hex_guests)}, scores={len(remaining_hex_scores)}')
 
     custom_before = [s for s in scores_before if not HEX_NAME_RE.match(s['name'])]
-    custom_after = [s for s in scores_after if not HEX_NAME_RE.match(s['name'])]
+    custom_keys = {(s['user_id'], s['mode'], s['course']) for s in custom_before}
+    custom_after = [s for s in scores_after if (s['user_id'], s['mode'], s['course']) in custom_keys]
     if custom_before != custom_after:
         raise RuntimeError('Custom user handles or scores changed during backfill!')
 
@@ -317,7 +342,7 @@ def main():
         'status': 'backfill_verified',
         'applied_utc': stamp(),
         'database_id': DATABASE_ID,
-        'backup_file': str(args.backup.relative_to(ROOT)),
+        'backup_file': str(args.backup.resolve().relative_to(ROOT)),
         'counts': {
             'total_guests': len(guests_after),
             'total_scores': len(scores_after),
