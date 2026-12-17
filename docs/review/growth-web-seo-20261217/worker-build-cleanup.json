@@ -1,0 +1,11 @@
+{
+  "status": "build_failed_outputs_preserved",
+  "batch_id": "growth-web-seo-20261217",
+  "utc": "2026-12-17T18:28:50.896855+00:00",
+  "pending_retirement_roots": [],
+  "reason": "Replacement failed/interrupted; no successor-dependent deletion authorized",
+  "actual_available_change_bytes": 0,
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ]
+}

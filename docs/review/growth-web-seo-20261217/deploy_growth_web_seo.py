@@ -30,7 +30,7 @@ ESBUILD = ROOT / 'leaderboard/node_modules/.bin/esbuild'
 CONFIG = ROOT / 'web-host/wrangler.toml'
 
 INDEXNOW_KEY = '72cb1959739a9b82ff67d9ba93090f96'
-CF_BEACON_RE = re.compile(rb'<script[^>]+static\.cloudflareinsights\.com/beacon\.min\.js[^>]*></script>')
+CF_BEACON_RE = re.compile(rb'<script[^>]+static\.cloudflareinsights\.com/beacon\.min\.js[^>]*></script>\r?\n?')
 
 sys.path.insert(0, str(ROOT / 'tools/analytics'))
 from collect_live import cloudflare_token
