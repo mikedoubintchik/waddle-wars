@@ -8,6 +8,7 @@
   // Legacy consent is preserved as history, never rewritten as permission.
   var policyKey = 'ww.analytics.policy.v2';
   var installKey = 'ww.analytics.install.v1';
+  var qaKey = 'ww.analytics.qa.v1';
   var consent = 'off', session = '', install = '', build = config.build || 'web-unversioned';
   var assetBuild = build; // Immutable release path; Godot may later set a different telemetry build.
   var pending = [], sending = false, generation = 0, loadSent = false, consentListener = null;
@@ -26,11 +27,15 @@
   if (gamePage && url.searchParams.has('ww_ref') && root.history && root.history.replaceState) {
     try { var cleaned = new URL(url.href); cleaned.searchParams.delete('ww_ref'); root.history.replaceState(root.history.state, '', cleaned.href); } catch (_) {}
   }
-  var productionHosts = ['waddlewars.io','play.waddlewars.io','waddlewars.ninjaconsulting.ai'];
-  var qa = productionHosts.indexOf(url.hostname) < 0 || root.navigator.webdriver === true ||
-    ['qa','test','release_check','capture','headless'].some(function (key) { return url.searchParams.has(key); });
   function read(key) { try { return root.localStorage.getItem(key); } catch (_) { return null; } }
   function write(key, value) { try { if (value === null) root.localStorage.removeItem(key); else root.localStorage.setItem(key,value); } catch (_) {} }
+  var qaPersist = url.searchParams.get('qa_persist');
+  if (qaPersist === '1') write(qaKey, '1');
+  else if (qaPersist === '0') write(qaKey, null);
+  var productionHosts = ['waddlewars.io','play.waddlewars.io','waddlewars.ninjaconsulting.ai'];
+  var qa = productionHosts.indexOf(url.hostname) < 0 || root.navigator.webdriver === true ||
+    url.pathname.indexOf('/releases/') === 0 || read(qaKey) === '1' ||
+    ['qa','test','release_check','capture','headless','qa_token'].some(function (key) { return url.searchParams.has(key); });
   function uuid() { return root.crypto.randomUUID(); }
   function validID(value) { return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(value); }
   function attribution() {

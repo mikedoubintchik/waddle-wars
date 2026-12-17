@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "description": "Tracks native builds awaiting public store launch. Events and devices first observed on a build while public_since_utc is null (or before public_since_utc) are automatically excluded as pre-release store-review or internal testing.",
+  "builds": [
+    {
+      "surface": "ios",
+      "build": "native-ios-59-production-b05a5f857dab",
+      "version": "1.2.6",
+      "build_number": 59,
+      "status": "in_review",
+      "submitted_utc": "2026-12-16T23:19:44Z",
+      "public_since_utc": null
+    },
+    {
+      "surface": "android",
+      "build": "native-android-59-production-b05a5f857dab",
+      "version": "1.2.6",
+      "build_number": 59,
+      "status": "in_review",
+      "submitted_utc": "2026-12-16T23:16:16Z",
+      "public_since_utc": null
+    }
+  ]
+}

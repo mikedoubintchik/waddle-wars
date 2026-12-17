@@ -4,7 +4,83 @@ Legacy website traffic cannot be separated from gameplay without explicit
 surface instrumentation. Never infer visitor identities from IPs or sessions.
 """
 import datetime as dt
+import json
+from pathlib import Path
 from zoneinfo import ZoneInfo
+
+
+def load_release_windows(path):
+    """Load (surface, build, public_since_utc) tuples from release windows JSON."""
+    file_path = Path(path)
+    if not file_path.exists():
+        return []
+    data = json.loads(file_path.read_text())
+    windows = []
+    for entry in data.get('builds', []):
+        surface = entry.get('surface')
+        build = entry.get('build')
+        public_since = entry.get('public_since_utc')
+        if isinstance(surface, str) and surface and isinstance(build, str) and build:
+            windows.append((surface, build, public_since if isinstance(public_since, str) and public_since else None))
+    return windows
+
+
+def exclusion_cte(operator_pairs=(), release_windows=()):
+    """Build shared CTE SQL, params, and WHERE predicates for operator and pre-release exclusions."""
+    op_list = [(s, i) for s, i in operator_pairs if s and i]
+    win_list = [(s, b, p) for s, b, p in release_windows if s and b]
+    ctes = []
+    params = []
+    ev_preds = []
+    inst_preds = []
+    if op_list:
+        vals = ', '.join('(?, ?)' for _ in op_list)
+        ctes.append(f'excluded_ops(surface, install_id) AS (VALUES {vals})')
+        for s, i in op_list:
+            params.extend((s, i))
+        ev_preds.append('NOT EXISTS (SELECT 1 FROM excluded_ops x WHERE x.surface = e.surface AND x.install_id = e.install_id)')
+        inst_preds.append('NOT EXISTS (SELECT 1 FROM excluded_ops x WHERE x.surface = s.surface AND x.install_id = s.install_id)')
+    if win_list:
+        vals = ', '.join('(?, ?, ?)' for _ in win_list)
+        ctes.append(f'release_gates(surface, build, public_since_utc) AS (VALUES {vals})')
+        for s, b, p in win_list:
+            params.extend((s, b, p))
+        ctes.append(
+            "excluded_prerelease(surface, install_id) AS ("
+            "SELECT DISTINCT p.surface, p.install_id "
+            "FROM analytics_events p "
+            "JOIN release_gates g ON g.surface = p.surface AND g.build = p.build "
+            "WHERE p.environment = 'production' AND p.install_id IS NOT NULL "
+            "AND (g.public_since_utc IS NULL OR p.received_at < g.public_since_utc))"
+        )
+        ev_preds.append('NOT EXISTS (SELECT 1 FROM excluded_prerelease x WHERE x.surface = e.surface AND x.install_id = e.install_id)')
+        ev_preds.append(
+            'NOT EXISTS (SELECT 1 FROM release_gates g WHERE g.surface = e.surface AND g.build = e.build '
+            'AND (g.public_since_utc IS NULL OR e.received_at < g.public_since_utc))'
+        )
+        inst_preds.append('NOT EXISTS (SELECT 1 FROM excluded_prerelease x WHERE x.surface = s.surface AND x.install_id = s.install_id)')
+    cte_sql = ('WITH ' + ', '.join(ctes)) if ctes else ''
+    return cte_sql, params, ' AND '.join(ev_preds), ' AND '.join(inst_preds)
+
+
+def wrap_filtered_query(raw_query, operator_pairs=(), release_windows=()):
+    """Wrap a surface_readout query runner to exclude operator IDs and unreleased native builds."""
+    cte_sql, cte_params, ev_pred, inst_pred = exclusion_cte(operator_pairs, release_windows)
+    if not cte_sql:
+        return raw_query
+
+    def filtered(sql, params):
+        if 'FROM analytics_events e WHERE ' in sql:
+            sql2 = f"{cte_sql} {sql.replace('FROM analytics_events e WHERE ', f'FROM analytics_events e WHERE {ev_pred} AND ', 1)}"
+        elif 'FROM analytics_surface_installations WHERE ' in sql:
+            sql2 = f"{cte_sql} {sql.replace('FROM analytics_surface_installations WHERE ', f'FROM analytics_surface_installations s WHERE {inst_pred} AND ', 1)}"
+        elif 'FROM analytics_events WHERE ' in sql:
+            sql2 = f"{cte_sql} {sql.replace('FROM analytics_events WHERE ', f'FROM analytics_events e WHERE {ev_pred} AND ', 1)}"
+        else:
+            raise RuntimeError(f'Unexpected SQL pattern: {sql}')
+        return raw_query(sql2, list(cte_params) + list(params))
+
+    return filtered
 
 
 def stamp(value):

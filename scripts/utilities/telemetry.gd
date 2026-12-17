@@ -233,8 +233,45 @@ func _is_qa() -> bool:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--qa") or argument.begins_with("--test") or argument.begins_with("--capture"):
 			return true
+	if _is_native_test_environment():
+		return true
 	if OS.has_feature("web"):
 		return bool(JavaScriptBridge.eval("Boolean(window.WaddleAnalytics && window.WaddleAnalytics.isQA && window.WaddleAnalytics.isQA())"))
+	return false
+
+
+func _platform_singleton() -> Object:
+	if Engine.has_singleton("WaddlePlatform"):
+		return Engine.get_singleton("WaddlePlatform")
+	return null
+
+
+func _allow_emulator_telemetry() -> bool:
+	return "--allow-emulator-telemetry" in OS.get_cmdline_user_args()
+
+
+func _is_emulator_model_name(model_name: String) -> bool:
+	var lower := model_name.to_lower()
+	for marker: String in ["sdk_gphone", "android sdk built for", "google_sdk", "emulator", "genymotion"]:
+		if lower.contains(marker):
+			return true
+	return false
+
+
+func _is_native_test_environment() -> bool:
+	if OS.has_feature("simulator"):
+		return true
+	if OS.get_environment("WADDLE_QA") == "1":
+		return true
+	if _platform_name() == "android":
+		var native := _platform_singleton()
+		if native != null:
+			if native.has_method("isTestLab") and bool(native.call("isTestLab")):
+				return true
+			if not _allow_emulator_telemetry() and native.has_method("isEmulator") and bool(native.call("isEmulator")):
+				return true
+		if not _allow_emulator_telemetry() and _is_emulator_model_name(OS.get_model_name()):
+			return true
 	return false
 
 

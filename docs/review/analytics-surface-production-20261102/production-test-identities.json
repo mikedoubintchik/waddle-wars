@@ -1,0 +1,32 @@
+{
+  "website": "577c8baf-9ef1-497f-820c-3d55e83d75bc",
+  "classification": "Known operator release verification; exclude from customer counts",
+  "web_app": "33e46478-eb30-4970-be09-f98c7677f812",
+  "website_ids": [
+    "577c8baf-9ef1-497f-820c-3d55e83d75bc",
+    "d114be0d-0e0d-4f48-bf75-1e6c3933f3b8"
+  ],
+  "web_app_ids": [
+    "33e46478-eb30-4970-be09-f98c7677f812",
+    "fdeab2f7-f186-4a5f-b7c0-657daaec5420",
+    "e2f8c276-8bbf-44f0-9318-f8b288462479"
+  ],
+  "verification_by_event": {
+    "2026-12-16_growth_live_page_qa": {
+      "surface": "website",
+      "install_ids": [
+        "d114be0d-0e0d-4f48-bf75-1e6c3933f3b8"
+      ],
+      "purpose": "Chrome Beta persistent profile live verification of /leaderboard.html and /daily-trail.html during Dec 16, 2026 growth ship (9 direct visits 17:20:46Z..18:04:11Z; first seen Dec 2)."
+    },
+    "2026-12-16_release_126_web_qa": {
+      "surface": "web_app",
+      "build": "web-20261216-f9f81748978a",
+      "install_ids": [
+        "fdeab2f7-f186-4a5f-b7c0-657daaec5420",
+        "e2f8c276-8bbf-44f0-9318-f8b288462479"
+      ],
+      "purpose": "Chrome Beta isolatedContext QA for Release 1.2.6 staged promotion (ww-stage-qa, 22:46:20Z..22:49:19Z) and live verification (ww-prod-qa, 22:53:32Z..22:54:47Z)."
+    }
+  }
+}

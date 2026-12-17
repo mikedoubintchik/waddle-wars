@@ -1,0 +1,24 @@
+{
+  "classification": "Known operator release verification; exclude from customer counts",
+  "build": "native-ios-53-production-ca1ca20b24ee",
+  "install_ids": [
+    "a0e3a772ab76276e479c51f67585390a",
+    "71487817ce69474db532098f7cf8dd08",
+    "53709f4d856cd3b8bcfef1ac856c3741"
+  ],
+  "verification_by_build": {
+    "native-ios-53-production-ca1ca20b24ee": {
+      "install_ids": [
+        "a0e3a772ab76276e479c51f67585390a"
+      ]
+    },
+    "native-ios-59-production-b05a5f857dab": {
+      "install_ids": [
+        "71487817ce69474db532098f7cf8dd08",
+        "53709f4d856cd3b8bcfef1ac856c3741"
+      ],
+      "purpose": "Pre-release App Store Review verification sessions on Dec 16-17, 2026 while 1.2.6 (build 59) was WAITING_FOR_REVIEW (AFTER_APPROVAL). Exclude from customer audience and sessions.",
+      "observed_utc": "2026-12-16T23:26:46.271Z..2026-12-17T04:20:32.745Z"
+    }
+  }
+}

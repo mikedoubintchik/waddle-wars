@@ -1,0 +1,41 @@
+{
+  "classification": "Known operator release verification; exclude from customer counts",
+  "build": "native-android-53-production-1da205d082fc",
+  "install_ids": [
+    "47147e189962153bce617eb1cabfd64a",
+    "d4d8907d3d5115f4d0f470586d9981cd",
+    "3b12ee9bdd167fee01b19993381be724",
+    "7deb8b70c47dd6af0bd8e1a810925d64",
+    "cbe9be66d2f6a41426fc5c0e0a490f8a",
+    "1e936c5d60fc90701d0bb412c642c8e1",
+    "726a3c337c4aa3c235d9994dcc1352c4",
+    "753e9c9af7dfa694b9c4b0189709b7be"
+  ],
+  "verification_by_build": {
+    "native-android-53-production-1da205d082fc": {
+      "install_ids": [
+        "47147e189962153bce617eb1cabfd64a",
+        "d4d8907d3d5115f4d0f470586d9981cd"
+      ]
+    },
+    "native-android-56-production-c891cf817184": {
+      "install_ids": [
+        "3b12ee9bdd167fee01b19993381be724"
+      ],
+      "purpose": "No-cost public Google Play install through the Tenjin test link. Exclude this controlled install from customer audience and sessions.",
+      "observed_utc": "2026-11-26T04:57:32.743Z",
+      "match": "Fresh Play-installed build 56 cold launch at 04:57:22.186Z. Android resumed at 04:57:24.594Z, Godot initialized at 04:57:24.776Z, and operator tapped Share on the initial prompt at 04:57:43.242Z. The two-minute D1 window contained exactly one Android device, one session, and four events from load_start to menu_ready; the cohort was first seen at 04:57:30.891Z. Matched by build, activity sequence, and narrow time window."
+    },
+    "native-android-59-production-b05a5f857dab": {
+      "install_ids": [
+        "7deb8b70c47dd6af0bd8e1a810925d64",
+        "cbe9be66d2f6a41426fc5c0e0a490f8a",
+        "1e936c5d60fc90701d0bb412c642c8e1",
+        "726a3c337c4aa3c235d9994dcc1352c4",
+        "753e9c9af7dfa694b9c4b0189709b7be"
+      ],
+      "purpose": "Pre-release Google Play Pre-Launch Report and review verification sessions on Dec 16-17, 2026 while 1.2.6 (build 59) remained unpublished in review. Exclude from customer audience and sessions.",
+      "observed_utc": "2026-12-16T23:22:21.180Z..2026-12-17T02:58:11.317Z"
+    }
+  }
+}

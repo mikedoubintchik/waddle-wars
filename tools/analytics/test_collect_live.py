@@ -1,6 +1,7 @@
 import datetime as dt
 import gzip
 import hashlib
+import json
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -169,6 +170,57 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result['click_to_game_start_rate'],0.5)
         self.assertEqual(result['click_to_first_run_rate'],1/6)
         self.assertTrue(result['known_operator_excluded'])
+
+    def test_website_actions_and_game_join_exclude_multiple_operator_ids(self):
+        end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
+        db=sqlite3.connect(':memory:')
+        db.row_factory=sqlite3.Row
+        db.execute('''CREATE TABLE analytics_events (
+            referral_id TEXT, received_at TEXT, surface TEXT, event TEXT,
+            destination TEXT, environment TEXT, install_id TEXT, session_id TEXT,
+            source TEXT, medium TEXT, campaign TEXT)''')
+        def add(ref,clock,surface,event,install,session,destination=None):
+            db.execute('INSERT INTO analytics_events VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                (ref,'2026-11-09T'+clock+'.000Z',surface,event,destination,'production',
+                 install,session,'reddit','social',None))
+        add('real','16:00:00','website','cta_click','site_real','site_real','play_browser')
+        add('real','16:05:00','web_app','session_start','game_real','game_real')
+        add('real','16:10:00','web_app','run_start','game_real','game_real')
+        add('op1','16:00:00','website','cta_click','site_qa_1','site_op1','play_browser')
+        add('op2','16:00:00','website','cta_click','site_qa_2','site_op2','play_browser')
+        add('op_g','16:00:00','website','cta_click','site_real','site_opg','play_browser')
+        add('op_g','16:05:00','web_app','session_start','game_qa_2','game_opg')
+        add('op_r','16:00:00','website','cta_click','site_real','site_opr','play_browser')
+        add('op_r','16:05:00','web_app','session_start','game_real','game_opr')
+        add('op_r','16:10:00','web_app','run_start','game_qa_1','game_opr')
+        def query(_url,_token,payload):
+            rows=[dict(row) for row in db.execute(payload['sql'],payload['params'])]
+            return {'success':True,'result':[{'success':True,'results':rows}]}
+        with tempfile.TemporaryDirectory() as directory:
+            qa=Path(directory)/'identities.json'
+            qa.write_text(json.dumps({
+                'website':'site_qa_1',
+                'website_ids':['site_qa_1','site_qa_2'],
+                'web_app':'game_qa_1',
+                'web_app_ids':['game_qa_1','game_qa_2'],
+            }))
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',side_effect=query):
+                join_res=c.website_to_game_24h(end)
+                act_req={'success':True,'result':[{'success':True,'results':[
+                    {'tracked_site_visits':1,'visit_sessions':1,'clicked_visit_sessions':1,
+                     'app_store_clicks':0,'google_play_clicks':0,'play_browser_clicks':1}]}]}
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',return_value=act_req) as req:
+                act_res=c.website_actions_24h(end)
+        self.assertEqual(join_res['tokenized_browser_clicks'],3)
+        self.assertEqual(join_res['matched_game_starts'],2)
+        self.assertEqual(join_res['matched_first_runs'],1)
+        self.assertTrue(join_res['known_operator_excluded'])
+        self.assertTrue(act_res['known_operator_excluded'])
+        self.assertIn('site_qa_1',req.call_args.args[2]['params'])
+        self.assertIn('site_qa_2',req.call_args.args[2]['params'])
+        self.assertNotIn('site_qa_1',str(join_res)+str(act_res))
+        self.assertNotIn('site_qa_2',str(join_res)+str(act_res))
+        self.assertNotIn('game_qa_2',str(join_res))
 
     def test_utf16_and_gzipped_tsv_reports(self):
         self.assertEqual(c.report_rows('Date,Count\n2026-10-25,3\n'.encode('utf-16'))[0]['Count'],'3')

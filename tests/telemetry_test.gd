@@ -34,6 +34,29 @@ class NativeProbe extends "res://scripts/utilities/telemetry.gd":
 		return OK
 
 
+class NativePlatformStub extends RefCounted:
+	var test_lab := false
+	var emulator := false
+	func isTestLab() -> bool:
+		return test_lab
+	func isEmulator() -> bool:
+		return emulator
+
+
+class NativeEnvProbe extends "res://scripts/utilities/telemetry.gd":
+	var platform := "android"
+	var allow_emu := false
+	var stub := NativePlatformStub.new()
+	func _ready() -> void:
+		pass
+	func _platform_name() -> String:
+		return platform
+	func _platform_singleton() -> Object:
+		return stub
+	func _allow_emulator_telemetry() -> bool:
+		return allow_emu
+
+
 var checks := 0
 var failures := 0
 
@@ -140,6 +163,23 @@ func run() -> void:
 	var production: Node = load("res://scripts/utilities/telemetry.gd").new()
 	check(production._is_qa(), "Headless QA is excluded")
 	check(not production._native_enabled(), "Native collection is gated")
+	check(production._is_emulator_model_name("sdk_gphone64_arm64"), "Detects gphone emulator model")
+	check(production._is_emulator_model_name("Android SDK built for x86"), "Detects x86 SDK emulator model")
+	check(not production._is_emulator_model_name("Pixel 8"), "Preserves real Android device model")
+	check(not production._is_emulator_model_name("iPhone16,1"), "Preserves real iPhone model")
+	var env_probe := NativeEnvProbe.new()
+	check(not env_probe._is_native_test_environment(), "Clean Android device is not treated as test environment")
+	env_probe.stub.test_lab = true
+	check(env_probe._is_native_test_environment(), "Firebase Test Lab is treated as test environment")
+	env_probe.allow_emu = true
+	check(env_probe._is_native_test_environment(), "Test Lab remains suppressed even with emulator override")
+	env_probe.stub.test_lab = false
+	env_probe.stub.emulator = true
+	env_probe.allow_emu = false
+	check(env_probe._is_native_test_environment(), "Android emulator is suppressed by default")
+	env_probe.allow_emu = true
+	check(not env_probe._is_native_test_environment(), "Android emulator override allows explicit telemetry testing")
+	env_probe.free()
 	production.free()
 	collector.free()
 	print("Telemetry: %d checks, %d failures" % [checks, failures])

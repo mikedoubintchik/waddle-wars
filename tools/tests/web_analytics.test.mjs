@@ -288,9 +288,30 @@ test('homepage required visit is distinct, idempotent and includes stable identi
   h.api.setConsent('required');h.listeners.pageshow();await drain();assert.equal(h.sent.length,1);
 });
 test('required policy still excludes QA without writing policy or identity',async()=>{
-  for(const href of ['http://localhost:8080/','https://waddlewars.io/?qa=1','https://waddlewars.io/?release_check=x']) {
+  for(const href of ['http://localhost:8080/','https://waddlewars.io/?qa=1','https://waddlewars.io/?release_check=x','https://play.waddlewars.io/releases/web-20261216-abc/index.html','https://play.waddlewars.io/?qa_token=abc']) {
     const h=harness({href,config:{surface:'homepage'}});h.api.track('website_visit');await drain();
+    assert.equal(h.api.isQA(),true);
     assert.equal(h.sent.length,0);assert.ok(!h.storage.has('ww.analytics.install.v1'));
     assert.ok(!h.storage.has('ww.analytics.policy.v2'));
   }
+});
+test('persistent browser QA flag suppresses plain visits until cleared',async()=>{
+  const enabled=harness({href:'https://waddlewars.io/?qa_persist=1',config:{surface:'homepage'}});
+  await drain();
+  assert.equal(enabled.api.isQA(),true);
+  assert.equal(enabled.sent.length,0);
+  assert.equal(enabled.storage.get('ww.analytics.qa.v1'),'1');
+  const plainSite=harness({href:'https://waddlewars.io/',config:{surface:'homepage'},saved:{'ww.analytics.qa.v1':'1'}});
+  await drain();
+  assert.equal(plainSite.api.isQA(),true);
+  assert.equal(plainSite.sent.length,0);
+  const plainGame=harness({href:'https://play.waddlewars.io/',saved:{'ww.analytics.qa.v1':'1'}});
+  await drain();
+  assert.equal(plainGame.api.isQA(),true);
+  assert.equal(plainGame.sent.length,0);
+  const cleared=harness({href:'https://play.waddlewars.io/?qa_persist=0',saved:{'ww.analytics.qa.v1':'1'}});
+  await drain();
+  assert.equal(cleared.api.isQA(),false);
+  assert.ok(!cleared.storage.has('ww.analytics.qa.v1'));
+  assert.ok(cleared.sent.length>0);
 });

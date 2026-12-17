@@ -146,13 +146,36 @@ def website_traffic_24h(end=None):
             'definition': 'Estimated edge visits; includes bots and QA, not people. Marketing apex/www and play host remain separate. Cross-host visits may overlap.'}
 
 
+def _qa_identities(qa, single_key, list_key):
+    """Return deduplicated operator installation IDs from single and list keys."""
+    seen = set()
+    ids = []
+    single = qa.get(single_key)
+    if isinstance(single, str) and single and single not in seen:
+        seen.add(single)
+        ids.append(single)
+    for item in qa.get(list_key) or []:
+        if isinstance(item, str) and item and item not in seen:
+            seen.add(item)
+            ids.append(item)
+    return ids
+
+
+def _install_exclusion(column, ids):
+    if not ids:
+        return ''
+    placeholders = ','.join('?' for _ in ids)
+    return f' AND ({column} IS NULL OR {column} NOT IN ({placeholders}))'
+
+
 def website_actions_24h(end=None):
     end = end or dt.datetime.now(dt.timezone.utc)
     if end.tzinfo is None or end.utcoffset() is None:
         raise ValueError('A timezone-aware reporting instant is required')
     start = end - dt.timedelta(hours=24)
-    operator = json.loads(WEBSITE_QA_ID_FILE.read_text()).get('website') if WEBSITE_QA_ID_FILE.exists() else None
-    exclusion = ' AND (install_id IS NULL OR install_id <> ?)' if operator else ''
+    qa = json.loads(WEBSITE_QA_ID_FILE.read_text()) if WEBSITE_QA_ID_FILE.exists() else {}
+    operators = _qa_identities(qa, 'website', 'website_ids')
+    exclusion = _install_exclusion('install_id', operators)
     sql = '''WITH per_session AS (
         SELECT session_id,
           SUM(CASE WHEN event='website_visit' THEN 1 ELSE 0 END) visits,
@@ -168,7 +191,7 @@ def website_actions_24h(end=None):
         COALESCE(SUM(app_store_clicks),0) app_store_clicks,
         COALESCE(SUM(google_play_clicks),0) google_play_clicks,
         COALESCE(SUM(play_browser_clicks),0) play_browser_clicks FROM per_session'''
-    params = [cloudflare_stamp(start), cloudflare_stamp(end)] + ([operator] if operator else [])
+    params = [cloudflare_stamp(start), cloudflare_stamp(end)] + operators
     response = request(f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query',
                        cloudflare_token(), {'sql': sql, 'params': params})
     if not response.get('success') or any(not result.get('success') for result in response.get('result', [])):
@@ -183,7 +206,7 @@ def website_actions_24h(end=None):
             'tracked_site_visits': row['tracked_site_visits'], 'visit_sessions': visit_sessions,
             'clicked_visit_sessions': row['clicked_visit_sessions'],
             'cta_click_through_rate': row['clicked_visit_sessions']/visit_sessions if visit_sessions else None,
-            'outbound_clicks': clicks, 'known_operator_excluded': bool(operator),
+            'outbound_clicks': clicks, 'known_operator_excluded': bool(operators),
             'definition': 'Tracked page visits, outbound CTA clicks, and same-session click-through among tracked visit sessions. Clicks show intent, not confirmed browser plays or store installs; other QA may remain.'}
 
 
@@ -194,9 +217,11 @@ def website_to_game_24h(end=None):
         raise ValueError('A timezone-aware reporting instant is required')
     start = end - dt.timedelta(hours=24)
     qa = json.loads(WEBSITE_QA_ID_FILE.read_text()) if WEBSITE_QA_ID_FILE.exists() else {}
-    site_exclusion = ' AND (c.install_id IS NULL OR c.install_id <> ?)' if qa.get('website') else ''
-    game_exclusion = ' AND (g.install_id IS NULL OR g.install_id <> ?)' if qa.get('web_app') else ''
-    run_exclusion = ' AND (r.install_id IS NULL OR r.install_id <> ?)' if qa.get('web_app') else ''
+    site_ops = _qa_identities(qa, 'website', 'website_ids')
+    game_ops = _qa_identities(qa, 'web_app', 'web_app_ids')
+    site_exclusion = _install_exclusion('c.install_id', site_ops)
+    game_exclusion = _install_exclusion('g.install_id', game_ops)
+    run_exclusion = _install_exclusion('r.install_id', game_ops)
     sql = '''WITH clicks AS (
       SELECT c.referral_id, MIN(c.received_at) click_at, MIN(c.source) source,
         MIN(c.medium) medium, MIN(c.campaign) campaign
@@ -229,18 +254,12 @@ def website_to_game_24h(end=None):
     ) SELECT COALESCE(source,'unknown') source, COALESCE(medium,'unknown') medium,
         COUNT(*) tokenized_clicks, SUM(started) matched_game_starts,
         SUM(ran) matched_first_runs FROM qualified GROUP BY source,medium ORDER BY tokenized_clicks DESC,source,medium'''
-    params = [cloudflare_stamp(start), cloudflare_stamp(end)]
-    if qa.get('website'):
-        params.append(qa['website'])
-    params.append(cloudflare_stamp(end))
-    if qa.get('web_app'):
-        params.append(qa['web_app'])
-    params.append(cloudflare_stamp(end))
-    if qa.get('web_app'):
-        params.append(qa['web_app'])
-    params.append(cloudflare_stamp(end))
-    if qa.get('web_app'):
-        params.append(qa['web_app'])
+    params = (
+        [cloudflare_stamp(start), cloudflare_stamp(end)] + site_ops
+        + [cloudflare_stamp(end)] + game_ops
+        + [cloudflare_stamp(end)] + game_ops
+        + [cloudflare_stamp(end)] + game_ops
+    )
     response = request(f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query',
                        cloudflare_token(), {'sql': sql, 'params': params})
     if not response.get('success') or any(not result.get('success') for result in response.get('result', [])):
@@ -256,7 +275,7 @@ def website_to_game_24h(end=None):
             'matched_first_runs': runs,
             'click_to_game_start_rate': starts/clicks if clicks else None,
             'click_to_first_run_rate': runs/clicks if clicks else None,
-            'sources': rows, 'known_operator_excluded': bool(qa.get('website') and qa.get('web_app')),
+            'sources': rows, 'known_operator_excluded': bool(site_ops and game_ops),
             'definition': 'Observed short-lived click-token matches: website browser CTA, then game session start, then run start in the same game session within 30 minutes. Client events are not independently verified customers. Store clicks and installs are separate.'}
 
 

@@ -68,5 +68,31 @@ class AudienceTests(unittest.TestCase):
         self.assertIsNone(r['total_users'])
     def test_aware_time_required(self):
         with self.assertRaises(ValueError):audience.readout(self.query,dt.datetime(2026,10,29))
+    def test_prerelease_windows_exclude_in_review_and_prescreen_devices(self):
+        self.migrate()
+        def insert(platform, surface, build, install_id, when, session='s1'):
+            self.db.execute(
+                'INSERT INTO analytics_events VALUES(?,?,?,?,?,?,?,?)',
+                (platform, session, install_id, 'app_open', 'production', when, build, surface),
+            )
+            self.db.execute(
+                'INSERT OR IGNORE INTO analytics_surface_installations VALUES(?,?,?,?)',
+                (surface, install_id, when, when),
+            )
+        # Unreleased iOS build 59 (public_since_utc is None)
+        insert('ios', 'ios', 'native-ios-59', 'ios_rev_1', '2026-10-29T15:00:00.000Z')
+        # Published Android build 58 (public_since_utc = 12:00Z): reviewer before launch vs player after launch
+        insert('android', 'android', 'native-android-58', 'and_rev_early', '2026-10-29T10:00:00.000Z', 's_early')
+        insert('android', 'android', 'native-android-58', 'and_rev_early', '2026-10-29T14:00:00.000Z', 's_late')
+        insert('android', 'android', 'native-android-58', 'and_customer', '2026-10-29T14:30:00.000Z', 's_cust')
+        # Manual operator ID on web_app
+        insert('web', 'web_app', 'web-live', 'web_op', '2026-10-29T15:00:00.000Z', 's_op')
+        windows = [('ios', 'native-ios-59', None), ('android', 'native-android-58', '2026-10-29T12:00:00.000Z')]
+        fq = audience.wrap_filtered_query(self.query, operator_pairs=[('web_app', 'web_op')], release_windows=windows)
+        r = audience.surface_readout(fq, self.end - dt.timedelta(hours=24), self.end)['platforms']
+        self.assertIsNone(r['ios']['active_tracked_devices_24h'])
+        self.assertEqual(r['android']['retained_tracked_devices_total'], 1)
+        self.assertEqual(r['android']['active_tracked_devices_24h'], 1)
+        self.assertIsNone(r['web_app']['active_tracked_devices_24h'])
 
 if __name__=='__main__':unittest.main()

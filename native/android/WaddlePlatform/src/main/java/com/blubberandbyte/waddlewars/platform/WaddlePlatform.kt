@@ -3,6 +3,7 @@ package com.blubberandbyte.waddlewars.platform
 import android.Manifest
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import com.google.android.play.core.review.ReviewManagerFactory
 import org.godotengine.godot.Godot
 import org.godotengine.godot.plugin.GodotPlugin
@@ -116,5 +117,41 @@ class WaddlePlatform(godot: Godot) : GodotPlugin(godot) {
     fun cancelStreakReminder() {
         val currentContext = activity ?: context ?: return
         StreakReminderScheduler.cancel(currentContext)
+    }
+
+    @UsedByGodot
+    fun isTestLab(): Boolean {
+        val currentContext = activity ?: context ?: return false
+        return try {
+            Settings.System.getString(currentContext.contentResolver, "firebase.test.lab")
+                ?.equals("true", ignoreCase = true) == true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    @UsedByGodot
+    fun isEmulator(): Boolean {
+        val fingerprint = Build.FINGERPRINT ?: ""
+        val model = Build.MODEL ?: ""
+        val manufacturer = Build.MANUFACTURER ?: ""
+        val brand = Build.BRAND ?: ""
+        val device = Build.DEVICE ?: ""
+        val product = Build.PRODUCT ?: ""
+        val hardware = Build.HARDWARE ?: ""
+        return fingerprint.startsWith("generic")
+            || fingerprint.startsWith("unknown")
+            || model.contains("google_sdk")
+            || model.contains("Emulator")
+            || model.contains("Android SDK built for x86")
+            || manufacturer.contains("Genymotion")
+            || (brand.startsWith("generic") && device.startsWith("generic"))
+            || product == "sdk"
+            || product.startsWith("sdk_gphone")
+            || product == "vbox86p"
+            || product == "emulator"
+            || product == "simulator"
+            || hardware.contains("goldfish")
+            || hardware.contains("ranchu")
     }
 }
