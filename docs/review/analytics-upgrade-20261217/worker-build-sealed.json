@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "batch_id": "analytics-upgrade-20261217",
+  "platform": "web-worker",
+  "recipe": "Apply 0007_analytics_country.sql, deploy updated waddle-wars-web Worker via bindings_inherit=strict chaining from 91f5d3ac-92ee-4915-b602-0c54acfec39e, upload static web assets to R2, and verify live telemetry & pages.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "deferred_retirement": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/analytics-upgrade-20261217/worker-build-cleanup.json",
+  "sealed_utc": "2026-12-17T19:27:16.221405+00:00"
+}

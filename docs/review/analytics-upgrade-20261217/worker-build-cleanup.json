@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "batch_id": "analytics-upgrade-20261217",
+  "status": "cleanup_complete",
+  "plan_identity": "27368b3e928cead3b446dc5c06360ec0c97d17adbc2e49a41c4b3fcb0d7ab17b",
+  "operations": [],
+  "available_bytes_before": 14302171136,
+  "utc": "2026-12-17T19:27:49.457025+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 14302162944,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Apply 0007_analytics_country.sql, deploy updated waddle-wars-web Worker via bindings_inherit=strict chaining from 91f5d3ac-92ee-4915-b602-0c54acfec39e, upload static web assets to R2, and verify live telemetry & pages.",
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "deferred_retirement": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}
