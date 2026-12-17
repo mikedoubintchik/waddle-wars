@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "batch_id": "newsletter-emails-polish-20261217",
+  "status": "cleanup_complete",
+  "plan_identity": "9e31684cb86229428a85a8777aa6217c97c27f0c8c63c80ef03d1c54a09c1c00",
+  "operations": [],
+  "available_bytes_before": 16641351680,
+  "utc": "2026-12-17T19:06:32.042998+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 16641343488,
+  "actual_available_change_bytes": -8192,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Deploy updated web-host Worker (signup confirmation copy/sender polish and weekly Daily Trail + top-scores digest polish) via bindings_inherit=strict chaining from a8df0c23-8922-4367-8aab-91c50cfc45b1, and verify public probes.",
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "deferred_retirement": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}
