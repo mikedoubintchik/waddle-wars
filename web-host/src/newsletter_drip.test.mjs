@@ -174,11 +174,15 @@ test('Day-2 welcome sends at >=48h only to active subscribed rows with RFC 8058 
   assert.equal(sent.length, 1);
 
   const email = sent[0].body;
+  assert.equal(email.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
   assert.deepEqual(email.Destination.ToAddresses, ['player-1@example.com']);
-  assert.equal(email.Content.Simple.Subject.Data, 'How is Waddle Wars treating you?');
-  assert.ok(email.Content.Simple.Body.Text.Data.includes('123 Iceberg Way, Suite 100, Raleigh, NC 27601'));
+  assert.equal(email.Content.Simple.Subject.Data, "How's Waddle Wars treating you?");
+  const body = email.Content.Simple.Body.Text.Data;
+  assert.ok(body.includes('https://play.waddlewars.io/'));
+  assert.ok(body.includes('Thanks for playing,\nMike\nWaddle Wars'));
+  assert.ok(body.includes('123 Iceberg Way, Suite 100, Raleigh, NC 27601'));
   const row1 = db.rows.get('1'.repeat(64));
-  assert.ok(email.Content.Simple.Body.Text.Data.includes(`https://waddlewars.io/api/newsletter/unsubscribe?token=${row1.unsubscribe_token}`));
+  assert.ok(body.includes(`Unsubscribe: https://waddlewars.io/api/newsletter/unsubscribe?token=${row1.unsubscribe_token}`));
   assert.deepEqual(email.Content.Simple.Headers, [
     { Name: 'List-Unsubscribe', Value: `<https://waddlewars.io/api/newsletter/unsubscribe?token=${row1.unsubscribe_token}>` },
     { Name: 'List-Unsubscribe-Post', Value: 'List-Unsubscribe=One-Click' },
@@ -233,6 +237,7 @@ test('weekly top-scores digest respects 5-day post-welcome gap, 7-day cadence, a
   assert.equal(lbCalls.length, 1);
   assert.deepEqual(sent.map(s => s.Destination.ToAddresses[0]).sort(), ['player-a@example.com', 'player-d@example.com']);
   for (const mail of sent) {
+    assert.equal(mail.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
     const body = mail.Content.Simple.Body.Text.Data;
     assert.ok(body.includes('#1 GUAPI Injected - 78,172 pts'));
     assert.ok(body.includes('#2 Penguini2 - 62,531 pts'));

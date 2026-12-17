@@ -7,6 +7,7 @@ const DIGEST_CADENCE_MS = (7 * 24 - 1) * 60 * 60 * 1000; // 167h avoids daily cr
 const DEFAULT_BATCH_LIMIT = 20;
 const SAFE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SAFE_TOKEN = /^[a-f0-9]{64}$/;
+const DRIP_FROM_NAME = 'Mike from Waddle Wars';
 
 /** Strictly fail-closed unless commercial drip is enabled with a physical mailing address. */
 export function canSendCommercialDrip(env) {
@@ -38,21 +39,27 @@ function listUnsubscribeHeaders(unsubUrl) {
 
 function buildWelcomeEmail(unsubUrl, mailingAddress) {
   return {
-    subject: 'How is Waddle Wars treating you?',
+    subject: "How's Waddle Wars treating you?",
     text: [
-      'Hey there. Thanks for joining the Penguin Club.',
+      'Hey! Thanks for joining the Penguin Club.',
       '',
-      "Quick question while those first runs are still fresh: how's Waddle Wars feeling on your phone or browser so far? If a jump felt late, something lagged on your device, or you spotted a bug we missed, just hit reply and tell me what happened. I read every note myself, and player feedback drives almost everything we fix next.",
+      "Quick question while your first runs are still fresh: how is Waddle Wars feeling so far? I'd love to hear what you're enjoying, one thing you wish we'd add or change, or if anything lagged or felt off on your device.",
+      '',
+      'Just hit reply. I read every note myself, and player ideas drive what we build and fix next.',
       '',
       'Jump back in:',
+      '- Play in your browser: https://play.waddlewars.io/',
       "- Today's Daily Trail: https://waddlewars.io/daily-trail.html",
-      '- Live global leaderboard: https://waddlewars.io/leaderboard.html',
+      '- Global leaderboard: https://waddlewars.io/leaderboard.html',
       '',
-      'Unsubscribe anytime in one click:',
-      unsubUrl,
+      'Thanks for playing,',
+      'Mike',
+      'Waddle Wars',
       '',
+      '---',
       'Ninja Consulting LLC (Waddle Wars)',
       mailingAddress,
+      `Unsubscribe: ${unsubUrl}`,
     ].join('\n'),
   };
 }
@@ -170,6 +177,7 @@ export async function runNewsletterDrip(env, options = {}) {
       await sendSesEmail(env, {
         to: row.email,
         replyTo,
+        fromName: DRIP_FROM_NAME,
         subject: message.subject,
         text: message.text,
         headers: listUnsubscribeHeaders(unsubUrl),
@@ -214,6 +222,7 @@ export async function runNewsletterDrip(env, options = {}) {
             await sendSesEmail(env, {
               to: row.email,
               replyTo,
+              fromName: DRIP_FROM_NAME,
               subject: message.subject,
               text: message.text,
               headers: listUnsubscribeHeaders(unsubUrl),

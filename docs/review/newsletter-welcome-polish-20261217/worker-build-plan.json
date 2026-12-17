@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "batch_id": "newsletter-welcome-polish-20261217",
+  "platform": "web-worker",
+  "recipe": "Deploy updated web-host Worker (welcome email copy polish and Mike from Waddle Wars sender name across drip emails) via bindings_inherit=strict chaining from a4a65380-6a11-4438-b310-d879ad63e0b2, and verify public probes.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "deferred_retirement": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/newsletter-welcome-polish-20261217/worker-build-cleanup.json"
+}
