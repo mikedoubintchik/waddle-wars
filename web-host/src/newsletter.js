@@ -4,6 +4,7 @@ const encoder = new TextEncoder();
 const SOURCES = new Set(['website', 'web_app', 'ios', 'android']);
 const HEX_TOKEN = /^[a-f0-9]{64}$/;
 const PENDING_MSG = 'Check your inbox to confirm your signup.';
+const NEWSLETTER_FROM_NAME = 'Mike from Waddle Wars';
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -158,24 +159,28 @@ async function handleSubscribe(request, env) {
   }
 
   const confirmUrl = `https://waddlewars.io/api/newsletter/confirm?token=${confirmToken}`;
-  const unsubUrl = `https://waddlewars.io/api/newsletter/unsubscribe?token=${unsubscribeToken}`;
   const addressLine = typeof env.NEWSLETTER_MAILING_ADDRESS === 'string' && env.NEWSLETTER_MAILING_ADDRESS.trim()
     ? `\n${env.NEWSLETTER_MAILING_ADDRESS.trim()}` : '';
   try {
     await sendSesEmail(env, {
       to: email,
       replyTo: env.FEEDBACK_TO_EMAIL || 'support@waddlewars.io',
-      subject: 'Confirm your Waddle Wars updates',
+      fromName: NEWSLETTER_FROM_NAME,
+      subject: 'Confirm your Penguin Club signup',
       text: [
-        'Thanks for asking to join Waddle Wars updates (dev notes, new features, and short player polls).',
+        'Hey! Thanks for signing up for the Penguin Club.',
         '',
-        'Click below to confirm your email:',
+        'Click below to confirm your email and get occasional Waddle Wars dev notes, weekly Daily Trail and leaderboard check-ins, and short player polls:',
         confirmUrl,
         '',
-        'If you did not request this, you can safely ignore this message.',
-        `Unsubscribe anytime: ${unsubUrl}`,
+        "If you didn't request this, just ignore this email and you won't hear from us.",
         '',
-        `— Ninja Consulting LLC (Waddle Wars)${addressLine}`,
+        'See you on the ice,',
+        'Mike',
+        'Waddle Wars',
+        '',
+        '---',
+        `Ninja Consulting LLC (Waddle Wars)${addressLine}`,
       ].join('\n'),
     });
   } catch {
@@ -212,7 +217,7 @@ async function handleConfirm(request, url, env) {
     return htmlPage(
       'Confirmed',
       'You are in the Penguin Club!',
-      'Your email is confirmed for occasional Waddle Wars dev updates and feedback polls. Reply anytime with ideas!',
+      'Your email is confirmed for Penguin Club updates, weekly Daily Trail and leaderboard check-ins, and occasional feedback polls. Reply anytime with ideas!',
       200,
       'https://play.waddlewars.io/',
       'Play Waddle Wars',

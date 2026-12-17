@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "batch_id": "newsletter-emails-polish-20261217",
+  "platform": "web-worker",
+  "recipe": "Deploy updated web-host Worker (signup confirmation copy/sender polish and weekly Daily Trail + top-scores digest polish) via bindings_inherit=strict chaining from a8df0c23-8922-4367-8aab-91c50cfc45b1, and verify public probes.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "deferred_retirement": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/newsletter-emails-polish-20261217/worker-build-cleanup.json",
+  "sealed_utc": "2026-12-17T19:05:56.816545+00:00"
+}

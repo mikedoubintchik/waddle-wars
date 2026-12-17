@@ -141,19 +141,24 @@ test('subscribe -> confirm -> unsubscribe -> resubscribe lifecycle works end-to-
     }), env);
     assert.equal(subRes.status, 200);
     assert.equal(sentEmails.length, 1);
+    assert.equal(sentEmails[0].body.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
+    assert.equal(sentEmails[0].body.Content.Simple.Subject.Data, 'Confirm your Penguin Club signup');
     assert.deepEqual(sentEmails[0].body.Destination.ToAddresses, ['player@example.com']);
     const [row] = [...env.ANALYTICS_DB.rows.values()];
     assert.equal(row.status, 'pending');
     assert.equal(row.email, 'player@example.com');
     const emailText = sentEmails[0].body.Content.Simple.Body.Text.Data;
     assert.ok(emailText.includes(row.confirm_token));
-    assert.ok(emailText.includes(row.unsubscribe_token));
+    assert.equal(emailText.includes(row.unsubscribe_token), false);
+    assert.ok(emailText.includes('See you on the ice,\nMike\nWaddle Wars'));
 
     // 2. Confirm token transitions subscriber to subscribed
     const confRes = await handleNewsletter(
       new Request(`https://waddlewars.io/api/newsletter/confirm?token=${row.confirm_token}`), env);
     assert.equal(confRes.status, 200);
-    assert.match(await confRes.text(), /You are in the Penguin Club!/);
+    const confHtml = await confRes.text();
+    assert.match(confHtml, /You are in the Penguin Club!/);
+    assert.match(confHtml, /weekly Daily Trail and leaderboard check-ins/);
     assert.equal(row.status, 'subscribed');
 
     // 3. Re-subscribing an active subscriber returns generic 200 without sending duplicate mail
@@ -218,8 +223,8 @@ test('outbound confirmation email includes trimmed NEWSLETTER_MAILING_ADDRESS wh
     assert.equal(res2.status, 200);
 
     assert.equal(sentBodies.length, 2);
-    assert.ok(sentBodies[0].endsWith('— Ninja Consulting LLC (Waddle Wars)\n123 Iceberg Way, Testville, FL 33000'));
-    assert.ok(sentBodies[1].endsWith('— Ninja Consulting LLC (Waddle Wars)'));
+    assert.ok(sentBodies[0].endsWith('---\nNinja Consulting LLC (Waddle Wars)\n123 Iceberg Way, Testville, FL 33000'));
+    assert.ok(sentBodies[1].endsWith('---\nNinja Consulting LLC (Waddle Wars)'));
   } finally {
     globalThis.fetch = originalFetch;
   }

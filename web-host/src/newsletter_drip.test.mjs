@@ -238,10 +238,15 @@ test('weekly top-scores digest respects 5-day post-welcome gap, 7-day cadence, a
   assert.deepEqual(sent.map(s => s.Destination.ToAddresses[0]).sort(), ['player-a@example.com', 'player-d@example.com']);
   for (const mail of sent) {
     assert.equal(mail.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
+    assert.equal(mail.Content.Simple.Subject.Data, "Today's Daily Trail (Switchback Trail) & Waddle Wars top scores");
     const body = mail.Content.Simple.Body.Text.Data;
+    assert.ok(body.includes("Today's Daily Trail (2026-12-16) is Switchback Trail in Dusk"));
+    assert.ok(body.includes('Current all-time top 5 in Waddle Run:'));
     assert.ok(body.includes('#1 GUAPI Injected - 78,172 pts'));
     assert.ok(body.includes('#2 Penguini2 - 62,531 pts'));
+    assert.ok(body.includes('Thanks for playing,\nMike\nWaddle Wars'));
     assert.ok(body.includes('123 Iceberg Way, Suite 100, Raleigh, NC 27601'));
+    assert.ok(body.includes('Unsubscribe: https://waddlewars.io/api/newsletter/unsubscribe?token='));
     assert.equal(mail.Content.Simple.Headers[1].Value, 'List-Unsubscribe=One-Click');
   }
   assert.equal(db.rows.get('a'.repeat(64)).last_digest_at, now.toISOString());

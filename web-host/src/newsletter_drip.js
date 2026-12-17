@@ -8,6 +8,19 @@ const DEFAULT_BATCH_LIMIT = 20;
 const SAFE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SAFE_TOKEN = /^[a-f0-9]{64}$/;
 const DRIP_FROM_NAME = 'Mike from Waddle Wars';
+const DAILY_TRAIL_VARIANTS = [
+  { name: 'Ridge Trail', biome: 'Daylight', cue: 'jump the ridges for bonus fish' },
+  { name: 'Switchback Trail', biome: 'Dusk', cue: 'follow the fish between lanes' },
+  { name: 'Ramp Trail', biome: 'Aurora', cue: 'launch off ramps for bonus fish' },
+];
+
+function dailyTrailForDate(date) {
+  const utcDayStart = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  const day = new Date(utcDayStart).toISOString().slice(0, 10);
+  const epochDay = Math.floor(utcDayStart / DAY_MS);
+  const variant = DAILY_TRAIL_VARIANTS[((epochDay % 3) + 3) % 3];
+  return { day, ...variant };
+}
 
 /** Strictly fail-closed unless commercial drip is enabled with a physical mailing address. */
 export function canSendCommercialDrip(env) {
@@ -69,29 +82,38 @@ function sanitizeDisplayName(raw) {
   return cleaned || 'Penguin';
 }
 
-function buildDigestEmail(topEntries, unsubUrl, mailingAddress) {
+function buildDigestEmail(topEntries, unsubUrl, mailingAddress, now = new Date()) {
+  const trail = dailyTrailForDate(now);
   const boardLines = topEntries.map((entry, idx) => {
     const rank = Number.isInteger(entry?.rank) && entry.rank > 0 ? entry.rank : idx + 1;
     const score = Number(entry?.value || 0).toLocaleString('en-US');
     return `#${rank} ${sanitizeDisplayName(entry?.name)} - ${score} pts`;
   });
   return {
-    subject: 'Waddle Wars weekly top scores & Daily Trail',
+    subject: `Today's Daily Trail (${trail.name}) & Waddle Wars top scores`,
     text: [
-      "Here's your weekly Waddle Wars score check-in.",
+      "Hey! Here's your weekly Waddle Wars check-in.",
       '',
-      'Top Waddle Run scores on the board right now:',
+      `Today's Daily Trail (${trail.day}) is ${trail.name} in ${trail.biome}, a 1,200 m route where you ${trail.cue} with unlimited tries before the daily reset.`,
+      '',
+      'Current all-time top 5 in Waddle Run:',
       ...boardLines,
       '',
-      "Top Waddle Run scores keep climbing across phone and browser. If you haven't chased today's 1,200 m Daily Trail yet, it's waiting for you with fresh fish bonuses and a new streak milestone if you've been playing all week.",
+      'Jump back in:',
+      '- Play in your browser: https://play.waddlewars.io/',
+      "- Preview today's Daily Trail: https://waddlewars.io/daily-trail.html",
+      '- Full global leaderboard: https://waddlewars.io/leaderboard.html',
       '',
-      'Take a run in your browser at https://play.waddlewars.io/. Check full rankings at https://waddlewars.io/leaderboard.html or preview today\'s route at https://waddlewars.io/daily-trail.html.',
+      "Got an idea for a new obstacle, penguin trail, or mode you'd love to see next? Just hit reply and tell me.",
       '',
-      'Unsubscribe anytime in one click:',
-      unsubUrl,
+      'Thanks for playing,',
+      'Mike',
+      'Waddle Wars',
       '',
+      '---',
       'Ninja Consulting LLC (Waddle Wars)',
       mailingAddress,
+      `Unsubscribe: ${unsubUrl}`,
     ].join('\n'),
   };
 }
@@ -217,7 +239,7 @@ export async function runNewsletterDrip(env, options = {}) {
         for (const row of digestRows) {
           if (!isEligibleRow(row)) continue;
           const unsubUrl = unsubscribeUrl(row.unsubscribe_token);
-          const message = buildDigestEmail(topEntries, unsubUrl, guard.mailingAddress);
+          const message = buildDigestEmail(topEntries, unsubUrl, guard.mailingAddress, now);
           try {
             await sendSesEmail(env, {
               to: row.email,
