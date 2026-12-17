@@ -1,0 +1,54 @@
+{
+  "status": "production_verified",
+  "requested_utc": "2026-12-17T19:02:45.236929+00:00",
+  "commit_sha": "dd8b0706f115e5a9ef36ce80606a918142655596",
+  "before": {
+    "version": "a4a65380-6a11-4438-b310-d879ad63e0b2",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 4,
+    "schema_sha256": "260b4a1f00e93489e8e5fa14c61b5a06a6db49afb2e998b9f79cc835946e770d"
+  },
+  "bundle_sha256": "c0ab6e5dd54c223e5df2e56956845786aa9475d4aba4fc3a723874eec366fa6c",
+  "sources": {
+    "web-host/src/worker.js": "a3850d096565b3cb5237759a17d4795f4813d6b65a6d4e8d61afe227611921b4",
+    "web-host/src/ses.js": "535b922e3aa962baa1a0970a01468572ea5eecad06a05b22e994e576531e12ef",
+    "web-host/src/feedback.js": "ebdf03ff41b49f41f44823e6c7957b5b3b406bb864a053777b758b3b3852ba30",
+    "web-host/src/analytics.js": "f72ef46ad4c61a069b39022f97e57e92984355eed50a4ff05ea274e58594e4e9",
+    "web-host/src/newsletter.js": "3251305a77c8abdf5f387dc724c6760bbcdffe1542e33681772d67aaedaacfb8",
+    "web-host/src/newsletter_drip.js": "f6bf4738c859ff1c4a416cfb8d8943f392ff542ed1277632b74cf613a26f1d1b",
+    "web-host/src/worker.test.mjs": "bddfa689c7033009858b073005c122e06b9103f2bd743eae4b62e2a022d71267",
+    "web-host/src/newsletter.test.mjs": "237b8906b76abc8cb1de6fb0258e7f132ef00cacc1965b27c160dd0cbfd8c0d1",
+    "web-host/src/newsletter_drip.test.mjs": "abe475ad4e4d7085c9bc5d18d58f3ef89f61a69979e6beb8570f8289a0dcb162"
+  },
+  "local_validation": {
+    "worker_tests_passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "dry_run": true,
+    "bundle_syntax": true
+  },
+  "after": {
+    "version": "a8df0c23-8922-4367-8aab-91c50cfc45b1",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 4,
+    "schema_sha256": "260b4a1f00e93489e8e5fa14c61b5a06a6db49afb2e998b9f79cc835946e770d"
+  },
+  "public_checks": {
+    "health": {
+      "url": "https://play.waddlewars.io/api/health",
+      "status": 200,
+      "passed": true
+    },
+    "apex_home": {
+      "url": "https://waddlewars.io/",
+      "status": 200,
+      "bytes": 23281,
+      "passed": true
+    }
+  },
+  "checked_utc": "2026-12-17T19:02:50.684610+00:00"
+}
