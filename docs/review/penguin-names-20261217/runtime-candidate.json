@@ -1,0 +1,46 @@
+{
+  "assignment": "WW-GUEST-BACKEND r2",
+  "status": "passed",
+  "source_sha256": {
+    "leaderboard/src/worker.js": "c1249707d37397ebec6fefa36c3e6b29fdf0b359e15da6e08ef07e8d40b46a8e",
+    "leaderboard/src/guest_leaderboard.mjs": "bad45d9010990117583a389a074f8938f18e1a72e605c1d0c7955de5a76bfd6a",
+    "leaderboard/schema.sql": "524db8b1667759a735d58b3ea88e9e55a24fea14cd63019a662feee3804689a1",
+    "leaderboard/migrations/0010_guest_leaderboard.sql": "ff14f498e251d68373bbc3c2073fe8114ab3e657f074ee024cd879dfbe0a7d80",
+    "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-penguin-names-4uix5r9q/worker.js": "eb75c6af8468ad954b8d784f14fef113e93579c11de8b2553f5f8bc7e4b68654"
+  },
+  "bundled_worker_sha256": "eb75c6af8468ad954b8d784f14fef113e93579c11de8b2553f5f8bc7e4b68654",
+  "prepared_worker": "/var/folders/bp/nxyjzf810kd6jrsm0dqmm_b40000gp/T/ww-penguin-names-4uix5r9q/worker.js",
+  "runtime": "Cached Miniflare/workerd; two ephemeral local D1 databases",
+  "rate_limit": {
+    "limit": 60,
+    "period": 60,
+    "namespaces": [
+      "11990001",
+      "11990002"
+    ],
+    "local_only": true
+  },
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "two isolated D1 databases, repeatable migration and real 60/60 rate-limit bindings",
+    "real guest registration: CSPRNG credential, generated name, stored SHA256, no-store",
+    "score submission ignores name override and preserves personal best",
+    "shared board and guest ownership without credential/identifier disclosure",
+    "staging credential rejected in isolated production; independent registration and score work",
+    "guest remains Waddle-Run-only and cannot access private profile/cloud routes",
+    "guest deletion removes credential/scores, rejects resurrection, preserves other environment",
+    "concurrent real-D1 score/delete leaves no resurrected score or guest"
+  ],
+  "failure": null,
+  "elapsed_seconds": 0.742,
+  "outbound_attempts": 0,
+  "production_requests": 0,
+  "production_writes": 0,
+  "cleanup": "Both local workerd instances disposed; no persistent D1 or bundled output requested",
+  "limitations": [
+    "Local rate-limit binding exercised; not production configuration or threshold-load proof",
+    "Concurrent race observed once; deterministic deleted-between-auth-and-write coverage remains in Node suite"
+  ]
+}

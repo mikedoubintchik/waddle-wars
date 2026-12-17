@@ -71,9 +71,14 @@ test('register issues random credentials and stable generated name; only hash st
     assert.deepEqual(Object.keys(one).sort(), ['guest_id', 'name', 'token']);
     assert.match(one.token, /^wwg_[0-9a-f]{64}$/);
     assert.match(one.guest_id, /^guest_[0-9a-f]{32}$/);
-    assert.match(one.name, /^Penguin-[0-9A-F]{12}$/);
+    assert.match(one.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+    assert.ok(one.name.length <= 20, `expected <= 20 chars, got ${one.name}`);
+    assert.doesNotMatch(one.name, /^Penguin-[0-9A-F]{12}$/);
+    assert.match(two.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+    assert.ok(two.name.length <= 20, `expected <= 20 chars, got ${two.name}`);
     assert.notEqual(one.token, two.token);
     assert.notEqual(one.guest_id, two.guest_id);
+    assert.notEqual(one.name, two.name);
     const row = DB.prepare('SELECT * FROM leaderboard_guests WHERE guest_id = ?').get(one.guest_id);
     assert.equal(row.name, one.name);
     assert.equal(row.token_sha256, digest(one.token));
@@ -82,6 +87,53 @@ test('register issues random credentials and stable generated name; only hash st
     assert.equal(DB.prepare('SELECT COUNT(*) n FROM saves').get().n, 0);
     assert.equal(keys[0], `guest:register:${digest(`waddle-wars:guest-rate:v1:${IP}`)}`);
     assert.equal(keys.some((key) => key.includes(IP)), false);
+  });
+});
+
+test('register avoids collisions in leaderboard_guests and scores using clean offsets then 2-digit suffix', async () => {
+  await fixture(async ({ DB, register }) => {
+    const originalGetRandomValues = crypto.getRandomValues.bind(crypto);
+    let counter = 0;
+    crypto.getRandomValues = (typedArray) => {
+      counter += 1;
+      typedArray.fill(0);
+      if (typedArray.length === 32) {
+        typedArray[0] = (counter >> 8) & 0xff;
+        typedArray[1] = counter & 0xff;
+      } else if (typedArray.length === 16) {
+        typedArray[14] = (counter >> 8) & 0xff;
+        typedArray[15] = counter & 0xff;
+      }
+      return typedArray;
+    };
+    try {
+      const first = await register();
+      assert.match(first.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+      assert.ok(first.name.length <= 20);
+      // Force the next clean candidate to collide via scores (custom player name)
+      const secondProbe = await register();
+      assert.match(secondProbe.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+      assert.notEqual(secondProbe.name, first.name);
+      // Simulate a custom score row occupying what a later probe would take
+      DB.prepare('DELETE FROM leaderboard_guests WHERE guest_id = ?').run(secondProbe.guest_id);
+      DB.prepare('INSERT INTO scores (user_id,name,mode,course,value) VALUES (?,?,?,?,?)')
+        .run('custom-clerk-player', secondProbe.name, 'runner', 'runner', 1200);
+      const third = await register();
+      assert.notEqual(third.name, first.name);
+      assert.notEqual(third.name, secondProbe.name);
+      assert.match(third.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+      // Exhaust all 32 clean two-word probes to verify 2-digit suffix fallback (10..99, <= 20 chars)
+      for (let i = 0; i < 29; i += 1) {
+        const nextGuest = await register();
+        assert.match(nextGuest.name, /^[A-Z][a-z]+[A-Z][a-z]+$/);
+      }
+      const suffixed = await register();
+      assert.match(suffixed.name, /^[A-Z][a-z]+[A-Z][a-z]+[1-9][0-9]$/);
+      assert.ok(suffixed.name.length <= 20, `expected <= 20 chars, got ${suffixed.name}`);
+      assert.equal(suffixed.name, `${first.name}10`);
+    } finally {
+      crypto.getRandomValues = originalGetRandomValues;
+    }
   });
 });
 

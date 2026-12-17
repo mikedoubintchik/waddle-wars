@@ -65,7 +65,9 @@ async function run() {
       assert.equal(response.headers.get('Cache-Control'), 'no-store');
       const guest = await response.json();
       assert.match(guest.token, /^wwg_[0-9a-f]{64}$/);
-      assert.match(guest.name, /^Penguin-[0-9A-F]{12}$/);
+      assert.match(guest.name, /^[A-Z][a-z]+[A-Z][a-z]+(?:[1-9][0-9])?$/);
+      assert.ok(guest.name.length <= 20, `expected <= 20 chars, got ${guest.name}`);
+      assert.doesNotMatch(guest.name, /^Penguin-[0-9A-F]{12}$/);
       const stored = await DB.prepare('SELECT token_sha256, name FROM leaderboard_guests WHERE guest_id = ?')
         .bind(guest.guest_id).first();
       assert.equal(stored.token_sha256, sha(guest.token));
