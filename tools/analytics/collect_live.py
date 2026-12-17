@@ -168,6 +168,14 @@ def _install_exclusion(column, ids):
     return f' AND ({column} IS NULL OR {column} NOT IN ({placeholders}))'
 
 
+def _d1_query(sql, params, error_message='D1 query rejected'):
+    response = request(f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query',
+                       cloudflare_token(), {'sql': sql, 'params': params})
+    if not response.get('success') or any(not result.get('success') for result in response.get('result', [])):
+        raise RuntimeError(error_message)
+    return response['result'][0]['results']
+
+
 def website_actions_24h(end=None):
     end = end or dt.datetime.now(dt.timezone.utc)
     if end.tzinfo is None or end.utcoffset() is None:
@@ -277,6 +285,62 @@ def website_to_game_24h(end=None):
             'click_to_first_run_rate': runs/clicks if clicks else None,
             'sources': rows, 'known_operator_excluded': bool(site_ops and game_ops),
             'definition': 'Observed short-lived click-token matches: website browser CTA, then game session start, then run start in the same game session within 30 minutes. Client events are not independently verified customers. Store clicks and installs are separate.'}
+
+
+def web_acquisition_24h(end=None):
+    """Aggregate 24h production web acquisition by landing page, source, and edge country."""
+    end = end or dt.datetime.now(dt.timezone.utc)
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise ValueError('A timezone-aware reporting instant is required')
+    start = end - dt.timedelta(hours=24)
+    qa = json.loads(WEBSITE_QA_ID_FILE.read_text()) if WEBSITE_QA_ID_FILE.exists() else {}
+    site_ops = _qa_identities(qa, 'website', 'website_ids')
+    game_ops = _qa_identities(qa, 'web_app', 'web_app_ids')
+    web_ops = list(dict.fromkeys(site_ops + game_ops))
+    site_exclusion = _install_exclusion('install_id', site_ops)
+    web_exclusion = _install_exclusion('install_id', web_ops)
+    window_params = [cloudflare_stamp(start), cloudflare_stamp(end)]
+
+    page_sql = (
+        "SELECT COALESCE(build, 'unknown') build,"
+        " SUM(CASE WHEN event='website_visit' THEN 1 ELSE 0 END) website_visits,"
+        " SUM(CASE WHEN event='cta_click' THEN 1 ELSE 0 END) cta_clicks,"
+        " COUNT(DISTINCT CASE WHEN event='website_visit' THEN session_id END) visit_sessions"
+        " FROM analytics_events WHERE environment='production' AND surface='website'"
+        " AND received_at >= ? AND received_at < ?" + site_exclusion +
+        " AND event IN ('website_visit','cta_click')"
+        " GROUP BY COALESCE(build, 'unknown') ORDER BY website_visits DESC, cta_clicks DESC, build"
+    )
+    by_page = _d1_query(page_sql, window_params + site_ops, 'D1 web acquisition by_page query rejected')
+
+    breakdowns = {}
+    for field in ('source', 'country'):
+        sql = (
+            f"SELECT COALESCE({field}, 'unknown') {field},"
+            " COUNT(*) events,"
+            " COUNT(DISTINCT session_id) sessions,"
+            " SUM(CASE WHEN surface='website' AND event='website_visit' THEN 1 ELSE 0 END) website_visits,"
+            " SUM(CASE WHEN surface='website' AND event='cta_click' THEN 1 ELSE 0 END) cta_clicks,"
+            " COUNT(DISTINCT CASE WHEN surface='web_app' THEN session_id END) web_app_sessions"
+            " FROM analytics_events WHERE environment='production' AND surface IN ('website','web_app')"
+            " AND received_at >= ? AND received_at < ?" + web_exclusion +
+            f" GROUP BY COALESCE({field}, 'unknown') ORDER BY sessions DESC, events DESC, {field}"
+        )
+        breakdowns[field] = _d1_query(sql, window_params + web_ops, f'D1 web acquisition by_{field} query rejected')
+
+    return {
+        'window': {
+            'start_inclusive': cloudflare_stamp(start),
+            'end_exclusive': cloudflare_stamp(end),
+            'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
+            'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat(),
+        },
+        'by_page': by_page,
+        'by_source': breakdowns['source'],
+        'by_country': breakdowns['country'],
+        'known_operator_excluded': bool(web_ops),
+        'definition': '24h production web acquisition across website and web_app surfaces (landing build, attribution source, and coarse edge country; QA and known operator IDs excluded). Counts reflect tracked events/sessions, not unique people.',
+    }
 
 
 def website(start, end):
@@ -582,6 +646,7 @@ def collect(start, end):
                            ('website_traffic_24h', lambda start, end: website_traffic_24h(observed_at)),
                            ('website_actions_24h', lambda start, end: website_actions_24h(observed_at)),
                            ('website_to_game_24h', lambda start, end: website_to_game_24h(observed_at)),
+                           ('web_acquisition_24h', lambda start, end: web_acquisition_24h(observed_at)),
                            ('website', website), ('gameplay_web_ios_android', gameplay),
                            ('android_vitals', android), ('android_store', android_store), ('ios_store', apple)]:
         try:

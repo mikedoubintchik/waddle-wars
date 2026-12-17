@@ -106,7 +106,7 @@ test('real SQLite executes retention ingestion and duplicate retries without cha
  assert.equal((await handleAnalytics(request(event),x.env)).status,204);
  const schema=new URL('../migrations/0001_analytics.sql',import.meta.url).pathname;
  const script=`import sqlite3,sys,json\nc=sqlite3.connect(':memory:')\nfor path in sys.argv[1:]: c.executescript(open(path).read())\nitems=json.load(sys.stdin)\nfor item in items: c.execute(item['sql'],item['args'])\nassert c.execute('select count(*) from analytics_events').fetchone()[0]==1\nrows=c.execute('select platform,install_id,first_seen,last_seen from analytics_installations').fetchall()\nassert len(rows)==1 and rows[0][0]=='web' and rows[0][2]==rows[0][3]\n`;
- const migrations=['0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const migrations=['0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql','0007_analytics_country.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,schema,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });
 test('Worker routes telemetry before static lookup and preserves static hosting',async()=>{
@@ -174,7 +174,7 @@ assert [r[0] for r in rows]==['ios','web_app','website'],rows
 assert all(r[1]=='c'*32 and r[2]==r[3] for r in rows),rows
 assert c.execute('select count(*) from analytics_installations').fetchone()[0]==2
 `;
- const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(name=>new URL('../migrations/'+name,import.meta.url).pathname);
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql','0007_analytics_country.sql'].map(name=>new URL('../migrations/'+name,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });
 
@@ -264,7 +264,7 @@ event_time=c.execute('select received_at from analytics_events').fetchone()[0]
 for table,key in [('analytics_installations','platform'),('analytics_surface_installations','surface')]:
  rows=c.execute('select first_seen,last_seen from '+table).fetchall();assert rows==[(event_time,event_time)]
 `;
- const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql','0007_analytics_country.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });
 
@@ -282,6 +282,65 @@ assert c.execute("select referral_id from analytics_events where event_id=?",('a
 assert any(r[1]=='analytics_events_referral' for r in c.execute('pragma index_list(analytics_events)'))
 assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
 `;
- const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql','0007_analytics_country.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
+ const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
+});
+
+test('expanded sources accepted and client-supplied country fails with 400',async()=>{
+ const x=environment();
+ for (const src of ['duckduckgo','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven']) {
+  assert.equal(validateEvent({...base(),surface:'website',event:'website_visit',source:src}),true,src);
+ }
+ assert.equal(validateEvent({...base(),surface:'website',country:'US'}),false);
+ const res=await handleAnalytics(request({...base(),surface:'website',country:'US'}),x.env);
+ assert.equal(res.status,400);
+ assert.equal(x.rows.size,0);
+});
+
+test('coarse edge country is recorded only for web surfaces and never for native or legacy null',async()=>{
+ const x=environment();
+ const reqWithCf=(body,country,headers={})=>{
+  const req=request(body,{headers:{'Content-Type':'application/json','Origin':'https://play.waddlewars.io','CF-Connecting-IP':'203.0.113.1',...headers}});
+  if(country!==undefined) Object.defineProperty(req,'cf',{value:{country}});
+  return req;
+ };
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'1'.repeat(32),surface:'website',event:'website_visit'},'us'),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'2'.repeat(32),surface:'web_app'},undefined,{'CF-IPCountry':'gb'}),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'3'.repeat(32),surface:'website',event:'website_visit'},'XX'),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'4'.repeat(32),surface:'web_app'},'T1'),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'8'.repeat(32),surface:'web_app'},'12'),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'5'.repeat(32),platform:'ios'},'US',{'CF-IPCountry':'US'}),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'6'.repeat(32),platform:'android',surface:'android'},'CA',{'CF-IPCountry':'CA'}),x.env)).status,204);
+ assert.equal((await handleAnalytics(reqWithCf({...base(),event_id:'7'.repeat(32),platform:'web'},'US',{'CF-IPCountry':'US'}),x.env)).status,204);
+
+ const inserts=x.statements.filter(s=>s.sql.startsWith('INSERT OR IGNORE INTO analytics_events'));
+ const cols=inserts[0].sql.match(/analytics_events \(([^)]+)\)/)[1].split(',');
+ const countries=inserts.map(ins=>ins.args[cols.indexOf('country')]);
+ assert.deepEqual(countries,['US','GB',null,null,null,null,null,null]);
+
+ const script=`import sqlite3,sys,json
+c=sqlite3.connect(':memory:')
+for p in sys.argv[1:]:c.executescript(open(p).read())
+for item in json.load(sys.stdin):c.execute(item['sql'],item.get('args',[]))
+rows=c.execute('select event_id,surface,country from analytics_events order by event_id').fetchall()
+assert rows==[
+ ('1'*32,'website','US'),
+ ('2'*32,'web_app','GB'),
+ ('3'*32,'website',None),
+ ('4'*32,'web_app',None),
+ ('5'*32,'ios',None),
+ ('6'*32,'android',None),
+ ('7'*32,None,None),
+ ('8'*32,'web_app',None),
+], rows
+for bad in ('us','USA','U'):
+ try:
+  c.execute("insert into analytics_events(event_id,received_at,event,session_id,consent,platform,build,environment,surface,country) values (?,'2026-12-17','app_open','s','anonymous','web','b','production','website',?)",('bad_'+bad,bad))
+  raise AssertionError('accepted invalid country '+bad)
+ except sqlite3.IntegrityError: pass
+assert any(r[1]=='analytics_events_country_date' for r in c.execute('pragma index_list(analytics_events)'))
+assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
+`;
+ const migrations=['0001_analytics.sql','0002_analytics_surface.sql','0003_analytics_required.sql','0004_analytics_referral.sql','0007_analytics_country.sql'].map(n=>new URL('../migrations/'+n,import.meta.url).pathname);
  const result=spawnSync('python3',['-c',script,...migrations],{input:JSON.stringify(x.statements),encoding:'utf8'});assert.equal(result.status,0,result.stderr);
 });

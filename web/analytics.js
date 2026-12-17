@@ -16,7 +16,7 @@
   var started = root.performance.now(), sessionStarted = started, sessionClosed = false, menuReady = false;
   var runtimeErrorCount = 0, runtimeErrorReasons = Object.create(null);
   var loaderReasons = ['loader_missing_webgl2','loader_missing_feature','loader_download','loader_wasm','loader_fs','loader_start','loader_unknown'];
-  var sources = ['direct','google','bing','reddit','youtube','tiktok','instagram','facebook','discord','email','other'];
+  var sources = ['direct','google','bing','duckduckgo','reddit','youtube','tiktok','instagram','facebook','discord','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven','email','other'];
   var media = ['organic','social','email','referral','cpc','other'];
   var events = ['website_visit','load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
   var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];
@@ -43,7 +43,7 @@
     if (!source) {
       var host = ''; try { host = new URL(root.document.referrer).hostname; } catch (_) {}
       source = 'direct';
-      var hosts = {'google.com':'google','bing.com':'bing','reddit.com':'reddit','youtube.com':'youtube','youtu.be':'youtube','tiktok.com':'tiktok','instagram.com':'instagram','facebook.com':'facebook','discord.com':'discord'};
+      var hosts = {'google.com':'google','bing.com':'bing','duckduckgo.com':'duckduckgo','reddit.com':'reddit','youtube.com':'youtube','youtu.be':'youtube','tiktok.com':'tiktok','instagram.com':'instagram','facebook.com':'facebook','discord.com':'discord','x.com':'x','t.co':'x','twitter.com':'x','threads.net':'threads','threads.com':'threads','pinterest.com':'pinterest','pin.it':'pinterest','news.ycombinator.com':'hackernews','producthunt.com':'producthunt','itch.io':'itch','itch.zone':'itch','crazygames.com':'crazygames','poki.com':'poki','minireview.io':'minireview','appraven.net':'appraven'};
       if (host && productionHosts.indexOf(host) < 0) {
         source = 'other';
         Object.keys(hosts).some(function (known) { if (host === known || host.endsWith('.'+known)) { source = hosts[known]; return true; } return false; });

@@ -21,7 +21,7 @@ const ENUMS = {
   platform: ['web', 'ios', 'android'], environment: ['production', 'qa'], consent: ['anonymous', 'retention', 'required'],
   mode: ['runner', 'race', 'quick_race', 'grand_prix', 'time_trial', 'tutorial', 'endless', 'unknown'],
   medium: ['organic', 'social', 'email', 'referral', 'cpc', 'other'],
-  source: ['direct', 'google', 'bing', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'email', 'other'],
+  source: ['direct', 'google', 'bing', 'duckduckgo', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'x', 'threads', 'pinterest', 'hackernews', 'producthunt', 'itch', 'crazygames', 'poki', 'minireview', 'appraven', 'email', 'other'],
   placement: ['hero', 'footer', 'menu', 'results', 'shop', 'other'],
   destination: ['play_browser', 'app_store', 'google_play', 'other'],
   reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown', ...RUNTIME_REASONS, ...LOADER_REASONS],
@@ -85,7 +85,13 @@ async function boundedBody(request) {
   return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 }
 
-const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'surface', 'referral_id'];
+function edgeCountry(request, surface) {
+  if (surface !== 'website' && surface !== 'web_app') return null;
+  const raw = String(request.cf?.country || request.headers.get('CF-IPCountry') || '').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(raw) && raw !== 'XX' && raw !== 'T1' ? raw : null;
+}
+
+const EVENT_COLUMNS = ['event_id', 'received_at', 'event', 'session_id', 'install_id', 'consent', 'platform', 'build', 'environment', 'run_id', 'mode', 'source', 'medium', 'campaign', 'placement', 'destination', 'duration_ms', 'distance', 'score', 'fish', 'reason', 'code', 'product', 'surface', 'referral_id', 'country'];
 export async function handleAnalytics(request, env) {
   const origin = request.headers.get('Origin');
   if (origin && !ORIGINS.has(origin)) return response(403);
@@ -110,7 +116,8 @@ export async function handleAnalytics(request, env) {
   if (CRAWLER_UA.test(request.headers.get('User-Agent') || '')) return response(204, origin);
   // Old native clients identify their surface through platform. Old web clients
   // may represent either website or game: leave that history explicitly unknown.
-  const row = { ...body, surface: body.surface ?? (body.platform === 'web' ? null : body.platform), received_at: new Date().toISOString() };
+  const surface = body.surface ?? (body.platform === 'web' ? null : body.platform);
+  const row = { ...body, surface, country: edgeCountry(request, surface), received_at: new Date().toISOString() };
   try {
     const insert = env.ANALYTICS_DB.prepare(`INSERT OR IGNORE INTO analytics_events (${EVENT_COLUMNS.join(',')}) VALUES (${EVENT_COLUMNS.map(() => '?').join(',')})`).bind(...EVENT_COLUMNS.map(k => row[k] ?? null));
     if (['retention', 'required'].includes(body.consent)) {

@@ -34,10 +34,11 @@ class CoverageTests(unittest.TestCase):
             with self.assertRaises(ValueError): c.collect(start,end)
 
     def test_failure_isolated_from_other_sources(self):
-        with patch.object(c,'audience_snapshot',return_value={'platforms':{}}), patch.object(c,'website_traffic_24h',return_value={'marketing_edge_visits':0}),patch.object(c,'website_actions_24h',return_value={'tracked_site_visits':0}),patch.object(c,'website_to_game_24h',return_value={'tokenized_browser_clicks':0}),patch.object(c,'website',side_effect=RuntimeError('HTTP 403')), patch.object(c,'gameplay',return_value={'rows':[]}),patch.object(c,'android',return_value={'rows':[]}),patch.object(c,'android_store',return_value={'files':[]}),patch.object(c,'apple',return_value={'rows':[]}):
+        with patch.object(c,'audience_snapshot',return_value={'platforms':{}}), patch.object(c,'website_traffic_24h',return_value={'marketing_edge_visits':0}),patch.object(c,'website_actions_24h',return_value={'tracked_site_visits':0}),patch.object(c,'website_to_game_24h',return_value={'tokenized_browser_clicks':0}),patch.object(c,'web_acquisition_24h',return_value={'by_page':[],'by_source':[],'by_country':[]}),patch.object(c,'website',side_effect=RuntimeError('HTTP 403')), patch.object(c,'gameplay',return_value={'rows':[]}),patch.object(c,'android',return_value={'rows':[]}),patch.object(c,'android_store',return_value={'files':[]}),patch.object(c,'apple',return_value={'rows':[]}):
             result=c.collect(dt.date(2026,10,25),dt.date(2026,10,26))
         self.assertEqual(result['sources']['website']['status'],'unavailable')
         self.assertEqual(result['sources']['website_to_game_24h']['status'],'accessible')
+        self.assertEqual(result['sources']['web_acquisition_24h']['status'],'accessible')
         self.assertEqual(result['sources']['android_vitals']['status'],'accessible')
 
     def test_stale_google_data_is_not_queried_or_zero_filled(self):
@@ -134,6 +135,7 @@ class CoverageTests(unittest.TestCase):
     def test_website_game_join_requires_order_expiry_same_session_and_non_operator(self):
         end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
         db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
         db.row_factory=sqlite3.Row
         db.execute('''CREATE TABLE analytics_events (
             referral_id TEXT, received_at TEXT, surface TEXT, event TEXT,
@@ -174,6 +176,7 @@ class CoverageTests(unittest.TestCase):
     def test_website_actions_and_game_join_exclude_multiple_operator_ids(self):
         end=dt.datetime(2026,11,9,17,tzinfo=dt.timezone.utc)
         db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
         db.row_factory=sqlite3.Row
         db.execute('''CREATE TABLE analytics_events (
             referral_id TEXT, received_at TEXT, surface TEXT, event TEXT,
@@ -221,6 +224,66 @@ class CoverageTests(unittest.TestCase):
         self.assertNotIn('site_qa_1',str(join_res)+str(act_res))
         self.assertNotIn('site_qa_2',str(join_res)+str(act_res))
         self.assertNotIn('game_qa_2',str(join_res))
+
+    def test_web_acquisition_24h_aggregates_page_source_and_country_excluding_qa(self):
+        with self.assertRaises(ValueError):
+            c.web_acquisition_24h(dt.datetime(2026,12,17,12,0))
+        end=dt.datetime(2026,12,17,18,0,tzinfo=dt.timezone.utc)
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.row_factory=sqlite3.Row
+        db.execute('''CREATE TABLE analytics_events (
+            received_at TEXT, surface TEXT, event TEXT, build TEXT,
+            environment TEXT, install_id TEXT, session_id TEXT,
+            source TEXT, country TEXT)''')
+        def add(received_at,surface,event,build,install_id,session_id,source,country,env='production'):
+            db.execute('INSERT INTO analytics_events VALUES (?,?,?,?,?,?,?,?,?)',
+                (received_at,surface,event,build,env,install_id,session_id,source,country))
+        # Production website + web_app events within 24h window
+        add('2026-12-17T10:00:00.000Z','website','website_visit','homepage-analytics-v1','inst_1','s_1','itch','US')
+        add('2026-12-17T10:01:00.000Z','website','cta_click','homepage-analytics-v1','inst_1','s_1','itch','US')
+        add('2026-12-17T11:00:00.000Z','website','website_visit','leaderboard-v1','inst_2','s_2','x','CA')
+        add('2026-12-17T12:00:00.000Z','website','website_visit','daily-trail-v1','inst_3','s_3',None,None)
+        add('2026-12-17T12:05:00.000Z','web_app','session_start','web-1','inst_4','s_4','crazygames','DE')
+        add('2026-12-17T12:06:00.000Z','web_app','run_start','web-1','inst_4','s_4','crazygames','DE')
+        # Excluded: known operators, native ios, old event (>24h)
+        add('2026-12-17T13:00:00.000Z','website','website_visit','leaderboard-v1','op_site_1','s_op1','reddit','GB')
+        add('2026-12-17T13:05:00.000Z','web_app','session_start','web-1','op_game_1','s_op2','minireview','FR')
+        add('2026-12-17T14:00:00.000Z','ios','app_open','ios-59','inst_ios','s_ios','direct',None)
+        add('2026-12-16T17:59:59.000Z','website','website_visit','homepage-analytics-v1','inst_old','s_old','google','US')
+        def query(_url,_token,payload):
+            rows=[dict(row) for row in db.execute(payload['sql'],payload['params'])]
+            return {'success':True,'result':[{'success':True,'results':rows}]}
+        with tempfile.TemporaryDirectory() as directory:
+            qa=Path(directory)/'identities.json'
+            qa.write_text(json.dumps({
+                'website':'op_site_1',
+                'website_ids':['op_site_1'],
+                'web_app':'op_game_1',
+                'web_app_ids':['op_game_1'],
+            }))
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',side_effect=query):
+                res=c.web_acquisition_24h(end)
+        self.assertTrue(res['known_operator_excluded'])
+        self.assertNotIn('op_site_1',str(res))
+        self.assertNotIn('op_game_1',str(res))
+        self.assertEqual(res['by_page'],[
+            {'build':'homepage-analytics-v1','website_visits':1,'cta_clicks':1,'visit_sessions':1},
+            {'build':'daily-trail-v1','website_visits':1,'cta_clicks':0,'visit_sessions':1},
+            {'build':'leaderboard-v1','website_visits':1,'cta_clicks':0,'visit_sessions':1},
+        ])
+        self.assertEqual({r['source']:r for r in res['by_source']}, {
+            'itch':{'source':'itch','events':2,'sessions':1,'website_visits':1,'cta_clicks':1,'web_app_sessions':0},
+            'x':{'source':'x','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
+            'unknown':{'source':'unknown','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
+            'crazygames':{'source':'crazygames','events':2,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
+        })
+        self.assertEqual({r['country']:r for r in res['by_country']}, {
+            'US':{'country':'US','events':2,'sessions':1,'website_visits':1,'cta_clicks':1,'web_app_sessions':0},
+            'CA':{'country':'CA','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
+            'unknown':{'country':'unknown','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
+            'DE':{'country':'DE','events':2,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
+        })
 
     def test_utf16_and_gzipped_tsv_reports(self):
         self.assertEqual(c.report_rows('Date,Count\n2026-10-25,3\n'.encode('utf-16'))[0]['Count'],'3')

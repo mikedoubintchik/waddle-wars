@@ -35,6 +35,36 @@ test('referrer reduced to known source without path/query',async()=>{
   const h=harness({referrer:'https://www.google.com/search?q=secret'});h.api.setConsent('anonymous');await drain();
   assert.equal(h.sent[0].payload.source,'google');assert.ok(!JSON.stringify(h.sent).includes('secret'));
 });
+test('expanded discovery and game-portal referrers map to fixed allowlisted sources without leaking paths',async()=>{
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
+  const cases=[
+    ['https://itch.io/games/new-and-popular?secret=1','itch'],
+    ['https://www.itch.io/c/123/penguin','itch'],
+    ['https://v6p9d9t4.ssl.hwcdn.net/','other'],
+    ['https://play.itch.zone/game/123','itch'],
+    ['https://www.crazygames.com/game/waddle-wars?q=secret','crazygames'],
+    ['https://poki.com/en/g/penguin','poki'],
+    ['https://minireview.io/arcade/waddle-wars?ref=secret','minireview'],
+    ['https://appraven.net/app/12345','appraven'],
+    ['https://duckduckgo.com/?q=penguin+game','duckduckgo'],
+    ['https://x.com/waddlewars/status/123','x'],
+    ['https://t.co/abc123','x'],
+    ['https://twitter.com/waddlewars','x'],
+    ['https://www.threads.net/@waddlewars','threads'],
+    ['https://threads.com/@waddlewars','threads'],
+    ['https://www.pinterest.com/pin/123','pinterest'],
+    ['https://pin.it/abc123','pinterest'],
+    ['https://news.ycombinator.com/item?id=123','hackernews'],
+    ['https://www.producthunt.com/posts/waddle-wars','producthunt'],
+  ];
+  for (const [referrer,expected] of cases) {
+    const h=harness({referrer,config:{surface:'homepage'}});await drain();
+    const payload=h.sent[0].payload;
+    assert.equal(payload.source,expected,referrer);
+    assert.ok(!JSON.stringify(payload).includes('secret'),referrer);
+    assert.equal(validateEvent(payload),true,referrer);
+  }
+});
 test('transient retries retain event ID, stop after bounded attempts',async()=>{
   const h=harness({fetcher:()=>Promise.reject(new Error('offline'))});h.api.setConsent('anonymous');await drain();
   h.timers.shift()();await drain();h.timers.shift()();await drain();
