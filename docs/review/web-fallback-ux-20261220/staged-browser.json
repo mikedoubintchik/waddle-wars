@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "web-20261220-e876c845743d",
+  "url": "https://play.waddlewars.io/releases/web-20261220-e876c845743d/index.html?sound=off",
+  "accepted": true,
+  "checked_utc": "2026-12-20T20:25:00Z",
+  "desktop_cold": {
+    "viewport": "1440x900",
+    "console_errors": 0,
+    "failed_requests": 0,
+    "clerk_http_200": true,
+    "waddle_asset_cache": {
+      "pending": 0,
+      "hits": 0,
+      "misses": 2,
+      "writes": 2,
+      "failures": 0
+    },
+    "loader_track_visual_verified": true,
+    "mission_plaques_visual_verified": true
+  },
+  "desktop_warm": {
+    "viewport": "1440x900",
+    "console_errors": 0,
+    "waddle_asset_cache": {
+      "pending": 0,
+      "hits": 2,
+      "misses": 0,
+      "writes": 0,
+      "failures": 0
+    }
+  },
+  "phone_viewport": {
+    "viewport": "390x844",
+    "console_errors": 0,
+    "rendered_home": true
+  },
+  "store_badges_http": {
+    "app_store_svg": 200,
+    "google_play_png": 200
+  }
+}

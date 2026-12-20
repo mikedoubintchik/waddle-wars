@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "build_id": "web-20261220-e876c845743d",
+  "source_commit": "c49f176",
+  "promoted_utc": "2026-12-20T20:26:32.404228+00:00",
+  "manifest_sha256": "b87ddd18d23eca9464367e7195e63f6f0c49fc296584693ae1d8ace5c92a6fa5",
+  "root_sha256": "3595838c3c54a93cd989d5f968d93b7dcb59f01ca42cb9cabe860e6f253873a9",
+  "rollback_sha256": "4455029ae8ffb3a64e724a8405036ecc5f5ab458a01f171276ba18dbf6e91079",
+  "pack_bytes": 32163104,
+  "duplicate_vram_pairs": 0,
+  "gallery_delta": {
+    "plan_id": "68284cb0e178ad69ab8d2381ff6fcdd44c28b49af16908e42faa16865d45891a",
+    "pages": 67,
+    "views": 134,
+    "fresh_views": 0,
+    "pending_views": 0
+  },
+  "changes": [
+    "Simplified WebGL 2 / startup fallback overlay UX with browser-specific copyable settings link",
+    "Replaced plain store text buttons with official App Store (SVG) and Google Play (PNG) badges",
+    "Protected 7 additional cropped/9-slice UI textures in Web diet (loader_track, plaque, heart_spent, coral_cta, coral_shelf, ivory_snow_shelf) at full native CTEX resolution"
+  ],
+  "crazygames_loader_track_affected": false,
+  "live_verification": {
+    "http_status": 200,
+    "coop_coep_corp": true,
+    "clerk_http_200": true,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "badge_assets_http_200": true,
+    "waddle_asset_cache_cold": {
+      "pending": 0,
+      "hits": 0,
+      "misses": 2,
+      "writes": 2,
+      "failures": 0
+    },
+    "waddle_asset_cache_warm": {
+      "pending": 0,
+      "hits": 2,
+      "misses": 0,
+      "writes": 0,
+      "failures": 0
+    },
+    "staged_loader_track_verified": true,
+    "staged_mission_plaques_verified": true
+  }
+}

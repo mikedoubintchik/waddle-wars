@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "paths": [
+        "export_presets.cfg"
+      ],
+      "routes": [],
+      "reason": "Simplified WebGL 2 / startup fallback overlay UX with copyable browser settings link and official App Store / Google Play badges; verified by 137 web shell tests and desktop (1440x900) + mobile (390x844) screenshots plus focused clipboard test."
+    }
+  ]
+}
