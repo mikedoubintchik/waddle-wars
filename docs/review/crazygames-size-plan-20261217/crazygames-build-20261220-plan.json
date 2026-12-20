@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "batch_id": "crazygames-portal-20261220",
+  "platform": "web",
+  "recipe": "Rebuild patched CrazyGames <50 MB HTML5 portal ZIP with protected 9-slice UI sheets (hud_reference_surfaces, runner_surfaces, mission_penguin_marker), stripped loader_penguin_expedition_v1.png, and production Clerk guardrails.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/crazygames-portal-20261220"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/crazygames-portal-20261220"
+  ],
+  "fallback": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md"
+  ],
+  "retire": [],
+  "deferred_retirement": [
+    {
+      "root": "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216",
+      "reason": "Retained intact pending Drive archive while rebuilding patched CrazyGames portal ZIP.",
+      "authorization": "/Users/ninja/Fun/waddle-wars/docs/review/crazygames-size-plan-20261217/owner-deferral-20261220.json",
+      "authorization_sha256": "00e8d8b6cb499d59272bd5e619828f641bc86985ea9de4db737904b5820acb4a"
+    }
+  ],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/crazygames-size-plan-20261217/crazygames-20261220-cleanup.json"
+}

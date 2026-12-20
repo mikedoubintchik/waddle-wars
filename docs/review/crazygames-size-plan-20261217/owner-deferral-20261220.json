@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "owner_authorized_retention_deferral",
+  "authorization": "December 20, 2026 owner explicitly approved promoting web-perf-diet-20261220 and rebuilding the patched CrazyGames portal ZIP while keeping build/web-release126-20261216 intact until Drive-archived.",
+  "minimum_reserves_and_all_release_gates_unchanged": true,
+  "batches": {
+    "crazygames-portal-20261220": {
+      "platform": "web",
+      "current": "/Users/ninja/Fun/waddle-wars/build/crazygames-portal-20261220",
+      "roots": [
+        "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216"
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "status": "production_verified",
+  "requested_utc": "2026-12-20T19:10:15.251179+00:00",
+  "commit_sha": "dbd6d0962dce8cdd23c8cc43c57dadb027c433d5",
+  "before": {
+    "version": "c2959ac8-b2e3-4809-9938-7e45b3613b99",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "bundle_sha256": "338048bc60301ee8ec18999050ea1fc6a1a60c240d4aa167a01a8f6c99a7160f",
+  "sources": {
+    "web-host/src/worker.js": "a3850d096565b3cb5237759a17d4795f4813d6b65a6d4e8d61afe227611921b4",
+    "web-host/src/ses.js": "535b922e3aa962baa1a0970a01468572ea5eecad06a05b22e994e576531e12ef",
+    "web-host/src/feedback.js": "ebdf03ff41b49f41f44823e6c7957b5b3b406bb864a053777b758b3b3852ba30",
+    "web-host/src/analytics.js": "c4bb8ae96bee4eba2b6f26b72c750b5b08e8f36cab24a5002803050ee9c9101a",
+    "web-host/src/newsletter.js": "ca6297537bd09b2c59506d7de761b2cd51c86d821fcd34cfb9d241f79222d7f2",
+    "web-host/src/newsletter_drip.js": "aeb6576a1779eeb6f1901eb8f413bab17acd15c6b48a1cfa2d02b946f5e92371",
+    "web-host/src/worker.test.mjs": "bddfa689c7033009858b073005c122e06b9103f2bd743eae4b62e2a022d71267",
+    "web-host/src/telemetry.test.mjs": "e39daca62ad73cde14ed1d010e73ac87f36aae345b2cf1c85983a358d180ef18",
+    "web-host/src/newsletter.test.mjs": "efd0d2f4833fb649b56e658808151e3d0a76689b91bf611e9efd4108e01b4cb4",
+    "web-host/src/newsletter_drip.test.mjs": "a8767a02698f59b18d7e7e0a44d74c775204b3c5ec55cd8a33e46dbbfbf8b4bd"
+  },
+  "local_validation": {
+    "worker_tests_passed": 83,
+    "failed": 0,
+    "skipped": 0,
+    "dry_run": true,
+    "bundle_syntax": true
+  },
+  "after": {
+    "version": "53a1647b-399a-4260-8442-4ac642a5db91",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "r2_uploads": {
+    "analytics.js": {
+      "sha256": "f53b00af7a201d169884d18d4dc960b90fbf90260d8d898ec0a9cac35dcd0980",
+      "content_type": "text/javascript; charset=utf-8"
+    }
+  },
+  "public_checks": {
+    "health": {
+      "url": "https://play.waddlewars.io/api/health",
+      "status": 200,
+      "passed": true
+    },
+    "analytics_js": {
+      "url": "https://waddlewars.io/analytics.js",
+      "status": 200,
+      "passed": true
+    },
+    "telemetry_loader_stage_qa": {
+      "url": "https://waddlewars.io/api/telemetry",
+      "status": 204,
+      "passed": true
+    },
+    "telemetry_rejects_bad_stage": {
+      "url": "https://waddlewars.io/api/telemetry",
+      "status": 400,
+      "passed": true
+    }
+  },
+  "checked_utc": "2026-12-20T19:10:51.102291+00:00"
+}

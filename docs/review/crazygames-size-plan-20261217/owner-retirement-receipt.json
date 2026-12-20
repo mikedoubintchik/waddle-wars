@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "retired_path": "/Users/ninja/Fun/waddle-wars/build/crazygames-portal-20261217",
+  "authorization": "Owner explicit request in chat at 2026-12-20T13:45:02-05:00 ('retire the 72 MB Dec 17 CrazyGames working build folder').",
+  "retired_utc": "2026-12-20T18:46:00Z",
+  "preserved_zip": "/Users/ninja/Fun/waddle-wars/docs/review/crazygames-size-plan-20261217/waddle-wars-crazygames-html5.zip",
+  "preserved_zip_bytes": 43190104,
+  "preserved_zip_sha256": "41e305ef107f8f87378226fb39f54aa6cd0abe5d8afb5dc7d5d25a91abb88b05",
+  "preserved_logs": [
+    "import.log",
+    "export.log",
+    "serial-import.json"
+  ],
+  "fallback_preserved": "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216"
+}

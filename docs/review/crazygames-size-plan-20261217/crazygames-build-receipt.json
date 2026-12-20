@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "build_id": "crazygames-20261220-192856",
+  "created_utc": "2026-12-20T19:29:49.090947+00:00",
+  "zip_path": "/Users/ninja/Fun/waddle-wars/docs/review/crazygames-size-plan-20261217/waddle-wars-crazygames-html5.zip",
+  "zip_sha256": "df055d5a487f4fdd80e138b03fdd16bcfaf03da1c421273326674c7b33816922",
+  "zip_bytes": 42629418,
+  "zip_file_count": 23,
+  "zip_files": [
+    "apple-touch-icon.png",
+    "favicon-16.png",
+    "favicon-32.png",
+    "favicon-48.png",
+    "favicon.ico",
+    "icon-192.png",
+    "icon-512.png",
+    "icon-maskable-512.png",
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm",
+    "loader-basecamp-v3.webp",
+    "loader-card-v3.webp",
+    "loader-courier-v3.webp",
+    "loader-logo-v3.webp",
+    "loader-track-v3.webp",
+    "manifest.webmanifest"
+  ],
+  "import_stats": {
+    "lossy_webp_rewritten": 182,
+    "resized_768_runner": 12,
+    "resized_960_backdrops": 40,
+    "normal_orm_512": 7,
+    "atlas_full_res_kept": 69
+  },
+  "startup_art_excluded": [
+    "assets/art/ui/menu/launch_screen_portrait_v1.png",
+    "assets/icons/waddle_wars_app_icon_v4.png",
+    "assets/icons/waddle_wars_app_icon_v2.png",
+    "assets/icons/waddle_wars_app_icon_v3.png"
+  ],
+  "portal_extra_exclusions": [
+    "assets/art/ui/loader_penguin_expedition_v1.png",
+    "assets/art/ui/title_expedition_landscape_v1.png",
+    "assets/art/ui/title_expedition_portrait_v1.png",
+    "assets/art/ui/menu/feedback_penguin_v1.png",
+    "assets/art/ui/runner/daily_trail_title_v2.png",
+    "assets/art/ui/waddle_wars_wordmark_v2.png",
+    "assets/art/ui/waddle_wars_wordmark_v3.png",
+    "assets/art/ui/waddle_wars_wordmark_v4.png"
+  ],
+  "export_phases": [
+    {
+      "phase": "import",
+      "code": 0,
+      "seconds": 40.72,
+      "log_sha256": "cf6808e46eb0be0b8bddddaf7e1272d2386ecb8bf168027827dd742a980b2bc8",
+      "ok": true
+    },
+    {
+      "phase": "export",
+      "code": 0,
+      "seconds": 4.97,
+      "log_sha256": "25325502e4667e5a653a94912a178304f9290e0cdf30b838cf7c5e4c1372e5d7",
+      "ok": true
+    }
+  ],
+  "release_scope": {
+    "scope_sha256": "a058ae69aa67eb69df8679adadac89d1c114828590dd32b059035574a8a0fa80",
+    "excluded_originals": 127,
+    "package_entries_checked": 846,
+    "excluded_original_or_import_leaks": [],
+    "pass": true
+  },
+  "pack_memory": {
+    "input_sha256": "68586d6daafc93c6e697b3fb258976874aa7459b8931165ebb1dc3c9614cc42c",
+    "output_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "operation": "PCK ArrayBuffer ownership transferred to MEMFS; all other files still copied"
+  },
+  "startup_loader": {
+    "input_sha256": "067698a3eb99a2faf43a84135afa45b64bf0b208b586ac356d260959afacff37",
+    "output_sha256": "791811d2a52ef3983dddb68c368a18152836c632962d7507eb71aec52f6f4878",
+    "operation": "Recover interrupted WebAssembly transfers and propagate terminal startup rejections"
+  },
+  "duplicate_vram_pairs": 0,
+  "sizes": {
+    "pck_raw_bytes": 32774300,
+    "pck_gzip6_bytes": 30421459,
+    "wasm_raw_bytes": 39513091,
+    "wasm_gzip6_bytes": 10114183,
+    "other_shell_gzip6_bytes": 2091660,
+    "total_initial_raw_bytes": 74646378,
+    "total_initial_gzip6_bytes": 42627302,
+    "total_initial_gzip6_mb": 42.63,
+    "crazygames_limit_mb": 50.0,
+    "headroom_mb": 7.37
+  },
+  "top_15_entries": [
+    {
+      "rank": 1,
+      "short_name": "runner_penguin_v1.glb",
+      "path": ".godot/imported/runner_penguin_v1.glb-f13b7f817516fdcfbc50760fa75e24b3.scn",
+      "category": "scene_character_3d",
+      "raw_bytes": 2559781,
+      "gzip6_bytes": 2533854,
+      "dims": "",
+      "ctex_format": ""
+    },
+    {
+      "rank": 2,
+      "short_name": "wardrobe_outfits_v1.json",
+      "path": "data/art/fragments/wardrobe_outfits_v1.json",
+      "category": "data_json",
+      "raw_bytes": 582601,
+      "gzip6_bytes": 52676,
+      "dims": "",
+      "ctex_format": ""
+    },
+    {
+      "rank": 3,
+      "short_name": "achievement_icons_v3.webp",
+      "path": ".godot/imported/achievement_icons_v3.webp-02d5b79c7be26d78c7e962fe2e2fcf00.ctex",
+      "category": "ctex_ui_runner_hud",
+      "raw_bytes": 568300,
+      "gzip6_bytes": 567635,
+      "dims": "1254x1254",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 4,
+      "short_name": "loader_logo_v3.webp",
+      "path": ".godot/imported/loader_logo_v3.webp-ea5a1cead875bd93808750d0761d3081.ctex",
+      "category": "ctex_other",
+      "raw_bytes": 544648,
+      "gzip6_bytes": 543960,
+      "dims": "1672x941",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 5,
+      "short_name": "feedback_title_v3.webp",
+      "path": ".godot/imported/feedback_title_v3.webp-8b77b43eceb7764046dcc613e1c7b503.ctex",
+      "category": "ctex_other",
+      "raw_bytes": 524332,
+      "gzip6_bytes": 522977,
+      "dims": "2172x724",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 6,
+      "short_name": "avalanche_front_v2.webp",
+      "path": ".godot/imported/avalanche_front_v2.webp-39c4fa308dba36278410ecb0505c6ea2.ctex",
+      "category": "ctex_runner_biomes_env",
+      "raw_bytes": 519874,
+      "gzip6_bytes": 518557,
+      "dims": "2172x724",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 7,
+      "short_name": "wardrobe_sprite_atlas_v1.png",
+      "path": ".godot/imported/wardrobe_sprite_atlas_v1.png-15b44331b2210d1d06408c9db1336a24.ctex",
+      "category": "ctex_wardrobe",
+      "raw_bytes": 498880,
+      "gzip6_bytes": 498273,
+      "dims": "1448x1086",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 8,
+      "short_name": "music_race.ogg",
+      "path": ".godot/imported/music_race.ogg-d2c571ee692527ddcd06eb332deafdd9.oggvorbisstr",
+      "category": "audio_music_ogg",
+      "raw_bytes": 496110,
+      "gzip6_bytes": 465917,
+      "dims": "",
+      "ctex_format": ""
+    },
+    {
+      "rank": 9,
+      "short_name": "loader_courier_v3.webp",
+      "path": ".godot/imported/loader_courier_v3.webp-a74875910b616bbf093f8325e86d534e.ctex",
+      "category": "ctex_other",
+      "raw_bytes": 470104,
+      "gzip6_bytes": 468586,
+      "dims": "1536x1024",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 10,
+      "short_name": "basecamp_home_icons_complete_v1.webp",
+      "path": ".godot/imported/basecamp_home_icons_complete_v1.webp-08193e1f437158d6bdfd62b84125191e.ctex",
+      "category": "ctex_ui_menu_or_shell",
+      "raw_bytes": 469066,
+      "gzip6_bytes": 468459,
+      "dims": "1254x1254",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 11,
+      "short_name": "ui_import_profile.json",
+      "path": "data/web/ui_import_profile.json",
+      "category": "data_json",
+      "raw_bytes": 455160,
+      "gzip6_bytes": 111234,
+      "dims": "",
+      "ctex_format": ""
+    },
+    {
+      "rank": 12,
+      "short_name": "runner_complete_wordmark_v2.webp",
+      "path": ".godot/imported/runner_complete_wordmark_v2.webp-781c0da56d91f6db9698057a18d896af.ctex",
+      "category": "ctex_other",
+      "raw_bytes": 445730,
+      "gzip6_bytes": 443639,
+      "dims": "1774x887",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 13,
+      "short_name": "settings_account_reference_atlas_v2.webp",
+      "path": ".godot/imported/settings_account_reference_atlas_v2.webp-b7fef6ccfd904a561badc2a3b5a2717b.ctex",
+      "category": "ctex_ui_menu_or_shell",
+      "raw_bytes": 445636,
+      "gzip6_bytes": 444980,
+      "dims": "1254x1254",
+      "ctex_format": "WEBP/VP8X"
+    },
+    {
+      "rank": 14,
+      "short_name": "music_aurora.ogg",
+      "path": ".godot/imported/music_aurora.ogg-01cc14052b2a67e34ad61b776f989008.oggvorbisstr",
+      "category": "audio_music_ogg",
+      "raw_bytes": 440510,
+      "gzip6_bytes": 423338,
+      "dims": "",
+      "ctex_format": ""
+    },
+    {
+      "rank": 15,
+      "short_name": "mission_plaque_v3.webp",
+      "path": ".godot/imported/mission_plaque_v3.webp-35f52762a6ee6c8b2d7b8233dc5c506b.ctex",
+      "category": "ctex_other",
+      "raw_bytes": 431968,
+      "gzip6_bytes": 431109,
+      "dims": "2060x763",
+      "ctex_format": "WEBP/VP8X"
+    }
+  ]
+}

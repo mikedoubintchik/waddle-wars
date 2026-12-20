@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch_id": "web-perf-diet-20261220-stage",
+  "platform": "web",
+  "recipe": "Stage verified slim <50 MB Web candidate build/web-perf-diet-20261220 (web-20261220-79f90bde9aeb) to R2 preview while retaining web-release126-20261216 as gallery base/fallback.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "fallback": [
+    "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216"
+  ],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md"
+  ],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/web-perf-diet-20261220/web-stage-cleanup.json",
+  "sealed_utc": "2026-12-20T19:11:00.082596+00:00"
+}

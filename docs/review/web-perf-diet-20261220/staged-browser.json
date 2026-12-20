@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "build_id": "web-20261220-79f90bde9aeb",
+  "version": "1.2.6",
+  "accepted": true,
+  "staged_url": "https://play.waddlewars.io/releases/web-20261220-79f90bde9aeb/index.html?sound=off&qa=1",
+  "expected_root_sha256": "33d4a2ef9a772440ecc5f8aaa23ee862d8e7018ca2af55e441087bd35cb131e8",
+  "verified_utc": "2026-12-20T19:26:00+00:00",
+  "browser": "Google Chrome Beta via chrome-devtools MCP (isolatedContext=ww-stage-diet, closed after verification)",
+  "checks": {
+    "desktop_1440x900_cold": {
+      "canvas_backing": [2880, 1800],
+      "http_failures": 0,
+      "console_errors": 0,
+      "index_pck_transfer_bytes": 31536300,
+      "index_wasm_transfer_bytes": 9492760,
+      "clerk_script_200": true,
+      "clerk_env_client_200": true,
+      "auth_ready": true,
+      "auth_error": "",
+      "asset_cache": {
+        "pending": 0,
+        "hits": 0,
+        "misses": 2,
+        "writes": 2,
+        "failures": 0,
+        "maxCacheQueuedBytes": 1947384
+      }
+    },
+    "desktop_1440x900_warm_reload": {
+      "console_errors": 0,
+      "asset_cache": {
+        "pending": 0,
+        "hits": 2,
+        "misses": 0,
+        "writes": 0,
+        "failures": 0,
+        "maxCacheQueuedBytes": 0
+      }
+    },
+    "phone_390x844_touch_reload": {
+      "canvas_backing": [760, 1645],
+      "max_touch_points": 1,
+      "console_errors": 0,
+      "auth_ready": true,
+      "auth_error": "",
+      "asset_cache": {
+        "pending": 0,
+        "hits": 2,
+        "misses": 0,
+        "writes": 0,
+        "failures": 0,
+        "maxCacheQueuedBytes": 0
+      }
+    }
+  }
+}

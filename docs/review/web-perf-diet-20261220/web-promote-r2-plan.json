@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "batch_id": "web-perf-diet-20261220-promote-r2",
+  "platform": "web",
+  "recipe": "Promote verified slim <50 MB Web build (web-20261220-79f90bde9aeb) to play.waddlewars.io root with full 64-char expected root sha256 while keeping web-release126-20261216 intact as rollback fallback.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "fallback": [
+    "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216"
+  ],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [
+    "/Users/ninja/Fun/waddle-wars/docs/ACTIVE_STATE.md"
+  ],
+  "retire": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/web-perf-diet-20261220/web-promote-r2-cleanup.json"
+}

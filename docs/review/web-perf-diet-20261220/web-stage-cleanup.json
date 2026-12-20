@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "batch_id": "web-perf-diet-20261220-stage",
+  "status": "cleanup_complete",
+  "plan_identity": "20ad1696f782a083c20a3251e3b0c07f0695d6b77a9daa045fc5bb6ab66f7128",
+  "operations": [],
+  "available_bytes_before": 14575009792,
+  "utc": "2026-12-20T19:24:06.854400+00:00",
+  "retired_roots": [],
+  "logical_removed_bytes": 0,
+  "available_bytes_after": 14576099328,
+  "actual_available_change_bytes": 1089536,
+  "measurement_note": "Filesystem availability delta; concurrent unrelated work may affect it.",
+  "recipe": "Stage verified slim <50 MB Web candidate build/web-perf-diet-20261220 (web-20261220-79f90bde9aeb) to R2 preview while retaining web-release126-20261216 as gallery base/fallback.",
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220"
+  ],
+  "fallback": [
+    "/Users/ninja/Fun/waddle-wars/build/web-release126-20261216"
+  ],
+  "deferred_retirement": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1"
+}

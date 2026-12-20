@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "production_browser_verified",
+  "version": "1.2.6",
+  "build_id": "web-20261220-79f90bde9aeb",
+  "git_commit": "dbd6d0962dce8cdd23c8cc43c57dadb027c433d5",
+  "source_fingerprint": "c7b75eb2e6a97cb9007db2115d288f1e617dafa8c1a7baa78573ae83f1419122",
+  "manifest_sha256": "93f360416fcf5bb858728ae0370eb5ad4b09b32aaba23f096dccaded1035d5b0",
+  "root_sha256": "4455029ae8ffb3a64e724a8405036ecc5f5ab458a01f171276ba18dbf6e91079",
+  "rollback_sha256": "33d4a2ef9a772440ecc5f8aaa23ee862d8e7018ca2af55e441087bd35cb131e8",
+  "previous_public_build": "web-20261216-f9f81748978a",
+  "worker_version_id": "53a1647b-399a-4260-8442-4ac642a5db91",
+  "worker_receipt": "docs/review/web-perf-diet-20261220/worker-production-receipt.json",
+  "staged_browser": "docs/review/web-perf-diet-20261220/staged-browser.json",
+  "live_url": "https://play.waddlewars.io/?sound=off&qa=1",
+  "promoted_utc": "2026-12-20T19:28:00.184617+00:00",
+  "live_checks": {
+    "http_status": 200,
+    "coop_header": "same-origin",
+    "coep_header": "require-corp",
+    "corp_header": "cross-origin",
+    "root_sha256_verified": true,
+    "cold_desktop_isolated": {
+      "build_meta": "web-20261220-79f90bde9aeb",
+      "base_href": "/releases/web-20261220-79f90bde9aeb/",
+      "has_loader_stage": true,
+      "has_mark_app_open": true,
+      "boot_layer_cleared": true,
+      "clerk_script_200": true,
+      "clerk_env_client_200": true,
+      "auth_ready": true,
+      "auth_error": "",
+      "console_errors": 0,
+      "http_failures": 0,
+      "asset_cache": {
+        "pending": 0,
+        "hits": 0,
+        "misses": 2,
+        "writes": 2,
+        "failures": 0,
+        "maxCacheQueuedBytes": 1966080
+      }
+    },
+    "warm_reload_isolated": {
+      "boot_layer_cleared": true,
+      "auth_ready": true,
+      "auth_error": "",
+      "console_errors": 0,
+      "asset_cache": {
+        "pending": 0,
+        "hits": 2,
+        "misses": 0,
+        "writes": 0,
+        "failures": 0,
+        "maxCacheQueuedBytes": 0
+      }
+    }
+  },
+  "gallery": {
+    "pages": 67,
+    "accepted_views": 134,
+    "fresh_views": 0,
+    "pending_views": 0
+  }
+}

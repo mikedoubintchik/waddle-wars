@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "batch_id": "web-perf-diet-worker-20261220",
+  "platform": "web-worker",
+  "recipe": "Deploy waddle-wars-web Worker with loader_stage telemetry support via bindings_inherit=strict chaining from c2959ac8-b2e3-4809-9938-7e45b3613b99, upload updated web/analytics.js to R2, and verify live probes.",
+  "source_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "managed_roots": [
+    "/Users/ninja/Fun/waddle-wars/build"
+  ],
+  "current": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "owned_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/web-worker"
+  ],
+  "fallback": [],
+  "warm_cache": "/Users/ninja/Fun/waddle-wars/.godot",
+  "shared_restore": "/Users/ninja/Fun/waddle-wars/qa_shots/q4-preservation-20261019-r1/validated-new-subtrees/studio-q4-20261019-r1",
+  "protected": [],
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars/web-host"
+  ],
+  "live_reference_files": [],
+  "retire": [],
+  "deferred_retirement": [],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/web-perf-diet-20261220/worker-build-cleanup.json",
+  "sealed_utc": "2026-12-20T19:10:07.827173+00:00"
+}

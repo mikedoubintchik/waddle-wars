@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "paths": [
+        "data/art/release_scope.json"
+      ],
+      "routes": [],
+      "reason": "Release exclusion manifest updated for current runtime scripts; verified by release_scope preflight and pack audit."
+    },
+    {
+      "paths": [
+        "export_presets.cfg"
+      ],
+      "routes": [],
+      "reason": "Progress-aware 10s/25s stall watchdog, loader stage hooks, and deferred production Clerk cutover in html/head_include; verified by 129 web shell tests and desktop/phone screenshots."
+    },
+    {
+      "paths": [
+        "native/android/WaddlePlatform/src/main/java/com/blubberandbyte/waddlewars/platform/WaddlePlatform.kt"
+      ],
+      "routes": [],
+      "reason": "Native Android platform plugin outside Web runtime."
+    },
+    {
+      "paths": [
+        "scripts/network/crazygames_bridge.gd",
+        "scripts/network/crazygames_bridge.gd.uid"
+      ],
+      "routes": [],
+      "reason": "Portal-only CrazyGames SDK bridge gated behind is_portal_build() (false on standard play.waddlewars.io Web builds)."
+    },
+    {
+      "paths": [
+        "scripts/network/leaderboard_client.gd",
+        "scripts/network/share_manager.gd",
+        "scripts/runner/runner_game.gd"
+      ],
+      "routes": [],
+      "reason": "Playable challenge deep-link query handling and portal guards; no change to authored scene layouts or visual assets."
+    },
+    {
+      "paths": [
+        "scripts/ui/credits_menu.gd",
+        "scripts/ui/credits_premium.gd",
+        "scripts/ui/feedback_form.gd",
+        "scripts/ui/main_menu_premium.gd",
+        "scripts/ui/newsletter_signup.gd",
+        "scripts/ui/settings_premium.gd",
+        "scripts/ui/title.gd"
+      ],
+      "routes": [],
+      "reason": "Portal-mode visibility guards (is_portal_build() == false on standard Web) plus verified side-by-side desktop and mobile home screenshots."
+    },
+    {
+      "paths": [
+        "scripts/utilities/boot_warmup.gd",
+        "scripts/utilities/game_config.gd",
+        "scripts/utilities/newsletter_prompt_policy.gd",
+        "scripts/utilities/telemetry.gd"
+      ],
+      "routes": [],
+      "reason": "Web boot skips unused legacy title assets while advancing progress steps, adds PORTAL_BUILD flag (default false), and emits loader_engine_start/app_open telemetry."
+    },
+    {
+      "paths": [
+        "web/72cb1959739a9b82ff67d9ba93090f96.txt",
+        "web/analytics.js",
+        "web/asset_cache.js",
+        "web/browser-penguin-runner.html",
+        "web/daily-trail.html",
+        "web/leaderboard.html",
+        "web/oauth-home.html",
+        "web/oauth-privacy.html",
+        "web/offline-no-ads-runner.html",
+        "web/sitemap.xml",
+        "web/trailer-poster-v3.webp"
+      ],
+      "routes": [],
+      "reason": "Static website pages, SEO assets, IndexNow verification key, edge-compressed WASM caching, and loader_stage analytics bridge outside Godot scene rendering."
+    }
+  ]
+}
