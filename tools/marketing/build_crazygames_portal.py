@@ -69,6 +69,12 @@ ATLAS_PROTECTED_SUBSTRINGS = (
     "hud_reference_surfaces",
     "runner_surfaces",
     "mission_penguin_marker",
+    "loader_track",
+    "plaque",
+    "heart_spent",
+    "coral_cta",
+    "coral_shelf",
+    "ivory_snow_shelf",
 )
 
 
@@ -233,33 +239,26 @@ def rewrite_crazygames_index(html: str, build_id: str) -> str:
 
     # Strip App Store / Google Play links from #ww-loader-fallback for CrazyGames compliance
     out = out.replace(
-        "try enabling it, switching browsers, or playing our free mobile app.",
-        "try enabling it or switching to a WebGL 2 compatible browser.",
-    )
-    out = out.replace(
-        "Try another browser or play our free mobile app.",
+        "Try another browser or play on mobile.",
         "Try another supported browser.",
     )
     out = out.replace(
-        "Try an updated version of Chrome, Safari, or Firefox, or play our free mobile app.",
-        "Try an updated version of Chrome, Safari, or Firefox.",
-    )
-    out = out.replace(
-        "Check your connection and try again, or play our free mobile app.",
-        "Check your connection and try again.",
+        "Try an updated Chrome, Safari, or Firefox, or play on mobile.",
+        "Try an updated Chrome, Safari, or Firefox.",
     )
 
     store_block_pattern = re.compile(
-        r"var apple = storeLink\(.*?if \(copy\.retryFirst\) \{.*?\} else \{.*?\}",
+        r"// WW_STORE_ACTIONS_START.*?// WW_STORE_ACTIONS_END",
         re.DOTALL,
     )
-    out, store_count = store_block_pattern.subn("actions.appendChild(retry);", out, count=1)
+    portal_actions = (
+        "retry.className = 'ww-fallback-btn ww-fallback-primary';\n"
+        "    actions.appendChild(retry);\n"
+        "    footer.appendChild(details);"
+    )
+    out, store_count = store_block_pattern.subn(portal_actions, out, count=1)
     if store_count != 1:
         raise ValueError("Could not strip App Store / Google Play buttons from #ww-loader-fallback")
-    out = out.replace(
-        "copy.retryFirst ? 'ww-fallback-primary' : 'ww-fallback-secondary'",
-        "'ww-fallback-primary'",
-    )
 
     # Remove external play.waddlewars.io og/twitter meta references
     out = out.replace("https://play.waddlewars.io/share.png", "icon-512.png")

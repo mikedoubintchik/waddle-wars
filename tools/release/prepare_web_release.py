@@ -21,7 +21,8 @@ import native_release as release_channels
 ROOT = Path(__file__).resolve().parents[2]
 SINGLE_OBJECT_PACK_LIMIT = 100 * 1024 * 1024
 WEB_STATIC_PATTERNS = ('share.png', 'manifest.webmanifest', 'icon-*.png', 'favicon*',
-                       'apple-touch-icon.png', 'loader-*-v3.webp')
+                       'apple-touch-icon.png', 'loader-*-v3.webp',
+                       'app-store-badge-a26fc5b3.svg', 'google-play-badge.png')
 def module(name, path):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 

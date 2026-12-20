@@ -53,6 +53,12 @@ ATLAS_PROTECTED_SUBSTRINGS = (
     "hud_reference_surfaces",
     "runner_surfaces",
     "mission_penguin_marker",
+    "loader_track",
+    "plaque",
+    "heart_spent",
+    "coral_cta",
+    "coral_shelf",
+    "ivory_snow_shelf",
 )
 
 

@@ -675,7 +675,7 @@ function testForwardOnlyDownloadBar(scripts) {
     ready.window.__wwBootReady === null);
 }
 
-function testLoaderFallback(scripts) {
+async function testLoaderFallback(scripts) {
   const script = scriptContaining(scripts, '// Friendly recovery overlay for fatal startup notices.');
   function fallbackWorld(profile = DEVICES.find(device => device.name === 'iphone_14_pro')) {
     const world = makeWorld(profile);
@@ -709,11 +709,15 @@ function testLoaderFallback(scripts) {
   run(script, idle.world);
   check('loader_fallback_hidden_until_notice_shown', idle.world.document.getElementById('ww-loader-fallback') === null);
 
-  // WebGL2 on desktop Chrome: shows tip + store links BEFORE Retry
+  // WebGL2 on desktop Chrome: shows compact tip + copy button + side-by-side store links + footer retry/details
   const webglChrome = fallbackWorld({
     css: [1440, 900], dpr: 2, touch: false,
     ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36',
   });
+  let copiedText = '';
+  webglChrome.world.window.navigator.clipboard = {
+    writeText: (val) => { copiedText = val; return Promise.resolve(); },
+  };
   run(script, webglChrome.world);
   const webglMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\nWebGL2 - Check web browser configuration and hardware support';
   webglChrome.notice.textContent = webglMsg;
@@ -721,24 +725,88 @@ function testLoaderFallback(scripts) {
   webglChrome.observers[0].cb();
   const webglLayer = webglChrome.world.document.getElementById('ww-loader-fallback');
   const webglActions = webglChrome.world.document.getElementById('ww-fallback-actions');
-  const webglLinks = webglChrome.findAll(webglActions, n => n.tagName === 'A');
+  const webglStores = webglChrome.world.document.getElementById('ww-fallback-stores');
+  const webglFooter = webglChrome.world.document.getElementById('ww-fallback-footer');
+  const webglLinks = webglChrome.findAll(webglStores, n => n.tagName === 'A');
+  const copyBtn = webglChrome.world.document.getElementById('ww-fallback-copy');
   check('loader_fallback_webgl2_chrome_renders_tip_and_store_first',
     !!webglLayer &&
     webglLayer.attributes.role === 'alertdialog' &&
-    webglChrome.world.document.getElementById('ww-fallback-title')?.textContent === 'This browser can’t run 3D graphics' &&
-    webglChrome.world.document.getElementById('ww-fallback-body')?.textContent.includes('unsupported here—try enabling it') &&
+    webglChrome.world.document.getElementById('ww-fallback-title')?.textContent === 'Turn on 3D graphics to play' &&
+    webglChrome.world.document.getElementById('ww-fallback-body')?.textContent === 'Waddle Wars needs WebGL 2 graphics acceleration.' &&
     !!webglChrome.world.document.getElementById('ww-fallback-tip') &&
-    webglActions.children.length === 3 &&
-    webglActions.children[0].getAttribute('data-analytics-destination') === 'app_store' &&
-    webglActions.children[0].href.includes('id6818416048') &&
-    webglActions.children[1].getAttribute('data-analytics-destination') === 'google_play' &&
-    webglActions.children[1].href.includes('com.blubberandbyte.waddlewars') &&
-    webglActions.children[2].id === 'ww-fallback-retry' &&
+    webglChrome.world.document.getElementById('ww-fallback-tip-label')?.textContent === 'Fix in Chrome' &&
+    webglChrome.world.document.getElementById('ww-fallback-settings-url')?.textContent === 'chrome://settings/system' &&
+    copyBtn?.textContent === 'Copy link' &&
+    webglActions.children.length === 2 &&
+    webglActions.children[0].id === 'ww-fallback-divider' &&
+    webglActions.children[1].id === 'ww-fallback-stores' &&
+    webglStores.children.length === 2 &&
+    webglStores.children[0].getAttribute('data-analytics-destination') === 'app_store' &&
+    webglStores.children[0].className.includes('ww-store-badge-link') &&
+    webglStores.children[0].getAttribute('aria-label') === 'Download Waddle Wars on the App Store' &&
+    webglStores.children[0].children[0]?.tagName === 'IMG' &&
+    webglStores.children[0].children[0]?.src === 'app-store-badge-a26fc5b3.svg' &&
+    webglStores.children[0].children[0]?.alt === 'Download on the App Store' &&
+    webglStores.children[0].href.includes('id6818416048') &&
+    webglStores.children[1].getAttribute('data-analytics-destination') === 'google_play' &&
+    webglStores.children[1].className.includes('ww-store-badge-link') &&
+    webglStores.children[1].getAttribute('aria-label') === 'Get Waddle Wars on Google Play' &&
+    webglStores.children[1].children[0]?.tagName === 'IMG' &&
+    webglStores.children[1].children[0]?.src === 'google-play-badge.png' &&
+    webglStores.children[1].children[0]?.alt === 'Get it on Google Play' &&
+    webglStores.children[1].href.includes('com.blubberandbyte.waddlewars') &&
     webglLinks.every(a => a.getAttribute('data-analytics-placement') === 'other') &&
+    webglFooter.children.length === 3 &&
+    webglFooter.children[0].id === 'ww-fallback-retry' &&
+    webglFooter.children[2].id === 'ww-fallback-details' &&
     webglChrome.observers[0].disconnected &&
     webglChrome.timers.size === 0);
+  copyBtn.listeners.click[0]({ stopPropagation() {} });
+  await new Promise(resolve => setImmediate(resolve));
+  check('loader_fallback_webgl2_copy_button_copies_url',
+    copiedText === 'chrome://settings/system' &&
+    copyBtn.textContent === 'Copied!' &&
+    copyBtn.className === 'ww-copied' &&
+    copyBtn.getAttribute('aria-label') === 'Copied! Paste into a new tab address bar');
 
-  // WebAssembly disabled: renders WASM explanation and store links first
+  // Browser-specific WebGL2 settings URLs (Edge, Brave, Opera, Firefox, Safari, Mobile)
+  for (const [label, ua, expectedUrl, expectedLabel, expectTip, expectBtn] of [
+    ['edge', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0', 'edge://settings/system', 'Fix in Edge', true, true],
+    ['brave', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36 Brave', 'brave://settings/system', 'Fix in Brave', true, true],
+    ['opera', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36 OPR/114.0.0.0', 'opera://settings/system', 'Fix in Opera', true, true],
+    ['firefox', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:135.0) Gecko/20100101 Firefox/135.0', 'about:preferences#general', 'Fix in Firefox', true, true],
+    ['safari_desktop', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15', null, 'Fix in Safari', true, false],
+    ['safari_mobile', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', null, null, false, false],
+    ['android_chrome', 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', null, null, false, false],
+  ]) {
+    const isMobile = label.includes('mobile') || label.includes('android');
+    const bw = fallbackWorld({ css: isMobile ? [390, 844] : [1440, 900], dpr: 2, touch: isMobile, ua });
+    run(script, bw.world);
+    bw.notice.textContent = webglMsg;
+    bw.notice.style.display = 'block';
+    bw.observers[0].cb();
+    const titleEl = bw.world.document.getElementById('ww-fallback-title');
+    const tipEl = bw.world.document.getElementById('ww-fallback-tip');
+    const tipLabelEl = bw.world.document.getElementById('ww-fallback-tip-label');
+    const urlEl = bw.world.document.getElementById('ww-fallback-settings-url');
+    const btnEl = bw.world.document.getElementById('ww-fallback-copy');
+    const storesEl = bw.world.document.getElementById('ww-fallback-stores');
+    const hasBadgeLinks = storesEl?.children.length === 2 &&
+      storesEl.children[0].className.includes('ww-store-badge-link') &&
+      storesEl.children[1].className.includes('ww-store-badge-link');
+    const expectedTitle = expectedUrl ? 'Turn on 3D graphics to play' : 'This browser can’t run 3D graphics';
+    check(`loader_fallback_webgl2_${label}`,
+      titleEl?.textContent === expectedTitle &&
+      Boolean(tipEl) === expectTip &&
+      Boolean(btnEl) === expectBtn &&
+      (expectedLabel ? tipLabelEl?.textContent === expectedLabel : tipLabelEl === null) &&
+      (expectedUrl ? urlEl?.textContent === expectedUrl : urlEl === null) &&
+      hasBadgeLinks &&
+      (label !== 'safari_desktop' || (bw.world.document.getElementById('ww-fallback-tip-text')?.textContent || '').includes('Safari')));
+  }
+
+  // WebAssembly disabled: renders WASM explanation and official store badges
   const wasm = fallbackWorld();
   run(script, wasm.world);
   wasm.notice.textContent = 'WebAssembly is not defined';
@@ -747,9 +815,11 @@ function testLoaderFallback(scripts) {
   check('loader_fallback_wasm_renders_friendly_copy',
     wasm.world.document.getElementById('ww-fallback-title')?.textContent === 'Browser blocked the web game engine' &&
     wasm.world.document.getElementById('ww-fallback-tip') === null &&
-    wasm.world.document.getElementById('ww-fallback-actions')?.children[0].getAttribute('data-analytics-destination') === 'app_store');
+    wasm.world.document.getElementById('ww-fallback-actions')?.children[0].id === 'ww-fallback-stores' &&
+    wasm.world.document.getElementById('ww-fallback-stores')?.children[0].getAttribute('data-analytics-destination') === 'app_store' &&
+    wasm.world.document.getElementById('ww-fallback-stores')?.children[0].className.includes('ww-store-badge-link'));
 
-  // Download failure: renders Retry BEFORE store links
+  // Download failure: renders Retry FIRST as primary button, then divider + stores, footer has only details
   const dl = fallbackWorld();
   run(script, dl.world);
   const dlMsg = "Failed loading file 'index.pck'";
@@ -757,10 +827,15 @@ function testLoaderFallback(scripts) {
   dl.notice.style.display = 'block';
   dl.observers[0].cb();
   const dlActions = dl.world.document.getElementById('ww-fallback-actions');
+  const dlFooter = dl.world.document.getElementById('ww-fallback-footer');
   check('loader_fallback_download_puts_retry_first',
-    dl.world.document.getElementById('ww-fallback-title')?.textContent === 'Couldn’t finish loading the game' &&
+    dl.world.document.getElementById('ww-fallback-title')?.textContent === 'Couldn’t finish loading' &&
     dlActions.children[0].id === 'ww-fallback-retry' &&
-    dlActions.children[1].getAttribute('data-analytics-destination') === 'app_store');
+    dlActions.children[0].className.includes('ww-fallback-primary') &&
+    dlActions.children[1].id === 'ww-fallback-divider' &&
+    dlActions.children[2].id === 'ww-fallback-stores' &&
+    dlFooter.children.length === 1 &&
+    dlFooter.children[0].id === 'ww-fallback-details');
 
   // Retry reloads page; Show technical details removes overlay and keeps original notice text untouched
   let stopped = false;
@@ -789,7 +864,7 @@ function testLoaderFallback(scripts) {
     !/\\u[0-9a-fA-F]{4}/.test(script));
 }
 
-function main() {
+async function main() {
   const scripts = shellScripts();
   const preset = readFileSync(PRESETS, 'utf8');
   const boot = readFileSync(join(REPO, 'scripts/ui/boot.gd'), 'utf8');
@@ -829,9 +904,9 @@ function main() {
   testContextLossScreen(scripts);
   testGraphicsAdvice(scripts);
   testForwardOnlyDownloadBar(scripts);
-  testLoaderFallback(scripts);
+  await testLoaderFallback(scripts);
   console.log(`[web-behaviour] DONE: ${passes} passed, ${failures} failed`);
   return failures > 0 ? 1 : 0;
 }
 
-process.exit(main());
+process.exit(await main());
