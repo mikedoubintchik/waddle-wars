@@ -566,11 +566,17 @@ function testForwardOnlyDownloadBar(scripts) {
     disconnect() { this.disconnected = true; }
   };
   let cleared = false;
+  let fakeNow = 0;
+  world.window.performance = { now: () => fakeNow };
   const loaderFailures = [];
-  world.window.WaddleAnalytics = { loaderFailure: reason => { loaderFailures.push(reason); } };
+  const loaderStages = [];
+  world.window.WaddleAnalytics = {
+    loaderFailure: reason => { loaderFailures.push(reason); },
+    loaderStage: stage => { loaderStages.push(stage); },
+  };
   let deadline;
-  world.window.setTimeout = callback => { deadline = callback; return 1; };
-  world.window.clearTimeout = id => { cleared = id === 1; };
+  world.window.setInterval = callback => { deadline = callback; return 1; };
+  world.window.clearInterval = id => { cleared = id === 1; };
   run(script, world);
   const layer = world.document.getElementById('ww-boot-layer');
   layer.isConnected = true;
@@ -579,30 +585,44 @@ function testForwardOnlyDownloadBar(scripts) {
   check('single_startup_cover_starts_empty_and_determinate', !!layer && !!track && !!fill &&
     track.attributes.role === 'progressbar' && track.attributes['aria-valuenow'] === '0' &&
     nativeBar.attributes['aria-hidden'] === 'true' && fill.style.transform === undefined);
+  fakeNow = 8000;
   nativeBar.value = 25; nativeBar.max = 100;
   nativeBar.setAttribute('value', '25'); nativeBar.setAttribute('max', '100');
   observers[0].callback();
   check('download_bar_follows_real_bytes', fill.style.transform === 'scaleX(0.25)' &&
     track.attributes['aria-valuenow'] === '25');
+  fakeNow = 15000; deadline();
+  const retry = world.document.getElementById('ww-boot-retry');
+  check('startup_cover_does_not_stall_while_progress_advances',
+    retry.style.display !== 'block' && !loaderStages.includes('loader_stall'));
   nativeBar.value = 10; nativeBar.setAttribute('value', '10'); observers[0].callback();
   nativeBar.removeAttribute('value'); nativeBar.removeAttribute('max'); observers[0].callback();
   check('download_bar_never_reverses_or_marquees', fill.style.transform === 'scaleX(0.25)');
+  fakeNow = 18500; deadline();
+  check('startup_cover_warns_after_10s_zero_progress',
+    retry.style.display === 'block' &&
+    world.document.getElementById('ww-boot-message').textContent === 'Taking longer than expected…' &&
+    loaderStages.includes('loader_stall'));
   nativeBar.value = 80; nativeBar.max = 100;
   nativeBar.setAttribute('value', '80'); nativeBar.setAttribute('max', '100');
   observers[0].callback();
   check('download_bar_resumes_forward_after_unknown_phase',
-    fill.style.transform === 'scaleX(0.8)' && track.attributes['aria-valuenow'] === '80');
+    fill.style.transform === 'scaleX(0.8)' && track.attributes['aria-valuenow'] === '80' &&
+    retry.style.display === 'none');
   nativeBar.value = 100; nativeBar.setAttribute('value', '100'); observers[0].callback();
   check('startup_cover_distinguishes_engine_phase',
     track.attributes['aria-valuenow'] === '100' &&
     world.document.getElementById('ww-boot-message').textContent === 'Opening the game…' &&
     layer.parentNode === world.body);
+  fakeNow += 26000;
   deadline();
-  const retry = world.document.getElementById('ww-boot-retry');
   check('startup_cover_offers_recovery_only_after_deadline',
     retry.style.display === 'block' &&
     world.document.getElementById('ww-boot-message').textContent ===
       'Taking longer than expected…');
+  check('startup_cover_emits_bounded_loader_stages',
+    ['loader_p25', 'loader_p50', 'loader_p75', 'loader_download_done', 'loader_stall']
+      .every(stage => loaderStages.filter(x => x === stage).length === 1));
   retry.listeners.click[0]();
   check('startup_cover_retry_reloads', world.window.__reloaded);
   notice.textContent = "Failed loading file 'index.pck'";

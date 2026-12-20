@@ -328,6 +328,21 @@ def web_acquisition_24h(end=None):
         )
         breakdowns[field] = _d1_query(sql, window_params + web_ops, f'D1 web acquisition by_{field} query rejected')
 
+    totals_sql = (
+        "SELECT"
+        " COUNT(*) events,"
+        " COUNT(DISTINCT session_id) sessions,"
+        " SUM(CASE WHEN surface='website' AND event='website_visit' THEN 1 ELSE 0 END) website_visits,"
+        " SUM(CASE WHEN surface='website' AND event='cta_click' THEN 1 ELSE 0 END) cta_clicks,"
+        " COUNT(DISTINCT CASE WHEN surface='web_app' THEN session_id END) web_app_sessions"
+        " FROM analytics_events WHERE environment='production' AND surface IN ('website','web_app')"
+        " AND received_at >= ? AND received_at < ?" + web_exclusion
+    )
+    totals_rows = _d1_query(totals_sql, window_params + web_ops, 'D1 web acquisition totals query rejected')
+    totals = totals_rows[0] if totals_rows else {
+        'events': 0, 'sessions': 0, 'website_visits': 0, 'cta_clicks': 0, 'web_app_sessions': 0,
+    }
+
     return {
         'window': {
             'start_inclusive': cloudflare_stamp(start),
@@ -335,11 +350,12 @@ def web_acquisition_24h(end=None):
             'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
             'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat(),
         },
+        'totals': totals,
         'by_page': by_page,
         'by_source': breakdowns['source'],
         'by_country': breakdowns['country'],
         'known_operator_excluded': bool(web_ops),
-        'definition': '24h production web acquisition across website and web_app surfaces (landing build, attribution source, and coarse edge country; QA and known operator IDs excluded). Counts reflect tracked events/sessions, not unique people.',
+        'definition': '24h production web acquisition across website and web_app surfaces (overall distinct totals plus landing build, attribution source, and coarse edge country; QA and known operator IDs excluded). Counts reflect tracked events/sessions, not unique people; a session spanning multiple countries may appear in more than one by_country row.',
     }
 
 
@@ -412,7 +428,7 @@ def android(start, end):
                 entry['queried_end_exclusive'] = str(available_end)
         entry['coverage'] = 'reported_rows' if entry['rows'] else 'no_reportable_rows_not_zero_crashes'
         result[name] = entry
-    result['caveat'] = 'OS_PUBLIC is an OS cohort, not proof of production track. Native gameplay consent defaults Off.'
+    result['caveat'] = 'OS_PUBLIC is an OS cohort, not proof of production track. Native builds 1.2.1+ use required first-party product measurement (earlier builds retain optional settings).'
     return result
 
 
@@ -446,8 +462,10 @@ def google_store_file(base, token, name, start, end):
     rows = report_rows(data)
     if any(row.get('Package name', row.get('Package Name')) != APP for row in rows):
         raise RuntimeError('Unexpected package in Google report')
+    in_window = [row for row in rows if str(start) <= row['Date'] < str(end)]
     return {'name': name, 'updated': item.get('updated'), 'latest_date': max((r['Date'] for r in rows), default=None),
-            'rows': [row for row in rows if str(start) <= row['Date'] < str(end)]}
+            'latest_in_window_date': max((r['Date'] for r in in_window), default=None),
+            'rows': in_window}
 
 
 def store_report_error(error):
@@ -486,13 +504,23 @@ def android_store(start, end):
     base = f'https://storage.googleapis.com/storage/v1/b/{PLAY_BUCKET}/o'
     months = sorted({(start + dt.timedelta(days=i)).strftime('%Y%m') for i in range((end-start).days)})
     files = []
+    missing_files = []
+    file_errors = {}
     names = [name for month in months for name in [
         f'stats/installs/installs_{APP}_{month}_overview.csv',
+        f'stats/installs/installs_{APP}_{month}_country.csv',
         f'stats/store_performance/store_performance_{APP}_{month}_country.csv']]
     for name in names:
-        report = google_store_file(base, token, name, start, end)
-        if report is not None:
+        try:
+            report = google_store_file(base, token, name, start, end)
+            if report is None:
+                missing_files.append(name)
+                continue
             files.append(report)
+        except Exception as error:
+            if isinstance(error, RuntimeError) and 'Unexpected package' in str(error):
+                raise
+            file_errors[name] = store_report_error(error)
     campaign = {'source': 'chatgpt', 'campaign': NATIVE_CAMPAIGN, 'files': [], 'missing_months': [], 'errors': {},
                 'definition': 'Separate traffic-source breakdown, never additive with country totals. Google may delay, suppress or group small campaigns under Other. Missing rows do not establish zero installs. Acquisitions do not establish first gameplay.'}
     for month in months:
@@ -518,8 +546,14 @@ def android_store(start, end):
         'store_listing_acquisitions',
         ((row.get('Date'), row.get('Store listing acquisitions')) for report in campaign_files for row in report['rows']),
         campaign['coverage'], max((f['latest_date'] for f in campaign_files if f.get('latest_date')), default=None))
-    return {'files': files, 'native_campaign': campaign, 'coverage': 'reported_rows' if any(f['rows'] for f in files) else 'no_reportable_rows_not_zero_installs',
-            'definition': 'Google Play monthly install overview and store-performance country breakdown, daily rows. Typically lags 3–7 days. Installed audience is a snapshot, not DAU; do not sum audience across dates. Store visitors/acquisitions are not people across dates; preserve source definitions and do not combine alternate breakdowns. No production-track claim from this export.'}
+    if file_errors:
+        coverage = 'partial' if files else 'unavailable'
+    elif any(f['rows'] for f in files):
+        coverage = 'reported_rows'
+    else:
+        coverage = 'no_reportable_rows_not_zero_installs'
+    return {'files': files, 'missing_files': missing_files, 'file_errors': file_errors, 'native_campaign': campaign, 'coverage': coverage,
+            'definition': 'Google Play monthly install overview, country installs, and store-performance country breakdown, daily rows. Typically lags 3–7 days. Installed audience is a snapshot, not DAU; do not sum audience across dates. Store visitors/acquisitions are not people across dates; preserve source definitions and do not combine alternate breakdowns. No production-track claim from this export.'}
 
 
 def apple_pages(url, token):
@@ -637,6 +671,103 @@ def apple(start, end):
     return result
 
 
+def web_funnel_30d(end=None):
+    """Operator-excluded 30-day web_app funnel including loader_stage breakdown."""
+    end = end or dt.datetime.now(dt.timezone.utc)
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise ValueError('A timezone-aware reporting instant is required')
+    start = end - dt.timedelta(days=30)
+    qa = json.loads(WEBSITE_QA_ID_FILE.read_text()) if WEBSITE_QA_ID_FILE.exists() else {}
+    game_ops = _qa_identities(qa, 'web_app', 'web_app_ids')
+    exclusion = _install_exclusion('install_id', game_ops)
+    sql = '''SELECT session_id, install_id, build, event, source, code, reason, duration_ms, received_at
+      FROM analytics_events
+      WHERE environment='production' AND surface='web_app'
+        AND received_at >= ? AND received_at < ?''' + exclusion + '''
+      ORDER BY received_at ASC'''
+    rows = _d1_query(sql, [cloudflare_stamp(start), cloudflare_stamp(end)] + game_ops, 'D1 web funnel query rejected')
+    by_session = {}
+    for row in rows:
+        sid = row.get('session_id')
+        if not sid:
+            continue
+        by_session.setdefault(sid, []).append(row)
+
+    def summarize(session_map):
+        menu_ready = 0
+        load_starts = 0
+        run_installs = set()
+        run_end_installs = set()
+        err_sessions = 0
+        err_reasons = {}
+        stage_counts = {}
+        silent_drops = 0
+        by_source = {}
+        for events in session_map.values():
+            names = {e['event'] for e in events}
+            src = events[0].get('source') or 'unknown'
+            bucket = by_source.setdefault(src, {'sessions': 0, 'load_starts': 0, 'menu_ready': 0, 'run_start_installs': set(), 'error_sessions': 0})
+            bucket['sessions'] += 1
+            if 'load_start' in names:
+                load_starts += 1
+                bucket['load_starts'] += 1
+            if 'menu_ready' in names:
+                menu_ready += 1
+                bucket['menu_ready'] += 1
+            for e in events:
+                if e['event'] == 'run_start' and e.get('install_id'):
+                    run_installs.add(e['install_id'])
+                    bucket['run_start_installs'].add(e['install_id'])
+                if e['event'] == 'run_end' and e.get('install_id'):
+                    run_end_installs.add(e['install_id'])
+                if e['event'] == 'loader_stage' and e.get('reason'):
+                    stage_counts[e['reason']] = stage_counts.get(e['reason'], 0) + 1
+            errs = [e for e in events if e['event'] == 'client_error']
+            if errs:
+                err_sessions += 1
+                bucket['error_sessions'] += 1
+                reason_key = errs[0].get('reason') or f"{errs[0].get('code') or 'unknown'}:null"
+                err_reasons[reason_key] = err_reasons.get(reason_key, 0) + 1
+            elif 'menu_ready' not in names:
+                silent_drops += 1
+        return {
+            'sessions': len(session_map),
+            'load_starts': load_starts,
+            'menu_ready': menu_ready,
+            'run_start_installs': len(run_installs),
+            'run_end_installs': len(run_end_installs),
+            'error_sessions': err_sessions,
+            'silent_pre_menu_drops': silent_drops,
+            'error_breakdown': dict(sorted(err_reasons.items())),
+            'loader_stage_counts': dict(sorted(stage_counts.items())),
+            'by_source': {
+                k: {
+                    'sessions': v['sessions'],
+                    'load_starts': v['load_starts'],
+                    'menu_ready': v['menu_ready'],
+                    'run_start_installs': len(v['run_start_installs']),
+                    'error_sessions': v['error_sessions'],
+                } for k, v in sorted(by_source.items())
+            },
+        }
+
+    latest_build = max((evs[0].get('build') or '' for evs in by_session.values()), default=None) or None
+    latest_sessions = {sid: evs for sid, evs in by_session.items() if latest_build and evs[0].get('build') == latest_build}
+    return {
+        'window': {
+            'start_inclusive': cloudflare_stamp(start),
+            'end_exclusive': cloudflare_stamp(end),
+            'local_start': start.astimezone(ZoneInfo('America/New_York')).isoformat(),
+            'local_end': end.astimezone(ZoneInfo('America/New_York')).isoformat(),
+        },
+        'known_operator_excluded': bool(game_ops),
+        'overall': summarize(by_session),
+        'latest_build_id': latest_build,
+        'latest_build': summarize(latest_sessions) if latest_build else None,
+        'definition': 'Operator-excluded production web_app 30-day funnel from D1 analytics_events. Excludes all web_app_ids from production-test-identities.json.',
+    }
+
+
 def collect(start, end):
     if start >= end or end > dt.datetime.now(dt.timezone.utc).date() or (end-start).days > 31:
         raise ValueError('Use 1–31 completed UTC dates; end is exclusive')
@@ -647,6 +778,7 @@ def collect(start, end):
                            ('website_actions_24h', lambda start, end: website_actions_24h(observed_at)),
                            ('website_to_game_24h', lambda start, end: website_to_game_24h(observed_at)),
                            ('web_acquisition_24h', lambda start, end: web_acquisition_24h(observed_at)),
+                           ('web_funnel_30d', lambda start, end: web_funnel_30d(observed_at)),
                            ('website', website), ('gameplay_web_ios_android', gameplay),
                            ('android_vitals', android), ('android_store', android_store), ('ios_store', apple)]:
         try:

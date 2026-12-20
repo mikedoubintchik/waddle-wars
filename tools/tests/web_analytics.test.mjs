@@ -74,7 +74,7 @@ test('CTA binding emits fixed destination and only sanitized campaign forwarding
   const h=harness({href:'https://waddlewars.io/?utm_source=reddit&utm_medium=social&utm_campaign=launch',config:{campaigns:['launch']}});h.api.setConsent('anonymous');
   const link={href:'https://play.waddlewars.io/',getAttribute:k=>({'data-analytics-destination':'play_browser','data-analytics-placement':'hero'}[k])};
   h.documentListeners.click({target:{closest:()=>link}});await drain();
-  assert.equal(h.sent[3].payload.event,'cta_click');assert.equal(h.sent[3].payload.destination,'play_browser');
+  assert.equal(h.sent[2].payload.event,'cta_click');assert.equal(h.sent[2].payload.destination,'play_browser');
   assert.equal(new URL(link.href).searchParams.get('utm_campaign'),'launch');
 });
 test('website browser click hands off one random token without sending persistent identity in URL',async()=>{
@@ -114,6 +114,7 @@ test('outbound navigation proceeds after bounded wait when telemetry stalls',()=
 test('game start and run carry click token once; URL and later session do not retain it',async()=>{
   const token='11111111-1111-4111-8111-111111111111';
   const h=harness({href:`https://play.waddlewars.io/?ww_ref=${token}&utm_source=reddit`});
+  assert.equal(h.api.markAppOpen(),true);
   h.api.track('run_start',{run_id:'22222222-2222-4222-8222-222222222222',mode:'runner'});
   h.listeners.pagehide();h.listeners.pageshow();await drain();
   const starts=h.sent.filter(x=>x.payload.event==='session_start');
@@ -144,7 +145,7 @@ test('malformed handoff token is stripped without entering analytics',async()=>{
 });
 test('untrusted properties cannot replace identity or inject URL/error text',async()=>{
   const h=harness();h.api.setConsent('anonymous');h.api.track('app_open',{event:'purchase_verified',install_id:'secret',url:'secret',message:'secret'});await drain();
-  const p=h.sent[3].payload;assert.equal(p.event,'app_open');assert.ok(!JSON.stringify(p).includes('secret'));
+  const p=h.sent[2].payload;assert.equal(p.event,'app_open');assert.ok(!JSON.stringify(p).includes('secret'));
 });
 test('actual Godot export preset embeds canonical bridge before WASM starts',()=>{
   const preset=fs.readFileSync(new URL('../../export_presets.cfg',import.meta.url),'utf8');
@@ -154,8 +155,12 @@ test('actual Godot export preset embeds canonical bridge before WASM starts',()=
   assert.equal(embedded,script);
   assert.equal(decoded.split('WADDLE_ANALYTICS_START').length,2);
 });
-test('web owns exactly one app/session start; pagehide closes once',async()=>{
-  const h=harness();h.api.setConsent('anonymous');h.api.setConsent('anonymous');h.api.track('menu_ready');await drain();
+test('web owns exactly one session start and defers app_open until engine boot; pagehide closes once',async()=>{
+  const h=harness();h.api.setConsent('anonymous');h.api.setConsent('anonymous');
+  assert.equal(h.sent.filter(x=>x.payload.event==='app_open').length,0);
+  assert.equal(h.api.markAppOpen(),true);
+  assert.equal(h.api.markAppOpen(),false);
+  h.api.track('menu_ready');await drain();
   assert.equal(h.sent.filter(x=>x.payload.event==='session_start').length,1);
   assert.equal(h.sent.filter(x=>x.payload.event==='app_open').length,1);
   const first=h.api.getContext().session_id;
@@ -176,13 +181,20 @@ test('browser payloads satisfy actual backend schema',async()=>{
   h.api.setConsent('retention');h.api.track('menu_ready');h.listeners.error();h.listeners.pagehide();await drain();
   for(const {payload} of h.sent) assert.ok(validateEvent(payload,{ANALYTICS_CAMPAIGNS:'launch'}),JSON.stringify(payload));
 });
-test('BFCache preserves session and in-progress run pairing',async()=>{
+test('BFCache preserves session and in-progress run pairing after menu ready, but logs pre-menu abandon',async()=>{
   const h=harness();h.api.setConsent('anonymous');const id=h.api.getContext().session_id;
+  h.api.track('menu_ready');
   h.api.track('run_start',{run_id:'11111111-1111-4111-8111-111111111111',mode:'runner'});
   h.listeners.pagehide({persisted:true});h.listeners.pageshow({persisted:true});
   h.api.track('run_end',{run_id:'11111111-1111-4111-8111-111111111111',mode:'runner',duration_ms:30,reason:'death'});await drain();
   assert.equal(h.api.getContext().session_id,id);assert.equal(h.sent.filter(x=>x.payload.event==='session_end').length,0);
   assert.equal(h.sent.find(x=>x.payload.event==='run_start').payload.session_id,h.sent.find(x=>x.payload.event==='run_end').payload.session_id);
+
+  // Pre-menu BFCache exit must still flush session_end immediately (bypassing stalled queue)
+  const ab=harness({fetcher:payload=>payload.event==='load_start'?new Promise(()=>{}):Promise.resolve({ok:true,status:204})});
+  ab.listeners.pagehide({persisted:true});await drain();
+  assert.equal(ab.sent.filter(x=>x.payload.event==='session_end').length,1);
+  assert.equal(ab.sent.find(x=>x.payload.event==='session_end').payload.reason,'background');
 });
 test('handled loader failure emits once with bounded category and elapsed ms without private error text',async()=>{
   const {validateEvent}=await import('../../web-host/src/analytics.js');
@@ -291,12 +303,18 @@ test('homepage visit and CTA satisfy required backend schema after legacy prefer
 
 
 test('required policy migrates every legacy preference without fabricating opt-in',async()=>{
+  const {validateEvent}=await import('../../web-host/src/analytics.js');
   for(const prior of [undefined,'off','anonymous','retention']) {
     const saved=prior?{'ww.analytics.consent.v1':prior}:{};
     const h=harness({saved});await drain();
     assert.equal(h.api.getContext().consent,'required');
-    assert.deepEqual(h.sent.map(x=>x.payload.event),['load_start','session_start','app_open']);
-    assert.ok(h.sent.every(x=>x.payload.consent==='required'&&x.payload.install_id));
+    assert.deepEqual(h.sent.map(x=>x.payload.event),['load_start','session_start']);
+    assert.equal(h.api.loaderStage('loader_p25'),true);
+    assert.equal(h.api.loaderStage('loader_p25'),false);
+    assert.equal(h.api.loaderStage('invalid_stage'),false);
+    assert.equal(h.api.markAppOpen(),true);
+    await drain();
+    assert.ok(h.sent.every(x=>x.payload.consent==='required'&&x.payload.install_id&&validateEvent(x.payload)));
     assert.equal(h.storage.get('ww.analytics.consent.v1'),prior);
     assert.equal(h.storage.get('ww.analytics.policy.v2'),'required-v2');
     assert.equal(h.api.setConsent('off'),false);

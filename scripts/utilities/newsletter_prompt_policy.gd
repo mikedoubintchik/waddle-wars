@@ -14,6 +14,8 @@ static func status() -> String:
 
 static func should_offer(runs_finished: int, current_status: String,
 		review_requested: bool, is_daily: bool, is_new_best: bool = false) -> bool:
+	if GameConfig.is_portal_build():
+		return false
 	if not current_status.is_empty() or review_requested or is_daily:
 		return false
 	return runs_finished >= MIN_COMPLETED_RUNS or (runs_finished >= 1 and is_new_best)

@@ -277,13 +277,17 @@ func _test_newsletter_client_and_policy() -> void:
 
 
 func _test_share_card_formatting_and_dispatch() -> void:
-	var expected_daily := "🐧 Waddle Wars Daily Trail — 1240m · 38 🐟 — Streak Day 5\nBeat my score: https://play.waddlewars.io/?utm_source=share&utm_medium=daily_trail"
-	var actual_daily := ShareCard.compose_daily_trail_card(1240.4, 38, 5)
-	_check(actual_daily == expected_daily, "Daily Trail Wordle-style share card matches tracked UTM contract")
+	var expected_daily := "🐧 Waddle Wars Daily Trail — 1240m · 38 🐟 — Streak Day 5\nBeat my score: https://play.waddlewars.io/?challenge_dist=1240&challenge_mode=daily&challenge_day=2026-12-17&utm_source=share&utm_medium=daily_trail"
+	var actual_daily := ShareCard.compose_daily_trail_card(1240.4, 38, 5, "2026-12-17")
+	_check(actual_daily == expected_daily, "Daily Trail Wordle-style share card matches deep-link + UTM contract")
 
-	var no_streak_daily := ShareCard.compose_daily_trail_card(450.0, 12, 0)
-	_check(no_streak_daily == "🐧 Waddle Wars Daily Trail — 450m · 12 🐟\nBeat my score: https://play.waddlewars.io/?utm_source=share&utm_medium=daily_trail",
+	var no_streak_daily := ShareCard.compose_daily_trail_card(450.0, 12, 0, "2026-12-17")
+	_check(no_streak_daily == "🐧 Waddle Wars Daily Trail — 450m · 12 🐟\nBeat my score: https://play.waddlewars.io/?challenge_dist=450&challenge_mode=daily&challenge_day=2026-12-17&utm_source=share&utm_medium=daily_trail",
 		"Daily Trail share card omits Streak Day clause when streak is 0")
+
+	var zero_daily := ShareCard.compose_daily_trail_card(0.0, 0, 0)
+	_check(zero_daily == "🐧 Waddle Wars Daily Trail — 0m · 0 🐟\nBeat my score: https://play.waddlewars.io/?utm_source=share&utm_medium=daily_trail",
+		"Daily Trail share card falls back to base UTM URL when distance is 0")
 
 	var daily_summary := {
 		"distance": 1200.0, "fish": 44, "score": 3100,
@@ -291,8 +295,8 @@ func _test_share_card_formatting_and_dispatch() -> void:
 		"play_streak": {"current": 9},
 	}
 	_check(ShareCard.compose_runner_share_card(daily_summary) ==
-			"🐧 Waddle Wars Daily Trail — 1200m · 44 🐟 — Streak Day 9\nBeat my score: https://play.waddlewars.io/?utm_source=share&utm_medium=daily_trail",
-		"compose_runner_share_card formats daily summary cleanly")
+			"🐧 Waddle Wars Daily Trail — 1200m · 44 🐟 — Streak Day 9\nBeat my score: https://play.waddlewars.io/?challenge_dist=1200&challenge_mode=daily&challenge_day=2026-12-16&utm_source=share&utm_medium=daily_trail",
+		"compose_runner_share_card formats daily summary with deep link cleanly")
 
 	var endless_summary := {
 		"distance": 362.8, "fish": 19, "score": 1038,
@@ -300,8 +304,8 @@ func _test_share_card_formatting_and_dispatch() -> void:
 		"play_streak": {"current": 3},
 	}
 	_check(ShareCard.compose_runner_share_card(endless_summary) ==
-			"🐧 Waddle Wars — 1038 pts · 363m · 19 🐟 — Streak Day 3\nBeat my score: https://play.waddlewars.io/?utm_source=share&utm_medium=runner",
-		"compose_runner_share_card formats endless run summary cleanly")
+			"🐧 Waddle Wars — 1038 pts · 363m · 19 🐟 — Streak Day 3\nBeat my score: https://play.waddlewars.io/?challenge_score=1038&challenge_mode=runner&utm_source=share&utm_medium=runner",
+		"compose_runner_share_card formats endless run summary with deep link cleanly")
 
 	var host := Control.new()
 	add_child(host)

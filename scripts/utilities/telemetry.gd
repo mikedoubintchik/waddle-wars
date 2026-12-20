@@ -45,14 +45,16 @@ func _ready() -> void:
 	_timer.timeout.connect(_flush)
 	add_child(_timer)
 	_timer.start()
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and not GameConfig.is_portal_build():
 		JavaScriptBridge.eval("window.WaddleAnalytics && window.WaddleAnalytics.setBuild(%s);" % JSON.stringify(GameConfig.BUILD_ID))
+		JavaScriptBridge.eval("window.WaddleAnalytics && window.WaddleAnalytics.loaderStage && window.WaddleAnalytics.loaderStage('loader_engine_start');")
+		JavaScriptBridge.eval("window.WaddleAnalytics && window.WaddleAnalytics.markAppOpen && window.WaddleAnalytics.markAppOpen();")
 		var browser_consent: Variant = JavaScriptBridge.eval("window.WaddleAnalytics ? window.WaddleAnalytics.getContext().consent : null")
 		if browser_consent is String and browser_consent == "required":
 			SettingsManager.set_setting("online", "analytics", browser_consent)
 	SettingsManager.setting_changed.connect(_setting_changed)
 	set_consent(String(SettingsManager.get_setting("online", "analytics")))
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and not GameConfig.is_portal_build():
 		_web_consent_bridge = JavaScriptBridge.get_interface("WaddleAnalytics")
 		if _web_consent_bridge != null:
 			_web_consent_callback = JavaScriptBridge.create_callback(_on_web_consent_changed)
@@ -212,6 +214,8 @@ func share_clicked(mode_id: String = "runner", placement: String = "results", is
 
 
 func _can_collect() -> bool:
+	if GameConfig.is_portal_build():
+		return false
 	return _consent == "required" and not _is_qa() and (OS.has_feature("web") or _native_enabled())
 
 

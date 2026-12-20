@@ -17,6 +17,15 @@ const SAVE_VERSION: int = 1
 ## Keep race code/saves intact, but do not advertise unfinished race content in
 ## the runner-first MVP. Flip only after race QA and store assets are ready.
 const RACE_VISIBLE_IN_MVP: bool = false
+## Portal builds (CrazyGames / Poki) stamp this true only in an isolated export
+## copy or export with the "portal" feature tag. Default false for standard Web,
+## iOS, Android, and desktop builds.
+const PORTAL_BUILD: bool = false
+static var force_portal_build: bool = false
+
+
+static func is_portal_build() -> bool:
+	return PORTAL_BUILD or force_portal_build or OS.has_feature("portal") or OS.has_feature("crazygames")
 
 
 ## Deferred race assets are preserved for local QA, excluded from release.

@@ -3,6 +3,7 @@ extends "res://scripts/ui/main_menu.gd"
 ## its dock hierarchy with one run action and three clear destinations.
 
 const Target = preload("res://scripts/progression/cosmetic_target.gd")
+const CrazyGamesBridge = preload("res://scripts/network/crazygames_bridge.gd")
 const DailyTrail = preload("res://scripts/runner/runner_daily_challenge.gd")
 const DestinationArt := preload("res://scripts/ui/menu_destination_art.gd")
 const MissionRoute := preload("res://scripts/ui/mission_route_view.gd")
@@ -101,6 +102,7 @@ func _reveal_web_startup_cover() -> void:
 	JavaScriptBridge.eval(
 		"if (typeof window.__wwBootReady === 'function') "
 		+ "window.__wwBootReady();", true)
+	CrazyGamesBridge.loading_stop()
 	Telemetry.menu_ready()
 
 
@@ -1402,6 +1404,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 				_account_single_line(cell.get_child(2) as Label)
 	var privacy_card := ExpeditionMenuStyle.panel(column)
 	privacy_card.name = "AccountPrivacyCard"
+	privacy_card.visible = not GameConfig.is_portal_build()
 	privacy_card.add_theme_stylebox_override("panel", detail_style.inset(44 * scale, 24 * scale, 44 * scale))
 	var privacy_rows := VBoxContainer.new()
 	privacy_rows.add_theme_constant_override("separation", roundi(12 * scale))
@@ -1410,7 +1413,9 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 	var privacy := _account_button("PRIVACY POLICY", false, 34, 108 if portrait else 96)
 	privacy.name = "AccountPrivacyPolicy"
 	_account_action_icon(privacy, "privacy")
-	privacy.pressed.connect(func() -> void: OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)))
+	privacy.pressed.connect(func() -> void:
+		if not GameConfig.is_portal_build():
+			OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)))
 	privacy_rows.add_child(privacy)
 	var deletion := AccountDeletionPanel.new()
 	deletion.name = "AccountPrivacyDeletion"

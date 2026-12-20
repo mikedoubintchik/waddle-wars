@@ -106,7 +106,9 @@ func _load_front_end_assets() -> Array[Texture2D]:
 		print("[ww-startup] warm_font_audio_ms=", Time.get_ticks_msec())
 	_advance()
 
-	var logo := TitleScreen.logo_texture()
+	var logo: Texture2D = null
+	if not OS.has_feature("web"):
+		logo = TitleScreen.logo_texture()
 	if logo != null:
 		textures.append(logo)
 		_add_upload_probe(logo, textures.size() - 1)
@@ -120,6 +122,9 @@ func _load_front_end_assets() -> Array[Texture2D]:
 	# Compatibility uploads avoids batching them all into a single submission,
 	# but cannot guarantee uninterrupted animation through synchronous decoding.
 	for path: String in FRONTEND_TEXTURE_PATHS:
+		if OS.has_feature("web") and path.begins_with("res://assets/art/ui/title_expedition_"):
+			_advance()
+			continue
 		var texture: Texture2D = await _load_threaded_texture(path)
 		if BootProfiler.enabled():
 			print("[ww-startup] warm_texture_ms=", Time.get_ticks_msec(),
@@ -133,7 +138,9 @@ func _load_front_end_assets() -> Array[Texture2D]:
 		_advance()
 
 	# Facades adopt ResourceLoader's live cache; no second decode or upload.
-	FrontEndBackdrop.preload_assets()
+	# Web boots straight to SCENE_MAIN_MENU (ExpeditionMenuStyle), skipping TitleScreen/FrontEndBackdrop.
+	if not OS.has_feature("web"):
+		FrontEndBackdrop.preload_assets()
 	PenguinLoader.loader_texture()
 	_advance()
 	return textures
@@ -141,7 +148,8 @@ func _load_front_end_assets() -> Array[Texture2D]:
 
 func _load_threaded_texture(path: String) -> Texture2D:
 	if not ResourceLoader.exists(path):
-		push_warning("BootWarmup: frontend texture missing: %s" % path)
+		if not GameConfig.is_portal_build():
+			push_warning("BootWarmup: frontend texture missing: %s" % path)
 		return null
 	var request_error := ResourceLoader.load_threaded_request(
 		path, "Texture2D", true, ResourceLoader.CACHE_MODE_REUSE)

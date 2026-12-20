@@ -245,7 +245,7 @@ class CoverageTests(unittest.TestCase):
         add('2026-12-17T11:00:00.000Z','website','website_visit','leaderboard-v1','inst_2','s_2','x','CA')
         add('2026-12-17T12:00:00.000Z','website','website_visit','daily-trail-v1','inst_3','s_3',None,None)
         add('2026-12-17T12:05:00.000Z','web_app','session_start','web-1','inst_4','s_4','crazygames','DE')
-        add('2026-12-17T12:06:00.000Z','web_app','run_start','web-1','inst_4','s_4','crazygames','DE')
+        add('2026-12-17T12:06:00.000Z','web_app','run_start','web-1','inst_4','s_4','crazygames','FR')
         # Excluded: known operators, native ios, old event (>24h)
         add('2026-12-17T13:00:00.000Z','website','website_visit','leaderboard-v1','op_site_1','s_op1','reddit','GB')
         add('2026-12-17T13:05:00.000Z','web_app','session_start','web-1','op_game_1','s_op2','minireview','FR')
@@ -278,12 +278,62 @@ class CoverageTests(unittest.TestCase):
             'unknown':{'source':'unknown','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
             'crazygames':{'source':'crazygames','events':2,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
         })
+        self.assertEqual(res['totals'],{
+            'events':6,'sessions':4,'website_visits':3,'cta_clicks':1,'web_app_sessions':1,
+        })
         self.assertEqual({r['country']:r for r in res['by_country']}, {
             'US':{'country':'US','events':2,'sessions':1,'website_visits':1,'cta_clicks':1,'web_app_sessions':0},
             'CA':{'country':'CA','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
             'unknown':{'country':'unknown','events':1,'sessions':1,'website_visits':1,'cta_clicks':0,'web_app_sessions':0},
-            'DE':{'country':'DE','events':2,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
+            'DE':{'country':'DE','events':1,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
+            'FR':{'country':'FR','events':1,'sessions':1,'website_visits':0,'cta_clicks':0,'web_app_sessions':1},
         })
+
+    def test_web_funnel_30d_excludes_operator_web_app_ids_and_tracks_loader_stages(self):
+        end=dt.datetime(2026,12,20,18,0,tzinfo=dt.timezone.utc)
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.row_factory=sqlite3.Row
+        db.execute('''CREATE TABLE analytics_events (
+            received_at TEXT, surface TEXT, event TEXT, build TEXT,
+            environment TEXT, install_id TEXT, session_id TEXT,
+            source TEXT, code TEXT, reason TEXT, duration_ms INTEGER)''')
+        def add(ts,event,build,iid,sid,src='google',code=None,reason=None,dur=None):
+            db.execute('INSERT INTO analytics_events VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                (ts,'web_app',event,build,'production',iid,sid,src,code,reason,dur))
+        # Operator QA runs (must be excluded!)
+        add('2026-12-16T22:48:04.000Z','load_start','web-20261216','op_qa_1','s_op1','direct')
+        add('2026-12-16T22:48:04.500Z','load_start','web-20261216','op_qa_1','s_op2','direct')
+        add('2026-12-16T22:48:05.000Z','menu_ready','web-20261216','op_qa_1','s_op2','direct')
+        # Real player who converts
+        add('2026-12-17T10:00:00.000Z','load_start','web-20261216','u_1','s_1','google')
+        add('2026-12-17T10:00:02.000Z','loader_stage','web-20261216','u_1','s_1','google',reason='loader_p25',dur=2000)
+        add('2026-12-17T10:00:07.000Z','menu_ready','web-20261216','u_1','s_1','google')
+        add('2026-12-17T10:00:20.000Z','run_start','web-20261216','u_1','s_1','google')
+        # Real silent drop
+        add('2026-12-20T00:05:08.000Z','load_start','web-20261216','u_2','s_2','google')
+        # Direct WebGL2 missing
+        add('2026-12-17T06:00:00.000Z','load_start','web-20261216','u_3','s_3','direct')
+        add('2026-12-17T06:00:01.000Z','client_error','web-20261216','u_3','s_3','direct',code='loader',reason='loader_missing_webgl2')
+        def query(_url,_token,payload):
+            rows=[dict(row) for row in db.execute(payload['sql'],payload['params'])]
+            return {'success':True,'result':[{'success':True,'results':rows}]}
+        with tempfile.TemporaryDirectory() as directory:
+            qa=Path(directory)/'identities.json'
+            qa.write_text(json.dumps({'web_app':'op_qa_1','web_app_ids':['op_qa_1','op_qa_2']}))
+            with patch.object(c,'WEBSITE_QA_ID_FILE',qa),patch.object(c,'cloudflare_token',return_value='test'),patch.object(c,'request',side_effect=query):
+                res=c.web_funnel_30d(end)
+        self.assertTrue(res['known_operator_excluded'])
+        self.assertNotIn('op_qa_1',str(res))
+        self.assertEqual(res['overall']['sessions'],3)
+        self.assertEqual(res['overall']['load_starts'],3)
+        self.assertEqual(res['overall']['menu_ready'],1)
+        self.assertEqual(res['overall']['run_start_installs'],1)
+        self.assertEqual(res['overall']['error_sessions'],1)
+        self.assertEqual(res['overall']['silent_pre_menu_drops'],1)
+        self.assertEqual(res['overall']['error_breakdown'],{'loader_missing_webgl2':1})
+        self.assertEqual(res['overall']['loader_stage_counts'],{'loader_p25':1})
+        self.assertEqual(res['latest_build_id'],'web-20261216')
 
     def test_utf16_and_gzipped_tsv_reports(self):
         self.assertEqual(c.report_rows('Date,Count\n2026-10-25,3\n'.encode('utf-16'))[0]['Count'],'3')
@@ -400,7 +450,8 @@ class CoverageTests(unittest.TestCase):
                 for source,campaign,count in [('chatgpt',c.NATIVE_CAMPAIGN,'2'),('Other',c.NATIVE_CAMPAIGN,'4'),('chatgpt','different','8')]]}
         with patch.object(c,'signed_token',return_value='test'),patch.object(c,'google_store_file',side_effect=read):
             result = c.android_store(dt.date(2026,11,18),dt.date(2026,11,21))
-        self.assertEqual(len(result['files']),2)
+        self.assertEqual(len(result['files']),3)
+        self.assertTrue(any('_country.csv' in f['name'] and 'stats/installs/' in f['name'] for f in result['files']))
         report = result['native_campaign']['files'][0]
         self.assertEqual(result['native_campaign']['coverage'],'reported_campaign_rows')
         self.assertEqual(report['latest_date'],'2026-11-18')
@@ -416,13 +467,64 @@ class CoverageTests(unittest.TestCase):
             return {'name':name,'latest_date':None,'rows':[]}
         with patch.object(c,'signed_token',return_value='test'),patch.object(c,'google_store_file',side_effect=read):
             result = c.android_store(dt.date(2026,10,31),dt.date(2026,11,2))
-        self.assertEqual(len(result['files']),4)
+        self.assertEqual(len(result['files']),6)
         campaign = result['native_campaign']
         self.assertEqual(campaign['errors'],{'202611':'HTTP 403'})
         self.assertEqual(campaign['coverage'],'partial')
         self.assertEqual(len(campaign['files']),1)
         self.assertEqual(campaign['conversions']['coverage'],'partial')
         self.assertIsNone(campaign['conversions']['reported_count'])
+
+    def test_google_country_installs_collected_and_package_checked(self):
+        import urllib.parse
+        country_name = f'stats/installs/installs_{c.APP}_202612_country.csv'
+        csv_text = (
+            'Date,Package name,Country,Daily Device Installs,Daily User Installs,Active Device Installs,Install events\n'
+            f'2026-12-10,{c.APP},US,1,1,2,1\n'
+            f'2026-12-15,{c.APP},JP,2,2,3,2\n'
+            f'2026-12-18,{c.APP},DE,4,4,5,4\n'
+        ).encode('utf-16')
+        def fake_request(url, token, data=None, form=False):
+            if urllib.parse.urlencode({'prefix': country_name}) in url:
+                return {'items': [{'name': country_name, 'updated': '2026-12-19T16:18:22.587Z'}]}
+            return {'items': []}
+        with patch.object(c, 'signed_token', return_value='test'), \
+             patch.object(c, 'request', side_effect=fake_request), \
+             patch.object(c, 'download', return_value=csv_text):
+            result = c.android_store(dt.date(2026, 12, 12), dt.date(2026, 12, 17))
+        self.assertEqual(len(result['files']), 1)
+        f = result['files'][0]
+        self.assertEqual(f['name'], country_name)
+        self.assertEqual(f['latest_date'], '2026-12-18')
+        self.assertEqual(f['latest_in_window_date'], '2026-12-15')
+        self.assertEqual(len(f['rows']), 1)
+        row = f['rows'][0]
+        self.assertEqual(row['Country'], 'JP')
+        self.assertEqual(row['Daily Device Installs'], '2')
+        self.assertEqual(row['Daily User Installs'], '2')
+        self.assertEqual(row['Active Device Installs'], '3')
+        self.assertEqual(row['Install events'], '2')
+
+    def test_google_store_isolates_inaccessible_country_file_and_preserves_campaign(self):
+        country_name = f'stats/installs/installs_{c.APP}_202612_country.csv'
+        overview_name = f'stats/installs/installs_{c.APP}_202612_overview.csv'
+        traffic_name = f'stats/store_performance/store_performance_{c.APP}_202612_traffic_source.csv'
+        def read(_base, _token, name, _start, _end):
+            if name == country_name:
+                raise RuntimeError('HTTP 403')
+            if name == overview_name:
+                return {'name': name, 'latest_date': '2026-12-15', 'latest_in_window_date': '2026-12-15', 'rows': [{'Date': '2026-12-15', 'Daily Device Installs': '0'}]}
+            if name == traffic_name:
+                return {'name': name, 'latest_date': '2026-12-15', 'latest_in_window_date': '2026-12-15', 'rows': [{'Date': '2026-12-15', 'UTM source': 'chatgpt', 'UTM campaign': c.NATIVE_CAMPAIGN, 'Store listing acquisitions': '1'}]}
+            return None
+        with patch.object(c, 'signed_token', return_value='test'), patch.object(c, 'google_store_file', side_effect=read):
+            result = c.android_store(dt.date(2026, 12, 12), dt.date(2026, 12, 17))
+        self.assertEqual(result['coverage'], 'partial')
+        self.assertEqual(result['file_errors'], {country_name: 'HTTP 403'})
+        self.assertEqual(len(result['files']), 1)
+        self.assertEqual(result['files'][0]['name'], overview_name)
+        self.assertEqual(result['native_campaign']['coverage'], 'reported_campaign_rows')
+        self.assertEqual(result['native_campaign']['conversions']['reported_count'], 1)
 
     def test_disclosed_conversion_zero_and_unknown_are_distinct(self):
         cases = [

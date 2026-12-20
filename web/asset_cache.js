@@ -29,13 +29,29 @@
     var value = Number(response.headers.get('Content-Length'));
     return Number.isSafeInteger(value) && value > 0 && value <= maxBytes ? value : 0;
   }
-  function valid(response, expectedMime) {
-    return response && response.status === 200 && !response.redirected && length(response) &&
-      (response.headers.get('Content-Type') || '').split(';')[0].trim() === (expectedMime || 'application/octet-stream') &&
-      !response.headers.get('Content-Encoding');
+  function valid(response, expectedMime, forWrite) {
+    if (!response || response.status !== 200 || response.redirected) return false;
+    var mime = (response.headers.get('Content-Type') || '').split(';')[0].trim();
+    if (mime !== (expectedMime || 'application/octet-stream')) return false;
+    var enc = (response.headers.get('Content-Encoding') || '').trim();
+    if (!enc) {
+      return length(response) > 0 || (!forWrite && response.headers.get('X-WW-Decoded-Cache') === '1');
+    }
+    // Cloudflare edge-compresses application/wasm with zstd/br/gzip and omits
+    // Content-Length. Allow caching the decoded WASM stream after validating magic bytes.
+    return Boolean(forWrite && expectedMime === 'application/wasm' && /^(zstd|br|gzip)$/i.test(enc));
   }
   function remember(cache, key, response) {
-    var expected = length(response), count = 0, active = true, cacheController;
+    var enc = (response.headers.get('Content-Encoding') || '').trim();
+    var expected = enc ? 0 : length(response), count = 0, active = true, cacheController;
+    var storeHeaders = new Headers(response.headers);
+    if (enc) {
+      storeHeaders.delete('Content-Encoding');
+      storeHeaders.delete('Content-Length');
+      storeHeaders.set('X-WW-Decoded-Cache', '1');
+    }
+    var checkMagic = expected === 0 && key.mime === 'application/wasm';
+    var magicBytes = [0x00, 0x61, 0x73, 0x6d], magicSeen = 0;
     var lagLimit = key.mime === 'application/wasm' ? 48 * 1024 * 1024 : maxCacheLag;
     var reader = response.body.getReader(), failWrite;
     var aborted = new Promise(function (_, reject) { failWrite = reject; });
@@ -57,8 +73,9 @@
           var next = await reader.read();
           if (next.done) {
             if (active) {
-              if (count !== expected) stopCache(new Error('Truncated game pack'));
-              else { active = false; cacheController.close(); }
+              if (expected > 0 ? count !== expected : (count === 0 || (checkMagic && magicSeen < 4))) {
+                stopCache(new Error('Truncated game pack'));
+              } else { active = false; cacheController.close(); }
             }
             reader.releaseLock();
             controller.close();
@@ -66,7 +83,16 @@
           }
           count += next.value.byteLength;
           if (active) {
-            if (count > expected) stopCache(new Error('Oversized game pack'));
+            if (checkMagic && magicSeen < 4) {
+              for (var i = 0; i < next.value.byteLength && magicSeen < 4; i++, magicSeen++) {
+                if (next.value[i] !== magicBytes[magicSeen]) {
+                  stopCache(new Error('Invalid wasm header'));
+                  break;
+                }
+              }
+            }
+            if (!active) { /* aborted above */ }
+            else if (count > (expected > 0 ? expected : maxBytes)) stopCache(new Error('Oversized game pack'));
             else if (cacheController.desiredSize < next.value.byteLength) stopCache(new Error('Cache sink too slow'));
             else {
               cacheController.enqueue(next.value);
@@ -85,7 +111,7 @@
       }
     }, {highWaterMark:0});
     var work = Promise.race([
-      Promise.resolve().then(function () { return cache.put(key.url, new Response(cacheBody, {status:200, headers:response.headers})); }),
+      Promise.resolve().then(function () { return cache.put(key.url, new Response(cacheBody, {status:200, headers:storeHeaders})); }),
       aborted
     ]).then(async function () {
       stats.writes++;
@@ -106,12 +132,12 @@
         return { cache: opened, hit: await opened.match(key.url) };
       })());
       cache = lookup.cache;
-      if (valid(lookup.hit, key.mime)) { stats.hits++; return lookup.hit; }
+      if (valid(lookup.hit, key.mime, false)) { stats.hits++; return lookup.hit; }
       if (lookup.hit) await bounded(cache.delete(key.url));
     } catch (_) { stats.failures++; cache = null; }
     stats.misses++;
     var response = await original(input, init); // Preserve real network errors; never fake success.
-    if (cache && valid(response, key.mime)) {
+    if (cache && valid(response, key.mime, true)) {
       return remember(cache, key, response);
     }
     return response;

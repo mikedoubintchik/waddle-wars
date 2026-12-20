@@ -1,6 +1,6 @@
 // Privacy-bounded first-party analytics. No raw URLs, IP addresses, account IDs,
 // receipt bodies, or arbitrary properties enter storage.
-const EVENTS = new Set(['website_visit', 'load_start', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
+const EVENTS = new Set(['website_visit', 'load_start', 'loader_stage', 'menu_ready', 'app_open', 'session_start', 'session_end', 'run_start', 'run_end', 'tutorial_start', 'tutorial_complete', 'replay', 'client_error', 'cta_click', 'shop_view', 'purchase_attempt', 'purchase_cancel', 'purchase_failure', 'purchase_verification_pending']);
 const RUNTIME_REASONS = new Set(['exception', 'rejection'].flatMap(kind =>
   ['pre_menu', 'post_menu'].flatMap(phase =>
     ['analytics', 'game', 'third_party', 'unknown'].map(bucket => `runtime_${kind}_${phase}_${bucket}`))));
@@ -13,6 +13,14 @@ const LOADER_REASONS = new Set([
   'loader_start',
   'loader_unknown',
 ]);
+const LOADER_STAGES = new Set([
+  'loader_p25',
+  'loader_p50',
+  'loader_p75',
+  'loader_download_done',
+  'loader_engine_start',
+  'loader_stall',
+]);
 const CRAWLER_UA = /\b(?:googlebot|adsbot-google|mediapartners-google|google-inspectiontool|bingbot|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|petalbot|semrushbot|ahrefsbot|gptbot|oai-searchbot|claudebot|perplexitybot|bytespider|facebookexternalhit|twitterbot|linkedinbot)\b/i;
 // The legacy wire key is named consent. 'required' denotes publisher policy,
 // not a player permission grant; older consented client modes remain supported.
@@ -24,7 +32,7 @@ const ENUMS = {
   source: ['direct', 'google', 'bing', 'duckduckgo', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'x', 'threads', 'pinterest', 'hackernews', 'producthunt', 'itch', 'crazygames', 'poki', 'minireview', 'appraven', 'email', 'other'],
   placement: ['hero', 'footer', 'menu', 'results', 'shop', 'other'],
   destination: ['play_browser', 'app_store', 'google_play', 'other'],
-  reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown', ...RUNTIME_REASONS, ...LOADER_REASONS],
+  reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown', ...RUNTIME_REASONS, ...LOADER_REASONS, ...LOADER_STAGES],
   code: ['loader', 'scene_load', 'network', 'runtime', 'payment', 'cancelled', 'unknown'],
 };
 const ID = /^(?:[a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/;
@@ -56,6 +64,8 @@ export function validateEvent(body, env = {}) {
   if (body.event === 'client_error' && !body.code) return false;
   if (RUNTIME_REASONS.has(body.reason) && !(body.event === 'client_error' && body.code === 'runtime' && body.platform === 'web' && body.surface === 'web_app')) return false;
   if (LOADER_REASONS.has(body.reason) && !(body.event === 'client_error' && body.code === 'loader' && body.platform === 'web' && body.surface === 'web_app')) return false;
+  if (body.event === 'loader_stage' && !(body.platform === 'web' && body.surface === 'web_app' && LOADER_STAGES.has(body.reason))) return false;
+  if (LOADER_STAGES.has(body.reason) && body.event !== 'loader_stage') return false;
   if (body.event === 'purchase_verification_pending' && (!body.product || (body.code !== undefined && !['payment', 'network', 'unknown'].includes(body.code)))) return false;
   if (['run_start', 'run_end', 'replay'].includes(body.event) && !body.run_id) return false;
   if (body.event === 'run_end' && (body.duration_ms === undefined || !body.reason)) return false;

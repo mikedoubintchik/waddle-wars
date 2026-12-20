@@ -221,6 +221,8 @@ static var force_available: bool = false
 func can_sign_in() -> bool:
 	if force_available:
 		return true
+	if GameConfig.is_portal_build():
+		return false
 	return (OS.has_feature("web") or _uses_native_auth()) and not GameConfig.is_headless()
 
 

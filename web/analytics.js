@@ -15,10 +15,12 @@
   var firstMenuDuration = null, menuLoadReported = false;
   var started = root.performance.now(), sessionStarted = started, sessionClosed = false, menuReady = false;
   var runtimeErrorCount = 0, runtimeErrorReasons = Object.create(null);
+  var loaderStagesSeen = Object.create(null), appOpenSent = false;
   var loaderReasons = ['loader_missing_webgl2','loader_missing_feature','loader_download','loader_wasm','loader_fs','loader_start','loader_unknown'];
+  var loaderStages = ['loader_p25','loader_p50','loader_p75','loader_download_done','loader_engine_start','loader_stall'];
   var sources = ['direct','google','bing','duckduckgo','reddit','youtube','tiktok','instagram','facebook','discord','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven','email','other'];
   var media = ['organic','social','email','referral','cpc','other'];
-  var events = ['website_visit','load_start','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
+  var events = ['website_visit','load_start','loader_stage','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
   var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];
   var url = new URL(root.location.href);
   // A single navigation token links one website click to this game page. It is
@@ -84,9 +86,9 @@
       if (!menuLoadReported) { payload.duration_ms = firstMenuDuration; menuLoadReported = true; }
       else delete payload.duration_ms; // Consent changes are not new page loads.
     }
-    // Outbound website clicks must start their own keepalive request. A click
-    // queued behind an in-flight page visit can disappear during navigation.
-    if (immediate === true && event === 'cta_click' && surface === 'website') {
+    // Immediate keepalive bypasses queued requests so clicks or pre-menu
+    // unloads are not lost behind an in-flight POST during navigation.
+    if (immediate === true && ((event === 'cta_click' && surface === 'website') || (event === 'session_end' && gamePage))) {
       try { return root.fetch('https://waddlewars.io/api/telemetry', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,credentials:'omit'})
         .then(function (response) { return response.ok; }).catch(function () { return false; }); }
       catch (_) { return Promise.resolve(false); }
@@ -114,9 +116,20 @@
     write(policyKey,'required-v2');
     session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
     if (gamePage) {
-      loadSent = true; track('load_start'); track('session_start'); track('app_open');
+      loadSent = true; track('load_start'); track('session_start');
     } else track('website_visit');
     notifyConsent();
+  }
+  function markAppOpen() {
+    if (!gamePage || appOpenSent) return false;
+    appOpenSent = true;
+    return track('app_open');
+  }
+  function loaderStage(stage) {
+    if (!gamePage || typeof stage !== 'string' || loaderStages.indexOf(stage) < 0 || loaderStagesSeen[stage]) return false;
+    loaderStagesSeen[stage] = true;
+    var elapsed = Math.min(86400000, Math.max(0, Math.round(root.performance.now() - started)));
+    return track('loader_stage', { reason: stage, duration_ms: elapsed });
   }
   var loaderFailed = false;
   function loaderFailure(reason) {
@@ -150,25 +163,29 @@
     }
   }
   root.WaddleAnalytics = {
-    track:track,setConsent:setConsent,loaderFailure:loaderFailure,
+    track:track,setConsent:setConsent,loaderFailure:loaderFailure,loaderStage:loaderStage,markAppOpen:markAppOpen,
     onConsentChange:function (callback) { consentListener = typeof callback === 'function' ? callback : null; },
     isQA:function () { return qa; },
     setBuild:function (value) { if (typeof value === 'string' && /^[a-zA-Z0-9._-]{1,64}$/.test(value)) build=value; },
     getContext:function () { if (consent === 'off' || qa) return {consent:'off'}; var result=Object.assign({consent:consent,session_id:session},acquisition); if (install) result.install_id=install; return result; }
   };
   root.addEventListener('pagehide',function (event) {
-    if (event && event.persisted) return; // BFCache preserves Godot and its active run.
+    // BFCache preserves Godot once the menu is running, but abandoning before
+    // menu_ready (e.g. mobile back button during download) must still record exit.
+    if (event && event.persisted && menuReady) return;
     if (!gamePage || sessionClosed || consent === 'off' || qa) return;
-    track('session_end',{duration_ms:Math.min(86400000,Math.round(root.performance.now()-sessionStarted)),reason:'background'});
+    track('session_end',{duration_ms:Math.min(86400000,Math.round(root.performance.now()-sessionStarted)),reason:'background'}, !menuReady);
     sessionClosed = true;
     referral = null; // A later BFCache session is not another conversion from this click.
   });
   root.addEventListener('pageshow',function (event) {
-    if (event && event.persisted) return;
+    if (event && event.persisted && !sessionClosed) return;
     if (!gamePage || !sessionClosed || consent === 'off' || qa) return;
     session = uuid(); sessionStarted = root.performance.now(); sessionClosed = false;
     runtimeErrorCount = 0; runtimeErrorReasons = Object.create(null);
-    track('session_start'); track('app_open');
+    loaderStagesSeen = Object.create(null); appOpenSent = false;
+    track('session_start');
+    if (menuReady) markAppOpen();
   });
   // Only the Godot fatal-notice observer calls loaderFailure(). A JavaScript
   // exception before menu_ready is not proof that the engine loader failed.

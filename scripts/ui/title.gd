@@ -359,7 +359,7 @@ func _build_prompt_glow(button: Button) -> Panel:
 static func logo_texture() -> Texture2D:
 	if _logo_texture != null:
 		return _logo_texture
-	var authored := load(AUTHORED_LOGO_PATH) as Texture2D
+	var authored: Texture2D = load(AUTHORED_LOGO_PATH) as Texture2D if ResourceLoader.exists(AUTHORED_LOGO_PATH) else null
 	if authored != null and authored.get_width() > 0:
 		_logo_texture = authored
 		_logo_texture_aspect = float(authored.get_height()) / float(authored.get_width())

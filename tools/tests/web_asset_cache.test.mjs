@@ -109,3 +109,26 @@ test('application/wasm permits up to 48 MiB cache lag while still bounding stall
  assert.equal(slow.api.snapshot().failures,1);
  await assert.rejects(slowCached.arrayBuffer(),/Cache sink too slow/);
 });
+test('caches edge-compressed index.wasm (zstd, no Content-Length) after magic-byte check and strips Content-Encoding',async()=>{
+ const wasmUrl=`${origin}/releases/${a}/index.wasm`;
+ const wasmBytes=new Uint8Array([0x00,0x61,0x73,0x6d,0x01,0x00,0x00,0x00]);
+ const h=harness({fetcher:()=>new Response(wasmBytes,{headers:{'Content-Type':'application/wasm','Content-Encoding':'zstd'}})});
+ const first=new Uint8Array(await (await h.window.fetch(wasmUrl)).arrayBuffer());await h.api.settled();
+ assert.deepEqual(first,wasmBytes);
+ assert.equal(h.api.snapshot().writes,1);
+ assert.equal(h.api.snapshot().failures,0);
+ const stored=h.storage.get('ww-game-pack-v1-'+a).get(wasmUrl);
+ assert.equal(stored.headers.get('Content-Encoding'),null);
+ assert.equal(stored.headers.get('Content-Length'),null);
+ assert.equal(stored.headers.get('X-WW-Decoded-Cache'),'1');
+ const second=new Uint8Array(await (await h.window.fetch(wasmUrl)).arrayBuffer());await h.api.settled();
+ assert.deepEqual(second,wasmBytes);
+ assert.equal(h.calls.length,1);
+ assert.equal(h.api.snapshot().hits,1);
+
+ // Corrupt non-WASM payload with zstd header must be rejected before cache commit
+ const bad=harness({fetcher:()=>new Response(new Uint8Array([0x3c,0x68,0x74,0x6d]),{headers:{'Content-Type':'application/wasm','Content-Encoding':'zstd'}})});
+ await (await bad.window.fetch(wasmUrl)).arrayBuffer();await bad.api.settled();
+ assert.equal(bad.api.snapshot().writes,0);
+ assert.equal(bad.api.snapshot().failures,1);
+});

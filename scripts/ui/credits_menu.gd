@@ -494,7 +494,7 @@ func _process(delta: float) -> void:
 ## where OS.shell_open does nothing, so they go through window.open instead;
 ## headless runs open nothing at all.
 static func _open_url(url: String) -> void:
-	if GameConfig.is_headless():
+	if GameConfig.is_headless() or GameConfig.is_portal_build():
 		return
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.open('%s','_blank')" % url, true)

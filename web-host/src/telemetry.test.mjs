@@ -179,6 +179,34 @@ test('loader diagnostic categories are bounded to web_app loader failures and le
   assert.equal(f.points.length, reasons.length + 1);
 });
 
+test('loader_stage milestones are strictly bounded to web_app and rejected on other events or surfaces', async () => {
+  const f = fixture();
+  const baseStage = { ...valid(), event: 'loader_stage', surface: 'web_app', consent: 'required', install_id: 'e'.repeat(32) };
+  const stages = [
+    'loader_p25',
+    'loader_p50',
+    'loader_p75',
+    'loader_download_done',
+    'loader_engine_start',
+    'loader_stall',
+  ];
+  for (const [i, reason] of stages.entries()) {
+    const res = await f.send({ ...baseStage, event_id: String(i + 1).repeat(32), reason, duration_ms: 1000 * (i + 1) });
+    assert.equal(res.status, 204, reason);
+  }
+  for (const bad of [
+    { ...baseStage, event_id: '9'.repeat(32), reason: undefined },
+    { ...baseStage, event_id: 'a'.repeat(31) + '1', reason: 'loader_wasm' },
+    { ...baseStage, event_id: 'a'.repeat(31) + '2', reason: 'arbitrary_stage' },
+    { ...baseStage, event_id: 'a'.repeat(31) + '3', surface: 'website', reason: 'loader_p25' },
+    { ...baseStage, event_id: 'a'.repeat(31) + '4', platform: 'ios', surface: 'ios', reason: 'loader_p25' },
+    { ...baseStage, event_id: 'a'.repeat(31) + '5', event: 'app_open', reason: 'loader_p25' },
+  ]) {
+    assert.equal((await f.send(bad)).status, 400, JSON.stringify(bad));
+  }
+  assert.equal(f.points.length, stages.length);
+});
+
 test('known crawlers are silently excluded without storing D1 rows, and CORS preflight is cached 24h', async () => {
   const f = fixture();
   const preflight = await worker.fetch(new Request('https://waddlewars.io/api/telemetry', {

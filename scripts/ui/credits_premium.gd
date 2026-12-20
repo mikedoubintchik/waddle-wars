@@ -93,7 +93,10 @@ func _build() -> void:
 	links.name = "CreditsJournalLinks"
 	links.add_theme_constant_override("separation", roundi(20 * unit))
 	layout.add_child(links)
-	for entry: Array in [["LICENSES", _show_licenses, "book"], ["PRIVACY", func() -> void: OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)), "shield"]]:
+	var link_entries: Array = [["LICENSES", _show_licenses, "book"]]
+	if not GameConfig.is_portal_build():
+		link_entries.append(["PRIVACY", func() -> void: OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)), "shield"])
+	for entry: Array in link_entries:
 		var button := ExpeditionMenuStyle.button(entry[0], false, roundi(27 * unit), 88 * unit)
 		button.name = "Credits" + String(entry[0]).capitalize()
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

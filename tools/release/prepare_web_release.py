@@ -93,13 +93,14 @@ def prepare(out, godot, seed_imports_from=None):
     gallery=module('release_inventory',ROOT/'tools/qa/gallery_iteration.py')
     web=module('release_web_preset',ROOT/'tools/qa/runner_web_perf.py')
     profile=module('release_import_profile',ROOT/'tools/release/web_import_profile.py')
+    diet=module('release_diet_profile',ROOT/'tools/release/web_diet_profile.py')
     memory=module('release_pack_memory',ROOT/'tools/release/web_pack_memory.py')
     startup=module('release_startup_loader',ROOT/STARTUP_HELPER)
     serial=module('release_serial_import',ROOT/'tools/release/serial_import.py')
     source=gallery.snapshot(ROOT)
     imports=import_sidecars()
     web_inputs=static_inputs(analytics)
-    tooling={str(p.relative_to(ROOT)):sha(p) for p in [ROOT/'tools/release/prepare_web_release.py',ROOT/'tools/release/native_release.py',ROOT/'tools/release/publish_web_candidate.py',ROOT/'tools/release/web_import_profile.py',ROOT/'tools/release/web_pack_memory.py',ROOT/'tools/release/serial_import.py',*([ROOT/'tools/release/warm_import_seed.py'] if seed_imports_from else []),ROOT/'tools/art/release_scope.py',ROOT/'tools/sync_web_analytics.py',ROOT/'tools/sync_web_asset_cache.py',ROOT/'tools/sync_web_loading_scheduler.py',ROOT/'tools/stage_web_analytics.py']}
+    tooling={str(p.relative_to(ROOT)):sha(p) for p in [ROOT/'tools/release/prepare_web_release.py',ROOT/'tools/release/native_release.py',ROOT/'tools/release/publish_web_candidate.py',ROOT/'tools/release/web_import_profile.py',ROOT/'tools/release/web_diet_profile.py',ROOT/'tools/release/web_pack_memory.py',ROOT/'tools/release/serial_import.py',*([ROOT/'tools/release/warm_import_seed.py'] if seed_imports_from else []),ROOT/'tools/art/release_scope.py',ROOT/'tools/sync_web_analytics.py',ROOT/'tools/sync_web_asset_cache.py',ROOT/'tools/sync_web_loading_scheduler.py',ROOT/'tools/stage_web_analytics.py']}
     tooling[STARTUP_HELPER]=sha(ROOT/STARTUP_HELPER)
     identity=hashlib.sha256(json.dumps({'source':source['fingerprint'],'tooling':tooling,'import_sidecars':imports,'web_static_inputs':web_inputs,'leaderboard':release_channels.leaderboard_release_fields('production')},sort_keys=True).encode()).hexdigest()
     build_id='web-'+dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d')+'-'+identity[:12]
@@ -120,6 +121,8 @@ def prepare(out, godot, seed_imports_from=None):
     write(out/'web-optional-art-receipt.json',optional_art)
     startup_art=profile.trim_startup_art(project,ROOT)
     write(out/'web-startup-art-receipt.json',startup_art)
+    diet_receipt=diet.apply_web_diet_to_project(project,ROOT)
+    write(out/'web-diet-receipt.json',diet_receipt)
     channel=stamp_production_leaderboard(project)
     if seed_imports_from:
         warm_seed = module('release_warm_import_seed', ROOT/'tools/release/warm_import_seed.py')
@@ -143,8 +146,13 @@ def prepare(out, godot, seed_imports_from=None):
         text=log.read_text();okay=r.returncode==0 and 'SCRIPT ERROR:' not in text and not re.search(r'^ERROR:',text,re.M)
         receipt.append({'phase':phase,'code':r.returncode,'seconds':round(time.monotonic()-began,2),'log_sha256':sha(log),'error':not okay});write(out/'export-receipt.json',receipt)
         if not okay:raise RuntimeError(f'{phase} failed; see {log}')
-    packed=profile.verify_pack(build/'index.pck',project/'data/web/ui_import_profile.json',
-                               release_scope_root=ROOT,split_optional_art=True,trimmed_startup_art=True)
+    optional_paths={row['path'] for row in profile.optional_outfit_rows(profile.load_profile(project/'data/web/ui_import_profile.json'))}
+    optional_paths.update(str(profile.COURSE_POSTER_ROOT/name) for name in profile.COURSE_POSTERS)
+    packed=diet.verify_web_diet_pack(build/'index.pck',
+                                     release_scope_root=ROOT,
+                                     optional_paths=optional_paths,
+                                     startup_exclusions=profile.STARTUP_ART_EXCLUSIONS,
+                                     icon_destination=profile.WEB_ICON_DESTINATION)
     write(out/'web-import-pack-receipt.json',packed)
     write(out/'pack-memory-receipt.json',memory.apply(build/'index.js'))
     write(out/'startup-loader-receipt.json',startup.apply(build/'index.js'))

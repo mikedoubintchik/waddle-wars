@@ -98,7 +98,7 @@ func _ready() -> void:
 	scroll.add_child(_columns)
 	_hero = TextureRect.new()
 	_hero.name = "FeedbackPenguin"
-	_hero.texture = load(ART)
+	_hero.texture = load(ART) as Texture2D if ResourceLoader.exists(ART) else null
 	_hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_hero.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_hero.mouse_filter = Control.MOUSE_FILTER_IGNORE

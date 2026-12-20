@@ -116,7 +116,10 @@ static func build_card(portrait: bool, ui_scale: float = 1.0, compact: bool = fa
 		maxi(14, roundi(19.0 * s)), maxf(44.0, 58.0 * s))
 	privacy.name = "NewsletterPrivacyLink"
 	privacy.custom_minimum_size.x = maxf(96.0, 128.0 * s)
-	privacy.pressed.connect(func() -> void: OS.shell_open(privacy_url()))
+	privacy.visible = not GameConfig.is_portal_build()
+	privacy.pressed.connect(func() -> void:
+		if not GameConfig.is_portal_build():
+			OS.shell_open(privacy_url()))
 	actions.add_child(privacy)
 
 	if NewsletterPolicy.status() == "subscribed_pending":

@@ -14,6 +14,8 @@ extends Node3D
 ## build cost again, which on the web build is seconds — unacceptable for the
 ## "die, retry immediately" loop this mode lives on.
 
+const ShareCard = preload("res://scripts/network/share_manager.gd")
+const CrazyGamesBridge = preload("res://scripts/network/crazygames_bridge.gd")
 const HitDistortion = preload("res://scripts/runner/runner_hit_distortion.gd")
 const SkyBirds = preload("res://scripts/runner/runner_sky_birds.gd")
 const ReviewRequestPolicy = preload("res://scripts/utilities/review_prompt_policy.gd")
@@ -178,6 +180,13 @@ static var auto_quit_after: float = 0.0
 ## QA replay seed. Ordinary games keep the default random route; harnesses set
 ## this before entering the tree so before/after profiles cover identical art.
 var generation_seed: int = -1
+var active_challenge: Dictionary = {}
+var _challenge_beaten: bool = false
+var _challenge_banner_layer: CanvasLayer = null
+var _challenge_banner: PanelContainer = null
+var _challenge_banner_label: Label = null
+var _challenge_banner_last_text: String = ""
+var _challenge_banner_last_beaten: bool = false
 
 
 func _ready() -> void:
@@ -185,6 +194,9 @@ func _ready() -> void:
 	if Game.mode == Game.Mode.RUNNER and Game.course_id == "runner_daily" \
 			and RunnerDailyChallenge.is_valid_context(Game.runner_daily_context):
 		daily_context = Game.runner_daily_context.duplicate(true)
+	var challenge_entry := resolve_challenge_for_entry(daily_context, ShareCard.get_active_challenge())
+	daily_context = challenge_entry["daily_context"]
+	active_challenge = challenge_entry["challenge"]
 	_qa_native_load_trace = (OS.has_feature("android") or OS.has_feature("ios")) \
 			and (OS.is_debug_build() or bool(ProjectSettings.get_setting(
 		"application/qa/native_load_trace", false)))
@@ -298,6 +310,8 @@ func _ready() -> void:
 			hud.set_missions(missions.rows())
 		_sync_touch_controls()
 		AudioManager.play_music("music_race")
+	_build_challenge_banner()
+	_update_challenge_banner()
 	completed_setup_stages += 1
 	_qa_load_mark("hud_done")
 	_begin_distance_feedback()
@@ -680,6 +694,7 @@ func _process(delta: float) -> void:
 			hud.add_floater("x%d" % multiplier, &"score")
 			AudioManager.play_sfx("sfx_checkpoint")
 	_last_multiplier = multiplier
+	_update_challenge_banner()
 
 	if auto_quit_after > 0.0 and elapsed >= auto_quit_after:
 		_on_death()
@@ -716,6 +731,7 @@ func _enter_running(retry: bool) -> void:
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
 	running = true
+	CrazyGamesBridge.gameplay_start()
 	Telemetry.run_started("runner")
 	if not retry:
 		missions.begin_run()
@@ -1179,6 +1195,7 @@ func _finish_run(completed: bool = false) -> void:
 	_daily_completed = completed and _is_daily()
 	_dead = true
 	running = false
+	CrazyGamesBridge.gameplay_stop()
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
 	_clear_guidance_confirmation()
@@ -1208,6 +1225,7 @@ func _finish_run(completed: bool = false) -> void:
 		if player != null and chaser != null:
 			hud.set_stats(player.distance, fish, int(_score), _last_multiplier,
 				player.hits_left, chaser.gap)
+	_update_challenge_banner()
 	if UITheme.reduced_motion():
 		_camera_shake = 0.0
 		_shake_roll = 0.0
@@ -1231,6 +1249,8 @@ func _finish_run(completed: bool = false) -> void:
 		is_best = score > previous
 	else:
 		is_best = Progression.submit_runner_score(score, player.distance if player != null else 0.0)
+	if is_best or _daily_completed or _challenge_beaten:
+		CrazyGamesBridge.happytime()
 	Progression.increment_stat("runner_runs_finished", 1)
 	var play_streak := _apply_play_streak_settlement()
 	Progression.evaluate_runner_achievements()
@@ -1446,6 +1466,8 @@ func restart() -> void:
 	_ramp_airborne = false
 	_last_multiplier = 1
 	_last_biome_band = 0
+	_challenge_beaten = false
+	_update_challenge_banner()
 	ramps_hit = 0
 	near_misses = 0
 	missions.begin_run()
@@ -2001,6 +2023,7 @@ func _toggle_pause() -> void:
 		player.set_input_enabled(false)
 	SaveManager.set_gameplay_defer_autosave(false, true)
 	tree.paused = true
+	CrazyGamesBridge.gameplay_stop()
 	_refresh_guidance()
 	_pause_layer = CanvasLayer.new()
 	_pause_layer.layer = 90
@@ -2177,6 +2200,7 @@ func _close_pause() -> void:
 		player.set_input_enabled(running and not _dead)
 	if running and not _dead:
 		SaveManager.set_gameplay_defer_autosave(true)
+		CrazyGamesBridge.gameplay_start()
 	_refresh_guidance()
 
 
@@ -2195,6 +2219,7 @@ func _set_world_covered(covered: bool) -> void:
 	else:
 		visible = _world_visible_before_cover
 		_restore_covered_viewport()
+	_update_challenge_banner()
 
 
 func _suspend_covered_viewport() -> void:
@@ -2227,6 +2252,7 @@ func _restore_covered_viewport() -> void:
 
 
 func _exit_tree() -> void:
+	CrazyGamesBridge.gameplay_stop()
 	SaveManager.set_gameplay_defer_autosave(false, false)
 	Telemetry.run_ended("quit", 0.0, 0, 0, roundi(elapsed * 1000.0))
 	_set_world_covered(false)
@@ -2241,3 +2267,151 @@ func _exit_tree() -> void:
 	var tree := get_tree()
 	if tree != null and not SceneRouter.is_busy():
 		tree.paused = false
+
+
+## --- Playable challenge deep-link target banner -----------------------------
+
+## Resolves the effective mode and Daily Trail context when entering Waddle Run
+## with an optional deep-linked challenge. Preserves an explicit menu Daily Trail
+## selection if one was already supplied.
+static func resolve_challenge_for_entry(existing_daily: Dictionary, challenge: Dictionary) -> Dictionary:
+	var has_daily := RunnerDailyChallenge.is_valid_context(existing_daily)
+	if challenge.is_empty() or not bool(challenge.get("active", false)):
+		return {
+			"mode": "daily" if has_daily else "runner",
+			"daily_context": existing_daily.duplicate(true) if has_daily else {},
+			"challenge": {},
+		}
+	var challenge_mode := String(challenge.get("mode", ""))
+	if has_daily:
+		return {
+			"mode": "daily",
+			"daily_context": existing_daily.duplicate(true),
+			"challenge": challenge.duplicate(true) if challenge_mode == "daily" else {},
+		}
+	if challenge_mode == "daily":
+		var day_str := String(challenge.get("day", ""))
+		var resolved_ctx := RunnerDailyChallenge.for_day(day_str)
+		if RunnerDailyChallenge.is_valid_context(resolved_ctx):
+			return {
+				"mode": "daily",
+				"daily_context": resolved_ctx,
+				"challenge": challenge.duplicate(true),
+			}
+		var fallback_ctx := RunnerDailyChallenge.for_day("")
+		return {
+			"mode": "daily",
+			"daily_context": fallback_ctx,
+			"challenge": challenge.duplicate(true),
+		}
+	return {
+		"mode": "runner",
+		"daily_context": {},
+		"challenge": challenge.duplicate(true),
+	}
+
+
+## Pure display model for the active challenge target badge.
+static func challenge_banner_state(challenge: Dictionary, current_score: float, current_distance: float) -> Dictionary:
+	if challenge.is_empty() or not bool(challenge.get("active", false)):
+		return {"visible": false, "text": "", "beaten": false, "mode": ""}
+	var challenge_mode := String(challenge.get("mode", ""))
+	if challenge_mode == "daily":
+		var target_m := int(challenge.get("target_dist", 0))
+		if target_m <= 0:
+			return {"visible": false, "text": "", "beaten": false, "mode": ""}
+		var meters := maxi(roundi(maxf(current_distance, 0.0)), 0)
+		var beaten := meters >= target_m
+		return {
+			"visible": true,
+			"text": "Challenge Beat! (%dm / %dm)" % [meters, target_m] if beaten else ShareCard.format_challenge_banner(challenge),
+			"beaten": beaten,
+			"mode": "daily",
+		}
+	if challenge_mode == "runner":
+		var target_pts := int(challenge.get("target_score", 0))
+		if target_pts <= 0:
+			return {"visible": false, "text": "", "beaten": false, "mode": ""}
+		var pts := maxi(int(current_score), 0)
+		var beaten := pts >= target_pts
+		return {
+			"visible": true,
+			"text": "Challenge Beat! (%d pts)" % pts if beaten else ShareCard.format_challenge_banner(challenge),
+			"beaten": beaten,
+			"mode": "runner",
+		}
+	return {"visible": false, "text": "", "beaten": false, "mode": ""}
+
+
+## Builds a non-blocking challenge target pill ready to mount in any UI or test host.
+static func build_challenge_banner_control(challenge: Dictionary, current_score: float = 0.0, current_distance: float = 0.0) -> PanelContainer:
+	var state := challenge_banner_state(challenge, current_score, current_distance)
+	var panel := PanelContainer.new()
+	panel.name = "RunnerChallengeBanner"
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.offset_top = 18.0
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.11, 0.42, 0.24, 0.94) if bool(state["beaten"]) else Color(0.07, 0.24, 0.42, 0.92)
+	style.border_color = Color(0.98, 0.84, 0.30, 0.95) if bool(state["beaten"]) else Color(0.50, 0.83, 1.0, 0.85)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(18)
+	style.content_margin_left = 18.0
+	style.content_margin_right = 18.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	panel.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.name = "RunnerChallengeBannerLabel"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 22)
+	label.add_theme_color_override("font_color", Color(0.98, 0.96, 0.80) if bool(state["beaten"]) else Color(0.94, 0.98, 1.0))
+	label.text = String(state["text"])
+	panel.add_child(label)
+	panel.visible = bool(state["visible"])
+	return panel
+
+
+func _build_challenge_banner() -> void:
+	if active_challenge.is_empty() or _challenge_banner_layer != null:
+		return
+	_challenge_banner_layer = CanvasLayer.new()
+	_challenge_banner_layer.name = "RunnerChallengeBannerLayer"
+	_challenge_banner_layer.layer = 15
+	add_child(_challenge_banner_layer)
+	_challenge_banner = build_challenge_banner_control(active_challenge, _score, player.distance if player != null else 0.0)
+	_challenge_banner_label = _challenge_banner.find_child("RunnerChallengeBannerLabel", true, false) as Label
+	_challenge_banner_layer.add_child(_challenge_banner)
+	_challenge_banner_last_text = _challenge_banner_label.text if _challenge_banner_label != null else ""
+	_challenge_banner_last_beaten = false
+
+
+func _update_challenge_banner() -> void:
+	if _challenge_banner_layer == null or _challenge_banner == null or _challenge_banner_label == null:
+		return
+	var dist := player.distance if player != null else 0.0
+	var state := challenge_banner_state(active_challenge, _score, dist)
+	var should_show := bool(state["visible"]) and not _dead and not _world_covered
+	_challenge_banner_layer.visible = should_show
+	_challenge_banner.visible = should_show
+	if not should_show:
+		return
+	var next_text := String(state["text"])
+	var next_beaten := bool(state["beaten"])
+	if next_beaten and not _challenge_beaten:
+		_challenge_beaten = true
+	if next_text != _challenge_banner_last_text:
+		_challenge_banner_label.text = next_text
+		_challenge_banner_last_text = next_text
+	if next_beaten != _challenge_banner_last_beaten:
+		_challenge_banner_last_beaten = next_beaten
+		var style := _challenge_banner.get_theme_stylebox("panel") as StyleBoxFlat
+		if style != null:
+			style.bg_color = Color(0.11, 0.42, 0.24, 0.94) if next_beaten else Color(0.07, 0.24, 0.42, 0.92)
+			style.border_color = Color(0.98, 0.84, 0.30, 0.95) if next_beaten else Color(0.50, 0.83, 1.0, 0.85)
+		_challenge_banner_label.add_theme_color_override(
+			"font_color",
+			Color(0.98, 0.96, 0.80) if next_beaten else Color(0.94, 0.98, 1.0)
+		)

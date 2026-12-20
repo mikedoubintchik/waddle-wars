@@ -15,6 +15,13 @@ enum Method { WEB_SHARE, NATIVE_SHARE, CLIPBOARD }
 const SHARE_URL: String = "https://play.waddlewars.io"
 const DAILY_TRAIL_SHARE_URL: String = "https://play.waddlewars.io/?utm_source=share&utm_medium=daily_trail"
 const RUNNER_SHARE_URL: String = "https://play.waddlewars.io/?utm_source=share&utm_medium=runner"
+const MAX_CHALLENGE_SCORE: int = 100000000
+const MAX_CHALLENGE_DIST: int = 1000000
+const MAX_QUERY_LENGTH: int = 1024
+
+static var _challenge_override_set: bool = false
+static var _challenge_override: Dictionary = {}
+static var _challenge_consumed: bool = false
 
 ## How long the confirmation toast stays fully visible (seconds).
 const TOAST_HOLD: float = 1.6
@@ -69,17 +76,24 @@ static func daily_link(day: int) -> String:
 	return "%s/?d=%d" % [SHARE_URL, day]
 
 
-## Wordle-style Daily Trail share card with distance, fish, streak day, and tracked URL.
-static func compose_daily_trail_card(distance_m: float, fish: int, streak_day: int) -> String:
+## Wordle-style Daily Trail share card with distance, fish, streak day, and deep-linked challenge URL.
+static func compose_daily_trail_card(distance_m: float, fish: int, streak_day: int, day_str: String = "") -> String:
 	var meters := maxi(roundi(maxf(distance_m, 0.0)), 0)
 	var safe_fish := maxi(fish, 0)
 	var day_num := maxi(streak_day, 0)
+	var url := DAILY_TRAIL_SHARE_URL
+	if meters > 0:
+		var trimmed_day := day_str.strip_edges()
+		var resolved_day := trimmed_day if _is_valid_day(trimmed_day) else Time.get_date_string_from_system(true)
+		url = "%s/?challenge_dist=%d&challenge_mode=daily&challenge_day=%s&utm_source=share&utm_medium=daily_trail" % [
+			SHARE_URL, meters, resolved_day,
+		]
 	if day_num > 0:
 		return "🐧 Waddle Wars Daily Trail — %dm · %d 🐟 — Streak Day %d\nBeat my score: %s" % [
-			meters, safe_fish, day_num, DAILY_TRAIL_SHARE_URL,
+			meters, safe_fish, day_num, url,
 		]
 	return "🐧 Waddle Wars Daily Trail — %dm · %d 🐟\nBeat my score: %s" % [
-		meters, safe_fish, DAILY_TRAIL_SHARE_URL,
+		meters, safe_fish, url,
 	]
 
 
@@ -91,17 +105,175 @@ static func compose_runner_share_card(summary: Dictionary) -> String:
 	var fish := int(summary.get("fish", 0))
 	var streak_day := int(streak.get("current", 0))
 	if String(run_mode.get("id", "")) == "daily":
-		return compose_daily_trail_card(distance_m, fish, streak_day)
+		return compose_daily_trail_card(distance_m, fish, streak_day, String(run_mode.get("date", "")))
 	var meters := maxi(roundi(maxf(distance_m, 0.0)), 0)
 	var safe_fish := maxi(fish, 0)
 	var safe_score := maxi(int(summary.get("score", 0)), 0)
+	var url := RUNNER_SHARE_URL
+	if safe_score > 0:
+		url = "%s/?challenge_score=%d&challenge_mode=runner&utm_source=share&utm_medium=runner" % [
+			SHARE_URL, safe_score,
+		]
 	if streak_day > 0:
 		return "🐧 Waddle Wars — %d pts · %dm · %d 🐟 — Streak Day %d\nBeat my score: %s" % [
-			safe_score, meters, safe_fish, streak_day, RUNNER_SHARE_URL,
+			safe_score, meters, safe_fish, streak_day, url,
 		]
 	return "🐧 Waddle Wars — %d pts · %dm · %d 🐟\nBeat my score: %s" % [
-		safe_score, meters, safe_fish, RUNNER_SHARE_URL,
+		safe_score, meters, safe_fish, url,
 	]
+
+
+## Pure query-string parser for playable challenge deep links.
+## Returns an empty Dictionary for missing, negative, oversized, or malformed/XSS inputs.
+static func parse_challenge_query(query: String) -> Dictionary:
+	var clean := query.strip_edges()
+	var hash_idx := clean.find("#")
+	if hash_idx >= 0:
+		clean = clean.substr(0, hash_idx)
+	if clean.begins_with("?"):
+		clean = clean.substr(1)
+	if clean.is_empty() or clean.length() > MAX_QUERY_LENGTH:
+		return {}
+
+	var params: Dictionary = {}
+	for pair: String in clean.split("&", false):
+		var eq := pair.find("=")
+		if eq <= 0:
+			continue
+		var k := pair.substr(0, eq).replace("+", " ").uri_decode().strip_edges()
+		var v := pair.substr(eq + 1).replace("+", " ").uri_decode().strip_edges()
+		if k.is_empty():
+			continue
+		params[k] = v
+
+	var raw_mode := String(params.get("challenge_mode", "")).to_lower()
+	if not raw_mode.is_empty() and raw_mode != "runner" and raw_mode != "daily":
+		return {}
+
+	var has_score := params.has("challenge_score")
+	var has_dist := params.has("challenge_dist")
+	var score := _parse_positive_bounded_int(String(params.get("challenge_score", "")), MAX_CHALLENGE_SCORE) if has_score else -1
+	var dist := _parse_positive_bounded_int(String(params.get("challenge_dist", "")), MAX_CHALLENGE_DIST) if has_dist else -1
+
+	if has_score and score <= 0:
+		return {}
+	if has_dist and dist <= 0:
+		return {}
+
+	var raw_day := String(params.get("challenge_day", "")).strip_edges()
+	if not raw_day.is_empty() and not _is_valid_day(raw_day):
+		return {}
+
+	var resolved_mode := raw_mode
+	if resolved_mode.is_empty():
+		if dist > 0 and score <= 0:
+			resolved_mode = "daily"
+		elif score > 0:
+			resolved_mode = "runner"
+		else:
+			return {}
+
+	if resolved_mode == "runner":
+		if score <= 0:
+			return {}
+		var runner_challenge := {
+			"active": true,
+			"mode": "runner",
+			"target_score": score,
+			"target_dist": 0,
+			"day": "",
+		}
+		runner_challenge["banner_text"] = format_challenge_banner(runner_challenge)
+		return runner_challenge
+
+	# resolved_mode == "daily"
+	if dist <= 0:
+		return {}
+	var daily_challenge := {
+		"active": true,
+		"mode": "daily",
+		"target_score": 0,
+		"target_dist": dist,
+		"day": raw_day,
+	}
+	daily_challenge["banner_text"] = format_challenge_banner(daily_challenge)
+	return daily_challenge
+
+
+static func format_challenge_banner(challenge: Dictionary) -> String:
+	if challenge.is_empty() or not bool(challenge.get("active", false)):
+		return ""
+	var challenge_mode := String(challenge.get("mode", ""))
+	if challenge_mode == "runner":
+		var pts := int(challenge.get("target_score", 0))
+		return "Challenge: Beat %d pts!" % pts if pts > 0 else ""
+	if challenge_mode == "daily":
+		var dist := int(challenge.get("target_dist", 0))
+		return "Challenge: Beat %dm on Daily Trail!" % dist if dist > 0 else ""
+	return ""
+
+
+## Reads URL query parameters on Web via JavaScriptBridge; safe no-op on native/headless.
+static func read_web_challenge() -> Dictionary:
+	if GameConfig.is_headless() or not OS.has_feature("web"):
+		return {}
+	var probe: Variant = JavaScriptBridge.eval("window.location.search || ''", true)
+	var query := String(probe) if probe != null else ""
+	return parse_challenge_query(query)
+
+
+static func get_active_challenge(query_override: String = "") -> Dictionary:
+	if not query_override.is_empty():
+		return parse_challenge_query(query_override)
+	if _challenge_consumed:
+		return {}
+	if _challenge_override_set:
+		return _challenge_override.duplicate(true)
+	return read_web_challenge()
+
+
+static func set_challenge_override(query: String) -> Dictionary:
+	_challenge_override = parse_challenge_query(query)
+	_challenge_override_set = not _challenge_override.is_empty()
+	_challenge_consumed = false
+	return _challenge_override.duplicate(true)
+
+
+static func clear_challenge() -> void:
+	_challenge_override = {}
+	_challenge_override_set = false
+	_challenge_consumed = true
+
+
+static func _parse_positive_bounded_int(raw: String, ceiling: int) -> int:
+	if raw.is_empty() or raw.length() > 12:
+		return -1
+	for i: int in raw.length():
+		var code := raw.unicode_at(i)
+		if code < 48 or code > 57:
+			return -1
+	var parsed := raw.to_int()
+	if parsed <= 0 or parsed > ceiling:
+		return -1
+	return parsed
+
+
+static func _is_valid_day(day: String) -> bool:
+	if day.length() != 10 or day.substr(4, 1) != "-" or day.substr(7, 1) != "-":
+		return false
+	for i: int in [0, 1, 2, 3, 5, 6, 8, 9]:
+		var code := day.unicode_at(i)
+		if code < 48 or code > 57:
+			return false
+	var year := int(day.substr(0, 4))
+	var month := int(day.substr(5, 2))
+	var date := int(day.substr(8, 2))
+	if year < 2020 or year > 2099 or month < 1 or month > 12:
+		return false
+	var days := [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+	if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+		days[1] = 29
+	return date >= 1 and date <= int(days[month - 1])
 
 
 static func compose_challenge_text() -> String:

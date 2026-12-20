@@ -596,7 +596,8 @@ func _account_privacy(parent: VBoxContainer, has_profile: bool, has_ad_measureme
 		copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if _portrait: copy.add_theme_font_size_override("font_size", _phone_font(16))
 		explanation.add_child(copy)
-	_account_link(details, "PRIVACY POLICY", "SettingsPrivacyPolicy", "privacy", privacy_policy_url(OS.has_feature("web")))
+	if not GameConfig.is_portal_build():
+		_account_link(details, "PRIVACY POLICY", "SettingsPrivacyPolicy", "privacy", privacy_policy_url(OS.has_feature("web")))
 	if has_profile:
 		var privacy := _account_card(details, "SettingsAccountPrivacy")
 		if not is_instance_valid(_deletion):
@@ -620,7 +621,9 @@ func _account_link(parent: Control, caption: String, node_name: String, symbol: 
 	link.icon = _setting_icon(symbol)
 	link.expand_icon = true
 	link.add_theme_constant_override("icon_max_width", roundi(_s(47)))
-	link.pressed.connect(func() -> void: OS.shell_open(url))
+	link.pressed.connect(func() -> void:
+		if not GameConfig.is_portal_build():
+			OS.shell_open(url))
 	parent.add_child(link)
 	if _portrait: _account_chevron(link)
 
@@ -803,6 +806,8 @@ func _platform_review_url() -> String:
 
 
 func _newsletter_controls(parent: VBoxContainer) -> void:
+	if GameConfig.is_portal_build():
+		return
 	parent.add_child(NewsletterUI.build_card(_portrait, _scale, false))
 
 
