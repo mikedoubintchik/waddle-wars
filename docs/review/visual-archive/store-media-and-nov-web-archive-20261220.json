@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "completed_utc": "2026-12-20T19:38:30.089281+00:00",
+  "drive_folder_id": "1oINQOyWLUliiAs26-O37nhjuNSKtYm7R",
+  "drive_folder_name": "Waddle Wars \u2014 Store Media & Nov Web Evidence Archive \u2014 2026-12-20",
+  "drive_folder_url": "https://drive.google.com/drive/folders/1oINQOyWLUliiAs26-O37nhjuNSKtYm7R",
+  "files": [
+    {
+      "name": "store-media-20261024-stills.zip",
+      "drive_id": "1v_PpFtBaIS-KR16GQq1JaOpXf41F0osb",
+      "bytes": 164799610,
+      "sha256": "8f37bd7a23d236136577703a0f143731117d08c9b92cf3869bc30ddf9a964d97",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "retained-web-build-evidence-20261120.tar.gz",
+      "drive_id": "1BeBlZAJfiD3VPmUVdkDbuKGyZhdR82iB",
+      "bytes": 268354249,
+      "sha256": "7f31e28b09811915652fdc765a5d98980a227b8f71d173ae591b21012937de1e",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "manifest-sha256.json",
+      "drive_id": "1QS37svVZD8ZxseF4E6CGtaYz12GoJsV2",
+      "bytes": 2159376,
+      "sha256": "c6dfe1f794d392029ec9c0c693c1bac940aff4866a7712cfb41857060a84035a",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "gameplay-source.avi",
+      "drive_id": "18mItY3zs_bYMQrB1VEmdgTWM1SGowN-q",
+      "bytes": 132676028,
+      "sha256": "2d3ccf450bdb98128a1831e9b66dfc532802a0187b14c119cd16ba608793a96d",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "portrait-gameplay-source.avi",
+      "drive_id": "1kQlxqBFqenJbXioIUb2ZJcj_diUMqzAA",
+      "bytes": 187429936,
+      "sha256": "e50ecb52da887851e7284d236ca6799dc44c38d1bbdf8b5f8abd094339a6f5df",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "waddle-wars-app-preview49.mp4",
+      "drive_id": "1Lk62PFJpIQMGrwGxO8EWZn6mXWOkQYAD",
+      "bytes": 36231728,
+      "sha256": "572e6bbae5bd27fb0f02c7f1d29132687bd5683977ededc13b07a1e5f9fe95c2",
+      "raw_readback_verified": true
+    },
+    {
+      "name": "waddle-wars-preview49.mp4",
+      "drive_id": "1SI5rENe2AstqYCd7gRznOatSlhJveMIm",
+      "bytes": 42443282,
+      "sha256": "107c74ab16c49ea85a1c36d9ff4fe5c2812e5b58d7df0f372550f2ba5ad8bea6",
+      "raw_readback_verified": true
+    }
+  ],
+  "CURRENT": {
+    "drive_id": "15NZqD-aE3Uf1nxr6cKJl4oHjBovpK_Qg",
+    "before_sha256": "e32f5847aa80ba973c8d9a5d53cdb6ce47ccf5b24bf7e4dff4eb79fa0dcbe410",
+    "after_sha256": "93563f7ac93339b57299ed54b7e27dcef051906823b263ae67372ee1e3a983c2",
+    "readback_verified": true
+  },
+  "preserved_native_source_audit": {
+    "path": "/Users/ninja/Fun/waddle-wars/build/preserved-native-source",
+    "decision": "safe_delete_without_drive_upload",
+    "details": "Two unmodified upstream Godot 4.7.1-stable (a13da4f) clones (0 custom patches, 1 deleted .ctex, compiled bin/) plus two Oct 14 SwiftPM checkout caches for deprecated RevenueCat (purchases-ios)."
+  },
+  "retained_registered_qa_folder": "/Users/ninja/Fun/waddle-wars/qa_shots/web-release126-qa-20261216",
+  "available_before_bytes": 21651718144,
+  "available_after_bytes": 24367730688,
+  "actual_reclaimed_bytes": 2716012544,
+  "removed_local_dirs": [
+    "/Users/ninja/Fun/waddle-wars/build/preserved-native-source",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/store-media-20261024",
+    "/Users/ninja/Fun/waddle-wars/qa_shots/retained-web-build-evidence-20261120"
+  ],
+  "missing_protected_paths": []
+}

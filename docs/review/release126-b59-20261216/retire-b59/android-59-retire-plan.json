@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "platform": "android",
+  "dependency_roots": [
+    "/Users/ninja/Fun/waddle-wars"
+  ],
+  "live_reference_files": [],
+  "generations": [
+    {
+      "build": 59,
+      "roots": [
+        "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-release126-production-b59"
+      ],
+      "disposition": "released",
+      "evidence": "/Users/ninja/Fun/waddle-wars/docs/review/release126-b59-20261216/retire-b59/android-59-released.json"
+    }
+  ],
+  "receipt": "/Users/ninja/Fun/waddle-wars/docs/review/release126-b59-20261216/retire-b59/android-59-retire-receipt.json"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "completed_utc": "2026-12-20T19:54:17.304150+00:00",
+  "policy": "lean-build-storage-qa-20261220",
+  "summary": "Switched to single-command build_batch.py exec lock, zero Drive backups for disposable builds/routine QA, changed-screens smoke QA, and pruned legacy bloat.",
+  "sweep_available_before_bytes": 24371642368,
+  "sweep_available_after_bytes": 30718963712,
+  "sweep_actual_reclaimed_bytes": 6347321344,
+  "sweep_removed_items": 415,
+  "sweep_removed_logical_bytes": 6578239764,
+  "day_baseline_available_bytes": 14301339648,
+  "day_total_reclaimed_bytes": 16417624064,
+  "drive_archives_preserved": {
+    "oct_gallery_baseline": "1VKhhEvmAfblvl5ULHOtApBzxhUDZq6h0",
+    "dec20_store_media_and_nov_web": "1oINQOyWLUliiAs26-O37nhjuNSKtYm7R"
+  },
+  "registry_status": "complete",
+  "registry_active_outputs": [
+    "/Users/ninja/Fun/waddle-wars/build/sdk-release126-20261216",
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/ios-release126-production-b59",
+    "/Users/ninja/Fun/waddle-wars/build/web-worker",
+    "/Users/ninja/Fun/waddle-wars/build/web-perf-diet-20261220",
+    "/Users/ninja/Fun/waddle-wars/build/crazygames-portal-20261220"
+  ],
+  "tests_passed": [
+    "tools/storage/test_build_batch.py (62/62 OK)",
+    "tools/qa/test_gallery_iteration.py (30/30 OK via bundled Pillow Python)"
+  ],
+  "preexisting_untouched_test_notes": [
+    "tools/qa/test_retire_visual_cache.py (17/19 OK; 2 pre-existing failures on untouched retire_visual_cache.py bundle fixture: Unpreserved file renamed-download.zip)"
+  ]
+}

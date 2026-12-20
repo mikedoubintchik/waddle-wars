@@ -566,5 +566,88 @@ class BatchTests(unittest.TestCase):
         result=subprocess.run([sys.executable,str(root/'tools/release/build_native.py'),'--help'],text=True,capture_output=True)
         self.assertEqual(result.returncode,0,result.stderr)
 
+    def test_exec_lean_retires_old_dir_and_allows_nested_output_and_qa_child(self):
+        current = self.build / 'web-current'
+        current.mkdir(exist_ok=True)
+        nested = current / 'sub'
+        module = Path(batch.__file__).resolve()
+        receipt = self.base / 'receipts/lean.json'
+        cmd = [
+            sys.executable, '-c',
+            (
+                f"import runpy; m=runpy.run_path({str(module)!r});"
+                f"m['require_lease'].__globals__['STATE_ROOT']=__import__('pathlib').Path({str(self.state)!r});"
+                f"m['require_lease']({str(nested)!r}, 'web');"
+                f"m['require_lease']({str(nested)!r}, 'qa');"
+                f"assert __import__('pathlib').Path({str(self.old)!r}).exists()"
+            ),
+        ]
+        with patch.object(batch, 'STATE_ROOT', self.state), patch.object(batch, 'activity'), contextlib.redirect_stdout(io.StringIO()):
+            rc = batch.exec_lean('web', current, cmd, retire_paths=[self.old], receipt_path=receipt, state_root=self.state)
+        self.assertEqual(rc, 0)
+        self.assertFalse(self.old.exists())
+        self.assertEqual(batch.read(receipt)['status'], 'lean_batch_complete')
+        self.assertEqual(batch.read(self.state / 'state.json')['status'], 'complete')
+
+    def test_exec_lean_rejects_outside_destination_and_platform_escalation(self):
+        current = self.build / 'qa-current'
+        current.mkdir(exist_ok=True)
+        module = Path(batch.__file__).resolve()
+        outside = self.build / 'other'
+        cmd_out = [
+            sys.executable, '-c',
+            f"import runpy; m=runpy.run_path({str(module)!r});m['require_lease'].__globals__['STATE_ROOT']=__import__('pathlib').Path({str(self.state)!r});m['require_lease']({str(outside)!r}, 'qa')",
+        ]
+        cmd_esc = [
+            sys.executable, '-c',
+            f"import runpy; m=runpy.run_path({str(module)!r});m['require_lease'].__globals__['STATE_ROOT']=__import__('pathlib').Path({str(self.state)!r});m['require_lease']({str(current)!r}, 'android')",
+        ]
+        with patch.object(batch, 'STATE_ROOT', self.state), patch.object(batch, 'activity'), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertNotEqual(batch.exec_lean('qa', current, cmd_out, state_root=self.state), 0)
+            self.assertNotEqual(batch.exec_lean('qa', current, cmd_esc, state_root=self.state), 0)
+
+    def test_exec_lean_failure_preserves_retire_and_releases_lock(self):
+        current = self.build / 'web-fail'
+        current.mkdir(exist_ok=True)
+        with patch.object(batch, 'STATE_ROOT', self.state), patch.object(batch, 'activity'), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(batch.exec_lean('web', current, [sys.executable, '-c', 'raise SystemExit(5)'], retire_paths=[self.old], state_root=self.state), 5)
+            self.assertTrue(self.old.exists())
+            self.assertEqual(batch.read(self.state / 'state.json')['status'], 'complete')
+            self.assertEqual(batch.exec_lean('web', current, [sys.executable, '-c', 'pass'], retire_paths=[self.old], state_root=self.state), 0)
+        self.assertFalse(self.old.exists())
+
+    def test_exec_lean_refuses_credential_in_retire_dir(self):
+        (self.old / 'cert.mobileprovision').write_bytes(b'profile')
+        current = self.build / 'web-cred'
+        current.mkdir(exist_ok=True)
+        with patch.object(batch, 'STATE_ROOT', self.state), patch.object(batch, 'activity'), self.assertRaisesRegex(ValueError, 'provisioning profile'):
+            batch.exec_lean('web', current, [sys.executable, '-c', 'pass'], retire_paths=[self.old], state_root=self.state)
+        self.assertTrue(self.old.exists())
+
+    def test_prune_registry_drops_missing_entries_and_owned_subpaths(self):
+        live = self.build / 'current'
+        live_sub = live / 'sub'
+        live_sub.mkdir()
+        batch.write(self.state / 'state.json', {
+            'status': 'complete',
+            'tracked_outputs': [
+                {'platform': 'web', 'path': str(self.base / 'missing-dir')},
+                {'platform': 'web', 'path': str(live), 'owned_outputs': [str(live), str(live_sub), str(live / 'gone')]},
+            ],
+        })
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(batch.prune_registry(self.state), 0)
+        tracked = batch.read(self.state / 'state.json')['tracked_outputs']
+        self.assertEqual(len(tracked), 1)
+        self.assertEqual(tracked[0]['path'], str(live))
+        self.assertEqual(tracked[0]['owned_outputs'], [str(live), str(live_sub)])
+
+    def test_legacy_optional_shared_restore_and_superseded_proof(self):
+        self.plan.pop('shared_restore')
+        self.plan['retire'] = [{'root': str(self.old), 'proof': 'superseded'}]
+        path, _ = self.sealed()
+        self.assertEqual(self.invoke(path), 0)
+        self.assertFalse(self.old.exists())
+
 
 if __name__=='__main__': unittest.main()

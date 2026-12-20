@@ -132,8 +132,10 @@ def shape(plan, allow_retired=False):
     fallback = [real(p) for p in plan['fallback']]
     require(all(p.is_dir() for p in fallback), 'Fallback directories required')
     require(len(current) == 1 and len(fallback) <= 1, 'One current and at most one fallback per batch/platform')
-    require(plan.get('warm_cache') and plan.get('shared_restore'), 'Explicit warm cache and shared QA restore required')
-    protected = current + fallback + [real(plan['warm_cache'], False), real(plan['shared_restore'])]
+    require(plan.get('warm_cache'), 'Explicit warm cache required')
+    protected = current + fallback + [real(plan['warm_cache'], False)]
+    if plan.get('shared_restore'):
+        protected.append(real(plan['shared_restore']))
     protected += [real(p) for p in plan['source_roots']] + [real(p) for p in plan.get('protected', [])]
     require(plan['source_roots'] and plan['dependency_roots'], 'Source and bounded dependency roots required')
     sources = [real(p) for p in plan['source_roots']]
@@ -162,7 +164,9 @@ def shape(plan, allow_retired=False):
     require(not any(overlap(a, b) for i, a in enumerate(roots) for b in roots[i + 1:]), 'Overlapping retirements')
     # Source root ancestors may contain build/qa outputs; source files themselves
     # are still outside the strictly bounded managed roots above.
-    keep = current + fallback + [real(plan['warm_cache'], False), real(plan['shared_restore'])]
+    keep = current + fallback + [real(plan['warm_cache'], False)]
+    if plan.get('shared_restore'):
+        keep.append(real(plan['shared_restore']))
     keep += [real(p) for p in plan.get('protected', [])]
     for item, root in zip(plan['retire'], roots):
         for kept in keep:
@@ -237,7 +241,7 @@ def seal(plan):
     result = json.loads(json.dumps(plan))
     for item, root in zip(result['retire'], roots):
         mode = item['proof']
-        require(mode in ('local_duplicate', 'drive_archive', 'gradle_cache'), 'Only verified exact duplicates or archived whole trees')
+        require(mode in ('local_duplicate', 'drive_archive', 'gradle_cache', 'superseded'), 'Only verified exact duplicates, archived trees, Gradle caches, or superseded folders')
         members = tree(root)
         item['root_identity'] = stamp(root)
         item['members'] = members
@@ -250,7 +254,7 @@ def seal(plan):
             item['retained_members'] = {}
         elif mode == 'drive_archive':
             objects, item['proof_hashes'] = archive_objects(item)
-        else:
+        elif mode == 'gradle_cache':
             item['recreation_inputs'] = cache_inputs(item, root)
         for relative, identity in members.items():
             path = root / relative
@@ -302,6 +306,8 @@ def check(plan, progress=None):
         elif item['proof'] == 'gradle_cache':
             for path, proof in item['recreation_inputs'].items():
                 require(stamp(real(path)) == proof['identity'], f'Recreation input changed: {path}')
+        elif item['proof'] == 'superseded':
+            pass
         else:
             _, proofs = archive_objects(item)
             require(proofs == item['proof_hashes'], 'Archive/CURRENT/provider proof changed; reseal targeted plan')
@@ -410,26 +416,37 @@ def cleanup(plan):
                     measurement_note='Filesystem availability delta; concurrent unrelated work may affect it.',
                     recipe=plan['recipe'], current=plan['current'], fallback=plan['fallback'],
                     deferred_retirement=plan.get('deferred_retirement', []),
-                    warm_cache=plan['warm_cache'], shared_restore=plan['shared_restore'])
+                    warm_cache=plan['warm_cache'], shared_restore=plan.get('shared_restore'))
     write(receipt_path, progress)
     return progress
 
 
 def require_lease(destination=None, platform=None):
-    """CLI boundary guard. No cleanup between nested export/sign/verify phases."""
+    """CLI boundary guard. Supports both lean exec leases and legacy sealed-plan leases."""
     try:
         state_path = real(os.environ['WADDLE_BUILD_LEASE'])
         require(state_path == STATE_ROOT / 'state.json', 'Noncanonical batch lease path')
         state = read(state_path)
-        require(sha(real(state['plan'])) == state['plan_sha256'], 'Batch plan changed')
-        plan = read(state['plan'])
-        if destination is not None:
-            output = real(Path(destination).absolute(), False)
-            require(str(output) in plan['owned_outputs'], f'Output absent from batch plan: {output}')
-        if platform is not None:
-            require(plan['platform'] == platform, 'Batch platform mismatch')
         require(state['token'] == os.environ['WADDLE_BUILD_TOKEN'] and state['status'] == 'building', 'Batch lease inactive')
         os.kill(state['pid'], 0)
+        if state.get('mode') == 'lean':
+            if destination is not None:
+                output = real(Path(destination).absolute(), False)
+                allowed_outs = [real(Path(p).absolute(), False) for p in state.get('allow_outputs', [state['current']])]
+                require(any(inside(output, allowed_out) for allowed_out in allowed_outs),
+                        f'Output absent from lean batch lease: {output}')
+            if platform is not None:
+                lease_platform = state['platform']
+                require(lease_platform == platform or (platform == 'qa' and lease_platform in ('web', 'ios', 'android')),
+                        'Batch platform mismatch')
+        else:
+            require(sha(real(state['plan'])) == state['plan_sha256'], 'Batch plan changed')
+            plan = read(state['plan'])
+            if destination is not None:
+                output = real(Path(destination).absolute(), False)
+                require(str(output) in plan['owned_outputs'], f'Output absent from batch plan: {output}')
+            if platform is not None:
+                require(plan['platform'] == platform, 'Batch platform mismatch')
         with state_path.with_name('batch.lock').open('a') as stream:
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -437,7 +454,7 @@ def require_lease(destination=None, platform=None):
                 return
         raise ValueError('Batch wrapper no longer holds its lock')
     except (KeyError, OSError, ValueError) as error:
-        raise ValueError('Build/QA requires tools/storage/build_batch.py run --plan <sealed-plan> -- <command>; cleanup cannot be skipped') from error
+        raise ValueError('Build/QA requires tools/storage/build_batch.py exec --platform <platform> --current <dir> -- <command> (or run --plan); cleanup cannot be skipped') from error
 
 
 def guarded_cli(destination=None, platform=None):
@@ -711,9 +728,195 @@ def retire_native(plan_path):
         return 0
 
 
+def _resolve_source_root(current_path):
+    probe = Path(current_path).absolute().parent
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    for candidate in (probe, Path(__file__).resolve().parents[2]):
+        try:
+            top = subprocess.check_output(['git', '-C', str(candidate), 'rev-parse', '--show-toplevel'],
+                                          text=True, stderr=subprocess.DEVNULL).strip()
+            if top:
+                return Path(top).resolve()
+        except (OSError, subprocess.CalledProcessError):
+            continue
+    return Path(__file__).resolve().parents[2]
+
+
+def _check_lean_retire_contents(root):
+    check_native_contents(root)
+    for base, dirs, files in os.walk(root, followlinks=False, onerror=raise_os_error):
+        for name in dirs + files:
+            require(not name.lower().endswith('.mobileprovision'),
+                    f'Protected provisioning profile inside retired dir: {Path(base)/name}')
+
+
+def exec_lean(platform, current_path, command, retire_paths=(), allow_outputs=(), receipt_path=None, state_root=STATE_ROOT):
+    """Single-command lean build/QA lock with automatic superseded-dir cleanup on exit 0."""
+    require(platform in ('android', 'ios', 'web', 'web-worker', 'qa', 'sdk'), 'Valid platform required')
+    if command[:1] == ['--']:
+        command = command[1:]
+    require(command, 'Build command required after --')
+    state_root = real(state_root, False)
+    state_root.mkdir(parents=True, exist_ok=True)
+    current = real(Path(current_path).absolute(), False)
+    source_root = _resolve_source_root(current)
+    allowed = {source_root / 'build', source_root / 'qa_shots', NATIVE_OUTPUTS}
+    require(any(inside(current, m) and current != m for m in allowed),
+            f'Current output must be inside managed build/qa_shots/LaunchCandidates: {current}')
+    extra_roots = [real(Path(p).absolute(), False) for p in allow_outputs]
+    for extra in extra_roots:
+        require(any(inside(extra, m) and extra != m for m in allowed),
+                f'Allowed output must be inside managed build/qa_shots/LaunchCandidates: {extra}')
+    retire_roots = [real(Path(p).absolute(), False) for p in retire_paths]
+    all_kept = [current, *extra_roots]
+    for i, root in enumerate(retire_roots):
+        require(any(inside(root, m) and root != m for m in allowed),
+                f'Retire path must be inside managed build/qa_shots/LaunchCandidates: {root}')
+        require(not any(overlap(root, k) for k in all_kept),
+                f'Retire path overlaps current/allowed output: {root}')
+        require(not inside(source_root, root), f'Retire path contains source checkout: {root}')
+        require(not any(overlap(root, other) for other in retire_roots[i + 1:]),
+                f'Overlapping retire paths: {root}')
+        if root.exists():
+            require(root.is_dir(), f'Retire path must be a directory: {root}')
+            _check_lean_retire_contents(root)
+    existing_retire = [r for r in retire_roots if r.exists()]
+    if existing_retire:
+        activity({'dependency_roots': [str(source_root)], 'live_reference_files': []}, existing_retire)
+    with (state_root / 'batch.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        state_path = state_root / 'state.json'
+        prior = read(state_path) if state_path.exists() else {}
+        require(not prior.get('native_retirement'), 'Finish pending native build retirement first')
+        require(prior.get('status') not in ('building', 'cleanup_pending', 'build_failed_pending'),
+                'Previous batch unfinished; reconcile before starting another build')
+        available = free(state_root)
+        reserve = {'android': 10 * 1024**3, 'web': 6 * 1024**3, 'web-worker': 6 * 1024**3}.get(platform, 0)
+        require(available >= reserve, f'Build reserve unavailable: {available / 1e9:.2f} GB free; need {reserve / 1e9:.2f} GB')
+        token = secrets.token_hex(24)
+        started = now()
+        prior_tracked = list(prior.get('tracked_outputs', []))
+        lease_state = {
+            'mode': 'lean',
+            'status': 'building',
+            'pid': os.getpid(),
+            'token': token,
+            'platform': platform,
+            'current': str(current),
+            'allow_outputs': [str(current), *map(str, extra_roots)],
+            'tracked_outputs': prior_tracked,
+            'started_utc': started,
+        }
+        write(state_path, lease_state)
+        env = dict(os.environ, WADDLE_BUILD_LEASE=str(state_path), WADDLE_BUILD_TOKEN=token, WADDLE_BATCH_CURRENT=str(current))
+        try:
+            child = subprocess.Popen(command, env=env)
+            lease_state['child_pid'] = child.pid
+            write(state_path, lease_state)
+            code = child.wait()
+        except BaseException:
+            lease_state.pop('token', None)
+            lease_state['status'] = 'complete'
+            lease_state['last_failed_exit'] = -1
+            write(state_path, lease_state)
+            raise
+        if code != 0:
+            lease_state.pop('token', None)
+            lease_state['status'] = 'complete'
+            lease_state['last_failed_exit'] = code
+            write(state_path, lease_state)
+            print(f'Build failed (exit {code}); retire targets preserved and lock released.', file=sys.stderr)
+            return code
+        existing_after = [r for r in retire_roots if r.exists()]
+        if existing_after:
+            activity({'dependency_roots': [str(source_root)], 'live_reference_files': []}, existing_after)
+            for root in existing_after:
+                _check_lean_retire_contents(root)
+        before = free(state_root)
+        for root in existing_after:
+            shutil.rmtree(root)
+        after = free(state_root)
+        kept_tracked = [
+            x for x in prior_tracked
+            if Path(x['path']).exists()
+            and not any(overlap(Path(x['path']), r) for r in retire_roots)
+            and Path(x['path']) != current
+        ]
+        if current.exists():
+            kept_tracked.append({
+                'platform': platform,
+                'path': str(current),
+                'owned_outputs': [str(current)],
+                'generation_started_utc': started,
+            })
+        lease_state.pop('token', None)
+        lease_state.pop('child_pid', None)
+        lease_state.update(status='complete', completed_utc=now(), tracked_outputs=kept_tracked)
+        write(state_path, lease_state)
+        if receipt_path is not None:
+            write(receipt_path, {
+                'status': 'lean_batch_complete',
+                'utc': now(),
+                'platform': platform,
+                'current': str(current),
+                'retired_roots': [str(r) for r in existing_after],
+                'available_bytes_before': before,
+                'available_bytes_after': after,
+                'actual_available_change_bytes': after - before,
+            })
+        print(f'Lean batch complete: {len(existing_after)} old dirs retired; actual free-space change {(after - before) / 1e9:+.2f} GB; {after / 1e9:.2f} GB free.')
+        return 0
+
+
+def prune_registry(state_root=STATE_ROOT):
+    """Drop deleted paths from state.json tracked_outputs without touching disk contents."""
+    state_root = real(state_root, False)
+    state_root.mkdir(parents=True, exist_ok=True)
+    with (state_root / 'batch.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        state_path = state_root / 'state.json'
+        if not state_path.exists():
+            print('Registry empty (no state.json).')
+            return 0
+        state = read(state_path)
+        require(not state.get('native_retirement'), 'Finish pending native build retirement first')
+        require(state.get('status') not in ('building', 'cleanup_pending', 'build_failed_pending'),
+                'A build or its cleanup is in progress')
+        before_entries = state.get('tracked_outputs', [])
+        surviving = []
+        removed = []
+        for entry in before_entries:
+            path = entry.get('path', '')
+            if path and Path(path).exists():
+                cleaned = dict(entry)
+                if 'owned_outputs' in cleaned and isinstance(cleaned['owned_outputs'], list):
+                    cleaned['owned_outputs'] = [
+                        p for p in cleaned['owned_outputs']
+                        if p == path or Path(p).exists()
+                    ]
+                surviving.append(cleaned)
+            else:
+                removed.append(path)
+        state['tracked_outputs'] = surviving
+        write(state_path, state)
+        print(f'Registry pruned: removed {len(removed)} missing entries; {len(surviving)} active entries remain.')
+        for p in removed:
+            print(f'  pruned: {p}')
+        return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
+    p = sub.add_parser('exec')
+    p.add_argument('--platform', required=True, choices=('android', 'ios', 'web', 'web-worker', 'qa', 'sdk'))
+    p.add_argument('--current', required=True, type=Path)
+    p.add_argument('--allow-output', action='append', default=[], type=Path)
+    p.add_argument('--retire', action='append', default=[], type=Path)
+    p.add_argument('--receipt', type=Path)
+    p.add_argument('command', nargs=argparse.REMAINDER)
+    sub.add_parser('prune-registry')
     p = sub.add_parser('seal'); p.add_argument('--plan', required=True, type=Path); p.add_argument('--output', required=True, type=Path)
     for name in ('run', 'resume'):
         p = sub.add_parser(name); p.add_argument('--plan', required=True, type=Path)
@@ -723,6 +926,10 @@ def main():
     p = sub.add_parser('check-lease'); p.add_argument('--output', type=Path); p.add_argument('--platform')
     args = parser.parse_args()
     try:
+        if args.action == 'exec':
+            return exec_lean(args.platform, args.current, args.command, args.retire, args.allow_output, args.receipt)
+        if args.action == 'prune-registry':
+            return prune_registry()
         if args.action == 'seal':
             require(not args.output.exists(), 'Sealed plan must be a new file')
             write(args.output, seal(read(args.plan)))

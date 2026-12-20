@@ -1,0 +1,10 @@
+{
+  "status": "native_retirement_complete",
+  "utc": "2026-12-20T19:31:02.550611+00:00",
+  "plan_sha256": "b1cb6665e41989e615d2ff94b116b82fad374be74db2d91866e685732b7ad714",
+  "retired_roots": [
+    "/Users/ninja/Library/Application Support/WaddleWarsLaunchCandidates/android-release126-production-b59"
+  ],
+  "available_before": 14290186240,
+  "available_after": 18375921664
+}
