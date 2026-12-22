@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "build_id": "web-20261222-812a77fc05d9",
+  "url": "https://play.waddlewars.io/releases/web-20261222-812a77fc05d9/index.html?sound=off",
+  "accepted": true,
+  "checked_utc": "2026-12-22T18:13:55Z",
+  "phone_cold_challenge": {
+    "viewport": "390x844x3",
+    "mobile": true,
+    "touch": true,
+    "boot_layer_dismissed": true,
+    "auto_launched_daily_trail": true,
+    "challenge_banner_visible": true,
+    "layout_verified": "Centered cleanly below fish/multiplier pills with clear margins from challenges card, score cluster, and edges",
+    "is_qa": true,
+    "clerk_http_200": true,
+    "failed_requests": 0,
+    "js_console_errors": 0,
+    "waddle_asset_cache": {
+      "pending": 0,
+      "hits": 0,
+      "misses": 2,
+      "writes": 2,
+      "failures": 0,
+      "maxCacheQueuedBytes": 2185051
+    }
+  },
+  "desktop_cold_challenge": {
+    "viewport": "1440x900",
+    "boot_layer_dismissed": true,
+    "auto_launched_daily_trail": true,
+    "challenge_banner_visible": true,
+    "layout_verified": "Centered cleanly at top edge above score plaque with zero overlap",
+    "is_qa": true,
+    "clerk_http_200": true,
+    "failed_requests": 0,
+    "js_console_errors": 0,
+    "waddle_asset_cache": {
+      "pending": 0,
+      "hits": 0,
+      "misses": 2,
+      "writes": 1,
+      "failures": 1,
+      "maxCacheQueuedBytes": 31276355,
+      "note": "index.wasm cached cleanly; index.pck hit the 16 MiB stream write-lag cap on cold desktop load while another tab was active"
+    }
+  }
+}
