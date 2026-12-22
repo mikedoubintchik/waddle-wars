@@ -794,7 +794,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/gameplay/game.gd",
-      "sha256": "4ea2e4a1c5571175de0dd7b3051dc072a44a5235d04a21d3540341e7d9084930"
+      "sha256": "7625866d7880feef1cbd869a0becaf06f0478d0220b0de55eab0e648d6f3ade8"
     },
     {
       "allowed_resources": [
@@ -807,7 +807,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/runner/runner_game.gd",
-      "sha256": "7dfa9fd2c5b8d15ebf7369666e0942514a9330c0b9a6660f9143efde0cf81b81"
+      "sha256": "40980b2f11da9c415f33a49bee773e3ae8f3ff8dfdabed8379b462faf89206d3"
     },
     {
       "allowed_resources": [
