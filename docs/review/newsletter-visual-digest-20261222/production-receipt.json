@@ -1,0 +1,90 @@
+{
+  "status": "production_verified",
+  "requested_utc": "2026-12-22T17:24:39.715623+00:00",
+  "commit_sha": "68a323c13e375c43bf5d361bd3dde0252d17efaa",
+  "before": {
+    "version": "b6e891b6-bf16-4b1e-9f16-81e7e6f92a95",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "bundle_sha256": "c534d16d28aa7dbc87784ad38ef42e9ecc9a58b3a51f7c1d161353c7cc81acda",
+  "sources": {
+    "web-host/src/worker.js": "5d4491601846b8c35172dceb073f2edef72e63e9090b06112cd998bbfadf7cfc",
+    "web-host/src/ses.js": "c6e0a0d7f7e8c0c2fa8b32971938ed434723895d40bedd5978a478067f31d64d",
+    "web-host/src/feedback.js": "ebdf03ff41b49f41f44823e6c7957b5b3b406bb864a053777b758b3b3852ba30",
+    "web-host/src/analytics.js": "138cdc7e3fab6056976ee3a41c90c5859ecb971bc45bee8705b4626270f7b38b",
+    "web-host/src/newsletter.js": "ca6297537bd09b2c59506d7de761b2cd51c86d821fcd34cfb9d241f79222d7f2",
+    "web-host/src/newsletter_drip.js": "f61fdc9d9fa5a9c5624d29d30975d2e1dc9173846972c554df66f512547e4382",
+    "web-host/src/worker.test.mjs": "b6c6fd7dd9762096f48e9e4950d5cfb526603ee18f6d4764fe9be4902a23cb6d",
+    "web-host/src/telemetry.test.mjs": "da19786939e61a47b0e44ff0c3040a05f63c511289cb633d75a8d4ff4bedba82",
+    "web-host/src/newsletter.test.mjs": "efd0d2f4833fb649b56e658808151e3d0a76689b91bf611e9efd4108e01b4cb4",
+    "web-host/src/newsletter_drip.test.mjs": "ce940471676d8f37a345cd0241da3284ea9c221657154167a46d06f3f23c119a"
+  },
+  "local_validation": {
+    "worker_tests_passed": 85,
+    "failed": 0,
+    "skipped": 0,
+    "dry_run": true,
+    "bundle_syntax": true
+  },
+  "r2_verified": {
+    "web/email-app-store-badge.png": {
+      "key": "email-app-store-badge.png",
+      "bytes": 15302,
+      "sha256": "a7c032d9ff96b17aa1517198d35bd08d0218a3743ec52ab676865a3e961a0353"
+    },
+    "web/email-google-play-badge.png": {
+      "key": "email-google-play-badge.png",
+      "bytes": 6469,
+      "sha256": "67fcde45d45f6b4bd4337e0088c4e9196c324982de53b6a067f90382a85bddfe"
+    }
+  },
+  "after": {
+    "version": "0e1e68e4-f2a3-4271-93f6-38864ec5e8e3",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "public_checks": {
+    "health": {
+      "status": 200,
+      "passed": true
+    },
+    "apex_home": {
+      "status": 200,
+      "bytes": 26044,
+      "passed": true
+    },
+    "app_store_badge_png": {
+      "status": 200,
+      "content_type": "image/png",
+      "sha_match": true,
+      "passed": true
+    },
+    "google_play_badge_png": {
+      "status": 200,
+      "content_type": "image/png",
+      "sha_match": true,
+      "passed": true
+    },
+    "newsletter_options": {
+      "status": 204,
+      "allow_origin": "https://play.waddlewars.io",
+      "passed": true
+    },
+    "newsletter_rejects_no_consent": {
+      "status": 400,
+      "passed": true
+    },
+    "newsletter_confirm_invalid_token": {
+      "status": 404,
+      "passed": true
+    }
+  },
+  "checked_utc": "2026-12-22T17:24:52.084708+00:00"
+}
