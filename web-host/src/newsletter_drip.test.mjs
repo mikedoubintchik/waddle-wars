@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { webcrypto } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { canSendCommercialDrip, runNewsletterDrip } from './newsletter_drip.js';
+import { buildDigestEmail, canSendCommercialDrip, runNewsletterDrip } from './newsletter_drip.js';
 import worker from './worker.js';
 
 globalThis.crypto ??= webcrypto;
@@ -177,6 +177,7 @@ test('Day-2 welcome sends at >=48h only to active subscribed rows with RFC 8058 
   assert.equal(email.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
   assert.deepEqual(email.Destination.ToAddresses, ['player-1@example.com']);
   assert.equal(email.Content.Simple.Subject.Data, "How's Waddle Wars treating you?");
+  assert.equal(email.Content.Simple.Body.Html, undefined);
   const body = email.Content.Simple.Body.Text.Data;
   assert.ok(body.includes('https://play.waddlewars.io/'));
   assert.ok(body.includes('Thanks for playing,\nMike\nWaddle Wars'));
@@ -235,23 +236,78 @@ test('weekly top-scores digest respects 5-day post-welcome gap, 7-day cadence, a
   const res = await runNewsletterDrip(env, { now });
   assert.deepEqual(res, { ran: true, welcomeSent: 0, digestSent: 2, errors: 0 });
   assert.equal(lbCalls.length, 1);
+  assert.ok(lbCalls[0].includes('limit=10'));
   assert.deepEqual(sent.map(s => s.Destination.ToAddresses[0]).sort(), ['player-a@example.com', 'player-d@example.com']);
   for (const mail of sent) {
     assert.equal(mail.FromEmailAddress, 'Mike from Waddle Wars <support@waddlewars.io>');
-    assert.equal(mail.Content.Simple.Subject.Data, "Today's Daily Trail (Switchback Trail) & Waddle Wars top scores");
+    assert.equal(mail.Content.Simple.Subject.Data, "Today's Daily Trail: Switchback Trail + Waddle Run top scores");
     const body = mail.Content.Simple.Body.Text.Data;
-    assert.ok(body.includes("Today's Daily Trail (2026-12-16) is Switchback Trail in Dusk"));
-    assert.ok(body.includes('Current all-time top 5 in Waddle Run:'));
+    const html = mail.Content.Simple.Body.Html.Data;
+    assert.ok(body.includes("Today's Daily Trail: Switchback Trail (Dusk, 1,200 m)"));
+    assert.ok(body.includes('Waddle Run Top 5:'));
     assert.ok(body.includes('#1 GUAPI Injected - 78,172 pts'));
     assert.ok(body.includes('#2 Penguini2 - 62,531 pts'));
-    assert.ok(body.includes('Thanks for playing,\nMike\nWaddle Wars'));
+    assert.ok(body.includes('Mike\nWaddle Wars'));
     assert.ok(body.includes('123 Iceberg Way, Suite 100, Raleigh, NC 27601'));
     assert.ok(body.includes('Unsubscribe: https://waddlewars.io/api/newsletter/unsubscribe?token='));
+    assert.ok(!body.includes('utm_campaign'));
+    assert.ok(html.includes('https://waddlewars.io/apple-touch-icon.png'));
+    assert.ok(html.includes('https://waddlewars.io/oauth-feature.png'));
+    assert.ok(html.includes('https://waddlewars.io/email-app-store-badge.png'));
+    assert.ok(html.includes('https://waddlewars.io/email-google-play-badge.png'));
+    assert.ok(!/\.svg\b/i.test(html));
+    assert.ok(!html.includes('utm_campaign'));
+    assert.ok(html.includes('https://play.waddlewars.io/?utm_source=email&amp;utm_medium=email'));
+    assert.ok(html.includes('123 Iceberg Way, Suite 100, Raleigh, NC 27601'));
+    assert.ok(html.includes('https://waddlewars.io/api/newsletter/unsubscribe?token='));
+    assert.ok(html.includes('Post a Waddle Run score to climb onto the live global board.'));
+    assert.ok(!/[—–]/.test(body));
+    assert.ok(!/[—–]/.test(html));
     assert.equal(mail.Content.Simple.Headers[1].Value, 'List-Unsubscribe=One-Click');
   }
   assert.equal(db.rows.get('a'.repeat(64)).last_digest_at, now.toISOString());
   assert.equal(db.rows.get('d'.repeat(64)).last_digest_at, now.toISOString());
   assert.equal(db.rows.get('b'.repeat(64)).last_digest_at, null);
+});
+
+test('buildDigestEmail renders top 5 only, shows #10 cutoff callout, and escapes malicious names', () => {
+  const entries = [
+    { rank: 1, name: '<script>alert()</script>', value: 79455 },
+    { rank: 2, name: '<img src=x onerror=1>&"\'', value: 78172 },
+    { rank: 3, name: 'Penguini2', value: 62531 },
+    { rank: 4, name: 'SnugglyBlizzard', value: 29140 },
+    { rank: 5, name: 'SnappyGlider', value: 28099 },
+    { rank: 6, name: 'ShouldNotShow6', value: 27609 },
+    { rank: 7, name: 'ShouldNotShow7', value: 23473 },
+    { rank: 8, name: 'ShouldNotShow8', value: 20219 },
+    { rank: 9, name: 'ShouldNotShow9', value: 19362 },
+    { rank: 10, name: 'SparklyGlider', value: 16591 },
+  ];
+  const unsub = 'https://waddlewars.io/api/newsletter/unsubscribe?token=' + 'f'.repeat(64);
+  const addr = '123 Iceberg Way <Suite>, Raleigh & NC "27601"';
+  const mail = buildDigestEmail(entries, unsub, addr, new Date('2026-12-22T12:00:00.000Z'));
+
+  assert.equal(mail.subject, "Today's Daily Trail: Switchback Trail + Waddle Run top scores");
+  assert.ok(mail.text.includes('Top 10 cutoff right now: 16,591 pts. Think you can beat it?'));
+  assert.ok(!mail.text.includes('ShouldNotShow6'));
+  assert.ok(!mail.text.includes('SparklyGlider'));
+
+  assert.ok(mail.html.includes('Top 10 cutoff right now: 16,591 pts. Think you can beat it?'));
+  assert.ok(!mail.html.includes('ShouldNotShow6'));
+  assert.ok(!mail.html.includes('SparklyGlider'));
+  assert.ok(!mail.html.includes('<script>'));
+  assert.ok(!mail.html.includes('<img src=x'));
+  assert.ok(mail.html.includes('&lt;script&gt;alert()&lt;/script&gt;'));
+  assert.ok(mail.html.includes('&lt;img src=x onerror=1&gt;&amp;&quot;&#39;'));
+  assert.ok(mail.html.includes('123 Iceberg Way &lt;Suite&gt;, Raleigh &amp; NC &quot;27601&quot;'));
+  assert.ok(!mail.html.includes('2026-12-22'));
+  assert.ok(!mail.text.includes('2026-12-22'));
+  assert.ok(!/\.svg\b/i.test(mail.html));
+  assert.ok(!/\.webp\b/i.test(mail.html));
+  assert.ok(!mail.html.includes('utm_campaign'));
+  assert.ok(!/[—–]/.test(mail.subject));
+  assert.ok(!/[—–]/.test(mail.text));
+  assert.ok(!/[—–]/.test(mail.html));
 });
 
 test('digest skips gracefully when leaderboard fails or returns empty, and SES errors do not mark sent', async t => {
