@@ -288,7 +288,7 @@ assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
 
 test('expanded sources accepted and client-supplied country fails with 400',async()=>{
  const x=environment();
- for (const src of ['duckduckgo','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven']) {
+ for (const src of ['duckduckgo','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven','share']) {
   assert.equal(validateEvent({...base(),surface:'website',event:'website_visit',source:src}),true,src);
  }
  assert.equal(validateEvent({...base(),surface:'website',country:'US'}),false);

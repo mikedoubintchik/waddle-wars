@@ -136,10 +136,13 @@ func start_runner() -> void:
 	SceneRouter.go_to(SCENE_RUNNER)
 
 
-func start_runner_daily() -> void:
+func start_runner_daily(day_str: String = "") -> void:
 	if SceneRouter.is_busy():
 		return
-	runner_daily_context = RunnerDailyChallenge.for_day()
+	var ctx := RunnerDailyChallenge.for_day(day_str)
+	if not RunnerDailyChallenge.is_valid_context(ctx):
+		ctx = RunnerDailyChallenge.for_day()
+	runner_daily_context = ctx
 	mode = Mode.RUNNER
 	course_id = "runner_daily"
 	SceneRouter.go_to(SCENE_RUNNER)

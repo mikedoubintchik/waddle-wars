@@ -2252,6 +2252,8 @@ func _restore_covered_viewport() -> void:
 
 
 func _exit_tree() -> void:
+	if not active_challenge.is_empty():
+		ShareCard.clear_challenge()
 	CrazyGamesBridge.gameplay_stop()
 	SaveManager.set_gameplay_defer_autosave(false, false)
 	Telemetry.run_ended("quit", 0.0, 0, 0, roundi(elapsed * 1000.0))
@@ -2284,10 +2286,12 @@ static func resolve_challenge_for_entry(existing_daily: Dictionary, challenge: D
 		}
 	var challenge_mode := String(challenge.get("mode", ""))
 	if has_daily:
+		var challenge_day := String(challenge.get("day", ""))
+		var daily_matches := challenge_mode == "daily" and (challenge_day.is_empty() or challenge_day == String(existing_daily.get("day", "")))
 		return {
 			"mode": "daily",
 			"daily_context": existing_daily.duplicate(true),
-			"challenge": challenge.duplicate(true) if challenge_mode == "daily" else {},
+			"challenge": challenge.duplicate(true) if daily_matches else {},
 		}
 	if challenge_mode == "daily":
 		var day_str := String(challenge.get("day", ""))

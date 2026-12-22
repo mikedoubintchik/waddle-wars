@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import worker from './worker.js';
+
+const WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web');
 
 function splitFixture(overrides = {}) {
   const key = 'releases/web-fixture/index.pck';
@@ -294,6 +299,10 @@ test('duplicate alternate HTML routes redirect 308 permanently to canonical URLs
     ['https://play.waddlewars.io/native/delete-data.html?from=app', 'https://waddlewars.io/native/delete-data.html?from=app'],
     ['https://play.waddlewars.io/leaderboard.html', 'https://waddlewars.io/leaderboard.html'],
     ['https://play.waddlewars.io/daily-trail.html?utm_source=reddit', 'https://waddlewars.io/daily-trail.html?utm_source=reddit'],
+    ['https://play.waddlewars.io/offline-no-ads-runner.html', 'https://waddlewars.io/offline-no-ads-runner.html'],
+    ['https://play.waddlewars.io/offline-flight-games.html?utm_source=google', 'https://waddlewars.io/offline-flight-games.html?utm_source=google'],
+    ['https://play.waddlewars.io/browser-penguin-runner.html', 'https://waddlewars.io/browser-penguin-runner.html'],
+    ['https://play.waddlewars.io/free-browser-arcade-runner.html?utm_source=google', 'https://waddlewars.io/free-browser-arcade-runner.html?utm_source=google'],
     ['https://waddlewars.io/leaderboard', 'https://waddlewars.io/leaderboard.html'],
     ['https://play.waddlewars.io/leaderboard?mode=runner', 'https://waddlewars.io/leaderboard.html?mode=runner'],
     ['https://waddlewars.io/daily-trail', 'https://waddlewars.io/daily-trail.html'],
@@ -310,10 +319,44 @@ test('duplicate alternate HTML routes redirect 308 permanently to canonical URLs
     ['https://waddlewars.io/native/privacy.html', null],
     ['https://waddlewars.io/leaderboard.html', '<https://waddlewars.io/leaderboard.html>; rel="canonical"'],
     ['https://waddlewars.io/daily-trail.html', '<https://waddlewars.io/daily-trail.html>; rel="canonical"'],
+    ['https://waddlewars.io/offline-no-ads-runner.html', '<https://waddlewars.io/offline-no-ads-runner.html>; rel="canonical"'],
+    ['https://waddlewars.io/offline-flight-games.html', '<https://waddlewars.io/offline-flight-games.html>; rel="canonical"'],
+    ['https://waddlewars.io/browser-penguin-runner.html', '<https://waddlewars.io/browser-penguin-runner.html>; rel="canonical"'],
+    ['https://waddlewars.io/free-browser-arcade-runner.html', '<https://waddlewars.io/free-browser-arcade-runner.html>; rel="canonical"'],
     ['https://play.waddlewars.io/', '<https://play.waddlewars.io/>; rel="canonical"'],
   ]) {
     const res = await worker.fetch(new Request(canonicalUrl), okEnv);
     assert.equal(res.status, 200, canonicalUrl);
     assert.equal(res.headers.get('Link'), expectedLink, canonicalUrl);
+  }
+});
+
+test('SEO landing pages keep valid schema, build attribution, sitemap entries, and clean copy', () => {
+  const sitemap = fs.readFileSync(path.join(WEB_DIR, 'sitemap.xml'), 'utf8');
+  const pages = [
+    ['offline-flight-games.html', 'offline-flight-games-v1'],
+    ['free-browser-arcade-runner.html', 'free-browser-arcade-runner-v1'],
+  ];
+  const titles = new Set();
+  for (const [filename, expectedBuild] of pages) {
+    const canonical = `https://waddlewars.io/${filename}`;
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${filename} missing from sitemap.xml`);
+    const html = fs.readFileSync(path.join(WEB_DIR, filename), 'utf8');
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), `${filename} canonical mismatch`);
+    assert.ok(html.includes(`build: '${expectedBuild}'`), `${filename} build attribution token mismatch`);
+    assert.ok(!html.includes('\u2014'), `${filename} contains forbidden em-dash`);
+    const scrubbed = html.replaceAll('id=com.blubberandbyte.waddlewars', '');
+    assert.ok(!scrubbed.toLowerCase().includes('blubberandbyte'), `${filename} leaks blubberandbyte outside Play URL`);
+    const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+    assert.ok(titleMatch && !titles.has(titleMatch[1]), `${filename} duplicate or missing title`);
+    titles.add(titleMatch[1]);
+    const ldMatch = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
+    assert.ok(ldMatch, `${filename} missing JSON-LD`);
+    const ld = JSON.parse(ldMatch[1]);
+    const graph = Array.isArray(ld['@graph']) ? ld['@graph'] : [];
+    const iosNode = graph.find(node => node['@id'] === 'https://waddlewars.io/#ios-game');
+    assert.ok(iosNode && Array.isArray(iosNode['@type']) && iosNode['@type'].includes('VideoGame'), `${filename} missing #ios-game VideoGame schema`);
+    const webNode = graph.find(node => node['@id'] === 'https://waddlewars.io/#game');
+    assert.ok(webNode && Array.isArray(webNode['@type']) && webNode['@type'].includes('VideoGame'), `${filename} missing #game VideoGame schema`);
   }
 });

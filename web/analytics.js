@@ -17,8 +17,8 @@
   var runtimeErrorCount = 0, runtimeErrorReasons = Object.create(null);
   var loaderStagesSeen = Object.create(null), appOpenSent = false;
   var loaderReasons = ['loader_missing_webgl2','loader_missing_feature','loader_download','loader_wasm','loader_fs','loader_start','loader_unknown'];
-  var loaderStages = ['loader_p25','loader_p50','loader_p75','loader_download_done','loader_engine_start','loader_stall'];
-  var sources = ['direct','google','bing','duckduckgo','reddit','youtube','tiktok','instagram','facebook','discord','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven','email','other'];
+  var loaderStages = ['loader_p25','loader_p50','loader_p75','loader_download_done','loader_engine_start','loader_stall','loader_download_stall','loader_engine_stall'];
+  var sources = ['direct','google','bing','duckduckgo','reddit','youtube','tiktok','instagram','facebook','discord','x','threads','pinterest','hackernews','producthunt','itch','crazygames','poki','minireview','appraven','email','share','other'];
   var media = ['organic','social','email','referral','cpc','other'];
   var events = ['website_visit','load_start','loader_stage','menu_ready','app_open','session_start','session_end','run_start','run_end','tutorial_start','tutorial_complete','replay','client_error','cta_click','shop_view','purchase_attempt','purchase_cancel','purchase_failure','purchase_verification_pending'];
   var fieldNames = ['mode','run_id','placement','destination','duration_ms','distance','score','fish','reason','code','product'];

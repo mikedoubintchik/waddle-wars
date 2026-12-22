@@ -4,6 +4,7 @@ extends Node
 const ShareCard := preload("res://scripts/network/share_manager.gd")
 const RunnerScript := preload("res://scripts/runner/runner_game.gd")
 const DailyTrail := preload("res://scripts/runner/runner_daily_challenge.gd")
+const MainMenuPremiumScript := preload("res://scripts/ui/main_menu_premium.gd")
 
 var _checks: int = 0
 var _failures: int = 0
@@ -15,6 +16,7 @@ func _ready() -> void:
 	_test_parse_challenge_query_valid()
 	_test_parse_challenge_query_adversarial()
 	_test_runner_mode_selection_and_banner_state()
+	_test_auto_launch_challenge_decision()
 	await _test_runner_game_banner_ui()
 	ShareCard.clear_challenge()
 	print("[challenge_deep_link_test] %d checks, %d failures" % [_checks, _failures])
@@ -149,6 +151,18 @@ func _test_runner_mode_selection_and_banner_state() -> void:
 		and preserved["challenge"].is_empty(),
 		"explicit menu Daily Trail entry is preserved and does not mix runner challenge")
 
+	var mismatched_day := RunnerScript.resolve_challenge_for_entry(explicit_daily, daily_challenge)
+	_check(mismatched_day["mode"] == "daily"
+		and mismatched_day["daily_context"]["day"] == "2026-12-16"
+		and mismatched_day["challenge"].is_empty(),
+		"explicit Daily Trail rejects mismatched challenge_day")
+
+	var matched_day := RunnerScript.resolve_challenge_for_entry(DailyTrail.for_day("2026-12-17"), daily_challenge)
+	_check(matched_day["mode"] == "daily"
+		and matched_day["daily_context"]["day"] == "2026-12-17"
+		and matched_day["challenge"]["target_dist"] == 900,
+		"explicit Daily Trail attaches matching challenge_day")
+
 	var pre_beat := RunnerScript.challenge_banner_state(runner_challenge, 900.0, 200.0)
 	_check(bool(pre_beat["visible"]) and not bool(pre_beat["beaten"])
 		and pre_beat["text"] == "Challenge: Beat 1500 pts!",
@@ -207,3 +221,36 @@ func _test_runner_game_banner_ui() -> void:
 	game_node.queue_free()
 	vp.queue_free()
 	await get_tree().process_frame
+	_check(ShareCard.get_active_challenge().is_empty(),
+		"exiting RunnerGame clears active deep-linked challenge")
+
+
+func _test_auto_launch_challenge_decision() -> void:
+	var daily_target := MainMenuPremiumScript.resolve_auto_launch_target(
+		ShareCard.parse_challenge_query("?challenge_dist=900&challenge_mode=daily&challenge_day=2026-12-15")
+	)
+	_check(daily_target.get("mode", "") == "daily" and daily_target.get("day", "") == "2026-12-15",
+		"auto-launch resolves daily challenge with explicit past day")
+
+	var runner_target := MainMenuPremiumScript.resolve_auto_launch_target(
+		ShareCard.parse_challenge_query("?challenge_score=1800&challenge_mode=runner")
+	)
+	_check(runner_target.get("mode", "") == "runner" and runner_target.get("day", "") == "",
+		"auto-launch resolves endless runner challenge")
+
+	_check(MainMenuPremiumScript.resolve_auto_launch_target({}).is_empty(),
+		"empty challenge does not auto-launch")
+	_check(MainMenuPremiumScript.resolve_auto_launch_target({"active": false, "mode": "daily", "target_dist": 500}).is_empty(),
+		"inactive challenge does not auto-launch")
+
+	ShareCard.set_challenge_override("?challenge_dist=650&challenge_mode=daily&challenge_day=2026-12-22")
+	var first := ShareCard.consume_auto_launch_challenge()
+	var second := ShareCard.consume_auto_launch_challenge()
+	var still_active := ShareCard.get_active_challenge()
+	_check(bool(first.get("active", false)) and int(first.get("target_dist", 0)) == 650,
+		"consume_auto_launch_challenge returns active challenge on first call")
+	_check(second.is_empty(),
+		"consume_auto_launch_challenge returns empty on subsequent calls")
+	_check(int(still_active.get("target_dist", 0)) == 650,
+		"consume_auto_launch_challenge keeps challenge active for RunnerGame handoff")
+	ShareCard.clear_challenge()

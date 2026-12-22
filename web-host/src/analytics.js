@@ -20,6 +20,8 @@ const LOADER_STAGES = new Set([
   'loader_download_done',
   'loader_engine_start',
   'loader_stall',
+  'loader_download_stall',
+  'loader_engine_stall',
 ]);
 const CRAWLER_UA = /\b(?:googlebot|adsbot-google|mediapartners-google|google-inspectiontool|bingbot|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|petalbot|semrushbot|ahrefsbot|gptbot|oai-searchbot|claudebot|perplexitybot|bytespider|facebookexternalhit|twitterbot|linkedinbot)\b/i;
 // The legacy wire key is named consent. 'required' denotes publisher policy,
@@ -29,7 +31,7 @@ const ENUMS = {
   platform: ['web', 'ios', 'android'], environment: ['production', 'qa'], consent: ['anonymous', 'retention', 'required'],
   mode: ['runner', 'race', 'quick_race', 'grand_prix', 'time_trial', 'tutorial', 'endless', 'unknown'],
   medium: ['organic', 'social', 'email', 'referral', 'cpc', 'other'],
-  source: ['direct', 'google', 'bing', 'duckduckgo', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'x', 'threads', 'pinterest', 'hackernews', 'producthunt', 'itch', 'crazygames', 'poki', 'minireview', 'appraven', 'email', 'other'],
+  source: ['direct', 'google', 'bing', 'duckduckgo', 'reddit', 'youtube', 'tiktok', 'instagram', 'facebook', 'discord', 'x', 'threads', 'pinterest', 'hackernews', 'producthunt', 'itch', 'crazygames', 'poki', 'minireview', 'appraven', 'email', 'share', 'other'],
   placement: ['hero', 'footer', 'menu', 'results', 'shop', 'other'],
   destination: ['play_browser', 'app_store', 'google_play', 'other'],
   reason: ['completed', 'death', 'quit', 'restart', 'background', 'timeout', 'unknown', ...RUNTIME_REASONS, ...LOADER_REASONS, ...LOADER_STAGES],

@@ -5,6 +5,7 @@ extends "res://scripts/ui/main_menu.gd"
 const Target = preload("res://scripts/progression/cosmetic_target.gd")
 const CrazyGamesBridge = preload("res://scripts/network/crazygames_bridge.gd")
 const DailyTrail = preload("res://scripts/runner/runner_daily_challenge.gd")
+const ShareCard := preload("res://scripts/network/share_manager.gd")
 const DestinationArt := preload("res://scripts/ui/menu_destination_art.gd")
 const MissionRoute := preload("res://scripts/ui/mission_route_view.gd")
 const TeachingCard := preload("res://scripts/ui/guidance_art.gd")
@@ -104,6 +105,31 @@ func _reveal_web_startup_cover() -> void:
 		+ "window.__wwBootReady();", true)
 	CrazyGamesBridge.loading_stop()
 	Telemetry.menu_ready()
+	_maybe_auto_launch_challenge()
+
+
+static func resolve_auto_launch_target(challenge: Dictionary) -> Dictionary:
+	if challenge.is_empty() or not bool(challenge.get("active", false)):
+		return {}
+	var challenge_mode := String(challenge.get("mode", ""))
+	if challenge_mode == "daily" and int(challenge.get("target_dist", 0)) > 0:
+		return {"mode": "daily", "day": String(challenge.get("day", ""))}
+	if challenge_mode == "runner" and int(challenge.get("target_score", 0)) > 0:
+		return {"mode": "runner", "day": ""}
+	return {}
+
+
+func _maybe_auto_launch_challenge() -> bool:
+	var target := resolve_auto_launch_target(ShareCard.consume_auto_launch_challenge())
+	if target.is_empty() or SceneRouter.is_busy():
+		return false
+	if String(target["mode"]) == "daily":
+		Game.start_runner_daily(String(target.get("day", "")))
+		return true
+	if String(target["mode"]) == "runner":
+		Game.start_runner()
+		return true
+	return false
 
 
 func _track_native_menu_ready() -> void:

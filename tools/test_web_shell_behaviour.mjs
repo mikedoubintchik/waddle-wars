@@ -594,7 +594,7 @@ function testForwardOnlyDownloadBar(scripts) {
   fakeNow = 15000; deadline();
   const retry = world.document.getElementById('ww-boot-retry');
   check('startup_cover_does_not_stall_while_progress_advances',
-    retry.style.display !== 'block' && !loaderStages.includes('loader_stall'));
+    retry.style.display !== 'block' && !loaderStages.includes('loader_download_stall') && !loaderStages.includes('loader_engine_stall'));
   nativeBar.value = 10; nativeBar.setAttribute('value', '10'); observers[0].callback();
   nativeBar.removeAttribute('value'); nativeBar.removeAttribute('max'); observers[0].callback();
   check('download_bar_never_reverses_or_marquees', fill.style.transform === 'scaleX(0.25)');
@@ -602,7 +602,7 @@ function testForwardOnlyDownloadBar(scripts) {
   check('startup_cover_warns_after_10s_zero_progress',
     retry.style.display === 'block' &&
     world.document.getElementById('ww-boot-message').textContent === 'Taking longer than expected…' &&
-    loaderStages.includes('loader_stall'));
+    loaderStages.includes('loader_download_stall'));
   nativeBar.value = 80; nativeBar.max = 100;
   nativeBar.setAttribute('value', '80'); nativeBar.setAttribute('max', '100');
   observers[0].callback();
@@ -616,12 +616,18 @@ function testForwardOnlyDownloadBar(scripts) {
     layer.parentNode === world.body);
   fakeNow += 26000;
   deadline();
+  check('startup_cover_reassures_without_retry_at_25s_engine_init',
+    retry.style.display !== 'block' &&
+    world.document.getElementById('ww-boot-message').textContent === 'Still warming up graphics…' &&
+    loaderStages.includes('loader_engine_stall'));
+  fakeNow += 20000;
+  deadline();
   check('startup_cover_offers_recovery_only_after_deadline',
     retry.style.display === 'block' &&
     world.document.getElementById('ww-boot-message').textContent ===
       'Taking longer than expected…');
   check('startup_cover_emits_bounded_loader_stages',
-    ['loader_p25', 'loader_p50', 'loader_p75', 'loader_download_done', 'loader_stall']
+    ['loader_p25', 'loader_p50', 'loader_p75', 'loader_download_done', 'loader_download_stall', 'loader_engine_stall']
       .every(stage => loaderStages.filter(x => x === stage).length === 1));
   retry.listeners.click[0]();
   check('startup_cover_retry_reloads', world.window.__reloaded);

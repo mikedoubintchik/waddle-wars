@@ -22,6 +22,7 @@ const MAX_QUERY_LENGTH: int = 1024
 static var _challenge_override_set: bool = false
 static var _challenge_override: Dictionary = {}
 static var _challenge_consumed: bool = false
+static var _auto_launch_attempted: bool = false
 
 ## How long the confirmation toast stays fully visible (seconds).
 const TOAST_HOLD: float = 1.6
@@ -232,10 +233,21 @@ static func get_active_challenge(query_override: String = "") -> Dictionary:
 	return read_web_challenge()
 
 
+static func consume_auto_launch_challenge(query_override: String = "") -> Dictionary:
+	if not query_override.is_empty():
+		return parse_challenge_query(query_override)
+	if _auto_launch_attempted:
+		return {}
+	var challenge := get_active_challenge()
+	_auto_launch_attempted = true
+	return challenge
+
+
 static func set_challenge_override(query: String) -> Dictionary:
 	_challenge_override = parse_challenge_query(query)
 	_challenge_override_set = not _challenge_override.is_empty()
 	_challenge_consumed = false
+	_auto_launch_attempted = false
 	return _challenge_override.duplicate(true)
 
 
@@ -243,6 +255,15 @@ static func clear_challenge() -> void:
 	_challenge_override = {}
 	_challenge_override_set = false
 	_challenge_consumed = true
+	_auto_launch_attempted = true
+	if not GameConfig.is_headless() and OS.has_feature("web"):
+		JavaScriptBridge.eval(
+			"try { var u = new URL(window.location.href);"
+			+ " ['challenge_score','challenge_dist','challenge_mode','challenge_day'].forEach(function (k) { u.searchParams.delete(k); });"
+			+ " if (window.history && window.history.replaceState) window.history.replaceState(window.history.state, '', u.href);"
+			+ " } catch (_) {}",
+			true,
+		)
 
 
 static func _parse_positive_bounded_int(raw: String, ceiling: int) -> int:

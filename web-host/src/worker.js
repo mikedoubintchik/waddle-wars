@@ -38,7 +38,9 @@ const APEX_ONLY_HTML_PATHS = new Set([
   '/leaderboard.html',
   '/daily-trail.html',
   '/offline-no-ads-runner.html',
+  '/offline-flight-games.html',
   '/browser-penguin-runner.html',
+  '/free-browser-arcade-runner.html',
   '/native/privacy.html',
   '/native/support.html',
   '/native/delete-data.html',
@@ -68,7 +70,9 @@ function seoHeaders(headers, key) {
   if (key === 'leaderboard.html') headers.set('Link', '<https://waddlewars.io/leaderboard.html>; rel="canonical"');
   if (key === 'daily-trail.html') headers.set('Link', '<https://waddlewars.io/daily-trail.html>; rel="canonical"');
   if (key === 'offline-no-ads-runner.html') headers.set('Link', '<https://waddlewars.io/offline-no-ads-runner.html>; rel="canonical"');
+  if (key === 'offline-flight-games.html') headers.set('Link', '<https://waddlewars.io/offline-flight-games.html>; rel="canonical"');
   if (key === 'browser-penguin-runner.html') headers.set('Link', '<https://waddlewars.io/browser-penguin-runner.html>; rel="canonical"');
+  if (key === 'free-browser-arcade-runner.html') headers.set('Link', '<https://waddlewars.io/free-browser-arcade-runner.html>; rel="canonical"');
   if (/^releases\/[a-zA-Z0-9_-]+\/index\.html$/.test(key)) headers.set('X-Robots-Tag', 'noindex');
 }
 

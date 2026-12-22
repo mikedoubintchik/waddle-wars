@@ -189,11 +189,14 @@ test('loader_stage milestones are strictly bounded to web_app and rejected on ot
     'loader_download_done',
     'loader_engine_start',
     'loader_stall',
+    'loader_download_stall',
+    'loader_engine_stall',
   ];
   for (const [i, reason] of stages.entries()) {
     const res = await f.send({ ...baseStage, event_id: String(i + 1).repeat(32), reason, duration_ms: 1000 * (i + 1) });
     assert.equal(res.status, 204, reason);
   }
+  assert.equal((await f.send({ ...valid(), event_id: 'f'.repeat(32), surface: 'web_app', source: 'share', medium: 'other' })).status, 204);
   for (const bad of [
     { ...baseStage, event_id: '9'.repeat(32), reason: undefined },
     { ...baseStage, event_id: 'a'.repeat(31) + '1', reason: 'loader_wasm' },
@@ -204,7 +207,7 @@ test('loader_stage milestones are strictly bounded to web_app and rejected on ot
   ]) {
     assert.equal((await f.send(bad)).status, 400, JSON.stringify(bad));
   }
-  assert.equal(f.points.length, stages.length);
+  assert.equal(f.points.length, stages.length + 1);
 });
 
 test('known crawlers are silently excluded without storing D1 rows, and CORS preflight is cached 24h', async () => {
