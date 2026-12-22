@@ -16,6 +16,7 @@ func _ready() -> void:
 	_test_parse_challenge_query_valid()
 	_test_parse_challenge_query_adversarial()
 	_test_runner_mode_selection_and_banner_state()
+	_test_challenge_banner_responsive_layout()
 	_test_auto_launch_challenge_decision()
 	await _test_runner_game_banner_ui()
 	ShareCard.clear_challenge()
@@ -223,6 +224,43 @@ func _test_runner_game_banner_ui() -> void:
 	await get_tree().process_frame
 	_check(ShareCard.get_active_challenge().is_empty(),
 		"exiting RunnerGame clears active deep-linked challenge")
+
+
+func _test_challenge_banner_responsive_layout() -> void:
+	var land := RunnerScript.challenge_banner_layout(Vector2(1920.0, 1080.0))
+	_check(not bool(land["portrait"])
+		and is_equal_approx(float(land["anchor_x"]), 0.5)
+		and is_equal_approx(float(land["offset_top"]), 18.0)
+		and int(land["font_size"]) == 22,
+		"landscape challenge banner sits centered at top edge")
+
+	var land_notch := RunnerScript.challenge_banner_layout(Vector2(1920.0, 1080.0), Vector4(0.0, 40.0, 0.0, 0.0))
+	_check(is_equal_approx(float(land_notch["offset_top"]), 48.0),
+		"landscape challenge banner respects top safe inset")
+
+	var portrait := RunnerScript.challenge_banner_layout(Vector2(800.0, 1730.0))
+	_check(bool(portrait["portrait"])
+		and is_equal_approx(float(portrait["anchor_x"]), 0.605)
+		and float(portrait["offset_top"]) > 250.0
+		and int(portrait["font_size"]) >= 15
+		and int(portrait["font_size"]) < 22
+		and float(portrait["margin_x"]) < 18.0,
+		"portrait challenge banner shifts under headline column with compact sizing")
+
+	var portrait_notch := RunnerScript.challenge_banner_layout(Vector2(800.0, 1730.0), Vector4(0.0, 90.0, 0.0, 0.0))
+	_check(float(portrait_notch["offset_top"]) > 290.0
+		and float(portrait_notch["offset_top"]) > float(portrait["offset_top"]),
+		"portrait challenge banner clears top notch safe inset")
+
+	var runner_challenge := ShareCard.parse_challenge_query("?challenge_dist=900&challenge_mode=daily")
+	var banner := RunnerScript.build_challenge_banner_control(runner_challenge, 0.0, 0.0, portrait)
+	var label := banner.find_child("RunnerChallengeBannerLabel", true, false) as Label
+	_check(is_equal_approx(banner.anchor_left, float(portrait["anchor_x"]))
+		and is_equal_approx(banner.offset_top, float(portrait["offset_top"]))
+		and label != null
+		and label.get_theme_font_size("font_size") == int(portrait["font_size"]),
+		"apply_challenge_banner_layout writes anchor, top offset, and font size")
+	banner.free()
 
 
 func _test_auto_launch_challenge_decision() -> void:

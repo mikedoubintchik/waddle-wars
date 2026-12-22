@@ -877,6 +877,7 @@ func _refresh_layout() -> void:
 	if camera != null:
 		camera.fov = _layout.runner_base_fov
 		_place_camera(0.0, true)
+	_layout_challenge_banner()
 
 ## Chase camera: behind and above, easing toward the player's lane so a lane
 ## change reads as movement rather than as the world sliding. FOV opens with
@@ -2347,35 +2348,89 @@ static func challenge_banner_state(challenge: Dictionary, current_score: float, 
 	return {"visible": false, "text": "", "beaten": false, "mode": ""}
 
 
+## Computes responsive placement and scale for the challenge target pill so it
+## sits cleanly above the score header on landscape/desktop and directly below
+## the fish/multiplier pills (aligned under the shifted headline column, clear
+## of the top-left CHALLENGES card and notch safe insets) on portrait phones.
+static func challenge_banner_layout(viewport_size: Vector2, safe_insets: Vector4 = Vector4.ZERO) -> Dictionary:
+	var size := Vector2(maxf(viewport_size.x, 1.0), maxf(viewport_size.y, 1.0))
+	var portrait := size.y > size.x
+	if portrait:
+		var fit := minf(size.x / 1080.0, 1.0)
+		var top_margin := maxf(76.0 * fit, safe_insets.y)
+		return {
+			"portrait": true,
+			"anchor_x": 0.605,
+			"offset_top": roundf(top_margin + 278.0 * fit),
+			"font_size": roundi(clampf(22.0 * fit, 15.0, 22.0)),
+			"margin_x": roundf(clampf(18.0 * fit, 12.0, 18.0)),
+			"margin_y": roundf(clampf(8.0 * fit, 5.0, 8.0)),
+			"corner_radius": roundi(clampf(18.0 * fit, 12.0, 18.0)),
+		}
+	return {
+		"portrait": false,
+		"anchor_x": 0.5,
+		"offset_top": roundf(maxf(18.0, safe_insets.y + 8.0)),
+		"font_size": 22,
+		"margin_x": 18.0,
+		"margin_y": 8.0,
+		"corner_radius": 18,
+	}
+
+
+static func apply_challenge_banner_layout(panel: PanelContainer, label: Label, layout: Dictionary) -> void:
+	var anchor_x := float(layout.get("anchor_x", 0.5))
+	panel.anchor_left = anchor_x
+	panel.anchor_right = anchor_x
+	panel.anchor_top = 0.0
+	panel.anchor_bottom = 0.0
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.offset_left = 0.0
+	panel.offset_right = 0.0
+	panel.offset_top = float(layout.get("offset_top", 18.0))
+	var style := panel.get_theme_stylebox("panel") as StyleBoxFlat
+	if style != null:
+		style.content_margin_left = float(layout.get("margin_x", 18.0))
+		style.content_margin_right = float(layout.get("margin_x", 18.0))
+		style.content_margin_top = float(layout.get("margin_y", 8.0))
+		style.content_margin_bottom = float(layout.get("margin_y", 8.0))
+		style.set_corner_radius_all(int(layout.get("corner_radius", 18)))
+	if label != null:
+		label.add_theme_font_size_override("font_size", int(layout.get("font_size", 22)))
+	panel.reset_size()
+
+
 ## Builds a non-blocking challenge target pill ready to mount in any UI or test host.
-static func build_challenge_banner_control(challenge: Dictionary, current_score: float = 0.0, current_distance: float = 0.0) -> PanelContainer:
+static func build_challenge_banner_control(challenge: Dictionary, current_score: float = 0.0, current_distance: float = 0.0, layout: Dictionary = {}) -> PanelContainer:
 	var state := challenge_banner_state(challenge, current_score, current_distance)
 	var panel := PanelContainer.new()
 	panel.name = "RunnerChallengeBanner"
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.offset_top = 18.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.42, 0.24, 0.94) if bool(state["beaten"]) else Color(0.07, 0.24, 0.42, 0.92)
 	style.border_color = Color(0.98, 0.84, 0.30, 0.95) if bool(state["beaten"]) else Color(0.50, 0.83, 1.0, 0.85)
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(18)
-	style.content_margin_left = 18.0
-	style.content_margin_right = 18.0
-	style.content_margin_top = 8.0
-	style.content_margin_bottom = 8.0
 	panel.add_theme_stylebox_override("panel", style)
 	var label := Label.new()
 	label.name = "RunnerChallengeBannerLabel"
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 22)
 	label.add_theme_color_override("font_color", Color(0.98, 0.96, 0.80) if bool(state["beaten"]) else Color(0.94, 0.98, 1.0))
 	label.text = String(state["text"])
 	panel.add_child(label)
+	var resolved_layout := layout if not layout.is_empty() else challenge_banner_layout(Vector2(1920.0, 1080.0))
+	apply_challenge_banner_layout(panel, label, resolved_layout)
 	panel.visible = bool(state["visible"])
 	return panel
+
+
+func _layout_challenge_banner() -> void:
+	if _challenge_banner == null or _challenge_banner_label == null:
+		return
+	var viewport := get_viewport()
+	var size := _layout.viewport_size if _layout != null else (viewport.get_visible_rect().size if viewport != null else Vector2(1920.0, 1080.0))
+	var insets := _layout.safe_insets if _layout != null else Vector4.ZERO
+	apply_challenge_banner_layout(_challenge_banner, _challenge_banner_label, challenge_banner_layout(size, insets))
 
 
 func _build_challenge_banner() -> void:
@@ -2388,6 +2443,7 @@ func _build_challenge_banner() -> void:
 	_challenge_banner = build_challenge_banner_control(active_challenge, _score, player.distance if player != null else 0.0)
 	_challenge_banner_label = _challenge_banner.find_child("RunnerChallengeBannerLabel", true, false) as Label
 	_challenge_banner_layer.add_child(_challenge_banner)
+	_layout_challenge_banner()
 	_challenge_banner_last_text = _challenge_banner_label.text if _challenge_banner_label != null else ""
 	_challenge_banner_last_beaten = false
 
