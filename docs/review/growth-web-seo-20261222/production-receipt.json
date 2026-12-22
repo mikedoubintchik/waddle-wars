@@ -1,0 +1,243 @@
+{
+  "status": "production_verified",
+  "requested_utc": "2026-12-22T17:20:12.466575+00:00",
+  "commit_sha": "b4d20f070861a66d9437b474a68326385862f974",
+  "before": {
+    "version": "53a1647b-399a-4260-8442-4ac642a5db91",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "bundle_sha256": "6a7a09109d672ff8812b97a967ff607735f9f3a515852dcdc79807b02fd6c67e",
+  "sources": {
+    "web-host/src/worker.js": "5d4491601846b8c35172dceb073f2edef72e63e9090b06112cd998bbfadf7cfc",
+    "web-host/src/ses.js": "535b922e3aa962baa1a0970a01468572ea5eecad06a05b22e994e576531e12ef",
+    "web-host/src/feedback.js": "ebdf03ff41b49f41f44823e6c7957b5b3b406bb864a053777b758b3b3852ba30",
+    "web-host/src/analytics.js": "138cdc7e3fab6056976ee3a41c90c5859ecb971bc45bee8705b4626270f7b38b",
+    "web-host/src/newsletter.js": "ca6297537bd09b2c59506d7de761b2cd51c86d821fcd34cfb9d241f79222d7f2",
+    "web-host/src/newsletter_drip.js": "aeb6576a1779eeb6f1901eb8f413bab17acd15c6b48a1cfa2d02b946f5e92371",
+    "web-host/src/worker.test.mjs": "b6c6fd7dd9762096f48e9e4950d5cfb526603ee18f6d4764fe9be4902a23cb6d",
+    "web-host/src/telemetry.test.mjs": "da19786939e61a47b0e44ff0c3040a05f63c511289cb633d75a8d4ff4bedba82",
+    "web-host/src/newsletter.test.mjs": "efd0d2f4833fb649b56e658808151e3d0a76689b91bf611e9efd4108e01b4cb4",
+    "web-host/src/newsletter_drip.test.mjs": "a8767a02698f59b18d7e7e0a44d74c775204b3c5ec55cd8a33e46dbbfbf8b4bd"
+  },
+  "local_validation": {
+    "worker_tests_passed": 84,
+    "failed": 0,
+    "skipped": 0,
+    "dry_run": true,
+    "bundle_syntax": true
+  },
+  "r2_verified": {
+    "web/offline-flight-games.html": {
+      "key": "offline-flight-games.html",
+      "bytes": 21402,
+      "sha256": "5af3ee1581911267ef8e9ef43f8f6f8462beb3ae3ce836241563e8c3a6891f84"
+    },
+    "web/free-browser-arcade-runner.html": {
+      "key": "free-browser-arcade-runner.html",
+      "bytes": 21187,
+      "sha256": "3bfb569c043e4d1c0f62f26a5ac61f7fb59cbabf2dcffed44f8a79c0871d125f"
+    },
+    "web/oauth-home.html": {
+      "key": "oauth-home.html",
+      "bytes": 25677,
+      "sha256": "cf9f55b5bb0c32f6b09080a39e01f73c23d367c7652868d15aae147fca0b5daa"
+    },
+    "web/offline-no-ads-runner.html": {
+      "key": "offline-no-ads-runner.html",
+      "bytes": 20103,
+      "sha256": "26dff83ef14649288b071d517ea439a5804b194cd8e6fa8526a8b3195b502c3b"
+    },
+    "web/browser-penguin-runner.html": {
+      "key": "browser-penguin-runner.html",
+      "bytes": 20396,
+      "sha256": "fb6365b3af2f106f9532bf9b395d81c96fc0511fbd7123b2893a5533e3606f32"
+    },
+    "web/sitemap.xml": {
+      "key": "sitemap.xml",
+      "bytes": 899,
+      "sha256": "593b6c5381d69ebd053d15d421529dcf6c725c39a6ff36ca0b7f3a847991b01e"
+    },
+    "web/analytics.js": {
+      "key": "analytics.js",
+      "bytes": 15151,
+      "sha256": "d1c27e6017997890e2c674294b9bed9f50a108bce13d6ff049e3440c3f7e5164"
+    }
+  },
+  "after": {
+    "version": "b6e891b6-bf16-4b1e-9f16-81e7e6f92a95",
+    "settings_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "settings_normalized_sha256": "0c6e7ff554fc0422b93384d8e5b714a4980927eb325d72cd7ae5fa3577c3bbd4",
+    "schedules_sha256": "2a9a299e63fb9c7c041e965abc0d992a992682651606592edef1d1803a8f3368",
+    "schema": 5,
+    "schema_sha256": "78e2725ad464a3fe856e068ed6465c9f01c8dad0e085352b9858b7d46719fc5a"
+  },
+  "public_checks": {
+    "sitemap_waddlewars_io_": {
+      "url": "https://waddlewars.io/",
+      "status": 200,
+      "link": null,
+      "passed": true
+    },
+    "sitemap_waddlewars_io_leaderboard_html": {
+      "url": "https://waddlewars.io/leaderboard.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/leaderboard.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_daily-trail_html": {
+      "url": "https://waddlewars.io/daily-trail.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/daily-trail.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_offline-no-ads-runner_html": {
+      "url": "https://waddlewars.io/offline-no-ads-runner.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/offline-no-ads-runner.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_offline-flight-games_html": {
+      "url": "https://waddlewars.io/offline-flight-games.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/offline-flight-games.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_browser-penguin-runner_html": {
+      "url": "https://waddlewars.io/browser-penguin-runner.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/browser-penguin-runner.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_free-browser-arcade-runner_html": {
+      "url": "https://waddlewars.io/free-browser-arcade-runner.html",
+      "status": 200,
+      "link": "<https://waddlewars.io/free-browser-arcade-runner.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_play_waddlewars_io_": {
+      "url": "https://play.waddlewars.io/",
+      "status": 200,
+      "link": "<https://play.waddlewars.io/>; rel=\"canonical\"",
+      "passed": true
+    },
+    "sitemap_waddlewars_io_oauth-privacy_html": {
+      "url": "https://waddlewars.io/oauth-privacy.html",
+      "status": 200,
+      "link": null,
+      "passed": true
+    },
+    "sitemap_waddlewars_io_native_privacy_html": {
+      "url": "https://waddlewars.io/native/privacy.html",
+      "status": 200,
+      "link": null,
+      "passed": true
+    },
+    "sitemap_waddlewars_io_native_support_html": {
+      "url": "https://waddlewars.io/native/support.html",
+      "status": 200,
+      "link": null,
+      "passed": true
+    },
+    "sitemap_waddlewars_io_native_delete-data_html": {
+      "url": "https://waddlewars.io/native/delete-data.html",
+      "status": 200,
+      "link": null,
+      "passed": true
+    },
+    "apex_offline_flight_games": {
+      "url": "https://waddlewars.io/offline-flight-games.html",
+      "status": 200,
+      "origin_sha256_match": true,
+      "markers_ok": true,
+      "link": "<https://waddlewars.io/offline-flight-games.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "apex_free_browser_arcade_runner": {
+      "url": "https://waddlewars.io/free-browser-arcade-runner.html",
+      "status": 200,
+      "origin_sha256_match": true,
+      "markers_ok": true,
+      "link": "<https://waddlewars.io/free-browser-arcade-runner.html>; rel=\"canonical\"",
+      "passed": true
+    },
+    "apex_home": {
+      "url": "https://waddlewars.io/",
+      "status": 200,
+      "origin_sha256_match": true,
+      "markers_ok": true,
+      "link": null,
+      "passed": true
+    },
+    "apex_sitemap": {
+      "url": "https://waddlewars.io/sitemap.xml",
+      "status": 200,
+      "origin_sha256_match": true,
+      "markers_ok": true,
+      "link": null,
+      "passed": true
+    },
+    "apex_analytics_js": {
+      "url": "https://waddlewars.io/analytics.js",
+      "status": 200,
+      "origin_sha256_match": true,
+      "markers_ok": true,
+      "link": null,
+      "passed": true
+    },
+    "health": {
+      "status": 200,
+      "passed": true
+    },
+    "redirect_play_offline_flight_games": {
+      "status": 308,
+      "location": "https://waddlewars.io/offline-flight-games.html",
+      "passed": true
+    },
+    "redirect_play_free_browser_arcade_runner": {
+      "status": 308,
+      "location": "https://waddlewars.io/free-browser-arcade-runner.html",
+      "passed": true
+    },
+    "telemetry_download_stall_qa": {
+      "status": 204,
+      "passed": true
+    },
+    "telemetry_engine_stall_qa": {
+      "status": 204,
+      "passed": true
+    },
+    "telemetry_share_source_qa": {
+      "status": 204,
+      "passed": true
+    },
+    "telemetry_rejects_bad_stage": {
+      "status": 400,
+      "passed": true
+    }
+  },
+  "indexnow": {
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "url_count": 11,
+    "url_list": [
+      "https://waddlewars.io/",
+      "https://waddlewars.io/leaderboard.html",
+      "https://waddlewars.io/daily-trail.html",
+      "https://waddlewars.io/offline-no-ads-runner.html",
+      "https://waddlewars.io/offline-flight-games.html",
+      "https://waddlewars.io/browser-penguin-runner.html",
+      "https://waddlewars.io/free-browser-arcade-runner.html",
+      "https://waddlewars.io/oauth-privacy.html",
+      "https://waddlewars.io/native/privacy.html",
+      "https://waddlewars.io/native/support.html",
+      "https://waddlewars.io/native/delete-data.html"
+    ],
+    "status": 200,
+    "response_body": "",
+    "passed": true
+  },
+  "checked_utc": "2026-12-22T17:21:58.870994+00:00"
+}
