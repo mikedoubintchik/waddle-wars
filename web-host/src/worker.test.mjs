@@ -360,3 +360,121 @@ test('SEO landing pages keep valid schema, build attribution, sitemap entries, a
     assert.ok(webNode && Array.isArray(webNode['@type']) && webNode['@type'].includes('VideoGame'), `${filename} missing #game VideoGame schema`);
   }
 });
+
+test('play.waddlewars.io index.html serves crawlable metadata, overview HTML, accurate Content-Length, and -seo1 ETag', async () => {
+  const godotShell = [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<base href="/releases/web-20261222-812a77fc05d9/">',
+    '<meta charset="utf-8">',
+    '<title>Waddle Wars</title>',
+    "<meta name='description' content='Old description'>",
+    "<meta property='og:title' content='Waddle Wars'>",
+    "<meta property='og:description' content='Old og description'>",
+    "<meta property='og:type' content='website'>",
+    "<meta property='og:url' content='https://play.waddlewars.io/'>",
+    "<meta property='og:image' content='https://play.waddlewars.io/share.png'>",
+    "<meta name='twitter:card' content='summary_large_image'>",
+    '</head>',
+    '<body data-shell="godot">',
+    '<canvas id="canvas"></canvas>',
+    '<div id="status"></div>',
+    '<script>const note = "café";</script>',
+    '</body>',
+    '</html>',
+  ].join('\n');
+
+  const seenOptions = [];
+  const env = {
+    SITE: {
+      get: async (key, options) => {
+        seenOptions.push({ key, hasOnlyIf: Boolean(options?.onlyIf) });
+        return {
+          body: godotShell,
+          text: async () => godotShell,
+          size: Buffer.byteLength(godotShell, 'utf8'),
+          httpEtag: '"raw-etag"',
+        };
+      },
+    },
+  };
+
+  const getRes = await worker.fetch(new Request('https://play.waddlewars.io/'), env);
+  assert.equal(getRes.status, 200);
+  assert.equal(getRes.headers.get('Content-Type'), 'text/html; charset=utf-8');
+  assert.equal(getRes.headers.get('Cache-Control'), 'no-store');
+  assert.equal(getRes.headers.get('Link'), '<https://play.waddlewars.io/>; rel="canonical"');
+  assert.equal(getRes.headers.get('etag'), '"raw-etag-seo1"');
+
+  const html = await getRes.text();
+  const expectedBytes = Buffer.byteLength(html, 'utf8');
+  assert.equal(Number(getRes.headers.get('Content-Length')), expectedBytes);
+  assert.ok(html.includes('<base href="/releases/web-20261222-812a77fc05d9/">'));
+  assert.ok(html.includes('<body data-shell="godot">'));
+  assert.ok(html.includes('<title>Play Waddle Wars Free in Browser | Penguin Avalanche Runner</title>'));
+  assert.equal((html.match(/<meta\b[^>]*name\s*=\s*['"]description['"]/gi) || []).length, 1);
+  assert.equal((html.match(/<meta\b[^>]*property\s*=\s*['"]og:title['"]/gi) || []).length, 1);
+  assert.equal((html.match(/<link\b[^>]*rel\s*=\s*['"]canonical['"]/gi) || []).length, 1);
+  assert.ok(html.includes('<link rel="canonical" href="https://play.waddlewars.io/">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://waddlewars.io/share.png">'));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="https://waddlewars.io/share.png">'));
+  assert.ok(!html.includes('\u2014'), 'Enriched HTML must not contain em-dashes');
+  assert.ok(!html.toLowerCase().includes('blubberandbyte'), 'Enriched HTML must not mention blubberandbyte');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
+  assert.ok(ldMatch, 'Missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const graph = ld['@graph'];
+  assert.ok(graph.some(n => n['@type'] === 'Organization' && n.name === 'Ninja Consulting LLC'));
+  assert.ok(graph.some(n => n['@type'] === 'WebSite' && n['@id'] === 'https://waddlewars.io/#website'));
+  assert.ok(graph.some(n => n['@type'] === 'WebPage' && n['@id'] === 'https://play.waddlewars.io/#webpage'));
+  assert.ok(graph.some(n => Array.isArray(n['@type']) && n['@type'].includes('VideoGame') && n['@type'].includes('WebApplication') && n.url === 'https://play.waddlewars.io/'));
+
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  assert.ok(bodyMatch);
+  const visibleText = bodyMatch[1]
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  assert.ok(visibleText.length > 300, `Expected >300 visible chars, got ${visibleText.length}`);
+  for (const href of [
+    'https://waddlewars.io/',
+    'https://waddlewars.io/leaderboard.html',
+    'https://waddlewars.io/daily-trail.html',
+    'https://waddlewars.io/browser-penguin-runner.html',
+    'https://waddlewars.io/native/privacy.html',
+  ]) {
+    assert.ok(html.includes(`href="${href}"`), `Missing absolute link ${href}`);
+  }
+  assert.ok(html.includes('#canvas{position:relative;z-index:1}'));
+  assert.ok(html.includes('#status{z-index:2}'));
+  assert.ok(html.includes('#ww-about{position:fixed;inset:0;z-index:0;pointer-events:none;'));
+
+  const headRes = await worker.fetch(new Request('https://play.waddlewars.io/', { method: 'HEAD' }), env);
+  assert.equal(headRes.status, 200);
+  assert.equal(Number(headRes.headers.get('Content-Length')), expectedBytes);
+  assert.equal(headRes.headers.get('etag'), '"raw-etag-seo1"');
+  assert.equal(await headRes.text(), '');
+
+  const staleRes = await worker.fetch(new Request('https://play.waddlewars.io/', {
+    headers: { 'If-None-Match': '"raw-etag"' },
+  }), env);
+  assert.equal(staleRes.status, 200);
+  assert.equal(staleRes.headers.get('etag'), '"raw-etag-seo1"');
+  assert.ok((await staleRes.text()).includes('id="ww-about"'));
+
+  const notModRes = await worker.fetch(new Request('https://play.waddlewars.io/', {
+    headers: { 'If-None-Match': '"raw-etag-seo1"' },
+  }), env);
+  assert.equal(notModRes.status, 304);
+  assert.equal(notModRes.headers.get('etag'), '"raw-etag-seo1"');
+  assert.equal(notModRes.headers.get('Cache-Control'), 'no-store');
+  assert.equal(notModRes.headers.get('Link'), '<https://play.waddlewars.io/>; rel="canonical"');
+  assert.equal(await notModRes.text(), '');
+
+  assert.ok(seenOptions.every(entry => entry.key === 'index.html' && entry.hasOnlyIf === false));
+});

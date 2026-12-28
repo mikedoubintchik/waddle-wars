@@ -76,6 +76,117 @@ function seoHeaders(headers, key) {
   if (/^releases\/[a-zA-Z0-9_-]+\/index\.html$/.test(key)) headers.set('X-Robots-Tag', 'noindex');
 }
 
+const PLAY_PAGE_TITLE = 'Play Waddle Wars Free in Browser | Penguin Avalanche Runner';
+const PLAY_PAGE_DESCRIPTION = 'Play Waddle Wars free in your browser with no download, sign-up, or ads. Steer across lanes, jump hazards, and compete on Daily Trail and global leaderboards.';
+const PLAY_PAGE_URL = 'https://play.waddlewars.io/';
+const PLAY_SHARE_IMAGE = 'https://waddlewars.io/share.png';
+const PLAY_JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://waddlewars.io/#publisher',
+      name: 'Ninja Consulting LLC',
+      url: 'https://waddlewars.io/',
+      logo: 'https://waddlewars.io/icon-512.png',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://waddlewars.io/#website',
+      name: 'Waddle Wars',
+      url: 'https://waddlewars.io/',
+      publisher: { '@id': 'https://waddlewars.io/#publisher' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://play.waddlewars.io/#webpage',
+      url: PLAY_PAGE_URL,
+      name: PLAY_PAGE_TITLE,
+      description: PLAY_PAGE_DESCRIPTION,
+      isPartOf: { '@id': 'https://waddlewars.io/#website' },
+      about: { '@id': 'https://waddlewars.io/#game' },
+    },
+    {
+      '@type': ['VideoGame', 'WebApplication'],
+      '@id': 'https://waddlewars.io/#game',
+      name: 'Waddle Wars',
+      description: PLAY_PAGE_DESCRIPTION,
+      url: PLAY_PAGE_URL,
+      image: PLAY_SHARE_IMAGE,
+      applicationCategory: 'GameApplication',
+      genre: ['Endless Runner', 'Arcade'],
+      operatingSystem: 'Web browser, iOS, Android',
+      gamePlatform: ['Web browser', 'iOS', 'Android'],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      },
+      publisher: { '@id': 'https://waddlewars.io/#publisher' },
+    },
+  ],
+});
+const PLAY_HEAD_INJECTION = [
+  `<meta name="description" content="${PLAY_PAGE_DESCRIPTION}">`,
+  `<link rel="canonical" href="${PLAY_PAGE_URL}">`,
+  '<meta property="og:type" content="website">',
+  '<meta property="og:site_name" content="Waddle Wars">',
+  `<meta property="og:title" content="${PLAY_PAGE_TITLE}">`,
+  `<meta property="og:description" content="${PLAY_PAGE_DESCRIPTION}">`,
+  `<meta property="og:url" content="${PLAY_PAGE_URL}">`,
+  `<meta property="og:image" content="${PLAY_SHARE_IMAGE}">`,
+  '<meta name="twitter:card" content="summary_large_image">',
+  `<meta name="twitter:title" content="${PLAY_PAGE_TITLE}">`,
+  `<meta name="twitter:description" content="${PLAY_PAGE_DESCRIPTION}">`,
+  `<meta name="twitter:image" content="${PLAY_SHARE_IMAGE}">`,
+  `<script type="application/ld+json">${PLAY_JSON_LD}</script>`,
+  '<style>#canvas{position:relative;z-index:1}#status{z-index:2}#ww-about{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0d1729;color:#c4d7e6;padding:24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;font-size:15px;box-sizing:border-box}#ww-about a{color:#7fd4ff;pointer-events:none}</style>',
+].join('\n');
+const PLAY_BODY_INJECTION = [
+  '<main id="ww-about">',
+  '<h1>Waddle Wars: Free Browser Penguin Runner</h1>',
+  '<p>Outrun the avalanche right in your browser with no download, sign-up, or ads. Play Waddle Wars instantly on Chromebook, desktop, or mobile. Jump rocks, slide under branches, grab fish, and chase high scores across Waddle Run, the daily seeded Daily Trail, and Time Trials. Use arrow keys or WASD on keyboard, swipe on touch screens, or plug in a gamepad to steer across lanes and beat global leaderboard times.</p>',
+  '<nav aria-label="Waddle Wars links"><a href="https://waddlewars.io/">Home</a> | <a href="https://waddlewars.io/leaderboard.html">Leaderboard</a> | <a href="https://waddlewars.io/daily-trail.html">Daily Trail</a> | <a href="https://waddlewars.io/browser-penguin-runner.html">Browser Guide</a> | <a href="https://waddlewars.io/native/privacy.html">Privacy</a></nav>',
+  '</main>',
+].join('\n');
+
+function enrichPlayIndexHtml(rawHtml) {
+  if (typeof rawHtml !== 'string' || !rawHtml.includes('</head>') || !rawHtml.includes('</body>')) {
+    return rawHtml;
+  }
+  if (rawHtml.includes('id="ww-about"')) return rawHtml;
+  const headCloseIdx = rawHtml.indexOf('</head>');
+  let head = rawHtml.slice(0, headCloseIdx);
+  let rest = rawHtml.slice(headCloseIdx);
+  head = head
+    .replace(/<title>\s*Waddle Wars\s*<\/title>/i, () => `<title>${PLAY_PAGE_TITLE}</title>`)
+    .replace(/<meta\b[^>]*\bname\s*=\s*['"]description['"][^>]*>\s*/gi, '')
+    .replace(/<meta\b[^>]*\bproperty\s*=\s*['"]og:(?:type|site_name|title|description|url|image)['"][^>]*>\s*/gi, '')
+    .replace(/<meta\b[^>]*\bname\s*=\s*['"]twitter:(?:card|title|description|image)['"][^>]*>\s*/gi, '')
+    .replace(/<link\b[^>]*\brel\s*=\s*['"]canonical['"][^>]*>\s*/gi, '');
+  const bodyMatch = /<body[^>]*>/i.exec(rest);
+  if (!bodyMatch) return rawHtml;
+  const bodyInsertIdx = bodyMatch.index + bodyMatch[0].length;
+  rest = rest.slice(0, bodyInsertIdx) + '\n' + PLAY_BODY_INJECTION + rest.slice(bodyInsertIdx);
+  return `${head}${PLAY_HEAD_INJECTION}\n${rest}`;
+}
+
+function withSeoEtag(httpEtag) {
+  if (typeof httpEtag !== 'string' || !httpEtag) return httpEtag;
+  return httpEtag.endsWith('"') ? `${httpEtag.slice(0, -1)}-seo1"` : `${httpEtag}-seo1`;
+}
+
+function ifNoneMatchHits(headerValue, etag) {
+  if (!headerValue || !etag) return false;
+  const stripWeak = (value) => value.trim().replace(/^W\//i, '');
+  const target = stripWeak(etag);
+  return headerValue.split(',').some((candidate) => {
+    const token = candidate.trim();
+    return token === '*' || stripWeak(token) === target;
+  });
+}
+
 async function readStaticObject(bucket, operation, key, options) {
   const started = Date.now();
   try {
@@ -326,9 +437,13 @@ export default {
       const cached = await edgeCache.match(request);
       if (cached) return cached;
     }
-    const object = await readStaticObject(env.SITE, 'asset', key, {
-      onlyIf: request.headers,
-    });
+    const isPlayIndex = key === 'index.html' && (request.method === 'GET' || request.method === 'HEAD');
+    const object = await readStaticObject(
+      env.SITE,
+      'asset',
+      key,
+      isPlayIndex ? undefined : { onlyIf: request.headers },
+    );
     if (object === null) {
       const pack = await splitPack(request, env, key);
       if (pack) return pack;
@@ -354,6 +469,21 @@ export default {
     headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
     headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
     seoHeaders(headers, key);
+    if (isPlayIndex) {
+      const rawHtml = typeof object.text === 'function'
+        ? await object.text()
+        : await new Response(object.body).text();
+      const enriched = enrichPlayIndexHtml(rawHtml);
+      const wasEnriched = enriched !== rawHtml;
+      const effectiveEtag = wasEnriched ? withSeoEtag(object.httpEtag) : object.httpEtag;
+      if (effectiveEtag) headers.set('etag', effectiveEtag);
+      if (ifNoneMatchHits(request.headers.get('If-None-Match'), effectiveEtag)) {
+        return new Response(null, { status: 304, headers });
+      }
+      const bytes = keyEncoder.encode(enriched);
+      headers.set('Content-Length', String(bytes.byteLength));
+      return new Response(request.method === 'HEAD' ? null : bytes, { headers });
+    }
     headers.set('etag', object.httpEtag);
     if (typeof object.size === 'number' && Number.isSafeInteger(object.size) && object.size >= 0) {
       headers.set('Content-Length', String(object.size));
