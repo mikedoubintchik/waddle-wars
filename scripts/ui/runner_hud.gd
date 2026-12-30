@@ -850,6 +850,11 @@ func _layout_guidance() -> void:
 	if portrait or rect.intersects(gauge_rect.grow(GAP_M * _hud_scale)):
 		rect.position.y = maxf(_layout.safe_rect.position.y,
 			gauge_rect.position.y - GAP_M * _hud_scale - rect.size.y)
+	if _key_hint_pill != null and _key_hint_pill.visible and _key_hint_shown:
+		var hint_rect := _key_hint_pill.get_rect()
+		if rect.intersects(hint_rect.grow(GAP_M * _hud_scale)):
+			rect.position.y = maxf(_layout.safe_rect.position.y,
+				hint_rect.position.y - GAP_M * _hud_scale - rect.size.y)
 	_guidance_card.position = rect.position
 
 
@@ -874,9 +879,15 @@ static func _action_key_labels(action: String) -> PackedStringArray:
 	return labels
 
 
+static func _key_hint_cap_token(label: String) -> String:
+	if label in ["Left", "Right", "Up", "Down"]:
+		return "arrow:" + label.to_lower()
+	return label
+
+
 static func desktop_key_hint_text() -> String:
 	if _default_key_hint_active():
-		return "A / D or ← / → to switch lanes · Space or ↑ to jump"
+		return "A / D or Left / Right to switch lanes · Space or Up to jump"
 	var left_label := SettingsManager.describe_action_binding("steer_left", "key")
 	var right_label := SettingsManager.describe_action_binding("steer_right", "key")
 	var jump_label := SettingsManager.describe_action_binding("jump", "key")
@@ -922,22 +933,22 @@ func _populate_key_hint_row(row: HBoxContainer) -> void:
 		row.add_child(_make_key_hint_copy("/", font_size, true))
 		row.add_child(_make_key_hint_cap("D", font_size))
 		row.add_child(_make_key_hint_copy("or", font_size, true))
-		row.add_child(_make_key_hint_cap("←", font_size))
+		row.add_child(_make_key_hint_cap("arrow:left", font_size))
 		row.add_child(_make_key_hint_copy("/", font_size, true))
-		row.add_child(_make_key_hint_cap("→", font_size))
+		row.add_child(_make_key_hint_cap("arrow:right", font_size))
 		row.add_child(_make_key_hint_copy("to switch lanes", font_size, false))
 		row.add_child(_make_key_hint_copy("·", font_size, true))
 		row.add_child(_make_key_hint_cap("Space", font_size))
 		row.add_child(_make_key_hint_copy("or", font_size, true))
-		row.add_child(_make_key_hint_cap("↑", font_size))
+		row.add_child(_make_key_hint_cap("arrow:up", font_size))
 		row.add_child(_make_key_hint_copy("to jump", font_size, false))
 	else:
-		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("steer_left", "key"), font_size))
+		row.add_child(_make_key_hint_cap(_key_hint_cap_token(SettingsManager.describe_action_binding("steer_left", "key")), font_size))
 		row.add_child(_make_key_hint_copy("/", font_size, true))
-		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("steer_right", "key"), font_size))
+		row.add_child(_make_key_hint_cap(_key_hint_cap_token(SettingsManager.describe_action_binding("steer_right", "key")), font_size))
 		row.add_child(_make_key_hint_copy("to switch lanes", font_size, false))
 		row.add_child(_make_key_hint_copy("·", font_size, true))
-		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("jump", "key"), font_size))
+		row.add_child(_make_key_hint_cap(_key_hint_cap_token(SettingsManager.describe_action_binding("jump", "key")), font_size))
 		row.add_child(_make_key_hint_copy("to jump", font_size, false))
 
 
@@ -956,6 +967,9 @@ func _make_key_hint_cap(key_text: String, font_size: int) -> PanelContainer:
 	style.content_margin_top = 1.0
 	style.content_margin_bottom = 2.0
 	cap.add_theme_stylebox_override("panel", style)
+	if key_text.begins_with("arrow:"):
+		cap.add_child(UITheme.arrow_icon(key_text.substr(6), float(font_size) * 1.15, INK))
+		return cap
 	var label := Label.new()
 	label.text = key_text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1012,6 +1026,7 @@ func set_desktop_key_hint_visible(show_hint: bool, animate: bool = true) -> void
 		_layout_key_hint()
 		_key_hint_shown = true
 		_key_hint_pill.visible = true
+		_layout_guidance()
 		if not animate or _reduced or not is_inside_tree():
 			_key_hint_pill.modulate.a = 0.94
 			return
@@ -1025,12 +1040,14 @@ func set_desktop_key_hint_visible(show_hint: bool, animate: bool = true) -> void
 	if not animate or _reduced or not is_inside_tree():
 		_key_hint_pill.modulate.a = 0.0
 		_key_hint_pill.visible = false
+		_layout_guidance()
 		return
 	_key_hint_tween = create_tween()
 	_key_hint_tween.tween_property(_key_hint_pill, "modulate:a", 0.0, 0.45)
 	_key_hint_tween.tween_callback(func() -> void:
 		if is_instance_valid(_key_hint_pill) and not _key_hint_shown:
-			_key_hint_pill.visible = false)
+			_key_hint_pill.visible = false
+			_layout_guidance())
 
 
 func _update_next_objective() -> void:

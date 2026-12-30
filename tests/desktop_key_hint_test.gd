@@ -65,8 +65,10 @@ func _test_gating_matrix() -> void:
 		not RunnerGame.should_show_desktop_key_hint(true, false, narrow_land, false, false, false, false))
 	_check("already_done_hidden",
 		not RunnerGame.should_show_desktop_key_hint(true, false, desktop, true, false, false, false))
-	_check("guidance_visible_hidden",
-		not RunnerGame.should_show_desktop_key_hint(true, false, desktop, false, true, false, false))
+	_check("guidance_visible_still_shows_on_run1",
+		RunnerGame.should_show_desktop_key_hint(true, false, desktop, false, true, false, false))
+	_check("guidance_visible_still_hidden_on_touch",
+		not RunnerGame.should_show_desktop_key_hint(true, true, desktop, false, true, false, false))
 	_check("guidance_skipped_hidden",
 		not RunnerGame.should_show_desktop_key_hint(true, false, desktop, false, false, true, false))
 	_check("force_off_hidden",
@@ -93,7 +95,13 @@ func _test_hud_pill_and_layout() -> void:
 		await get_tree().process_frame
 		_check("pill_visible_when_shown_%dx%d" % [shape.x, shape.y], pill.visible and pill.modulate.a > 0.9)
 		_check("default_hint_copy_%dx%d" % [shape.x, shape.y],
-			hud.get_desktop_key_hint_text() == "A / D or ← / → to switch lanes · Space or ↑ to jump")
+			hud.get_desktop_key_hint_text() == "A / D or Left / Right to switch lanes · Space or Up to jump",
+			hud.get_desktop_key_hint_text())
+		_check("hint_has_no_tofu_arrows_%dx%d" % [shape.x, shape.y],
+			_no_unsupported_glyphs(pill, hud.get_desktop_key_hint_text()))
+		_check("hint_draws_arrow_icons_%dx%d" % [shape.x, shape.y],
+			_count_texture_rects(pill) == 3,
+			str(_count_texture_rects(pill)))
 		var safe := LayoutProfile.for_view_size(Vector2(shape)).safe_rect
 		var pill_rect := pill.get_global_rect()
 		var gauge_rect := hud._gauge_holder.get_global_rect()
@@ -101,11 +109,42 @@ func _test_hud_pill_and_layout() -> void:
 		_check("pill_above_gauge_%dx%d" % [shape.x, shape.y],
 			pill_rect.end.y <= gauge_rect.position.y + 1.0,
 			"pill=" + str(pill_rect) + " gauge=" + str(gauge_rect))
+		# Verify Run 1 RunnerGuidance + desktop key hint pill coexist cleanly with zero overlap.
+		hud.set_guidance({
+			"visible": true,
+			"title": "Change lanes",
+			"instruction": "Press A or D",
+			"input_kind": "keys",
+			"input_cues": ["A", "D"],
+			"detail": "Follow the fish into another lane",
+			"progress": "1/3",
+			"confirmed": "",
+			"can_skip": true,
+		})
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var guidance_rect := hud._guidance_card.get_global_rect()
+		pill_rect = pill.get_global_rect()
+		gauge_rect = hud._gauge_holder.get_global_rect()
+		_check("run1_guidance_no_overlap_with_pill_%dx%d" % [shape.x, shape.y],
+			not pill_rect.intersects(guidance_rect),
+			"pill=" + str(pill_rect) + " guidance=" + str(guidance_rect))
+		_check("run1_guidance_no_overlap_with_gauge_%dx%d" % [shape.x, shape.y],
+			not guidance_rect.intersects(gauge_rect),
+			"guidance=" + str(guidance_rect) + " gauge=" + str(gauge_rect))
+		_check("run1_pill_below_or_beside_guidance_%dx%d" % [shape.x, shape.y],
+			pill_rect.position.y >= guidance_rect.end.y - 1.0
+				or pill_rect.position.x >= guidance_rect.end.x - 1.0
+				or guidance_rect.position.x >= pill_rect.end.x - 1.0,
+			"pill=" + str(pill_rect) + " guidance=" + str(guidance_rect))
+		_check("run1_guidance_inside_safe_rect_%dx%d" % [shape.x, shape.y],
+			safe.encloses(guidance_rect), str(guidance_rect))
+		hud.set_guidance({"visible": false})
 		hud.set_desktop_key_hint_visible(false, false)
 		_check("pill_hidden_when_dismissed_%dx%d" % [shape.x, shape.y], not pill.visible)
 		viewport.queue_free()
 		await get_tree().process_frame
-	# Verify live rebind updates text away from hardcoded defaults.
+	# Verify live rebind updates text away from hardcoded defaults and maps arrow names to vector icons.
 	var original_events := InputMap.action_get_events("jump")
 	var original_controls: Dictionary = SettingsManager.settings.get("controls", {}).duplicate(true)
 	var rebound := InputEventKey.new()
@@ -113,6 +152,12 @@ func _test_hud_pill_and_layout() -> void:
 	SettingsManager.rebind_action("jump", rebound)
 	var rebound_text := RunnerHUD.desktop_key_hint_text()
 	_check("rebound_hint_uses_live_binding", rebound_text.contains("K") and rebound_text.contains("to jump"), rebound_text)
+	var arrow_rebind := InputEventKey.new()
+	arrow_rebind.physical_keycode = KEY_UP
+	SettingsManager.rebind_action("jump", arrow_rebind)
+	var arrow_rebound_text := RunnerHUD.desktop_key_hint_text()
+	_check("rebound_arrow_uses_ascii_label", arrow_rebound_text.contains("Up") and not arrow_rebound_text.contains("↑"), arrow_rebound_text)
+	_check("rebound_arrow_token_uses_vector_icon", RunnerHUD._key_hint_cap_token("Up") == "arrow:up")
 	InputMap.action_erase_events("jump")
 	for event: InputEvent in original_events:
 		InputMap.action_add_event("jump", event)
@@ -140,7 +185,17 @@ func _test_game_dismissal_and_timeout() -> void:
 	game.add_child(game.hud)
 	game.hud.setup()
 	game._connect_player()
-	# Run 1: lane only stays visible, then jump dismisses & marks session done.
+	# Run 1 of main Waddle Run (with active RunnerGuidance) also shows desktop key hint.
+	game.daily_context = {}
+	game._guidance.state = {"started": true, "step": 0, "skipped": false}
+	SettingsManager.settings["gameplay"]["tutorial_prompts"] = true
+	game._enter_running(false)
+	_check("activates_on_main_waddle_run_with_guidance",
+		game._guidance_active() and game._key_hint_active and game.hud._key_hint_pill.visible)
+	game._dismiss_desktop_key_hint(false, false)
+	game._guidance.state = {"started": false, "step": 0, "skipped": false}
+	# Run 1 Daily Trail: lane only stays visible, then jump dismisses & marks session done.
+	game.daily_context = RunnerDailyChallenge.for_day("2026-12-29")
 	game._enter_running(false)
 	_check("activates_on_daily_desktop_run", game._key_hint_active and game.hud._key_hint_pill.visible)
 	game._on_player_lane_changed()
@@ -179,6 +234,36 @@ func _all_ignore_input(node: Node) -> bool:
 	for child: Node in node.get_children():
 		if not _all_ignore_input(child):
 			return false
+	return true
+
+
+func _count_texture_rects(node: Node) -> int:
+	var count := 1 if node is TextureRect and (node as TextureRect).texture != null else 0
+	for child: Node in node.get_children():
+		count += _count_texture_rects(child)
+	return count
+
+
+func _no_unsupported_glyphs(node: Node, accessibility_text: String) -> bool:
+	var banned := ["←", "→", "↑", "↓"]
+	for ch: String in banned:
+		if accessibility_text.contains(ch):
+			return false
+	var ui_font := UITheme.ui_font()
+	var stack: Array[Node] = [node]
+	while not stack.is_empty():
+		var current: Node = stack.pop_back()
+		if current is Label:
+			var text := (current as Label).text
+			for ch: String in banned:
+				if text.contains(ch):
+					return false
+			if ui_font != null:
+				for i: int in text.length():
+					if not ui_font.has_char(text.unicode_at(i)):
+						return false
+		for child: Node in current.get_children():
+			stack.append(child)
 	return true
 
 

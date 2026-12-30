@@ -807,7 +807,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/runner/runner_game.gd",
-      "sha256": "41ab1a23f59df749a88e03efc030e7b46c34035d31fd737022d8665e1bd4a884"
+      "sha256": "065667ee7b2af3c06a682aa835cccfdb05bf657177438743af178c3f3bf5ccfc"
     },
     {
       "allowed_resources": [

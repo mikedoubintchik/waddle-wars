@@ -883,11 +883,11 @@ func _tick_guidance_feedback(delta: float) -> void:
 
 
 static func should_show_desktop_key_hint(is_web: bool, is_touch: bool,
-		viewport_size: Vector2, already_done: bool, guidance_visible: bool,
+		viewport_size: Vector2, already_done: bool, _guidance_visible: bool,
 		guidance_skipped: bool, touch_seen: bool, force_mode: int = -1) -> bool:
 	if force_mode == 0:
 		return false
-	if is_touch or touch_seen or already_done or guidance_visible or guidance_skipped:
+	if is_touch or touch_seen or already_done or guidance_skipped:
 		return false
 	if viewport_size.x < 720.0 or viewport_size.y >= viewport_size.x:
 		return false
