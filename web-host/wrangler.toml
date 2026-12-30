@@ -24,19 +24,22 @@ dataset = "waddle_wars_game_events"
 binding = "SITE"
 bucket_name = "waddle-wars-web"
 
+[[d1_databases]]
+binding = "ANALYTICS_DB"
+database_name = "waddle-wars-analytics-v1"
+database_id = "e1a8c064-8970-4691-bba7-6e9345411a38"
+
 [[analytics_engine_datasets]]
 binding = "CTA_CLICKS"
 dataset = "waddle_wars_cta_clicks"
 
 [vars]
-# Provision ANALYTICS_DB and ANALYTICS_LIMITER before enabling consented v1.
-ANALYTICS_ENABLED = "false"
+ANALYTICS_ENABLED = "true"
 ANALYTICS_CAMPAIGNS = ""
 ANALYTICS_PRODUCTS = ""
 AWS_REGION = "us-east-1"
 SES_FROM_EMAIL = "support@waddlewars.io"
 FEEDBACK_TO_EMAIL = "support@waddlewars.io"
-NEWSLETTER_DRIP_ENABLED = "false"
 
 [[ratelimits]]
 name = "FEEDBACK_LIMITER"
@@ -60,4 +63,12 @@ namespace_id = "2719083"
 
   [ratelimits.simple]
   limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "ANALYTICS_LIMITER"
+namespace_id = "2719084"
+
+  [ratelimits.simple]
+  limit = 120
   period = 60
