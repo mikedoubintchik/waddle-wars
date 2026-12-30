@@ -42,13 +42,13 @@ const LOADING_MESSAGES: PackedStringArray = [
 
 var _overlay_layer: CanvasLayer
 var _fade_rect: ColorRect
-var _loading_backdrop: FrontEndBackdrop
+var _loading_backdrop: Control
 var _loading_card: PanelContainer
 var _loading_label: Label
 var _loading_route: Label
 var _loading_wordmark: TextureRect
 var _loading_progress: ProgressBar
-var _loading_mascot: PenguinLoader
+var _loading_mascot: Control
 var _loading_box: VBoxContainer
 var _loading_recovery: VBoxContainer
 var _retry_button: Button
@@ -131,7 +131,9 @@ func _ensure_loading_controls() -> void:
 	_loading_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_loading_card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_loading_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var card_style := PenguinLoader.card_style()
+	var menu_style: Variant = load("res://scripts/ui/expedition_menu_style.gd")
+	var penguin_loader: Variant = load("res://scripts/ui/penguin_loader.gd")
+	var card_style: StyleBox = penguin_loader.card_style()
 	_loading_card.add_theme_stylebox_override("panel", card_style)
 	_fade_rect.add_child(_loading_card)
 
@@ -146,15 +148,15 @@ func _ensure_loading_controls() -> void:
 	_loading_route = route
 	route.text = "WADDLE WARS"
 	route.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	route.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	route.add_theme_font_override("font", menu_style.display_font())
 	route.add_theme_font_size_override("font_size", 22)
-	route.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
+	route.add_theme_color_override("font_color", menu_style.INK)
 	route.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_loading_box.add_child(route)
 	route.visible = false
 	_loading_wordmark = TextureRect.new()
-	_loading_wordmark.texture = ExpeditionMenuStyle._material_texture(
-		PenguinLoader.LOGO_TEXTURE_PATH)
+	_loading_wordmark.texture = menu_style._material_texture(
+		penguin_loader.LOGO_TEXTURE_PATH)
 	_loading_wordmark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_loading_wordmark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_loading_wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -170,9 +172,9 @@ func _ensure_loading_controls() -> void:
 	_loading_label.text = "Preparing expedition…"
 	_loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_loading_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_loading_label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	_loading_label.add_theme_font_override("font", menu_style.display_font())
 	_loading_label.add_theme_font_size_override("font_size", 22)
-	_loading_label.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
+	_loading_label.add_theme_color_override("font_color", menu_style.INK)
 	_loading_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_loading_box.add_child(_loading_label)
 	_loading_progress = ProgressBar.new()
@@ -198,8 +200,8 @@ func _ensure_loading_controls() -> void:
 	_loading_recovery.add_theme_constant_override("separation", 8)
 	_loading_recovery.visible = false
 	_loading_box.add_child(_loading_recovery)
-	_retry_button = ExpeditionMenuStyle.button("Retry loading", true, 20, 48.0)
-	_back_button = ExpeditionMenuStyle.button("Back to Menu", false, 18, 48.0)
+	_retry_button = menu_style.button("Retry loading", true, 20, 48.0)
+	_back_button = menu_style.button("Back to Menu", false, 18, 48.0)
 	for button: Button in [_retry_button, _back_button]:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.focus_mode = Control.FOCUS_ALL
@@ -255,6 +257,13 @@ func _route_to(scene_path: String, backwards: bool) -> void:
 	_active_scene_path = scene_path
 	_emit_lifecycle("loading_started", {
 		"path": scene_path, "serial": _transition_serial, "route": "go_to"})
+	# On Web, the HTML cover (#ww-boot-layer) already covers the boot-to-menu
+	# handoff until MainMenu's first draw fires __wwBootReady(). Skip building a
+	# second in-engine loader and fade tween for that one initial transition.
+	if OS.has_feature("web") and _from_boot and scene_path == Game.SCENE_MAIN_MENU:
+		get_tree().paused = false
+		_change_now(scene_path)
+		return
 	_ensure_loading_controls()
 	_reset_loading_recovery()
 	get_tree().paused = false
@@ -393,14 +402,16 @@ func _ensure_loading_presentation() -> void:
 		return
 	_ensure_loading_controls()
 	if _loading_backdrop == null:
-		_loading_backdrop = FrontEndBackdrop.new()
+		var backdrop_script: Variant = load("res://scripts/ui/front_end_backdrop.gd")
+		_loading_backdrop = backdrop_script.new()
 		_loading_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-		_loading_backdrop.set_presentation(
-			FrontEndBackdrop.Context.LOADING, 0.08, false)
+		_loading_backdrop.call("set_presentation",
+			backdrop_script.Context.LOADING, 0.08, false)
 		_fade_rect.add_child(_loading_backdrop)
 		_fade_rect.move_child(_loading_backdrop, 0)
 	if _loading_mascot == null:
-		_loading_mascot = PenguinLoader.new(320.0)
+		var mascot_script: Variant = load("res://scripts/ui/penguin_loader.gd")
+		_loading_mascot = mascot_script.new(320.0)
 		_loading_mascot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_loading_box.add_child(_loading_mascot)
 		# The painted wordmark precedes the courier, bar, and friendly message.
@@ -590,6 +601,11 @@ func _finish_scene_swap(scene_path: String) -> void:
 	scene_changed.emit(scene_path)
 	if _perf != null:
 		_perf.set_scene_label(scene_path.get_file().get_basename())
+	if OS.has_feature("web") and _from_boot and scene_path == Game.SCENE_MAIN_MENU:
+		_commit_navigation(scene_path)
+		_emit_lifecycle("loading_finished", {
+			"path": scene_path, "serial": _transition_serial})
+		return
 	if not GameConfig.is_headless():
 		_fade_out_when_scene_drawn()
 
@@ -770,36 +786,48 @@ func _refresh_loading_progress() -> void:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return
-	var shader := _find_shader_warmup(scene)
+	var shader: Variant = _find_shader_warmup(scene)
 	if shader != null:
-		var total := shader._queue.size()
-		var completed := shader._completed_queue_cursor
+		var total: int = shader._queue.size()
+		var completed: int = shader._completed_queue_cursor
 		_set_loading_stage("Warming materials %d/%d" % [completed, total],
 			float(completed) / float(total) if total > 0 else -1.0)
 		_note_loading_work("shader:%d:%d" % [completed, total])
 		return
-	var visual := _find_initial_visual_warmup(scene)
+	var visual: Variant = _find_initial_visual_warmup(scene)
 	if visual != null:
 		if not visual._reveal_started:
 			_set_loading_stage("Preparing scenery…", -1.0)
 			return
-		var total := visual._visible_queue.size()
-		var completed := visual._drawn_count
+		var total: int = visual._visible_queue.size()
+		var completed: int = visual._drawn_count
 		_set_loading_stage("Bringing scenery into view %d/%d" % [completed, total],
 			float(completed) / float(total) if total > 0 else -1.0)
 		_note_loading_work("visual:%d:%d" % [completed, total])
 		return
-	if scene is RunnerGame:
-		if not (scene as RunnerGame).build_finished:
+	if _is_script_class(scene, &"RunnerGame"):
+		var runner: Variant = scene
+		if not bool(runner.build_finished):
 			_set_loading_stage("Assembling the route…", -1.0)
 		# The last real draw can finish _ready before this process callback.
 		# Observe its milestone before watchdog polling even when ready flipped.
-		_note_loading_work("runner_setup:%d" % (scene as RunnerGame).completed_setup_stages)
+		_note_loading_work("runner_setup:%d" % int(runner.completed_setup_stages))
 
 
-func _find_shader_warmup(node: Node) -> ShaderWarmup:
-	if node is ShaderWarmup:
-		return node as ShaderWarmup
+static func _is_script_class(node: Node, target_name: StringName) -> bool:
+	if node == null:
+		return false
+	var script := node.get_script() as Script
+	while script != null:
+		if script.get_global_name() == target_name:
+			return true
+		script = script.get_base_script()
+	return false
+
+
+func _find_shader_warmup(node: Node) -> Node:
+	if _is_script_class(node, &"ShaderWarmup"):
+		return node
 	for child: Node in node.get_children():
 		var found := _find_shader_warmup(child)
 		if found != null:
@@ -807,9 +835,9 @@ func _find_shader_warmup(node: Node) -> ShaderWarmup:
 	return null
 
 
-func _find_initial_visual_warmup(node: Node) -> InitialVisualWarmup:
-	if node is InitialVisualWarmup:
-		return node as InitialVisualWarmup
+func _find_initial_visual_warmup(node: Node) -> Node:
+	if _is_script_class(node, &"InitialVisualWarmup"):
+		return node
 	for child: Node in node.get_children():
 		var found := _find_initial_visual_warmup(child)
 		if found != null:
@@ -868,6 +896,7 @@ func _show_loading_recovery(message: String = "Loading took longer than expected
 	get_tree().paused = true
 	_holds_tree_pause = true
 	_abandon_pending_load()
+	_ensure_loading_controls()
 	_fade_rect.visible = true
 	_fade_rect.modulate.a = 1.0
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1102,20 +1131,21 @@ func _scene_is_building() -> bool:
 func _subtree_is_building(node: Node) -> bool:
 	if node == null:
 		return false
+	var actor: Variant = node
 	# RunnerGame is the actual scene root, while courses and warmup passes can
 	# be nested. Direct-child-only inspection released the runner loader early.
-	if node is ShaderWarmup:
+	if _is_script_class(node, &"ShaderWarmup"):
 		return true
-	if node is CourseBase and not (node as CourseBase).build_finished:
+	if _is_script_class(node, &"CourseBase") and not bool(actor.build_finished):
 		return true
-	if node is RunnerGame and not (node as RunnerGame).build_finished:
+	if _is_script_class(node, &"RunnerGame") and not bool(actor.build_finished):
 		return true
 	# Course geometry can finish before its actors are even added to the tree.
 	# Their finalizers install warmup before lifting these latches, so the
 	# overlay remains held through both deferred and staged setup paths.
-	if node is RaceManager and not (node as RaceManager)._grid_placed:
+	if _is_script_class(node, &"RaceManager") and not bool(actor._grid_placed):
 		return true
-	if node is TutorialManager and not (node as TutorialManager)._spawn_ready:
+	if _is_script_class(node, &"TutorialManager") and not bool(actor._spawn_ready):
 		return true
 	for child: Node in node.get_children():
 		if _subtree_is_building(child):
@@ -1127,22 +1157,23 @@ func _loading_blockers(node: Node) -> Array[String]:
 	var blockers: Array[String] = []
 	if node == null:
 		return blockers
-	if node is ShaderWarmup:
+	var actor: Variant = node
+	if _is_script_class(node, &"ShaderWarmup"):
 		blockers.append("shader:%d/%d awaiting=%s" % [
-			(node as ShaderWarmup)._queue_cursor, (node as ShaderWarmup)._queue.size(),
-			str((node as ShaderWarmup)._awaiting_draw)])
-	if node is InitialVisualWarmup:
+			int(actor._queue_cursor), actor._queue.size(),
+			str(actor._awaiting_draw)])
+	if _is_script_class(node, &"InitialVisualWarmup"):
 		blockers.append("visual:%d/%d awaiting=%s" % [
-			(node as InitialVisualWarmup)._cursor, (node as InitialVisualWarmup)._visible_queue.size(),
-			str((node as InitialVisualWarmup)._awaiting_draw)])
-	if node is RunnerGame:
-		blockers.append("runner_finished=%s" % str((node as RunnerGame).build_finished))
-	if node is CourseBase:
-		blockers.append("course_finished=%s" % str((node as CourseBase).build_finished))
-	if node is RaceManager:
-		blockers.append("race_grid=%s" % str((node as RaceManager)._grid_placed))
-	if node is TutorialManager:
-		blockers.append("tutorial_spawn=%s" % str((node as TutorialManager)._spawn_ready))
+			int(actor._cursor), actor._visible_queue.size(),
+			str(actor._awaiting_draw)])
+	if _is_script_class(node, &"RunnerGame"):
+		blockers.append("runner_finished=%s" % str(actor.build_finished))
+	if _is_script_class(node, &"CourseBase"):
+		blockers.append("course_finished=%s" % str(actor.build_finished))
+	if _is_script_class(node, &"RaceManager"):
+		blockers.append("race_grid=%s" % str(actor._grid_placed))
+	if _is_script_class(node, &"TutorialManager"):
+		blockers.append("tutorial_spawn=%s" % str(actor._spawn_ready))
 	for child: Node in node.get_children():
 		blockers.append_array(_loading_blockers(child))
 	return blockers
@@ -1151,7 +1182,8 @@ func _loading_blockers(node: Node) -> Array[String]:
 func _on_achievement_unlocked(id: String) -> void:
 	if GameConfig.is_headless():
 		return
-	var info := AchievementsDB.get_item(id)
+	var achievements_db: Variant = load("res://scripts/progression/achievements_db.gd")
+	var info: Dictionary = achievements_db.get_item(id)
 	if info.is_empty():
 		return
 	# One owned toast, so simultaneous tier awards cannot cover each other.
@@ -1159,9 +1191,10 @@ func _on_achievement_unlocked(id: String) -> void:
 		previous.queue_free()
 	var panel := _make_achievement_toast(String(info["name"]))
 	_toast_layer.add_child(panel)
-	var hud: RunnerHUD = null
-	if get_tree().current_scene is RunnerGame:
-		hud = (get_tree().current_scene as RunnerGame).hud
+	var hud: Variant = null
+	var current := get_tree().current_scene
+	if _is_script_class(current, &"RunnerGame"):
+		hud = (current as Variant).hud
 	_place_achievement_toast(panel, hud)
 	panel.resized.connect(_place_achievement_toast.bind(panel, hud))
 	panel.modulate.a = 0.0
@@ -1176,16 +1209,18 @@ func _on_achievement_unlocked(id: String) -> void:
 func _make_achievement_toast(achievement_name: String) -> Panel:
 	# Explicit bounds avoid a wrapped Container retaining its initial zero-width
 	# minimum height when an achievement arrives during a native draw frame.
+	var hud_art: Variant = load("res://scripts/ui/runner_hud_art.gd")
+	var menu_style: Variant = load("res://scripts/ui/expedition_menu_style.gd")
 	var panel := Panel.new()
 	panel.name = "AchievementToast"
 	panel.size = Vector2(600.0, 128.0)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.process_mode = Node.PROCESS_MODE_ALWAYS
-	panel.add_theme_stylebox_override("panel", RunnerHUDArt.panel("gauge", 30.0, 22.0, 18.0))
+	panel.add_theme_stylebox_override("panel", hud_art.panel("gauge", 30.0, 22.0, 18.0))
 	var trophy := TextureRect.new()
 	trophy.name = "Trophy"
 	trophy.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	trophy.texture = RunnerHUDArt.sprite("trophy")
+	trophy.texture = hud_art.sprite("trophy")
 	trophy.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	trophy.position = Vector2(24.0, 36.0)
 	trophy.size = Vector2(56.0, 56.0)
@@ -1195,9 +1230,9 @@ func _make_achievement_toast(achievement_name: String) -> Panel:
 	title.name = "Heading"
 	title.position = Vector2(94.0, 18.0)
 	title.size = Vector2(478.0, 28.0)
-	title.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	title.add_theme_font_override("font", menu_style.display_font())
 	title.add_theme_font_size_override("font_size", 20)
-	title.add_theme_color_override("font_color", ExpeditionMenuStyle.INK_MUTED)
+	title.add_theme_color_override("font_color", menu_style.INK_MUTED)
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.text = "ACHIEVEMENT UNLOCKED"
 	panel.add_child(title)
@@ -1205,9 +1240,9 @@ func _make_achievement_toast(achievement_name: String) -> Panel:
 	name_label.name = "AchievementName"
 	name_label.position = Vector2(94.0, 46.0)
 	name_label.size = Vector2(478.0, 72.0)
-	name_label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
+	name_label.add_theme_font_override("font", menu_style.display_font())
 	name_label.add_theme_font_size_override("font_size", 30)
-	name_label.add_theme_color_override("font_color", ExpeditionMenuStyle.INK)
+	name_label.add_theme_color_override("font_color", menu_style.INK)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_label.text = achievement_name
@@ -1215,7 +1250,7 @@ func _make_achievement_toast(achievement_name: String) -> Panel:
 	return panel
 
 
-func _place_achievement_toast(panel: Panel, hud: RunnerHUD = null) -> void:
+func _place_achievement_toast(panel: Panel, hud: Variant = null) -> void:
 	if not is_instance_valid(panel):
 		return
 	var view := panel.get_viewport_rect().size
@@ -1237,14 +1272,14 @@ func _place_achievement_toast(panel: Panel, hud: RunnerHUD = null) -> void:
 				for control: Control in controls:
 					if is_instance_valid(control) and control.resized.is_connected(place):
 						control.resized.disconnect(place))
-		var headline := hud._headline_column.get_global_rect()
+		var headline: Rect2 = hud._headline_column.get_global_rect()
 		center_x = headline.get_center().x
 		top = headline.end.y + 20.0
 		# The portrait middle column is deliberately clear between challenges
 		# and powerups. Keep this temporary notice inside that same column.
 		if view.y > view.x:
-			var left := hud._mission_panel.get_global_rect().end.x + 14.0
-			var right := hud._powerup_box.get_global_rect().position.x - 14.0
+			var left: float = hud._mission_panel.get_global_rect().end.x + 14.0
+			var right: float = hud._powerup_box.get_global_rect().position.x - 14.0
 			if right - left >= 400.0:
 				width = minf(width, right - left)
 				center_x = clampf(center_x, left + width * 0.5, right - width * 0.5)

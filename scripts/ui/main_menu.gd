@@ -163,7 +163,7 @@ func _ready() -> void:
 	header.add_child(eyebrow)
 	var title_art := TextureRect.new()
 	title_art.name = "WaddleWarsWordmark"
-	title_art.texture = TitleScreen.logo_texture()
+	title_art.texture = load("res://scripts/ui/title.gd").logo_texture()
 	_brand_logo = title_art
 	title_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	title_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -336,7 +336,7 @@ func _stop_save_prompt_timer() -> void:
 func _show_save_prompt() -> void:
 	var focus := get_viewport().gui_get_focus_owner()
 	_save_prompt_previous_focus = weakref(focus) if focus != null else null
-	var prompt := preload("res://scripts/ui/save_progress_prompt.gd").new()
+	var prompt: Node = load("res://scripts/ui/save_progress_prompt.gd").new()
 	prompt.name = "ReturningPlayerSavePrompt"
 	_save_prompt = prompt
 	prompt.sign_in_requested.connect(func() -> void:
@@ -734,7 +734,7 @@ func _add_mode_card(parent: Control, heading: String, detail: String,
 	if featured:
 		var courier := TextureRect.new()
 		courier.name = "RunnerCourierArt"
-		courier.texture = PenguinLoader.loader_texture()
+		courier.texture = load("res://scripts/ui/penguin_loader.gd").loader_texture()
 		courier.custom_minimum_size = Vector2(_u(142.0), _u(142.0))
 		courier.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		courier.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -945,7 +945,8 @@ func _daily_label() -> String:
 	# Kept short deliberately: this row shares an icon rail and chevron with
 	# every other nav row, and a long label pushes both off the button.
 	if DailyChallenge.is_complete_today():
-		return "Daily Done · %s" % RaceHUD.format_time(DailyChallenge.today_best())
+		var best := DailyChallenge.today_best()
+		return "Daily Done · %d:%05.2f" % [int(best) / 60, fmod(best, 60.0)]
 	var pending := DailyChallenge.pending_streak()
 	if pending > 1:
 		return "Daily · Day %d" % pending

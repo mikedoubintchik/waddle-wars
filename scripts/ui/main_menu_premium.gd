@@ -6,9 +6,6 @@ const Target = preload("res://scripts/progression/cosmetic_target.gd")
 const CrazyGamesBridge = preload("res://scripts/network/crazygames_bridge.gd")
 const DailyTrail = preload("res://scripts/runner/runner_daily_challenge.gd")
 const ShareCard := preload("res://scripts/network/share_manager.gd")
-const DestinationArt := preload("res://scripts/ui/menu_destination_art.gd")
-const MissionRoute := preload("res://scripts/ui/mission_route_view.gd")
-const TeachingCard := preload("res://scripts/ui/guidance_art.gd")
 
 var _premium_overlay: Control = null
 var _active_menu_panel := "home"
@@ -68,7 +65,8 @@ func _ready() -> void:
 	UITheme.attach_swipe_back(self, _on_back)
 	if not UITheme.is_touch() and not _buttons.is_empty():
 		_buttons[0].grab_focus()
-	AudioManager.play_music("music_title")
+	if not OS.has_feature("web"):
+		AudioManager.play_music("music_title")
 	preload("res://scripts/utilities/streak_reminder_policy.gd").note_session_started()
 	_schedule_save_prompt()
 	# Keep the single web startup cover until this menu has actually drawn.
@@ -105,7 +103,8 @@ func _reveal_web_startup_cover() -> void:
 		+ "window.__wwBootReady();", true)
 	CrazyGamesBridge.loading_stop()
 	Telemetry.menu_ready()
-	_maybe_auto_launch_challenge()
+	if not _maybe_auto_launch_challenge():
+		AudioManager.play_music.call_deferred("music_title")
 
 
 static func resolve_auto_launch_target(challenge: Dictionary) -> Dictionary:
@@ -141,7 +140,7 @@ func _track_native_menu_ready() -> void:
 	if is_inside_tree():
 		Telemetry.menu_ready()
 		if _active_menu_panel == "home" and not SceneRouter.is_presenting() and _cloud_choice == null and _name_prompt == null:
-			preload("res://scripts/ui/settings_install_attribution.gd").offer_once(self, MobileInstallAttribution)
+			load("res://scripts/ui/settings_install_attribution.gd").offer_once(self, MobileInstallAttribution)
 
 
 func _build_home() -> void:
@@ -194,8 +193,14 @@ func _build_home() -> void:
 	_landscape_logo.custom_minimum_size.y = _u(220.0 if _profile.is_compact()
 		else 470.0)
 
-	var depart := ExpeditionMenuStyle.button("WADDLE RUN", true, _f(40),
-		maxf(_row_size(Vector2(0.0, 128.0)).y, _physical_height_floor(110.0)))
+	# Plain Button avoids decoding coral_capsule_v3.webp only to replace it with
+	# StyleBoxEmpty below (the approved Run artwork renders inside the child node).
+	var depart := Button.new()
+	depart.text = "WADDLE RUN"
+	depart.custom_minimum_size.y = maxf(_row_size(Vector2(0.0, 128.0)).y, _physical_height_floor(110.0))
+	depart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	depart.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UITheme.hook_sounds(depart)
 	depart.name = "RunDeparture"
 	depart.accessibility_name = "Start Waddle Run: endless run with no finish line. Outrun the avalanche."
 	depart.tooltip_text = "Endless run · A new route each run"
@@ -213,15 +218,12 @@ func _build_home() -> void:
 	_build_daily_entry(dock_column)
 	_build_target_card(dock_column)
 
-	var nav_panel := ExpeditionMenuStyle.panel(dock_column)
+	# _apply_safe_area() assigns the orientation-specific shelf skin immediately
+	# after _build_home(). Avoid decoding ivory_card_v4.webp on desktop.
+	var nav_panel := PanelContainer.new()
+	dock_column.add_child(nav_panel)
 	_destination_shelf = nav_panel
 	nav_panel.name = "IvoryDestinationShelf"
-	var nav_style := ExpeditionMenuStyle.material_box(false)
-	nav_style.content_margin_left = _u(7.0)
-	nav_style.content_margin_right = _u(7.0)
-	nav_style.content_margin_top = _u(6.0)
-	nav_style.content_margin_bottom = _u(6.0)
-	nav_panel.add_theme_stylebox_override("panel", nav_style)
 	var nav := HBoxContainer.new()
 	nav.name = "DestinationDock"
 	nav.add_theme_constant_override("separation", roundi(_u(3.0)))
@@ -252,7 +254,18 @@ func _build_home() -> void:
 	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(space)
 	var profile_size := 76.0 if _profile.is_portrait() else 112.0
-	_profile_button = ExpeditionMenuStyle.button("", false, _f(17), _u(profile_size))
+	_profile_button = Button.new()
+	_profile_button.custom_minimum_size.y = _u(profile_size)
+	_profile_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var profile_focus := StyleBoxFlat.new()
+	profile_focus.draw_center = false
+	profile_focus.border_color = ExpeditionMenuStyle.GOLD
+	profile_focus.set_border_width_all(3)
+	profile_focus.set_corner_radius_all(32)
+	profile_focus.set_expand_margin_all(3.0)
+	_profile_button.add_theme_stylebox_override("focus",
+		StyleBoxEmpty.new() if UITheme.is_touch() else profile_focus)
+	UITheme.hook_sounds(_profile_button)
 	_profile_button.name = "HomeAccountButton"
 	_profile_button.accessibility_name = "Account and cloud save"
 	_profile_button.custom_minimum_size.x = _u(profile_size)
@@ -536,10 +549,10 @@ func _on_back() -> void:
 	elif _save_prompt != null:
 		_dismiss_save_prompt()
 	elif _active_menu_panel != "home":
-		var deletion: AccountDeletionPanel = null
+		var deletion: Node = null
 		if is_instance_valid(_premium_overlay):
-			deletion = _premium_overlay.find_child("AccountPrivacyDeletion", true, false) as AccountDeletionPanel
-		if deletion != null and deletion.consume_back():
+			deletion = _premium_overlay.find_child("AccountPrivacyDeletion", true, false)
+		if deletion != null and deletion.has_method("consume_back") and bool(deletion.call("consume_back")):
 			return
 		_close_premium_overlay()
 
@@ -712,9 +725,10 @@ func _open_missions_reference_overlay() -> void:
 	var bounds := _profile.safe_rect
 	var canvas := get_viewport_rect().size
 	var scale := canvas.x / 941.0 if portrait else minf(canvas.x / 1672.0, canvas.y / 941.0)
+	var mission_route: Variant = load("res://scripts/ui/mission_route_view.gd")
 	var art := TextureRect.new()
 	art.name = "MissionBackdrop"
-	art.texture = MissionRoute.background(portrait)
+	art.texture = mission_route.background(portrait)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_SCALE
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -750,7 +764,7 @@ func _open_missions_reference_overlay() -> void:
 	# painting at 3:2 removed DAY ICE and its label. Map markers share exactly
 	# the same normalized transform as the background, so no region is lost.
 	var route := RunnerMissions.map_progress()
-	var map := MissionRoute.new()
+	var map: Control = mission_route.new()
 	map.name = "MissionRouteMap"
 	content.add_child(map)
 	var map_rect := Rect2(Vector2(0, h * 0.195), canvas * Vector2(1, 0.34)) if portrait else \
@@ -880,7 +894,7 @@ func _open_missions_reference_overlay() -> void:
 		# The narrow variant spends less width on its decorative icon/gutter.
 		# This gives the unchanged starter title room without borrowing height
 		# from the readable support rows or reducing top/bottom snow insets.
-		var card_skin := TeachingCard.card_face(scale * (30.0 if compact_goals else 40.0), scale * (36.0 if portrait else 30.0), scale * (26.0 if portrait else 22.0))
+		var card_skin: StyleBox = load("res://scripts/ui/guidance_art.gd").card_face(scale * (30.0 if compact_goals else 40.0), scale * (36.0 if portrait else 30.0), scale * (26.0 if portrait else 22.0))
 		card.add_theme_stylebox_override("panel", card_skin)
 		cards.add_child(card)
 		var row := HBoxContainer.new()
@@ -912,7 +926,7 @@ func _open_missions_reference_overlay() -> void:
 		if portrait:
 			progress_copy.add_theme_font_size_override("font_size", maxi(
 				progress_copy.get_theme_font_size("font_size"), ceili(w * 16.0 / 360.0)))
-		preload("res://scripts/ui/menu_detail_style.gd").clean_label(progress_copy, ExpeditionMenuStyle.INK_MUTED)
+		load("res://scripts/ui/menu_detail_style.gd").clean_label(progress_copy, ExpeditionMenuStyle.INK_MUTED)
 		stack.add_child(progress_copy)
 		var bar := ProgressBar.new()
 		bar.name = "MissionProgress"
@@ -947,7 +961,7 @@ func _open_missions_reference_overlay() -> void:
 	var board := missions.board_summary()
 	var reward_plate := PanelContainer.new()
 	reward_plate.name = "MissionBoardReward"
-	var reward_skin := preload("res://scripts/ui/menu_detail_style.gd").inset(
+	var reward_skin: StyleBox = load("res://scripts/ui/menu_detail_style.gd").inset(
 		scale * 24.0, scale * 8.0, scale * 16.0)
 	reward_plate.add_theme_stylebox_override("panel", reward_skin)
 	# A reward belongs to the board, not its scrollable goals. Keep both reward
@@ -959,7 +973,7 @@ func _open_missions_reference_overlay() -> void:
 	if portrait:
 		board_copy.add_theme_font_size_override("font_size", maxi(
 			board_copy.get_theme_font_size("font_size"), ceili(w * 16.0 / 360.0)))
-	preload("res://scripts/ui/menu_detail_style.gd").clean_label(board_copy, ExpeditionMenuStyle.INK_MUTED)
+	load("res://scripts/ui/menu_detail_style.gd").clean_label(board_copy, ExpeditionMenuStyle.INK_MUTED)
 	reward_plate.add_child(board_copy)
 	var run_height := h * (0.072 if portrait else 0.13)
 	# At 720 logical pixels wide, the third goal needs a second title line.
@@ -1077,9 +1091,10 @@ func _open_base_camp_reference_overlay() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", roundi(account_h * 0.08))
 	account.add_child(row)
+	var destination_art: Variant = load("res://scripts/ui/menu_destination_art.gd")
 	var avatar := TextureRect.new()
 	avatar.name = "BaseCampAvatar"
-	avatar.texture = DestinationArt.icon("guest")
+	avatar.texture = destination_art.icon("guest")
 	avatar.custom_minimum_size = Vector2.ONE * account_h * 0.90
 	avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1122,7 +1137,7 @@ func _open_base_camp_reference_overlay() -> void:
 		if entry[1] == "feedback":
 			icon.texture = ExpeditionMenuStyle._material_texture("res://assets/art/ui/menu/feedback_mailbox_icon_v3.webp")
 		else:
-			icon.texture = DestinationArt.icon(entry[1])
+			icon.texture = destination_art.icon(entry[1])
 		icon.position = Vector2(column.size.x * 0.07, row_h * 0.03)
 		icon.size = Vector2(row_h * 0.94, row_h * 0.94)
 		button.add_child(icon)
@@ -1134,7 +1149,7 @@ func _open_base_camp_reference_overlay() -> void:
 		arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.add_child(arrow)
 		if entry[1] == "feedback":
-			button.pressed.connect(func() -> void: preload("res://scripts/ui/feedback_form.gd").new().open(self))
+			button.pressed.connect(func() -> void: load("res://scripts/ui/feedback_form.gd").new().open(self))
 		else:
 			button.pressed.connect(func() -> void: SceneRouter.go_to(String(entry[2])))
 		column.add_child(button)
@@ -1165,8 +1180,9 @@ func _build_base_camp_overlay(column: VBoxContainer) -> void:
 	account_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	account_row.add_theme_constant_override("separation", _gap(7))
 	account.add_child(account_row)
+	var destination_art: Variant = load("res://scripts/ui/menu_destination_art.gd")
 	var avatar := TextureRect.new()
-	avatar.texture = DestinationArt.icon("guest")
+	avatar.texture = destination_art.icon("guest")
 	var avatar_size := _profile.safe_rect.size.y * (0.065 if _profile.is_portrait() \
 		else 0.10)
 	avatar.custom_minimum_size = Vector2(avatar_size, avatar_size)
@@ -1218,7 +1234,7 @@ func _build_base_camp_overlay(column: VBoxContainer) -> void:
 			row_style.content_margin_left = _profile.safe_rect.size.y * (0.105 \
 				if _profile.is_portrait() else 0.15)
 		var icon := TextureRect.new()
-		icon.texture = DestinationArt.icon(String(entry["icon"]))
+		icon.texture = destination_art.icon(String(entry["icon"]))
 		var icon_size := _profile.safe_rect.size.y * (0.078 if _profile.is_portrait() \
 			else 0.108)
 		icon.custom_minimum_size = Vector2(icon_size, icon_size)
@@ -1253,7 +1269,7 @@ func _build_base_camp_overlay(column: VBoxContainer) -> void:
 	feedback.accessibility_name = "Share feedback or report a problem"
 	feedback.custom_minimum_size.y = _profile.safe_rect.size.y * (0.048 if _profile.is_portrait() else 0.07)
 	feedback.pressed.connect(func() -> void:
-		preload("res://scripts/ui/feedback_form.gd").new().open(self))
+		load("res://scripts/ui/feedback_form.gd").new().open(self))
 	column.add_child(feedback)
 
 
@@ -1310,8 +1326,8 @@ func _open_account_reference_overlay() -> void:
 	back.position.y = maxf(back.position.y, _profile.safe_insets.y)
 	back.size = Vector2.ONE * back_size
 	back.pressed.connect(func() -> void:
-		var deletion := _premium_overlay.find_child("AccountPrivacyDeletion", true, false) as AccountDeletionPanel
-		if deletion != null and deletion.consume_back():
+		var deletion := _premium_overlay.find_child("AccountPrivacyDeletion", true, false)
+		if deletion != null and deletion.has_method("consume_back") and bool(deletion.call("consume_back")):
 			return
 		_close_premium_overlay())
 	_premium_overlay.add_child(back)
@@ -1346,7 +1362,7 @@ func _open_account_reference_overlay() -> void:
 
 
 func _build_account_overlay(column: VBoxContainer) -> void:
-	var detail_style := preload("res://scripts/ui/menu_detail_style.gd")
+	var detail_style: Variant = load("res://scripts/ui/menu_detail_style.gd")
 	var scale := _account_scale()
 	var portrait := _profile.is_portrait()
 	var panel := ExpeditionMenuStyle.panel(column)
@@ -1358,7 +1374,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 	var identity := HBoxContainer.new()
 	identity.add_theme_constant_override("separation", roundi(20 * scale))
 	panel.add_child(identity)
-	var avatar := SettingsAccountArt.picture("avatar", Vector2.ONE * (275 if portrait else 265) * scale)
+	var avatar: TextureRect = load("res://scripts/ui/settings_account_art.gd").picture("avatar", Vector2.ONE * (275 if portrait else 265) * scale)
 	avatar.name = "AccountExplorerPortrait"
 	identity.add_child(avatar)
 	var stack := VBoxContainer.new()
@@ -1402,7 +1418,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 		AccountAuthPresentation.update_button(auth)
 	var summary := PanelContainer.new()
 	summary.name = "AccountJournalStats"
-	var journal_style := SettingsAccountArt.journal((30 if portrait else 24) * scale)
+	var journal_style: StyleBox = load("res://scripts/ui/settings_account_art.gd").journal((30 if portrait else 24) * scale)
 	# The illustrated leather binding occupies the bottom of the panel rect.
 	# Keep live values on the paper, above that binding in both orientations.
 	journal_style.content_margin_bottom = (50 if portrait else 42) * scale
@@ -1443,7 +1459,7 @@ func _build_account_overlay(column: VBoxContainer) -> void:
 		if not GameConfig.is_portal_build():
 			OS.shell_open(("https://waddlewars.io/oauth-privacy.html" if OS.has_feature("web") else GameConfig.NATIVE_PRIVACY_URL)))
 	privacy_rows.add_child(privacy)
-	var deletion := AccountDeletionPanel.new()
+	var deletion: Control = load("res://scripts/ui/account_deletion_panel.gd").new()
 	deletion.name = "AccountPrivacyDeletion"
 	privacy_rows.add_child(deletion)
 	(deletion.get_child(0) as Control).hide()
@@ -1468,7 +1484,8 @@ func _account_metric(parent: HBoxContainer, title: String, value: String, icon_p
 	var icon := TextureRect.new()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture = SettingsAccountArt.sprite(icon_path) if SettingsAccountArt.REGIONS.has(icon_path) \
+	var account_art: Variant = load("res://scripts/ui/settings_account_art.gd")
+	icon.texture = account_art.sprite(icon_path) if account_art.REGIONS.has(icon_path) \
 		else ExpeditionMenuStyle._material_texture(icon_path)
 	if icon_path == RunnerHUDArt.FISH:
 		var trimmed := AtlasTexture.new()
@@ -1510,7 +1527,7 @@ func _account_divider(parent: HBoxContainer) -> void:
 
 func _account_action_icon(button: Button, key: String) -> void:
 	var scale := _account_scale()
-	button.icon = SettingsAccountArt.sprite(key)
+	button.icon = load("res://scripts/ui/settings_account_art.gd").sprite(key)
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -1532,7 +1549,7 @@ func _account_scale() -> float:
 func _account_label(text: String, size: int, color: Color = ExpeditionMenuStyle.INK) -> Label:
 	var label := ExpeditionMenuStyle.label(text, roundi(size * _account_scale()), color)
 	label.add_theme_font_override("font", ExpeditionMenuStyle.display_font())
-	preload("res://scripts/ui/menu_detail_style.gd").clean_label(label, color)
+	load("res://scripts/ui/menu_detail_style.gd").clean_label(label, color)
 	return label
 
 
@@ -1587,7 +1604,7 @@ func _update_account_name_action(button: Button) -> void:
 func _show_name_prompt() -> void:
 	if not LeaderboardClient.signed_in or is_instance_valid(_name_prompt):
 		return
-	_name_prompt = preload("res://scripts/ui/account_name_prompt.gd").new()
+	_name_prompt = load("res://scripts/ui/account_name_prompt.gd").new()
 	_name_prompt.dismissed.connect(_dismiss_name_prompt)
 	_name_prompt.name_saved.connect(func() -> void:
 		_dismiss_name_prompt()
@@ -1606,7 +1623,10 @@ func _dismiss_name_prompt() -> void:
 
 
 func _build_daily_entry(parent: Control) -> void:
-	_daily_button = ExpeditionMenuStyle.button("", false, 24, 144)
+	_daily_button = Button.new()
+	_daily_button.custom_minimum_size.y = 144
+	_daily_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UITheme.hook_sounds(_daily_button)
 	_daily_button.name = "DailyTrailEntry"
 	_daily_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Shipped HUD card art adds only small snow corners; the compact Daily entry
@@ -1878,7 +1898,10 @@ func _start_daily_trail() -> void:
 
 
 func _build_target_card(parent: Control) -> void:
-	_target_card = ExpeditionMenuStyle.button("", false, 22, 112)
+	_target_card = Button.new()
+	_target_card.custom_minimum_size.y = 112
+	_target_card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UITheme.hook_sounds(_target_card)
 	_target_card.name = "HomeSavingFor"
 	_target_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Earned objective has the same small-corner snow language as Daily Trail.
@@ -2020,7 +2043,7 @@ func _layout_replay_cards() -> void:
 	# Button children do not contribute to its minimum. Measure at the known
 	# ink width before first layout, including the one compact mode explanation.
 	var explanation_width := maxf(1.0, _column_width - 56.0)
-	var explanation_height := TeachingCard.text_height(explanation, explanation_width)
+	var explanation_height := _measure_label_height(explanation, explanation_width)
 	var title := _daily_button.find_child("DailyTrailTitle", true, false) as Label
 	var main_height := maxf(92.0, title.get_theme_font("font").get_height(title.get_theme_font_size("font_size"))
 		+ 4.0 + _daily_copy.get_theme_font("font").get_height(_daily_copy.get_theme_font_size("font_size")))
@@ -2058,3 +2081,15 @@ func _layout_replay_cards() -> void:
 		maxf(height * (0.115 if portrait else 0.14), 210.0 if portrait else 168.0),
 		required_target_height)
 	_target_picture.custom_minimum_size = Vector2(preview_width, 0)
+
+
+func _measure_label_height(label: Label, width: float) -> float:
+	if label.text.is_empty():
+		return 0.0
+	var font := label.get_theme_font("font")
+	var points := label.get_theme_font_size("font_size")
+	var measured := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT,
+		maxf(width, 1.0), points)
+	var line_height := maxf(font.get_height(points), 1.0)
+	var lines := maxf(ceilf(measured.y / line_height), 1.0)
+	return ceilf(measured.y + (lines - 1.0) * label.get_theme_constant("line_spacing") + 2.0)

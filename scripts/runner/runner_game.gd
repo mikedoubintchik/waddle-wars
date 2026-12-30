@@ -25,6 +25,11 @@ const StreakReminderPolicy = preload("res://scripts/utilities/streak_reminder_po
 const StreakReminderPrompt = preload("res://scripts/ui/streak_reminder_prompt.gd")
 const COUNTDOWN_TIME: float = 3.0
 const GUIDANCE_CONFIRM_TIME: float = 1.6
+const DESKTOP_KEY_HINT_SAVE_KEY: String = "desktop_key_hint_done"
+const DESKTOP_KEY_HINT_TIMEOUT_SEC: float = 6.0
+## Test seam: -1 auto (Web non-touch desktop), 0 force off, 1 force on.
+static var force_desktop_key_hint_mode: int = -1
+static var _desktop_key_hint_session_done: bool = false
 ## Let the last impact read, then let snow catch the penguin before results.
 ## Results are banked immediately; this interval is presentation only.
 const CATCH_TIME: float = 2.4
@@ -151,6 +156,11 @@ var _guidance := RunnerGuidance.new()
 var _guidance_confirmed: String = ""
 var _guidance_confirm_left: float = 0.0
 var _guidance_input_family: String = ""
+var _key_hint_active: bool = false
+var _key_hint_laned: bool = false
+var _key_hint_jumped: bool = false
+var _key_hint_elapsed: float = 0.0
+var _key_hint_touch_seen: bool = false
 var _layout: LayoutProfile = null
 var _camera_hero_height: float = 0.0
 ## Foundation resources are advisory while procedural fallback is enabled.
@@ -555,11 +565,13 @@ func _connect_player() -> void:
 func _on_player_lane_changed() -> void:
 	missions.note_lane_change()
 	_note_guidance_action(&"lane_changed")
+	_note_desktop_key_hint_action(&"lane")
 
 
 func _on_player_jumped() -> void:
 	if running:
 		AudioManager.play_sfx("sfx_jump", 1.0, -1.0)
+		_note_desktop_key_hint_action(&"jump")
 
 
 func _on_player_slid() -> void:
@@ -639,6 +651,7 @@ func _process(delta: float) -> void:
 			vfx.tick(delta)
 		return
 	_tick_guidance_feedback(delta)
+	_tick_desktop_key_hint(delta)
 	elapsed += delta
 	var speed := RunnerConfig.speed_at(elapsed) - float(hits_taken) * RunnerConfig.HIT_SPEED_LOSS \
 		* maxf(0.0, 1.0 - clean_metres / 180.0)
@@ -741,6 +754,7 @@ func _enter_running(retry: bool) -> void:
 		hud.set_pause_available(true)
 		hud.show_message("GO!")
 	_refresh_guidance()
+	_refresh_desktop_key_hint()
 	_emit_lifecycle("runner_running", {
 		"retry": retry,
 		"max_fps": Engine.max_fps,
@@ -773,8 +787,11 @@ func _sync_touch_controls() -> void:
 func _input(event: InputEvent) -> void:
 	# Presentation only: observing a device never performs or confirms a move.
 	var family := _guidance_input_family
-	if event is InputEventScreenTouch and event.pressed and is_instance_valid(_touch):
-		family = "touch"
+	if event is InputEventScreenTouch and event.pressed:
+		_key_hint_touch_seen = true
+		_dismiss_desktop_key_hint(false, false)
+		if is_instance_valid(_touch):
+			family = "touch"
 	elif event is InputEventKey and event.pressed and not event.echo:
 		family = "key"
 	elif (event is InputEventJoypadButton and event.pressed) \
@@ -863,6 +880,74 @@ func _tick_guidance_feedback(delta: float) -> void:
 	if _guidance_confirm_left <= 0.0:
 		_clear_guidance_confirmation()
 		_refresh_guidance()
+
+
+static func should_show_desktop_key_hint(is_web: bool, is_touch: bool,
+		viewport_size: Vector2, already_done: bool, guidance_visible: bool,
+		guidance_skipped: bool, touch_seen: bool, force_mode: int = -1) -> bool:
+	if force_mode == 0:
+		return false
+	if is_touch or touch_seen or already_done or guidance_visible or guidance_skipped:
+		return false
+	if viewport_size.x < 720.0 or viewport_size.y >= viewport_size.x:
+		return false
+	return true if force_mode == 1 else is_web
+
+
+func _desktop_key_hint_done() -> bool:
+	if _desktop_key_hint_session_done:
+		return true
+	if OS.has_feature("web") or force_desktop_key_hint_mode == 1:
+		return bool(SaveManager.get_value(DESKTOP_KEY_HINT_SAVE_KEY, false))
+	return false
+
+
+func _refresh_desktop_key_hint() -> void:
+	_key_hint_laned = false
+	_key_hint_jumped = false
+	_key_hint_elapsed = 0.0
+	var is_web := OS.has_feature("web")
+	var viewport_size := _layout.viewport_size if _layout != null else Vector2.ZERO
+	if viewport_size == Vector2.ZERO and get_viewport() != null:
+		viewport_size = get_viewport().get_visible_rect().size
+	var guidance_vis := bool(guidance_model().get("visible", false))
+	var skipped := bool(_guidance.state.get("skipped", false))
+	var show_hint := running and not _dead and should_show_desktop_key_hint(
+		is_web, UITheme.is_touch(), viewport_size, _desktop_key_hint_done(),
+		guidance_vis, skipped, _key_hint_touch_seen, force_desktop_key_hint_mode)
+	_key_hint_active = show_hint
+	if hud != null:
+		hud.set_desktop_key_hint_visible(show_hint, true)
+
+
+func _note_desktop_key_hint_action(action: StringName) -> void:
+	if not _key_hint_active:
+		return
+	if action == &"lane":
+		_key_hint_laned = true
+	elif action == &"jump":
+		_key_hint_jumped = true
+	if _key_hint_laned and _key_hint_jumped:
+		_desktop_key_hint_session_done = true
+		if OS.has_feature("web"):
+			SaveManager.set_value(DESKTOP_KEY_HINT_SAVE_KEY, true)
+		_dismiss_desktop_key_hint(true, true)
+
+
+func _tick_desktop_key_hint(delta: float) -> void:
+	if not _key_hint_active:
+		return
+	_key_hint_elapsed += delta
+	if _key_hint_elapsed >= DESKTOP_KEY_HINT_TIMEOUT_SEC:
+		_dismiss_desktop_key_hint(true, false)
+
+
+func _dismiss_desktop_key_hint(animate: bool, _completed: bool) -> void:
+	if not _key_hint_active and hud == null:
+		return
+	_key_hint_active = false
+	if hud != null:
+		hud.set_desktop_key_hint_visible(false, animate)
 
 
 ## --- Camera -----------------------------------------------------------------
@@ -1200,6 +1285,7 @@ func _finish_run(completed: bool = false) -> void:
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
 	_clear_guidance_confirmation()
+	_dismiss_desktop_key_hint(false, false)
 	_refresh_guidance()
 	if _hit_distortion != null:
 		_hit_distortion.reset()
@@ -1437,6 +1523,7 @@ func restart() -> void:
 	if _touch != null and is_instance_valid(_touch):
 		_touch.cancel_gesture()
 	_clear_guidance_confirmation()
+	_dismiss_desktop_key_hint(false, false)
 	if hud != null:
 		hud.set_guidance({"visible": false})
 	if hud != null:

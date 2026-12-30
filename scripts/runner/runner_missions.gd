@@ -562,7 +562,7 @@ static func _migrate_pacing() -> void:
 ## even when an older save has no best-distance statistic.
 static func map_progress() -> Dictionary:
 	_migrate_pacing()
-	var length := RunnerTrack.BIOME_LENGTH
+	var length := RunnerConfig.BIOME_LENGTH
 	var earned := clampi(int(SaveManager.get_value("runner_biome_milestone", 0)), 0, 3)
 	var best := Progression.runner_best_distance()
 	if not is_finite(best):

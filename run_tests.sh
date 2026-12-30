@@ -665,6 +665,7 @@ run_case "hero_v12_atlas_shader" res://tests/hero_v12_atlas_shader_test.tscn
 run_case "runner_platform_tests" res://tests/runner_platform_tests.tscn
 run_case "runner_guidance" res://tests/runner_guidance_test.tscn
 run_case "runner_guidance_hud" res://tests/runner_guidance_hud_test.tscn
+run_case "desktop_key_hint" res://tests/desktop_key_hint_test.tscn
 run_case "runner_end_save" res://tests/runner_end_save_test.tscn
 run_case "runner_feedback" res://tests/runner_feedback_test.tscn
 run_case "runner_feedback_hud" res://tests/runner_feedback_hud_test.tscn

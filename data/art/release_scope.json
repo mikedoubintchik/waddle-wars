@@ -807,7 +807,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/runner/runner_game.gd",
-      "sha256": "44d6fb319bf4ca9280083d06358f5a7b10b0df7a775c90f36aa8446623e55c0e"
+      "sha256": "41ab1a23f59df749a88e03efc030e7b46c34035d31fd737022d8665e1bd4a884"
     },
     {
       "allowed_resources": [
@@ -889,7 +889,7 @@
     {
       "allowed_resources": [],
       "path": "scripts/utilities/scene_router.gd",
-      "sha256": "ee448ef5f0275091e5c9d7958018c769794d22283d21375495c5ed7a1b74891e"
+      "sha256": "11fc8fffe48d1404bbcd7b9037eb5a546091ee5d52255c72bfa0047e3576889d"
     }
   ],
   "schema_version": 1,

@@ -30,7 +30,7 @@ func _ready() -> void:
 	BootWarmup.warm(SceneRouter)
 	if BootProfiler.enabled():
 		print("[ww-startup] boot_warm_requested_ms=", Time.get_ticks_msec())
-	if GameConfig.is_headless():
+	if GameConfig.is_headless() or (OS.has_feature("web") and not ResourceLoader.exists(PORTRAIT_STILL)):
 		_route.call_deferred()
 	else:
 		_upgrade_after_first_present()

@@ -77,7 +77,8 @@ static func preview_texture(target: Dictionary) -> Texture2D:
 	if item.is_empty():
 		return null
 	if item["category"] == "trail":
-		return TrailEffect._particle_texture(String(item["id"]))
+		var trail_script: Variant = load("res://scripts/characters/trail_effect.gd")
+		return trail_script._particle_texture(String(item["id"])) if trail_script != null else null
 	var key := OutfitLibrary.outfit_key(item["preview_look"])
 	var path := OutfitLibrary.ASSET_PREFIX + key + ".webp"
 	return ResourceLoader.load(path, "Texture2D") as Texture2D if ResourceLoader.exists(path) else null

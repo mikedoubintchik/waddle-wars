@@ -31,7 +31,11 @@ var _probe_layer: CanvasLayer = null
 
 
 static func warm(host: Node) -> BootWarmup:
-	if host == null or GameConfig.is_headless() or _done:
+	# On Web, the HTML cover (#ww-boot-layer) already renders the loader while
+	# Godot boots straight to MainMenu. Skip decoding/uploading the unused
+	# in-engine loader textures and title music during initial startup;
+	# SceneRouter loads transition art lazily on the first route away from camp.
+	if host == null or GameConfig.is_headless() or OS.has_feature("web") or _done:
 		_finished = true
 		_completed_steps = PROGRESS_STEPS
 		return null
@@ -108,7 +112,9 @@ func _load_front_end_assets() -> Array[Texture2D]:
 
 	var logo: Texture2D = null
 	if not OS.has_feature("web"):
-		logo = TitleScreen.logo_texture()
+		var title_script: Variant = load("res://scripts/ui/title.gd")
+		if title_script != null:
+			logo = title_script.logo_texture()
 	if logo != null:
 		textures.append(logo)
 		_add_upload_probe(logo, textures.size() - 1)
@@ -140,8 +146,12 @@ func _load_front_end_assets() -> Array[Texture2D]:
 	# Facades adopt ResourceLoader's live cache; no second decode or upload.
 	# Web boots straight to SCENE_MAIN_MENU (ExpeditionMenuStyle), skipping TitleScreen/FrontEndBackdrop.
 	if not OS.has_feature("web"):
-		FrontEndBackdrop.preload_assets()
-	PenguinLoader.loader_texture()
+		var backdrop_script: Variant = load("res://scripts/ui/front_end_backdrop.gd")
+		if backdrop_script != null:
+			backdrop_script.preload_assets()
+	var loader_script: Variant = load("res://scripts/ui/penguin_loader.gd")
+	if loader_script != null:
+		loader_script.loader_texture()
 	_advance()
 	return textures
 

@@ -1250,5 +1250,6 @@ static func _decode_http_reply(result: int, code: int, bytes: PackedByteArray) -
 
 static func format_value(mode: String, value: int) -> String:
 	if mode == "time":
-		return RaceHUD.format_time(float(value) / 1000.0)
+		var seconds := float(value) / 1000.0
+		return "%d:%05.2f" % [int(seconds) / 60, fmod(seconds, 60.0)]
 	return str(value)

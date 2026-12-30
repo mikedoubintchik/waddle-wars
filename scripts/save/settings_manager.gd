@@ -564,7 +564,10 @@ func _apply_display(key: String, value: Variant) -> void:
 		"quality_preset":
 			# Courses read the preset live on scene load; drop VisualLibrary's
 			# cached quality-derived values so the next build sees the new tier.
-			VisualLibrary.reset_quality_cache()
+			if ResourceLoader.has_cached("res://scripts/utilities/visual_library.gd"):
+				var visual_library: Variant = ResourceLoader.load("res://scripts/utilities/visual_library.gd")
+				if visual_library != null:
+					visual_library.reset_quality_cache()
 			_apply_web_render_scale()
 		"shadow_quality", "particle_quality":
 			pass  # Read live by course lighting / VFX systems on scene load.
@@ -1015,7 +1018,7 @@ func _governor_resolve_target(root: Node) -> Node:
 	# A stable non-gameplay scene stays O(1). A staged race is rescanned only
 	# when Race adds another direct child; manager creation is one such edge.
 	if not needs_scan and (_governor_cached_target == null \
-			or _governor_cached_target is CourseBase):
+			or _is_script_class(_governor_cached_target, &"CourseBase")):
 		needs_scan = child_count != _governor_cached_scene_child_count
 	if needs_scan:
 		_governor_cached_scene_id = root_id
@@ -1072,19 +1075,31 @@ static func _quality_governor_target_for(root: Node, tree_paused: bool,
 			target, tree_paused, presentation_blocked)}
 
 
+static func _is_script_class(node: Node, target_name: StringName) -> bool:
+	if node == null:
+		return false
+	var script := node.get_script() as Script
+	while script != null:
+		if script.get_global_name() == target_name:
+			return true
+		script = script.get_base_script()
+	return false
+
+
 ## One DFS for every governed type. Manager targets outrank the CourseBase
 ## fallback even if the course is visited first.
 static func _find_governed_target(root: Node) -> Node:
 	if root == null:
 		return null
-	if root is RunnerGame or root is TutorialManager or root is RaceManager:
+	if _is_script_class(root, &"RunnerGame") or _is_script_class(root, &"TutorialManager") \
+			or _is_script_class(root, &"RaceManager"):
 		return root
-	var fallback: Node = root if root is CourseBase else null
+	var fallback: Node = root if _is_script_class(root, &"CourseBase") else null
 	for child_index: int in root.get_child_count():
 		var found := _find_governed_target(root.get_child(child_index))
 		if found == null:
 			continue
-		if not found is CourseBase:
+		if not _is_script_class(found, &"CourseBase"):
 			return found
 		if fallback == null:
 			fallback = found
@@ -1095,20 +1110,18 @@ static func _quality_governor_target_ready(target: Node, tree_paused: bool,
 		presentation_blocked: bool) -> bool:
 	if target == null or tree_paused or presentation_blocked:
 		return false
-	if target is RunnerGame:
-		var runner := target as RunnerGame
-		return runner.build_finished and runner._presentation_started \
-				and runner.running and not runner._dead
-	if target is TutorialManager:
-		var tutorial := target as TutorialManager
-		return tutorial._spawn_ready and tutorial._presentation_started \
-				and not tutorial._finished
-	if target is RaceManager:
-		var manager := target as RaceManager
-		var ready := manager._grid_placed and manager._presentation_started \
-				and manager.started and not manager._completed
-		if manager is EndlessManager:
-			ready = ready and not (manager as EndlessManager)._ended
+	var actor: Variant = target
+	if _is_script_class(target, &"RunnerGame"):
+		return bool(actor.build_finished) and bool(actor._presentation_started) \
+				and bool(actor.running) and not bool(actor._dead)
+	if _is_script_class(target, &"TutorialManager"):
+		return bool(actor._spawn_ready) and bool(actor._presentation_started) \
+				and not bool(actor._finished)
+	if _is_script_class(target, &"RaceManager"):
+		var ready := bool(actor._grid_placed) and bool(actor._presentation_started) \
+				and bool(actor.started) and not bool(actor._completed)
+		if _is_script_class(target, &"EndlessManager"):
+			ready = ready and not bool(actor._ended)
 		return ready
 	return false
 

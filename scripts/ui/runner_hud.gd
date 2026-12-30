@@ -310,6 +310,10 @@ var _guidance_confirmed: Label = null
 var _guidance_skip: GuidanceSkipButton = null
 var _guidance_model: Dictionary = {}
 var _guidance_layout_queued: bool = false
+var _key_hint_pill: PanelContainer = null
+var _key_hint_tween: Tween = null
+var _key_hint_text: String = ""
+var _key_hint_shown: bool = false
 var _mission_next_labels: Array[Label] = []
 var _mission_footers: Array[BoxContainer] = []
 var _mission_scopes := PackedStringArray()
@@ -498,6 +502,7 @@ func setup() -> void:
 	_build_powerups()
 	_build_pause()
 	_build_guidance()
+	_build_key_hint()
 	_build_floaters()
 	_build_banner()
 	_build_message()
@@ -846,6 +851,186 @@ func _layout_guidance() -> void:
 		rect.position.y = maxf(_layout.safe_rect.position.y,
 			gauge_rect.position.y - GAP_M * _hud_scale - rect.size.y)
 	_guidance_card.position = rect.position
+
+
+static func _default_key_hint_active() -> bool:
+	var left_keys := _action_key_labels("steer_left")
+	var right_keys := _action_key_labels("steer_right")
+	var jump_keys := _action_key_labels("jump")
+	return left_keys.has("A") and left_keys.has("Left") \
+		and right_keys.has("D") and right_keys.has("Right") \
+		and jump_keys.has("Space") and jump_keys.has("Up")
+
+
+static func _action_key_labels(action: String) -> PackedStringArray:
+	var labels := PackedStringArray()
+	if not InputMap.has_action(action):
+		return labels
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			var key_event := event as InputEventKey
+			var code := key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
+			labels.append(OS.get_keycode_string(code))
+	return labels
+
+
+static func desktop_key_hint_text() -> String:
+	if _default_key_hint_active():
+		return "A / D or ← / → to switch lanes · Space or ↑ to jump"
+	var left_label := SettingsManager.describe_action_binding("steer_left", "key")
+	var right_label := SettingsManager.describe_action_binding("steer_right", "key")
+	var jump_label := SettingsManager.describe_action_binding("jump", "key")
+	return "%s / %s to switch lanes · %s to jump" % [left_label, right_label, jump_label]
+
+
+func _build_key_hint() -> void:
+	_key_hint_pill = PanelContainer.new()
+	_key_hint_pill.name = "DesktopKeyHintPill"
+	_key_hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_hint_pill.process_mode = Node.PROCESS_MODE_PAUSABLE
+	var face := StyleBoxFlat.new()
+	face.bg_color = Color(1.0, 0.98, 0.93, 0.90)
+	face.border_color = Color(0.06, 0.15, 0.29, 0.20)
+	face.set_border_width_all(2)
+	face.set_corner_radius_all(18)
+	face.content_margin_left = 18.0
+	face.content_margin_right = 18.0
+	face.content_margin_top = 8.0
+	face.content_margin_bottom = 8.0
+	_key_hint_pill.add_theme_stylebox_override("panel", face)
+	var row := HBoxContainer.new()
+	row.name = "KeyHintRow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 6)
+	_key_hint_pill.add_child(row)
+	_populate_key_hint_row(row)
+	_key_hint_pill.modulate.a = 0.0
+	_key_hint_pill.visible = false
+	_root.add_child(_key_hint_pill)
+
+
+func _populate_key_hint_row(row: HBoxContainer) -> void:
+	for child: Node in row.get_children():
+		row.remove_child(child)
+		child.queue_free()
+	_key_hint_text = desktop_key_hint_text()
+	_key_hint_pill.accessibility_name = _key_hint_text
+	var font_size := maxi(15, roundi(19.0 * _hud_scale))
+	if _default_key_hint_active():
+		row.add_child(_make_key_hint_cap("A", font_size))
+		row.add_child(_make_key_hint_copy("/", font_size, true))
+		row.add_child(_make_key_hint_cap("D", font_size))
+		row.add_child(_make_key_hint_copy("or", font_size, true))
+		row.add_child(_make_key_hint_cap("←", font_size))
+		row.add_child(_make_key_hint_copy("/", font_size, true))
+		row.add_child(_make_key_hint_cap("→", font_size))
+		row.add_child(_make_key_hint_copy("to switch lanes", font_size, false))
+		row.add_child(_make_key_hint_copy("·", font_size, true))
+		row.add_child(_make_key_hint_cap("Space", font_size))
+		row.add_child(_make_key_hint_copy("or", font_size, true))
+		row.add_child(_make_key_hint_cap("↑", font_size))
+		row.add_child(_make_key_hint_copy("to jump", font_size, false))
+	else:
+		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("steer_left", "key"), font_size))
+		row.add_child(_make_key_hint_copy("/", font_size, true))
+		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("steer_right", "key"), font_size))
+		row.add_child(_make_key_hint_copy("to switch lanes", font_size, false))
+		row.add_child(_make_key_hint_copy("·", font_size, true))
+		row.add_child(_make_key_hint_cap(SettingsManager.describe_action_binding("jump", "key"), font_size))
+		row.add_child(_make_key_hint_copy("to jump", font_size, false))
+
+
+func _make_key_hint_cap(key_text: String, font_size: int) -> PanelContainer:
+	var cap := PanelContainer.new()
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("f0f6fc")
+	style.border_color = Color(0.06, 0.15, 0.29, 0.30)
+	style.set_border_width_all(1)
+	style.border_width_bottom = 2
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 7.0
+	style.content_margin_right = 7.0
+	style.content_margin_top = 1.0
+	style.content_margin_bottom = 2.0
+	cap.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.text = key_text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", UITheme.ui_font())
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", INK)
+	cap.add_child(label)
+	return cap
+
+
+func _make_key_hint_copy(copy: String, font_size: int, muted: bool) -> Label:
+	var label := Label.new()
+	label.text = copy
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", UITheme.ui_font())
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", INK_MUTED if muted else INK)
+	return label
+
+
+func _layout_key_hint() -> void:
+	if _key_hint_pill == null or _layout == null:
+		return
+	var safe := _layout.safe_rect
+	var min_size := _key_hint_pill.get_combined_minimum_size()
+	var width := minf(min_size.x, maxf(safe.size.x - 32.0, 1.0))
+	var height := minf(min_size.y, maxf(safe.size.y - 32.0, 1.0))
+	_key_hint_pill.size = Vector2(width, height)
+	var x := safe.get_center().x - width * 0.5
+	var bottom := safe.end.y - maxf(138.0 * _hud_scale, _layout.safe_insets.w + 96.0 * _hud_scale)
+	if _gauge_holder != null and _gauge_holder.size.y > 0.0:
+		bottom = _gauge_holder.position.y - 16.0 * _hud_scale
+	var y := clampf(bottom - height, safe.position.y + 16.0, safe.end.y - 16.0 - height)
+	_key_hint_pill.position = Vector2(x, y)
+
+
+func get_desktop_key_hint_text() -> String:
+	return _key_hint_text
+
+
+func set_desktop_key_hint_visible(show_hint: bool, animate: bool = true) -> void:
+	if _key_hint_pill == null:
+		return
+	if _key_hint_tween != null and _key_hint_tween.is_valid():
+		_key_hint_tween.kill()
+		_key_hint_tween = null
+	if show_hint:
+		var row := _key_hint_pill.get_node_or_null("KeyHintRow") as HBoxContainer
+		if row != null:
+			_populate_key_hint_row(row)
+		_layout_key_hint()
+		_key_hint_shown = true
+		_key_hint_pill.visible = true
+		if not animate or _reduced or not is_inside_tree():
+			_key_hint_pill.modulate.a = 0.94
+			return
+		_key_hint_pill.modulate.a = 0.0
+		_key_hint_tween = create_tween()
+		_key_hint_tween.tween_property(_key_hint_pill, "modulate:a", 0.94, 0.25)
+		return
+	if not _key_hint_shown and not _key_hint_pill.visible:
+		return
+	_key_hint_shown = false
+	if not animate or _reduced or not is_inside_tree():
+		_key_hint_pill.modulate.a = 0.0
+		_key_hint_pill.visible = false
+		return
+	_key_hint_tween = create_tween()
+	_key_hint_tween.tween_property(_key_hint_pill, "modulate:a", 0.0, 0.45)
+	_key_hint_tween.tween_callback(func() -> void:
+		if is_instance_valid(_key_hint_pill) and not _key_hint_shown:
+			_key_hint_pill.visible = false)
 
 
 func _update_next_objective() -> void:
@@ -1830,6 +2015,7 @@ func _relayout() -> void:
 		_game_over_buttons.vertical = true
 	_relayout_results()
 	_layout_guidance()
+	_layout_key_hint()
 	_layout_start_message()
 	_update_next_objective()
 
