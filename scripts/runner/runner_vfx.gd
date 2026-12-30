@@ -56,7 +56,7 @@ const FALLBACK_POWERUP: Color = Color(0.86, 0.42, 1.00)
 const FALLBACK_HAZARD: Color = Color(1.00, 0.30, 0.08)
 const FALLBACK_DUCK: Color = Color(0.30, 0.92, 1.00)
 const FALLBACK_GO: Color = Color(0.34, 1.00, 0.46)
-const FALLBACK_SNOW: Color = Color(0.86, 0.94, 1.00)
+const FALLBACK_SNOW: Color = Color(1.00, 0.96, 0.89)
 
 ## Palette module owned by the lighting pass. Loaded by path rather than by
 ## class_name so this file parses and runs whether or not it exists yet, and
@@ -238,12 +238,12 @@ func _cone(up_bias: float, spread: float) -> Vector3:
 ## burst that lingers reads as a power-up, and the player collects dozens.
 func pickup(at: Vector3) -> void:
 	var gold := collect_color()
-	for i: int in 9:
-		_spawn(at, _cone(1.6, 2.6) * _rng.randf_range(0.8, 1.5),
-			gold, _rng.randf_range(0.16, 0.30), 0.02,
+	for i: int in 11:
+		_spawn(at, _cone(1.8, 2.8) * _rng.randf_range(0.85, 1.55),
+			gold, _rng.randf_range(0.18, 0.34), 0.02,
 			_rng.randf_range(0.22, 0.38), 3.4, 5.0)
 	# One bright core flash so the moment has a centre.
-	_spawn(at, Vector3(0, 1.2, 0), gold.lerp(Color.WHITE, 0.5), 0.34, 0.9, 0.16, 4.0, 0.0)
+	_spawn(at, Vector3(0, 1.3, 0), gold.lerp(Color.WHITE, 0.58), 0.38, 0.98, 0.16, 4.0, 0.0)
 
 
 ## A power-up crate. Bigger, slower and ringed, because this one is worth
@@ -333,7 +333,7 @@ func ring(at: Vector3, tint: Color, count: int, speed: float,
 ## this is the effect that makes 38 m/s feel different from 15 even on an empty
 ## stretch of deck, and it is the one the mode never had.
 func ground_spray(at: Vector3, pace: float, delta: float, sliding: bool) -> void:
-	var rate := (26.0 if sliding else 9.0) * (0.45 + pace)
+	var rate := (28.0 if sliding else 13.0) * (0.45 + pace)
 	_spray_acc += rate * delta
 	var snow := snow_color()
 	while _spray_acc >= 1.0:

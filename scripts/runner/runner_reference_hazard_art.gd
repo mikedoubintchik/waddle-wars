@@ -43,6 +43,9 @@ static func material(kind: StringName, flipped: bool = false) -> StandardMateria
 		var region: Rect2 = REGIONS[kind]
 		var mat := StandardMaterial3D.new()
 		mat.albedo_texture = _texture
+		# Subtle sunlit ivory warmth lifts ice hazards off the cooler glacier lane.
+		if kind == &"block" or kind == &"ridge":
+			mat.albedo_color = Color(1.06, 0.98, 0.90)
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		mat.alpha_scissor_threshold = 0.35

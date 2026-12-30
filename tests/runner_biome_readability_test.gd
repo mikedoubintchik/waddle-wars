@@ -134,8 +134,8 @@ func _test_environment_blends() -> void:
 			_check(sky.sky_top_color.is_equal_approx(expected_sky), label + " sky identity preserved")
 			_check(is_equal_approx(env.fog_density, float(want["fog_density"])), label + " fog preserved")
 			if biome == RunnerTrack.Biome.DAY:
-				_check(is_equal_approx(env.ambient_light_sky_contribution, 0.55), label + " reference day sky and white bounce restored")
-				_check(is_equal_approx(game._fill.light_energy, 0.40), label + " reference day fill restored")
+				_check(is_equal_approx(env.ambient_light_sky_contribution, 0.48), label + " golden-hour day sky and warm bounce restored")
+				_check(is_equal_approx(game._fill.light_energy, 0.46), label + " golden-hour day glacier fill restored")
 			else:
 				# Explicit bounce remains useful even if the backdrop is black.
 				var bounce := _luminance(env.ambient_light_color) * env.ambient_light_energy \

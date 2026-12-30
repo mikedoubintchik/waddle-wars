@@ -1679,7 +1679,9 @@ func _update_follow_fx(pace: float) -> void:
 		wind.initial_velocity_max = 2.0 if calm else 5.0 + gust * 2.0
 
 	if _rim != null:
-		_rim.global_position = player.global_position + Vector3(-1.5, 2.35, 1.7)
+		# Side-rear golden shoulder rim matching the sunlit horizon without
+		# creating a white specular hotspot on top of the penguin's crown.
+		_rim.global_position = player.global_position + Vector3(1.85, 1.75, 1.35)
 
 
 func _add_camera_shake(amount: float) -> void:
@@ -1728,8 +1730,8 @@ func _build_environment() -> void:
 	sky_mat.sky_horizon_color = day.get("sky_horizon", Color(0.40, 0.78, 0.96))
 	sky_mat.ground_bottom_color = day.get("ground_bottom", Color(0.08, 0.32, 0.58))
 	sky_mat.ground_horizon_color = day.get("ground_horizon", Color(0.28, 0.60, 0.82))
-	sky_mat.sun_angle_max = 22.0
-	sky_mat.sun_curve = 0.12
+	sky_mat.sun_angle_max = 18.0
+	sky_mat.sun_curve = 0.09
 	sky.sky_material = sky_mat
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
@@ -1745,8 +1747,8 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = day.get("fog", Color(0.40, 0.76, 0.95))
 	env.fog_density = float(day.get("fog_density", 0.0016))
-	env.fog_aerial_perspective = 0.3
-	env.fog_sky_affect = 0.08
+	env.fog_aerial_perspective = 0.42
+	env.fog_sky_affect = 0.14
 	if SettingsManager.glow_allowed():
 		env.glow_enabled = true
 		env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
@@ -1771,9 +1773,9 @@ func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.light_color = day.get("sun", Color(1.0, 0.94, 0.76))
 	sun.light_energy = float(day.get("sun_energy", 1.55))
-	# Higher and softer than the blockout rig. Pooled contact patches provide
-	# timing; long raking shadows no longer cross whole lanes or black out paint.
-	sun.rotation_degrees = Vector3(-58.0, 152.0, 0.0)
+	# Golden-hour key angle: warm light sweeps across the right peaks, snowbanks
+	# and ice deck while staying high enough to avoid harsh cross-lane shadows.
+	sun.rotation_degrees = Vector3(-38.0, 146.0, 0.0)
 	var shadow_quality := String(SettingsManager.get_setting("display", "shadow_quality"))
 	sun.shadow_enabled = shadow_quality != "off"
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
@@ -1802,9 +1804,9 @@ func _build_environment() -> void:
 	# penguin has faces away from this camera forever, so it reads as a hole in
 	# the image unless something draws its edge. This is that something.
 	rim.light_energy = float(day["rim_energy"])
-	rim.light_specular = 0.7
-	rim.omni_range = 6.4
-	rim.omni_attenuation = 1.25
+	rim.light_specular = 0.25
+	rim.omni_range = 6.2
+	rim.omni_attenuation = 1.45
 	rim.shadow_enabled = false
 	add_child(rim)
 	_rim = rim
@@ -1814,7 +1816,7 @@ func _build_environment() -> void:
 		var shafts := SunShafts.new()
 		shafts.name = "SunShafts"
 		add_child(shafts)
-		shafts.configure(sun, day_shaft, 0.34, 13, 99)
+		shafts.configure(sun, day_shaft, 0.42, 13, 99)
 		var fan := shafts.get_node_or_null("ShaftFan") as MeshInstance3D
 		if fan != null:
 			_shaft_mat = fan.material_override as StandardMaterial3D
@@ -1852,11 +1854,11 @@ func _runner_environment(biome: int) -> Dictionary:
 	})
 	match biome:
 		RunnerTrack.Biome.DAY:
-			values.merge({"ambient_color": Color(0.90, 0.96, 1.0),
-				"sky_contribution": 0.55, "fill": Color(0.84, 0.94, 1.0),
-				"fill_energy": 0.40, "rim_energy": 0.95,
-				"water_tint": Color(0.008, 0.44, 0.75), "water_haze": Vector2(110.0, 600.0),
-				"water_crest_tint": Vector3(0.08, 0.75, 1.0), "water_detail_weight": 1.0}, true)
+			values.merge({"ambient_color": Color(0.96, 0.92, 0.88),
+				"sky_contribution": 0.48, "fill": Color(0.62, 0.81, 0.99),
+				"fill_energy": 0.46, "rim": Color(1.0, 0.89, 0.70), "rim_energy": 0.48,
+				"water_tint": Color(0.06, 0.42, 0.72), "water_haze": Vector2(85.0, 410.0),
+				"water_crest_tint": Vector3(0.96, 0.89, 0.78), "water_detail_weight": 1.0}, true)
 		RunnerTrack.Biome.DUSK:
 			values.merge({"ambient": maxf(ambient, 0.50),
 				"ambient_color": Color(0.78, 0.84, 1.0), "sky_contribution": 0.32,
@@ -2032,9 +2034,9 @@ func _add_weather() -> void:
 	mat.scale_max = 1.35
 	near.process_material = mat
 	var flake := QuadMesh.new()
-	flake.size = Vector2(0.20, 0.20)
+	flake.size = Vector2(0.095, 0.095)
 	_snow_mat = VisualLibrary.billboard_puff_material(
-			Color(0.97, 0.99, 1.0, 0.42), 32, 0.85).duplicate() as StandardMaterial3D
+			Color(1.0, 0.97, 0.90, 0.50), 32, 0.90).duplicate() as StandardMaterial3D
 	flake.material = _snow_mat
 	near.draw_pass_1 = flake
 	near.amount = 54 if quality == "high" else 36
@@ -2072,9 +2074,9 @@ func _add_weather() -> void:
 	wind.scale_max = 1.35
 	drift.process_material = wind
 	var mote := QuadMesh.new()
-	mote.size = Vector2(0.13, 0.13)
+	mote.size = Vector2(0.07, 0.07)
 	_drift_mat = VisualLibrary.billboard_puff_material(
-			Color(0.86, 0.95, 1.0, 0.42), 32, 0.78).duplicate() as StandardMaterial3D
+			Color(1.0, 0.96, 0.89, 0.26), 32, 0.82).duplicate() as StandardMaterial3D
 	mote.material = _drift_mat
 	drift.draw_pass_1 = mote
 	drift.amount = 46 if quality == "high" else 30

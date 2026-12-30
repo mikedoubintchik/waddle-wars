@@ -786,16 +786,16 @@ static func biome_environment(biome: int) -> Dictionary:
 			}
 		_:
 			return {
-				"sky_top": Color(0.02, 0.42, 1.0),
-				"sky_horizon": Color(0.18, 0.70, 1.0),
-				"ground_horizon": Color(0.10, 0.43, 0.72),
-				"ground_bottom": Color(0.025, 0.22, 0.47),
-				"sun": Color(1.0, 0.98, 0.92),
-				"sun_energy": 0.25,
-				"fog": Color(0.34, 0.72, 0.96),
-				"fog_density": 0.0020,
-				"ambient": 0.56,
-				"shaft": Color(0.96, 0.94, 0.86),
+				"sky_top": Color(0.20, 0.53, 0.89),
+				"sky_horizon": Color(1.0, 0.83, 0.62),
+				"ground_horizon": Color(0.68, 0.78, 0.88),
+				"ground_bottom": Color(0.11, 0.37, 0.65),
+				"sun": Color(1.0, 0.87, 0.66),
+				"sun_energy": 0.95,
+				"fog": Color(0.88, 0.81, 0.76),
+				"fog_density": 0.0024,
+				"ambient": 0.50,
+				"shaft": Color(1.0, 0.88, 0.66),
 			}
 
 
@@ -2395,10 +2395,10 @@ func _add_obstacle(chunk: RunnerChunk, kind: int, lane: int, span: int, local_z:
 								CONTACT_PATCH_Y, local_z)))
 		elif kind == Kind.BLOCK or kind == Kind.LOW:
 			# Artwork is a vertical card, not a box with collider-depth footprint.
-			# A narrow band touches its base; a large ellipse reads as airborne.
+			# A crisp slightly wider contact band anchors it cleanly to the ice.
 			chunk.contact_patches.append(Transform3D(
-					Basis().scaled(Vector3(size.x * 0.94, 1.0, 0.18)),
-					Vector3(centre_x, CONTACT_PATCH_Y, local_z - 0.03)))
+					Basis().scaled(Vector3(size.x * 1.04, 1.0, 0.44)),
+					Vector3(centre_x, CONTACT_PATCH_Y, local_z - 0.02)))
 		else:
 			chunk.contact_patches.append(Transform3D(
 					Basis().scaled(Vector3(size.x * 1.6, 1.0, size.z * 2.2)),
@@ -2433,20 +2433,20 @@ func _add_deck_marks(chunk: RunnerChunk, kind: int, centre_x: float, width: floa
 	# that looks right as an editor swatch arrives on screen a full stop lighter
 	# and a long way toward pastel. Each of these is roughly the linear
 	# pre-image of the colour actually wanted on the deck.
-	var colour := Color(0.94, 0.18, 0.006)
+	var colour := Color(0.95, 0.24, 0.04)
 	match kind:
 		Kind.BAR:
-			colour = Color(0.02, 0.26, 0.76)
+			colour = Color(0.03, 0.34, 0.82)
 		Kind.LOW:
-			colour = Color(0.94, 0.18, 0.006)
+			colour = Color(0.95, 0.24, 0.04)
 		Kind.RAMP:
-			colour = Color(0.02, 0.55, 0.10)
+			colour = Color(0.04, 0.60, 0.18)
 		Kind.SEAL:
-			colour = Color(0.96, 0.20, 0.006)
+			colour = Color(0.96, 0.25, 0.04)
 	# Capped at a lane and a half. A full-deck bar wants a THRESHOLD, not a
 	# carpet: chevrons stretched to the whole 10.8 m deck buried the track under
 	# paint and told the player nothing the narrower mark does not.
-	var span_x := clampf(width * 0.92, 1.8, 4.6)
+	var span_x := clampf(width * 0.88, 1.6, 4.2)
 	for i: int in 3:
 		# Three chevrons fading with distance from the obstacle: a run of them
 		# reads as an arrow pointing at the thing and gives the eye a rhythm to
@@ -2454,9 +2454,9 @@ func _add_deck_marks(chunk: RunnerChunk, kind: int, centre_x: float, width: floa
 		# be there. Two was not enough to survive the perspective squash at the
 		# 30-60 m range where the read actually has to happen.
 		chunk.marks.append(Transform3D(
-				Basis().scaled(Vector3(span_x, 1.0, 2.4)),
-				Vector3(centre_x, 0.03, local_z + 2.6 + float(i) * 2.9)))
-		chunk.mark_colors.append(Color(colour.r, colour.g, colour.b, 0.95 - float(i) * 0.13))
+				Basis().scaled(Vector3(span_x, 1.0, 2.2)),
+				Vector3(centre_x, 0.03, local_z + 2.5 + float(i) * 2.8)))
+		chunk.mark_colors.append(Color(colour.r, colour.g, colour.b, 0.88 - float(i) * 0.18))
 
 
 ## A hazard that crosses the lanes. Its own node rather than a row entry,
@@ -2919,10 +2919,10 @@ static func _painted_surface_material(biome: int, tunnel: bool, snow: bool) -> S
 	mat.set_shader_parameter("paint_reference", Color(0.8957, 0.9330, 0.9884) if snow else Color(0.381, 0.775, 0.946))
 	mat.set_shader_parameter("tile_metres", 7.0 if snow else 10.0)
 	mat.set_shader_parameter("paint_strength", 0.78 if snow else 1.0)
-	mat.set_shader_parameter("roughness_base", 0.86 if snow else 0.30)
-	mat.set_shader_parameter("roughness_variation", 0.0 if snow else 0.18)
-	mat.set_shader_parameter("specular_amount", 0.15 if snow else 0.35)
-	mat.set_shader_parameter("emission_lift", 0.085 if biome == Biome.CAVE or biome == Biome.NIGHT else 0.055)
+	mat.set_shader_parameter("roughness_base", 0.86 if snow else 0.24)
+	mat.set_shader_parameter("roughness_variation", 0.0 if snow else 0.22)
+	mat.set_shader_parameter("specular_amount", 0.15 if snow else 0.50)
+	mat.set_shader_parameter("emission_lift", 0.085 if biome == Biome.CAVE or biome == Biome.NIGHT else 0.04)
 	# Headless logic tests retain palette/material identity without loading GPU
 	# textures. Missing optional paint keeps a readable solid-colour fallback.
 	if not GameConfig.is_headless():
@@ -3016,9 +3016,9 @@ static func _biome_deck_tint(biome: int) -> Color:
 		Biome.NIGHT:
 			return Color(0.37, 0.46, 0.67)
 		_:
-			# Day is glacial ice, not painted steel. Keep enough blue value
-			# separation for orange hazards and gold fish above the floor.
-			return Color(0.15, 0.57, 0.84)
+			# Day is crisp glacial ice matching the home illustration, keeping
+			# clean value separation for coral chevrons and warm gold fish.
+			return Color(0.14, 0.52, 0.82)
 
 
 ## The snow shelf beyond the drop-off: BRIGHT tier, and deliberately NOT
@@ -3035,7 +3035,7 @@ static func _biome_shelf_tint(biome: int) -> Color:
 		Biome.NIGHT:
 			return Color(0.69, 0.78, 0.96)
 		_:
-			return Color(0.99, 0.985, 0.97)
+			return Color(1.0, 0.975, 0.94)
 
 
 ## Wind-polished top of the kerb wall: BRIGHT, and in the two dark bands it is
@@ -3049,7 +3049,7 @@ static func _biome_kerb_crown(biome: int) -> Color:
 		Biome.NIGHT:
 			return Color(0.62, 0.92, 1.0)
 		_:
-			return Color(0.92, 0.99, 1.0)
+			return Color(1.0, 0.97, 0.91)
 
 
 ## Emission energy on the crown. Zero in the lit bands (the sun does the work);
@@ -3136,7 +3136,7 @@ static func _biome_seam_tint(biome: int) -> Color:
 		Biome.NIGHT:
 			return Color(0.58, 1.0, 0.82)
 		_:
-			return Color(1.0, 0.97, 0.86)
+			return Color(1.0, 0.94, 0.80)
 
 
 static func _biome_seam_glow(biome: int) -> Color:
@@ -3148,7 +3148,7 @@ static func _biome_seam_glow(biome: int) -> Color:
 		Biome.NIGHT:
 			return Color(0.10, 1.0, 0.60)
 		_:
-			return Color(1.0, 0.84, 0.30)
+			return Color(1.0, 0.84, 0.50)
 
 
 ## Seam emission energy. The two dark bands lean on the seams for their BRIGHT
@@ -3162,7 +3162,7 @@ static func _biome_seam_energy(biome: int) -> float:
 		Biome.NIGHT:
 			return 1.25
 		_:
-			return 0.75
+			return 0.42
 
 
 ## DECORATIVE hot accent for a band -- banners, gantry lamps, crystal glow.
@@ -3928,7 +3928,7 @@ static func _prop_material() -> StandardMaterial3D:
 static func _fish_material() -> StandardMaterial3D:
 	if _fish_material_cache == null:
 		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color.WHITE
+		mat.albedo_color = Color(1.06, 1.01, 0.88)
 		mat.albedo_texture = load(FISH_TEXTURE) as Texture2D
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
@@ -4020,15 +4020,15 @@ static func _seam_mesh() -> ArrayMesh:
 		return _seam_mesh_cache
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var half := RunnerConfig.LANE_WIDTH * 0.025
+	var half := RunnerConfig.LANE_WIDTH * 0.017
 	var col := Color(1.0, 1.0, 1.0)
 	for i: int in RunnerConfig.LANE_COUNT - 1:
 		var x := (RunnerConfig.lane_x(i) + RunnerConfig.lane_x(i + 1)) * 0.5
-		# Short inlaid bars read as constructed deck hardware and give speed a
-		# countable cadence. One cached mesh/surface: no draw-call increase.
-		var z := -0.8
+		# Sleek inlaid ice-crystal bars give lanes a crisp rhythm at speed
+		# without harsh wide white stripes competing against obstacles.
+		var z := -1.0
 		while z > -RunnerConfig.CHUNK_LENGTH:
-			var z_end := maxf(z - 3.8, -RunnerConfig.CHUNK_LENGTH)
+			var z_end := maxf(z - 3.2, -RunnerConfig.CHUNK_LENGTH)
 			_quad_out(st,
 					Vector3(x - half, 0.012, z),
 					Vector3(x + half, 0.012, z),
@@ -5127,9 +5127,9 @@ class RunnerChunk:
 		var patches := MultiMeshInstance3D.new()
 		patches.name = "Contact"
 		patches.multimesh = mm
-		# Soft pooled grounding only. Stronger alpha read as black obstacle-sized
-		# slabs once real cast shadows were removed—the opposite of the intent.
-		patches.material_override = VisualLibrary.contact_shadow_material(0.22)
+		# Reuses the already-warmed 0.34 contact shadow material so hazards
+		# ground cleanly onto bright ice without adding a shader/material cache.
+		patches.material_override = VisualLibrary.contact_shadow_material(0.34)
 		patches.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(patches)
 

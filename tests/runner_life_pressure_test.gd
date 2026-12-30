@@ -176,8 +176,8 @@ func _test_water() -> void:
 		_check(water.r >= 0.0 and water.g <= 1.0 and water.b <= 1.0,
 			"biome water palette remains bounded %d" % biome)
 		if biome == RunnerTrack.Biome.DAY:
-			_check(water.g > 0.38 and water.b > 0.64 and water.r < 0.05,
-				"DAY water is reference cyan blue rather than dark navy")
+			_check(water.g > 0.45 and water.b > 0.65 and water.r < 0.16,
+				"DAY water stays bright glacier blue under golden-hour haze")
 
 
 	# Exercise production DAY inputs and the same material interpolation used by
@@ -187,15 +187,15 @@ func _test_water() -> void:
 	sea._water_material = ShaderMaterial.new()
 	sea._water_material.shader = RunnerPaintedSea.SURFACE_SHADER
 	var day := game._runner_environment(RunnerTrack.Biome.DAY)
-	_check(is_equal_approx(float(day.sun_energy), 0.25), "reviewed DAY sun reaches gameplay")
-	_check(day.water_tint == Color(0.008, 0.44, 0.75), "reviewed DAY water reaches gameplay")
+	_check(is_equal_approx(float(day.sun_energy), 0.95), "golden-hour DAY sun reaches gameplay")
+	_check(day.water_tint == Color(0.06, 0.42, 0.72), "golden-hour DAY water reaches gameplay")
 	sea.blend_environment(day, 1.0)
 	_check(is_equal_approx(sea._detail_weight, 1.0), "DAY enables painted facets")
 	_check(sea._water_material.get_shader_parameter("day_detail_weight") == 1.0,
 		"DAY detail reaches actual material")
 	_check(sea._water_tint == day.water_tint, "DAY applies saturated palette without postprocessing")
-	_check(sea._haze_distances == Vector2(110.0, 600.0), "reviewed haze endpoints retained")
-	_check(sea._crest_tint.is_equal_approx(Vector3(0.08, 0.75, 1.0)), "reviewed crest color applied")
+	_check(sea._haze_distances == Vector2(85.0, 410.0), "golden-hour haze endpoints retained")
+	_check(sea._crest_tint.is_equal_approx(Vector3(0.96, 0.89, 0.78)), "warm crest color applied")
 	for biome: int in [RunnerTrack.Biome.DUSK, RunnerTrack.Biome.CAVE, RunnerTrack.Biome.NIGHT]:
 		sea.blend_environment(day, 1.0)
 		var next := game._runner_environment(biome)

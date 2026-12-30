@@ -741,8 +741,8 @@ func _drive_visual(delta: float) -> void:
 	var wobble := sin(_stumble * 34.0) * _stumble * 0.5
 	# Lane roll belongs to PenguinVisual.drive_motion. Gameplay root retains
 	# only impact wobble and the shallow turn yaw used by the chase camera.
-	rotation.z = lerp_angle(rotation.z, wobble, minf(1.0, delta * 14.0))
-	rotation.y = lerp_angle(rotation.y, lean * 0.24 + wobble * 0.6, minf(1.0, delta * 12.0))
+	rotation.z = lerp_angle(rotation.z, wobble, minf(1.0, delta * 15.0))
+	rotation.y = lerp_angle(rotation.y, lean * 0.28 + wobble * 0.6, minf(1.0, delta * 15.0))
 	# Airborne pitch: a tuck on the way up, an open-armed reach on the way down
 	# for an ordinary jump; a full forward roll for a ramp launch, which is the
 	# showpiece of the mode.

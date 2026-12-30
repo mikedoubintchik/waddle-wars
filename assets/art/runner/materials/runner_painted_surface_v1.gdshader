@@ -40,6 +40,15 @@ void fragment() {
 	// gold pickups to read. Mipmaps handle minification; this only calms tone.
 	float far = smoothstep(22.0, 75.0, view_dist);
 	vec3 body = tint.rgb * mix(vec3(1.0), paint, paint_strength * (1.0 - far * 0.28));
+	// Soft snowbank grounding edge along the kerbs frames the 3 playable lanes
+	// without extra geometry or texture fetches.
+	float edge_shade = mix(1.0, 0.82, smoothstep(4.2, 5.4, abs(world_pos.x)) * (1.0 - roughness_base * 0.6));
+	// Gentle golden-hour grazing sheen on clear ice echoes the home illustration.
+	float clear_ice = clamp(1.0 - roughness_base * 1.4, 0.0, 1.0);
+	float sheen = smoothstep(10.0, 58.0, view_dist) * (1.0 - smoothstep(70.0, 150.0, view_dist));
+	float lane_glint = 0.55 + 0.45 * cos(world_pos.x * 0.42);
+	body *= edge_shade;
+	body = mix(body, vec3(1.0, 0.89, 0.72), sheen * clear_ice * lane_glint * 0.14);
 	ALBEDO = clamp(body, vec3(0.0), vec3(1.0));
 	float frost = smoothstep(0.93, 1.22, dot(paint, vec3(0.2126, 0.7152, 0.0722)));
 	// Calm the material contrast as well as the paint in the obstacle distance.

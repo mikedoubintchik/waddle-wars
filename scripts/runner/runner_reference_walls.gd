@@ -23,11 +23,11 @@ static func material() -> StandardMaterial3D:
 		_material = StandardMaterial3D.new()
 		_material.resource_name = "Runner reference blue wall paint"
 		_material.vertex_color_use_as_albedo = true
-		_material.roughness = 0.53
-		_material.metallic_specular = 0.20
+		_material.roughness = 0.48
+		_material.metallic_specular = 0.24
 		_material.emission_enabled = true
-		_material.emission = Color("acd7f2")
-		_material.emission_energy_multiplier = 0.035
+		_material.emission = Color("e8edf2")
+		_material.emission_energy_multiplier = 0.045
 	return _material
 
 static func deck_mesh(source: Mesh) -> ArrayMesh:
@@ -95,11 +95,11 @@ static func append_bays(st: SurfaceTool, length: float, body_top: float,
 		for bay: int in roundi(length / BAY_LENGTH):
 			var z0 := start_z - float(bay + 1) * BAY_LENGTH
 			var z1 := z0 + BAY_LENGTH
-			var blue := Color("2386bb").srgb_to_linear()
-			var rail := Color("328fc3").srgb_to_linear()
-			var post := Color("23668f").srgb_to_linear()
-			var dark := Color("09243a").srgb_to_linear()
-			var rim := Color("56383b").srgb_to_linear()
+			var blue := Color("2882b8").srgb_to_linear()
+			var rail := Color("3c9cd0").srgb_to_linear()
+			var post := Color("1f608e").srgb_to_linear()
+			var dark := Color("12365c").srgb_to_linear()
+			var rim := Color("8a614f").srgb_to_linear()
 			# Backing front, outer face and ends close the recessed body without
 			# overlapping the fallback's separate drop-off surface below it.
 			_face(st, Vector3(5.53, 0, z0), Vector3(5.53, body_top, z0),
@@ -120,7 +120,7 @@ static func append_bays(st: SurfaceTool, length: float, body_top: float,
 			# thickness while retaining the source cap and irregular snow pillows.
 			_box(st, Vector3(INNER_X - 0.004, 1.28 * scale_y, z0 + 0.16),
 				Vector3(INNER_X, 1.315 * scale_y, z1 - 0.16), side,
-				Color("67b6dc").srgb_to_linear())
+				Color("f5e5c8").srgb_to_linear())
 
 static func _box(st: SurfaceTool, lo: Vector3, hi: Vector3, side: float, colour: Color) -> void:
 	var p: Array[Vector3] = [

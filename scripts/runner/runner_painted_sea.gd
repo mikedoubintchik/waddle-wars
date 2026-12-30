@@ -37,10 +37,10 @@ func setup(environment: Dictionary) -> void:
 	material_override = _water_material
 	_water_material.set_shader_parameter("day_tile_metres", Vector2(10.0, 128.0))
 	_water_material.set_shader_parameter("day_lateral_reference_metres", 80.0)
-	_water_material.set_shader_parameter("day_trough_tint", Color(0.1733874951, 0.3539693131, 0.6587933568, 1.0))
-	_water_material.set_shader_parameter("day_body_tint", Color(0.1617658861, 0.4084237627, 0.7555587524, 1.0))
-	_water_material.set_shader_parameter("day_face_tint", Color(0.1070936283, 0.4641352836, 0.8910564644, 1.0))
-	_water_material.set_shader_parameter("day_crest_tint", Color(0.68, 0.94, 1.0, 1.0))
+	_water_material.set_shader_parameter("day_trough_tint", Color(0.14, 0.34, 0.64, 1.0))
+	_water_material.set_shader_parameter("day_body_tint", Color(0.13, 0.41, 0.74, 1.0))
+	_water_material.set_shader_parameter("day_face_tint", Color(0.16, 0.48, 0.84, 1.0))
+	_water_material.set_shader_parameter("day_crest_tint", Color(1.0, 0.92, 0.76, 1.0))
 	blend_environment(environment, 1.0)
 
 

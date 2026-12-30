@@ -900,10 +900,14 @@ func _build_key_hint() -> void:
 	_key_hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_hint_pill.process_mode = Node.PROCESS_MODE_PAUSABLE
 	var face := StyleBoxFlat.new()
-	face.bg_color = Color(1.0, 0.98, 0.93, 0.90)
-	face.border_color = Color(0.06, 0.15, 0.29, 0.20)
+	face.bg_color = Color(1.0, 0.976, 0.937, 0.96)
+	face.border_color = Color(0.08, 0.19, 0.34, 0.24)
 	face.set_border_width_all(2)
-	face.set_corner_radius_all(18)
+	face.border_width_bottom = 4
+	face.set_corner_radius_all(20)
+	face.shadow_color = Color(0.04, 0.14, 0.26, 0.20)
+	face.shadow_size = 8
+	face.shadow_offset = Vector2(0, 3)
 	face.content_margin_left = 18.0
 	face.content_margin_right = 18.0
 	face.content_margin_top = 8.0
@@ -957,11 +961,11 @@ func _make_key_hint_cap(key_text: String, font_size: int) -> PanelContainer:
 	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("f0f6fc")
-	style.border_color = Color(0.06, 0.15, 0.29, 0.30)
+	style.bg_color = Color("f2f7fc")
+	style.border_color = Color(0.08, 0.19, 0.34, 0.28)
 	style.set_border_width_all(1)
-	style.border_width_bottom = 2
-	style.set_corner_radius_all(6)
+	style.border_width_bottom = 3
+	style.set_corner_radius_all(7)
 	style.content_margin_left = 7.0
 	style.content_margin_right = 7.0
 	style.content_margin_top = 1.0
@@ -1236,7 +1240,7 @@ func _build_multiplier_chip(parent: Control) -> void:
 	_multiplier_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_multiplier_chip.add_theme_stylebox_override("panel", _chip_quiet)
 	parent.add_child(_multiplier_chip)
-	_multiplier_label = _value_label("x1", 44.0 * s, INK_MUTED)
+	_multiplier_label = _value_label("x1", 44.0 * s, INK.lerp(INK_MUTED, 0.35))
 	_multiplier_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_multiplier_label.custom_minimum_size = Vector2(60.0 * s, 0.0)
 	_multiplier_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1284,8 +1288,8 @@ func _build_gauge() -> void:
 	groove.custom_minimum_size = Vector2(0.0, bar_h)
 	groove.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var groove_style := StyleBoxFlat.new()
-	groove_style.bg_color = Color("c5c8ca")
-	groove_style.border_color = Color("99a0a7")
+	groove_style.bg_color = Color("d9e7f2")
+	groove_style.border_color = Color("9fb7cb")
 	groove_style.set_border_width_all(2)
 	groove_style.set_corner_radius_all(roundi(bar_h * 0.5))
 	groove_style.anti_aliasing = true
