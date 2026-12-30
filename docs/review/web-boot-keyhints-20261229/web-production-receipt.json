@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "web-20261230-9babb01b4685",
+  "source_commit": "8a94679",
+  "promoted_utc": "2026-12-30T09:40:23.320342-05:00",
+  "manifest_sha256": "1dbb20bcae9948be0d5ea1207dde66475bfde30b3b7530aa77d92e5e00eff626",
+  "root_sha256": "f7a989b0a0ca8acad91b7060b917be11863332e3cec44c1c9f3cf19d8bacccff",
+  "rollback_sha256": "90ed3223fcbe887be25956afaae023e7ceef88959384ebdae392379e78bb9369",
+  "pack_bytes": 32176496,
+  "portal_zip_verified_bytes": 43244842,
+  "changes": [
+    "Cut post-download browser boot under 6s at 4x CPU throttle (5.35-5.38s vs 13.0-19.2s prior live; 1.52s repeat)",
+    "Added desktop keyboard control hint pill on Run 1 Waddle Run and Daily Trail with drawn vector arrow icons"
+  ],
+  "live_verification": {
+    "http_status": 200,
+    "build_meta_verified": true,
+    "coop": "same-origin",
+    "coep": "require-corp"
+  }
+}
