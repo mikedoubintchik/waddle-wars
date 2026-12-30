@@ -52,6 +52,9 @@ const APEX_ONLY_HTML_PATHS = new Set([
 // Keep the allowlist narrow: no HTML, APIs, manifests with private metadata, or
 // arbitrary nested paths inherit the long-lived game-asset policy.
 function cacheControl(key) {
+  if (/^shared\/outfits\/[0-9a-f]{64}\.webp$/.test(key)) {
+    return 'public, max-age=31536000, immutable';
+  }
   if (/^releases\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(?:wasm|pck|js|css|png|webp|avif|ico|svg|webmanifest)$/.test(key)) {
     return 'public, max-age=31536000, immutable';
   }

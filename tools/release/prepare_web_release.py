@@ -20,6 +20,8 @@ import native_release as release_channels
 
 ROOT = Path(__file__).resolve().parents[2]
 SINGLE_OBJECT_PACK_LIMIT = 100 * 1024 * 1024
+SHARED_OUTFIT_PREFIX = 'shared/outfits/'
+SHARED_OUTFIT_NAME_RE = re.compile(r'^body_[a-z0-9_]+\.webp$')
 WEB_STATIC_PATTERNS = ('share.png', 'manifest.webmanifest', 'icon-*.png', 'favicon*',
                        'apple-touch-icon.png', 'loader-*-v3.webp',
                        'app-store-badge-a26fc5b3.svg', 'google-play-badge.png')
@@ -59,14 +61,22 @@ def static_inputs(analytics):
             raise ValueError(f'Missing or unsafe Web static input: {path}')
     return {path.relative_to(ROOT).as_posix(): sha(path) for path in sorted(paths)}
 
-def artifact_inventory(build, prefix):
+def artifact_inventory(build, prefix, shared_outfits=None):
+    shared = set(shared_outfits or ())
     files = {}
     for path in sorted(build.rglob('*')):
         if path.is_symlink():
             raise ValueError(f'Symlink in release artifacts: {path}')
         if path.is_file():
             name = path.relative_to(build).as_posix()
-            files[name] = {'bytes': path.stat().st_size, 'sha256': sha(path), 'key': prefix+name}
+            digest = sha(path)
+            if name in shared:
+                if not SHARED_OUTFIT_NAME_RE.fullmatch(name):
+                    raise ValueError(f'Unsafe shared outfit filename: {name}')
+                key = f'{SHARED_OUTFIT_PREFIX}{digest}.webp'
+            else:
+                key = prefix+name
+            files[name] = {'bytes': path.stat().st_size, 'sha256': digest, 'key': key}
     return files
 
 
@@ -182,9 +192,10 @@ def prepare(out, godot, seed_imports_from=None):
             with (build/Path(row['key']).name).open('rb') as stream:
                 while chunk:=stream.read(1024*1024):joined.update(chunk)
         assert joined.hexdigest()==spec['sha256']
-    files=artifact_inventory(build,prefix)
+    files=artifact_inventory(build,prefix,shared_outfits=set(optional_art['outfits']))
     for name, row in optional_art['outfits'].items():
-        if files.get(name) != {**row, 'key': prefix+name}:
+        expected_key = f'{SHARED_OUTFIT_PREFIX}{row["sha256"]}.webp'
+        if files.get(name) != {**row, 'key': expected_key}:
             raise ValueError(f'Optional Web asset changed during release preparation: {name}')
     assert gallery.snapshot(ROOT)['fingerprint']==source['fingerprint'],'Source changed during build'
     assert import_sidecars()==imports,'Import settings changed during build'

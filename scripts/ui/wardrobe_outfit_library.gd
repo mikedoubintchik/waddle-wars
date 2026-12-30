@@ -72,7 +72,7 @@ func _asset_path(key: String) -> String:
 	var path := String(entry.get("runtime", ""))
 	if path != ASSET_PREFIX + key + ".webp":
 		return ""
-	if not ResourceLoader.exists(path) and _web_asset_url(key).is_empty():
+	if not ResourceLoader.exists(path) and _web_asset_url(key, String(entry.get("runtime_sha256", ""))).is_empty():
 		return ""
 	return path
 
@@ -100,13 +100,31 @@ func _start_requested_load() -> void:
 	set_process(true)
 
 
-static func _web_asset_url(key: String) -> String:
+static func _web_asset_url(key: String, expected_sha: String = "") -> String:
 	if not OS.has_feature("web") or not GameConfig.BUILD_ID.begins_with("web-"):
 		return ""
-	# Only manifest-approved keys reach this point. Build identity pins the
-	# image to this release and the current page supplies the origin.
+	# Only manifest-approved keys reach this point. The content SHA-256 pins
+	# the immutable shared outfit image URL and the current page supplies the origin.
+	var digest := expected_sha
+	if digest.is_empty():
+		var entry: Variant = shared_entries().get(key)
+		if not entry is Dictionary:
+			return ""
+		digest = String(entry.get("runtime_sha256", ""))
+	if not _is_sha256_hex(digest):
+		return ""
 	var origin := String(JavaScriptBridge.eval("window.location.origin", true))
-	return origin + "/releases/" + GameConfig.BUILD_ID + "/" + key + ".webp"
+	return origin + "/shared/outfits/" + digest + ".webp"
+
+
+static func _is_sha256_hex(value: String) -> bool:
+	if value.length() != 64:
+		return false
+	for i: int in value.length():
+		var code := value.unicode_at(i)
+		if not ((code >= 48 and code <= 57) or (code >= 97 and code <= 102)):
+			return false
+	return true
 
 
 func _start_web_load() -> void:
@@ -117,7 +135,10 @@ func _start_web_load() -> void:
 		_web_request.max_redirects = 0
 		_web_request.request_completed.connect(_on_web_load_completed)
 		add_child(_web_request)
-	if _web_request.request(_web_asset_url(_pending_key)) != OK:
+	var entry: Variant = entries.get(_pending_key)
+	var expected_sha := String(entry.get("runtime_sha256", "")) if entry is Dictionary else ""
+	var url := _web_asset_url(_pending_key, expected_sha)
+	if url.is_empty() or _web_request.request(url) != OK:
 		_finish_load(null)
 
 
