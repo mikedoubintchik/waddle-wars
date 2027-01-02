@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071725">
+  <title>Beat My First Run | Waddle Wars Challenge Hub</title>
+  <meta name="description" content="Accept a Waddle Wars Beat-My-Run challenge on a shared glacier seed or generate a 1200x630 score-card PNG and link to dare your friends.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="https://waddlewars.io/" aria-label="Waddle Wars home">
+      <span class="brand-crest" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C8.7 3 6.5 5.6 6.5 9.2c0 3.7-2 5.4-2 8.1C4.5 19.6 7.8 21 12 21s7.5-1.4 7.5-3.7c0-2.7-2-4.4-2-8.1C17.5 5.6 15.3 3 12 3Z" fill="#8fe0ff"/>
+          <ellipse cx="12" cy="14.5" rx="4.2" ry="4.8" fill="#071725"/>
+          <path d="M9.7 9.4h4.6L12 12.2 9.7 9.4Z" fill="#ffb84d"/>
+        </svg>
+      </span>
+      <span>WADDLE WARS</span>
+    </a>
+    <div class="portal-pills" aria-label="Runtime status">
+      <span class="status-pill" id="portal-status-pill">Portal: STANDALONE</span>
+      <span class="status-pill" id="storage-status-pill">Storage: Checking</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-card" aria-labelledby="challenge-headline">
+      <svg class="hero-mountains" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 140L180 42L360 105L580 18L820 96L1020 26L1200 84V140H0Z" fill="#061422"/>
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <p class="kicker" id="challenge-kicker">Beat My First Run Challenge Hub</p>
+          <h1 id="challenge-headline">Can you beat FrostyRunner's 00:44.82?</h1>
+          <p class="hero-subcopy" id="challenge-subcopy">
+            Drop into Ridge Trail (1,200 m) on deterministic seed #20270102. Same glacier layout, same hazards, instant rematch.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              id="accept-cta"
+              href="https://play.waddlewars.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Accept Challenge -> Play Waddle Wars
+            </a>
+            <button type="button" class="btn" id="copy-link-hero">
+              Copy Challenge Link
+            </button>
+            <button type="button" class="btn btn-gold" id="download-png-hero">
+              Download Score-Card PNG
+            </button>
+          </div>
+        </div>
+
+        <aside class="target-panel" aria-label="Challenge target metrics">
+          <span class="target-time-label">Target Finish Time</span>
+          <strong class="target-time-value" id="hero-time">00:44.82</strong>
+          <p class="target-pace" id="hero-pace">26.8 m/s avg pace</p>
+
+          <div class="meta-grid">
+            <div class="meta-box">
+              <span>Course</span>
+              <strong id="hero-course">Ridge Trail (1,200 m)</strong>
+            </div>
+            <div class="meta-box">
+              <span>Course Seed</span>
+              <strong id="hero-seed">#20270102</strong>
+            </div>
+            <div class="meta-box">
+              <span>Penguin Skin</span>
+              <strong id="hero-skin">Classic Emperor</strong>
+            </div>
+            <div class="meta-box">
+              <span>Entry Cost</span>
+              <strong>Free, zero ads</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace-grid" aria-label="Challenge builder and score-card generator">
+      <article class="panel">
+        <h2>Build Your Beat-My-Run Link</h2>
+        <p class="panel-lead">
+          Enter your latest finish time, course seed, and penguin skin to mint a deterministic rematch link and share card.
+        </p>
+
+        <form class="form-grid" onsubmit="return false;">
+          <div class="field">
+            <label for="input-challenger">Your Penguin Handle</label>
+            <input id="input-challenger" type="text" maxlength="24" autocomplete="off" placeholder="FrostyRunner">
+          </div>
+
+          <div class="field">
+            <label for="input-course">Course</label>
+            <select id="input-course"></select>
+          </div>
+
+          <div class="field">
+            <label for="input-time">Finish Time (MM:SS.CC or seconds)</label>
+            <input id="input-time" type="text" inputmode="decimal" autocomplete="off" placeholder="00:44.82">
+            <div class="preset-row" aria-label="Quick time presets">
+              <button type="button" class="preset-chip" data-time-preset="00:39.40">Pro 00:39.40</button>
+              <button type="button" class="preset-chip" data-time-preset="00:44.82">Fast 00:44.82</button>
+              <button type="button" class="preset-chip" data-time-preset="00:54.15">Solid 00:54.15</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-seed">Deterministic Seed</label>
+            <div class="field-row">
+              <input id="input-seed" type="text" maxlength="18" autocomplete="off" placeholder="20270102">
+              <button type="button" class="btn" id="roll-seed-btn">Today's Seed</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-skin">Penguin Skin</label>
+            <input id="input-skin" type="hidden" value="body_classic">
+            <div class="skin-grid" id="skin-picker" role="group" aria-label="Choose penguin skin"></div>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Post-Match Score-Card PNG (1200x630)</h2>
+        <p class="panel-lead">
+          Rendered right in your browser on HTML5 Canvas. Drop it into Discord, X, or group chat with your rematch link.
+        </p>
+
+        <div class="canvas-stage">
+          <canvas id="score-card-canvas" width="1200" height="630" aria-label="Waddle Wars challenge score card preview"></canvas>
+        </div>
+
+        <div class="share-box">
+          <label for="share-url-output">Shareable Challenge URL</label>
+          <input id="share-url-output" type="text" readonly aria-label="Generated challenge URL">
+          <div class="cta-row" style="margin-top: 4px;">
+            <button type="button" class="btn btn-primary" id="copy-link-builder">
+              1-Tap Copy Challenge Link
+            </button>
+            <button type="button" class="btn btn-gold" id="download-png-builder">
+              Download 1200x630 PNG
+            </button>
+          </div>
+          <p class="status-toast" id="action-status" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="portal-strip" aria-label="HTML5 game portal wrapper status">
+      <div>
+        <strong>Universal Portal SDK Wrapper Ready</strong>
+        <p>Auto-detects CrazyGames SDK v3, Poki SDK, GamePix, or standalone browsers with safe iframe storage fallback.</p>
+      </div>
+      <button type="button" class="btn" id="test-portal-break-btn">
+        Test Audio/Pause Break Hook
+      </button>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>Waddle Wars Challenge Hub</span>
+    <nav aria-label="Waddle Wars links">
+      <a href="https://play.waddlewars.io/" target="_blank" rel="noopener noreferrer">Play Waddle Wars</a>
+      <a href="https://waddlewars.io/daily-trail.html">Daily Trail</a>
+      <a href="https://waddlewars.io/leaderboard.html">Leaderboard</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="./challenge.js"></script>
+</body>
+</html>

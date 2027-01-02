@@ -1,0 +1,103 @@
+{
+  "app_id": "6818416048",
+  "bundle_id": "com.blubberandbyte.waddlewars",
+  "updated_at": "2027-01-02",
+  "limits": {
+    "title_max": 30,
+    "subtitle_max": 30,
+    "keywords_max": 100,
+    "promotional_text_max": 170
+  },
+  "locales": {
+    "en-US": {
+      "language": "English (U.S.)",
+      "title": "Waddle Wars: Penguin Panic",
+      "subtitle": "Avalanche Chase Arcade Run",
+      "keywords": "endless,runner,snow,ice,antarctica,offline,flight,no-wifi,glacier,slide,jump,dodge,fish,daily,trail",
+      "promotional_text": "Outrun the avalanche on today's 1,200 m Daily Trail, collect fish for penguin outfits, and challenge friends with a shareable run link. Plays offline with zero ads.",
+      "play_short_description": "Outrun avalanches, dodge glacial hazards, and customize your penguin offline.",
+      "description": "Outrun a chasing avalanche in Waddle Run. Switch lanes, jump ice blocks, slide under hazards, and grab fish along a crisp alpine course. Play the 1,200 m Daily Trail on a shared seed or push for a personal best in endless mode. Spend fish earned through play on hats, scarves, goggles, and trails. Core gameplay and progress work offline with zero ads."
+    },
+    "es-MX": {
+      "language": "Spanish (Mexico)",
+      "title": "Waddle Wars: Pinguino Veloz",
+      "subtitle": "Escape de Avalancha Arcade",
+      "keywords": "corredor,nieve,hielo,antartida,offline,sin-wifi,glaciar,saltar,deslizar,esquivar,peces,ruta,diaria",
+      "promotional_text": "Escapa de la avalancha en la Ruta Diaria de 1,200 m, junta peces para vestir a tu pinguino y reta amigos con un enlace directo. Juega sin conexion y sin anuncios.",
+      "play_short_description": "Escapa de avalanchas, junta peces y viste a tu pinguino sin internet.",
+      "description": "Escapa de una avalancha en Waddle Run. Cambia de carril, salta bloques de hielo, deslizate bajo obstaculos y junta peces en pistas alpinas. Prueba la Ruta Diaria de 1,200 m con semilla compartida o busca tu mejor puntaje en modo infinito. Gasta peces ganados jugando en gorros, bufandas y lentes. Funciona sin internet y sin anuncios."
+    },
+    "pt-BR": {
+      "language": "Portuguese (Brazil)",
+      "title": "Waddle Wars: Pinguim Veloz",
+      "subtitle": "Fuga da Avalanche Arcade",
+      "keywords": "corrida,neve,gelo,antartida,offline,sem-wifi,geleira,pular,deslizar,desviar,peixes,trilha,diaria",
+      "promotional_text": "Fuja da avalanche na Trilha Diaria de 1.200 m, colete peixes para roupas de pinguim e desafie amigos com um link de corrida. Jogue offline e sem anuncios.",
+      "play_short_description": "Fuja de avalanches, colete peixes e personalize seu pinguim offline.",
+      "description": "Fuja de uma avalanche em Waddle Run. Troque de faixa, pule blocos de gelo, deslize sob obstaculos e colete peixes em trilhas alpinas. Encare a Trilha Diaria de 1.200 m na mesma semente ou busque seu recorde no modo infinito. Use peixes ganhos jogando em chapeus, cachecois e oculos. Funciona offline e sem anuncios."
+    },
+    "fr-FR": {
+      "language": "French (France)",
+      "title": "Waddle Wars: Course Pingouin",
+      "subtitle": "Fuite Avalanche Jeu Arcade",
+      "keywords": "neige,glace,antarctique,hors-ligne,sans-wifi,glacier,sauter,glisser,esquiver,poisson,defi,piste",
+      "promotional_text": "Fuyez l'avalanche sur la Piste du Jour de 1 200 m, recoltez des poissons pour vos tenues et defiez vos amis via un lien partage. Jouable hors ligne, zero pub.",
+      "play_short_description": "Fuyez l'avalanche, recoltez des poissons et habillez votre pingouin hors ligne.",
+      "description": "Echappez a une avalanche dans Waddle Run. Changez de voie, sautez les blocs de glace, glissez sous les obstacles et recoltez des poissons sur des pistes alpines. Tentez la Piste du Jour de 1 200 m sur graine partagee ou battez votre record en mode infini. Echangez vos poissons contre des chapeaux et echarpes. Jouable hors ligne et sans pub."
+    },
+    "de-DE": {
+      "language": "German (Germany)",
+      "title": "Waddle Wars: Pinguin Flucht",
+      "subtitle": "Lawinen Jagd Arcade Lauf",
+      "keywords": "endlos,schnee,eis,antarktis,offline,ohne-wlan,gletscher,springen,rutschen,ausweichen,fische,strecke",
+      "promotional_text": "Entkomme der Lawine auf dem 1.200 m Tagespfad, sammle Fische fuer Pinguin-Outfits und fordere Freunde per Direktlink heraus. Komplett offline und ohne Werbung.",
+      "play_short_description": "Entkomme Lawinen, sammle Fische und style deinen Pinguin offline.",
+      "description": "Entkomme einer Lawine in Waddle Run. Wechsle Spuren, springe ueber Eisbloecke, rutsche unter Hindernissen durch und sammle Fische auf alpinen Pisten. Fahre den 1.200 m Tagespfad mit gemeinsamem Seed oder jage deinen Rekord im Endlosmodus. Tausche erspielte Fische gegen Muetzen, Schals und Brillen. Offline spielbar, ohne Werbung."
+    },
+    "ja": {
+      "language": "Japanese",
+      "title": "Waddle Wars: ペンギン大脱走",
+      "subtitle": "雪崩チェイス・アーケードラン",
+      "keywords": "エンドレス,氷,極地,南極,オフライン,無料,氷河,ジャンプ,スライド,回避,魚,デイリー,コース,アクション",
+      "promotional_text": "1,200mのデイリーコースで雪崩から逃げ切り、魚を集めてペンギンを着せ替えよう。共有リンクで友達にタイム勝負。オフライン対応、広告なし。",
+      "play_short_description": "雪崩から逃げて魚を集め、ペンギンを着せ替えるオフラインランゲーム。",
+      "description": "雪崩が迫る氷のコースを駆け抜けるアクションランゲーム。レーン移動、ジャンプ、スライディングで障害物をかわし、魚を集めてハイスコアを狙おう。毎日同じシードで競う1,200mデイリーコースやエンドレスモードを搭載。集めた魚で帽子やマフラーを着せ替え可能。オフラインでも広告なしで遊べます。"
+    },
+    "ko": {
+      "language": "Korean",
+      "title": "Waddle Wars: 펭귄 대탈주",
+      "subtitle": "눈사태 추격 아케이드 런",
+      "keywords": "무한질주,설원,얼음,남극,오프라인,무료,빙하,점프,슬라이드,회피,물고기,일일코스,액션,기록경쟁",
+      "promotional_text": "1,200m 일일 코스에서 눈사태를 피해 달리고, 물고기를 모아 펭귄 의상을 꾸며보세요. 공유 링크로 친구와 기록 대결 가능. 오프라인 지원, 광고 없음.",
+      "play_short_description": "눈사태를 피해 달리고 물고기로 펭귄을 꾸미는 오프라인 아케이드 게임.",
+      "description": "몰려오는 눈사태를 피해 설원을 달리는 아케이드 러너입니다. 레인 이동, 점프, 슬라이드로 얼음 장애물을 피하고 물고기를 모으세요. 매일 같은 시드로 달리는 1,200m 일일 코스와 무한 모드에서 최고 기록에 도전할 수 있습니다. 모은 물고기로 모자, 목도리, 고글을 꾸밀 수 있으며 오프라인에서도 광고 없이 플레이할 수 있습니다."
+    },
+    "zh-Hans": {
+      "language": "Chinese (Simplified)",
+      "title": "Waddle Wars: 企鹅大逃亡",
+      "subtitle": "雪崩追击街机跑酷",
+      "keywords": "无尽,冰原,南极,离线,单机,冰川,跳跃,滑行,躲避,小鱼,每日赛道,挑战,换装,动作,休闲",
+      "promotional_text": "在每日1,200米赛道中甩开雪崩，收集小鱼装扮你的企鹅，并生成分享链接向好友发起计时挑战。支持离线游玩，全程无广告。",
+      "play_short_description": "甩开雪崩、收集小鱼并装扮企鹅的离线街机跑酷游戏。",
+      "description": "在雪崩紧追的极地赛道中全速奔跑。切换赛道、跳跃冰障、滑行穿过障碍并收集小鱼。既可以在相同种子的1,200米每日赛道里冲击最快时间，也能在无尽模式刷新个人纪录。使用游玩获得的小鱼兑换帽子、围巾和护目镜。核心玩法支持离线体验，全程无广告。"
+    },
+    "it": {
+      "language": "Italian",
+      "title": "Waddle Wars: Fuga Pinguino",
+      "subtitle": "Corsa Valanga Gioco Arcade",
+      "keywords": "infinito,neve,ghiaccio,antartide,offline,senza-wifi,ghiacciaio,salta,scivola,schiva,pesci,pista",
+      "promotional_text": "Sfuggi alla valanga sulla Pista del Giorno di 1.200 m, raccogli pesci per gli abiti e sfida gli amici con un link diretto. Gioca offline, zero pubblicita.",
+      "play_short_description": "Sfuggi alle valanghe, raccogli pesci e personalizza il tuo pinguino offline.",
+      "description": "Sfuggi a una valanga in Waddle Run. Cambia corsia, salta i blocchi di ghiaccio, scivola sotto gli ostacoli e raccogli pesci lungo piste alpine. Affronta la Pista del Giorno di 1.200 m con seed condiviso o batti il tuo record in modalita infinita. Usa i pesci vinti per cappelli e sciarpe. Funziona offline e senza pubblicita."
+    },
+    "nl-NL": {
+      "language": "Dutch (Netherlands)",
+      "title": "Waddle Wars: Pinguin Vlucht",
+      "subtitle": "Lawine Achtervolging Arcade",
+      "keywords": "rennen,sneeuw,ijs,antarctica,offline,zonder-wifi,gletsjer,springen,glijden,ontwijken,vis,dagroute",
+      "promotional_text": "Blijf de lawine voor op de 1.200 m Dagroute, verzamel vis voor pinguin-outfits en daag vrienden uit met een directe link. Speel volledig offline zonder reclame.",
+      "play_short_description": "Blijf lawines voor, verzamel vis en kleed je pinguin offline aan.",
+      "description": "Blijf een lawine voor in Waddle Run. Wissel van baan, spring over ijsblokken, glijd onder obstakels door en verzamel vis op steile ijsroutes. Speel de 1.200 m Dagroute met gedeelde seed of verbeter je record in de eindeloze modus. Wissel verzamelde vis in voor mutsen, sjaals en brillen. Werkt offline zonder reclame."
+    }
+  }
+}
