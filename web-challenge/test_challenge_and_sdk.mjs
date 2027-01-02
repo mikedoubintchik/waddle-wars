@@ -17,6 +17,7 @@ import {
   buildChallengeUrl,
   buildPlayUrl,
   computeDailySeed,
+  renderScoreCardCanvas,
 } from './challenge.js';
 
 import {
@@ -87,8 +88,76 @@ test('XSS payloads and invalid parameters are sanitized safely', () => {
 
   assert.equal(sanitizeText('<b>"onclick=x"</b>', 24, 'Fallback'), 'x');
   assert.equal(sanitizeText('   <script></script>   ', 24, 'Fallback'), 'Fallback');
+  // Nested URI schemes and nested tags must be stripped iteratively.
+  assert.equal(sanitizeText('javajavascript:script:alert(1)', 24, 'Fallback'), 'alert(1)');
+  assert.equal(sanitizeText('<scr<script>ipt>Runner', 24, 'Fallback'), 'Runner');
+  assert.equal(sanitizeText('dadata:ta:Penguin', 24, 'Fallback'), 'Penguin');
   assert.equal(sanitizeSeed('!!!', '20270102'), '20270102');
   assert.equal(decodeChallengeToken('not-valid-base64!!!'), null);
+});
+
+test('score-card canvas constrains all text within kicker pill and clear of penguin halo', () => {
+  const fillTextCalls = [];
+  const ctx = {
+    fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 1,
+    font: '',
+    createLinearGradient: () => ({ addColorStop() {} }),
+    createRadialGradient: () => ({ addColorStop() {} }),
+    fillRect() {},
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    quadraticCurveTo() {},
+    closePath() {},
+    fill() {},
+    stroke() {},
+    arc() {},
+    ellipse() {},
+    save() {},
+    restore() {},
+    measureText(str) {
+      return { width: String(str).length * 12 };
+    },
+    fillText(text, x, y, maxWidth) {
+      fillTextCalls.push({ text, x, y, maxWidth });
+    },
+  };
+  const canvas = {
+    width: 0,
+    height: 0,
+    getContext: (kind) => (kind === '2d' ? ctx : null),
+  };
+
+  const rendered = renderScoreCardCanvas(canvas, {
+    challenger: 'WWWWWWWWWWWWWWWWWWWWWWWW',
+    course: 'switchback-trail',
+    timeMs: 48000,
+    seed: '20270102',
+    skin: 'body_rockhopper',
+  });
+  assert.equal(rendered, true);
+  assert.equal(canvas.width, 1200);
+  assert.equal(canvas.height, 630);
+  assert.ok(fillTextCalls.length >= 9);
+
+  for (const call of fillTextCalls) {
+    assert.equal(typeof call.maxWidth, 'number', `missing maxWidth for "${call.text}"`);
+    assert.ok(call.maxWidth > 0);
+    // All left-column elements above footer must stay clear of penguin halo at x=841
+    if (call.y < 500) {
+      assert.ok(
+        call.x + call.maxWidth <= 830,
+        `text "${call.text}" at x=${call.x} with maxWidth=${call.maxWidth} collides with halo at 841`
+      );
+    }
+  }
+
+  // CSP hygiene: index.html must not contain inline onsubmit handlers
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
+  assert.ok(!/\bonsubmit\s*=/i.test(html), 'web-challenge/index.html must not use inline onsubmit');
 });
 
 test('score and time formatting clamps and formats consistently', () => {

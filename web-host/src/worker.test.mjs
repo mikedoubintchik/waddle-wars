@@ -307,6 +307,9 @@ test('duplicate alternate HTML routes redirect 308 permanently to canonical URLs
     ['https://play.waddlewars.io/leaderboard?mode=runner', 'https://waddlewars.io/leaderboard.html?mode=runner'],
     ['https://waddlewars.io/daily-trail', 'https://waddlewars.io/daily-trail.html'],
     ['https://play.waddlewars.io/daily-trail', 'https://waddlewars.io/daily-trail.html'],
+    ['https://waddlewars.io/waddle-challenge', 'https://waddlewars.io/waddle-challenge/index.html'],
+    ['https://waddlewars.io/waddle-challenge/', 'https://waddlewars.io/waddle-challenge/index.html'],
+    ['https://play.waddlewars.io/waddle-challenge/index.html?seed=42', 'https://waddlewars.io/waddle-challenge/index.html?seed=42'],
   ];
   for (const [sourceUrl, expectedLocation] of cases) {
     const res = await worker.fetch(new Request(sourceUrl), noR2Env);
@@ -319,6 +322,7 @@ test('duplicate alternate HTML routes redirect 308 permanently to canonical URLs
     ['https://waddlewars.io/native/privacy.html', null],
     ['https://waddlewars.io/leaderboard.html', '<https://waddlewars.io/leaderboard.html>; rel="canonical"'],
     ['https://waddlewars.io/daily-trail.html', '<https://waddlewars.io/daily-trail.html>; rel="canonical"'],
+    ['https://waddlewars.io/waddle-challenge/index.html', '<https://waddlewars.io/waddle-challenge/index.html>; rel="canonical"'],
     ['https://waddlewars.io/offline-no-ads-runner.html', '<https://waddlewars.io/offline-no-ads-runner.html>; rel="canonical"'],
     ['https://waddlewars.io/offline-flight-games.html', '<https://waddlewars.io/offline-flight-games.html>; rel="canonical"'],
     ['https://waddlewars.io/browser-penguin-runner.html', '<https://waddlewars.io/browser-penguin-runner.html>; rel="canonical"'],
@@ -477,4 +481,22 @@ test('play.waddlewars.io index.html serves crawlable metadata, overview HTML, ac
   assert.equal(await notModRes.text(), '');
 
   assert.ok(seenOptions.every(entry => entry.key === 'index.html' && entry.hasOnlyIf === false));
+});
+
+test('waddle-challenge route maps cleanly to web-challenge R2 keys', async () => {
+  const seenKeys = [];
+  const env = {
+    SITE: {
+      get: async (key) => {
+        seenKeys.push(key);
+        return { body: 'ok', httpEtag: '"challenge"' };
+      },
+    },
+  };
+  const htmlRes = await worker.fetch(new Request('https://waddlewars.io/waddle-challenge/index.html'), env);
+  assert.equal(htmlRes.status, 200);
+  assert.equal(htmlRes.headers.get('Link'), '<https://waddlewars.io/waddle-challenge/index.html>; rel="canonical"');
+  const jsRes = await worker.fetch(new Request('https://waddlewars.io/waddle-challenge/challenge.js'), env);
+  assert.equal(jsRes.status, 200);
+  assert.deepEqual(seenKeys, ['web-challenge/index.html', 'web-challenge/challenge.js']);
 });

@@ -37,6 +37,7 @@ const APEX_ONLY_HTML_PATHS = new Set([
   '/oauth-privacy.html',
   '/leaderboard.html',
   '/daily-trail.html',
+  '/waddle-challenge/index.html',
   '/offline-no-ads-runner.html',
   '/offline-flight-games.html',
   '/browser-penguin-runner.html',
@@ -72,6 +73,7 @@ function seoHeaders(headers, key) {
   if (key === 'index.html') headers.set('Link', '<https://play.waddlewars.io/>; rel="canonical"');
   if (key === 'leaderboard.html') headers.set('Link', '<https://waddlewars.io/leaderboard.html>; rel="canonical"');
   if (key === 'daily-trail.html') headers.set('Link', '<https://waddlewars.io/daily-trail.html>; rel="canonical"');
+  if (key === 'web-challenge/index.html') headers.set('Link', '<https://waddlewars.io/waddle-challenge/index.html>; rel="canonical"');
   if (key === 'offline-no-ads-runner.html') headers.set('Link', '<https://waddlewars.io/offline-no-ads-runner.html>; rel="canonical"');
   if (key === 'offline-flight-games.html') headers.set('Link', '<https://waddlewars.io/offline-flight-games.html>; rel="canonical"');
   if (key === 'browser-penguin-runner.html') headers.set('Link', '<https://waddlewars.io/browser-penguin-runner.html>; rel="canonical"');
@@ -357,6 +359,9 @@ export default {
       if (url.pathname === '/daily-trail') {
         return Response.redirect(`https://waddlewars.io/daily-trail.html${url.search}`, 308);
       }
+      if (url.pathname === '/waddle-challenge' || url.pathname === '/waddle-challenge/') {
+        return Response.redirect(`https://waddlewars.io/waddle-challenge/index.html${url.search}`, 308);
+      }
     }
     if (url.hostname === 'waddlewars.io') {
       if (url.pathname === '/oauth-home.html') {
@@ -422,6 +427,9 @@ export default {
       key = 'oauth-home.html';
     } else if (key === '' || key.endsWith('/')) {
       key += 'index.html';
+    }
+    if (key.startsWith('waddle-challenge/')) {
+      key = `web-challenge/${key.slice('waddle-challenge/'.length)}`;
     }
     if (keyEncoder.encode(key).byteLength > R2_KEY_MAX_BYTES) {
       return new Response('Path too long', { status: 414 });

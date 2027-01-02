@@ -71,16 +71,19 @@ const COURSE_MAP = new Map(COURSES.map((c) => [c.id, c]));
 const SKIN_MAP = new Map(SKINS.map((s) => [s.id, s]));
 
 /**
- * Strip HTML tags, dangerous URI schemes, control characters, and angle brackets.
+ * Strip HTML tags, dangerous URI schemes, event handlers, control characters,
+ * and angle brackets iteratively for defense-in-depth against nested payloads.
  */
 export function sanitizeText(raw, maxLen = 24, fallback = 'Penguin') {
   if (raw === null || raw === undefined) return fallback;
   let text = String(raw);
-  // Remove HTML tags and script-like patterns first.
-  text = text.replace(/<[^>]*>/g, ' ');
-  text = text.replace(/javascript\s*:/gi, '');
-  text = text.replace(/data\s*:/gi, '');
-  text = text.replace(/on[a-z]+\s*=/gi, '');
+  let prev;
+  do {
+    prev = text;
+    text = text.replace(/<[^<>]*>/g, '');
+    text = text.replace(/(?:javascript|vbscript|data)\s*:/gi, '');
+    text = text.replace(/\bon[a-z]+\s*=/gi, '');
+  } while (text !== prev);
   // Strip control characters and unsafe HTML metacharacters.
   text = text.replace(/[\u0000-\u001f\u007f<>"'`\\]/g, '');
   text = text.replace(/\s+/g, ' ').trim();
@@ -436,8 +439,17 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
   ctx.strokeStyle = 'rgba(168, 234, 255, 0.28)';
   ctx.stroke();
 
-  // Top kicker badge
-  roundRect(ctx, 88, 84, 340, 42, 21);
+  // Left column text stays strictly inside x=88..808 so it never collides
+  // with the penguin halo starting at x=841 (cx=975, outer radius=134).
+  const LEFT_MAX_WIDTH = 720;
+
+  // Top kicker badge sized dynamically to measured text width
+  const kickerText = 'WADDLE WARS  |  BEAT MY FIRST RUN';
+  ctx.font = '800 18px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  const measuredKicker =
+    typeof ctx.measureText === 'function' ? ctx.measureText(kickerText).width : 372;
+  const kickerPillWidth = Math.min(LEFT_MAX_WIDTH, Math.max(410, Math.ceil(measuredKicker) + 48));
+  roundRect(ctx, 88, 84, kickerPillWidth, 42, 21);
   ctx.fillStyle = 'rgba(143, 224, 255, 0.14)';
   ctx.fill();
   ctx.strokeStyle = `${course.accent}88`;
@@ -445,23 +457,22 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
   ctx.stroke();
 
   ctx.fillStyle = course.accent;
-  ctx.font = '800 18px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText('WADDLE WARS  |  BEAT MY FIRST RUN', 110, 111);
+  ctx.fillText(kickerText, 112, 111, kickerPillWidth - 48);
 
   // Challenger callout
   ctx.fillStyle = '#c9e2f2';
   ctx.font = '700 26px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`CHALLENGER: ${c.challenger.toUpperCase()}`, 88, 178);
+  ctx.fillText(`CHALLENGER: ${c.challenger.toUpperCase()}`, 88, 178, LEFT_MAX_WIDTH);
 
   // Giant finish time
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 116px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(c.timeFormatted, 84, 294);
+  ctx.fillText(c.timeFormatted, 84, 294, LEFT_MAX_WIDTH);
 
   // Subtitle / pace line
   ctx.fillStyle = course.accent;
-  ctx.font = '800 28px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(`${summary.courseLabel}  |  ${summary.paceLabel}`, 88, 346);
+  ctx.font = '800 26px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText(`${summary.courseLabel}  |  ${summary.paceLabel}`, 88, 346, LEFT_MAX_WIDTH);
 
   // Stat pills row
   const stats = [
@@ -480,11 +491,11 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
 
     ctx.fillStyle = '#8fe0ff';
     ctx.font = '800 14px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(stat.k, statX + 18, 418);
+    ctx.fillText(stat.k, statX + 18, 418, 196);
 
     ctx.fillStyle = '#f4f9ff';
     ctx.font = '800 21px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(stat.v.slice(0, 18), statX + 18, 454);
+    ctx.fillText(stat.v, statX + 18, 454, 196);
 
     statX += 248;
   }
@@ -495,7 +506,12 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
   // Footer CTA strip
   ctx.fillStyle = '#9fc0d6';
   ctx.font = '700 21px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText('Accept this run in your browser or mobile app -> play.waddlewars.io', 88, 540);
+  ctx.fillText(
+    'Accept this run in your browser or mobile app -> play.waddlewars.io',
+    88,
+    540,
+    W - 176
+  );
 
   return true;
 }
@@ -618,6 +634,7 @@ export function initChallengeHub(doc = typeof document !== 'undefined' ? documen
   }
 
   const els = {
+    form: doc.getElementById('challenge-form'),
     modeKicker: doc.getElementById('challenge-kicker'),
     headline: doc.getElementById('challenge-headline'),
     subcopy: doc.getElementById('challenge-subcopy'),
@@ -789,6 +806,10 @@ export function initChallengeHub(doc = typeof document !== 'undefined' ? documen
       });
       els.skinPicker.appendChild(btn);
     }
+  }
+
+  if (els.form) {
+    els.form.addEventListener('submit', (e) => e.preventDefault());
   }
 
   if (els.inputChallenger) {
