@@ -443,21 +443,10 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
   // with the penguin halo starting at x=841 (cx=975, outer radius=134).
   const LEFT_MAX_WIDTH = 720;
 
-  // Top kicker badge sized dynamically to measured text width
-  const kickerText = 'WADDLE WARS  |  BEAT MY FIRST RUN';
-  ctx.font = '800 18px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  const measuredKicker =
-    typeof ctx.measureText === 'function' ? ctx.measureText(kickerText).width : 372;
-  const kickerPillWidth = Math.min(LEFT_MAX_WIDTH, Math.max(410, Math.ceil(measuredKicker) + 48));
-  roundRect(ctx, 88, 84, kickerPillWidth, 42, 21);
-  ctx.fillStyle = 'rgba(143, 224, 255, 0.14)';
-  ctx.fill();
-  ctx.strokeStyle = `${course.accent}88`;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
+  // Top brand header
   ctx.fillStyle = course.accent;
-  ctx.fillText(kickerText, 112, 111, kickerPillWidth - 48);
+  ctx.font = '800 20px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('WADDLE WARS', 88, 111, LEFT_MAX_WIDTH);
 
   // Challenger callout
   ctx.fillStyle = '#c9e2f2';
@@ -507,10 +496,10 @@ export function renderScoreCardCanvas(canvas, challengeInput) {
   ctx.fillStyle = '#9fc0d6';
   ctx.font = '700 21px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.fillText(
-    'Accept this run in your browser or mobile app -> play.waddlewars.io',
+    'Play this run at play.waddlewars.io',
     88,
     540,
-    W - 176
+    LEFT_MAX_WIDTH
   );
 
   return true;
@@ -709,7 +698,7 @@ export function initChallengeHub(doc = typeof document !== 'undefined' ? documen
       els.headline.textContent = `Can you beat ${normalized.challenger}'s ${normalized.timeFormatted}?`;
     }
     if (els.subcopy) {
-      els.subcopy.textContent = `Drop into ${summary.courseLabel} on deterministic seed #${normalized.seed}. Same glacier layout, same hazards, instant rematch.`;
+      els.subcopy.textContent = `${summary.courseLabel} · Seed #${normalized.seed}`;
     }
     if (els.heroTime) els.heroTime.textContent = normalized.timeFormatted;
     if (els.heroCourse) els.heroCourse.textContent = summary.courseLabel;
